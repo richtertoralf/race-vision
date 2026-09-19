@@ -632,3 +632,74 @@ Die Erkennungsrate bezieht sich auf einzelne Kamerapassagen, nicht auf Sportler.
 Bei freier Sicht und günstigem Winkel ist eine hohe Trefferquote erreichbar. Im Pulk werden kameranahe Sportler erkannt und verdeckte verloren; über mehrere Runden gleicht sich das teilweise aus, weil sich die Positionen ändern.
 
 Eine Fehlzuordnung wiegt dabei schwerer als eine fehlende Erkennung: eine falsche Startnummer führt zu einer falschen Reaktion im nachgelagerten System, eine fehlende Startnummer zu gar keiner. Die Auslegung erfolgt entsprechend zugunsten der Genauigkeit.
+
+---
+
+# Anhang: Frontale Kameraposition
+
+## Ausgangsbeobachtung
+
+Steht die Kamera in der Streckenachse, laufen die Sportler über mehrere Sekunden auf sie zu. Ein Sportler durchquert das Bild dabei vom fernen Hintergrund bis in den bildfüllenden Nahbereich.
+
+Bei 25 Bildern pro Sekunde und etwa fünf Sekunden Durchlaufzeit stehen damit rund 125 Bilder desselben Sportlers zur Verfügung.
+
+## Die Bilder sind nicht gleichwertig
+
+Ein Track entwickelt sich über seine Lebensdauer von unlesbar zu lesbar. Frühe Bilder zeigen den Sportler zu klein, späte Bilder zeigen ihn groß und frontal.
+
+Daraus folgt eine klare Arbeitsteilung:
+
+* **Detektion und Tracking** laufen über das gesamte Bild und über die gesamte Annäherung,
+* **Startnummernerkennung** erfolgt erst im Nahbereich und nur auf wenigen ausgewählten Bildern pro Track.
+
+Die frühen Bilder dienen also der Kontinuität, die späten der Erkennung. Das senkt zugleich die Rechenlast erheblich, da die aufwendige Zeichenerkennung nur wenige Male pro Sportler ausgeführt wird.
+
+## Verdeckung im Pulk
+
+Bei frontaler Kameraposition staffelt sich ein Pulk in der Tiefe. Ein verdeckter Sportler bleibt selten dauerhaft verdeckt, weil sich die Gruppe beim Näherkommen perspektivisch auseinanderzieht und die Seitwärtsbewegung der Skating-Technik die Positionen fortlaufend verschiebt.
+
+Verdeckung verzögert damit die Erkennung, statt sie zu verhindern.
+
+Auch hintere Positionen im Feld erreichen den Nahbereich, nur einige Sekunden später. Die Lesbarkeit einer Startnummer hängt daher vom Zeitpunkt ab, nicht von der Platzierung.
+
+## Die eigentliche Herausforderung ist das Tracking
+
+Da die Erkennung am Ende eines Tracks stattfindet, hängt alles daran, dass ein Sportler über die gesamte Annäherung hinweg als dieselbe beobachtete Person geführt wird.
+
+Erschwerend wirken dabei:
+
+* die Boxgröße ändert sich um ein Vielfaches,
+* Sportler kreuzen einander und wechseln ihre relative Position,
+* zwischenzeitliche Verdeckung unterbricht die Sichtbarkeit.
+
+Eine einmal sicher gelesene Startnummer kann anschließend selbst zur Wiedererkennung genutzt werden, wenn ein Track abreißt. Zusätzliche personenbezogene Merkmale sind dafür nicht erforderlich.
+
+## Linienpassagen als Nebenprodukt
+
+Sobald Sportler zuverlässig verfolgt werden, lässt sich ohne zusätzlichen Aufwand feststellen, wann ein Track einen definierten Bildbereich durchquert.
+
+Die Messlinie wird dabei als schmales **Band** definiert, nicht als einzelne Bildzeile. Bei frontaler Annäherung wandert die Position eines Sportlers zwischen zwei Bildern weit, sodass eine exakte Linie übersprungen werden könnte. Der Durchgangszeitpunkt wird innerhalb des Bandes aus der Trackbewegung interpoliert.
+
+## Zeitpunkt und Identität entstehen getrennt
+
+Die Linienpassage liegt zeitlich häufig vor der endgültigen Startnummernerkennung, da beide im Nahbereich stattfinden.
+
+Beide Angaben werden deshalb getrennt behandelt:
+
+1. Die Passage wird sofort festgehalten und an die Track-Kennung gebunden.
+2. Die Startnummer wird nachgereicht, sobald der Track abgeschlossen ist, und rückwirkend derselben Kennung zugeordnet.
+
+Die Ausgabe kennt damit zwei Reifegrade:
+
+```text
+vorläufig   Track #47 hat Band A passiert um 14:32:18.050
+endgültig   Track #47 = BIB 204 (0.93), 206 (0.04)
+```
+
+Nachgelagerte Systeme können mit dem vorläufigen Stand bereits arbeiten und die Zuordnung später korrigieren. Für Protokolle und Auswertungen ist ausschließlich der endgültige Stand maßgeblich.
+
+## Testfall
+
+Als Referenz dient eine aufgezeichnete Sequenz mit frontaler Kameraposition und einer heranlaufenden Gruppe.
+
+Gemessen wird dabei zuerst die Trackstabilität, also ob jeder Sportler durchgehend als ein einziger Track geführt wird, und erst danach die Erkennungsrate der Startnummern.

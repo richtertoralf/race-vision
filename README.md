@@ -560,3 +560,61 @@ Die grundlegende Idee bleibt dabei sehr einfach:
 > `race-vision` macht daraus beobachtbare Ereignisse.
 
 Für den ersten Entwicklungsschritt konzentriert sich das Projekt ausschließlich auf die zuverlässige Erkennung von Sportlern und deren Startnummern in laufenden Videostreams.
+
+---
+
+# Anhang: Beobachtung über einen Zeitraum
+
+## Der Track ist die Ausgabeeinheit
+
+Eine einzelne Bildauswertung liefert eine unsichere Lesung. Ein über mehrere Sekunden verfolgter Sportler liefert viele.
+
+Bei einer Verweildauer von etwa fünf Sekunden und 25 Bildern pro Sekunde stehen rund 125 Leseversuche für dieselbe Startnummer zur Verfügung. Selbst wenn nur ein kleiner Teil davon verwertbar ist, entsteht daraus eine deutlich belastbarere Aussage als aus jedem Einzelbild. Während dieser Zeit ändern sich Distanz, Blickwinkel, Faltenwurf und Lichtsituation – irgendwann darin liegt meist ein gut lesbares Bild.
+
+Die Ausgabe von `race-vision` bezieht sich daher auf einen beobachteten Sportler und nicht auf einen Bildmoment:
+
+```text
+Beobachtung #47
+Erste Sichtung:   14:32:14.120
+Letzte Sichtung:  14:32:19.480
+Lesungen:         23
+Kandidaten:       128 (0.91), 126 (0.06), 129 (0.03)
+```
+
+Die Identität der beobachteten Person innerhalb des Tracks ist dabei sicher, die zugeordnete Startnummer bleibt eine Wahrscheinlichkeit.
+
+## Kandidatenliste statt Einzelwert
+
+Jede Beobachtung gibt mehrere Startnummern-Kandidaten mit ihrer jeweiligen Wahrscheinlichkeit aus.
+
+Das ist die Information, die ein nachgelagertes System für eine Plausibilisierung gegen eine Startliste benötigt: wenn 128 im Wettbewerb gar nicht vergeben wurde, 126 jedoch schon, kann erst die Kandidatenliste diese Korrektur ermöglichen. `race-vision` trifft diese Entscheidung weiterhin nicht – es verschweigt lediglich die Alternativen nicht.
+
+Bei zwei annähernd gleich starken Kandidaten liegt häufig kein unsicheres Leseergebnis vor, sondern ein zerrissener Track, in dem sich Lesungen zweier Personen vermischt haben. Solche Fälle werden als unsicher gekennzeichnet statt aufgelöst.
+
+## Erkennungsbereich und Messlinie
+
+Im Bild werden zwei verschiedene Dinge definiert:
+
+* **Erkennungsbereich** – der Bildausschnitt, in dem Sportler verfolgt und Startnummern gelesen werden.
+* **Messlinie** – eine Bildlinie, deren Passieren mit einem Zeitstempel gemeldet wird.
+
+Beide sind unabhängig voneinander. Die Startnummer wird über den gesamten Erkennungsbereich hinweg stabilisiert, die Linienpassage erzeugt einen einzelnen Zeitpunkt.
+
+Die Zeitauflösung entspricht der Bildrate, bei 25 fps also 40 ms, durch Interpolation der Trackposition zwischen zwei Bildern auch darunter. Für Abstände zwischen zwei Sportlern an derselben Linie fallen systematische Fehler weitgehend heraus, sodass Differenzen genauer bestimmbar sind als Absolutwerte.
+
+Diese Genauigkeit macht `race-vision` weiterhin zu keinem Zeitnahmesystem. Der Grund liegt in der Zuordnung: im Pulk bleibt offen, wer die Linie passiert hat. Zeitnahmesysteme scheitern an der Identität, selten an der Uhr.
+
+## Kameraaufbau
+
+Die Erkennungsqualität entscheidet sich vor der Software.
+
+Empfohlen wird eine eigene Erkennungskamera, getrennt von der Produktionskamera, mit folgenden Eigenschaften:
+
+* **weitgehend frontale Blickrichtung** – Sportler laufen auf die Kamera zu, bleiben dadurch lange im Bild und zeigen die Startnummer durchgehend zur Kamera,
+* **leicht schräge Aufstellung** – im Nahbereich entsteht dadurch eine nahezu quere Blickrichtung für die Messlinie,
+* **kurze Belichtungszeit** ab etwa 1/250 s, um Bewegungsunschärfe auf der Startnummer zu begrenzen,
+* **Brennweite so gewählt, dass die Ziffern im Leseabstand mindestens 30 Pixel hoch sind.**
+
+Günstige Positionen sind Anstiege, enge Kurven, Wechselzonen oder der Bereich kurz nach dem Start. Dort laufen Sportler langsamer und weiter auseinandergezogen, was die Erkennung deutlich vereinfacht.
+
+Da die Erkennungsposition keine sportliche Bedeutung trägt, kann sie ausschließlich nach optischen Kriterien gewählt werden. Das ist ein wesentlicher Vorteil gegenüber einer Erkennung an fest vorgegebenen Streckenpunkten.

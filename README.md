@@ -563,13 +563,15 @@ Für den ersten Entwicklungsschritt konzentriert sich das Projekt ausschließlic
 
 ---
 
+
+
 # Anhang: Beobachtung über einen Zeitraum
 
 ## Der Track ist die Ausgabeeinheit
 
 Eine einzelne Bildauswertung liefert eine unsichere Lesung. Ein über mehrere Sekunden verfolgter Sportler liefert viele.
 
-Bei einer Verweildauer von etwa fünf Sekunden und 25 Bildern pro Sekunde stehen rund 125 Leseversuche für dieselbe Startnummer zur Verfügung. Selbst wenn nur ein kleiner Teil davon verwertbar ist, entsteht daraus eine deutlich belastbarere Aussage als aus jedem Einzelbild. Während dieser Zeit ändern sich Distanz, Blickwinkel, Faltenwurf und Lichtsituation – irgendwann darin liegt meist ein gut lesbares Bild.
+Während ein Sportler durch das Bild läuft, ändern sich Distanz, Blickwinkel, Faltenwurf und Bewegungsphase. Darin liegen meist einige gut lesbare Bilder, auch wenn der überwiegende Teil der Frames unbrauchbar ist.
 
 Die Ausgabe von `race-vision` bezieht sich daher auf einen beobachteten Sportler und nicht auf einen Bildmoment:
 
@@ -577,44 +579,56 @@ Die Ausgabe von `race-vision` bezieht sich daher auf einen beobachteten Sportler
 Beobachtung #47
 Erste Sichtung:   14:32:14.120
 Letzte Sichtung:  14:32:19.480
-Lesungen:         23
+Verwertete Bilder: 8 von 134
 Kandidaten:       128 (0.91), 126 (0.06), 129 (0.03)
 ```
 
-Die Identität der beobachteten Person innerhalb des Tracks ist dabei sicher, die zugeordnete Startnummer bleibt eine Wahrscheinlichkeit.
+Die Identität der beobachteten Person innerhalb des Tracks gilt als sicher, die zugeordnete Startnummer bleibt eine Wahrscheinlichkeit.
+
+## Bildauswahl statt Bildmenge
+
+Die meisten Bilder eines Tracks sind für die Startnummernerkennung wertlos – verdeckt, zu stark verkürzt, unscharf oder zu klein. Alle Bilder durch die Erkennung zu schicken kostet Rechenzeit und erzeugt vor allem zusätzliche Fehllesungen.
+
+Stattdessen wird pro Track vorgefiltert. Bewertet werden:
+
+* Größe der erkannten Startnummernfläche,
+* Seitenverhältnis als Maß für die perspektivische Verkürzung,
+* lokale Schärfe.
+
+Nur die besten Bilder eines Tracks gehen in die eigentliche Zeichenerkennung. Die Bewegungsunschärfe schwankt dabei innerhalb eines Laufzyklus, sodass sich auch bei bewegten Sportlern einzelne scharfe Momente finden lassen.
+
+## Abhängigkeit vom Blickwinkel
+
+Der Blickwinkel entscheidet stärker über die Erkennbarkeit als die Auflösung.
+
+Eine Startnummer zeigt nach vorn. Eine Kamera am Streckenrand sieht sie daher nur so lange brauchbar, wie der Sportler schräg von vorn heranläuft. Sobald er seitlich auf Höhe der Kamera ist, ist die Nummer stark verkürzt oder verdeckt.
+
+Das verwertbare Zeitfenster liegt damit in der Anlaufphase, typischerweise in den letzten Sekunden vor dem Vorbeilaufen. Der Track läuft darüber hinaus weiter, um die Zuordnung zusammenzuhalten und Mehrfachzählungen zu vermeiden.
+
+Ein normaler Produktionsstream reicht dafür aus. Auch bei 720p, 25 fps und unter 1 Mbit/s sind Startnummern lesbar, solange der Winkel stimmt und die Ziffernhöhe etwa 25 bis 30 Pixel erreicht. Eine zusätzliche Erkennungskamera ist nicht vorgesehen – `race-vision` arbeitet mit dem Bild, das ohnehin produziert wird.
+
+## Bewegte Kamera
+
+Ein Produktionsstream wird geschwenkt und gezoomt. Übliche Tracking-Verfahren verknüpfen Erkennungen über die Überlappung zwischen aufeinanderfolgenden Bildern und verlieren den Track, sobald sich das gesamte Bild verschiebt.
+
+Das Tracking muss daher die globale Bildbewegung schätzen und herausrechnen, bevor Erkennungen einander zugeordnet werden.
+
+Daraus folgt außerdem: eine im Bild definierte Linie bezeichnet bei bewegter Kamera keinen festen Punkt der Strecke mehr. Linienereignisse sind nur gültig, solange die Kamera ruht. Das System erkennt diesen Zustand selbst und meldet andernfalls keine Linienpassagen.
 
 ## Kandidatenliste statt Einzelwert
 
 Jede Beobachtung gibt mehrere Startnummern-Kandidaten mit ihrer jeweiligen Wahrscheinlichkeit aus.
 
-Das ist die Information, die ein nachgelagertes System für eine Plausibilisierung gegen eine Startliste benötigt: wenn 128 im Wettbewerb gar nicht vergeben wurde, 126 jedoch schon, kann erst die Kandidatenliste diese Korrektur ermöglichen. `race-vision` trifft diese Entscheidung weiterhin nicht – es verschweigt lediglich die Alternativen nicht.
+Das ist die Information, die ein nachgelagertes System für eine Plausibilisierung gegen eine Startliste benötigt: wenn 128 im Wettbewerb gar nicht vergeben wurde, 126 jedoch schon, ermöglicht erst die Kandidatenliste diese Korrektur. `race-vision` trifft diese Entscheidung weiterhin nicht – es verschweigt lediglich die Alternativen nicht.
+
+Mehrere übereinstimmende Lesungen aus ähnlichen Bildern sind dabei weniger wert als wenige Lesungen aus deutlich verschiedenen Blickwinkeln und Distanzen. Ein systematischer Lesefehler, etwa durch eine Falte im Stoff, wiederholt sich über viele aufeinanderfolgende Bilder hinweg identisch.
 
 Bei zwei annähernd gleich starken Kandidaten liegt häufig kein unsicheres Leseergebnis vor, sondern ein zerrissener Track, in dem sich Lesungen zweier Personen vermischt haben. Solche Fälle werden als unsicher gekennzeichnet statt aufgelöst.
 
-## Erkennungsbereich und Messlinie
+## Erwartete Erkennungsrate
 
-Im Bild werden zwei verschiedene Dinge definiert:
+Die Erkennungsrate bezieht sich auf einzelne Kamerapassagen, nicht auf Sportler.
 
-* **Erkennungsbereich** – der Bildausschnitt, in dem Sportler verfolgt und Startnummern gelesen werden.
-* **Messlinie** – eine Bildlinie, deren Passieren mit einem Zeitstempel gemeldet wird.
+Bei freier Sicht und günstigem Winkel ist eine hohe Trefferquote erreichbar. Im Pulk werden kameranahe Sportler erkannt und verdeckte verloren; über mehrere Runden gleicht sich das teilweise aus, weil sich die Positionen ändern.
 
-Beide sind unabhängig voneinander. Die Startnummer wird über den gesamten Erkennungsbereich hinweg stabilisiert, die Linienpassage erzeugt einen einzelnen Zeitpunkt.
-
-Die Zeitauflösung entspricht der Bildrate, bei 25 fps also 40 ms, durch Interpolation der Trackposition zwischen zwei Bildern auch darunter. Für Abstände zwischen zwei Sportlern an derselben Linie fallen systematische Fehler weitgehend heraus, sodass Differenzen genauer bestimmbar sind als Absolutwerte.
-
-Diese Genauigkeit macht `race-vision` weiterhin zu keinem Zeitnahmesystem. Der Grund liegt in der Zuordnung: im Pulk bleibt offen, wer die Linie passiert hat. Zeitnahmesysteme scheitern an der Identität, selten an der Uhr.
-
-## Kameraaufbau
-
-Die Erkennungsqualität entscheidet sich vor der Software.
-
-Empfohlen wird eine eigene Erkennungskamera, getrennt von der Produktionskamera, mit folgenden Eigenschaften:
-
-* **weitgehend frontale Blickrichtung** – Sportler laufen auf die Kamera zu, bleiben dadurch lange im Bild und zeigen die Startnummer durchgehend zur Kamera,
-* **leicht schräge Aufstellung** – im Nahbereich entsteht dadurch eine nahezu quere Blickrichtung für die Messlinie,
-* **kurze Belichtungszeit** ab etwa 1/250 s, um Bewegungsunschärfe auf der Startnummer zu begrenzen,
-* **Brennweite so gewählt, dass die Ziffern im Leseabstand mindestens 30 Pixel hoch sind.**
-
-Günstige Positionen sind Anstiege, enge Kurven, Wechselzonen oder der Bereich kurz nach dem Start. Dort laufen Sportler langsamer und weiter auseinandergezogen, was die Erkennung deutlich vereinfacht.
-
-Da die Erkennungsposition keine sportliche Bedeutung trägt, kann sie ausschließlich nach optischen Kriterien gewählt werden. Das ist ein wesentlicher Vorteil gegenüber einer Erkennung an fest vorgegebenen Streckenpunkten.
+Eine Fehlzuordnung wiegt dabei schwerer als eine fehlende Erkennung: eine falsche Startnummer führt zu einer falschen Reaktion im nachgelagerten System, eine fehlende Startnummer zu gar keiner. Die Auslegung erfolgt entsprechend zugunsten der Genauigkeit.

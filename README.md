@@ -703,3 +703,33 @@ Nachgelagerte Systeme können mit dem vorläufigen Stand bereits arbeiten und di
 Als Referenz dient eine aufgezeichnete Sequenz mit frontaler Kameraposition und einer heranlaufenden Gruppe.
 
 Gemessen wird dabei zuerst die Trackstabilität, also ob jeder Sportler durchgehend als ein einziger Track geführt wird, und erst danach die Erkennungsrate der Startnummern.
+
+---
+
+# Testmaterial sichten
+
+Im Repository liegen aufgezeichnete Videos aus realen Wettkämpfen. Nicht jede
+Aufnahme eignet sich als Testmaterial: manche zeigen nur den Aufbau, andere gar
+keinen Sport.
+
+Für die Auswahl gibt es ein eigenständiges Werkzeug unter `review/`:
+
+```bash
+python3 review/server.py
+```
+
+```text
+http://10.77.0.108:8770     aus dem internen Netz
+http://127.0.0.1:8770       auf dieser Maschine
+```
+
+Damit lassen sich die vorhandenen Videos sichten, als `geeignet` oder
+`ungeeignet` bewerten, mit einer Notiz versehen und an interessanten Stellen mit
+anklickbaren Zeitmarken versehen. Die Bewertungen liegen lesbar in
+`review/reviews.json`.
+
+Das Werkzeug gehört nicht zum Erkennungskern. Es enthält keine
+Startnummernerkennung und keine Videoanalyse, sondern hilft nur dabei, gutes
+Ausgangsmaterial zu finden.
+
+Einzelheiten: [`review/README.md`](review/README.md)

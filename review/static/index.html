@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>race-vision · Videosichtung</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside id="sidebar">
+  <header>
+    <h1>Videos</h1>
+    <div id="counts"></div>
+  </header>
+  <nav id="filters">
+    <button class="filter is-active" data-filter="alle">Alle</button>
+    <button class="filter" data-filter="ungeprueft">Ungeprüft</button>
+    <button class="filter" data-filter="geeignet">Geeignet</button>
+    <button class="filter" data-filter="ungeeignet">Ungeeignet</button>
+  </nav>
+  <div id="videolist"></div>
+  <footer>
+    <button id="reload" title="Verzeichnis erneut nach Videos durchsuchen">Neu einlesen</button>
+  </footer>
+</aside>
+
+<main id="main">
+  <div id="empty" class="empty">Links ein Video auswählen.</div>
+
+  <section id="workspace" hidden>
+    <div id="player-wrap">
+      <video id="player" preload="metadata" controls></video>
+      <div id="rate-badge" hidden></div>
+    </div>
+
+    <div id="speed-bar">
+      <span id="speed-label">Sichtungsgeschwindigkeit</span>
+      <div id="rate-buttons">
+        <button class="rate" data-rate="1">1×</button>
+        <button class="rate" data-rate="2">2×</button>
+        <button class="rate" data-rate="4">4×</button>
+        <button class="rate" data-rate="8">8×</button>
+      </div>
+      <span id="speed-help">
+        Lange Aufnahmen mit 4× oder 8× durchsehen, interessante Stellen mit 1× ansehen.
+      </span>
+    </div>
+
+    <div id="panel">
+      <div id="meta">
+        <h2 id="title"></h2>
+        <div id="subtitle"></div>
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <div id="status-buttons">
+          <button class="status" data-status="geeignet">Geeignet</button>
+          <button class="status" data-status="ungeeignet">Ungeeignet</button>
+          <button class="status" data-status="ungeprueft">Ungeprüft</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="note">Notiz zum Video</label>
+        <textarea id="note" rows="3" placeholder="z. B. viele frontale Passagen, Startnummern gut sichtbar"></textarea>
+        <div id="note-state" class="hint"></div>
+      </div>
+
+      <div class="field">
+        <label>Zeitmarken</label>
+        <div class="markbar">
+          <input id="mark-note" type="text" placeholder="Bemerkung (optional), Enter = Zeitmarke setzen">
+          <button id="add-mark">Zeitmarke hinzufügen</button>
+        </div>
+        <ul id="marks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="shortcut-hint">
+    Leertaste: Play/Pause · ←/→: ±5 s · M: Zeitmarke
+  </footer>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

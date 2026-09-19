@@ -1,0 +1,4 @@
+# Zwischenspeicher der per ffprobe ermittelten Laufzeiten
+.durations.json
+*.tmp
+__pycache__/

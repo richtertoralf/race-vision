@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Tests für den Sichtungsserver.
+
+Aufruf:
+    python3 review/test_server.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import server  # noqa: E402
+
+
+class ServerTestCase(unittest.TestCase):
+    """Startet für jeden Test einen Server auf einem freien Port."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+        # Videobaum aufbauen: der Inhalt ist für die Tests beliebig.
+        (self.root / "rollski" / "finish-live").mkdir(parents=True)
+        (self.root / "crosslauf" / "finish-live").mkdir(parents=True)
+        self.big = self.root / "rollski" / "finish-live" / "a.mp4"
+        self.big.write_bytes(bytes(range(256)) * 8)  # 2048 Bytes
+        (self.root / "crosslauf" / "finish-live" / "b.mp4").write_bytes(b"xyz")
+        (self.root / "crosslauf" / "notizen.txt").write_text("kein Video")
+
+        self.reviews = self.root / "review" / "reviews.json"
+        self.reviews.parent.mkdir()
+
+        self.httpd = server.build_server(self.root, self.reviews, "127.0.0.1", 0)
+        # ffprobe im Test nicht aufrufen: die Dateien sind keine echten Videos.
+        self.httpd.RequestHandlerClass.library._ffprobe = None
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.thread.join(timeout=5)
+        self.tmp.cleanup()
+
+    # -- Hilfsfunktionen ---------------------------------------------------
+
+    def url(self, path: str) -> str:
+        return f"http://127.0.0.1:{self.port}{path}"
+
+    def get(self, path: str, headers: dict | None = None):
+        request = urllib.request.Request(self.url(path), headers=headers or {})
+        return urllib.request.urlopen(request, timeout=5)
+
+    def get_json(self, path: str):
+        with self.get(path) as response:
+            return json.loads(response.read())
+
+    def post(self, path: str, payload: dict):
+        request = urllib.request.Request(
+            self.url(path),
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            return json.loads(response.read())
+
+    def restart(self) -> None:
+        """Server neu starten, um die Persistenz zu prüfen."""
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.thread.join(timeout=5)
+        self.httpd = server.build_server(self.root, self.reviews, "127.0.0.1", 0)
+        self.httpd.RequestHandlerClass.library._ffprobe = None
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+
+    # -- Videosuche --------------------------------------------------------
+
+    def test_findet_videos_rekursiv_und_gruppiert_nach_verzeichnis(self):
+        data = self.get_json("/api/videos")
+        names = [g["name"] for g in data["groups"]]
+        self.assertEqual(names, ["crosslauf", "rollski"])
+        paths = [v["path"] for g in data["groups"] for v in g["videos"]]
+        self.assertEqual(
+            paths,
+            ["crosslauf/finish-live/b.mp4", "rollski/finish-live/a.mp4"],
+        )
+
+    def test_nicht_video_dateien_werden_ignoriert(self):
+        data = self.get_json("/api/videos")
+        paths = [v["path"] for g in data["groups"] for v in g["videos"]]
+        self.assertNotIn("crosslauf/notizen.txt", paths)
+
+    def test_neue_datei_erscheint_ohne_neustart(self):
+        (self.root / "biathlon").mkdir()
+        (self.root / "biathlon" / "neu.mp4").write_bytes(b"neu")
+        data = self.get_json("/api/videos")
+        paths = [v["path"] for g in data["groups"] for v in g["videos"]]
+        self.assertIn("biathlon/neu.mp4", paths)
+
+    def test_videos_sind_zunaechst_ungeprueft(self):
+        data = self.get_json("/api/videos")
+        for group in data["groups"]:
+            for video in group["videos"]:
+                self.assertEqual(video["status"], "ungeprueft")
+
+    # -- Bewertungen -------------------------------------------------------
+
+    def test_status_und_notiz_werden_gespeichert(self):
+        result = self.post(
+            "/api/review",
+            {
+                "path": "rollski/finish-live/a.mp4",
+                "status": "geeignet",
+                "note": "Startnummern gut sichtbar",
+            },
+        )
+        self.assertEqual(result["entry"]["status"], "geeignet")
+        self.assertEqual(result["entry"]["note"], "Startnummern gut sichtbar")
+
+        stored = json.loads(self.reviews.read_text(encoding="utf-8"))
+        entry = stored["videos"]["rollski/finish-live/a.mp4"]
+        self.assertEqual(entry["status"], "geeignet")
+
+    def test_bewertung_ueberlebt_neustart(self):
+        self.post(
+            "/api/review",
+            {"path": "rollski/finish-live/a.mp4", "status": "ungeeignet", "note": "leer"},
+        )
+        self.restart()
+        data = self.get_json("/api/videos")
+        video = next(
+            v
+            for g in data["groups"]
+            for v in g["videos"]
+            if v["path"] == "rollski/finish-live/a.mp4"
+        )
+        self.assertEqual(video["status"], "ungeeignet")
+        self.assertEqual(video["note"], "leer")
+
+    def test_unbekannter_status_wird_abgelehnt(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.post(
+                "/api/review",
+                {"path": "rollski/finish-live/a.mp4", "status": "vielleicht"},
+            )
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_bewertung_fuer_unbekanntes_video_wird_abgelehnt(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.post("/api/review", {"path": "gibt/es/nicht.mp4", "status": "geeignet"})
+        self.assertEqual(ctx.exception.code, 404)
+
+    def test_zuruecksetzen_auf_ungeprueft_raeumt_den_eintrag_auf(self):
+        path = "rollski/finish-live/a.mp4"
+        self.post("/api/review", {"path": path, "status": "geeignet"})
+        self.post("/api/review", {"path": path, "status": "ungeprueft", "note": ""})
+        stored = json.loads(self.reviews.read_text(encoding="utf-8"))
+        self.assertNotIn(path, stored["videos"])
+
+    # -- Zeitmarken --------------------------------------------------------
+
+    def test_zeitmarken_werden_sortiert_gespeichert(self):
+        path = "rollski/finish-live/a.mp4"
+        self.post("/api/marks/add", {"path": path, "t": 517.4, "note": "Pulk"})
+        result = self.post("/api/marks/add", {"path": path, "t": 154.25, "note": "BIB"})
+        marks = result["entry"]["marks"]
+        self.assertEqual([m["t"] for m in marks], [154.25, 517.4])
+        self.assertEqual(marks[0]["note"], "BIB")
+
+    def test_zeitmarke_aendern_und_loeschen(self):
+        path = "rollski/finish-live/a.mp4"
+        self.post("/api/marks/add", {"path": path, "t": 12.0, "note": "alt"})
+        result = self.post("/api/marks/update", {"path": path, "t": 12.0, "note": "neu"})
+        self.assertEqual(result["entry"]["marks"][0]["note"], "neu")
+        result = self.post("/api/marks/delete", {"path": path, "t": 12.0})
+        self.assertEqual(result["entry"].get("marks", []), [])
+
+    def test_zeitmarken_ueberleben_neustart(self):
+        path = "crosslauf/finish-live/b.mp4"
+        self.post("/api/marks/add", {"path": path, "t": 8.5, "note": "frontal"})
+        self.restart()
+        data = self.get_json("/api/videos")
+        video = next(
+            v for g in data["groups"] for v in g["videos"] if v["path"] == path
+        )
+        self.assertEqual(video["marks"][0]["t"], 8.5)
+        self.assertEqual(video["marks"][0]["note"], "frontal")
+
+    # -- Auslieferung der Videos ------------------------------------------
+
+    def test_vollstaendige_auslieferung(self):
+        with self.get("/media/rollski/finish-live/a.mp4") as response:
+            body = response.read()
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Accept-Ranges"], "bytes")
+            self.assertEqual(len(body), 2048)
+
+    def test_range_request_liefert_teilinhalt(self):
+        with self.get(
+            "/media/rollski/finish-live/a.mp4", {"Range": "bytes=100-199"}
+        ) as response:
+            body = response.read()
+        self.assertEqual(response.status, 206)
+        self.assertEqual(response.headers["Content-Range"], "bytes 100-199/2048")
+        self.assertEqual(response.headers["Content-Length"], "100")
+        self.assertEqual(len(body), 100)
+        self.assertEqual(body, self.big.read_bytes()[100:200])
+
+    def test_offenes_range_bis_dateiende(self):
+        with self.get(
+            "/media/rollski/finish-live/a.mp4", {"Range": "bytes=2000-"}
+        ) as response:
+            body = response.read()
+        self.assertEqual(response.status, 206)
+        self.assertEqual(response.headers["Content-Range"], "bytes 2000-2047/2048")
+        self.assertEqual(len(body), 48)
+
+    def test_suffix_range_liefert_letzte_bytes(self):
+        with self.get(
+            "/media/rollski/finish-live/a.mp4", {"Range": "bytes=-10"}
+        ) as response:
+            body = response.read()
+        self.assertEqual(response.status, 206)
+        self.assertEqual(response.headers["Content-Range"], "bytes 2038-2047/2048")
+        self.assertEqual(body, self.big.read_bytes()[-10:])
+
+    def test_ungueltiges_range_wird_abgelehnt(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.get("/media/rollski/finish-live/a.mp4", {"Range": "bytes=9000-9100"})
+        self.assertEqual(ctx.exception.code, 416)
+
+    def test_head_liefert_groesse_ohne_inhalt(self):
+        request = urllib.request.Request(
+            self.url("/media/rollski/finish-live/a.mp4"), method="HEAD"
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            self.assertEqual(response.headers["Content-Length"], "2048")
+            self.assertEqual(response.headers["Accept-Ranges"], "bytes")
+            self.assertEqual(response.read(), b"")
+
+    def test_pfad_ausbruch_wird_verhindert(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.get("/media/../../etc/passwd")
+        self.assertEqual(ctx.exception.code, 404)
+
+    # -- Oberfläche --------------------------------------------------------
+
+    def test_startseite_und_statische_dateien(self):
+        with self.get("/") as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn(b"Videosichtung", response.read())
+        for name in ("app.js", "style.css"):
+            with self.get(f"/static/{name}") as response:
+                self.assertEqual(response.status, 200)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

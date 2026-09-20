@@ -65,6 +65,50 @@ daran lässt sich messen, was die Heuristik verfehlt.
 
 ---
 
+## Was diese Ground Truth abdeckt — und was nicht
+
+Der wichtigste Satz zum Verständnis aller folgenden Zahlen:
+
+> Die menschlichen Label sind Ground Truth für **bestätigte Zielläufe**, nicht
+> für sämtliche Athleten im Video.
+
+Gesichtet wurde entlang der Ziellinie. Wer dort durchläuft, wurde beurteilt.
+Wer im Hintergrund joggt, sich warmläuft, eine Runde vorher vorbeikommt oder am
+Bildrand vorbeizieht, wurde in aller Regel **nicht** beurteilt — auch dann
+nicht, wenn er ein Athlet ist.
+
+Daraus folgt unmittelbar, was sich rechnen lässt:
+
+| | rechenbar? | warum |
+|---|---|---|
+| **Recall** der Athlete-Einstufung | **ja** | Von den bestätigten Zielläufen ist bekannt, dass es Athleten sind. Wie viele davon hat die Heuristik `athlete` genannt? |
+| **Precision** | **nein** | Ein automatisch als `athlete` eingestufter Track ohne menschliches Urteil ist **kein** False Positive. Er ist ein Track, den niemand angesehen hat. Der Nenner fehlt. |
+| belegte Fehlklassifikationen | ja, als Zahl | `human_role == not_athlete` bei automatisch `athlete`. Belegte Fehler — aber keine Precision. |
+| fehlende Tracks | ja | `missing_athletes` aus der Sichtung: Zielläufe ganz ohne Track. Das wäre ein Fehler der Erkennung oder des Trackings, nicht der Rolle. |
+
+Ein automatisch erkannter Athlet ohne menschliches Urteil wird deshalb **nie**
+als Fehler gezählt. Er landet in der Explorationsgruppe. Ihn als False Positive
+zu werten würde die Heuristik für Personen bestrafen, die gar nicht geprüft
+wurden — und die Zahl würde umso schlechter, je mehr echte Athleten außerhalb
+des Ziels im Bild sind.
+
+```bash
+python3 -m racevision.evaluate \
+  --labels    debug/m3a-labels/<lauf>.labels.json \
+  --summaries $RV/debug/<lauf>.tracks.jsonl
+```
+
+Das Werkzeug trennt dabei drei Fehlerarten, die sich sonst gegenseitig die
+Zahlen färben:
+
+* **Rolle verfehlt** — Track `confirmed`, aber automatisch nicht `athlete`.
+  Das ist der Recall-Verlust.
+* **Bestätigung verfehlt** — der Zielläufer hat einen Track, der aber nur
+  `provisional` blieb. Ein Fehler der M2.1-Bestätigung, nicht der Rolle.
+* **Track fehlt ganz** — ein Fehler der Erkennung oder des Trackings.
+
+---
+
 ## Ein menschliches Urteil ist ein Track-Label
 
 Wenn jemand einen Track als `athlete` markiert, heißt das: *diese verfolgte

@@ -1984,6 +1984,25 @@ Exploration, nicht im Papierkorb, und trägt `"human_role": null`.
 
 Die beiden Gruppen werden nie addiert.
 
+## Was die Ground Truth abdeckt
+
+> Die menschlichen Label sind Ground Truth für **bestätigte Zielläufe**, nicht
+> für sämtliche Athleten im Video.
+
+Gesichtet wurde entlang der Ziellinie. Wer im Hintergrund joggt, sich warmläuft
+oder eine Runde vorher vorbeikommt, wurde in aller Regel nicht beurteilt — auch
+dann nicht, wenn er ein Athlet ist.
+
+Deshalb lässt sich **Recall** rechnen (von den bestätigten Zielläufen: wie
+viele hat die Heuristik `athlete` genannt?), **Precision** aber nicht: ein
+automatisch erkannter Athlet ohne menschliches Urteil ist kein False Positive,
+sondern ein Track, den niemand angesehen hat. Er wird nie als Fehler gezählt.
+
+`python3 -m racevision.evaluate` rechnet das aus und trennt dabei drei
+Fehlerarten, die sich sonst gegenseitig die Zahlen färben: Rolle verfehlt
+(Recall-Verlust), Bestätigung verfehlt (`provisional` geblieben) und Track
+fehlt ganz.
+
 ## Ein menschliches Urteil ist ein Track-Label
 
 Wer einen Track als `athlete` markiert, sagt: *diese Person ist ein Athlet* —

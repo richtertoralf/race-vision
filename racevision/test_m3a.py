@@ -778,5 +778,102 @@ class TestProduktionUndEvaluation(unittest.TestCase):
         self.assertFalse(profil.bib_eligible)
 
 
+# ---------------------------------------------------------------------------
+# Auswertung: was diese Ground Truth hergibt -- und was nicht
+# ---------------------------------------------------------------------------
+
+
+def _summary_row(track_id, role="athlete", state="confirmed", **kwargs):
+    row = {
+        "track_id": track_id, "role": role, "state": state, "role_score": 0.9,
+        "duration": 10.0, "number_of_detections": 100,
+        "max_bbox_size": [200.0, 500.0], "confirmation_evidence": {},
+    }
+    row.update(kwargs)
+    return row
+
+
+def _human(track_id, role="athlete"):
+    from .groundtruth import Label
+
+    return Label(track_id=track_id, human_role=role, anchor_t=1.0)
+
+
+class TestAuswertung(unittest.TestCase):
+    """Die Ground Truth deckt die Ziellinie ab, nicht das ganze Video."""
+
+    def _evaluate(self, labels, summaries):
+        from .evaluate import evaluate
+
+        return evaluate(labels, summaries)
+
+    def test_recall_ueber_bestaetigte_ziellaeufer(self):
+        labels = {1: _human(1), 2: _human(2), 3: _human(3), 4: _human(4)}
+        summaries = {
+            1: _summary_row(1, "athlete"), 2: _summary_row(2, "athlete"),
+            3: _summary_row(3, "unknown"), 4: _summary_row(4, "spectator"),
+        }
+        result = self._evaluate(labels, summaries)
+        self.assertEqual(result["confirmed"], 4)
+        self.assertEqual(result["hits"], [1, 2])
+        self.assertEqual(result["misses"], [3, 4])
+        self.assertAlmostEqual(result["recall"], 0.5)
+
+    def test_unbewerteter_automatischer_athlet_ist_kein_false_positive(self):
+        """Der entscheidende Punkt: niemand hat hingesehen.
+
+        Wer ihn als Fehler zaehlt, bestraft die Heuristik fuer Personen, die
+        gar nicht geprueft wurden -- und die Zahl wird umso schlechter, je
+        mehr echte Athleten ausserhalb des Ziels im Bild sind.
+        """
+        labels = {1: _human(1)}
+        summaries = {1: _summary_row(1), 2: _summary_row(2), 3: _summary_row(3)}
+        result = self._evaluate(labels, summaries)
+        self.assertEqual(result["confirmed"], 1)
+        self.assertAlmostEqual(result["recall"], 1.0)
+        self.assertEqual(result["contradicted"], [])
+        for key in result:
+            self.assertNotIn("precision", key)
+            self.assertNotIn("false_positive", key)
+
+    def test_widersprochener_track_ist_ein_belegter_fehler(self):
+        labels = {1: _human(1, "not_athlete")}
+        summaries = {1: _summary_row(1, "athlete")}
+        result = self._evaluate(labels, summaries)
+        self.assertEqual(result["contradicted"], [1])
+        self.assertIsNone(result["recall"])
+
+    def test_unclear_geht_in_keine_quote_ein(self):
+        labels = {1: _human(1), 2: _human(2, "unclear")}
+        summaries = {1: _summary_row(1), 2: _summary_row(2, "unknown")}
+        result = self._evaluate(labels, summaries)
+        self.assertEqual(result["confirmed"], 1)
+        self.assertAlmostEqual(result["recall"], 1.0)
+        self.assertEqual(result["unclear"], 1)
+
+    def test_vorlaeufiger_ziellaeufer_faerbt_den_rollen_recall_nicht(self):
+        """Eine verfehlte Bestaetigung ist ein anderer Fehler als eine
+        verfehlte Rolle."""
+        labels = {1: _human(1), 2: _human(2)}
+        summaries = {
+            1: _summary_row(1, "athlete"),
+            2: _summary_row(2, "athlete", state="provisional"),
+        }
+        result = self._evaluate(labels, summaries)
+        self.assertEqual(result["provisional"], [2])
+        self.assertEqual(result["confirmed"], 1)
+        self.assertAlmostEqual(result["recall"], 1.0)
+
+    def test_ziellaeufer_ohne_track_wird_gemeldet(self):
+        labels = {1: _human(1), 9: _human(9)}
+        result = self._evaluate(labels, {1: _summary_row(1)})
+        self.assertEqual(result["track_absent"], [9])
+        self.assertEqual(result["track_present"], 1)
+
+    def test_umfang_steht_im_ergebnis(self):
+        result = self._evaluate({1: _human(1)}, {1: _summary_row(1)})
+        self.assertEqual(result["scope"], "confirmed_finish_passages")
+
+
 if __name__ == "__main__":
     unittest.main()

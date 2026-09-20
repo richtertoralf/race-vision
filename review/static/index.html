@@ -68,6 +68,78 @@
         <div id="note-state" class="hint"></div>
       </div>
 
+      <div class="field" id="track-review" hidden>
+        <label>Track Review <span class="tag">menschliche Ground Truth</span></label>
+
+        <div class="gt-head">
+          <div class="gt-source">
+            <span>Quellvideo</span>
+            <select id="gt-source"></select>
+          </div>
+          <div class="gt-coverage">
+            <span>Sichtung</span>
+            <button class="coverage" data-coverage="partial">teilweise</button>
+            <button class="coverage" data-coverage="complete">vollständig</button>
+          </div>
+        </div>
+        <div id="gt-progress" class="hint"></div>
+
+        <div class="gt-block">
+          <div class="gt-caption">
+            Tracks an dieser Stelle <span id="gt-frame" class="hint"></span>
+          </div>
+          <ul id="gt-active" class="gt-list"></ul>
+        </div>
+
+        <div class="gt-block" id="gt-editor" hidden>
+          <div class="gt-caption">Bewertung für <strong id="gt-selected"></strong></div>
+          <div class="gt-row">
+            <span class="gt-label">Person</span>
+            <button class="human" data-role="athlete">Athlet</button>
+            <button class="human" data-role="not_athlete">kein Athlet</button>
+            <button class="human" data-role="unclear">unklar</button>
+            <button id="gt-clear" class="gt-ghost">Bewertung entfernen</button>
+          </div>
+          <div class="gt-row">
+            <span class="gt-label">Trackfehler</span>
+            <button class="trackerr is-active" data-error="">keiner</button>
+            <button class="trackerr" data-error="id_switch">ID-Wechsel</button>
+            <button class="trackerr" data-error="merged">zwei als einer</button>
+            <button class="trackerr" data-error="split">einer zerteilt</button>
+            <button class="trackerr" data-error="wrong_box">falsche Box</button>
+          </div>
+          <div class="gt-row">
+            <span class="gt-label">Notiz</span>
+            <input id="gt-note" type="text" placeholder="optional">
+          </div>
+        </div>
+
+        <div class="gt-block">
+          <div class="gt-caption">Athlete fehlt</div>
+          <div class="gt-row">
+            <input id="gt-missing-note" type="text"
+                   placeholder="Sportler ohne brauchbaren Track – Bemerkung (optional)">
+            <button id="gt-missing">An dieser Stelle melden</button>
+          </div>
+          <ul id="gt-missing-list" class="gt-list"></ul>
+        </div>
+
+        <div class="gt-block">
+          <div class="gt-caption">Gesichtete Bereiche</div>
+          <div class="gt-row">
+            <button id="gt-range-start">Bereich beginnt hier</button>
+            <button id="gt-range-end">bis hier merken</button>
+            <span id="gt-range-state" class="hint"></span>
+          </div>
+          <div id="gt-ranges" class="hint"></div>
+        </div>
+
+        <div class="gt-block">
+          <div class="gt-caption">Auswertung</div>
+          <div id="gt-eval" class="gt-eval"></div>
+        </div>
+      </div>
+
       <div class="field">
         <label>Zeitmarken</label>
         <div class="markbar">

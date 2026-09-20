@@ -9,3 +9,4 @@ __pycache__/
 # Sie entstehen bei jedem Lauf neu und gehoeren nicht ins Repository.
 debug/
 *.jsonl
+youtube/

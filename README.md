@@ -2037,6 +2037,16 @@ Nächster-Nachbar-Suche, keine großzügige IoU. Jedes migrierte Label trägt
 Die Ground-Truth-Datei wird nur gelesen; ihr SHA-256 steht vor und nach dem
 Lauf in der Provenienz.
 
+Sie liegt im Original-Checkout und ist **live** — sie ändert sich, während im
+Review-Player gesichtet wird. Für eine Messreihe wird sie deshalb einmal
+kopiert und danach nur noch die Kopie benutzt, sonst bekommt jeder Lauf einen
+anderen Stand:
+
+```bash
+cp /home/tori/race-vision/review/track_ground_truth.json \
+   debug/m3a-groundtruth-snapshot.json
+```
+
 Einzelheiten: [`docs/BIB_CANDIDATES.md`](docs/BIB_CANDIDATES.md).
 
 ## Nichts wird neu gerechnet

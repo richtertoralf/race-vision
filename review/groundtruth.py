@@ -279,7 +279,9 @@ class GroundTruthStore:
 
     def _session_locked(self, video: str) -> dict:
         session = self._data["sessions"].setdefault(video, {})
-        session.setdefault("coverage", DEFAULT_COVERAGE)
+        # ``coverage`` wird hier bewusst **nicht** vorbelegt. Sonst liesse sich
+        # ein ausdruecklich gewaehltes "teilweise" nicht von "nie angefasst"
+        # unterscheiden -- und das Aufraeumen wuerde es wieder wegwerfen.
         session.setdefault("tracks", {})
         session.setdefault("missing_athletes", [])
         session.setdefault("reviewed_ranges", [])
@@ -474,7 +476,9 @@ class GroundTruthStore:
             and not session.get("missing_athletes")
             and not session.get("reviewed_ranges")
             and not session.get("note")
-            and session.get("coverage", DEFAULT_COVERAGE) == DEFAULT_COVERAGE
+            # Ein ausdruecklich gesetzter Sichtungsgrad ist selbst eine Aussage
+            # -- auch "teilweise", und auch ohne ein einziges Urteil.
+            and "coverage" not in session
         ):
             del self._data["sessions"][video]
 
@@ -482,6 +486,24 @@ class GroundTruthStore:
 # --------------------------------------------------------------------------
 # Auswertung
 # --------------------------------------------------------------------------
+
+
+def effective_coverage(session: dict | None) -> str | None:
+    """Der Sichtungsgrad, wie ihn die Oberflaeche zeigt.
+
+    Drei Zustaende, und sie haengen **allein** am gespeicherten Wert, nie an
+    der Zahl bewerteter Tracks:
+
+    ``None``        keine Sitzung -- nicht gesichtet
+    ``partial``     es gibt eine Sitzung, ausdruecklich oder durch Bewerten
+    ``complete``    ausdruecklich als vollstaendig gesichtet markiert
+
+    Ein Video kann vollstaendig gesichtet sein und trotzdem unbewertete Tracks
+    enthalten. Das ist kein Widerspruch und kein Fehler.
+    """
+    if not session:
+        return None
+    return session.get("coverage") or DEFAULT_COVERAGE
 
 
 def evaluate(session: dict, tracks: dict | None = None) -> dict:
@@ -561,7 +583,7 @@ def evaluate(session: dict, tracks: dict | None = None) -> dict:
     recall = tp / (tp + fn) if (tp + fn) else None
 
     return {
-        "coverage": session.get("coverage", DEFAULT_COVERAGE),
+        "coverage": effective_coverage(session),
         "reviewed_ranges": session.get("reviewed_ranges", []),
         "tracks_total": total,
         "tracks_reviewed": reviewed,

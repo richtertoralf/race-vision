@@ -574,3 +574,86 @@ textarea:focus, input[type="text"]:focus {
 .gt-eval-key {
   opacity: 0.6;
 }
+
+/* Auswahlknöpfe im Track Review -----------------------------------------
+
+   Person, Trackfehler und Sichtungsgrad sind alle Auswahlknöpfe und sehen
+   deshalb gleich aus. Der ausgewählte Zustand wird aus dem *gespeicherten*
+   Zustand gerendert, nicht beim Klick eingefärbt — nach Reload, Videowechsel
+   oder "Neu einlesen" steht er deshalb wieder richtig da.
+
+   Erkennbar nicht allein über die Farbe, sondern zusätzlich über Rahmen,
+   Schriftgewicht und ein vorangestelltes Häkchen. */
+
+.human, .trackerr, .coverage {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.human:hover, .trackerr:hover, .coverage:hover { border-color: var(--muted); }
+
+.coverage { min-width: 104px; background: var(--panel-2); }
+
+.human.is-active, .trackerr.is-active, .coverage.is-active {
+  font-weight: 700;
+  color: #fff;
+  background: var(--panel-2);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.human.is-active::before,
+.trackerr.is-active::before,
+.coverage.is-active::before {
+  content: "✓ ";
+}
+
+/* Sichtungsgrad in der Videoliste ---------------------------------------
+
+   Bewusst eigenständig neben dem Videostatus: das Häkchen links heißt
+   weiterhin "geeignet", nicht "fertig gesichtet". "geeignet + teilweise
+   gesichtet" ist ein völlig normaler Zustand. */
+
+.item .coverage-tag {
+  grid-column: 2;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+/* "nicht gesichtet" ist eine Feststellung, kein Mangel -- deshalb gedämpft
+   und nicht in einer Warnfarbe. */
+.item .coverage-tag.is-none { color: var(--muted); opacity: 0.75; }
+.item .coverage-tag.is-partial { color: var(--accent); }
+.item .coverage-tag.is-complete { color: var(--ok); font-weight: 600; }
+
+#coverage-filters {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cfilter {
+  flex: 1;
+  padding: 4px 3px;
+  font-size: 11px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cfilter:hover { color: var(--text); }
+
+.cfilter.is-active {
+  color: #fff;
+  background: var(--panel-2);
+  border-color: var(--accent);
+}

@@ -1,6 +1,21 @@
 {
   "version": 1,
   "videos": {
+    "crosslauf/finish-live/2026-09-19_09-08-15-204041.mp4": {
+      "note": "keine Läufer",
+      "status": "ungeeignet",
+      "updated_at": "2026-09-19T23:20:33+02:00"
+    },
+    "crosslauf/finish-live/2026-09-19_09-10-45-438325.mp4": {
+      "note": "keine Läufer",
+      "status": "ungeeignet",
+      "updated_at": "2026-09-19T23:21:12+02:00"
+    },
+    "crosslauf/finish-live/2026-09-19_09-11-58-539844.mp4": {
+      "note": "keine Läufer",
+      "status": "ungeeignet",
+      "updated_at": "2026-09-19T23:22:44+02:00"
+    },
     "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4": {
       "marks": [
         {
@@ -13,6 +28,59 @@
       "status": "geeignet",
       "updated_at": "2026-09-19T23:29:37+02:00"
     },
+    "debug/crosslauf-62s.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:51:43+02:00"
+    },
+    "debug/crosslauf-930s.mp4": {
+      "note": "mehrere Zieleinläufe - ID s ebenfalls stabil - interssant, da Überdeckung und Überholmanöver",
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:51:19+02:00"
+    },
+    "debug/dicht-fps10.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:58:17+02:00"
+    },
+    "debug/dicht-fps2.5.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:58:49+02:00"
+    },
+    "debug/dicht-fpsvoll.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:59:23+02:00"
+    },
+    "debug/ref-fps10.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:49:57+02:00"
+    },
+    "debug/ref-fps2.5.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:49:42+02:00"
+    },
+    "debug/ref-fps5.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:49:24+02:00"
+    },
+    "debug/ref-fpsvoll.mp4": {
+      "note": "ID 3 stabil - BIB 208",
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:49:08+02:00"
+    },
+    "debug/rollski-1200s.mp4": {
+      "note": "nur Zuschauer, keine Sportler - trotzdem interessant, um zu erkennen was Zuschauer sind.",
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:52:26+02:00"
+    },
+    "debug/rollski-127s.mp4": {
+      "note": "BIB 103 - ID 2 Person stabil, sonst hauptsächlich Zuschauer, die letzten 5 Sekunden kommen am Bildrand oben rechts  weitere Sportler dazu. ",
+      "status": "geeignet",
+      "updated_at": "2026-09-20T00:56:52+02:00"
+    },
+    "rollski/finish-live/2026-09-12_16-59-55-445736.mp4": {
+      "note": "vorab test, Abend am  Schreibtisch",
+      "status": "ungeeignet",
+      "updated_at": "2026-09-19T23:27:06+02:00"
+    },
     "rollski/finish-live/2026-09-13_08-38-04-673392.mp4": {
       "marks": [
         {
@@ -24,6 +92,11 @@
       "note": "Ziellinie und Rundendurchlauf",
       "status": "geeignet",
       "updated_at": "2026-09-19T23:34:41+02:00"
+    },
+    "rollski/finish-live/2026-09-13_09-38-05-240658.mp4": {
+      "note": "Wettkampf bereits beendet. nur ein Sportler mit Startnummer erkennbar",
+      "status": "ungeeignet",
+      "updated_at": "2026-09-19T23:30:53+02:00"
     }
   }
 }

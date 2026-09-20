@@ -733,3 +733,1078 @@ Startnummernerkennung und keine Videoanalyse, sondern hilft nur dabei, gutes
 Ausgangsmaterial zu finden.
 
 Einzelheiten: [`review/README.md`](review/README.md)
+
+---
+
+# Personen erkennen und verfolgen
+
+Erste Entwicklungsstufe des Erkennungskerns. Sie beantwortet nur eine Frage:
+
+> Welche Personen sind im Bild, und ist es über mehrere Bilder hinweg dieselbe?
+
+Noch **keine** Startnummernerkennung, keine virtuellen Linien, keine
+Wettkampflogik. Und bewusst noch keine Behauptung, dass eine erkannte Person ein
+Sportler ist — die Klasse heißt deshalb `person` und nicht `athlete`.
+
+## Verarbeitungskette
+
+```text
+Videodatei
+    ↓
+Videodecoder            ffmpeg als eigener Prozess, RGB über eine Pipe
+    ↓
+Person Detector         RT-DETRv2, nur COCO-Klasse 'person'
+    ↓
+Detections              Box + Confidence
+    ↓
+ByteTrack               Zuordnung über zwei Stufen
+    ↓
+Tracks                  Box + Confidence + stabile Track-Kennung
+    ↓
+Debug-Ausgabe           JSON Lines und optional ein annotiertes Video
+```
+
+Die Module folgen dieser Kette:
+
+| Datei | Aufgabe |
+|---|---|
+| `racevision/video.py` | Dekodieren und Kodieren über `ffmpeg` |
+| `racevision/detection.py` | RT-DETRv2 als reiner Personendetektor |
+| `racevision/tracking/` | ByteTrack samt Kalman-Filter, Zuordnung und Track-Lebenszyklus |
+| `racevision/pipeline.py` | verbindet Detektor und Tracker |
+| `racevision/observation.py` | die Beobachtung als Ausgabeeinheit |
+| `racevision/draw.py` | Debugdarstellung |
+| `racevision/cli.py` | Kommandozeile |
+
+`pipeline.py` kennt weder Dateiformate noch die Debugdarstellung: es bekommt
+Bilder herein und gibt Beobachtungen heraus. Eine spätere andere Bildquelle
+müsste nur denselben Iterator liefern. RTSP ist hier bewusst **nicht**
+implementiert.
+
+## Einrichten
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Der CPU-Build von `torch` ist Absicht: der Standard-Build zieht über 2 GB
+CUDA-Bibliotheken nach, die ohne GPU nichts tun.
+
+Zusätzlich wird `ffmpeg` als Programm gebraucht (`apt install ffmpeg`).
+
+Die Modellgewichte lädt `transformers` beim ersten Lauf selbst herunter
+(rund 80 MB nach `~/.cache/huggingface`).
+
+Lizenzen und Herkunft aller Komponenten: [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+## Aufruf
+
+```bash
+.venv/bin/python -m racevision \
+  --input crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \
+  --output debug/crosslauf-tracked.mp4
+```
+
+Meist will man nur einen Ausschnitt:
+
+```bash
+.venv/bin/python -m racevision \
+  --input crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \
+  --output debug/crosslauf-62s.mp4 \
+  --start 50 --duration 30
+```
+
+Ohne `--output` entsteht kein Video, nur die Beobachtungen. Die
+Beobachtungsdatei liegt standardmäßig neben dem Video unter demselben Namen mit
+der Endung `.jsonl`.
+
+`--help` zeigt alle Schalter. Die wichtigsten:
+
+| Schalter | Bedeutung | Standard |
+|---|---|---|
+| `--input` | Eingabevideo | — |
+| `--output` | annotiertes Debugvideo | keins |
+| `--observations` | Beobachtungen als JSON Lines | neben `--output` |
+| `--summaries` | Track-Zusammenfassungen als JSON Lines | neben `--output` |
+| `--start`, `--duration` | Ausschnitt in Sekunden | ganzes Video |
+| `--detection-fps` | Auswertefrequenz in Hertz (`0` = jedes Bild) | `10` |
+| `--confidence` | unterste Detection-Confidence | `0.25` |
+| `--model` | RT-DETRv2-Modell | `PekingU/rtdetr_v2_r18vd` |
+| `--track-thresh` | ab hier gilt eine Erkennung als sicher | `0.5` |
+| `--new-track-thresh` | ab hier entsteht ein neuer Track | `0.6` |
+| `--match-thresh` | maximale Zuordnungskosten `1 - IoU` | `0.8` |
+| `--track-buffer-seconds` | **Sekunden**, die ein verlorener Track überlebt | `1.5` |
+| `--min-box-area` | kleinere Boxen werden nicht ausgegeben | `0` |
+| `--confirm-detections` | Zuordnungen, bevor ein Track bestätigt wird | `3` |
+| `--confirm-continuity` | Treffer je Gelegenheit | `0.6` |
+| `--confirm-duration` / `--confirm-confidence` | Weg 1 der Bestätigung | `0.8` s / `0.50` |
+| `--confirm-strong-detections` / `--confirm-strong-confidence` | Weg 2 der Bestätigung | `3` / `0.85` |
+| `--roles` | `none`, `motion` oder `visual` | `motion` |
+| `--crops-per-track` | Ausschnitte je Track für das Bildmodell | `4` |
+| `--no-dedup` | doppelte Boxen nicht zusammenfassen | aus |
+| `--dedup-log` | Protokoll der Duplikatentscheidungen | keins |
+| `--batch-size` | Bilder je Modellaufruf | `1` |
+| `--device` | `cpu` oder `cuda` | `cpu` |
+
+Zwei Schalter haben sich in der zweiten Stufe geändert: `--fps` heißt jetzt
+`--detection-fps` (der alte Name funktioniert weiter) und meint nicht mehr, mit
+welcher Bildrate das Video umgerechnet wird, sondern wie oft ausgewertet wird.
+`--track-buffer` zählte Bilder und heißt jetzt `--track-buffer-seconds`.
+Warum, steht weiter unten unter [Zeit statt Bilder](#zeit-statt-bilder).
+
+## Ausgabe
+
+Eine Zeile je Beobachtung, mitlaufend geschrieben, keine Datenbank:
+
+```json
+{"timestamp": 62.67, "track_id": 17, "class": "person", "confidence": 0.94, "bbox": [812.4, 254.3, 867.4, 455.8], "frame": 431}
+```
+
+`timestamp` ist die Position in der Quelldatei, `bbox` sind Pixel als
+`[x1, y1, x2, y2]`.
+
+Damit lässt sich die Ausgabe direkt weiterverarbeiten:
+
+```bash
+# wie viele Bilder hat Track 17?
+grep '"track_id": 17,' debug/crosslauf-62s.jsonl | wc -l
+
+# alle Tracks nach Anzahl Beobachtungen
+jq -r .track_id debug/crosslauf-62s.jsonl | sort -n | uniq -c | sort -rn | head
+```
+
+## Debugvideo ansehen
+
+Die Debugvideos landen in `debug/`. Dieses Verzeichnis liegt unterhalb der
+Repository-Wurzel und wird deshalb vom vorhandenen Sichtungswerkzeug
+automatisch gefunden:
+
+```bash
+python3 review/server.py
+```
+
+Im Browser erscheint neben `crosslauf` und `rollski` eine Gruppe `debug`. Die
+Debugvideos lassen sich dort mit denselben Mitteln durchsehen wie das
+Testmaterial — Zeitlupe, `4×`, Zeitmarken mit `M`. Das Werkzeug selbst wurde
+dafür nicht verändert.
+
+`debug/` und `*.jsonl` stehen in `.gitignore`: die Artefakte entstehen bei jedem
+Lauf neu und gehören nicht ins Repository.
+
+Eingezeichnet werden ausschließlich Box, Track-Kennung, Klasse und
+Erkennungswahrscheinlichkeit:
+
+```text
+ID 17 · person · 94 %
+```
+
+Keine Startnummern, keine Namen, keine Wettkampf- oder Ergebnisdaten. Jede
+Track-Kennung bekommt eine eigene Farbe, damit ein ID-Wechsel sofort auffällt.
+
+## Tests
+
+```bash
+.venv/bin/python -m unittest discover -t . -s racevision -p 'test_*.py'
+```
+
+`-t .` ist nötig, damit die Testmodule als Teil des Pakets geladen werden;
+ohne das scheitern die paketinternen Importe.
+
+oder einzeln:
+
+```bash
+.venv/bin/python -m racevision.test_tracking   # Grundlagen aus M1
+.venv/bin/python -m racevision.test_m2         # Zeitbasis, Duplikate, Rollen
+.venv/bin/python -m racevision.test_m21        # Track Lifecycle
+```
+
+Die Tests kommen ohne die realen Videos und ohne ein Modell aus. Geprüft wird
+die Logik, die in diesem Repository selbst geschrieben ist — insbesondere die
+Fälle, auf die es ankommt: Annäherung an die Kamera, kurze Verdeckung,
+einbrechende Confidence, Kreuzung zweier Personen, ungleiche Zeitabstände,
+Teilkörperboxen, die Frage, wann `unknown` herauskommen muss, und wann eine
+Spur zur bestätigten Beobachtung wird.
+
+## Was die Baseline leistet
+
+Gemessen am 2026-09-20 auf einem AMD Ryzen 7 2700, 4 Kerne, **ohne GPU**.
+Quellmaterial 1280×720, Modelleingang 640×640.
+
+### Durchsatz
+
+| | |
+|---|---|
+| Originalauflösung | 1280×720 |
+| Modelleingang | 640×640 (verzerrend skaliert, kein Letterbox) |
+| Processing-FPS | **1,8** |
+| Echtzeitfaktor | 0,06–0,08× |
+
+Die Verarbeitungszeit verteilt sich fast vollständig auf die Inferenz:
+
+| Stufe | ms/Bild | Anteil |
+|---|---|---|
+| Videodecoding (Wartezeit am Rohr) | 2,7 | 0,5 % |
+| Preprocessing/Resize | 9,8 | 1,7 % |
+| **RT-DETR-Inferenz** | **546,1** | **96,2 %** |
+| Detection-Postprocessing | 0,4 | 0,1 % |
+| ByteTrack | 1,0 | 0,2 % |
+| Debug-Overlay | 5,1 | 0,9 % |
+| Video-Encoding (Schreiben) | 2,2 | 0,4 % |
+
+Zum Einordnen: reines Dekodieren von 12 s Video dauert 0,56 s — rund 500 fps.
+Die Bildbeschaffung ist also kein Engpass und wird auch keiner. Jede
+Beschleunigung muss an der Inferenz ansetzen.
+
+### Trackstabilität
+
+Das entscheidende Kriterium dieser Stufe ist nicht die Zahl erkannter Personen,
+sondern ob ein Sportler während der Annäherung **eine** Kennung behält.
+
+| Ausschnitt | Bilder | Tracks | Ergebnis |
+|---|---|---|---|
+| Crosslauf 50–80 s | 694 | 11 | Sportler von 43 px auf 442 px, 285 Bilder, lückenlos eine Kennung |
+| Crosslauf 918–948 s | 694 | 48 | fünf vollständige Annäherungen, u. a. 37 → 658 px über 302 Bilder lückenlos |
+| Rollski 115–145 s | 899 | 58 | Sportler bis 722 px, 404 Bilder, durchgehend eine Kennung |
+| Rollski 1195–1225 s | 899 | 45 | fast nur stehende Zuschauer, entsprechend stabil |
+
+Die starke Größenänderung bei der Annäherung — der eigentlich kritische Fall bei
+frontaler Kameraposition — ist damit **kein Problem**. Das
+Kalman-Bewegungsmodell skaliert seine Unsicherheit mit der Boxhöhe, sodass eine
+kameranahe Person große Bildsprünge machen darf.
+
+### Bekannte Schwächen
+
+1. **Doppelte Tracks auf einer Person.** Liefert der Detektor gleichzeitig eine
+   Ganzkörper- und eine Teilkörperbox, entstehen zwei Kennungen für dieselbe
+   Person. Im Crosslauf-Ausschnitt betrifft das einen stehenden Kampfrichter
+   über rund sieben Sekunden. Die vorhandene Duplikatauflösung greift erst ab
+   85 % Überlappung und sieht diesen Fall nicht.
+2. **Kurzlebige Geisterspuren.** Einzelne Tracks leben nur ein bis vier Bilder,
+   meist an teilverdeckten Personen im Hintergrund. In der dichten Szene sind
+   das 6 von 48 Tracks.
+3. **Keine Wiedererkennung nach langem Verlust.** Verschwindet eine Person
+   länger als `--track-buffer` Bilder, bekommt sie beim Wiederauftauchen eine
+   neue Kennung. Das ist so gewollt — eine Wiedererkennung gehört nicht in diese
+   Stufe.
+4. **Zuschauer sind Personen.** Das Modell erkennt jede Person, auch sitzende
+   Zuschauer und Kampfrichter. Das ist korrekt und beabsichtigt: race-vision
+   behauptet in dieser Stufe nicht, dass eine erkannte Person ein Sportler ist.
+5. **Überlappende Beschriftungen.** Stehen mehrere Personen dicht beieinander,
+   überdecken sich die Schilder im Debugbild. Reines Darstellungsproblem.
+
+### Wie weit lässt sich die Analysefrequenz senken?
+
+Gemessen auf zwei kurzen Referenzausschnitten mit unveränderten Schwellenwerten.
+Maßstab ist, ob eine Annäherung weiterhin als ein lückenloser Track geführt wird.
+
+| Analysefrequenz | einfache Szene (56–68 s) | dichte Szene (930–942 s) |
+|---|---|---|
+| voll (23,15 fps) | 1 Annäherung, lückenlos | 3 saubere Annäherungen + 1 Fragment |
+| 10 fps | 1 Annäherung, lückenlos | 3 saubere Annäherungen + 1 Fragment |
+| 5 fps | 1 Annäherung, lückenlos | 3 saubere, 1 Track auf 2 von 17 Bildern zerfallen |
+| 2,5 fps | 1 Annäherung, lückenlos | nur noch 3 Nah-Tracks, einer davon zeitlich über zwei Sportler gezogen |
+
+**10 fps ist die kleinste unbedenkliche Analysefrequenz.** Bei 5 fps hält die
+Annäherung noch, einzelne Tracks zerfallen aber. Bei 2,5 fps verschmilzt die
+dichte Szene zwei Sportler zu einer Kennung — das ist schlimmer als ein
+Abbruch, weil eine falsche Zuordnung später eine falsche Startnummer erbt.
+
+Zu beachten: `--track-buffer` zählt **Bilder**, nicht Sekunden. Bei 2,5 fps
+überlebt ein verlorener Track dadurch 12 s statt 1,3 s, was das Verschmelzen
+begünstigt. Der Schwellenwert müsste bei abweichender Analysefrequenz
+mitgeführt werden.
+
+> Genau das ist in der zweiten Stufe behoben: der Schwellenwert zählt jetzt
+> Sekunden. Siehe [Zeit statt Bilder](#zeit-statt-bilder).
+
+### Modelleingang
+
+| Eingang | Processing-FPS | Ergebnis |
+|---|---|---|
+| 480×480 | 2,90 | Annäherung weiterhin lückenlos, Sportler wird 1,6 s später erfasst |
+| 640×640 | 1,85 | Referenz |
+| 800×800 | 1,23 | mehr entfernte Personen, dafür eine zusätzliche Doppelspur |
+
+480×480 kostet Reichweite in der Ferne, nicht Stabilität im Nahbereich. Da die
+Startnummernerkennung später ohnehin erst im Nahbereich stattfindet, ist das
+eine ernsthafte Option — aber eine Entscheidung für später, nicht für jetzt.
+
+---
+
+# Zweite Stufe: Zeit, Duplikate, Rollen
+
+Die erste Stufe hat gezeigt, dass Personendetektion und Tracking auf diesem
+Material tragen. Sie hat aber auch drei Dinge offengelegt, die vor allem
+weiteren im Weg stehen:
+
+1. Der Tracker rechnete in **Bildern**. Damit hing sein Verhalten unbemerkt an
+   der Analysefrequenz — und die Quelle ist gar nicht gleichmäßig getaktet.
+2. Derselbe Mensch bekam gelegentlich **zwei Kennungen**, weil der Detektor
+   gleichzeitig eine Ganzkörper- und eine Oberkörperbox lieferte.
+3. Jede Person war `person`. Ob es ein Sportler, ein Kampfrichter oder ein
+   Zuschauer war, stand nirgends — und wurde für jede weitere Stufe gebraucht.
+
+Die zweite Stufe beantwortet diese drei Punkte. Detektor und Tracker bleiben
+unverändert: RT-DETRv2 und ByteTrack, kein neues Erkennungsverfahren.
+
+## Zeit statt Bilder
+
+Die vorhandene Aufnahme ist **nicht** gleichmäßig getaktet. `ffprobe` meldet für
+den Crosslauf-Mitschnitt im Mittel 23,15 fps — was nirgends in der Datei
+tatsächlich vorkommt:
+
+```text
+  60 s   15,00 fps     Bildabstand 66,7 ms
+ 100 s   27,97 fps     Bildabstand 33,3 bis 166,6 ms
+ 200 s   15,00 fps
+ 600 s   15,13 fps     Bildabstand 41,7 bis 275,4 ms
+ 700 s   30,01 fps
+1200 s   30,01 fps
+```
+
+Der Mitschnitt wechselt zwischen 15 und 30 fps und hat Lücken von über einer
+Viertelsekunde. Der Rollski-Mitschnitt läuft dagegen konstant mit 30,01 fps.
+Beide Quellen, dasselbe Programm — und künftig kommen Netzwerkstreams dazu, die
+noch weniger Zusagen machen.
+
+In M1 war das versteckt: `ffmpeg` rechnete die Quelle mit dem Filter `fps` auf
+eine konstante Bildrate um. Der Zeitstempel eines Bildes war dann
+`start + index / fps`. Das war **ungefähr** richtig, hatte aber zwei Folgen:
+
+* 30 s Crosslauf enthalten real 571 Bilder; M1 hat 694 verarbeitet. Rund 18 %
+  der Inferenzzeit ging für **verdoppelte Bilder** drauf.
+* Der Tracker sah gleichmäßige Abstände, wo keine waren.
+
+Seit M2 gilt:
+
+| | M1 | M2 |
+|---|---|---|
+| Zeitstempel | `start + index / fps` | echter PTS aus dem Video |
+| Bildauswahl | `-vf fps=…`, konstante Bildrate | Auswahl über die Uhr, echte Bilder |
+| Track-Lebensdauer | `--track-buffer` in Bildern | `--track-buffer-seconds` in Sekunden |
+| Kalman-Schritt | fest `dt = 1` Bild | tatsächliches `dt` in Sekunden |
+| Geschwindigkeit im Zustand | Pixel je Bild | Pixel je Sekunde |
+| Track-Merkmale | `frame_number`, `frames_since_seen` | `first_seen`, `last_seen`, `duration`, `time_since_last_detection` |
+
+Die echten Zeitstempel kommen über den `showinfo`-Filter von `ffmpeg`
+zusammen mit den Rohbildern aus demselben Prozess — kein zweiter
+Dekodierdurchlauf, keine Annahme über den Takt. Mit `-copyts` sind es direkt die
+Zeitstempel der Quelle.
+
+### Detection Cadence ist nicht die Quellbildrate
+
+Das sind zwei verschiedene Dinge, und sie werden jetzt auch getrennt benannt:
+
+```text
+Quelle           15 … 30 fps, schwankend
+   ↓             dekodiert vollständig (rund 500 Bilder/s, kostet nichts)
+Cadence          10 Hz gewünscht
+   ↓             Auswahl über den echten Zeitstempel
+Auswertung       tatsächliche Abstände 67 … 134 ms
+```
+
+`--detection-fps 10` heißt: *werte etwa alle 100 ms ein Bild aus*. Welche Bilder
+das sind, entscheidet die Uhr. Liegt das nächste Quellbild erst 134 ms später,
+dann eben 134 ms — und der Tracker erfährt das, statt es zu raten. Nach einer
+Lücke wird nichts nachgeholt; die verlorene Zeit ist verloren.
+
+`10` ist ein vorläufiger, konservativer Vorgabewert aus der M1-Messung. Es ist
+**keine** Systemannahme: `--detection-fps 0` wertet jedes dekodierte Bild aus,
+jeder andere Wert ist ebenso zulässig. Die Architektur trifft hier keine
+Entscheidung, die später schwer zurückzunehmen wäre.
+
+### Kalman mit echtem `dt`
+
+Das Bewegungsmodell aus SORT/ByteTrack hat `dt = 1` fest in der
+Übergangsmatrix. Jetzt ist `dt` ein Argument in Sekunden:
+
+* die Übergangsmatrix wird je Schritt gebaut,
+* das Prozessrauschen wächst mit dem tatsächlichen Abstand,
+* die Geschwindigkeiten im Zustand sind Pixel je Sekunde.
+
+Damit die Schwellenwerte aus M1 weiter passen, sind die Rauschgewichte
+unverändert die von ByteTrack; sie gelten dort je Bild bei rund 30 fps und
+werden über `REFERENCE_FPS` auf Sekunden umgerechnet. Große Schritte werden bei
+`MAX_STEP_SECONDS = 2` gekappt — nach zwei Sekunden ohne Beobachtung ist die
+Vorhersage ohnehin wertlos, und ein unbegrenztes `dt` würde nur die Kovarianz
+aufblähen.
+
+Eine Folge ist wichtig: ein Track, der zum Zeitpunkt *t* länger als
+`track_buffer_seconds` ungesehen ist, wird **vor** der Zuordnung aufgegeben,
+nicht danach. Bei einem bildzählenden Tracker kam die Prüfung zwangsläufig jedes
+Bild dran; bei echten Zeitstempeln kann zwischen zwei Aktualisierungen beliebig
+viel Zeit liegen, und dann darf eine drei Sekunden alte Spur keine neue Box mehr
+einsammeln.
+
+## Doppelte Boxen auf einer Person
+
+RT-DETR liefert für eine Person regelmäßig zwei Boxen: die ganze Person und
+zusätzlich Kopf und Oberkörper. Beide sind `person`, beide sind plausibel, und
+ByteTrack macht daraus folgerichtig zwei Tracks.
+
+Eine IoU-Schwelle allein hilft nicht. Eine Oberkörperbox liegt vollständig in
+der Ganzkörperbox, hat aber nur rund die halbe Fläche — die IoU liegt bei etwa
+0,5. Aus dem realen Material:
+
+```text
+behalten  [816, 254, 868, 458]  conf 0.70
+weg       [817, 254, 867, 372]  conf 0.39
+          IoU 0.58   enthalten 1.00   Fläche 0.56   Breite 0.97
+```
+
+Entscheidend ist nicht die Überlappung, sondern die **Enthaltung**: welcher
+Anteil der kleineren Box in der größeren liegt.
+
+Enthaltung allein reicht aber ebenfalls nicht. Bei frontaler Kamera steht
+regelmäßig eine ferne Person vollständig *innerhalb* der Box einer nahen —
+Enthaltung 1,0 und trotzdem zwei Menschen. Deshalb kommen zwei
+Größenbedingungen dazu:
+
+| Kriterium | Vorgabe | Warum |
+|---|---|---|
+| gleiche Klasse `person` | — | alles andere gibt es hier nicht |
+| IoU | ≥ 0,80 → deckungsgleich | zwei Boxen auf derselben Stelle |
+| Enthaltung (IoS) | ≥ 0,85 | die kleinere liegt in der größeren |
+| Flächenverhältnis | ≥ 0,25 | eine ferne Person ist viel kleiner |
+| **Breitenverhältnis** | ≥ 0,70 | eine Oberkörperbox ist so breit wie die ganze Person, eine zweite Person darin ist schmal |
+| Mittenversatz | ≤ 0,25 Breiten | seitlich versetzte Boxen sind zwei Menschen |
+| Confidence | Vorsprung 0,10 | nur bei deckungsgleichen Boxen; sonst gewinnt die größere |
+
+Das Breitenverhältnis ist das eigentliche Unterscheidungsmerkmal. Behalten wird
+grundsätzlich die **größere** Box: die Ganzkörperbox ist das, was Tracker und
+Bewegungsmerkmale brauchen.
+
+Alle Schwellen sind über die Kommandozeile einstellbar, und `--dedup-log`
+schreibt jede einzelne Entscheidung mit allen Zahlen mit. Die Richtung ist
+bewusst konservativ: **ein übrig gebliebener Doppeltrack ist ein sichtbarer
+Schönheitsfehler, zwei zusammengezogene Sportler ein stiller Datenfehler.**
+
+## Die Track-Zusammenfassung
+
+Zu jedem abgeschlossenen Track entsteht eine Zeile in `*.tracks.jsonl`. Ein
+Track wird abgeschlossen, sobald der Tracker ihn aufgibt — erst dann steht sein
+Lebenslauf fest.
+
+```json
+{"track_id": 5, "class": "person", "first_seen": 56.17, "last_seen": 68.5,
+ "duration": 12.33, "number_of_detections": 213,
+ "bbox_start": [612.1, 289.4, 629.0, 332.5], "bbox_end": […],
+ "min_bbox_size": [16.9, 43.1], "max_bbox_size": [113.0, 264.0],
+ "distance_travelled_in_image": 1204.6, "average_motion": 97.7, "max_motion": 402.1,
+ "motion": {"path_body_heights": 7.44, "average_speed_bh": 0.6,
+            "height_growth": 18.3, "straightness": 0.91, "leaves_frame": true, …},
+ "role": "athlete", "role_score": 0.83,
+ "role_candidates": {"athlete": 0.83, "official": 0.09, "spectator": 0.09, "unknown": 0.0}}
+```
+
+Jedes Bewegungsmaß gibt es zweimal: in **Pixeln**, weil das die unmittelbare
+Beobachtung ist, und in **Körperhöhen**, weil nur das über die Bildtiefe
+vergleichbar ist. Eine Person, die 40 px hoch am Horizont steht, legt bei
+gleicher realer Geschwindigkeit viel weniger Pixel zurück als dieselbe Person
+400 px hoch vor der Kamera.
+
+## Sportler oder Umstehender?
+
+Das ist das neue fachliche Experiment. Wichtig vorweg:
+
+> Die Rolle ist eine **zusätzliche Beobachtung**, keine Auswahl. Die Klasse
+> eines Tracks bleibt `person`. Niemand wird aus dem Tracking entfernt, weil er
+> als Zuschauer eingeschätzt wurde.
+
+Entschieden wird nie aus einem Einzelbild, sondern aus dem ganzen Track.
+
+### Was die Bewegung verrät
+
+Zehn Merkmale, jedes einzeln nachvollziehbar, jedes als weiche Schwelle
+zwischen 0 und 1:
+
+| Merkmal | spricht für | Gewicht |
+|---|---|---|
+| bewegt sich zügig (Körperhöhen/s) | Sportler | 1,0 |
+| überwiegend in Bewegung | Sportler | 0,6 |
+| geradlinige Bahn | Sportler | 0,6 |
+| kommt auf die Kamera zu (Boxhöhe wächst) | Sportler | 1,0 |
+| durchquert das Bild und verlässt es | Sportler | 0,8 |
+| kurze Spitzengeschwindigkeit | Sportler | 0,4 |
+| bleibt nahezu stehen | Umstehender | 1,0 |
+| Größe bleibt gleich | Umstehender | 0,5 |
+| lange im Bild | Umstehender | 0,8 |
+| bleibt an derselben Stelle | Umstehender | 0,7 |
+
+Keine harte Regel. Es gibt ausdrücklich **keine** Zeile „steht still, also
+Kampfrichter“ — Sportler bleiben nach dem Ziel ebenfalls stehen, und ein langer
+stehender Track wird deshalb nur zum *Umstehenden*, nicht zum Kampfrichter.
+
+Denn weiter kommt Bewegung nicht: **ein Kampfrichter und ein Zuschauer stehen
+beide.** Die Bewegung trennt Sportler von Umstehenden, mehr nicht. Die Masse
+„Umstehender“ verteilt sich zunächst zu gleichen Teilen auf `official` und
+`spectator` — und bleibt damit ohne weitere Evidenz bei `unknown` hängen. Das
+ist keine Schwäche der Umsetzung, sondern die ehrliche Grenze des Merkmals.
+
+### Was das Bild verrät
+
+Erst hier lassen sich Kampfrichter und Zuschauer trennen, denn das ist eine
+Frage der Kleidung und der Umgebung, nicht der Bewegung.
+
+Verwendet wird **SigLIP 2** (`google/siglip2-base-patch16-224`, Apache-2.0 für
+Code und Gewichte, Einzelheiten in [`THIRD_PARTY.md`](THIRD_PARTY.md)) als
+Zero-Shot-Klassifikator. Kein eigenes Training, kein Fine-Tuning.
+
+Nicht jedes Bild wird klassifiziert. Ein Track mit 300 Beobachtungen zeigt
+300-mal fast dasselbe; drei bis fünf gute, zeitlich verteilte Ausschnitte tragen
+praktisch die ganze Information. Die Auswahl:
+
+* Boxhöhe ≥ 70 px — kleinere Ausschnitte sind Matsch,
+* höchstens 10 % der Box außerhalb des Bildes,
+* mindestens 0,6 s Abstand zwischen zwei Kandidaten,
+* Bewertung aus Größe und Schärfe (Varianz des Laplace-Operators),
+* am Ende je ein Zeitabschnitt des Tracks, damit die Ausschnitte garantiert
+  aus verschiedenen Momenten stammen,
+* quadratisch mit echtem Bildinhalt seitlich statt grauer Balken.
+
+Die tatsächlich verwendeten Prompts, fünf je Rolle:
+
+```text
+athlete    a photo of an athlete competing in a race
+           a runner racing in a cross country competition
+           a competitor wearing a race bib number
+           an athlete in sportswear racing on roller skis
+           a person running fast in a sports competition
+
+official   a race official
+           a volunteer helping at a race
+           an organiser working at a sports event
+           a timekeeper at a table with a laptop
+
+spectator  a photo of a spectator watching a race
+           a person in everyday clothes watching from the sideline
+           a bystander standing in the crowd at a sports event
+           a person watching a race and taking a photo with a phone
+           a person standing and watching, not taking part
+```
+
+Je Ausschnitt zählt der beste Prompt einer Rolle, danach wird über die
+Ausschnitte gemittelt.
+
+Die `official`-Prompts haben zwei Umwege gebraucht, und beide sind lehrreich
+genug, um sie festzuhalten. Geprüft wurde an einem von Hand nachgesehenen Satz
+von 21 Ausschnitten aus beiden Videos — eine Handprüfung, kein Benchmark.
+
+**Erster Umweg: Kleidung, die hier niemand trägt.** Die erste Fassung
+beschrieb Kampfrichter über *Warnweste*, *Schiedsrichter* und *Dienstjacke*.
+`official` gewann damit auf 240 s Crosslauf **kein einziges Mal** — die Helfer
+stehen in Alltagskleidung an der Strecke, und echte Kampfrichter kamen als
+`spectator` heraus.
+
+**Zweiter Umweg: ein Ort statt einer Rolle.** Die nächste Fassung beschrieb die
+Tätigkeit und traf die Kampfrichter — enthielt aber
+`a person working at the finish line of a race`. Das beschreibt einen *Ort*, den
+Sportler genauso einnehmen. In der dichten Szene hat dieser eine Prompt fünf
+Sportler-Tracks nach `unknown` oder `official` gezogen; der Athlete-Score eines
+klar erkennbaren Läufers fiel von 0,90 auf 0,55.
+
+| Prompt-Fassung | richtig | Fehler | Sportler-Score, klarer Läufer |
+|---|---|---|---|
+| Warnweste, Schiedsrichter | 15 / 21 | 2 Kampfrichter → `spectator`, 3 Zuschauer → `official` | 0,75 |
+| Tätigkeit, mit „finish line“ | 20 / 21 | 1 Sportler am Ziel → `official` | 0,55 |
+| **Tätigkeit, ohne Ort (jetzt)** | **19 / 21** | 1 Kampfrichter → `spectator`, 1 Sportler → `spectator` | **0,90** |
+
+Die jetzige Fassung liegt auf dem Crop-Satz einen Treffer hinter der mittleren,
+trennt Sportler aber sehr viel sauberer — und das zählt im Gesamtergebnis mehr,
+weil die Bewegungsevidenz genau dort die zweite Stimme hat.
+
+Die Regel, die daraus folgt: **ein Prompt soll die Rolle beschreiben, nicht den
+Ort.** Wo jemand steht, steht ohnehin schon in den Bewegungsmerkmalen.
+
+SigLIP bewertet jedes Bild-Text-Paar einzeln mit einer Sigmoid-Funktion, nicht
+als Softmax über alle Texte. Der rohe Wert ist deshalb absolut lesbar — und
+genau das wird gebraucht: auf einem verwischten oder unbrauchbaren Ausschnitt
+liegen **alle** Werte nahe null, die anschließende Normierung würde daraus aber
+trotzdem eine klare Verteilung machen. Deshalb zählt eine Bildaussage nur, wenn
+drei Dinge zusammenkommen: das Modell erkennt überhaupt etwas wieder, eine Rolle
+liegt vorn, und es gibt mehr als einen Ausschnitt.
+
+### Zusammenführen
+
+```text
+Bewegung ──► athlete / bystander        ──┐
+                                          ├─► multiplikativ, dann normiert
+Bild     ──► athlete / official / spectator┘
+                        ↓
+            mit der Verlässlichkeit des Tracks skaliert
+                        ↓
+            was übrig bleibt, ist unknown
+```
+
+Drei Vorkehrungen halten das ehrlich:
+
+* **Keine Null.** Beide Verteilungen werden leicht geglättet. Ohne das könnte
+  eine Quelle eine Rolle endgültig ausschließen — beim multiplikativen
+  Zusammenführen ist eine Null nicht mehr zu heilen. Keine der beiden Quellen
+  ist gut genug, um sich das zu erlauben.
+* **Widerspruch schwächt.** Sagt die Bewegung „Sportler“ und das Bild
+  „Zuschauer“, wird das Ergebnis *unsicherer*, nicht sicherer. Gemessen wird der
+  Bhattacharyya-Koeffizient beider Verteilungen, gewichtet mit der Belastbarkeit
+  der Bildaussage — eine unentschiedene Bildverteilung ist kein Widerspruch,
+  sondern schlicht keine Information.
+* **Vorsprung doppelt.** Die beste Rolle muss die zweitbeste **und** `unknown`
+  um einen Mindestabstand schlagen. Wer seine beste Vermutung nur knapp über das
+  Eingeständnis der Unsicherheit hebt, hat keine Vermutung, sondern Unsicherheit.
+
+Es heißt bewusst **Score** und nicht Wahrscheinlichkeit: das Verfahren ist nicht
+kalibriert, und so zu tun wäre unredlich.
+
+### `unknown` ist ein Ergebnis
+
+Eine falsche sichere Einschätzung ist schlechter als ein ehrliches „weiß
+nicht“. `unknown` kommt heraus, wenn
+
+* der Track zu kurz ist oder zu wenige Beobachtungen hat,
+* die Bewegungsmerkmale sich gegenseitig aufheben,
+* Bewegung und Bild sich widersprechen,
+* oder — der häufigste Fall ohne Bildmodell — eine Person erkennbar
+  *herumsteht*, sich aber nicht entscheiden lässt, ob als Kampfrichter oder als
+  Zuschauer.
+
+## Debugvideo
+
+Im Debugvideo steht die Rolle unter der Kennung:
+
+```text
+ID 17            ID 8             ID 14
+person 96 %      person 98 %      person 94 %
+athlete 82 %     official 71 %    unknown
+```
+
+Die Klasse bleibt `person`; die Rolle setzt sich als zweite Zeile davon ab.
+`unknown` wird ohne Zahl geschrieben — eine Prozentzahl an einem „weiß nicht“
+wäre nur Schein. Weiterhin keine Startnummern, keine Namen, keine Wettkampf-
+oder Ergebnisdaten.
+
+Der Lauf hat dafür **zwei Durchgänge**: im ersten wird erkannt, verfolgt und
+bewertet, im zweiten gezeichnet. Das ist Absicht — die Rolle eines Tracks steht
+erst fest, wenn er zu Ende ist. Im zweiten Durchgang trägt deshalb jedes Bild
+die endgültige Einschätzung statt einer, die sich mitten im Video noch ändert.
+Dekodieren kostet rund ein halbes Prozent der Laufzeit; der zweite Durchgang
+fällt nicht ins Gewicht.
+
+Die Videos landen wie bisher in `debug/` und erscheinen im vorhandenen
+Sichtungswerkzeug (`python3 review/server.py`) automatisch in der Gruppe
+`debug`. Am Review-Werkzeug wurde nichts geändert.
+
+## Was M2 auf langem Material leistet
+
+Gemessen am 2026-09-20 auf derselben Maschine wie M1 (AMD Ryzen 7 2700), jetzt
+mit **8 nutzbaren Kernen** statt vier, weiterhin **ohne GPU**. Quellmaterial
+1280×720, Modelleingang 640×640, Detection Cadence 10 Hz, vier Crops je Track.
+
+### Die Testszenen
+
+Bewusst nach *Szenentyp* ausgewählt, nicht nach Personendichte. Die dichteste
+Stelle im Rollski-Material sind 19 Zuschauer — als Sportlerreferenz taugt das
+nicht.
+
+| Szene | Quelle | Abschnitt | Charakter |
+|---|---|---|---|
+| **A** | Crosslauf | 50–290 s | klarer Wettkampf, einzelne Zieleinläufe, wenige Umstehende |
+| **D** | Crosslauf | 900–1140 s | dicht: mehrere Zieleinläufe, Überholen, Verdeckung |
+| **B** | Rollski | 110–350 s | Mischszene: Sportler, Rundendurchläufe, viel Publikum |
+| **C** | Rollski | 1150–1390 s | überwiegend Publikum und Helfer, dazwischen ein Pulk |
+
+Jeweils **vier Minuten**, also rund 2 300–2 400 ausgewertete Bilder je Szene.
+
+### Durchsatz
+
+| Szene | Bilder | Gesamt | Detektion | Rollenmodell | Zeichnen | Bilder/s | Echtzeit |
+|---|---|---|---|---|---|---|---|
+| A | 2 316 | 837 s | 795 s (343 ms) | 28 s | 31 s | 2,77 | 0,29× |
+| D | 2 340 | 861 s | 803 s (343 ms) | 40 s | 36 s | 2,72 | 0,28× |
+| B | 2 400 | 920 s | 835 s (348 ms) | 60 s | 56 s | 2,61 | 0,26× |
+| C | 2 400 | 946 s | 848 s (353 ms) | 67 s | 69 s | 2,54 | 0,25× |
+
+Die acht Kerne haben die Inferenz von 546 ms auf rund 345 ms je Bild gebracht —
+sie bleibt mit **93–95 % der Laufzeit** der alles beherrschende Posten.
+
+Die neuen Stufen kosten fast nichts:
+
+| Stufe | Anteil an der Laufzeit |
+|---|---|
+| Duplikatprüfung | 0,1–0,6 % |
+| Tracking | 0,3–0,7 % |
+| Crop-Auswahl | 0,2–0,5 % |
+| **Rollenmodell (SigLIP 2)** | **3,3–7,1 %** |
+| Debugvideo (zweiter Durchgang) | 3,7–7,3 % |
+
+Die Rollenklassifikation ist mit 1 292 klassifizierten Ausschnitten über alle
+vier Szenen also **billig** — weil eben nicht jedes Bild klassifiziert wird,
+sondern vier je Track. Wären es alle 69 000 Beobachtungen gewesen, hätte allein
+das Bildmodell mehr als drei Stunden gebraucht.
+
+### Ist die bekannte Doppelspur beseitigt?
+
+Ja. Gemessen wird mit demselben Kriterium, mit dem die Unterdrückung arbeitet:
+zwei Tracks, deren Boxen ineinander liegen und nach Breite und Fläche dieselbe
+Person zeigen.
+
+| Lauf | längste Doppelspur |
+|---|---|
+| **M1**, `crosslauf-62s` (30 s) | **ID 3 + ID 10 — 129 Bilder, 7,1 s** |
+| M1, `crosslauf-930s` (30 s) | 8 Paare, längstes 1,1 s |
+| M1, `rollski-1200s` (30 s) | 8 Paare, längstes 3,4 s |
+| **M2**, derselbe Ausschnitt, volle Cadence | ID 3 + ID 5 — **3 Bilder, 0,1 s** |
+| M2, Szene A (240 s) | 1 Paar, **1 Bild** |
+| M2, Szene D (240 s), dicht | 1 Paar, 2 Bilder |
+| M2, Szene B (240 s), 230 Tracks | 8 Paare, längstes 0,7 s |
+| M2, Szene C (240 s), 238 Tracks | 8 Paare, längstes 1,0 s |
+
+Der bekannte Fall ist weg. Was bleibt, sind einzelne Bilder beim Entstehen und
+Verschwinden eines Tracks — dort ist die Box noch nicht eingeschwungen und
+erfüllt das Breitenkriterium kurz nicht. Das erzeugt keine parallele Kennung
+über Sekunden mehr.
+
+Unterdrückt werden dabei **16–23 % aller Erkennungen**. Das klingt viel, ist es
+aber nicht: RT-DETR liefert bei ab 0,25 Confidence für die meisten Personen
+zusätzlich eine Teilkörperbox. In Szene A sind das 4 585 von 19 574 Erkennungen.
+
+### Rollen
+
+| Szene | Tracks | athlete | official | spectator | unknown |
+|---|---|---|---|---|---|
+| A Crosslauf, Wettkampf | 89 | 23 | 1 | 12 | 53 (60 %) |
+| D Crosslauf, dicht | 122 | 32 | 0 | 14 | 76 (62 %) |
+| B Rollski, gemischt | 230 | 32 | 0 | 30 | 168 (73 %) |
+| C Rollski, Publikum | 238 | 15 | 0 | 60 | 163 (69 %) |
+| **gesamt** | **679** | **102** | **1** | **116** | **460 (68 %)** |
+| nur Tracks ab 3 s | 405 | 97 (24 %) | 1 | 112 (28 %) | 195 (**48 %**) |
+
+Zwei Drittel `unknown` klingt nach wenig — der Wert ist aber stark von kurzen
+Tracks geprägt: 274 der 679 Tracks dauern unter drei Sekunden und sind meist
+Geisterspuren an teilverdeckten Personen im Hintergrund. Für die Tracks, um die
+es geht, liegt der Anteil bei **48 %**.
+
+Dass `unknown` trotzdem die größte Gruppe bleibt, ist beabsichtigt. Jede dieser
+Personen wird weiterhin vollständig verfolgt; es fehlt nur die Zusatzaussage.
+
+### Wo die Einschätzung trägt
+
+**Sportler bei der Annäherung** — der stärkste Fall. Von den 23
+`athlete`-Tracks in Szene A wachsen **17 um mehr als das Vierfache**, das sind
+die Zieleinläufe:
+
+| Track | Dauer | Weg | Wachstum | Höhe | Rolle |
+|---|---|---|---|---|---|
+| A ID 47 | 10,8 s | 4,4 Körperhöhen | 24,9× | 24 → 305 px | athlete 0,94 |
+| A ID 42 | 8,6 s | 5,3 | 22,7× | 27 → 399 px | athlete 0,94 |
+| D ID 7 | 19,9 s | 9,7 | 36,7× | 25 → 439 px | athlete 0,82 |
+| B ID 11 | 17,2 s | 9,9 | 18,2× | 43 → 618 px | athlete 0,94 |
+
+Das ist der Rollski-Läufer mit der Startnummer 103 aus der Sichtung und der
+Crosslauf-Zieleinlauf, den M1 schon lückenlos verfolgt hat — jetzt zusätzlich
+als Sportler eingeschätzt.
+
+Die übrigen sechs `athlete`-Tracks in Szene A wachsen kaum (1,4× bis 3,9×) und
+haben entsprechend niedrigere Scores von 0,65 bis 0,87. Es sind Läufer, die
+seitlich oder in der Ferne durchs Bild gehen — dort trägt die Aussage weniger,
+und das steht auch im Score.
+
+**Stehendes Publikum** — 60 `spectator`-Tracks in Szene C, viele über eine
+Minute lang, mit Scores um 0,85–0,90.
+
+**Helfer und Kampfrichter** — hier trägt es am wenigsten, dazu gleich mehr.
+
+### Was das Bildmodell wirklich beiträgt
+
+Die entscheidende Frage: bringt SigLIP 2 etwas gegenüber reinen
+Bewegungsmerkmalen? Dafür wurde die Bewertung aus den gespeicherten Merkmalen
+noch einmal gerechnet — einmal ohne und einmal mit Bildevidenz.
+
+| Szene | Bewegung sagt `unknown`, Bild entscheidet | Bild dreht die Bewegung um | Bild macht aus `athlete` ein `unknown` |
+|---|---|---|---|
+| A | 5 | 8 | 3 |
+| D | 7 | 7 | 8 |
+| B | 29 | 2 | 2 |
+| C | 54 | 7 | 4 |
+| **gesamt** | **95** | **24** | **17** |
+
+**95 Tracks bekommen ihre Rolle ausschließlich durch das Bildmodell.** Das sind
+fast alles stehende Personen — genau die Gruppe, bei der Bewegung
+konstruktionsbedingt nichts mehr sagen kann. Ohne Bildmodell blieben sie alle
+`unknown`.
+
+Umgekehrt widerspricht das Bild der Bewegung in 24 Fällen und macht in 17
+Fällen aus einer Bewegungsaussage ein `unknown`. Drei dieser Umkehrungen wurden
+im Debugvideo nachgesehen (Szene A, ID 51, ID 101, ID 102): es sind Personen,
+die am Streckenrand ein paar Schritte gehen und deren Box dabei mäßig wächst —
+für die Bewegungsmerkmale sieht das wie ein entfernter Sportler aus, im Bild
+sind es eindeutig Umstehende. Dort liegt das Bild richtig. Die übrigen 21
+wurden nicht einzeln geprüft.
+
+Die Antwort ist also **ja, und der Beitrag ist groß** — aber nicht dort, wo man
+ihn zuerst vermuten würde. Sportler erkennt die Bewegung allein schon sehr gut.
+Das Bildmodell ist für die *Umstehenden* da.
+
+### Wo es nicht funktioniert
+
+**1. `official` wird praktisch nie vergeben — 1 von 679 Tracks.**
+
+Das ist die klarste Schwäche. Die Kampfrichter und Helfer in diesem Material
+tragen keine Warnwesten, keine Dienstjacken und stehen nicht erkennbar anders
+da als ein interessierter Zuschauer. Der Unterschied ist ihre *Aufgabe*, und die
+ist auf einem 200 px hohen Ausschnitt schlicht nicht zu sehen.
+
+Nachvollziehbar an zwei Tracks aus Szene A:
+
+* **ID 1** (240 s, sitzt am Tisch neben der Ziellinie, offensichtlich
+  Zeitnahme) — mit den ersten Prompts `spectator` 0,82, jetzt `official` 0,56.
+  Richtig, aber knapp: der Bildscore steht 0,60 zu 0,39.
+* **ID 3** (13 s, arbeitet am Veranstaltungsfahrzeug) — `spectator` 0,62, dabei
+  ist auch das ein Helfer. **Fehlklassifikation.** Der Bildscore steht hier
+  0,88 zu 0,10 gegen die richtige Antwort.
+
+Dieselbe Person wechselt je nach Prompt-Formulierung die Rolle. Das heißt
+nichts anderes, als dass die Bildevidenz diese Unterscheidung nicht trägt.
+Ehrlich wäre an dieser Stelle meist `unknown` — und dorthin fallen die übrigen
+Helfer auch, weil Bewegung und Bild sich nicht einig werden.
+
+**2. Kurze, kleine Tracks bleiben `unknown`.** Unter 70 px Boxhöhe gibt es gar
+keinen Ausschnitt, unter vier Beobachtungen keine Verlässlichkeit. In Szene B
+und C sind das jeweils über 100 Tracks. Das ist die richtige Antwort, aber es
+heißt auch: die Rolleneinschätzung greift erst, wenn die Person schon
+einigermaßen nah ist.
+
+**3. Sportler, die weit entfernt quer durchs Bild laufen.** Sie wachsen nicht,
+sind klein und bewegen sich seitlich. Bewegung und Bild sind sich dann oft
+uneins, und das Ergebnis ist `unknown` — in Szene D betrifft das acht Tracks.
+
+**4. Geisterspuren.** 274 der 679 Tracks leben unter drei Sekunden. Das ist die
+bekannte M1-Schwäche, an der M2 nichts geändert hat.
+
+**5. Beschriftungen im Debugvideo.** Stehen viele Personen dicht beieinander,
+kollidieren die Schilder. M2 setzt ein Schild deshalb nach unten aus, wenn es
+ein bereits gesetztes verdecken würde — in der Rollski-Szene mit acht
+gleichzeitigen Tracks sind damit alle acht lesbar. Bei sehr vielen Personen am
+oberen Bildrand bleibt es eng.
+
+### Ist das Tracking zeitbasiert weiterhin stabil?
+
+Ja. Die Zeitstempel schwanken in den Testszenen erheblich — der größte Abstand
+zweier Aktualisierungen war **467 ms** in Szene A, bei angeforderten 100 ms.
+Trotzdem:
+
+* die langen Annäherungen aus M1 bleiben lückenlos und behalten eine Kennung,
+* Szene D führt einen Track über 74,9 s durchgehend,
+* Szene B einen über 158 s, Szene C einen über 150 s,
+* die Doppelspuren sind auf einzelne Bilder zurückgegangen.
+
+Der M1-Referenzausschnitt zeigt den Unterschied am deutlichsten: 30 s Crosslauf
+enthalten 571 echte Bilder. M1 hat 694 verarbeitet und dabei 123 davon doppelt
+gesehen. M2 wertet 571 aus — bei gleichem Ergebnis und 18 % weniger Inferenz.
+
+### Erzeugte Debugvideos
+
+```text
+debug/m2-A-crosslauf-sport.mp4       + .jsonl  .tracks.jsonl  .dedup.log
+debug/m2-D-crosslauf-dicht.mp4       + .jsonl  .tracks.jsonl  .dedup.log
+debug/m2-B-rollski-sport.mp4         + .jsonl  .tracks.jsonl  .dedup.log
+debug/m2-C-rollski-publikum.mp4      + .jsonl  .tracks.jsonl  .dedup.log
+```
+
+Alle vier erscheinen im Sichtungswerkzeug unter `debug`.
+
+### Beantwortete Fragen und was daraus folgt
+
+| Frage | Antwort |
+|---|---|
+| Bleibt das Tracking mit echten Zeitstempeln stabil? | Ja. Bis 467 ms Abstand ohne sichtbaren Nachteil; die langen Annäherungen aus M1 bleiben lückenlos. |
+| Ist die Doppelspur ID 3 / ID 10 beseitigt? | Ja. 7,1 s → 0,1 s im selben Ausschnitt. |
+| Lassen sich Sportler von Umstehenden unterscheiden? | Ja, gut. 102 `athlete`-Tracks in 16 Minuten, die geprüften sind richtig. |
+| Welche Merkmale helfen? | Wachstum der Boxhöhe (weitaus am stärksten), zurückgelegter Weg in Körperhöhen, Bewegungsanteil. Beim Publikum: das Bild. |
+| Wo funktioniert es nicht? | `official` gegen `spectator`. 1 von 679 Tracks. |
+| Wie oft ist `unknown` nötig? | 68 % aller Tracks, 48 % der Tracks ab 3 s. |
+| Bringt die visuelle Klassifikation etwas? | Ja: 95 Tracks bekommen ihre Rolle nur dadurch. Für Sportler reicht Bewegung fast allein. |
+| Reicht das für M3? | Ja — siehe unten. |
+
+**Für M3 („Startnummer innerhalb eines Athlete-Tracks finden“)** ist die
+Grundlage da, und zwar besser als nötig:
+
+* Es gibt eine belastbare Teilmenge von Tracks, auf die sich die Suche
+  beschränken kann. In Szene A sind das 23 von 89 Tracks — **drei Viertel der
+  Arbeit fallen weg**, bevor sie beginnt.
+* Innerhalb eines solchen Tracks ist bekannt, *wann* die Person groß war: die
+  Zusammenfassung enthält Anfangs- und Endhöhe, das Maximum und den Zeitpunkt.
+  Eine Startnummer ist nur im Nahbereich lesbar.
+* Die Crop-Auswahl aus `visual.py` — groß, scharf, zeitlich verteilt, nicht
+  abgeschnitten — ist genau die Auswahl, die eine Startnummernerkennung
+  ebenfalls braucht. Sie ist bereits geschrieben und kostet 0,2–0,5 % der
+  Laufzeit.
+
+Die schwache Stelle, die Trennung von Kampfrichtern und Zuschauern, ist für M3
+**nicht kritisch**: beide sind Nicht-Sportler und tragen keine Startnummer. Sie
+gehört deshalb nicht als nächstes angefasst.
+
+---
+
+# Zwischenstufe M2.1: Erkennung ist noch keine Beobachtung
+
+Die M2-Auswertung hat eine Zahl geliefert, die so nicht bleiben konnte:
+
+```text
+679 Tracks gesamt
+274 davon unter 3 Sekunden
+```
+
+Ein großer Teil davon sind keine Menschen. Eine teilverdeckte Person im
+Hintergrund, ein Stück Absperrband, ein Schatten am Fahrzeug — der Detektor
+liefert zwei bis vier schwache Boxen, ByteTrack macht folgerichtig einen Track
+daraus, und der steht dann in der Ausgabe neben einem Sportler, der zwölf
+Sekunden lang auf die Kamera zuläuft.
+
+Für den Tracker ist das richtig: er soll sofort arbeiten und nichts wegwerfen.
+Falsch wird es erst danach. Wenn später ein Ereignis entsteht — *diese Person
+hat diese Linie zu dieser Zeit passiert* —, dann darf dahinter kein
+Detektionsartefakt stehen.
+
+## Nicht löschen, sondern unterscheiden
+
+Der naheliegende Weg wäre, kurze Tracks wegzuwerfen. Das wäre aus zwei Gründen
+falsch:
+
+1. Gerade diese Tracks sind beim Entwickeln interessant. Wer sie löscht, sieht
+   nicht mehr, wo der Detektor schwächelt.
+2. **Kurz heißt nicht unecht.**
+
+Stattdessen bekommt jeder Track einen Lebenszyklus:
+
+```text
+Person wird erkannt
+      ↓
+provisional        der Tracker führt die Spur, mehr nicht
+      ↓            genug Evidenz
+confirmed          eine Beobachtung, auf die man etwas bauen darf
+```
+
+Der Übergang ist einseitig. Einmal bestätigt, bleibt bestätigt — sonst verlöre
+eine Person, die kurz hinter einem Pfosten verschwindet, ihren Stellenwert, und
+ein nachgelagertes System müsste mit Beobachtungen rechnen, die sich rückwirkend
+zurücknehmen.
+
+Vorläufige Tracks werden **nicht** aus der Ausgabe entfernt. Sie tragen
+`"state": "provisional"` und behalten ihre vollständige Zusammenfassung. Das
+Ziel ist eine fachliche Trennung, kein Aufräumen.
+
+## Warum keine Drei-Sekunden-Regel
+
+Die naheliegende Regel wäre:
+
+```python
+if duration >= 3.0:
+    confirmed = True
+```
+
+Sie ist in **beide** Richtungen falsch.
+
+**Zu streng.** Ein Sportler kann spät ins Bild kommen, schnell durch eine Ecke
+laufen oder halb verdeckt sein. Drei Sekunden hat er dann nie — und ist trotzdem
+eindeutig da, weil er fünfmal hintereinander mit 90 % erkannt wurde. Ihn zu
+verwerfen hieße, genau die Sportler zu verlieren, auf die es ankommt.
+
+**Zu lasch.** Eine teilverdeckte Person im Hintergrund erzeugt über vier
+Sekunden hinweg immer wieder schwache Boxen. Die Dauer reicht, der Inhalt nicht.
+
+Dauer ist also ein Merkmal von mehreren, nicht *das* Kriterium.
+
+## Die Regel
+
+Eine Grundbedingung, danach zwei alternative Wege:
+
+```text
+Grundbedingung        mindestens 3 Zuordnungen
+                      Kontinuität >= 0,6      (Treffer je Gelegenheit)
+                            │
+              ┌─────────────┴─────────────┐
+              ▼                           ▼
+   Weg 1: Dauer                Weg 2: Sicherheit
+   mindestens 0,8 s            mindestens 3 Erkennungen
+   mittlere Confidence >= 0,50 mit jeweils >= 0,85
+              │                           │
+              └─────────────┬─────────────┘
+                            ▼
+                        confirmed
+```
+
+**Weg 2 ist der wichtige.** Er rettet den kurzen, eindeutigen Track: wer dreimal
+hintereinander mit 85 % erkannt wird, ist da — auch wenn er nach einer halben
+Sekunde wieder aus dem Bild ist.
+
+**Die Kontinuität ist der Grund, warum die Regel nicht an der Analysefrequenz
+hängt.** Sie zählt keine Bilder, sondern setzt Treffer ins Verhältnis zu
+Versuchen. Bei 5 Hz und bei 20 Hz kommt für dieselbe Szene derselbe Wert heraus.
+
+Alle Schwellen sind über die Kommandozeile einstellbar (`--confirm-…`). Warum
+diese Kombination und nicht eine andere, steht in
+[`docs/TRACK_LIFECYCLE.md`](docs/TRACK_LIFECYCLE.md).
+
+## Was das für die Rollen bedeutet
+
+| | vorläufiger Track | bestätigter Track |
+|---|---|---|
+| Bewegungsmerkmale | ja | ja |
+| Rolle aus der Bewegung | ja | ja |
+| Ausschnitte sammeln | **nein** | ja |
+| SigLIP-2-Bewertung | **nein** | ja |
+| fachlich belastbar | **nein** | ja |
+
+Eine Geisterspur aus vier schwachen Erkennungen bekommt also keine
+Bildbewertung mehr. Der gesparte Rechenaufwand ist ein Nebeneffekt — der Zweck
+ist, dass so eine Spur keine Rollenaussage erzeugt, die wie ein Ergebnis
+aussieht.
+
+## In der Ausgabe
+
+`*.tracks.jsonl` — `state` steht weit vorn, weil es entscheidet, ob die Zeile
+eine Beobachtung ist oder eine Notiz:
+
+```json
+{"track_id": 47, "class": "person", "state": "confirmed",
+ "confirmed_at": 128.31, "confirmed_by": "confidence",
+ "confirmation_evidence": {"detections": 100, "strong_detections": 71,
+                           "mean_confidence": 0.81, "continuity": 1.0}, "…": "…"}
+```
+
+`confirmed_by` sagt, über welchen der beiden Wege der Track bestätigt wurde —
+damit lässt sich prüfen, ob einer davon zu großzügig ist.
+
+Nur die belastbaren Tracks:
+
+```bash
+jq -c 'select(.state == "confirmed")' debug/lauf.tracks.jsonl
+```
+
+`*.jsonl` — jede Beobachtungszeile trägt zusätzlich den Zustand **zu diesem
+Zeitpunkt**, sodass sich nachlesen lässt, ab wann eine Spur als Beobachtung
+galt.
+
+Im Debugvideo genügt ein Zeichen:
+
+```text
+ID 17            P 103
+person 96 %      person 61 %
+athlete 82 %     unknown
+```
+
+`P` statt `ID` heißt: dieser Track wurde nie bestätigt.
+
+## Vorbereitet, nicht gebaut
+
+Es gibt weiterhin **keine** Schnittstelle nach außen. M2.1 legt nur die
+Bedeutung fest:
+
+```text
+confirmed    → darf später ein Observation Event erzeugen
+provisional  → bleibt interne Beobachtung
+```
+
+`TrackingPipeline.confirmed_summaries()` ist die Stelle, an der eine solche
+Schnittstelle später ansetzt.

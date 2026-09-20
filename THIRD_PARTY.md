@@ -1,0 +1,184 @@
+# Fremdkomponenten und Lizenzen
+
+`race-vision` soll auch kommerziell einsetzbar sein. Deshalb gilt für jede
+Komponente:
+
+* keine AGPL,
+* keine Lizenz, die eine kommerzielle Zusatzlizenz erzwingt,
+* keine Lizenz, die den übrigen Code unter Copyleft zieht.
+
+Bevorzugt sind MIT, BSD und Apache-2.0. Wo eine Lizenz nicht eindeutig geeignet
+ist, wird die Komponente nicht verwendet.
+
+Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2.
+
+---
+
+## Ausdrücklich nicht verwendet
+
+| Komponente | Lizenz | Grund |
+|---|---|---|
+| Ultralytics / Ultralytics YOLO (YOLOv5, YOLOv8, YOLO11, …) | AGPL-3.0 oder kostenpflichtige Enterprise-Lizenz | Erzwingt für den kommerziellen Einsatz entweder die Offenlegung des Gesamtsystems oder eine gekaufte Lizenz. |
+| `supervision`, `boxmot` und ähnliche Sammelpakete | teils MIT, ziehen aber Ultralytics als Standarddetektor nach | Vermeidet eine versehentliche AGPL-Abhängigkeit. |
+| `yolox` (im ByteTrack-Repository als Detektor enthalten) | Apache-2.0 | Lizenzrechtlich unproblematisch, wird aber nicht benötigt — der Detektor ist RT-DETRv2. |
+
+Auch nicht zum Ausprobieren: eine Komponente, die später ersetzt werden müsste,
+prägt in der Zwischenzeit die Schnittstellen.
+
+---
+
+## Detektor
+
+**RT-DETRv2, ResNet-18 (`rtdetr_v2_r18vd`)**
+
+| | |
+|---|---|
+| Modellarchitektur | RT-DETRv2 (Lv et al., 2024, arXiv:2407.17140), Weiterentwicklung von RT-DETR (arXiv:2304.08069) |
+| Referenzimplementierung | <https://github.com/lyuwenyu/RT-DETR> — **Apache-2.0** |
+| Verwendete Implementierung | `transformers`, Klasse `RTDetrV2ForObjectDetection` — <https://github.com/huggingface/transformers> — **Apache-2.0** |
+| Gewichte | <https://huggingface.co/PekingU/rtdetr_v2_r18vd> — **Apache-2.0** (laut Model Card und Repository-Metadaten) |
+| Herausgeber der Gewichte | `PekingU`, die Organisation der RT-DETR-Autoren |
+| Trainingsdaten | COCO 2017, 80 Klassen. Genutzt wird ausschließlich Klasse 0, `person`. |
+| Alternative | `PekingU/rtdetr_v2_r34vd`, ebenfalls Apache-2.0, über `--model` wählbar |
+
+Zu COCO: der Datensatz selbst steht unter CC BY 4.0 und enthält Bilder mit
+eigenen Rechten. Die daraus trainierten und unter Apache-2.0 veröffentlichten
+Gewichte werden hier als Binärartefakt unter der vom Herausgeber angegebenen
+Lizenz verwendet. Das ist die branchenübliche Praxis und entspricht der
+ausdrücklichen Lizenzangabe des Herausgebers.
+
+---
+
+## Rollenklassifikation (visuell)
+
+**SigLIP 2, Base, Patch 16, 224 px (`siglip2-base-patch16-224`)**
+
+| | |
+|---|---|
+| Verfahren | SigLIP 2 (Tschannen et al., 2025, arXiv:2502.14786), aufbauend auf SigLIP (arXiv:2303.15343) |
+| Referenzimplementierung | <https://github.com/google-research/big_vision> — **Apache-2.0** |
+| Verwendete Implementierung | `transformers`, geladen über `AutoModel` (`SiglipModel`) — <https://github.com/huggingface/transformers> — **Apache-2.0** |
+| Gewichte | <https://huggingface.co/google/siglip2-base-patch16-224> — **Apache-2.0** (Angabe im YAML-Kopf der Model Card *und* in den Repository-Metadaten der Hub-API) |
+| Herausgeber der Gewichte | `google` |
+| Größe | 1,5 GB `model.safetensors`, rund 1,1 GB Arbeitsspeicher im Betrieb |
+| Verwendung | Zero-Shot: wenige Personenausschnitte je Track gegen Textbeschreibungen der Rollen. Kein eigenes Training, kein Fine-Tuning. |
+
+Die Lizenzangabe wurde an beiden Stellen geprüft:
+
+```bash
+curl -s https://huggingface.co/api/models/google/siglip2-base-patch16-224 \
+  | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d["cardData"]["license"])'
+curl -sL https://huggingface.co/google/siglip2-base-patch16-224/raw/main/README.md | head -3
+```
+
+Beide melden `apache-2.0`.
+
+Der Tokenizer ist der Gemma-Tokenizer, der als `tokenizer.json` im selben
+Repository unter derselben Lizenz liegt und über das bereits vorhandene Paket
+`tokenizers` (Apache-2.0) geladen wird. **Keine** zusätzliche Abhängigkeit,
+insbesondere kein `sentencepiece`.
+
+### Geprüfte und verworfene Alternativen
+
+| Komponente | Lizenz | Bewertung |
+|---|---|---|
+| OpenAI CLIP (`openai/clip-vit-*`) | MIT (Code und Gewichte) | Wäre zulässig. SigLIP 2 ist neuer, im Zero-Shot deutlich stärker und ebenfalls Apache-2.0 — deshalb SigLIP 2. |
+| OpenCLIP mit LAION-Gewichten | MIT bzw. CC-BY-4.0 je Gewicht | Lizenz je Prüfpunkt unterschiedlich, teils uneindeutig. Nicht verwendet. |
+| Ultralytics-Klassifikatoren (YOLO-cls) | AGPL-3.0 | Ausgeschlossen, siehe oben. |
+| Pose- oder ReID-Modelle für die Rollentrennung | meist nicht-kommerziell oder AGPL | Gehören ohnehin nicht zu M2. |
+
+---
+
+## Tracker
+
+**ByteTrack**
+
+| | |
+|---|---|
+| Verfahren | ByteTrack (Zhang et al., 2021, arXiv:2110.06864) |
+| Referenzimplementierung | <https://github.com/ifzhang/ByteTrack> — **MIT** |
+| Verwendete Implementierung | eigener Nachbau in `racevision/tracking/` |
+
+Der Tracker ist hier eigenständig ausgeschrieben statt eingebunden. Gründe:
+
+* das Original-Repository bringt YOLOX, `cython_bbox` und eine Trainingsumgebung
+  mit, von denen nichts gebraucht wird,
+* der eigentliche Algorithmus ist klein und soll nachvollziehbar bleiben,
+* die Schwellenwerte müssen für dieses Material ohnehin nachjustiert werden.
+
+Das zugrundeliegende Kalman-Filter-Modell stammt aus derselben Linie
+(SORT → DeepSORT → ByteTrack), ebenfalls MIT.
+
+---
+
+## Laufzeitabhängigkeiten
+
+| Paket | Version | Lizenz |
+|---|---|---|
+| `torch` (CPU-Build) | 2.8.0+cpu | BSD-3-Clause |
+| `transformers` | 5.17.0 | Apache-2.0 |
+| `numpy` | 2.5.3 | BSD-3-Clause |
+| `scipy` | 1.18.1 | BSD-3-Clause |
+| `pillow` | 12.3.0 | MIT-CMU |
+
+M2 hat **keine** neue Laufzeitabhängigkeit gebracht. Die visuelle
+Rollenklassifikation läuft über dasselbe `transformers`/`torch`, das der
+Detektor schon benutzt.
+
+Mitgezogene Abhängigkeiten dieser Pakete sind MIT, BSD, ISC, Apache-2.0 oder
+PSF — mit zwei Ausnahmen:
+
+| Paket | Lizenz | Bewertung |
+|---|---|---|
+| `certifi` | MPL-2.0 | Weak Copyleft auf **Dateiebene**. Betrifft nur geänderte Dateien des Pakets selbst, nicht den übrigen Code. Wird unverändert verwendet. Unkritisch für den kommerziellen Einsatz. |
+| `tqdm` | MPL-2.0 AND MIT | Wie oben. Reine Fortschrittsanzeige, wird unverändert verwendet. |
+
+Beide sind mittelbare Abhängigkeiten von `huggingface_hub` und nur für das
+einmalige Herunterladen der Gewichte nötig.
+
+Keine Komponente steht unter GPL, AGPL oder einer Lizenz mit kommerzieller
+Einschränkung.
+
+---
+
+## ffmpeg
+
+Dekodierung und Kodierung laufen über die **externen Programme** `ffmpeg` und
+`ffprobe`, die über eine Pipe angesprochen werden.
+
+Das ist eine bewusste Entscheidung: `ffmpeg` wird je nach Build unter LGPL-2.1
+oder GPL-2.0 ausgeliefert, und `libx264` ist GPL. Als eigenständiger Prozess,
+der über die Kommandozeile aufgerufen wird, entsteht keine Verknüpfung mit dem
+Code von `race-vision` und damit keine Copyleft-Wirkung auf dieses Projekt.
+
+Aus demselben Grund wird `opencv-python` **nicht** verwendet: dessen Wheels
+enthalten mitgelieferte FFmpeg-Bibliotheken, die in den eigenen Prozess geladen
+werden. OpenCV selbst ist zwar Apache-2.0, die Verteilungsfrage wäre aber
+zusätzlich zu klären. Für Dekodieren, Kodieren und Zeichnen genügen `ffmpeg` als
+Programm und `pillow`.
+
+Wer das ausgegebene Debugvideo weitergeben will, sollte den H.264-Encoder des
+eigenen `ffmpeg`-Builds prüfen. Für ein internes Entwicklungsartefakt spielt das
+keine Rolle.
+
+---
+
+## Prüfvorgehen
+
+1. Repository-Lizenz der Referenzimplementierung gelesen (`LICENSE` im Repo).
+2. Lizenz der konkret eingebundenen Implementierung gelesen.
+3. Lizenzangabe der Modellgewichte auf der Model Card und in den
+   Repository-Metadaten geprüft.
+4. Lizenzangaben aller installierten Pakete maschinell ausgelesen und einzeln
+   bewertet.
+
+Die installierten Lizenzangaben lassen sich jederzeit nachsehen:
+
+```bash
+.venv/bin/python - <<'PY'
+from importlib.metadata import metadata, distributions
+for name in sorted({d.metadata["Name"] for d in distributions() if d.metadata["Name"]}):
+    m = metadata(name)
+    print(f"{name:22s} {m['Version']:12s} {m.get('License-Expression') or m.get('License') or ''}")
+PY
+```

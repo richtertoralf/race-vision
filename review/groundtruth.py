@@ -90,6 +90,14 @@ class TrackData:
     Debugvideo kann Sekunde 130 in der Aufnahme sein.
 
     Verbindendes Element ist deshalb immer die **Bildnummer**, nie die Zeit.
+
+    Sparsam im Speicher
+    -------------------
+
+    Ein Volllauf hat leicht hunderttausend Beobachtungen. Die als Python-Dicts
+    vorzuhalten kostet ein Vielfaches der Datei; gespeichert wird deshalb je
+    Beobachtung ein flaches Tupel, und die Dict-Form entsteht erst fuer das
+    eine Bild, das gerade gebraucht wird.
     """
 
     def __init__(self, video: Path, root: Path):
@@ -101,7 +109,10 @@ class TrackData:
         self.frames = 0
         self.fps = 0.0
         self.source_hint = ""
-        self._by_frame: dict[int, list[dict]] = {}
+        # Bildnummer -> Liste flacher Tupel
+        # (track_id, x1, y1, x2, y2, confidence, state, cls)
+        self._by_frame: dict[int, list[tuple]] = {}
+        self._frame_time: dict[int, float] = {}
         self._loaded = False
 
     # -- Vorhandensein -----------------------------------------------------
@@ -137,19 +148,30 @@ class TrackData:
 
         first: dict[int, int] = {}
         last: dict[int, int] = {}
-        for line in self.observation_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            frame = int(row["frame"])
-            track_id = int(row["track_id"])
-            self._by_frame.setdefault(frame, []).append(row)
-            first.setdefault(track_id, frame)
-            last[track_id] = frame
-            self.frames = max(self.frames, frame + 1)
+        with self.observation_path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                frame = int(row["frame"])
+                track_id = int(row["track_id"])
+                bbox = row.get("bbox") or [0.0, 0.0, 0.0, 0.0]
+                self._by_frame.setdefault(frame, []).append(
+                    (
+                        track_id,
+                        float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3]),
+                        float(row.get("confidence", 0.0)),
+                        row.get("state", "provisional"),
+                        row.get("class", "person"),
+                    )
+                )
+                self._frame_time[frame] = float(row.get("timestamp", 0.0))
+                first.setdefault(track_id, frame)
+                last[track_id] = frame
+                self.frames = max(self.frames, frame + 1)
 
         self.spans = sorted(
             (track_id, first[track_id], last[track_id]) for track_id in first
@@ -158,9 +180,24 @@ class TrackData:
 
     # -- Zugriff -----------------------------------------------------------
 
+    @staticmethod
+    def _expand(frame: int, timestamp: float, row: tuple) -> dict:
+        track_id, x1, y1, x2, y2, confidence, state, cls = row
+        return {
+            "timestamp": timestamp,
+            "track_id": track_id,
+            "class": cls,
+            "confidence": confidence,
+            "bbox": [x1, y1, x2, y2],
+            "frame": frame,
+            "state": state,
+        }
+
     def observations_at(self, frame: int) -> list[dict]:
         self.load()
-        return self._by_frame.get(int(frame), [])
+        frame = int(frame)
+        timestamp = self._frame_time.get(frame, 0.0)
+        return [self._expand(frame, timestamp, row) for row in self._by_frame.get(frame, [])]
 
     def observation_for(self, track_id: int, frame: int) -> dict | None:
         """Beobachtung eines Tracks in einem Bild, sonst die zeitlich nächste.
@@ -171,26 +208,33 @@ class TrackData:
         dieser Person.
         """
         self.load()
-        exact = [
-            row for row in self._by_frame.get(int(frame), [])
-            if int(row["track_id"]) == int(track_id)
-        ]
-        if exact:
-            return exact[0]
+        frame = int(frame)
+        track_id = int(track_id)
+        for row in self._by_frame.get(frame, []):
+            if row[0] == track_id:
+                return self._expand(frame, self._frame_time.get(frame, 0.0), row)
 
-        best = None
-        best_distance = None
-        for other, rows in self._by_frame.items():
-            for row in rows:
-                if int(row["track_id"]) != int(track_id):
-                    continue
-                distance = abs(other - int(frame))
-                if best_distance is None or distance < best_distance:
-                    best, best_distance = row, distance
-        return best
+        # Sonst die zeitlich naechste Beobachtung desselben Tracks. Das ist der
+        # Normalfall, wenn ein Track ueber die Trackliste ausgewaehlt wird,
+        # ohne dass das Video genau auf einem seiner Bilder steht.
+        best_frame = None
+        for other in self._by_frame:
+            if best_frame is not None and abs(other - frame) >= abs(best_frame - frame):
+                continue
+            if any(row[0] == track_id for row in self._by_frame[other]):
+                best_frame = other
+        if best_frame is None:
+            return None
+        for row in self._by_frame[best_frame]:
+            if row[0] == track_id:
+                return self._expand(
+                    best_frame, self._frame_time.get(best_frame, 0.0), row
+                )
+        return None
 
     def active_ids(self, frame: int) -> list[int]:
-        return [int(row["track_id"]) for row in self.observations_at(frame)]
+        self.load()
+        return [row[0] for row in self._by_frame.get(int(frame), [])]
 
     def to_payload(self) -> dict:
         """Kompakte Fassung für die Oberfläche.

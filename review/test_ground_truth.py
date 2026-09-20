@@ -217,6 +217,21 @@ class DarstellungTestCase(unittest.TestCase):
         self.assertIn('data-coverage="partial"', self.html)
         self.assertIn('data-coverage="complete"', self.html)
 
+    def test_veraltete_antworten_werden_verworfen(self):
+        """Der eigentliche Fehler: eine langsame Antwort ueberschrieb die Liste,
+        waehrend das Video laengst weitergelaufen war."""
+        self.assertIn("const seq = ++gt.seq;", self.js)
+        self.assertIn("if (seq !== gt.seq) return;", self.js)
+        # Der alte harte Riegel darf nicht zurueckkommen.
+        self.assertNotIn("gt.busy", self.js)
+
+    def test_alle_tracks_sind_ueber_eine_liste_erreichbar(self):
+        """Ein Track ueber drei Bilder ist durch Anhalten nicht zu treffen."""
+        self.assertIn('id="gt-all"', self.html)
+        self.assertIn("function renderAllTracks()", self.js)
+        self.assertIn("function jumpToTrack(", self.js)
+        self.assertIn('data-track-filter="provisional"', self.html)
+
     def test_zustand_wird_aus_dem_serverwert_gerendert(self):
         # Nicht optimistisch beim Klick einfaerben, sondern aus gt.coverage.
         self.assertIn("const coverage = gt.coverage;", self.js)
@@ -437,6 +452,137 @@ class TrackDataTestCase(unittest.TestCase):
         data = groundtruth.TrackData(leer, self.root)
         self.assertFalse(data.available())
         self.assertFalse(data.load().to_payload()["has_tracks"])
+
+
+class SichtbarkeitTestCase(unittest.TestCase):
+    """Die Invariante: was im Debugbild gezeichnet ist, muss bewertbar sein.
+
+    Anlass war ein Volllauf, bei dem Tracks im Video zu sehen waren, in der
+    Liste aber fehlten. Die Daten waren vollständig — die Antwort des Servers
+    kam nur so spät, dass das Video längst weitergelaufen war. Diese Tests
+    sichern die Datenseite der Invariante.
+    """
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "debug").mkdir()
+        self.video = self.root / "debug" / "lauf.mp4"
+        self.video.write_bytes(b"x")
+
+        # Ein kurzlebiger provisional Track (3 Bilder), einer knapp unter der
+        # Berichtsschwelle von 3 s, ein langer, und zwei gleichzeitige.
+        self.summaries = [
+            {"track_id": 41, "role": "unknown", "role_score": 0.0,
+             "state": "provisional", "duration": 0.2, "number_of_detections": 3},
+            {"track_id": 44, "role": "unknown", "role_score": 0.0,
+             "state": "confirmed", "duration": 1.73, "number_of_detections": 17},
+            {"track_id": 49, "role": "athlete", "role_score": 0.9,
+             "state": "confirmed", "duration": 12.4, "number_of_detections": 110},
+            {"track_id": 2, "role": "unknown", "role_score": 0.0,
+             "state": "confirmed", "duration": 337.0, "number_of_detections": 3233},
+        ]
+        (self.root / "debug" / "lauf.tracks.jsonl").write_text(
+            "\n".join(json.dumps(r) for r in self.summaries) + "\n", encoding="utf-8"
+        )
+
+        # Bildnummern wie im echten Volllauf, inklusive einer Lücke bei ID 49.
+        self.belegung = {}
+        rows = []
+        for frame in range(1030, 1215):
+            ids = [2]
+            if 1032 <= frame <= 1034:
+                ids.append(41)
+            if 1037 <= frame <= 1053:
+                ids.append(44)
+            if 1088 <= frame <= 1138 or 1150 <= frame <= 1208:
+                ids.append(49)
+            self.belegung[frame] = sorted(ids)
+            for track_id in ids:
+                rows.append({
+                    "timestamp": round(110.0 + (frame - 1030) * 0.1067, 3),
+                    "track_id": track_id, "class": "person", "confidence": 0.8,
+                    "bbox": [10, 20, 60, 220], "frame": frame,
+                    "state": "provisional" if track_id == 41 else "confirmed",
+                })
+        (self.root / "debug" / "lauf.jsonl").write_text(
+            "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+        )
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def data(self) -> groundtruth.TrackData:
+        return groundtruth.TrackData(self.video, self.root).load()
+
+    def test_jeder_sichtbare_track_ist_abrufbar(self):
+        """Bild für Bild gegen die Belegung geprüft — keine Ausnahme."""
+        data = self.data()
+        for frame, erwartet in self.belegung.items():
+            self.assertEqual(
+                sorted(data.active_ids(frame)), erwartet, f"Bild {frame}"
+            )
+
+    def test_kurzlebiger_provisional_track_erscheint(self):
+        data = self.data()
+        for frame in (1032, 1033, 1034):
+            self.assertIn(41, data.active_ids(frame))
+        row = data.observation_for(41, 1033)
+        self.assertEqual(row["state"], "provisional")
+
+    def test_track_unter_der_berichtsschwelle_erscheint(self):
+        """--report-min-duration filtert nur die Konsolentabelle."""
+        data = self.data()
+        kurz = [s for s in self.summaries if s["duration"] < 3.0]
+        self.assertTrue(kurz)
+        for summary in kurz:
+            track_id = summary["track_id"]
+            self.assertIn(str(track_id), data.to_payload()["tracks"])
+            frames = [f for f, ids in self.belegung.items() if track_id in ids]
+            self.assertTrue(frames)
+            for frame in frames:
+                self.assertIn(track_id, data.active_ids(frame))
+
+    def test_mehrere_tracks_im_selben_bild_gehen_nicht_verloren(self):
+        data = self.data()
+        self.assertEqual(sorted(data.active_ids(1100)), [2, 49])
+        self.assertEqual(sorted(data.active_ids(1045)), [2, 44])
+        self.assertEqual(sorted(data.active_ids(1034)), [2, 41])
+
+    def test_luecke_bleibt_eine_luecke(self):
+        """Ein Track, der im Bild nicht gezeichnet wird, darf nicht erscheinen."""
+        data = self.data()
+        for frame in range(1139, 1150):
+            self.assertNotIn(49, data.active_ids(frame), f"Bild {frame}")
+
+    def test_bild_zu_quellzeit_ist_eindeutig(self):
+        data = self.data()
+        zeiten = {}
+        for frame in self.belegung:
+            rows = data.observations_at(frame)
+            stamps = {row["timestamp"] for row in rows}
+            self.assertEqual(len(stamps), 1, f"Bild {frame} hat mehrere Quellzeiten")
+            zeiten[frame] = stamps.pop()
+        # Streng monoton: keine zwei Bilder auf derselben Quellzeit.
+        folge = [zeiten[f] for f in sorted(zeiten)]
+        self.assertEqual(len(set(folge)), len(folge))
+        self.assertEqual(folge, sorted(folge))
+
+    def test_lange_bildfolge_driftet_nicht(self):
+        """Die Bildnummer ist der Schlüssel, nicht die Zeit."""
+        data = self.data()
+        for frame in sorted(self.belegung):
+            rows = data.observations_at(frame)
+            for row in rows:
+                self.assertEqual(row["frame"], frame)
+
+    def test_track_ausserhalb_seiner_bilder_bleibt_auffindbar(self):
+        """Für die Auswahl über die Gesamtliste: nächste Beobachtung genügt."""
+        data = self.data()
+        row = data.observation_for(41, 1200)
+        self.assertIsNotNone(row)
+        self.assertEqual(row["track_id"], 41)
+        self.assertIn(row["frame"], (1032, 1033, 1034))
 
 
 # ---------------------------------------------------------------------------
@@ -719,6 +865,67 @@ class ApiTestCase(unittest.TestCase):
         self.get_json("/api/tracks/frame?path=debug/lauf.mp4&frame=1")
         self.assertFalse(self.truth.exists())
         self.assertIsNone(self.videos()["debug/lauf.mp4"]["coverage"])
+
+    # -- Bewertbarkeit unabhaengig vom Lebenszyklus ------------------------
+
+    def test_provisional_track_ist_bewertbar(self):
+        """Ein echter Athlet, den der Lifecycle nur provisional gefuehrt hat.
+
+        Das Urteil ist ein Personenlabel, keine Aussage ueber den Lifecycle --
+        beides wird getrennt ausgewertet.
+        """
+        (self.root / "debug" / "lauf.tracks.jsonl").write_text(
+            json.dumps({
+                "track_id": 41, "role": "unknown", "role_score": 0.0,
+                "state": "provisional", "duration": 0.2, "number_of_detections": 3,
+            }) + "\n", encoding="utf-8")
+        (self.root / "debug" / "lauf.jsonl").write_text(
+            "\n".join(json.dumps({
+                "timestamp": 110.0 + f * 0.1, "track_id": 41, "class": "person",
+                "confidence": 0.29, "bbox": [660, 280, 715, 455], "frame": f,
+                "state": "provisional",
+            }) for f in (1032, 1033, 1034)) + "\n", encoding="utf-8")
+
+        res = self.post("/api/ground-truth/track", {
+            "path": "debug/lauf.mp4", "track_id": 41, "human_role": "athlete",
+            "frame": 1033,
+        })
+        entry = res["entry"]
+        self.assertEqual(entry["human_role"], "athlete")
+        self.assertEqual(entry["track_state"], "provisional")
+        self.assertEqual(entry["frame"], 1033)
+
+        # In der Auswertung ist das ein verfehlter Athlet -- die Rolle war
+        # 'unknown' -- und kein Trackfehler.
+        data = self.get_json("/api/tracks?path=debug/lauf.mp4")
+        counters = data["evaluation"]["counters"]
+        self.assertEqual(counters["missed_athlete"], 1)
+        self.assertEqual(counters["track_errors"], 0)
+
+    def test_bewertung_ohne_passendes_bild_nimmt_die_naechste_beobachtung(self):
+        res = self.post("/api/ground-truth/track", {
+            "path": "debug/lauf.mp4", "track_id": 1, "human_role": "athlete",
+            "frame": 9999,
+        })
+        # Box und Zeitstempel stammen aus einem Bild, in dem es den Track gibt.
+        self.assertEqual(res["entry"]["bbox"], [10.0, 20.0, 60.0, 220.0])
+        self.assertLessEqual(res["entry"]["frame"], 9)
+
+    def test_neue_trackdatei_wird_bemerkt(self):
+        """Der Zwischenspeicher darf einen neuen Lauf nicht verdecken."""
+        vorher = self.get_json("/api/tracks?path=debug/lauf.mp4")
+        self.assertEqual(len(vorher["tracks"]), 1)
+
+        pfad = self.root / "debug" / "lauf.tracks.jsonl"
+        rows = [json.loads(l) for l in pfad.read_text(encoding="utf-8").splitlines()]
+        rows.append({"track_id": 2, "role": "athlete", "role_score": 0.8,
+                     "state": "confirmed", "duration": 5.0,
+                     "number_of_detections": 50})
+        pfad.write_text("\n".join(json.dumps(r) for r in rows) + "\n",
+                        encoding="utf-8")
+        # mtime_ns unterscheidet sich sicher; zur Vorsicht Groesse pruefen.
+        nachher = self.get_json("/api/tracks?path=debug/lauf.mp4")
+        self.assertEqual(len(nachher["tracks"]), 2)
 
     # -- Das Alte bleibt --------------------------------------------------
 

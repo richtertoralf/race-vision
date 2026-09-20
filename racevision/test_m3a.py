@@ -17,6 +17,7 @@ Ohne Video und ohne Modell, wie die uebrigen Tests.
 
 from __future__ import annotations
 
+import os
 import unittest
 
 import numpy as np
@@ -375,6 +376,115 @@ class TestGroessenleiter(unittest.TestCase):
         self.assertEqual(size_bin(klein.height_ratio), size_bin(gross.height_ratio))
         self.assertGreater(geometry_score(gross, 0.9), geometry_score(klein, 0.9))
         self.assertAlmostEqual(quality_factor(gross, 0.9), quality_factor(klein, 0.9))
+
+
+# ---------------------------------------------------------------------------
+# Menschliche Ground Truth (M2.2) als Auswahlgrundlage
+# ---------------------------------------------------------------------------
+
+
+class TestMenschlicheGroundTruth(unittest.TestCase):
+    """Der Kern der Aenderung: der Mensch waehlt aus, nicht die Heuristik."""
+
+    def _track(self):
+        return [_obs(i * 0.1, 60.0 + i * 8.0) for i in range(60)]
+
+    def _profil(self, human, auto="athlete", state="confirmed", **kwargs):
+        cfg = BibConfig(require_human_role=("athlete",), roles=(), **kwargs)
+        return profile_track(
+            1, self._track(), _summary(role=auto, state=state),
+            BREITE, HOEHE, cfg, human_role=human,
+        )
+
+    def test_mensch_athlete_zaehlt_egal_was_die_heuristik_sagt(self):
+        for auto in ("athlete", "unknown", "spectator", "official"):
+            with self.subTest(auto=auto):
+                self.assertTrue(self._profil("athlete", auto=auto).bib_eligible)
+
+    def test_mensch_not_athlete_faellt_aus_obwohl_auto_athlete(self):
+        profil = self._profil("not_athlete", auto="athlete")
+        self.assertFalse(profil.bib_eligible)
+        self.assertIn("not_athlete", profil.reason)
+
+    def test_unclear_faellt_aus(self):
+        self.assertFalse(self._profil("unclear").bib_eligible)
+
+    def test_unbewertet_faellt_aus_auch_bei_auto_athlete(self):
+        profil = self._profil(None, auto="athlete")
+        self.assertFalse(profil.bib_eligible)
+        self.assertEqual(profil.reason, "nicht menschlich bewertet")
+
+    def test_unbewertet_ist_keine_aussage_ueber_die_person(self):
+        """Eine Teilsichtung ist kein Fehler.
+
+        ``human_role is None`` heisst, dass niemand hingesehen hat -- und
+        nicht, dass die Person kein Sportler sei. Deshalb steht das Urteil
+        unveraendert in der Ausgabe und wird nicht zu ``not_athlete``.
+        """
+        profil = self._profil(None)
+        self.assertIsNone(profil.to_dict()["human_role"])
+
+    def test_lifecycle_und_menschliche_rolle_sind_zwei_bedingungen(self):
+        profil = self._profil("athlete", state="provisional")
+        self.assertFalse(profil.bib_eligible)
+        self.assertEqual(profil.reason, "Track nicht bestaetigt")
+
+    def test_automatische_rolle_bleibt_in_der_ausgabe_stehen(self):
+        """Nebeneinander, nie ineinander umgerechnet."""
+        ausgabe = self._profil("athlete", auto="spectator").to_dict()
+        self.assertEqual(ausgabe["role"], "spectator")
+        self.assertEqual(ausgabe["human_role"], "athlete")
+
+
+class TestGroundTruthZuordnung(unittest.TestCase):
+    """Track-Kennungen sind zwischen Laeufen nicht stabil -- also wird geprueft."""
+
+    def _beobachtungen(self):
+        return {1: [_obs(0.5, 300.0), _obs(0.6, 310.0)]}
+
+    def test_passende_bewertung_wird_bestaetigt(self):
+        from .m3a import verify_ground_truth
+
+        obs = self._beobachtungen()
+        eintrag = {
+            1: {
+                "human_role": "athlete",
+                "t": 0.5,
+                "frame": obs[1][0]["frame"],
+                "bbox": obs[1][0]["bbox"],
+            }
+        }
+        self.assertEqual(verify_ground_truth(eintrag, obs), [])
+
+    def test_abweichende_box_wird_nicht_zurechtgebogen(self):
+        from .m3a import verify_ground_truth
+
+        obs = self._beobachtungen()
+        eintrag = {1: {"human_role": "athlete", "t": 0.5, "frame": obs[1][0]["frame"],
+                       "bbox": [0.0, 0.0, 10.0, 20.0]}}
+        problems = verify_ground_truth(eintrag, obs)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("weicht", problems[0])
+
+    def test_fehlender_zeitpunkt_faellt_auf(self):
+        from .m3a import verify_ground_truth
+
+        eintrag = {1: {"human_role": "athlete", "t": 99.0, "bbox": None}}
+        problems = verify_ground_truth(eintrag, self._beobachtungen())
+        self.assertEqual(len(problems), 1)
+        self.assertIn("keine Beobachtung", problems[0])
+
+    def test_unbekannte_sitzung_wird_abgelehnt(self):
+        import json, tempfile
+
+        from .m3a import GroundTruthError, load_ground_truth
+
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
+            json.dump({"version": 1, "sessions": {"debug/a.mp4": {"tracks": {}}}}, handle)
+            pfad = handle.name
+        with self.assertRaises(GroundTruthError):
+            load_ground_truth(pfad, "debug/b.mp4")
+        os.unlink(pfad)
 
 
 if __name__ == "__main__":

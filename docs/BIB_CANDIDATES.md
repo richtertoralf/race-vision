@@ -38,6 +38,76 @@ davon unberührt; `bib_eligible` überschreibt nichts und löscht nichts.
 
 ---
 
+## Wer ausgewählt wird: der Mensch, nicht die Heuristik
+
+Seit M2.2 gibt es menschlich bestätigte Athleten. **Sie sind die
+Entwicklungsbasis für M3a.** Die automatische Rollenklassifikation
+(`athlete` / `official` / `spectator` / `unknown`) spielt für die Auswahl
+keine Rolle mehr — sie wird nur noch mitgeschrieben.
+
+Der Grund ist einfach: sonst erschiene jeder Fehler der Rollenheuristik später
+als BIB-Fehler. Die beiden Fehlerquellen werden hier bewusst getrennt.
+
+Ein Track ist für M3a relevant, wenn **beides** gilt:
+
+```text
+track.state == "confirmed"          technischer Lebenszyklus (M2.1)
+ground_truth.human_role == "athlete"  menschliches Urteil (M2.2)
+```
+
+Das ist nicht dasselbe und wird nie ineinander umgerechnet. Der Lebenszyklus
+ist eine Aussage über die *Spur*, die menschliche Rolle eine über die *Person*.
+
+| automatisch | menschlich | M3a |
+|---|---|---|
+| `athlete` | `athlete` | verwenden |
+| `unknown` | `athlete` | **verwenden** |
+| `spectator` | `athlete` | **verwenden** |
+| `athlete` | `not_athlete` | nicht verwenden |
+| `athlete` | *nicht bewertet* | **nicht verwenden** |
+| beliebig | `unclear` | nicht verwenden |
+
+### Nicht bewertet ist keine Aussage
+
+Videos dürfen teilweise gesichtet sein; das ist kein Fehler. Ein Track ohne
+menschliches Urteil wird ignoriert — und zwar **nicht**, weil die Person kein
+Sportler wäre, sondern weil niemand hingesehen hat. In der Ausgabe steht
+deshalb `"human_role": null` und niemals ein ersatzweise angenommenes
+`not_athlete`.
+
+### Die Zuordnung wird geprüft, nicht angenommen
+
+Track-Kennungen sind zwischen Läufen nicht stabil. Genau deshalb speichert
+M2.2 zu jedem Urteil zusätzlich Zeitpunkt, Bildnummer und Box.
+
+M3a nutzt das: zu jedem bewerteten Track wird nachgesehen, ob die gespeicherte
+Box zur Box desselben Tracks zum selben Zeitpunkt in **dieser** Lauf-Ausgabe
+passt. Stimmt etwas nicht, bricht das Werkzeug ab, statt zurechtzubiegen:
+
+```text
+Fehler: Die Bewertungen aus 'debug/…' gehoeren nicht zu dieser Lauf-Ausgabe.
+M3a ordnet nichts zurecht -- pruefe, ob --observations wirklich der Lauf ist,
+an dem gesichtet wurde.
+```
+
+Damit gilt eine Track-Kennung **nur innerhalb genau des Laufs, an dem
+gesichtet wurde**. Eine Kennung aus einer anderen Sitzung auf einen neu
+erzeugten Lauf zu übertragen wäre geraten — und geraten wird hier nicht.
+
+### Die Datei wird nur gelesen
+
+Die Sichtung findet im Review-Player des **Original-Checkouts** statt, und dort
+liegt auch die Wahrheit:
+
+```text
+/home/tori/race-vision/review/track_ground_truth.json
+```
+
+M3a liest diese Datei ausschließlich und schreibt nie hinein. Seine eigenen
+Ergebnisse landen unter `debug/` im M3a-Arbeitsbaum.
+
+---
+
 ## Zwei Größenmaße, nicht eins
 
 | Maß | Was es sagt |
@@ -211,22 +281,32 @@ Das ist Absicht: M3a bewegt sich auf genau den Tracks, die M2.1 gemeldet hat,
 damit ein Unterschied im Ergebnis auch wirklich M3a zuzuschreiben ist.
 
 ```bash
+RV=/home/tori/race-vision      # Original-Checkout: Läufe, Videos, Ground Truth
+
 .venv/bin/python -m racevision.m3a \
-  --scene        m2.1-A-crosslauf-sport \
-  --observations debug/m2.1-A-crosslauf-sport.jsonl \
-  --summaries    debug/m2.1-A-crosslauf-sport.tracks.jsonl \
-  --video        crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \
-  --out          debug/m3a-candidates
+  --scene        m2.1-F-sayda-dicht \
+  --observations $RV/debug/m2.1-F-sayda-dicht.jsonl \
+  --summaries    $RV/debug/m2.1-F-sayda-dicht.tracks.jsonl \
+  --video        "$RV/youtube/53. Herbstcross-Lauf Sayda 2026 …mp4" \
+  --ground-truth $RV/review/track_ground_truth.json \
+  --out          debug/m3a-groundtruth
 ```
 
-Die Größenleiter über alle bestätigten Tracks, unabhängig von der Rolle:
+`--ground-truth-session` benennt das Debugvideo der Sichtungssitzung;
+ohne Angabe wird `debug/<szene>.mp4` genommen. `--human-role` ändert, welche
+Urteile zählen (Standard `athlete`).
+
+Die Größenleiter derselben Athleten, von klein nach groß:
 
 ```bash
-.venv/bin/python -m racevision.m3a \
-  --scene m2.1-A-crosslauf-sport ... \
-  --out debug/m3a-size-study \
-  --roles alle --min-height-ratio 0.04 --min-height-px 30 --ladder
+.venv/bin/python -m racevision.m3a … \
+  --ground-truth $RV/review/track_ground_truth.json \
+  --out debug/m3a-gt-leiter \
+  --min-height-ratio 0.04 --min-height-px 30 --ladder
 ```
+
+Ohne `--ground-truth` entscheidet die automatische Rolle (`--roles`). Das
+taugt zum Erkunden, **nicht** als Entwicklungsbasis.
 
 ### Zwei Durchgänge
 
@@ -265,6 +345,7 @@ Je Track stehen in `tracks.jsonl` unter anderem:
   "track_id": 47,
   "state": "confirmed",
   "role": "athlete",
+  "human_role": null,
   "first_seen": 127.548,
   "duration": 10.822,
   "number_of_detections": 100,

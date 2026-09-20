@@ -136,7 +136,23 @@ class BibConfig:
     margin: float = 0.08             # Kontext um die Box, Anteil der Boxgroesse
 
     # -- Welche Tracks ueberhaupt betrachtet werden ---------------------------
+    #
+    # Zwei Wege, und sie schliessen einander aus.
+    #
+    # ``roles`` ist die **automatische** Rolleneinschaetzung aus M2. Sie war
+    # der erste Weg und taugt zum Erkunden, aber nicht als Entwicklungsbasis:
+    # ein Fehler der Rollenheuristik wuerde als BIB-Fehler erscheinen.
+    #
+    # ``require_human_role`` ist die **menschliche** Ground Truth aus M2.2.
+    # Damit werden Fehler der Rollenklassifikation von der BIB-Entwicklung
+    # getrennt. Ist sie gesetzt, spielt die automatische Rolle fuer die
+    # Auswahl keine Rolle mehr -- sie wird nur noch mitgeschrieben.
+    #
+    # Beides ist nicht dasselbe wie ``confirmed_only``: der Lebenszyklus ist
+    # eine technische Aussage ueber die Spur, die menschliche Rolle eine
+    # fachliche ueber die Person. Fuer M3a wird beides verlangt.
     roles: tuple[str, ...] = (ATHLETE,)
+    require_human_role: tuple[str, ...] = ()
     confirmed_only: bool = True
     min_usable_frames: int = 1
 
@@ -356,6 +372,7 @@ class TrackProfile:
     state: str
     role: str
     role_score: float
+    human_role: str | None
     first_seen: float
     last_seen: float
     duration: float
@@ -389,8 +406,11 @@ class TrackProfile:
         return {
             "track_id": self.track_id,
             "state": self.state,
+            # Automatische Einschaetzung und menschliches Urteil stehen
+            # nebeneinander und werden nie ineinander umgerechnet.
             "role": self.role,
             "role_score": round(self.role_score, 3),
+            "human_role": self.human_role,
             "first_seen": round(self.first_seen, 3),
             "last_seen": round(self.last_seen, 3),
             "duration": round(self.duration, 3),
@@ -432,11 +452,16 @@ def profile_track(
     frame_width: int,
     frame_height: int,
     config: BibConfig | None = None,
+    human_role: str | None = None,
 ) -> TrackProfile:
     """Baut das Groessenprofil eines Tracks aus seinen Beobachtungen.
 
     ``observations`` sind die Zeilen der M2.1-Beobachtungsdatei dieses Tracks,
     zeitlich sortiert. Sie werden nur gelesen.
+
+    ``human_role`` ist das menschliche Urteil aus M2.2, falls dieser Track
+    gesichtet wurde. ``None`` heisst **nicht bewertet** -- und das ist
+    ausdruecklich keine Aussage darueber, dass die Person kein Sportler sei.
     """
     cfg = config or BibConfig()
     summary = summary or {}
@@ -447,6 +472,7 @@ def profile_track(
         state=str(summary.get("state") or (observations[-1]["state"] if observations else "?")),
         role=str(summary.get("role", "unknown")),
         role_score=float(summary.get("role_score", 0.0)),
+        human_role=human_role,
         first_seen=times[0] if times else 0.0,
         last_seen=times[-1] if times else 0.0,
         duration=(times[-1] - times[0]) if times else 0.0,
@@ -507,9 +533,17 @@ def _track_verdict(profile: TrackProfile, cfg: BibConfig) -> tuple[bool, str]:
     Die Reihenfolge ist die der Aussagekraft: erst wer der Track ist, dann wie
     gross er wurde. So sagt der Grund etwas, statt nur "nein".
     """
+    if cfg.require_human_role:
+        # Die menschliche Ground Truth steht vorn, weil sie die Auswahl
+        # bestimmt. Ein nicht gesichteter Track faellt heraus -- nicht weil er
+        # kein Sportler waere, sondern weil niemand hingesehen hat.
+        if profile.human_role is None:
+            return False, "nicht menschlich bewertet"
+        if profile.human_role not in cfg.require_human_role:
+            return False, f"menschlich '{profile.human_role}'"
     if cfg.confirmed_only and profile.state != "confirmed":
         return False, "Track nicht bestaetigt"
-    if cfg.roles and profile.role not in cfg.roles:
+    if not cfg.require_human_role and cfg.roles and profile.role not in cfg.roles:
         return False, f"Rolle '{profile.role}' nicht betrachtet"
     if profile.usable_frames < cfg.min_usable_frames:
         worst = max(profile.reject_reasons.items(), key=lambda kv: kv[1], default=("", 0))

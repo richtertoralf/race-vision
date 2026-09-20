@@ -1946,6 +1946,48 @@ Rollenklassifikation bleibt unverändert, `bib_eligible` überschreibt nichts.
 Einzelheiten, Datenformat und Begründungen:
 [`docs/BIB_CANDIDATES.md`](docs/BIB_CANDIDATES.md).
 
+## Ausgewählt wird über die menschliche Ground Truth
+
+Die Entwicklungsbasis für die BIB-Erkennung sind **ausschließlich menschlich
+bestätigte Athleten** aus M2.2. Die automatische Rollenklassifikation
+entscheidet nichts mehr; sie wird nur noch mitgeschrieben.
+
+Sonst erschiene jeder Fehler der Rollenheuristik später als BIB-Fehler. Die
+beiden Fehlerquellen werden getrennt.
+
+Ein Track zählt, wenn **beides** gilt:
+
+```text
+track.state == "confirmed"             technischer Lebenszyklus (M2.1)
+ground_truth.human_role == "athlete"   menschliches Urteil (M2.2)
+```
+
+Das ist nicht dasselbe. Der Lebenszyklus ist eine Aussage über die *Spur*, die
+menschliche Rolle eine über die *Person*. Ein `unknown` oder `spectator` der
+Heuristik, den der Mensch als Athleten bestätigt hat, wird verwendet; ein
+automatisches `athlete` ohne menschliches Urteil nicht.
+
+**Nicht bewertet ist keine Aussage.** Videos dürfen teilweise gesichtet sein.
+Ein Track ohne Urteil wird ignoriert — nicht weil die Person kein Sportler
+wäre, sondern weil niemand hingesehen hat. In der Ausgabe steht
+`"human_role": null`, nie ein ersatzweise angenommenes `not_athlete`.
+
+**Die Zuordnung wird geprüft, nicht angenommen.** Track-Kennungen sind zwischen
+Läufen nicht stabil — genau deshalb speichert M2.2 zusätzlich Zeitpunkt,
+Bildnummer und Box. M3a sieht zu jedem bewerteten Track nach, ob die
+gespeicherte Box zur Box desselben Tracks zum selben Zeitpunkt in **dieser**
+Lauf-Ausgabe passt, und bricht ab, statt zurechtzubiegen. Eine Kennung gilt
+damit nur innerhalb genau des Laufs, an dem gesichtet wurde.
+
+Die Datei wird **nur gelesen**:
+
+```text
+/home/tori/race-vision/review/track_ground_truth.json
+```
+
+Dort wird gesichtet, dort liegt die Wahrheit. M3a schreibt seine Ergebnisse
+ausschließlich in den eigenen Arbeitsbaum.
+
 ## Nichts wird neu gerechnet
 
 M3a liest die Ausgabe eines **abgeschlossenen** M2.1-Laufs — Beobachtungen und
@@ -2118,11 +2160,17 @@ Die Debugdaten gehören nicht ins Repository; `debug/` steht in `.gitignore`.
 * **Keine Startnummer gelesen**, keine lokalisiert, keine Aussage darüber, ob
   die Person überhaupt eine trägt. Es gibt in der Ausgabe kein Feld, das so
   etwas behaupten könnte — die Tests prüfen das nach.
-* **Die Rollenschranke ist die größere Verlustquelle als die Größenschranke.**
-  Über die sechs Szenen erreichen 151 bestätigte Tracks BIB-taugliche Größe,
-  tragen aber nicht die Rolle `athlete` — überwiegend `unknown`. Dem stehen 75
-  als `bib_eligible` erkannte gegenüber. Ob das Fehler sind oder zu Recht
-  aussortierte Zuschauer, ist offen und mit `--roles alle` nachzusehen.
+* **Die Größenverteilung oben stammt aus der automatischen Rolle** und ist
+  damit Erkundungsmaterial, keine BIB-Testbasis. Sie bleibt hier stehen, weil
+  sie die Frage nach dem ersten Gate beantwortet — die Auswahl der Testtracks
+  läuft seit M2.2 über die menschliche Ground Truth.
+* **Die menschlich bestätigten Athleten sind fast alle groß.** Von 22
+  bestätigten Athleten in den drei M2.1-Sichtungen erreichen 21 mehr als die
+  halbe Bildhöhe. Das ist ein Auswahleffekt der Sichtung — im Debugvideo
+  erkennt man einen Athleten dann als solchen, wenn er groß ist. Für die Frage
+  nach der unteren Grenze der Lesbarkeit trägt dieser Datensatz deshalb noch
+  wenig bei; die Größenleiter hilft, weil sie *dieselben* Athleten auch in
+  ihren kleinen Momenten zeigt.
 * **Die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind Startwerte,
   damit überhaupt eine Verteilung entsteht. Sie sind Argumente der
   Kommandozeile und keine Konstanten im Code.

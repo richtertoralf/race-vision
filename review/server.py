@@ -483,6 +483,9 @@ class Handler(BaseHTTPRequestHandler):
                 "path": rel,
                 **payload,
                 "session": session,
+                # Eine Quelle fuer den Sichtungsgrad, damit Seitenleiste,
+                # Knoepfe und Auswertung nicht auseinanderlaufen koennen.
+                "coverage": groundtruth.effective_coverage(session),
                 "evaluation": groundtruth.evaluate(session, payload.get("tracks", {})),
             }
         )
@@ -624,12 +627,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def api_videos(self) -> None:
         reviews = self.store.snapshot()
+        sessions = self.ground_truth.snapshot()
         videos = self.library.scan()
         for video in videos:
             entry = reviews.get(video["path"], {})
             video["status"] = entry.get("status", DEFAULT_STATUS)
             video["note"] = entry.get("note", "")
             video["marks"] = entry.get("marks", [])
+
+            # Der Sichtungsgrad ist etwas anderes als der Videostatus. Er kommt
+            # allein aus dem gespeicherten coverage-Wert -- niemals aus der Zahl
+            # bewerteter Tracks: ein Video kann vollstaendig gesichtet sein und
+            # trotzdem unbewertete Tracks enthalten.
+            video["coverage"] = groundtruth.effective_coverage(
+                sessions.get(video["path"])
+            )
         groups: dict[str, list] = {}
         for video in videos:
             groups.setdefault(video["group"], []).append(video)

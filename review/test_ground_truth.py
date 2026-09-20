@@ -144,6 +144,117 @@ class StoreTestCase(unittest.TestCase):
         self.assertEqual(self.store.snapshot(), {})
 
 
+class EffectiveCoverageTestCase(unittest.TestCase):
+    """Die drei Zustaende der Sichtung -- unabhaengig von der Trackanzahl."""
+
+    def test_keine_sitzung_ist_nicht_gesichtet(self):
+        self.assertIsNone(groundtruth.effective_coverage(None))
+        self.assertIsNone(groundtruth.effective_coverage({}))
+
+    def test_sitzung_ohne_ausdruecklichen_wert_ist_teilweise(self):
+        self.assertEqual(
+            groundtruth.effective_coverage({"tracks": {"1": {}}}), "partial"
+        )
+
+    def test_ausdrueckliche_werte(self):
+        self.assertEqual(
+            groundtruth.effective_coverage({"coverage": "partial"}), "partial"
+        )
+        self.assertEqual(
+            groundtruth.effective_coverage({"coverage": "complete"}), "complete"
+        )
+
+    def test_trackanzahl_aendert_nichts(self):
+        wenig = {"coverage": "complete", "tracks": {"1": {}}}
+        viel = {"coverage": "complete", "tracks": {str(i): {} for i in range(50)}}
+        self.assertEqual(
+            groundtruth.effective_coverage(wenig),
+            groundtruth.effective_coverage(viel),
+        )
+        # Und ohne einen einzigen bewerteten Track bleibt es "complete".
+        self.assertEqual(
+            groundtruth.effective_coverage({"coverage": "complete", "tracks": {}}),
+            "complete",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Oberflaeche: statische Pruefung der Darstellung
+# ---------------------------------------------------------------------------
+
+
+STATIC = Path(__file__).resolve().parent / "static"
+
+
+class DarstellungTestCase(unittest.TestCase):
+    """Prüft die Auszeichnung, nicht das Aussehen.
+
+    Der Fehler, der hier gefunden wurde: das JavaScript setzte die Klasse
+    ``is-active`` korrekt, aber es gab keine einzige CSS-Regel dafür — der
+    ausgewählte Zustand war schlicht unsichtbar. Genau das fangen diese Tests.
+    """
+
+    def setUp(self) -> None:
+        self.css = (STATIC / "style.css").read_text(encoding="utf-8")
+        self.html = (STATIC / "index.html").read_text(encoding="utf-8")
+        self.js = (STATIC / "app.js").read_text(encoding="utf-8")
+
+    def test_auswahlknoepfe_haben_eine_sichtbare_aktivregel(self):
+        for klasse in ("coverage", "human", "trackerr"):
+            with self.subTest(klasse=klasse):
+                self.assertIn(f".{klasse}.is-active", self.css)
+
+    def test_aktiver_zustand_nicht_allein_ueber_farbe(self):
+        block = self.css.split(".human.is-active, .trackerr.is-active, .coverage.is-active")[1]
+        block = block.split("}")[0]
+        self.assertIn("font-weight", block)
+        self.assertIn("border-color", block)
+        # Zusaetzlich ein Haekchen, damit es auch ohne Farbwahrnehmung lesbar ist.
+        self.assertIn(".coverage.is-active::before", self.css)
+        self.assertIn('content: "✓ "', self.css)
+
+    def test_beide_sichtungsknoepfe_vorhanden(self):
+        self.assertIn('data-coverage="partial"', self.html)
+        self.assertIn('data-coverage="complete"', self.html)
+
+    def test_zustand_wird_aus_dem_serverwert_gerendert(self):
+        # Nicht optimistisch beim Klick einfaerben, sondern aus gt.coverage.
+        self.assertIn("const coverage = gt.coverage;", self.js)
+        self.assertIn('setAttribute("aria-pressed"', self.js)
+
+    def test_sichtungsgrad_steht_in_der_videoliste(self):
+        self.assertIn('coverage.className', self.js)
+        self.assertIn("coverage-tag", self.js)
+        self.assertIn(".item .coverage-tag", self.css)
+        self.assertIn("Sichtung: ${coverageText(video.coverage)}", self.js)
+
+    def test_drei_beschriftungen(self):
+        self.assertIn('"nicht gesichtet"', self.js)
+        self.assertIn('partial: "teilweise"', self.js)
+        self.assertIn('complete: "vollständig"', self.js)
+
+    def test_sichtungsgrad_nicht_aus_der_trackanzahl(self):
+        """Die Anzeige haengt am coverage-Wert, nicht an bewerteten Tracks."""
+        self.assertIn("coverageText(video.coverage)", self.js)
+        self.assertNotIn("coverageText(video.tracks", self.js)
+
+    def test_videostatus_bleibt_eigenstaendig(self):
+        # Das Haekchen links bedeutet weiterhin "geeignet".
+        self.assertIn('STATUS_BADGE = { geeignet: "✓"', self.js)
+        self.assertIn(".item .badge.geeignet", self.css)
+        # ... und ist etwas anderes als der Sichtungsgrad.
+        self.assertIn(".item .coverage-tag.is-complete", self.css)
+
+    def test_sichtungsfilter_unabhaengig_vom_statusfilter(self):
+        self.assertIn('data-coverage-filter="none"', self.html)
+        self.assertIn("state.coverageFilter", self.js)
+        self.assertIn("statusOk && coverageOk", self.js)
+
+    def test_seitenleiste_wird_ohne_neuladen_aktualisiert(self):
+        self.assertIn("function syncCoverageInList()", self.js)
+        self.assertIn("syncCoverageInList();", self.js)
+
+
 # ---------------------------------------------------------------------------
 # Auswertung
 # ---------------------------------------------------------------------------
@@ -502,6 +613,112 @@ class ApiTestCase(unittest.TestCase):
         self.thread.start()
         data = self.get_json("/api/tracks?path=debug/lauf.mp4")
         self.assertEqual(data["session"]["tracks"]["1"]["human_role"], "athlete")
+
+    # -- Sichtungsgrad in der Videoliste -----------------------------------
+
+    def videos(self):
+        data = self.get_json("/api/videos")
+        return {v["path"]: v for g in data["groups"] for v in g["videos"]}
+
+    def test_ohne_eintrag_ist_nicht_gesichtet(self):
+        self.assertIsNone(self.videos()["debug/lauf.mp4"]["coverage"])
+        self.assertIsNone(self.videos()["crosslauf/quelle.mp4"]["coverage"])
+
+    def test_partial_erscheint_in_der_liste(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "partial"})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "partial")
+
+    def test_complete_erscheint_in_der_liste(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "complete")
+
+    def test_wechsel_von_partial_nach_complete(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "partial"})
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "complete")
+
+    def test_sichtungsgrad_ueberlebt_einen_neustart(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.thread.join(timeout=5)
+        self.httpd = server.build_server(
+            self.root, self.reviews, "127.0.0.1", 0, ground_truth=self.truth
+        )
+        self.httpd.RequestHandlerClass.library._ffprobe = None
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "complete")
+
+    def test_jedes_video_hat_seinen_eigenen_sichtungsgrad(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        videos = self.videos()
+        self.assertEqual(videos["debug/lauf.mp4"]["coverage"], "complete")
+        self.assertIsNone(videos["crosslauf/quelle.mp4"]["coverage"])
+
+    def test_trackanzahl_aendert_den_sichtungsgrad_nicht(self):
+        """Vollstaendig gesichtet heisst nicht, dass jeder Track bewertet ist."""
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        vorher = self.videos()["debug/lauf.mp4"]["coverage"]
+        self.post("/api/ground-truth/track", {
+            "path": "debug/lauf.mp4", "track_id": 1, "human_role": "athlete",
+            "frame": 2,
+        })
+        nachher = self.videos()["debug/lauf.mp4"]["coverage"]
+        self.assertEqual(vorher, "complete")
+        self.assertEqual(nachher, "complete")
+        # Der eine Track ist bewertet, aber das ist eine andere Groesse.
+        data = self.get_json("/api/tracks?path=debug/lauf.mp4")
+        self.assertEqual(data["evaluation"]["tracks_reviewed"], 1)
+        self.assertEqual(data["evaluation"]["coverage"], "complete")
+
+    def test_sichtungsgrad_und_videostatus_sind_unabhaengig(self):
+        """geeignet + teilweise gesichtet ist ein voellig normaler Zustand."""
+        self.post("/api/review", {"path": "debug/lauf.mp4", "status": "geeignet"})
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "partial"})
+        video = self.videos()["debug/lauf.mp4"]
+        self.assertEqual(video["status"], "geeignet")
+        self.assertEqual(video["coverage"], "partial")
+
+        # Und andersherum: der Sichtungsgrad ruehrt den Videostatus nicht an.
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["status"], "geeignet")
+
+    def test_videostatus_laesst_den_sichtungsgrad_unberuehrt(self):
+        self.post("/api/ground-truth/coverage",
+                  {"path": "debug/lauf.mp4", "coverage": "complete"})
+        self.post("/api/review", {"path": "debug/lauf.mp4", "status": "ungeeignet"})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "complete")
+
+    def test_gesichtete_bereiche_sind_unabhaengig_vom_sichtungsgrad(self):
+        self.post("/api/ground-truth/range",
+                  {"path": "debug/lauf.mp4", "from": 10, "to": 200})
+        self.post("/api/ground-truth/range",
+                  {"path": "debug/lauf.mp4", "from": 720, "to": 870})
+        self.assertEqual(self.videos()["debug/lauf.mp4"]["coverage"], "partial")
+
+        res = self.post("/api/ground-truth/coverage",
+                        {"path": "debug/lauf.mp4", "coverage": "complete"})
+        # coverage geaendert, Bereiche unveraendert.
+        self.assertEqual(len(res["session"]["reviewed_ranges"]), 2)
+        self.assertEqual(res["session"]["coverage"], "complete")
+
+    def test_oeffnen_speichert_nichts(self):
+        """Ein Video anzusehen darf keinen Ground-Truth-Eintrag anlegen."""
+        self.get_json("/api/tracks?path=debug/lauf.mp4")
+        self.get_json("/api/tracks/frame?path=debug/lauf.mp4&frame=1")
+        self.assertFalse(self.truth.exists())
+        self.assertIsNone(self.videos()["debug/lauf.mp4"]["coverage"])
 
     # -- Das Alte bleibt --------------------------------------------------
 

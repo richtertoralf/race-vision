@@ -2,11 +2,27 @@
 
 const STATUS_BADGE = { geeignet: "✓", ungeeignet: "✗", ungeprueft: "?" };
 
+/* Der Sichtungsgrad aus dem Ground-Truth-Review. Bewusst getrennt vom
+   Videostatus geeignet/ungeeignet/ungeprueft: "geeignet + teilweise gesichtet"
+   ist ein voellig normaler Zustand, und das Haekchen links bedeutet weiterhin
+   "geeignet", nicht "fertig gesichtet". */
+const COVERAGE_LABEL = {
+  partial: "teilweise",
+  complete: "vollständig",
+};
+
+function coverageText(coverage) {
+  return COVERAGE_LABEL[coverage] || "nicht gesichtet";
+}
+
 const el = (id) => document.getElementById(id);
 
 const state = {
   groups: [],
   filter: "alle",
+  // Zweiter, unabhaengiger Filter. "geeignet + teilweise gesichtet" ist ein
+  // normaler Zustand, deshalb duerfen sich die beiden nicht vermischen.
+  coverageFilter: "alle",
   current: null, // Pfad des gewählten Videos
   visible: [], // Pfade der aktuell sichtbaren Videos
 };
@@ -65,7 +81,12 @@ async function loadVideos(keepCurrent = true) {
 }
 
 function matchesFilter(video) {
-  return state.filter === "alle" || video.status === state.filter;
+  const statusOk = state.filter === "alle" || video.status === state.filter;
+  const wanted = state.coverageFilter;
+  const coverageOk =
+    wanted === "alle" ||
+    (wanted === "none" ? !video.coverage : video.coverage === wanted);
+  return statusOk && coverageOk;
 }
 
 function renderList() {
@@ -135,6 +156,14 @@ function renderItem(video) {
   if (video.marks.length) bits.push(`${video.marks.length} Marken`);
   sub.textContent = bits.join(" · ");
   button.appendChild(sub);
+
+  // Eigene Zeile, damit der Sichtungsgrad nicht mit Laufzeit und Groesse
+  // verschwimmt. Als Text, nicht nur als Farbe.
+  const coverage = document.createElement("span");
+  coverage.className =
+    "coverage-tag" + (video.coverage ? ` is-${video.coverage}` : " is-none");
+  coverage.textContent = `Sichtung: ${coverageText(video.coverage)}`;
+  button.appendChild(coverage);
 
   button.addEventListener("click", () => selectVideo(video.path));
   return button;
@@ -377,6 +406,16 @@ for (const button of document.querySelectorAll(".filter")) {
   });
 }
 
+for (const button of document.querySelectorAll(".cfilter")) {
+  button.addEventListener("click", () => {
+    state.coverageFilter = button.dataset.coverageFilter;
+    for (const other of document.querySelectorAll(".cfilter")) {
+      other.classList.toggle("is-active", other === button);
+    }
+    renderList();
+  });
+}
+
 for (const button of document.querySelectorAll(".status")) {
   button.addEventListener("click", () => setStatus(button.dataset.status));
 }
@@ -439,6 +478,7 @@ const gt = {
   fps: 0,
   tracks: {},       // track_id -> automatische Zusammenfassung
   session: {},      // menschliche Urteile
+  coverage: null,   // "partial" | "complete" | null, kommt vom Server
   evaluation: null,
   frame: -1,
   selected: null,
@@ -474,6 +514,7 @@ async function loadTrackData(path) {
   gt.fps = data.fps || 10;
   gt.tracks = data.tracks || {};
   gt.session = data.session || {};
+  gt.coverage = data.coverage || null;
   gt.evaluation = data.evaluation;
   if (!gt.session.source_video && data.source_hint) {
     gt.session.source_video = data.source_hint;
@@ -647,6 +688,7 @@ async function saveJudgement(role) {
   gt.session = res.session;
   await refreshEvaluation();
   renderGtChrome();
+  syncCoverageInList();
   renderEditorButtons();
   renderActive();
 }
@@ -662,6 +704,7 @@ async function clearJudgement() {
   gtEl("gt-note").value = "";
   await refreshEvaluation();
   renderGtChrome();
+  syncCoverageInList();
   renderEditorButtons();
   renderActive();
 }
@@ -683,6 +726,7 @@ async function reportMissingAthlete() {
   gt.session = res.session;
   await refreshEvaluation();
   renderGtChrome();
+  syncCoverageInList();
 }
 
 async function setCoverage(coverage) {
@@ -691,9 +735,24 @@ async function setCoverage(coverage) {
     coverage,
     source_video: gtEl("gt-source").value || "",
   });
+  // Bewusst nicht optimistisch einfaerben: massgeblich ist, was der Server
+  // gespeichert hat.
   gt.session = res.session;
   await refreshEvaluation();
   renderGtChrome();
+  syncCoverageInList();
+}
+
+/** Traegt den gespeicherten Sichtungsgrad in die Videoliste nach.
+
+    Ohne Neuladen: ein Wechsel von "nicht gesichtet" auf "teilweise" soll
+    sofort links sichtbar sein. */
+function syncCoverageInList() {
+  const video = findVideo(gt.path);
+  if (!video) return;
+  if (video.coverage === gt.coverage) return;
+  video.coverage = gt.coverage;
+  renderList();
 }
 
 async function storeRange() {
@@ -714,6 +773,7 @@ async function refreshEvaluation() {
   const data = await res.json();
   gt.evaluation = data.evaluation;
   gt.session = data.session || {};
+  gt.coverage = data.coverage || null;
 }
 
 /* ---------------------------------------------------------- Anzeige */
@@ -725,9 +785,14 @@ function renderGtChrome() {
     `${judged} von ${total} Tracks bewertet · ` +
     `${(gt.session.missing_athletes || []).length} mal „Athlete fehlt“`;
 
-  const coverage = gt.session.coverage || "partial";
+  // Dreiwertig: ohne Ground-Truth-Eintrag ist *keiner* der beiden Knoepfe
+  // aktiv. Ein Vorgabewert "partial" wuerde behaupten, es sei schon gesichtet
+  // worden.
+  const coverage = gt.coverage;
   for (const button of document.querySelectorAll(".coverage")) {
-    button.classList.toggle("is-active", button.dataset.coverage === coverage);
+    const active = coverage !== null && button.dataset.coverage === coverage;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
   }
 
   gtEl("gt-range-state").textContent =
@@ -799,7 +864,7 @@ function renderEvaluation() {
       "Gesichtet",
       `${ev.tracks_reviewed} von ${ev.tracks_total} Tracks · ` +
         `${ev.tracks_unreviewed} noch nicht bewertet · ` +
-        `Sichtung ${ev.coverage === "complete" ? "vollständig" : "teilweise"}`,
+        `Sichtung: ${coverageText(ev.coverage)}`,
     ],
     [
       "Mensch",

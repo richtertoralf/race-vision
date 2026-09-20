@@ -19,6 +19,12 @@
     <button class="filter" data-filter="geeignet">Geeignet</button>
     <button class="filter" data-filter="ungeeignet">Ungeeignet</button>
   </nav>
+  <nav id="coverage-filters" title="Sichtungsgrad der Ground-Truth-Bewertung">
+    <button class="cfilter is-active" data-coverage-filter="alle">Sichtung: alle</button>
+    <button class="cfilter" data-coverage-filter="none">nicht</button>
+    <button class="cfilter" data-coverage-filter="partial">teilweise</button>
+    <button class="cfilter" data-coverage-filter="complete">vollständig</button>
+  </nav>
   <div id="videolist"></div>
   <footer>
     <button id="reload" title="Verzeichnis erneut nach Videos durchsuchen">Neu einlesen</button>

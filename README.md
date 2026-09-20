@@ -1922,3 +1922,413 @@ alles Übrige ist sichtbar und anklickbar.
 
 Einzelheiten, Datenformat und Grenzen der Aussagekraft:
 [`docs/GROUND_TRUTH_REVIEW.md`](docs/GROUND_TRUTH_REVIEW.md).
+
+---
+
+# Stufe M3a: Wer ist überhaupt groß genug für eine Startnummer?
+
+> Groß genug für einen Leseversuch ist noch keine gelesene Startnummer.
+
+M3a beginnt **nicht** mit OCR. Es beginnt mit der Frage davor: von den
+bestätigten Tracks, die M2.1 meldet — welche zeigen die Person überhaupt so
+groß und so vollständig, dass ein Leseversuch sinnvoll wäre?
+
+Dafür bekommt ein bestätigter `athlete`-Track eine zusätzliche Eigenschaft:
+
+```text
+bib_eligible = true / false
+```
+
+Das heißt **nicht**, dass eine Startnummer erkannt wurde. Es heißt nicht
+einmal, dass die Person eine trägt. Es heißt nur: die Größe reicht. Die
+Rollenklassifikation bleibt unverändert, `bib_eligible` überschreibt nichts.
+
+Einzelheiten, Datenformat und Begründungen:
+[`docs/BIB_CANDIDATES.md`](docs/BIB_CANDIDATES.md).
+
+## Der Produktionspfad kennt keinen Menschen
+
+Im Livebetrieb steht niemand daneben und bestätigt Tracks. Deshalb hängt
+**kein produktiver Pfad** von `human_role` oder von `track_ground_truth.json`
+ab:
+
+```text
+confirmed track → automatische Athlete-Einstufung → BIB-Eignung
+→ Kandidatenframes → BIB-Lokalisierung → OCR → Beobachtungsereignis
+```
+
+Ein M3a-Lauf funktioniert ohne jede Ground-Truth-Datei vollständig. Die
+menschlichen Label aus M2.2 hängen sich **daneben**, nicht dazwischen: sie
+ändern weder die Auswahl der Tracks noch die der Kandidatenframes, sondern
+liefern eine Referenzgruppe, den Vergleich automatisch gegen menschlich und den
+Ausschluss verworfener Tracks.
+
+An jedem Track steht `production_selected` — ob der Produktionspfad ihn gewählt
+hätte, berechnet allein aus Lebenszyklus und automatischer Rolle. Genau daran
+lässt sich messen, was die Heuristik verfehlt.
+
+## Zwei Datensätze, nie in einer Kennzahl
+
+Nicht alle Videos und nicht alle Tracks sind gesichtet. Jeder Ausgabesatz trägt
+deshalb seine Herkunft in `selection_source`:
+
+| `selection_source` | Bedingung | Bedeutung |
+|---|---|---|
+| `human_ground_truth` | `confirmed` + `human_role == athlete` | Referenz. Maßgeblich für jede Qualitätsaussage. |
+| `automatic_athlete` | `confirmed` + automatisch `athlete` + nicht gesichtet | Exploration. Zusätzliche Beispiele, keine Ground Truth. |
+| *(keiner)* | `human_role` ist `not_athlete` oder `unclear` | Ausgeschlossen. |
+
+`not_athlete` sticht die Heuristik. `unclear` geht in **keine** Quote ein.
+**Nicht bewertet ist keine Aussage**: ein Track ohne Urteil landet in der
+Exploration, nicht im Papierkorb, und trägt `"human_role": null`.
+
+Die beiden Gruppen werden nie addiert.
+
+## Was die Ground Truth abdeckt
+
+> Die menschlichen Label sind Ground Truth für **bestätigte Zielläufe**, nicht
+> für sämtliche Athleten im Video.
+
+Gesichtet wurde entlang der Ziellinie. Wer im Hintergrund joggt, sich warmläuft
+oder eine Runde vorher vorbeikommt, wurde in aller Regel nicht beurteilt — auch
+dann nicht, wenn er ein Athlet ist.
+
+Deshalb lässt sich **Recall** rechnen (von den bestätigten Zielläufen: wie
+viele hat die Heuristik `athlete` genannt?), **Precision** aber nicht: ein
+automatisch erkannter Athlet ohne menschliches Urteil ist kein False Positive,
+sondern ein Track, den niemand angesehen hat. Er wird nie als Fehler gezählt.
+
+`python3 -m racevision.evaluate` rechnet das aus und trennt dabei drei
+Fehlerarten, die sich sonst gegenseitig die Zahlen färben: Rolle verfehlt
+(Recall-Verlust), Bestätigung verfehlt (`provisional` geblieben) und Track
+fehlt ganz.
+
+## Ein menschliches Urteil ist ein Track-Label
+
+Wer einen Track als `athlete` markiert, sagt: *diese Person ist ein Athlet* —
+für den **ganzen** Track. Nicht: *dieses Bild ist gut für eine Startnummer*.
+
+Geklickt wird irgendwann, während die Spur stabil sichtbar ist; die besten
+Bilder liegen fast immer später. Zeitpunkt, Bildnummer und Box sind deshalb
+**Identitätsanker**, kein Kandidat. `bib.py` bekommt den Anker gar nicht erst
+zu sehen — ein Test prüft nach, dass das Wort dort nicht vorkommt. Gesucht wird
+im ganzen Track.
+
+## Migration: M2-Urteile auf M2.1 heben
+
+Ein Teil der Sichtung fand an M2-Debugvideos statt. Diese Läufe sind älter als
+der Lebenszyklus und tragen kein `state`. Die Urteile gelten aber einer Person,
+nicht einem Dateiformat — und M2.1 hat am Detektor, an der Duplikatprüfung und
+am Tracker nichts geändert, nur den Lebenszyklus ergänzt. Dieselben Erkennungen,
+Zahl für Zahl; nur die Track-Kennungen können anders vergeben sein.
+
+```bash
+python3 -m racevision.migrate --ground-truth … --target-run debug/…mp4 \
+  --observations … --summaries … --from debug/m2-A-crosslauf-sport.mp4 \
+  --out debug/m3a-labels/….labels.json
+```
+
+Übertragen wird nur bei vollständiger Eindeutigkeit: genau eine Beobachtung zum
+Ankerzeitpunkt mit derselben Box auf **0,15 px**, Ziel-Track `confirmed`, kein
+zweiter Anspruch, kein Widerspruch. Sonst `unresolved` — keine
+Nächster-Nachbar-Suche, keine großzügige IoU. Jedes migrierte Label trägt
+`label_origin: "migrated_from_m2"` samt Quellvideo, Quell-Track und Anker.
+
+Die Ground-Truth-Datei wird nur gelesen; ihr SHA-256 steht vor und nach dem
+Lauf in der Provenienz.
+
+Sie liegt im Original-Checkout und ist **live** — sie ändert sich, während im
+Review-Player gesichtet wird. Für eine Messreihe wird sie deshalb einmal
+kopiert und danach nur noch die Kopie benutzt, sonst bekommt jeder Lauf einen
+anderen Stand:
+
+```bash
+cp /home/tori/race-vision/review/track_ground_truth.json \
+   debug/m3a-groundtruth-snapshot.json
+```
+
+Einzelheiten: [`docs/BIB_CANDIDATES.md`](docs/BIB_CANDIDATES.md).
+
+## Nichts wird neu gerechnet
+
+M3a liest die Ausgabe eines **abgeschlossenen** M2.1-Laufs — Beobachtungen und
+Track-Zusammenfassungen — und holt sich dazu die Originalframes aus dem
+Quellvideo. Detektor, Tracker und Rollenmodell laufen dabei nicht.
+
+Das ist Absicht. M3a bewegt sich auf genau den Tracks, die M2.1 gemeldet hat.
+Ein Unterschied im Ergebnis ist damit auch wirklich M3a zuzuschreiben und nicht
+einem nebenbei geänderten Schwellenwert weiter vorn.
+
+```bash
+.venv/bin/python -m racevision.m3a \
+  --scene        m2.1-A-crosslauf-sport \
+  --observations debug/m2.1-A-crosslauf-sport.jsonl \
+  --summaries    debug/m2.1-A-crosslauf-sport.tracks.jsonl \
+  --video        crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \
+  --out          debug/m3a-candidates
+```
+
+## Zwei Größenmaße
+
+| Maß | Was es sagt |
+|---|---|
+| `person_height_px` | Boxhöhe im Originalbild — entscheidet über die Lesbarkeit |
+| `person_height_ratio` | Boxhöhe / Bildhöhe der Quelle — bleibt über Auflösungen vergleichbar |
+
+Nur Pixel wäre falsch: dieselbe Person in derselben Entfernung hat in 1080p
+anderthalbmal so viele Pixel wie in 720p, ohne dass sie näher wäre. Nur das
+Verhältnis wäre ebenfalls falsch: es würde behaupten, 720p sei so lesbar wie 4K
+derselben Szene. Deshalb gelten beide Schranken.
+
+Das vorhandene Testmaterial ist durchweg 720p — der Unterschied wird erst
+sichtbar, wenn anderes Material dazukommt. Genau dafür steht das Verhältnis
+schon jetzt in den Daten.
+
+## Der Ausschnitt kommt aus dem Originalframe
+
+```text
+Originalvideo 1280x720
+      │
+      ├── Detector-Eingang 640x640  ──►  Boxen, zurückgerechnet auf 1280x720
+      │                                            │
+      ▼                                            ▼
+Originalframe ───────────────── Crop ──────────────┘
+```
+
+Die Rückrechnung passiert bereits in `detection.py`. M3a schneidet daraus einen
+Bildausschnitt und **skaliert ihn nie** — kein Resize, kein quadratischer
+Zuschnitt. Anders als bei der Rollenklassifikation gibt es hier keinen
+Modelleingang fester Kantenlänge, der das verlangen würde. Es gibt die Frage,
+wie viele echte Pixel auf einer Startnummer liegen, und jede Skalierung würde
+sie unbeantwortbar machen.
+
+## Ergebnis auf dem vollständig gesichteten Volllauf
+
+`m2.1-full-crosslauf-braunsdorf` — 57 Minuten Crosslauf, 761 bestätigte
+Tracks, die Ziellinie vollständig gesichtet: **119 bestätigte Zielläufe**.
+
+| | |
+|---|---:|
+| bestätigte Zielläufe | 119 |
+| davon mit Track | **119** (keiner fehlt) |
+| davon `confirmed` | 118 |
+| automatisch `athlete` | 102 |
+| **Recall der Athlete-Einstufung** | **86,4 %** |
+| `bib_eligible` | 116 von 119 |
+| Kandidatenframes | 463 |
+
+Alle 16 verfehlten Zielläufe tragen automatisch `unknown` — **keiner** wurde
+`spectator` oder `official`. Die Heuristik verwechselt Athleten also nicht mit
+Umstehenden, sie enthält sich. 13 der 16 erreichen mehr als die halbe
+Bildhöhe, sind also visuell alles andere als schwierig.
+
+Die drei nicht `bib_eligible`: zwei bleiben zu klein (61 px und 80 px), einer
+ist ein Track von 0,2 s Länge, der nie bestätigt wurde.
+
+Zusätzlich gemessen, ohne jede Ground Truth: `m2.1-full-rollski-oederan`,
+60 Minuten, 2 378 bestätigte Tracks, **368 automatische Athlete-Tracks, davon
+211 `bib_eligible`** mit 820 Kandidatenframes. Dieser Lauf ist nicht gesichtet
+und liefert deshalb ausschließlich Explorationsdaten — er zeigt aber, dass der
+Produktionspfad ohne Ground-Truth-Datei vollständig durchläuft.
+
+## Referenz und Exploration je Lauf
+
+| Lauf | best. Tracks | Referenz | `bib_eligible` | Recall | Exploration | `bib_eligible` |
+|---|---:|---:|---:|---:|---:|---:|
+| A crosslauf-sport | 63 | 22 | 18 | 81,0 % | 5 | 0 |
+| B rollski-sport | 175 | 17 | 15 | 82,4 % | 16 | 1 |
+| C rollski-publikum | 209 | 17 | 15 | 70,6 % | 2 | 1 |
+| D crosslauf-dicht | 99 | 22 | 21 | 90,9 % | 11 | 0 |
+| E sayda-zieleinlauf | 119 | 2 | 2 | 50,0 % | 0 | 0 |
+| F sayda-dicht | 210 | 12 | 12 | 83,3 % | 1 | 0 |
+| **full crosslauf-braunsdorf** | 761 | **119** | **116** | **86,4 %** | 95 | 2 |
+| full rollski-oederan *(ungesichtet)* | 2 378 | – | – | – | 368 | 211 |
+
+„Recall" ist der Anteil der bestätigten Zielläufe, die die automatische
+Einstufung `athlete` genannt hat. Die kleinen Szenen tragen zweistellige
+Stichproben — E mit zwei Tracks ist keine Aussage.
+
+Die Szenen A–F sind Ausschnitte aus demselben Material wie der Volllauf; ihre
+Zahlen sind deshalb **nicht** zum Volllauf zu addieren.
+
+## Was an den sechs M2.1-Szenen gemessen wurde
+
+**875 bestätigte Tracks** über sechs Szenen, je vier Minuten: Crosslauf
+(einfach und dicht), Rollski (Mischszene und Publikum), Sayda (Zieleinlauf und
+dicht). Größter Wert von `person_height_ratio` je Track:
+
+| Rolle | <5 % | 5–10 % | 10–20 % | 20–30 % | 30–50 % | >50 % | Tracks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `athlete` | 0 | 21 | 20 | 3 | 2 | **68** | 114 |
+| `official` | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| `spectator` | 0 | 2 | **169** | 17 | 5 | 2 | 195 |
+| `unknown` | 15 | 247 | 207 | 59 | 12 | 25 | 565 |
+| zusammen | 15 | 270 | 396 | 79 | 19 | 96 | 875 |
+
+Zwei Dinge fallen auf.
+
+**Die Verteilung ist zweigipflig, nicht glockenförmig.** `athlete`-Tracks sind
+entweder sehr groß (68 von 114 über der halben Bildhöhe) oder klein (41 unter
+20 %). Dazwischen liegt fast nichts. Das ist kein Zufall: eine statische
+Zielkamera zeigt denselben Sportler erst weit weg und dann sehr nah, und der
+Übergang dauert eine Sekunde. Ein Schwellenwert irgendwo zwischen 20 % und 40 %
+trifft deshalb kaum eine Entscheidung — er trennt zwei weit auseinanderliegende
+Häufungen.
+
+**Zuschauer haben eine eigene Größe.** 169 von 195 `spectator`-Tracks liegen im
+Bereich 10–20 %: sie stehen am Rand, in immer derselben Entfernung. Das ist
+keine Erkenntnis über Zuschauer, sondern über die Kameraposition — aber es
+erklärt, warum die relative Größe hier so sauber trennt.
+
+## Ist relative Größe ein brauchbares erstes Gate?
+
+Ja, und mit Abstand. Auf Bildebene, über alle betrachteten `athlete`-Tracks
+(12 580 Beobachtungen):
+
+| Grund, warum ein Bild ausfällt | Anteil |
+|---|---:|
+| zu klein im Bild | 67,8 % |
+| **geeignet** | **30,6 %** |
+| seitlich angeschnitten | 1,3 % |
+| Detection zu unsicher | 0,2 % |
+| unplausibles Seitenverhältnis | 0,1 % |
+| zu schmal | 0,1 % |
+
+Die Größe entscheidet praktisch allein. Alle weiteren Kriterien zusammen
+betreffen 1,7 % der Bilder. Sie sind deshalb **keine Gates, sondern
+Verfeinerungen** — sie sortieren innerhalb der bereits großen Bilder, und genau
+dort verdienen sie ihren Platz: der seitliche Bildanschnitt trifft 166 Bilder,
+und das sind gerade die größten.
+
+## Der Rand zählt nicht überall gleich
+
+* **Links und rechts** fehlt ein Teil des Oberkörpers — und dort sitzt die
+  Nummer. Das schließt aus.
+* **Oben** fehlt der Kopf, **unten** fehlen die Beine. Beides stört eine
+  Brustnummer kaum, und bei einer nahen Person ist der untere Rand der
+  Normalfall.
+
+Eine Regel „Box berührt den Bildrand, also weg" hätte genau die größten und
+damit besten Bilder weggeworfen.
+
+## Die Auswahl verteilt über das brauchbare Fenster, nicht über den Track
+
+Ein Track mit 130 Beobachtungen liefert nicht 130 brauchbare Bilder. Verteilt
+wird deshalb über die Zeit, in der die Person groß genug **war**. Sonst gingen
+bei einem Läufer, der von 60 px auf 500 px heranläuft, zwei von vier Plätzen an
+Bilder, auf denen er noch 60 px hoch war.
+
+Bei den 75 geeigneten Tracks der sechs Szenen ist dieses Fenster im Median
+**4–9 Sekunden** lang und enthält **31–87 brauchbare Bilder**. Vier Kandidaten
+daraus auszuwählen ist also reichlich bedient.
+
+## Laufzeit
+
+| Lauf | Videolänge | Profile (ohne Video) | Originalframes holen | gesamt |
+|---|---:|---:|---:|---:|
+| A–F, je Szene | 240 s | 0,1–0,8 s | 2–27 s | 3–28 s |
+| full crosslauf-braunsdorf | 3 449 s | 2,6 s | 266 s | 269 s |
+| full rollski-oederan | 3 602 s | 5,8 s | 429 s | 435 s |
+
+Die eigentliche Entscheidung — Größenprofil, `bib_eligible`, Vorauswahl der
+Zeitpunkte — kostet **unter sechs Sekunden für eine Stunde Video**. Alles
+Übrige ist Dekodieren, und zwar nur über das Zeitfenster, in dem wirklich
+Ausschnitte gebraucht werden.
+
+Zum Vergleich: M2.1 braucht für dieselben vier Minuten zwischen 837 s und
+946 s. M3a kostet **0,3 bis 3 %** davon; auf dem Volllauf läuft es mit dem
+**8- bis 13-fachen der Echtzeit**.
+
+## Zum Ansehen: die Größenleiter
+
+Die Frage „ab welcher Personengröße ist eine Startnummer überhaupt erkennbar?"
+wird hier **nicht automatisch beantwortet**. Sie wird sichtbar gemacht.
+
+`--ladder` wählt je Größenbereich **ein** Bild **derselben** Person, klein
+zuerst. Dieselbe Person, dasselbe Trikot, dieselbe Nummerngröße — nur die
+Entfernung ändert sich:
+
+```bash
+.venv/bin/python -m racevision.m3a --scene … \
+  --out debug/m3a-size-study \
+  --roles alle --min-height-ratio 0.04 --min-height-px 30 --ladder
+```
+
+Über alle gesichteten Läufe entstehen so **742 Sprossen** von 76 px bis 532 px
+(10,5 % bis 73,9 % der Bildhöhe), gleichmäßig über die Größenbereiche verteilt:
+179 im Bereich 10–20 %, 187 in 20–30 %, 189 in 30–50 % und 187 über 50 %.
+
+Die erzeugte Seite zeigt die Ausschnitte in **Originalgröße**; nichts wird
+hochgerechnet, weil eine vergrößerte Ansicht genau die Frage verfälschen würde.
+
+```bash
+python3 -m http.server 8771 --bind 0.0.0.0 -d debug/m3a-size-study
+```
+
+Die Debugdaten gehören nicht ins Repository; `debug/` steht in `.gitignore`.
+
+## Bekannte Schwächen und offene Punkte
+
+**M2.x — Athlete-Einstufung.** 86,4 % Recall auf bestätigten Zielläufen. Die
+16 Fehlschläge sind alle `unknown`, also Enthaltungen, keine Verwechslungen —
+und 13 davon sind groß im Bild. Die Rollenscores dieser Tracks streuen von 0,00
+bis 1,00, es gibt also keinen einfachen Schwellenwert, der sie einsammelt. Nicht
+untersucht und nicht optimiert; hier steht zuerst die Messung.
+
+**M2.x — Precision ist nicht gemessen und derzeit nicht messbar.** Die Ground
+Truth deckt die Ziellinie ab. Dafür bräuchte es eine Sichtung, die auch
+Nicht-Zielläufer beurteilt, oder ein Stichprobenverfahren über automatisch
+erkannte Athleten außerhalb des Ziels. Belegt sind bislang zwei
+Fehlklassifikationen (Mensch `not_athlete`, Automatik `athlete`) im Volllauf.
+
+**M2.1 — Bestätigung.** Ein bestätigter Zielläufer blieb `provisional`:
+Track 41, 0,2 s, drei Beobachtungen. Das ist eine korrekte Entscheidung der
+Regel bei einer sehr kurzen Spur, aber es ist ein verlorener Zielläufer.
+
+**M3a — die Referenz ist nach oben verzerrt.** 112 der 119 bestätigten
+Zielläufer des Volllaufs füllen mehr als die halbe Bildhöhe. Für die untere
+Grenze der Lesbarkeit trägt die Referenz deshalb wenig bei; die Größenleiter
+hilft, weil sie *dieselben* Athleten in ihren frühen, kleinen Momenten zeigt —
+sie reicht aber auch nur bis 76 px hinunter.
+
+**M3a — die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind
+Startwerte und Kommandozeilenargumente, keine Konstanten. Die Entscheidung
+gehört an die Größenleiter, nicht an eine runde Zahl.
+
+**Alles Material ist 720p.** `person_height_ratio` steht bereits in den Daten,
+lässt sich aber erst an anderem Material prüfen.
+
+## Offene Benchmark-Arbeiten
+
+* `m2.1-full-herbstcross-sayda` läuft noch; danach ist der dritte Volllauf
+  auszuwerten.
+* `m2.1-full-rollski-oederan` ist noch nicht gesichtet — 368 automatische
+  Athlete-Tracks warten auf eine Zielliniensichtung, die daraus eine zweite
+  Referenzmenge machen würde. Erst dann lässt sich der Recall auf
+  Rollski-Material messen; das Crosslauf-Ergebnis überträgt sich nicht
+  automatisch.
+* Eine Sichtung, die gezielt **kleine** Zielläufer bestätigt, würde die untere
+  Grenze der BIB-Lesbarkeit messbar machen.
+* Für Precision fehlt ein Verfahren, das auch Nicht-Zielläufer beurteilt.
+
+## Was M3a noch nicht kann
+
+* **Keine Startnummer gelesen**, keine lokalisiert, keine Aussage darüber, ob
+  die Person überhaupt eine trägt. Es gibt in der Ausgabe kein Feld, das so
+  etwas behaupten könnte — die Tests prüfen das nach.
+* **Die Größenverteilung oben stammt aus der automatischen Rolle** über alle
+  bestätigten Tracks. Sie beantwortet die Frage nach dem ersten Gate; für
+  Qualitätsaussagen gilt die Referenzgruppe.
+* **Die Referenz ist nach oben verzerrt.** Von 85 bestätigten Athleten der
+  sechs Szenen erreichen 75 mehr als die halbe Bildhöhe — im Debugvideo
+  erkennt man einen Athleten dann als solchen, wenn er groß ist. Für die untere
+  Grenze der Lesbarkeit trägt die Referenz deshalb wenig bei; die Größenleiter
+  hilft, weil sie *dieselben* Athleten in ihren frühen, kleinen Momenten zeigt.
+* **Athlet, BIB-eligible und BIB sichtbar sind drei verschiedene Aussagen.**
+  Ein bestätigter Athlet in bester Größe kann trotzdem keine sichtbare Nummer
+  zeigen — auf der anderen Körperseite, gefaltet, verdeckt, oder gar keine. Das
+  ist ein gültiger Fall und kein Fehler der Personenerkennung. Die dritte
+  Aussage macht erst die BIB-Lokalisierung.
+* **Die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind Startwerte,
+  damit überhaupt eine Verteilung entsteht. Sie sind Argumente der
+  Kommandozeile und keine Konstanten im Code.

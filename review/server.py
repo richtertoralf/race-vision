@@ -284,6 +284,21 @@ class Library:
             self._save_cache()
         return value
 
+    def _is_output(self, rel: str) -> bool:
+        """Ist dieses Video selbst eine Ausgabe des Trackers?
+
+        Erkennbar an einer gleichnamigen Datei daneben. ``.tracks.jsonl``
+        allein reicht dafuer **nicht**: aeltere Laeufe aus M1 und den ersten
+        M2-Versuchen haben nur die Beobachtungen geschrieben. Genau daran ist
+        ``guess_source`` frueher vorbeigelaufen und hat Debugvideos wie
+        ``debug/rollski-1200s.mp4`` als Quelle vorgeschlagen.
+        """
+        stem = str((self.root / rel).with_suffix(""))
+        return any(
+            Path(stem + suffix).is_file()
+            for suffix in (".tracks.jsonl", ".jsonl", ".dedup.log")
+        )
+
     def guess_source(self, rel: str) -> str:
         """Raet das Quellvideo zu einem Debugvideo anhand des Dateinamens.
 
@@ -291,23 +306,29 @@ class Library:
         Die Trackdateien selbst wissen nicht, aus welcher Aufnahme sie
         stammen, und die automatischen Ausgaben werden dafuer nicht
         nachtraeglich veraendert.
+
+        **Bei Gleichstand wird nicht geraten.** Frueher gewann der erste
+        Treffer in der Verzeichnisreihenfolge -- und weil ``debug`` vor
+        ``rollski`` kommt, wurde aus "m2-B-rollski-sport" der Vorschlag
+        ``debug/rollski-1200s.mp4`` statt der echten Aufnahme. Der Vorschlag
+        wanderte dann beim ersten Urteil in die gespeicherte Sitzung. Ein
+        leeres Feld ist besser als ein falsches: es faellt auf.
         """
         stem = Path(rel).stem.lower()
         words = {w for w in re.split(r"[^a-z0-9]+", stem) if len(w) > 3}
-        best, score = "", 0
+        if not words:
+            return ""
+        ranked: dict[int, list[str]] = {}
         for video in self.scan():
-            if video["path"] == rel:
+            if video["path"] == rel or self._is_output(video["path"]):
                 continue
-            full = self.root / video["path"]
-            # Ein anderes Debugvideo ist nie die Quelle. Erkennbar daran, dass
-            # es selbst Trackdaten neben sich liegen hat.
-            if Path(str(full.with_suffix("")) + ".tracks.jsonl").is_file():
-                continue
-            candidate = video["path"].lower()
-            hits = sum(1 for w in words if w in candidate)
-            if hits > score:
-                best, score = video["path"], hits
-        return best
+            hits = sum(1 for w in words if w in video["path"].lower())
+            if hits > 0:
+                ranked.setdefault(hits, []).append(video["path"])
+        if not ranked:
+            return ""
+        best = ranked[max(ranked)]
+        return best[0] if len(best) == 1 else ""
 
     def resolve(self, rel: str) -> Path | None:
         """Relativen Pfad auf eine Datei innerhalb der Wurzel abbilden."""

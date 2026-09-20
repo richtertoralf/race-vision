@@ -62,9 +62,18 @@
       "status": "geeignet",
       "updated_at": "2026-09-20T19:38:26+02:00"
     },
+    "debug/m2.1-A-crosslauf-sport.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T22:41:26+02:00"
+    },
+    "debug/m2.1-B-rollski-sport.mp4": {
+      "status": "geeignet",
+      "updated_at": "2026-09-20T22:25:34+02:00"
+    },
     "debug/m2.1-E-sayda-zieleinlauf.mp4": {
       "note": "erster Finisher kommt 3:16 ins Ziel. Es gibt nur zwei Athleten. Alles andere sind Zuschauer.",
-      "updated_at": "2026-09-20T17:10:14+02:00"
+      "status": "geeignet",
+      "updated_at": "2026-09-20T22:41:08+02:00"
     },
     "debug/m2.1-F-sayda-dicht.mp4": {
       "note": "bis ca. 2:07 sind im Video keine Atheten. Zieleinläufe beginnen erst ab ca. 2:07",
@@ -72,8 +81,9 @@
       "updated_at": "2026-09-20T16:58:05+02:00"
     },
     "debug/m2.1-full-crosslauf-braunsdorf.mp4": {
-      "note": "1:43  P41 ist Athlete\n1:44 ID 44 ist Athlete\n",
-      "updated_at": "2026-09-20T19:44:05+02:00"
+      "note": "\n",
+      "status": "geeignet",
+      "updated_at": "2026-09-20T20:58:46+02:00"
     },
     "debug/ref-fps10.mp4": {
       "status": "geeignet",

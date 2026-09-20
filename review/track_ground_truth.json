@@ -1499,7 +1499,1004 @@
       },
       "updated_at": "2026-09-20T17:07:40+02:00"
     },
+    "debug/m2.1-A-crosslauf-sport.mp4": {
+      "coverage": "complete",
+      "missing_athletes": [],
+      "reviewed_ranges": [],
+      "source_video": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "tracks": {
+        "105": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            614.3,
+            278.0,
+            639.4,
+            344.1
+          ],
+          "created_at": "2026-09-20T22:46:33+02:00",
+          "frame": 1702,
+          "human_role": "athlete",
+          "note": "",
+          "t": 226.009,
+          "track_error": "id_switch",
+          "track_id": 105,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:47:01+02:00"
+        },
+        "106": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.929,
+          "bbox": [
+            643.2,
+            271.9,
+            686.2,
+            400.8
+          ],
+          "created_at": "2026-09-20T22:46:47+02:00",
+          "frame": 1734,
+          "human_role": "athlete",
+          "note": "",
+          "t": 229.274,
+          "track_error": "id_switch",
+          "track_id": 106,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:46:48+02:00"
+        },
+        "107": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.806,
+          "bbox": [
+            679.7,
+            270.3,
+            740.5,
+            462.2
+          ],
+          "created_at": "2026-09-20T22:47:19+02:00",
+          "frame": 1955,
+          "human_role": "athlete",
+          "note": "",
+          "t": 253.06,
+          "track_error": null,
+          "track_id": 107,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:47:19+02:00"
+        },
+        "113": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.917,
+          "bbox": [
+            644.5,
+            294.7,
+            697.7,
+            433.5
+          ],
+          "created_at": "2026-09-20T22:47:35+02:00",
+          "frame": 2255,
+          "human_role": "athlete",
+          "note": "",
+          "t": 283.968,
+          "track_error": null,
+          "track_id": 113,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:47:35+02:00"
+        },
+        "16": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.95,
+          "bbox": [
+            682.4,
+            261.6,
+            740.2,
+            439.6
+          ],
+          "created_at": "2026-09-20T22:42:02+02:00",
+          "frame": 468,
+          "human_role": "athlete",
+          "note": "",
+          "t": 97.761,
+          "track_error": null,
+          "track_id": 16,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:42:02+02:00"
+        },
+        "19": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.88,
+          "bbox": [
+            660.7,
+            257.4,
+            719.6,
+            430.7
+          ],
+          "created_at": "2026-09-20T22:42:12+02:00",
+          "frame": 547,
+          "human_role": "athlete",
+          "note": "",
+          "t": 106.042,
+          "track_error": null,
+          "track_id": 19,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:42:12+02:00"
+        },
+        "27": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.888,
+          "bbox": [
+            605.9,
+            284.6,
+            627.7,
+            346.0
+          ],
+          "created_at": "2026-09-20T22:42:42+02:00",
+          "frame": 565,
+          "human_role": "athlete",
+          "note": "",
+          "t": 107.842,
+          "track_error": "id_switch",
+          "track_id": 27,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:42:43+02:00"
+        },
+        "35": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            670.6,
+            305.3,
+            715.7,
+            456.5
+          ],
+          "created_at": "2026-09-20T22:43:02+02:00",
+          "frame": 594,
+          "human_role": "athlete",
+          "note": "",
+          "t": 110.89,
+          "track_error": "id_switch",
+          "track_id": 35,
+          "track_state": "provisional",
+          "updated_at": "2026-09-20T22:43:03+02:00"
+        },
+        "38": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.58,
+          "bbox": [
+            705.4,
+            292.3,
+            799.4,
+            526.4
+          ],
+          "created_at": "2026-09-20T22:42:26+02:00",
+          "frame": 600,
+          "human_role": "athlete",
+          "note": "",
+          "t": 111.656,
+          "track_error": "id_switch",
+          "track_id": 38,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:42:27+02:00"
+        },
+        "42": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.941,
+          "bbox": [
+            670.9,
+            263.3,
+            731.1,
+            432.0
+          ],
+          "created_at": "2026-09-20T22:43:22+02:00",
+          "frame": 714,
+          "human_role": "athlete",
+          "note": "",
+          "t": 123.195,
+          "track_error": null,
+          "track_id": 42,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:43:22+02:00"
+        },
+        "43": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.843,
+          "bbox": [
+            648.3,
+            263.0,
+            689.3,
+            391.1
+          ],
+          "created_at": "2026-09-20T22:43:24+02:00",
+          "frame": 714,
+          "human_role": "athlete",
+          "note": "",
+          "t": 123.195,
+          "track_error": null,
+          "track_id": 43,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:43:24+02:00"
+        },
+        "47": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.943,
+          "bbox": [
+            648.9,
+            251.7,
+            718.8,
+            441.8
+          ],
+          "created_at": "2026-09-20T22:43:36+02:00",
+          "frame": 819,
+          "human_role": "athlete",
+          "note": "",
+          "t": 134.155,
+          "track_error": null,
+          "track_id": 47,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:43:36+02:00"
+        },
+        "52": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.945,
+          "bbox": [
+            665.0,
+            270.5,
+            719.5,
+            426.1
+          ],
+          "created_at": "2026-09-20T22:43:44+02:00",
+          "frame": 834,
+          "human_role": "athlete",
+          "note": "",
+          "t": 135.971,
+          "track_error": null,
+          "track_id": 52,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:43:44+02:00"
+        },
+        "58": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.925,
+          "bbox": [
+            658.1,
+            267.7,
+            711.7,
+            428.3
+          ],
+          "created_at": "2026-09-20T22:43:54+02:00",
+          "frame": 887,
+          "human_role": "athlete",
+          "note": "",
+          "t": 141.636,
+          "track_error": null,
+          "track_id": 58,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:43:54+02:00"
+        },
+        "6": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.91,
+          "bbox": [
+            652.6,
+            288.1,
+            706.1,
+            438.4
+          ],
+          "created_at": "2026-09-20T22:41:46+02:00",
+          "frame": 122,
+          "human_role": "athlete",
+          "note": "",
+          "t": 62.565,
+          "track_error": null,
+          "track_id": 6,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:41:46+02:00"
+        },
+        "66": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.939,
+          "bbox": [
+            706.8,
+            286.1,
+            809.8,
+            398.9
+          ],
+          "created_at": "2026-09-20T22:44:04+02:00",
+          "frame": 973,
+          "human_role": "not_athlete",
+          "note": "",
+          "t": 150.634,
+          "track_error": null,
+          "track_id": 66,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:44:40+02:00"
+        },
+        "70": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.915,
+          "bbox": [
+            734.1,
+            277.8,
+            794.9,
+            481.8
+          ],
+          "created_at": "2026-09-20T22:44:12+02:00",
+          "frame": 929,
+          "human_role": "athlete",
+          "note": "",
+          "t": 145.835,
+          "track_error": null,
+          "track_id": 70,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:44:12+02:00"
+        },
+        "71": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.605,
+          "bbox": [
+            652.0,
+            297.4,
+            703.0,
+            417.5
+          ],
+          "created_at": "2026-09-20T22:44:24+02:00",
+          "frame": 987,
+          "human_role": "athlete",
+          "note": "",
+          "t": 152.033,
+          "track_error": null,
+          "track_id": 71,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:44:24+02:00"
+        },
+        "78": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.857,
+          "bbox": [
+            613.9,
+            279.9,
+            630.0,
+            322.0
+          ],
+          "created_at": "2026-09-20T22:45:02+02:00",
+          "frame": 1179,
+          "human_role": "athlete",
+          "note": "",
+          "t": 171.63,
+          "track_error": null,
+          "track_id": 78,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:45:02+02:00"
+        },
+        "79": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.931,
+          "bbox": [
+            643.4,
+            281.0,
+            681.2,
+            392.3
+          ],
+          "created_at": "2026-09-20T22:45:21+02:00",
+          "frame": 1178,
+          "human_role": "athlete",
+          "note": "",
+          "t": 171.53,
+          "track_error": null,
+          "track_id": 79,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:45:21+02:00"
+        },
+        "88": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.93,
+          "bbox": [
+            663.9,
+            295.2,
+            709.6,
+            435.0
+          ],
+          "created_at": "2026-09-20T22:46:05+02:00",
+          "frame": 1283,
+          "human_role": "athlete",
+          "note": "",
+          "t": 182.094,
+          "track_error": null,
+          "track_id": 88,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:46:05+02:00"
+        },
+        "90": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.907,
+          "bbox": [
+            670.5,
+            275.4,
+            722.8,
+            414.5
+          ],
+          "created_at": "2026-09-20T22:45:57+02:00",
+          "frame": 1273,
+          "human_role": "athlete",
+          "note": "",
+          "t": 181.094,
+          "track_error": null,
+          "track_id": 90,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:45:57+02:00"
+        }
+      },
+      "updated_at": "2026-09-20T22:47:45+02:00"
+    },
+    "debug/m2.1-B-rollski-sport.mp4": {
+      "coverage": "complete",
+      "missing_athletes": [],
+      "reviewed_ranges": [],
+      "source_video": "debug/rollski-1200s.mp4",
+      "tracks": {
+        "11": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.937,
+          "bbox": [
+            724.6,
+            49.0,
+            902.2,
+            370.6
+          ],
+          "created_at": "2026-09-20T22:25:51+02:00",
+          "frame": 166,
+          "human_role": "athlete",
+          "note": "",
+          "t": 126.642,
+          "track_error": null,
+          "track_id": 11,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:25:51+02:00"
+        },
+        "121": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.971,
+          "bbox": [
+            527.7,
+            49.4,
+            749.0,
+            490.0
+          ],
+          "created_at": "2026-09-20T22:27:40+02:00",
+          "frame": 809,
+          "human_role": "athlete",
+          "note": "",
+          "t": 190.925,
+          "track_error": null,
+          "track_id": 121,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:27:40+02:00"
+        },
+        "142": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.957,
+          "bbox": [
+            685.6,
+            56.1,
+            842.1,
+            380.1
+          ],
+          "created_at": "2026-09-20T22:28:11+02:00",
+          "frame": 861,
+          "human_role": "athlete",
+          "note": "",
+          "t": 196.123,
+          "track_error": null,
+          "track_id": 142,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:28:11+02:00"
+        },
+        "145": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.978,
+          "bbox": [
+            447.3,
+            47.7,
+            626.0,
+            443.4
+          ],
+          "created_at": "2026-09-20T22:28:04+02:00",
+          "frame": 861,
+          "human_role": "athlete",
+          "note": "",
+          "t": 196.123,
+          "track_error": null,
+          "track_id": 145,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:28:04+02:00"
+        },
+        "146": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.981,
+          "bbox": [
+            720.4,
+            47.8,
+            826.5,
+            362.8
+          ],
+          "created_at": "2026-09-20T22:27:48+02:00",
+          "frame": 809,
+          "human_role": "athlete",
+          "note": "",
+          "t": 190.925,
+          "track_error": null,
+          "track_id": 146,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:27:48+02:00"
+        },
+        "202": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.602,
+          "bbox": [
+            879.9,
+            59.5,
+            902.4,
+            110.0
+          ],
+          "created_at": "2026-09-20T22:28:42+02:00",
+          "frame": 1399,
+          "human_role": "not_athlete",
+          "note": "",
+          "t": 249.943,
+          "track_error": null,
+          "track_id": 202,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:28:42+02:00"
+        },
+        "206": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.969,
+          "bbox": [
+            693.1,
+            51.0,
+            895.8,
+            402.7
+          ],
+          "created_at": "2026-09-20T22:29:02+02:00",
+          "frame": 1621,
+          "human_role": "athlete",
+          "note": "",
+          "t": 272.137,
+          "track_error": null,
+          "track_id": 206,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:29:02+02:00"
+        },
+        "223": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.972,
+          "bbox": [
+            618.8,
+            77.2,
+            773.8,
+            381.1
+          ],
+          "created_at": "2026-09-20T22:29:25+02:00",
+          "frame": 1917,
+          "human_role": "athlete",
+          "note": "",
+          "t": 301.729,
+          "track_error": null,
+          "track_id": 223,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:29:25+02:00"
+        },
+        "263": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.981,
+          "bbox": [
+            426.0,
+            29.1,
+            729.6,
+            583.9
+          ],
+          "created_at": "2026-09-20T22:29:53+02:00",
+          "frame": 2114,
+          "human_role": "athlete",
+          "note": "",
+          "t": 321.424,
+          "track_error": null,
+          "track_id": 263,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:29:53+02:00"
+        },
+        "282": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.727,
+          "bbox": [
+            663.3,
+            12.5,
+            919.1,
+            475.4
+          ],
+          "created_at": "2026-09-20T22:30:04+02:00",
+          "frame": 2114,
+          "human_role": "athlete",
+          "note": "",
+          "t": 321.424,
+          "track_error": null,
+          "track_id": 282,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:30:04+02:00"
+        },
+        "283": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.83,
+          "bbox": [
+            438.0,
+            71.2,
+            559.0,
+            485.5
+          ],
+          "created_at": "2026-09-20T22:30:20+02:00",
+          "frame": 2119,
+          "human_role": "athlete",
+          "note": "",
+          "t": 321.924,
+          "track_error": null,
+          "track_id": 283,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:30:20+02:00"
+        },
+        "46": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.966,
+          "bbox": [
+            652.5,
+            40.7,
+            823.2,
+            378.7
+          ],
+          "created_at": "2026-09-20T22:26:17+02:00",
+          "frame": 442,
+          "human_role": "athlete",
+          "note": "",
+          "t": 154.234,
+          "track_error": null,
+          "track_id": 46,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:26:17+02:00"
+        },
+        "47": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.951,
+          "bbox": [
+            624.0,
+            81.3,
+            864.0,
+            492.4
+          ],
+          "created_at": "2026-09-20T22:26:49+02:00",
+          "frame": 514,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.433,
+          "track_error": null,
+          "track_id": 47,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:26:49+02:00"
+        },
+        "72": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.968,
+          "bbox": [
+            325.6,
+            84.2,
+            474.2,
+            364.7
+          ],
+          "created_at": "2026-09-20T22:26:34+02:00",
+          "frame": 510,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.033,
+          "track_error": null,
+          "track_id": 72,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:26:34+02:00"
+        },
+        "87": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.963,
+          "bbox": [
+            463.8,
+            29.6,
+            662.0,
+            477.0
+          ],
+          "created_at": "2026-09-20T22:27:18+02:00",
+          "frame": 734,
+          "human_role": "athlete",
+          "note": "",
+          "t": 183.427,
+          "track_error": null,
+          "track_id": 87,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:27:18+02:00"
+        },
+        "98": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.629,
+          "bbox": [
+            818.7,
+            16.9,
+            947.7,
+            421.8
+          ],
+          "created_at": "2026-09-20T22:26:57+02:00",
+          "frame": 514,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.433,
+          "track_error": null,
+          "track_id": 98,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:26:57+02:00"
+        }
+      },
+      "updated_at": "2026-09-20T22:31:02+02:00"
+    },
+    "debug/m2.1-C-rollski-publikum.mp4": {
+      "coverage": "complete",
+      "missing_athletes": [],
+      "reviewed_ranges": [],
+      "source_video": "debug/rollski-1200s.mp4",
+      "tracks": {
+        "119": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.5,
+          "bbox": [
+            416.5,
+            1.0,
+            677.1,
+            545.6
+          ],
+          "created_at": "2026-09-20T22:37:45+02:00",
+          "frame": 1519,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1301.93,
+          "track_error": null,
+          "track_id": 119,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:37:45+02:00"
+        },
+        "125": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.642,
+          "bbox": [
+            616.4,
+            97.9,
+            694.6,
+            338.5
+          ],
+          "created_at": "2026-09-20T22:34:31+02:00",
+          "frame": 1491,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.13,
+          "track_error": null,
+          "track_id": 125,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:35:15+02:00"
+        },
+        "130": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.982,
+          "bbox": [
+            466.3,
+            48.7,
+            662.0,
+            395.4
+          ],
+          "created_at": "2026-09-20T22:35:01+02:00",
+          "frame": 1491,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.13,
+          "track_error": null,
+          "track_id": 130,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:35:01+02:00"
+        },
+        "131": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.98,
+          "bbox": [
+            737.1,
+            35.6,
+            908.6,
+            383.1
+          ],
+          "created_at": "2026-09-20T22:36:35+02:00",
+          "frame": 1498,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.83,
+          "track_error": null,
+          "track_id": 131,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:36:35+02:00"
+        },
+        "133": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.983,
+          "bbox": [
+            971.8,
+            57.4,
+            998.2,
+            110.6
+          ],
+          "created_at": "2026-09-20T22:34:07+02:00",
+          "frame": 1386,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1288.64,
+          "track_error": null,
+          "track_id": 133,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:34:07+02:00"
+        },
+        "143": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.987,
+          "bbox": [
+            816.7,
+            70.7,
+            946.6,
+            357.5
+          ],
+          "created_at": "2026-09-20T22:35:25+02:00",
+          "frame": 1491,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.13,
+          "track_error": null,
+          "track_id": 143,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:35:25+02:00"
+        },
+        "148": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.988,
+          "bbox": [
+            993.3,
+            71.5,
+            1043.4,
+            194.7
+          ],
+          "created_at": "2026-09-20T22:35:41+02:00",
+          "frame": 1498,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.83,
+          "track_error": null,
+          "track_id": 148,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:36:45+02:00"
+        },
+        "150": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.985,
+          "bbox": [
+            1023.1,
+            66.5,
+            1077.6,
+            174.2
+          ],
+          "created_at": "2026-09-20T22:37:29+02:00",
+          "frame": 1509,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1300.93,
+          "track_error": null,
+          "track_id": 150,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:37:29+02:00"
+        },
+        "151": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.988,
+          "bbox": [
+            965.4,
+            72.2,
+            1016.8,
+            208.1
+          ],
+          "created_at": "2026-09-20T22:35:52+02:00",
+          "frame": 1491,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.13,
+          "track_error": null,
+          "track_id": 151,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:35:52+02:00"
+        },
+        "155": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            221.8,
+            62.4,
+            355.1,
+            421.2
+          ],
+          "created_at": "2026-09-20T22:36:07+02:00",
+          "frame": 1498,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1299.83,
+          "track_error": null,
+          "track_id": 155,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:36:07+02:00"
+        },
+        "176": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.983,
+          "bbox": [
+            505.6,
+            33.0,
+            615.1,
+            302.8
+          ],
+          "created_at": "2026-09-20T22:38:13+02:00",
+          "frame": 1540,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1304.03,
+          "track_error": null,
+          "track_id": 176,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:38:13+02:00"
+        },
+        "178": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.636,
+          "bbox": [
+            654.6,
+            12.0,
+            798.0,
+            357.3
+          ],
+          "created_at": "2026-09-20T22:38:01+02:00",
+          "frame": 1524,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1302.43,
+          "track_error": null,
+          "track_id": 178,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:38:01+02:00"
+        },
+        "58": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.431,
+          "bbox": [
+            660.4,
+            63.2,
+            850.9,
+            504.1
+          ],
+          "created_at": "2026-09-20T22:37:21+02:00",
+          "frame": 1509,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1300.93,
+          "track_error": null,
+          "track_id": 58,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:37:21+02:00"
+        }
+      },
+      "updated_at": "2026-09-20T22:39:08+02:00"
+    },
     "debug/m2.1-D-crosslauf-dicht.mp4": {
+      "coverage": "complete",
       "missing_athletes": [],
       "reviewed_ranges": [],
       "source_video": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
@@ -1522,6 +2519,196 @@
           "track_id": 1,
           "track_state": "confirmed",
           "updated_at": "2026-09-20T17:10:47+02:00"
+        },
+        "112": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.838,
+          "bbox": [
+            657.9,
+            266.6,
+            707.8,
+            419.5
+          ],
+          "created_at": "2026-09-20T20:37:27+02:00",
+          "frame": 965,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1000.25,
+          "track_error": null,
+          "track_id": 112,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:37:27+02:00"
+        },
+        "116": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.933,
+          "bbox": [
+            645.2,
+            257.9,
+            705.7,
+            421.8
+          ],
+          "created_at": "2026-09-20T20:37:40+02:00",
+          "frame": 1091,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1013.11,
+          "track_error": null,
+          "track_id": 116,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:37:40+02:00"
+        },
+        "122": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.89,
+          "bbox": [
+            650.5,
+            258.7,
+            708.2,
+            422.4
+          ],
+          "created_at": "2026-09-20T20:37:59+02:00",
+          "frame": 1330,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1037.0,
+          "track_error": null,
+          "track_id": 122,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:37:59+02:00"
+        },
+        "124": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.918,
+          "bbox": [
+            654.0,
+            263.5,
+            710.4,
+            426.0
+          ],
+          "created_at": "2026-09-20T20:38:09+02:00",
+          "frame": 1382,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1042.2,
+          "track_error": null,
+          "track_id": 124,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:38:09+02:00"
+        },
+        "128": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.78,
+          "bbox": [
+            635.5,
+            278.5,
+            700.2,
+            436.4
+          ],
+          "created_at": "2026-09-20T20:38:21+02:00",
+          "frame": 1493,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1053.91,
+          "track_error": null,
+          "track_id": 128,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:38:21+02:00"
+        },
+        "130": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.514,
+          "bbox": [
+            643.6,
+            259.0,
+            702.0,
+            426.0
+          ],
+          "created_at": "2026-09-20T20:38:32+02:00",
+          "frame": 1593,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1063.91,
+          "track_error": null,
+          "track_id": 130,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:38:32+02:00"
+        },
+        "134": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.718,
+          "bbox": [
+            694.5,
+            265.3,
+            750.2,
+            429.0
+          ],
+          "created_at": "2026-09-20T20:38:50+02:00",
+          "frame": 1804,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1085.6,
+          "track_error": null,
+          "track_id": 134,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:38:50+02:00"
+        },
+        "146": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.708,
+          "bbox": [
+            669.8,
+            265.4,
+            738.2,
+            446.9
+          ],
+          "created_at": "2026-09-20T20:39:03+02:00",
+          "frame": 1955,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1101.25,
+          "track_error": null,
+          "track_id": 146,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:39:03+02:00"
+        },
+        "153": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.782,
+          "bbox": [
+            652.2,
+            269.6,
+            708.6,
+            427.7
+          ],
+          "created_at": "2026-09-20T20:39:20+02:00",
+          "frame": 2169,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1122.96,
+          "track_error": null,
+          "track_id": 153,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:39:20+02:00"
+        },
+        "162": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.0,
+          "bbox": [
+            595.1,
+            280.3,
+            606.3,
+            307.6
+          ],
+          "created_at": "2026-09-20T20:39:53+02:00",
+          "frame": 2334,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1139.45,
+          "track_error": null,
+          "track_id": 162,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:39:53+02:00"
         },
         "19": {
           "automatic_role": "athlete",
@@ -1637,6 +2824,25 @@
           "track_state": "confirmed",
           "updated_at": "2026-09-20T17:12:23+02:00"
         },
+        "54": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            1102.6,
+            245.8,
+            1215.4,
+            716.8
+          ],
+          "created_at": "2026-09-20T20:35:47+02:00",
+          "frame": 365,
+          "human_role": "athlete",
+          "note": "",
+          "t": 938.287,
+          "track_error": null,
+          "track_id": 54,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:35:47+02:00"
+        },
         "7": {
           "automatic_role": "athlete",
           "automatic_role_score": 0.825,
@@ -1655,9 +2861,66 @@
           "track_id": 7,
           "track_state": "confirmed",
           "updated_at": "2026-09-20T17:11:12+02:00"
+        },
+        "72": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.843,
+          "bbox": [
+            643.2,
+            259.8,
+            692.7,
+            410.4
+          ],
+          "created_at": "2026-09-20T20:36:41+02:00",
+          "frame": 570,
+          "human_role": "athlete",
+          "note": "",
+          "t": 959.457,
+          "track_error": null,
+          "track_id": 72,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:36:41+02:00"
+        },
+        "79": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.873,
+          "bbox": [
+            689.2,
+            266.3,
+            765.8,
+            487.9
+          ],
+          "created_at": "2026-09-20T20:36:54+02:00",
+          "frame": 657,
+          "human_role": "athlete",
+          "note": "",
+          "t": 968.188,
+          "track_error": null,
+          "track_id": 79,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:36:54+02:00"
+        },
+        "87": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.745,
+          "bbox": [
+            657.3,
+            261.1,
+            714.5,
+            435.0
+          ],
+          "created_at": "2026-09-20T20:37:08+02:00",
+          "frame": 743,
+          "human_role": "athlete",
+          "note": "",
+          "t": 977.428,
+          "track_error": null,
+          "track_id": 87,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:37:08+02:00"
         }
       },
-      "updated_at": "2026-09-20T17:12:23+02:00"
+      "updated_at": "2026-09-20T20:39:59+02:00"
     },
     "debug/m2.1-E-sayda-zieleinlauf.mp4": {
       "coverage": "complete",
@@ -1669,20 +2932,20 @@
           "automatic_role": "unknown",
           "automatic_role_score": 0.315,
           "bbox": [
-            870.4,
-            45.0,
-            1004.6,
-            374.4
+            869.5,
+            47.6,
+            1009.4,
+            395.6
           ],
           "created_at": "2026-09-20T17:09:04+02:00",
-          "frame": 1960,
+          "frame": 1962,
           "human_role": "athlete",
           "note": "",
-          "t": 4996.07,
+          "t": 4996.27,
           "track_error": null,
           "track_id": 119,
           "track_state": "confirmed",
-          "updated_at": "2026-09-20T17:09:04+02:00"
+          "updated_at": "2026-09-20T22:40:41+02:00"
         },
         "132": {
           "automatic_role": "athlete",
@@ -1704,7 +2967,7 @@
           "updated_at": "2026-09-20T17:09:40+02:00"
         }
       },
-      "updated_at": "2026-09-20T17:10:14+02:00"
+      "updated_at": "2026-09-20T22:41:07+02:00"
     },
     "debug/m2.1-F-sayda-dicht.mp4": {
       "coverage": "complete",
@@ -1944,10 +3207,220 @@
       "updated_at": "2026-09-20T17:02:57+02:00"
     },
     "debug/m2.1-full-crosslauf-braunsdorf.mp4": {
+      "coverage": "complete",
       "missing_athletes": [],
       "reviewed_ranges": [],
       "source_video": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
       "tracks": {
+        "101": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.969,
+          "bbox": [
+            815.7,
+            257.8,
+            1023.6,
+            716.8
+          ],
+          "created_at": "2026-09-20T20:46:40+02:00",
+          "frame": 1773,
+          "human_role": "athlete",
+          "note": "",
+          "t": 187.756,
+          "track_error": "id_switch",
+          "track_id": 101,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:46:41+02:00"
+        },
+        "1016": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.121,
+          "bbox": [
+            700.5,
+            289.0,
+            745.1,
+            428.8
+          ],
+          "created_at": "2026-09-20T22:09:33+02:00",
+          "frame": 23708,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2450.43,
+          "track_error": null,
+          "track_id": 1016,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:09:33+02:00"
+        },
+        "1020": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.415,
+          "bbox": [
+            629.0,
+            254.5,
+            672.9,
+            382.7
+          ],
+          "created_at": "2026-09-20T22:09:42+02:00",
+          "frame": 23708,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2450.43,
+          "track_error": null,
+          "track_id": 1020,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:09:42+02:00"
+        },
+        "1023": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.222,
+          "bbox": [
+            659.4,
+            310.3,
+            703.7,
+            429.5
+          ],
+          "created_at": "2026-09-20T22:09:48+02:00",
+          "frame": 23708,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2450.43,
+          "track_error": null,
+          "track_id": 1023,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:09:48+02:00"
+        },
+        "1050": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.813,
+          "bbox": [
+            677.3,
+            268.6,
+            736.3,
+            436.8
+          ],
+          "created_at": "2026-09-20T22:10:22+02:00",
+          "frame": 24913,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2575.83,
+          "track_error": null,
+          "track_id": 1050,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:10:22+02:00"
+        },
+        "1100": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.885,
+          "bbox": [
+            658.6,
+            254.5,
+            720.5,
+            424.4
+          ],
+          "created_at": "2026-09-20T22:11:04+02:00",
+          "frame": 26566,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2746.24,
+          "track_error": null,
+          "track_id": 1100,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:11:04+02:00"
+        },
+        "1102": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.916,
+          "bbox": [
+            652.5,
+            254.5,
+            715.8,
+            424.0
+          ],
+          "created_at": "2026-09-20T22:11:14+02:00",
+          "frame": 26598,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2749.44,
+          "track_error": null,
+          "track_id": 1102,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:11:14+02:00"
+        },
+        "112": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.929,
+          "bbox": [
+            651.3,
+            269.2,
+            703.4,
+            433.9
+          ],
+          "created_at": "2026-09-20T20:47:14+02:00",
+          "frame": 2181,
+          "human_role": "athlete",
+          "note": "",
+          "t": 230.074,
+          "track_error": null,
+          "track_id": 112,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:47:14+02:00"
+        },
+        "113": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.806,
+          "bbox": [
+            676.5,
+            266.5,
+            737.5,
+            457.9
+          ],
+          "created_at": "2026-09-20T20:47:25+02:00",
+          "frame": 2393,
+          "human_role": "athlete",
+          "note": "",
+          "t": 252.977,
+          "track_error": null,
+          "track_id": 113,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:47:25+02:00"
+        },
+        "1179": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.097,
+          "bbox": [
+            645.7,
+            286.5,
+            692.8,
+            424.8
+          ],
+          "created_at": "2026-09-20T22:12:30+02:00",
+          "frame": 30234,
+          "human_role": "athlete",
+          "note": "",
+          "t": 3123.6,
+          "track_error": null,
+          "track_id": 1179,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:12:30+02:00"
+        },
+        "119": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.926,
+          "bbox": [
+            643.3,
+            300.8,
+            685.9,
+            406.9
+          ],
+          "created_at": "2026-09-20T20:47:40+02:00",
+          "frame": 2686,
+          "human_role": "athlete",
+          "note": "",
+          "t": 283.168,
+          "track_error": null,
+          "track_id": 119,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:47:40+02:00"
+        },
         "12": {
           "automatic_role": "athlete",
           "automatic_role_score": 0.911,
@@ -1966,6 +3439,272 @@
           "track_id": 12,
           "track_state": "confirmed",
           "updated_at": "2026-09-20T19:39:25+02:00"
+        },
+        "1229": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.932,
+          "bbox": [
+            639.9,
+            256.5,
+            693.4,
+            410.2
+          ],
+          "created_at": "2026-09-20T22:13:10+02:00",
+          "frame": 31505,
+          "human_role": "athlete",
+          "note": "",
+          "t": 3254.2,
+          "track_error": null,
+          "track_id": 1229,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:13:10+02:00"
+        },
+        "123": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.848,
+          "bbox": [
+            658.2,
+            283.2,
+            697.6,
+            400.7
+          ],
+          "created_at": "2026-09-20T20:47:56+02:00",
+          "frame": 2777,
+          "human_role": "athlete",
+          "note": "",
+          "t": 292.265,
+          "track_error": null,
+          "track_id": 123,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:47:56+02:00"
+        },
+        "126": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.805,
+          "bbox": [
+            697.4,
+            286.2,
+            770.2,
+            492.3
+          ],
+          "created_at": "2026-09-20T20:47:50+02:00",
+          "frame": 2777,
+          "human_role": "athlete",
+          "note": "",
+          "t": 292.265,
+          "track_error": null,
+          "track_id": 126,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:47:50+02:00"
+        },
+        "135": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.811,
+          "bbox": [
+            664.9,
+            273.8,
+            726.9,
+            443.8
+          ],
+          "created_at": "2026-09-20T20:48:10+02:00",
+          "frame": 3055,
+          "human_role": "athlete",
+          "note": "",
+          "t": 320.325,
+          "track_error": null,
+          "track_id": 135,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:48:10+02:00"
+        },
+        "150": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.0,
+          "bbox": [
+            625.8,
+            282.4,
+            647.5,
+            341.1
+          ],
+          "created_at": "2026-09-20T20:48:34+02:00",
+          "frame": 3559,
+          "human_role": "athlete",
+          "note": "",
+          "t": 375.545,
+          "track_error": null,
+          "track_id": 150,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:48:34+02:00"
+        },
+        "151": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.004,
+          "bbox": [
+            598.2,
+            281.7,
+            620.2,
+            334.9
+          ],
+          "created_at": "2026-09-20T20:48:40+02:00",
+          "frame": 3559,
+          "human_role": "athlete",
+          "note": "",
+          "t": 375.545,
+          "track_error": null,
+          "track_id": 151,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:48:40+02:00"
+        },
+        "152": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.436,
+          "bbox": [
+            683.6,
+            263.5,
+            734.2,
+            419.6
+          ],
+          "created_at": "2026-09-20T20:48:52+02:00",
+          "frame": 3594,
+          "human_role": "athlete",
+          "note": "",
+          "t": 379.144,
+          "track_error": "id_switch",
+          "track_id": 152,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:48:53+02:00"
+        },
+        "155": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.395,
+          "bbox": [
+            769.9,
+            255.2,
+            900.2,
+            589.4
+          ],
+          "created_at": "2026-09-20T20:49:15+02:00",
+          "frame": 3671,
+          "human_role": "athlete",
+          "note": "",
+          "t": 386.875,
+          "track_error": "id_switch",
+          "track_id": 155,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:49:17+02:00"
+        },
+        "167": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.885,
+          "bbox": [
+            661.8,
+            276.7,
+            727.6,
+            443.0
+          ],
+          "created_at": "2026-09-20T20:49:35+02:00",
+          "frame": 3997,
+          "human_role": "athlete",
+          "note": "",
+          "t": 423.448,
+          "track_error": null,
+          "track_id": 167,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:49:35+02:00"
+        },
+        "170": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.965,
+          "bbox": [
+            650.5,
+            272.7,
+            701.9,
+            409.4
+          ],
+          "created_at": "2026-09-20T20:49:42+02:00",
+          "frame": 4036,
+          "human_role": "athlete",
+          "note": "",
+          "t": 431.38,
+          "track_error": null,
+          "track_id": 170,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:49:42+02:00"
+        },
+        "174": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.974,
+          "bbox": [
+            654.4,
+            252.4,
+            720.5,
+            438.0
+          ],
+          "created_at": "2026-09-20T20:49:54+02:00",
+          "frame": 4242,
+          "human_role": "athlete",
+          "note": "",
+          "t": 452.775,
+          "track_error": null,
+          "track_id": 174,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:49:54+02:00"
+        },
+        "190": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.729,
+          "bbox": [
+            640.9,
+            273.3,
+            683.3,
+            397.4
+          ],
+          "created_at": "2026-09-20T20:50:12+02:00",
+          "frame": 4590,
+          "human_role": "athlete",
+          "note": "",
+          "t": 488.985,
+          "track_error": null,
+          "track_id": 190,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:50:12+02:00"
+        },
+        "203": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.953,
+          "bbox": [
+            606.8,
+            273.8,
+            634.2,
+            342.8
+          ],
+          "created_at": "2026-09-20T20:50:23+02:00",
+          "frame": 4704,
+          "human_role": "athlete",
+          "note": "",
+          "t": 500.974,
+          "track_error": null,
+          "track_id": 203,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:50:23+02:00"
+        },
+        "211": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.7,
+          "bbox": [
+            648.2,
+            260.4,
+            709.7,
+            429.0
+          ],
+          "created_at": "2026-09-20T20:50:36+02:00",
+          "frame": 4905,
+          "human_role": "athlete",
+          "note": "",
+          "t": 521.102,
+          "track_error": null,
+          "track_id": 211,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:50:36+02:00"
         },
         "22": {
           "automatic_role": "athlete",
@@ -1986,6 +3725,63 @@
           "track_state": "confirmed",
           "updated_at": "2026-09-20T19:42:02+02:00"
         },
+        "221": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.941,
+          "bbox": [
+            660.0,
+            249.3,
+            725.3,
+            433.3
+          ],
+          "created_at": "2026-09-20T20:50:45+02:00",
+          "frame": 5001,
+          "human_role": "athlete",
+          "note": "",
+          "t": 530.699,
+          "track_error": null,
+          "track_id": 221,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:50:45+02:00"
+        },
+        "235": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.937,
+          "bbox": [
+            668.0,
+            286.0,
+            720.3,
+            436.2
+          ],
+          "created_at": "2026-09-20T20:50:54+02:00",
+          "frame": 5054,
+          "human_role": "athlete",
+          "note": "",
+          "t": 535.965,
+          "track_error": null,
+          "track_id": 235,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:50:54+02:00"
+        },
+        "241": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.704,
+          "bbox": [
+            626.4,
+            256.7,
+            679.7,
+            405.7
+          ],
+          "created_at": "2026-09-20T20:51:06+02:00",
+          "frame": 5060,
+          "human_role": "athlete",
+          "note": "",
+          "t": 536.565,
+          "track_error": null,
+          "track_id": 241,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:51:06+02:00"
+        },
         "25": {
           "automatic_role": "athlete",
           "automatic_role_score": 0.88,
@@ -2004,6 +3800,500 @@
           "track_id": 25,
           "track_state": "confirmed",
           "updated_at": "2026-09-20T19:40:01+02:00"
+        },
+        "263": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.955,
+          "bbox": [
+            662.1,
+            279.7,
+            723.3,
+            445.0
+          ],
+          "created_at": "2026-09-20T20:51:33+02:00",
+          "frame": 5196,
+          "human_role": "athlete",
+          "note": "",
+          "t": 550.661,
+          "track_error": null,
+          "track_id": 263,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:51:33+02:00"
+        },
+        "279": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.817,
+          "bbox": [
+            697.1,
+            257.0,
+            761.1,
+            444.2
+          ],
+          "created_at": "2026-09-20T20:51:57+02:00",
+          "frame": 5317,
+          "human_role": "athlete",
+          "note": "",
+          "t": 563.041,
+          "track_error": null,
+          "track_id": 279,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:51:57+02:00"
+        },
+        "294": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.827,
+          "bbox": [
+            682.1,
+            259.6,
+            759.5,
+            473.1
+          ],
+          "created_at": "2026-09-20T20:52:14+02:00",
+          "frame": 5395,
+          "human_role": "athlete",
+          "note": "",
+          "t": 571.039,
+          "track_error": null,
+          "track_id": 294,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:52:14+02:00"
+        },
+        "319": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.969,
+          "bbox": [
+            646.6,
+            262.3,
+            703.0,
+            408.4
+          ],
+          "created_at": "2026-09-20T20:52:51+02:00",
+          "frame": 5658,
+          "human_role": "athlete",
+          "note": "",
+          "t": 601.391,
+          "track_error": null,
+          "track_id": 319,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:52:51+02:00"
+        },
+        "325": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.95,
+          "bbox": [
+            641.7,
+            257.2,
+            710.4,
+            450.2
+          ],
+          "created_at": "2026-09-20T20:53:04+02:00",
+          "frame": 5718,
+          "human_role": "athlete",
+          "note": "",
+          "t": 607.914,
+          "track_error": null,
+          "track_id": 325,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:53:04+02:00"
+        },
+        "33": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.888,
+          "bbox": [
+            614.5,
+            283.5,
+            637.2,
+            343.9
+          ],
+          "created_at": "2026-09-20T20:43:04+02:00",
+          "frame": 1013,
+          "human_role": "athlete",
+          "note": "",
+          "t": 108.708,
+          "track_error": "id_switch",
+          "track_id": 33,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:43:06+02:00"
+        },
+        "333": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.925,
+          "bbox": [
+            637.2,
+            265.1,
+            680.3,
+            370.4
+          ],
+          "created_at": "2026-09-20T20:53:25+02:00",
+          "frame": 6066,
+          "human_role": "athlete",
+          "note": "",
+          "t": 644.018,
+          "track_error": null,
+          "track_id": 333,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:53:25+02:00"
+        },
+        "353": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.691,
+          "bbox": [
+            663.6,
+            255.7,
+            726.9,
+            445.5
+          ],
+          "created_at": "2026-09-20T20:53:42+02:00",
+          "frame": 6378,
+          "human_role": "athlete",
+          "note": "",
+          "t": 676.437,
+          "track_error": null,
+          "track_id": 353,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:53:42+02:00"
+        },
+        "359": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.861,
+          "bbox": [
+            671.2,
+            249.5,
+            737.0,
+            418.7
+          ],
+          "created_at": "2026-09-20T20:53:56+02:00",
+          "frame": 6527,
+          "human_role": "athlete",
+          "note": "",
+          "t": 691.902,
+          "track_error": null,
+          "track_id": 359,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:53:56+02:00"
+        },
+        "364": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.874,
+          "bbox": [
+            657.0,
+            274.7,
+            702.5,
+            394.9
+          ],
+          "created_at": "2026-09-20T20:54:08+02:00",
+          "frame": 6624,
+          "human_role": "athlete",
+          "note": "",
+          "t": 701.6,
+          "track_error": null,
+          "track_id": 364,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:54:08+02:00"
+        },
+        "376": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.962,
+          "bbox": [
+            650.3,
+            262.1,
+            708.9,
+            431.6
+          ],
+          "created_at": "2026-09-20T20:54:22+02:00",
+          "frame": 6858,
+          "human_role": "athlete",
+          "note": "",
+          "t": 725.846,
+          "track_error": null,
+          "track_id": 376,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:54:22+02:00"
+        },
+        "377": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.897,
+          "bbox": [
+            660.9,
+            261.3,
+            715.6,
+            409.4
+          ],
+          "created_at": "2026-09-20T20:54:31+02:00",
+          "frame": 6942,
+          "human_role": "athlete",
+          "note": "",
+          "t": 734.244,
+          "track_error": null,
+          "track_id": 377,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:54:31+02:00"
+        },
+        "383": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.822,
+          "bbox": [
+            655.7,
+            270.5,
+            713.9,
+            426.8
+          ],
+          "created_at": "2026-09-20T20:54:42+02:00",
+          "frame": 7021,
+          "human_role": "athlete",
+          "note": "",
+          "t": 742.141,
+          "track_error": null,
+          "track_id": 383,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:54:42+02:00"
+        },
+        "390": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.956,
+          "bbox": [
+            660.4,
+            236.3,
+            728.8,
+            436.7
+          ],
+          "created_at": "2026-09-20T20:54:55+02:00",
+          "frame": 7132,
+          "human_role": "athlete",
+          "note": "",
+          "t": 753.239,
+          "track_error": null,
+          "track_id": 390,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:54:55+02:00"
+        },
+        "392": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.62,
+          "bbox": [
+            610.8,
+            253.4,
+            661.9,
+            401.7
+          ],
+          "created_at": "2026-09-20T20:55:11+02:00",
+          "frame": 7137,
+          "human_role": "athlete",
+          "note": "",
+          "t": 753.738,
+          "track_error": null,
+          "track_id": 392,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:55:11+02:00"
+        },
+        "402": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.727,
+          "bbox": [
+            663.0,
+            251.2,
+            704.9,
+            412.9
+          ],
+          "created_at": "2026-09-20T20:55:23+02:00",
+          "frame": 7137,
+          "human_role": "athlete",
+          "note": "",
+          "t": 753.738,
+          "track_error": null,
+          "track_id": 402,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:55:23+02:00"
+        },
+        "41": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            682.3,
+            333.6,
+            714.5,
+            441.1
+          ],
+          "created_at": "2026-09-20T20:41:57+02:00",
+          "frame": 1034,
+          "human_role": "athlete",
+          "note": "",
+          "t": 110.99,
+          "track_error": null,
+          "track_id": 41,
+          "track_state": "provisional",
+          "updated_at": "2026-09-20T20:41:57+02:00"
+        },
+        "435": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.79,
+          "bbox": [
+            660.1,
+            271.5,
+            713.8,
+            419.6
+          ],
+          "created_at": "2026-09-20T20:56:37+02:00",
+          "frame": 7653,
+          "human_role": "athlete",
+          "note": "",
+          "t": 806.258,
+          "track_error": null,
+          "track_id": 435,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:56:37+02:00"
+        },
+        "436": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.484,
+          "bbox": [
+            657.5,
+            263.1,
+            708.3,
+            417.7
+          ],
+          "created_at": "2026-09-20T20:56:46+02:00",
+          "frame": 7663,
+          "human_role": "athlete",
+          "note": "",
+          "t": 807.258,
+          "track_error": null,
+          "track_id": 436,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:56:46+02:00"
+        },
+        "44": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.58,
+          "bbox": [
+            705.4,
+            292.3,
+            799.4,
+            526.4
+          ],
+          "created_at": "2026-09-20T20:42:32+02:00",
+          "frame": 1039,
+          "human_role": "athlete",
+          "note": "",
+          "t": 111.656,
+          "track_error": "id_switch",
+          "track_id": 44,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:42:41+02:00"
+        },
+        "447": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.953,
+          "bbox": [
+            622.0,
+            265.8,
+            664.1,
+            383.0
+          ],
+          "created_at": "2026-09-20T20:57:18+02:00",
+          "frame": 7844,
+          "human_role": "athlete",
+          "note": "",
+          "t": 825.353,
+          "track_error": null,
+          "track_id": 447,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:57:18+02:00"
+        },
+        "448": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.98,
+          "bbox": [
+            676.8,
+            236.5,
+            754.3,
+            438.3
+          ],
+          "created_at": "2026-09-20T20:57:12+02:00",
+          "frame": 7844,
+          "human_role": "athlete",
+          "note": "",
+          "t": 825.353,
+          "track_error": null,
+          "track_id": 448,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:57:12+02:00"
+        },
+        "454": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.744,
+          "bbox": [
+            627.1,
+            255.9,
+            694.8,
+            431.0
+          ],
+          "created_at": "2026-09-20T20:57:43+02:00",
+          "frame": 8016,
+          "human_role": "athlete",
+          "note": "",
+          "t": 842.549,
+          "track_error": null,
+          "track_id": 454,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:57:43+02:00"
+        },
+        "464": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.758,
+          "bbox": [
+            621.6,
+            267.9,
+            668.5,
+            425.7
+          ],
+          "created_at": "2026-09-20T20:58:09+02:00",
+          "frame": 8224,
+          "human_role": "athlete",
+          "note": "",
+          "t": 863.874,
+          "track_error": null,
+          "track_id": 464,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:58:09+02:00"
+        },
+        "466": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.977,
+          "bbox": [
+            657.6,
+            272.2,
+            711.9,
+            432.2
+          ],
+          "created_at": "2026-09-20T20:58:01+02:00",
+          "frame": 8224,
+          "human_role": "athlete",
+          "note": "",
+          "t": 863.874,
+          "track_error": null,
+          "track_id": 466,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:58:01+02:00"
+        },
+        "472": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.908,
+          "bbox": [
+            654.8,
+            269.2,
+            722.1,
+            437.7
+          ],
+          "created_at": "2026-09-20T20:59:05+02:00",
+          "frame": 8423,
+          "human_role": "athlete",
+          "note": "",
+          "t": 884.529,
+          "track_error": null,
+          "track_id": 472,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:59:05+02:00"
         },
         "48": {
           "automatic_role": "athlete",
@@ -2042,9 +4332,1841 @@
           "track_id": 49,
           "track_state": "confirmed",
           "updated_at": "2026-09-20T19:41:31+02:00"
+        },
+        "495": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.56,
+          "bbox": [
+            664.6,
+            254.9,
+            734.5,
+            446.6
+          ],
+          "created_at": "2026-09-20T20:59:30+02:00",
+          "frame": 8580,
+          "human_role": "athlete",
+          "note": "",
+          "t": 900.408,
+          "track_error": null,
+          "track_id": 495,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:59:30+02:00"
+        },
+        "522": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.825,
+          "bbox": [
+            720.1,
+            231.6,
+            823.0,
+            532.5
+          ],
+          "created_at": "2026-09-20T20:59:56+02:00",
+          "frame": 8774,
+          "human_role": "athlete",
+          "note": "",
+          "t": 920.938,
+          "track_error": null,
+          "track_id": 522,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:59:56+02:00"
+        },
+        "53": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.943,
+          "bbox": [
+            648.9,
+            251.7,
+            718.8,
+            441.8
+          ],
+          "created_at": "2026-09-20T20:43:44+02:00",
+          "frame": 1258,
+          "human_role": "athlete",
+          "note": "",
+          "t": 134.155,
+          "track_error": null,
+          "track_id": 53,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:43:44+02:00"
+        },
+        "534": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.95,
+          "bbox": [
+            650.5,
+            277.3,
+            698.5,
+            414.3
+          ],
+          "created_at": "2026-09-20T21:00:04+02:00",
+          "frame": 8774,
+          "human_role": "athlete",
+          "note": "",
+          "t": 920.938,
+          "track_error": null,
+          "track_id": 534,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:00:04+02:00"
+        },
+        "539": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.501,
+          "bbox": [
+            618.8,
+            277.6,
+            640.8,
+            345.5
+          ],
+          "created_at": "2026-09-20T21:00:15+02:00",
+          "frame": 8774,
+          "human_role": "athlete",
+          "note": "",
+          "t": 920.938,
+          "track_error": null,
+          "track_id": 539,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:00:15+02:00"
+        },
+        "548": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.825,
+          "bbox": [
+            635.5,
+            256.7,
+            694.4,
+            435.9
+          ],
+          "created_at": "2026-09-20T21:00:43+02:00",
+          "frame": 8909,
+          "human_role": "athlete",
+          "note": "",
+          "t": 934.652,
+          "track_error": null,
+          "track_id": 548,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:00:43+02:00"
+        },
+        "560": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.428,
+          "bbox": [
+            609.2,
+            274.0,
+            630.3,
+            334.4
+          ],
+          "created_at": "2026-09-20T21:00:49+02:00",
+          "frame": 8909,
+          "human_role": "athlete",
+          "note": "",
+          "t": 934.652,
+          "track_error": null,
+          "track_id": 560,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:00:49+02:00"
+        },
+        "562": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.546,
+          "bbox": [
+            783.6,
+            206.7,
+            990.2,
+            647.8
+          ],
+          "created_at": "2026-09-20T21:01:54+02:00",
+          "frame": 8954,
+          "human_role": "athlete",
+          "note": "",
+          "t": 939.679,
+          "track_error": null,
+          "track_id": 562,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:01:54+02:00"
+        },
+        "565": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.864,
+          "bbox": [
+            654.0,
+            270.5,
+            705.1,
+            418.8
+          ],
+          "created_at": "2026-09-20T21:02:12+02:00",
+          "frame": 9023,
+          "human_role": "athlete",
+          "note": "",
+          "t": 946.577,
+          "track_error": null,
+          "track_id": 565,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:02:12+02:00"
+        },
+        "569": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 1.0,
+          "bbox": [
+            1102.6,
+            245.8,
+            1215.4,
+            716.8
+          ],
+          "created_at": "2026-09-20T21:01:39+02:00",
+          "frame": 8942,
+          "human_role": "athlete",
+          "note": "",
+          "t": 938.287,
+          "track_error": "id_switch",
+          "track_id": 569,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:01:40+02:00"
+        },
+        "58": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.945,
+          "bbox": [
+            623.2,
+            276.9,
+            649.2,
+            353.1
+          ],
+          "created_at": "2026-09-20T20:43:49+02:00",
+          "frame": 1258,
+          "human_role": "athlete",
+          "note": "",
+          "t": 134.155,
+          "track_error": null,
+          "track_id": 58,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:43:49+02:00"
+        },
+        "587": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.843,
+          "bbox": [
+            660.6,
+            250.8,
+            723.7,
+            441.8
+          ],
+          "created_at": "2026-09-20T21:02:34+02:00",
+          "frame": 9155,
+          "human_role": "athlete",
+          "note": "",
+          "t": 960.323,
+          "track_error": null,
+          "track_id": 587,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:02:34+02:00"
+        },
+        "594": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.873,
+          "bbox": [
+            613.8,
+            281.6,
+            627.6,
+            319.2
+          ],
+          "created_at": "2026-09-20T21:57:15+02:00",
+          "frame": 9155,
+          "human_role": "athlete",
+          "note": "",
+          "t": 960.323,
+          "track_error": null,
+          "track_id": 594,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:57:15+02:00"
+        },
+        "602": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.745,
+          "bbox": [
+            652.0,
+            263.3,
+            704.9,
+            422.9
+          ],
+          "created_at": "2026-09-20T21:57:37+02:00",
+          "frame": 9317,
+          "human_role": "athlete",
+          "note": "",
+          "t": 977.128,
+          "track_error": null,
+          "track_id": 602,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:57:37+02:00"
+        },
+        "627": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.838,
+          "bbox": [
+            657.9,
+            266.6,
+            707.8,
+            419.5
+          ],
+          "created_at": "2026-09-20T21:57:58+02:00",
+          "frame": 9542,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1000.25,
+          "track_error": null,
+          "track_id": 627,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:57:58+02:00"
+        },
+        "631": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.933,
+          "bbox": [
+            645.2,
+            257.9,
+            705.7,
+            421.8
+          ],
+          "created_at": "2026-09-20T21:58:11+02:00",
+          "frame": 9668,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1013.11,
+          "track_error": null,
+          "track_id": 631,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:58:11+02:00"
+        },
+        "637": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.89,
+          "bbox": [
+            670.2,
+            249.8,
+            740.6,
+            447.8
+          ],
+          "created_at": "2026-09-20T21:58:29+02:00",
+          "frame": 9914,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1037.7,
+          "track_error": null,
+          "track_id": 637,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:58:29+02:00"
+        },
+        "639": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.918,
+          "bbox": [
+            668.1,
+            248.7,
+            738.2,
+            453.7
+          ],
+          "created_at": "2026-09-20T21:58:37+02:00",
+          "frame": 9963,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1042.7,
+          "track_error": null,
+          "track_id": 639,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:58:37+02:00"
+        },
+        "64": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.925,
+          "bbox": [
+            661.1,
+            273.2,
+            709.8,
+            419.7
+          ],
+          "created_at": "2026-09-20T20:44:04+02:00",
+          "frame": 1325,
+          "human_role": "athlete",
+          "note": "",
+          "t": 141.503,
+          "track_error": null,
+          "track_id": 64,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:44:04+02:00"
+        },
+        "643": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.78,
+          "bbox": [
+            626.5,
+            271.4,
+            691.9,
+            426.3
+          ],
+          "created_at": "2026-09-20T21:58:47+02:00",
+          "frame": 10068,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1053.71,
+          "track_error": null,
+          "track_id": 643,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:58:47+02:00"
+        },
+        "645": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.514,
+          "bbox": [
+            640.9,
+            257.6,
+            704.9,
+            442.6
+          ],
+          "created_at": "2026-09-20T21:58:57+02:00",
+          "frame": 10174,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1064.31,
+          "track_error": null,
+          "track_id": 645,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:58:57+02:00"
+        },
+        "649": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.718,
+          "bbox": [
+            694.5,
+            265.3,
+            750.2,
+            429.0
+          ],
+          "created_at": "2026-09-20T21:59:08+02:00",
+          "frame": 10381,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1085.6,
+          "track_error": null,
+          "track_id": 649,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:59:08+02:00"
+        },
+        "661": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.708,
+          "bbox": [
+            669.8,
+            265.4,
+            738.2,
+            446.9
+          ],
+          "created_at": "2026-09-20T21:59:19+02:00",
+          "frame": 10532,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1101.25,
+          "track_error": null,
+          "track_id": 661,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:59:19+02:00"
+        },
+        "668": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.782,
+          "bbox": [
+            676.4,
+            266.1,
+            738.7,
+            432.9
+          ],
+          "created_at": "2026-09-20T21:59:32+02:00",
+          "frame": 10751,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1123.46,
+          "track_error": null,
+          "track_id": 668,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:59:32+02:00"
+        },
+        "677": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.47,
+          "bbox": [
+            675.7,
+            274.7,
+            734.5,
+            443.0
+          ],
+          "created_at": "2026-09-20T21:59:50+02:00",
+          "frame": 11011,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1149.45,
+          "track_error": null,
+          "track_id": 677,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T21:59:50+02:00"
+        },
+        "684": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.818,
+          "bbox": [
+            654.3,
+            272.1,
+            703.7,
+            413.1
+          ],
+          "created_at": "2026-09-20T22:00:01+02:00",
+          "frame": 11113,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1159.65,
+          "track_error": null,
+          "track_id": 684,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:00:01+02:00"
+        },
+        "697": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.871,
+          "bbox": [
+            664.3,
+            260.6,
+            726.0,
+            434.6
+          ],
+          "created_at": "2026-09-20T22:00:10+02:00",
+          "frame": 11182,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1166.55,
+          "track_error": null,
+          "track_id": 697,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:00:10+02:00"
+        },
+        "710": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.658,
+          "bbox": [
+            632.1,
+            267.3,
+            678.1,
+            388.6
+          ],
+          "created_at": "2026-09-20T22:00:24+02:00",
+          "frame": 11390,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1188.21,
+          "track_error": null,
+          "track_id": 710,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:00:24+02:00"
+        },
+        "72": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.939,
+          "bbox": [
+            660.4,
+            287.3,
+            711.1,
+            422.8
+          ],
+          "created_at": "2026-09-20T20:44:14+02:00",
+          "frame": 1359,
+          "human_role": "athlete",
+          "note": "",
+          "t": 144.902,
+          "track_error": null,
+          "track_id": 72,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:44:14+02:00"
+        },
+        "753": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.478,
+          "bbox": [
+            658.9,
+            273.9,
+            711.7,
+            429.8
+          ],
+          "created_at": "2026-09-20T22:01:18+02:00",
+          "frame": 13647,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1417.27,
+          "track_error": null,
+          "track_id": 753,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:01:18+02:00"
+        },
+        "76": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.915,
+          "bbox": [
+            734.1,
+            277.8,
+            794.9,
+            481.8
+          ],
+          "created_at": "2026-09-20T20:44:23+02:00",
+          "frame": 1368,
+          "human_role": "athlete",
+          "note": "",
+          "t": 145.835,
+          "track_error": null,
+          "track_id": 76,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:44:23+02:00"
+        },
+        "77": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.605,
+          "bbox": [
+            679.1,
+            309.2,
+            735.2,
+            449.1
+          ],
+          "created_at": "2026-09-20T20:44:34+02:00",
+          "frame": 1433,
+          "human_role": "athlete",
+          "note": "",
+          "t": 152.7,
+          "track_error": null,
+          "track_id": 77,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:44:34+02:00"
+        },
+        "772": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.88,
+          "bbox": [
+            639.4,
+            255.4,
+            697.9,
+            410.3
+          ],
+          "created_at": "2026-09-20T22:01:50+02:00",
+          "frame": 14224,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1476.7,
+          "track_error": null,
+          "track_id": 772,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:01:50+02:00"
+        },
+        "776": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.114,
+          "bbox": [
+            652.2,
+            272.7,
+            698.7,
+            408.3
+          ],
+          "created_at": "2026-09-20T22:02:04+02:00",
+          "frame": 14282,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1482.5,
+          "track_error": null,
+          "track_id": 776,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:02:04+02:00"
+        },
+        "789": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.59,
+          "bbox": [
+            665.9,
+            247.9,
+            733.8,
+            441.1
+          ],
+          "created_at": "2026-09-20T22:02:36+02:00",
+          "frame": 15061,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1562.63,
+          "track_error": null,
+          "track_id": 789,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:02:36+02:00"
+        },
+        "802": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.969,
+          "bbox": [
+            633.4,
+            250.3,
+            695.1,
+            423.2
+          ],
+          "created_at": "2026-09-20T22:02:57+02:00",
+          "frame": 15508,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1607.36,
+          "track_error": null,
+          "track_id": 802,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:02:57+02:00"
+        },
+        "804": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.916,
+          "bbox": [
+            651.9,
+            259.5,
+            698.8,
+            372.6
+          ],
+          "created_at": "2026-09-20T22:03:03+02:00",
+          "frame": 15547,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1611.72,
+          "track_error": null,
+          "track_id": 804,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:03:03+02:00"
+        },
+        "807": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.968,
+          "bbox": [
+            666.6,
+            241.6,
+            746.3,
+            472.9
+          ],
+          "created_at": "2026-09-20T22:03:14+02:00",
+          "frame": 15697,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1626.72,
+          "track_error": null,
+          "track_id": 807,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:03:14+02:00"
+        },
+        "811": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.948,
+          "bbox": [
+            636.9,
+            252.4,
+            693.9,
+            411.9
+          ],
+          "created_at": "2026-09-20T22:03:23+02:00",
+          "frame": 15738,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1631.15,
+          "track_error": null,
+          "track_id": 811,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:03:23+02:00"
+        },
+        "814": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.871,
+          "bbox": [
+            633.5,
+            249.1,
+            694.4,
+            413.7
+          ],
+          "created_at": "2026-09-20T22:03:32+02:00",
+          "frame": 15786,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1635.95,
+          "track_error": null,
+          "track_id": 814,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:03:32+02:00"
+        },
+        "828": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.944,
+          "bbox": [
+            664.4,
+            270.4,
+            710.8,
+            429.4
+          ],
+          "created_at": "2026-09-20T22:04:04+02:00",
+          "frame": 16897,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1749.23,
+          "track_error": null,
+          "track_id": 828,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:04:04+02:00"
+        },
+        "84": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.857,
+          "bbox": [
+            688.1,
+            273.8,
+            739.1,
+            434.4
+          ],
+          "created_at": "2026-09-20T20:45:05+02:00",
+          "frame": 1663,
+          "human_role": "athlete",
+          "note": "",
+          "t": 176.162,
+          "track_error": null,
+          "track_id": 84,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:45:05+02:00"
+        },
+        "85": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.931,
+          "bbox": [
+            650.1,
+            275.6,
+            686.5,
+            386.6
+          ],
+          "created_at": "2026-09-20T20:44:55+02:00",
+          "frame": 1623,
+          "human_role": "athlete",
+          "note": "",
+          "t": 172.13,
+          "track_error": null,
+          "track_id": 85,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:44:55+02:00"
+        },
+        "853": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.804,
+          "bbox": [
+            667.1,
+            241.4,
+            744.2,
+            469.4
+          ],
+          "created_at": "2026-09-20T22:04:30+02:00",
+          "frame": 17754,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1837.16,
+          "track_error": null,
+          "track_id": 853,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:04:30+02:00"
+        },
+        "854": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.815,
+          "bbox": [
+            653.0,
+            263.4,
+            708.5,
+            415.5
+          ],
+          "created_at": "2026-09-20T22:04:42+02:00",
+          "frame": 17823,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1844.09,
+          "track_error": null,
+          "track_id": 854,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:04:42+02:00"
+        },
+        "857": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.954,
+          "bbox": [
+            643.7,
+            259.5,
+            702.0,
+            421.9
+          ],
+          "created_at": "2026-09-20T22:04:51+02:00",
+          "frame": 17860,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1847.76,
+          "track_error": null,
+          "track_id": 857,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:04:51+02:00"
+        },
+        "879": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.826,
+          "bbox": [
+            631.9,
+            267.4,
+            696.3,
+            411.9
+          ],
+          "created_at": "2026-09-20T22:05:19+02:00",
+          "frame": 18655,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1931.78,
+          "track_error": null,
+          "track_id": 879,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:05:19+02:00"
+        },
+        "883": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.862,
+          "bbox": [
+            634.8,
+            254.9,
+            680.4,
+            390.3
+          ],
+          "created_at": "2026-09-20T22:05:31+02:00",
+          "frame": 18768,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1943.23,
+          "track_error": null,
+          "track_id": 883,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:05:31+02:00"
+        },
+        "890": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.886,
+          "bbox": [
+            653.3,
+            255.8,
+            715.5,
+            440.1
+          ],
+          "created_at": "2026-09-20T22:05:59+02:00",
+          "frame": 19135,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1980.56,
+          "track_error": null,
+          "track_id": 890,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:05:59+02:00"
+        },
+        "897": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.92,
+          "bbox": [
+            652.7,
+            256.3,
+            706.6,
+            411.9
+          ],
+          "created_at": "2026-09-20T22:06:12+02:00",
+          "frame": 19249,
+          "human_role": "athlete",
+          "note": "",
+          "t": 1992.37,
+          "track_error": null,
+          "track_id": 897,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:06:12+02:00"
+        },
+        "899": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.855,
+          "bbox": [
+            690.9,
+            274.5,
+            744.9,
+            433.3
+          ],
+          "created_at": "2026-09-20T22:06:25+02:00",
+          "frame": 19481,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2016.15,
+          "track_error": null,
+          "track_id": 899,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:06:25+02:00"
+        },
+        "907": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.933,
+          "bbox": [
+            629.8,
+            256.6,
+            691.8,
+            423.8
+          ],
+          "created_at": "2026-09-20T22:06:42+02:00",
+          "frame": 19683,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2036.49,
+          "track_error": null,
+          "track_id": 907,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:06:42+02:00"
+        },
+        "908": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.954,
+          "bbox": [
+            676.9,
+            261.1,
+            751.9,
+            447.5
+          ],
+          "created_at": "2026-09-20T22:06:58+02:00",
+          "frame": 19745,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2042.99,
+          "track_error": null,
+          "track_id": 908,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:06:58+02:00"
+        },
+        "911": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.964,
+          "bbox": [
+            648.0,
+            252.7,
+            703.8,
+            405.3
+          ],
+          "created_at": "2026-09-20T22:07:07+02:00",
+          "frame": 19755,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2043.99,
+          "track_error": null,
+          "track_id": 911,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:07:07+02:00"
+        },
+        "924": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.807,
+          "bbox": [
+            660.5,
+            256.3,
+            720.2,
+            424.9
+          ],
+          "created_at": "2026-09-20T22:07:35+02:00",
+          "frame": 20067,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2076.35,
+          "track_error": null,
+          "track_id": 924,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:07:35+02:00"
+        },
+        "94": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.93,
+          "bbox": [
+            613.1,
+            282.1,
+            634.6,
+            340.4
+          ],
+          "created_at": "2026-09-20T20:46:14+02:00",
+          "frame": 1690,
+          "human_role": "athlete",
+          "note": "",
+          "t": 178.895,
+          "track_error": null,
+          "track_id": 94,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:46:14+02:00"
+        },
+        "941": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.807,
+          "bbox": [
+            665.9,
+            272.5,
+            723.3,
+            439.2
+          ],
+          "created_at": "2026-09-20T22:08:08+02:00",
+          "frame": 20872,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2158.17,
+          "track_error": null,
+          "track_id": 941,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:08:08+02:00"
+        },
+        "96": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.907,
+          "bbox": [
+            671.8,
+            275.7,
+            750.5,
+            474.1
+          ],
+          "created_at": "2026-09-20T20:45:29+02:00",
+          "frame": 1719,
+          "human_role": "athlete",
+          "note": "",
+          "t": 181.761,
+          "track_error": null,
+          "track_id": 96,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T20:45:29+02:00"
+        },
+        "964": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.926,
+          "bbox": [
+            661.0,
+            251.2,
+            733.2,
+            440.1
+          ],
+          "created_at": "2026-09-20T22:08:38+02:00",
+          "frame": 21890,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2262.42,
+          "track_error": null,
+          "track_id": 964,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:08:38+02:00"
+        },
+        "967": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.556,
+          "bbox": [
+            651.2,
+            261.2,
+            710.6,
+            420.6
+          ],
+          "created_at": "2026-09-20T22:08:49+02:00",
+          "frame": 22015,
+          "human_role": "athlete",
+          "note": "",
+          "t": 2275.39,
+          "track_error": null,
+          "track_id": 967,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:08:49+02:00"
         }
       },
-      "updated_at": "2026-09-20T19:42:02+02:00"
+      "updated_at": "2026-09-20T22:13:43+02:00"
+    },
+    "debug/m2.1-full-rollski-oederan.mp4": {
+      "missing_athletes": [],
+      "reviewed_ranges": [],
+      "source_video": "debug/rollski-1200s.mp4",
+      "tracks": {
+        "1001": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.613,
+          "bbox": [
+            920.3,
+            54.0,
+            939.9,
+            104.2
+          ],
+          "created_at": "2026-09-20T23:11:22+02:00",
+          "frame": 4456,
+          "human_role": "not_athlete",
+          "note": "",
+          "t": 445.725,
+          "track_error": null,
+          "track_id": 1001,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:11:22+02:00"
+        },
+        "1018": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.97,
+          "bbox": [
+            698.3,
+            87.4,
+            879.4,
+            421.3
+          ],
+          "created_at": "2026-09-20T23:12:01+02:00",
+          "frame": 4828,
+          "human_role": "athlete",
+          "note": "",
+          "t": 482.915,
+          "track_error": null,
+          "track_id": 1018,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:12:01+02:00"
+        },
+        "1023": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.973,
+          "bbox": [
+            886.8,
+            89.7,
+            1023.4,
+            349.6
+          ],
+          "created_at": "2026-09-20T23:12:11+02:00",
+          "frame": 4828,
+          "human_role": "athlete",
+          "note": "",
+          "t": 482.915,
+          "track_error": null,
+          "track_id": 1023,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:12:11+02:00"
+        },
+        "1033": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.71,
+          "bbox": [
+            943.1,
+            51.0,
+            1027.4,
+            232.9
+          ],
+          "created_at": "2026-09-20T23:13:00+02:00",
+          "frame": 5313,
+          "human_role": "athlete",
+          "note": "",
+          "t": 531.436,
+          "track_error": null,
+          "track_id": 1033,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:13:46+02:00"
+        },
+        "1036": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.719,
+          "bbox": [
+            948.7,
+            56.3,
+            964.5,
+            104.3
+          ],
+          "created_at": "2026-09-20T23:12:37+02:00",
+          "frame": 4845,
+          "human_role": "not_athlete",
+          "note": "",
+          "t": 484.615,
+          "track_error": null,
+          "track_id": 1036,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:12:37+02:00"
+        },
+        "1037": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.757,
+          "bbox": [
+            674.7,
+            24.5,
+            848.9,
+            480.5
+          ],
+          "created_at": "2026-09-20T23:12:27+02:00",
+          "frame": 4845,
+          "human_role": "athlete",
+          "note": "",
+          "t": 484.615,
+          "track_error": null,
+          "track_id": 1037,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:12:27+02:00"
+        },
+        "1043": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.5,
+          "bbox": [
+            616.4,
+            51.3,
+            709.4,
+            284.5
+          ],
+          "created_at": "2026-09-20T23:15:30+02:00",
+          "frame": 5617,
+          "human_role": "athlete",
+          "note": "",
+          "t": 561.828,
+          "track_error": null,
+          "track_id": 1043,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:15:30+02:00"
+        },
+        "1047": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.5,
+          "bbox": [
+            579.7,
+            55.3,
+            681.0,
+            277.3
+          ],
+          "created_at": "2026-09-20T23:14:07+02:00",
+          "frame": 5409,
+          "human_role": "athlete",
+          "note": "",
+          "t": 541.033,
+          "track_error": null,
+          "track_id": 1047,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:14:07+02:00"
+        },
+        "1060": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.844,
+          "bbox": [
+            760.0,
+            33.1,
+            931.7,
+            382.5
+          ],
+          "created_at": "2026-09-20T23:14:22+02:00",
+          "frame": 5427,
+          "human_role": "athlete",
+          "note": "",
+          "t": 542.833,
+          "track_error": null,
+          "track_id": 1060,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:14:22+02:00"
+        },
+        "1077": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.961,
+          "bbox": [
+            1011.1,
+            55.8,
+            1081.5,
+            190.6
+          ],
+          "created_at": "2026-09-20T23:14:33+02:00",
+          "frame": 5456,
+          "human_role": "athlete",
+          "note": "",
+          "t": 545.732,
+          "track_error": null,
+          "track_id": 1077,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:14:33+02:00"
+        },
+        "1123": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.617,
+          "bbox": [
+            603.5,
+            55.9,
+            796.8,
+            433.7
+          ],
+          "created_at": "2026-09-20T23:15:02+02:00",
+          "frame": 5515,
+          "human_role": "athlete",
+          "note": "",
+          "t": 551.631,
+          "track_error": null,
+          "track_id": 1123,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:15:02+02:00"
+        },
+        "1128": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.975,
+          "bbox": [
+            328.4,
+            98.0,
+            586.6,
+            573.8
+          ],
+          "created_at": "2026-09-20T23:15:14+02:00",
+          "frame": 5617,
+          "human_role": "athlete",
+          "note": "",
+          "t": 561.828,
+          "track_error": null,
+          "track_id": 1128,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:15:14+02:00"
+        },
+        "1179": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.963,
+          "bbox": [
+            825.6,
+            79.0,
+            927.5,
+            291.6
+          ],
+          "created_at": "2026-09-20T23:16:05+02:00",
+          "frame": 5992,
+          "human_role": "athlete",
+          "note": "",
+          "t": 599.318,
+          "track_error": null,
+          "track_id": 1179,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:16:05+02:00"
+        },
+        "626": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.976,
+          "bbox": [
+            538.7,
+            47.8,
+            785.1,
+            481.8
+          ],
+          "created_at": "2026-09-20T22:58:26+02:00",
+          "frame": 1272,
+          "human_role": "athlete",
+          "note": "",
+          "t": 127.308,
+          "track_error": null,
+          "track_id": 626,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:58:26+02:00"
+        },
+        "657": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.965,
+          "bbox": [
+            727.5,
+            41.6,
+            899.6,
+            366.1
+          ],
+          "created_at": "2026-09-20T22:58:56+02:00",
+          "frame": 1539,
+          "human_role": "athlete",
+          "note": "",
+          "t": 154.034,
+          "track_error": null,
+          "track_id": 657,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:58:56+02:00"
+        },
+        "673": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.962,
+          "bbox": [
+            598.3,
+            46.8,
+            878.5,
+            546.2
+          ],
+          "created_at": "2026-09-20T22:59:19+02:00",
+          "frame": 1616,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.732,
+          "track_error": null,
+          "track_id": 673,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:59:19+02:00"
+        },
+        "686": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.968,
+          "bbox": [
+            191.1,
+            94.0,
+            359.5,
+            438.4
+          ],
+          "created_at": "2026-09-20T22:59:10+02:00",
+          "frame": 1616,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.732,
+          "track_error": null,
+          "track_id": 686,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:59:10+02:00"
+        },
+        "701": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.963,
+          "bbox": [
+            730.6,
+            25.2,
+            879.7,
+            365.3
+          ],
+          "created_at": "2026-09-20T22:59:50+02:00",
+          "frame": 1822,
+          "human_role": "athlete",
+          "note": "",
+          "t": 182.327,
+          "track_error": null,
+          "track_id": 701,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:59:50+02:00"
+        },
+        "712": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.629,
+          "bbox": [
+            800.7,
+            29.6,
+            940.7,
+            452.5
+          ],
+          "created_at": "2026-09-20T22:59:29+02:00",
+          "frame": 1616,
+          "human_role": "athlete",
+          "note": "",
+          "t": 161.732,
+          "track_error": null,
+          "track_id": 712,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T22:59:29+02:00"
+        },
+        "735": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.971,
+          "bbox": [
+            778.3,
+            96.1,
+            945.1,
+            423.7
+          ],
+          "created_at": "2026-09-20T23:00:07+02:00",
+          "frame": 1902,
+          "human_role": "athlete",
+          "note": "",
+          "t": 190.325,
+          "track_error": null,
+          "track_id": 735,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:00:07+02:00"
+        },
+        "756": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.957,
+          "bbox": [
+            1007.1,
+            67.9,
+            1079.4,
+            210.6
+          ],
+          "created_at": "2026-09-20T23:00:35+02:00",
+          "frame": 1914,
+          "human_role": "athlete",
+          "note": "",
+          "t": 191.525,
+          "track_error": null,
+          "track_id": 756,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:00:35+02:00"
+        },
+        "759": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.978,
+          "bbox": [
+            901.4,
+            61.1,
+            964.4,
+            201.7
+          ],
+          "created_at": "2026-09-20T23:00:26+02:00",
+          "frame": 1914,
+          "human_role": "athlete",
+          "note": "",
+          "t": 191.525,
+          "track_error": null,
+          "track_id": 759,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:00:26+02:00"
+        },
+        "760": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.981,
+          "bbox": [
+            671.2,
+            60.7,
+            820.4,
+            428.5
+          ],
+          "created_at": "2026-09-20T23:00:18+02:00",
+          "frame": 1914,
+          "human_role": "athlete",
+          "note": "",
+          "t": 191.525,
+          "track_error": null,
+          "track_id": 760,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:00:18+02:00"
+        },
+        "819": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.972,
+          "bbox": [
+            458.8,
+            108.7,
+            671.0,
+            500.0
+          ],
+          "created_at": "2026-09-20T23:01:15+02:00",
+          "frame": 2726,
+          "human_role": "athlete",
+          "note": "",
+          "t": 272.737,
+          "track_error": null,
+          "track_id": 819,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:01:15+02:00"
+        },
+        "837": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.972,
+          "bbox": [
+            778.1,
+            66.3,
+            922.4,
+            330.8
+          ],
+          "created_at": "2026-09-20T23:01:34+02:00",
+          "frame": 3009,
+          "human_role": "athlete",
+          "note": "",
+          "t": 301.029,
+          "track_error": null,
+          "track_id": 837,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:01:34+02:00"
+        },
+        "877": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.981,
+          "bbox": [
+            906.1,
+            77.9,
+            1034.1,
+            293.8
+          ],
+          "created_at": "2026-09-20T23:02:06+02:00",
+          "frame": 3187,
+          "human_role": "athlete",
+          "note": "",
+          "t": 318.825,
+          "track_error": null,
+          "track_id": 877,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:02:06+02:00"
+        },
+        "891": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.886,
+          "bbox": [
+            867.3,
+            40.4,
+            989.5,
+            341.1
+          ],
+          "created_at": "2026-09-20T23:02:21+02:00",
+          "frame": 3201,
+          "human_role": "athlete",
+          "note": "",
+          "t": 320.224,
+          "track_error": null,
+          "track_id": 891,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:02:21+02:00"
+        },
+        "896": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.727,
+          "bbox": [
+            604.3,
+            67.3,
+            865.8,
+            552.5
+          ],
+          "created_at": "2026-09-20T23:02:46+02:00",
+          "frame": 3216,
+          "human_role": "athlete",
+          "note": "",
+          "t": 321.724,
+          "track_error": "id_switch",
+          "track_id": 896,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:02:47+02:00"
+        },
+        "897": {
+          "automatic_role": "unknown",
+          "automatic_role_score": 0.83,
+          "bbox": [
+            506.8,
+            39.2,
+            628.8,
+            465.8
+          ],
+          "created_at": "2026-09-20T23:02:57+02:00",
+          "frame": 3216,
+          "human_role": "athlete",
+          "note": "",
+          "t": 321.724,
+          "track_error": null,
+          "track_id": 897,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:02:57+02:00"
+        },
+        "921": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.981,
+          "bbox": [
+            797.3,
+            60.0,
+            926.1,
+            318.6
+          ],
+          "created_at": "2026-09-20T23:08:45+02:00",
+          "frame": 3570,
+          "human_role": "athlete",
+          "note": "",
+          "t": 357.115,
+          "track_error": null,
+          "track_id": 921,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:08:45+02:00"
+        },
+        "928": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.937,
+          "bbox": [
+            921.2,
+            40.7,
+            1051.3,
+            296.0
+          ],
+          "created_at": "2026-09-20T23:10:23+02:00",
+          "frame": 3741,
+          "human_role": "athlete",
+          "note": "",
+          "t": 374.21,
+          "track_error": null,
+          "track_id": 928,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:10:23+02:00"
+        },
+        "930": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.958,
+          "bbox": [
+            554.2,
+            59.6,
+            650.4,
+            282.8
+          ],
+          "created_at": "2026-09-20T23:10:15+02:00",
+          "frame": 3741,
+          "human_role": "athlete",
+          "note": "",
+          "t": 374.21,
+          "track_error": null,
+          "track_id": 930,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:10:15+02:00"
+        },
+        "931": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.984,
+          "bbox": [
+            764.8,
+            43.9,
+            950.1,
+            411.4
+          ],
+          "created_at": "2026-09-20T23:09:40+02:00",
+          "frame": 3618,
+          "human_role": "athlete",
+          "note": "",
+          "t": 361.913,
+          "track_error": null,
+          "track_id": 931,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:09:40+02:00"
+        },
+        "946": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.961,
+          "bbox": [
+            758.9,
+            29.3,
+            884.8,
+            376.0
+          ],
+          "created_at": "2026-09-20T23:09:53+02:00",
+          "frame": 3628,
+          "human_role": "athlete",
+          "note": "",
+          "t": 362.913,
+          "track_error": null,
+          "track_id": 946,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:09:53+02:00"
+        },
+        "991": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.972,
+          "bbox": [
+            351.1,
+            100.1,
+            617.1,
+            593.2
+          ],
+          "created_at": "2026-09-20T23:11:00+02:00",
+          "frame": 4173,
+          "human_role": "athlete",
+          "note": "",
+          "t": 417.432,
+          "track_error": null,
+          "track_id": 991,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:11:00+02:00"
+        },
+        "998": {
+          "automatic_role": "athlete",
+          "automatic_role_score": 0.968,
+          "bbox": [
+            1011.9,
+            59.8,
+            1079.3,
+            192.3
+          ],
+          "created_at": "2026-09-20T23:11:38+02:00",
+          "frame": 4456,
+          "human_role": "athlete",
+          "note": "",
+          "t": 445.725,
+          "track_error": null,
+          "track_id": 998,
+          "track_state": "confirmed",
+          "updated_at": "2026-09-20T23:11:38+02:00"
+        }
+      },
+      "updated_at": "2026-09-20T23:16:05+02:00"
     }
   },
   "version": 1

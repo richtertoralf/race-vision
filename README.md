@@ -2092,6 +2092,51 @@ Modelleingang fester Kantenlänge, der das verlangen würde. Es gibt die Frage,
 wie viele echte Pixel auf einer Startnummer liegen, und jede Skalierung würde
 sie unbeantwortbar machen.
 
+## Ergebnis auf dem vollständig gesichteten Volllauf
+
+`m2.1-full-crosslauf-braunsdorf` — 57 Minuten Crosslauf, 761 bestätigte
+Tracks, die Ziellinie vollständig gesichtet: **119 bestätigte Zielläufe**.
+
+| | |
+|---|---:|
+| bestätigte Zielläufe | 119 |
+| davon mit Track | **119** (keiner fehlt) |
+| davon `confirmed` | 118 |
+| automatisch `athlete` | 102 |
+| **Recall der Athlete-Einstufung** | **86,4 %** |
+| `bib_eligible` | 116 von 119 |
+| Kandidatenframes | 463 |
+
+Alle 16 verfehlten Zielläufe tragen automatisch `unknown` — **keiner** wurde
+`spectator` oder `official`. Die Heuristik verwechselt Athleten also nicht mit
+Umstehenden, sie enthält sich. 13 der 16 erreichen mehr als die halbe
+Bildhöhe, sind also visuell alles andere als schwierig.
+
+Die drei nicht `bib_eligible`: zwei bleiben zu klein (61 px und 80 px), einer
+ist ein Track von 0,2 s Länge, der nie bestätigt wurde.
+
+Zusätzlich gemessen, ohne jede Ground Truth: `m2.1-full-rollski-oederan`,
+60 Minuten, 2 378 bestätigte Tracks, **368 automatische Athlete-Tracks, davon
+211 `bib_eligible`** mit 820 Kandidatenframes. Dieser Lauf ist nicht gesichtet
+und liefert deshalb ausschließlich Explorationsdaten — er zeigt aber, dass der
+Produktionspfad ohne Ground-Truth-Datei vollständig durchläuft.
+
+## Referenz und Exploration je Lauf
+
+| Lauf | best. Tracks | Referenz | `bib_eligible` | Exploration | `bib_eligible` |
+|---|---:|---:|---:|---:|---:|
+| A crosslauf-sport | 63 | 20 | 19 | 5 | 0 |
+| B rollski-sport | 175 | 17 | 15 | 16 | 1 |
+| C rollski-publikum | 209 | 14 | 12 | 3 | 2 |
+| D crosslauf-dicht | 99 | 22 | 21 | 11 | 0 |
+| E sayda-zieleinlauf | 119 | 2 | 2 | 0 | 0 |
+| F sayda-dicht | 210 | 12 | 12 | 1 | 0 |
+| **full crosslauf-braunsdorf** | 761 | **119** | **116** | 95 | 2 |
+| full rollski-oederan *(ungesichtet)* | 2 378 | – | – | 368 | 211 |
+
+Die Szenen A–F sind Ausschnitte aus demselben Material wie der Volllauf; ihre
+Zahlen sind deshalb **nicht** zum Volllauf zu addieren.
+
 ## Was an den sechs M2.1-Szenen gemessen wurde
 
 **875 bestätigte Tracks** über sechs Szenen, je vier Minuten: Crosslauf
@@ -2165,22 +2210,20 @@ daraus auszuwählen ist also reichlich bedient.
 
 ## Laufzeit
 
-| Szene | Profile (ohne Video) | Originalframes holen | gesamt |
-|---|---:|---:|---:|
-| A crosslauf-sport | 0,14 s | 16,9 s | 17,5 s |
-| B rollski-sport | 0,52 s | 27,0 s | 27,9 s |
-| C rollski-publikum | 0,50 s | 2,6 s | 3,5 s |
-| D crosslauf-dicht | 0,17 s | 20,6 s | 21,2 s |
-| E sayda-zieleinlauf | 0,40 s | 1,7 s | 2,5 s |
-| F sayda-dicht | 0,75 s | 12,2 s | 13,4 s |
+| Lauf | Videolänge | Profile (ohne Video) | Originalframes holen | gesamt |
+|---|---:|---:|---:|---:|
+| A–F, je Szene | 240 s | 0,1–0,8 s | 2–27 s | 3–28 s |
+| full crosslauf-braunsdorf | 3 449 s | 2,6 s | 266 s | 269 s |
+| full rollski-oederan | 3 602 s | 5,8 s | 429 s | 435 s |
 
-Die eigentliche Entscheidung kostet **unter einer Sekunde je Vier-Minuten-Szene**.
-Alles Übrige ist Dekodieren, und zwar nur über das Zeitfenster, in dem wirklich
-Ausschnitte gebraucht werden — in Szene C und E liegen alle geeigneten Tracks
-dicht beieinander, deshalb die 2,6 s und 1,7 s.
+Die eigentliche Entscheidung — Größenprofil, `bib_eligible`, Vorauswahl der
+Zeitpunkte — kostet **unter sechs Sekunden für eine Stunde Video**. Alles
+Übrige ist Dekodieren, und zwar nur über das Zeitfenster, in dem wirklich
+Ausschnitte gebraucht werden.
 
-Zum Vergleich: derselbe Abschnitt hat in M2.1 zwischen 837 s und 946 s
-gebraucht. M3a kostet also **0,3 bis 3 %** davon.
+Zum Vergleich: M2.1 braucht für dieselben vier Minuten zwischen 837 s und
+946 s. M3a kostet **0,3 bis 3 %** davon; auf dem Volllauf läuft es mit dem
+**8- bis 13-fachen der Echtzeit**.
 
 ## Zum Ansehen: die Größenleiter
 
@@ -2197,6 +2240,10 @@ Entfernung ändert sich:
   --roles alle --min-height-ratio 0.04 --min-height-px 30 --ladder
 ```
 
+Über alle gesichteten Läufe entstehen so **741 Sprossen** von 76 px bis 532 px
+(10,5 % bis 73,9 % der Bildhöhe), gleichmäßig über die Größenbereiche verteilt:
+180 im Bereich 10–20 %, je 187 in 20–30 %, 30–50 % und über 50 %.
+
 Die erzeugte Seite zeigt die Ausschnitte in **Originalgröße**; nichts wird
 hochgerechnet, weil eine vergrößerte Ansicht genau die Frage verfälschen würde.
 
@@ -2205,6 +2252,50 @@ python3 -m http.server 8771 --bind 0.0.0.0 -d debug/m3a-size-study
 ```
 
 Die Debugdaten gehören nicht ins Repository; `debug/` steht in `.gitignore`.
+
+## Bekannte Schwächen und offene Punkte
+
+**M2.x — Athlete-Einstufung.** 86,4 % Recall auf bestätigten Zielläufen. Die
+16 Fehlschläge sind alle `unknown`, also Enthaltungen, keine Verwechslungen —
+und 13 davon sind groß im Bild. Die Rollenscores dieser Tracks streuen von 0,00
+bis 1,00, es gibt also keinen einfachen Schwellenwert, der sie einsammelt. Nicht
+untersucht und nicht optimiert; hier steht zuerst die Messung.
+
+**M2.x — Precision ist nicht gemessen und derzeit nicht messbar.** Die Ground
+Truth deckt die Ziellinie ab. Dafür bräuchte es eine Sichtung, die auch
+Nicht-Zielläufer beurteilt, oder ein Stichprobenverfahren über automatisch
+erkannte Athleten außerhalb des Ziels. Belegt sind bislang zwei
+Fehlklassifikationen (Mensch `not_athlete`, Automatik `athlete`) im Volllauf.
+
+**M2.1 — Bestätigung.** Ein bestätigter Zielläufer blieb `provisional`:
+Track 41, 0,2 s, drei Beobachtungen. Das ist eine korrekte Entscheidung der
+Regel bei einer sehr kurzen Spur, aber es ist ein verlorener Zielläufer.
+
+**M3a — die Referenz ist nach oben verzerrt.** 112 der 119 bestätigten
+Zielläufer des Volllaufs füllen mehr als die halbe Bildhöhe. Für die untere
+Grenze der Lesbarkeit trägt die Referenz deshalb wenig bei; die Größenleiter
+hilft, weil sie *dieselben* Athleten in ihren frühen, kleinen Momenten zeigt —
+sie reicht aber auch nur bis 76 px hinunter.
+
+**M3a — die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind
+Startwerte und Kommandozeilenargumente, keine Konstanten. Die Entscheidung
+gehört an die Größenleiter, nicht an eine runde Zahl.
+
+**Alles Material ist 720p.** `person_height_ratio` steht bereits in den Daten,
+lässt sich aber erst an anderem Material prüfen.
+
+## Offene Benchmark-Arbeiten
+
+* `m2.1-full-herbstcross-sayda` läuft noch; danach ist der dritte Volllauf
+  auszuwerten.
+* `m2.1-full-rollski-oederan` ist noch nicht gesichtet — 368 automatische
+  Athlete-Tracks warten auf eine Zielliniensichtung, die daraus eine zweite
+  Referenzmenge machen würde. Erst dann lässt sich der Recall auf
+  Rollski-Material messen; das Crosslauf-Ergebnis überträgt sich nicht
+  automatisch.
+* Eine Sichtung, die gezielt **kleine** Zielläufer bestätigt, würde die untere
+  Grenze der BIB-Lesbarkeit messbar machen.
+* Für Precision fehlt ein Verfahren, das auch Nicht-Zielläufer beurteilt.
 
 ## Was M3a noch nicht kann
 

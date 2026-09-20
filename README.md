@@ -2133,16 +2133,20 @@ Produktionspfad ohne Ground-Truth-Datei vollständig durchläuft.
 
 ## Referenz und Exploration je Lauf
 
-| Lauf | best. Tracks | Referenz | `bib_eligible` | Exploration | `bib_eligible` |
-|---|---:|---:|---:|---:|---:|
-| A crosslauf-sport | 63 | 20 | 19 | 5 | 0 |
-| B rollski-sport | 175 | 17 | 15 | 16 | 1 |
-| C rollski-publikum | 209 | 14 | 12 | 3 | 2 |
-| D crosslauf-dicht | 99 | 22 | 21 | 11 | 0 |
-| E sayda-zieleinlauf | 119 | 2 | 2 | 0 | 0 |
-| F sayda-dicht | 210 | 12 | 12 | 1 | 0 |
-| **full crosslauf-braunsdorf** | 761 | **119** | **116** | 95 | 2 |
-| full rollski-oederan *(ungesichtet)* | 2 378 | – | – | 368 | 211 |
+| Lauf | best. Tracks | Referenz | `bib_eligible` | Recall | Exploration | `bib_eligible` |
+|---|---:|---:|---:|---:|---:|---:|
+| A crosslauf-sport | 63 | 22 | 18 | 81,0 % | 5 | 0 |
+| B rollski-sport | 175 | 17 | 15 | 82,4 % | 16 | 1 |
+| C rollski-publikum | 209 | 17 | 15 | 70,6 % | 2 | 1 |
+| D crosslauf-dicht | 99 | 22 | 21 | 90,9 % | 11 | 0 |
+| E sayda-zieleinlauf | 119 | 2 | 2 | 50,0 % | 0 | 0 |
+| F sayda-dicht | 210 | 12 | 12 | 83,3 % | 1 | 0 |
+| **full crosslauf-braunsdorf** | 761 | **119** | **116** | **86,4 %** | 95 | 2 |
+| full rollski-oederan *(ungesichtet)* | 2 378 | – | – | – | 368 | 211 |
+
+„Recall" ist der Anteil der bestätigten Zielläufe, die die automatische
+Einstufung `athlete` genannt hat. Die kleinen Szenen tragen zweistellige
+Stichproben — E mit zwei Tracks ist keine Aussage.
 
 Die Szenen A–F sind Ausschnitte aus demselben Material wie der Volllauf; ihre
 Zahlen sind deshalb **nicht** zum Volllauf zu addieren.
@@ -2250,9 +2254,9 @@ Entfernung ändert sich:
   --roles alle --min-height-ratio 0.04 --min-height-px 30 --ladder
 ```
 
-Über alle gesichteten Läufe entstehen so **741 Sprossen** von 76 px bis 532 px
+Über alle gesichteten Läufe entstehen so **742 Sprossen** von 76 px bis 532 px
 (10,5 % bis 73,9 % der Bildhöhe), gleichmäßig über die Größenbereiche verteilt:
-180 im Bereich 10–20 %, je 187 in 20–30 %, 30–50 % und über 50 %.
+179 im Bereich 10–20 %, 187 in 20–30 %, 189 in 30–50 % und 187 über 50 %.
 
 Die erzeugte Seite zeigt die Ausschnitte in **Originalgröße**; nichts wird
 hochgerechnet, weil eine vergrößerte Ansicht genau die Frage verfälschen würde.

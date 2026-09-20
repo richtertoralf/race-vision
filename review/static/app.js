@@ -485,7 +485,12 @@ const gt = {
   pendingError: "",
   rangeStart: null,
   active: [],
-  busy: false,
+  spans: {},        // track_id -> [erstes Bild, letztes Bild]
+  trackFilter: "alle",
+  // Laufende Nummer der Bildabfrage. Eine Antwort, die zu einer aelteren
+  // Abfrage gehoert, wird verworfen -- sonst ueberschreibt eine langsame
+  // Antwort die Liste, waehrend das Video laengst weitergelaufen ist.
+  seq: 0,
 };
 
 function gtEl(id) {
@@ -513,6 +518,8 @@ async function loadTrackData(path) {
   gt.path = path;
   gt.fps = data.fps || 10;
   gt.tracks = data.tracks || {};
+  gt.spans = {};
+  for (const [id, first, last] of data.spans || []) gt.spans[id] = [first, last];
   gt.session = data.session || {};
   gt.coverage = data.coverage || null;
   gt.evaluation = data.evaluation;
@@ -523,6 +530,7 @@ async function loadTrackData(path) {
   gtEl("track-review").hidden = false;
   renderSourceOptions();
   renderGtChrome();
+  renderAllTracks();
   refreshActive(true);
 }
 
@@ -560,23 +568,24 @@ async function refreshActive(force = false) {
   if (!gt.path) return;
   const frame = currentFrame();
   if (!force && frame === gt.frame) return;
-  if (gt.busy) return;
-  gt.busy = true;
   gt.frame = frame;
-  try {
-    const res = await fetch(
-      "/api/tracks/frame?path=" + encodeURIComponent(gt.path) + "&frame=" + frame
-    );
-    if (!res.ok) return;
-    const data = await res.json();
-    gt.active = data.observations || [];
-    gtEl("gt-frame").textContent =
-      `Bild ${frame}` +
-      (data.timestamp != null ? ` · Quelle ${fmtTime(data.timestamp)}` : "");
-    renderActive();
-  } finally {
-    gt.busy = false;
-  }
+
+  const seq = ++gt.seq;
+  const res = await fetch(
+    "/api/tracks/frame?path=" + encodeURIComponent(gt.path) + "&frame=" + frame
+  );
+  if (!res.ok) return;
+  const data = await res.json();
+
+  // Zwischenzeitlich wurde schon wieder weitergefragt: diese Antwort gehoert
+  // zu einem Bild, das nicht mehr zu sehen ist.
+  if (seq !== gt.seq) return;
+
+  gt.active = data.observations || [];
+  gtEl("gt-frame").textContent =
+    `Bild ${data.frame}` +
+    (data.timestamp != null ? ` · Quelle ${fmtTime(data.timestamp)}` : "");
+  renderActive();
 }
 
 function renderActive() {
@@ -638,6 +647,103 @@ function renderActive() {
   }
 }
 
+/* Alle Tracks des Laufs -------------------------------------------------
+
+   Die Liste der gerade sichtbaren Tracks reicht nicht aus. Ein Track wie
+   P 41 lebt drei Bilder -- drei Zehntelsekunden Debugvideo. Ihn durch
+   Anhalten zu treffen ist Gluecksache, obwohl er im Bild deutlich ein
+   Laeufer mit Startnummer ist. Ueber diese Liste ist jeder Track des Laufs
+   erreichbar, unabhaengig davon, wie kurz er sichtbar war. */
+
+function trackMatchesFilter(id, auto, judged) {
+  switch (gt.trackFilter) {
+    case "open": return !judged;
+    case "judged": return !!judged;
+    case "provisional": return auto.state !== "confirmed";
+    case "confirmed": return auto.state === "confirmed";
+    case "athlete": return auto.role === "athlete";
+    default: return true;
+  }
+}
+
+function renderAllTracks() {
+  const list = gtEl("gt-all");
+  list.textContent = "";
+
+  const ids = Object.keys(gt.tracks).sort((a, b) => Number(a) - Number(b));
+  let shown = 0;
+
+  for (const id of ids) {
+    const auto = gt.tracks[id];
+    const judged = gtJudgement(id);
+    if (!trackMatchesFilter(id, auto, judged)) continue;
+    shown += 1;
+
+    const row = document.createElement("li");
+    row.className =
+      "gt-item" + (String(gt.selected) === String(id) ? " is-current" : "");
+
+    const pick = document.createElement("button");
+    pick.type = "button";
+    pick.className = "gt-pick gt-pick-all";
+
+    const name = document.createElement("span");
+    name.className = "gt-id";
+    name.textContent = (auto.state === "confirmed" ? "ID " : "P ") + id;
+    pick.appendChild(name);
+
+    const role = document.createElement("span");
+    role.className = "gt-auto";
+    const score = auto.role_score ? ` ${Math.round(auto.role_score * 100)} %` : "";
+    role.textContent = `${auto.role || "?"}${score}`;
+    pick.appendChild(role);
+
+    const life = document.createElement("span");
+    life.className = "gt-box";
+    life.textContent = `${(auto.duration || 0).toFixed(1)} s`;
+    pick.appendChild(life);
+
+    const verdict = document.createElement("span");
+    verdict.className = "gt-verdict" + (judged ? " is-judged" : "");
+    verdict.textContent = judged
+      ? HUMAN_LABEL[judged.human_role] || judged.human_role
+      : "noch nicht bewertet";
+    pick.appendChild(verdict);
+
+    pick.addEventListener("click", () => jumpToTrack(Number(id)));
+    row.appendChild(pick);
+    list.appendChild(row);
+  }
+
+  gtEl("gt-all-count").textContent =
+    shown === ids.length
+      ? `${ids.length}`
+      : `${shown} von ${ids.length}`;
+
+  if (!shown) {
+    const info = document.createElement("li");
+    info.className = "marks-empty";
+    info.textContent = "Kein Track in dieser Auswahl.";
+    list.appendChild(info);
+  }
+}
+
+/** Springt zu einem Track und waehlt ihn aus.
+
+    Angesteuert wird die Mitte seiner Lebensdauer: dort ist die Person am
+    ehesten gut zu sehen, und bei einem Track ueber drei Bilder trifft man
+    ueberhaupt nur so. */
+async function jumpToTrack(trackId) {
+  const span = gt.spans[trackId];
+  if (span && gt.fps) {
+    const middle = Math.round((span[0] + span[1]) / 2);
+    el("player").pause();
+    el("player").currentTime = middle / gt.fps;
+    await refreshActive(true);
+  }
+  selectTrack(trackId);
+}
+
 function selectTrack(trackId) {
   gt.selected = trackId;
   const judged = gtJudgement(trackId);
@@ -654,6 +760,7 @@ function selectTrack(trackId) {
   gtEl("gt-note").value = judged?.note || "";
   renderEditorButtons();
   renderActive();
+  renderAllTracks();
 }
 
 function renderEditorButtons() {
@@ -691,6 +798,7 @@ async function saveJudgement(role) {
   syncCoverageInList();
   renderEditorButtons();
   renderActive();
+  renderAllTracks();
 }
 
 async function clearJudgement() {
@@ -707,6 +815,7 @@ async function clearJudgement() {
   syncCoverageInList();
   renderEditorButtons();
   renderActive();
+  renderAllTracks();
 }
 
 async function reportMissingAthlete() {
@@ -919,6 +1028,16 @@ for (const button of document.querySelectorAll(".trackerr")) {
 }
 for (const button of document.querySelectorAll(".coverage")) {
   button.addEventListener("click", () => setCoverage(button.dataset.coverage));
+}
+
+for (const button of document.querySelectorAll(".tfilter")) {
+  button.addEventListener("click", () => {
+    gt.trackFilter = button.dataset.trackFilter;
+    for (const other of document.querySelectorAll(".tfilter")) {
+      other.classList.toggle("is-active", other === button);
+    }
+    renderAllTracks();
+  });
 }
 
 gtEl("gt-clear").addEventListener("click", clearJudgement);

@@ -226,8 +226,10 @@ Neustart, die Zeitmarken sowie die Auslieferung der Videos inklusive Range
 Requests und Schutz gegen Pfadausbrüche ab. Sie laufen gegen einen echten Server
 auf einem freien Port und brauchen weder Netzwerkzugang noch die realen Videos.
 
-Die 39 Tests in `test_ground_truth.py` decken die Ablage der menschlichen
+Die 77 Tests in `test_ground_truth.py` decken die Ablage der menschlichen
 Urteile, das Wiederfinden nach einem Neustart, das Ändern einer Bewertung, die
 Zuordnung aktiver Tracks zum Videozeitpunkt und vor allem die Auswertung ab —
 einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete
-Zeitbereiche in keine Quote eingehen.
+Zeitbereiche in keine Quote eingehen. Dazu die Invariante, dass jeder im
+Debugbild gezeichnete Track für genau dieses Bild auch abrufbar ist —
+unabhängig davon, ob er bestätigt wurde oder wie kurz er lebte.

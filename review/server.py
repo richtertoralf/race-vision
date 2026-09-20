@@ -452,15 +452,47 @@ class Handler(BaseHTTPRequestHandler):
 
     # -- Track Review ------------------------------------------------------
 
+    # Geparste Trackdaten je Datei. Ohne das liest der Server bei *jeder*
+    # Bildabfrage die ganze Beobachtungsdatei neu ein -- bei einem Volllauf
+    # sind das 16 MB und rund anderthalb Sekunden. Die Oberflaeche fragt im
+    # Takt der Wiedergabe, und die Liste der aktiven Tracks hinkt dann dem
+    # Video um Sekunden hinterher.
+    _cache: dict[str, tuple[tuple, "groundtruth.TrackData"]] = {}
+    _cache_lock = threading.Lock()
+    _CACHE_SIZE = 3
+
     def _track_data(self, rel: str) -> groundtruth.TrackData | None:
         target = self.library.resolve(rel)
         if target is None:
             return None
+        # Aendert sich eine der drei Dateien -- etwa weil ein neuer Lauf sie
+        # ueberschreibt --, wird neu eingelesen. Alle drei, nicht nur das
+        # Video: ein Lauf kann dieselbe Bildfolge mit anderen Rollen
+        # herausschreiben.
+        stem = str(target.with_suffix(""))
+        token = []
+        for path in (target, Path(stem + ".jsonl"), Path(stem + ".tracks.jsonl")):
+            try:
+                info = path.stat()
+                token.append((info.st_mtime_ns, info.st_size))
+            except OSError:
+                token.append((0, 0))
+        token = tuple(token)
+        with Handler._cache_lock:
+            cached = Handler._cache.get(rel)
+            if cached and cached[0] == token:
+                return cached[1]
+
         data = groundtruth.TrackData(target, self.library.root)
         if not data.available():
             return data
         data.load()
         data.fps = self.library.frame_rate(target)
+
+        with Handler._cache_lock:
+            Handler._cache[rel] = (token, data)
+            while len(Handler._cache) > Handler._CACHE_SIZE:
+                Handler._cache.pop(next(iter(Handler._cache)))
         return data
 
     def api_tracks(self, query: str) -> None:

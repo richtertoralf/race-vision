@@ -224,6 +224,18 @@ frame = round(Abspielposition × fps des Debugvideos)
 Nur darüber passen Video und Beobachtungen zusammen. Die Zeitstempel tun es
 nicht.
 
+### Warum die Bildnummer und nicht die Zeit
+
+Nachgemessen am Volllauf `m2.1-full-crosslauf-braunsdorf`: das Debugvideo hat
+33 353 Bilder bei exakt 10 fps, die Beobachtungsdatei reicht bis Bildnummer
+33 352. Beide Achsen decken sich also bildgenau, während die Quellzeit
+auseinanderläuft — Debugsekunde 114,4 ist Quellsekunde 122,3, weil die Quelle
+streckenweise nur 15 fps liefert und der 10-Hz-Takt sie nicht trifft.
+
+Ein Abgleich über 1 201 aufeinanderfolgende Bilder ergab **null Abweichungen**
+zwischen dem, was im Debugbild gezeichnet ist, und dem, was der Server für
+dieses Bild liefert.
+
 ---
 
 ## Bedienung
@@ -240,6 +252,13 @@ unsichtbar.
    Score, Lebenszyklus (`ID` bestätigt, `P` vorläufig), Boxhöhe und dem
    Vermerk, ob schon bewertet wurde.
 3. Track anklicken. Keine Eingabe einer Kennung — sie steht in den Daten.
+   Unter *Alle Tracks des Laufs* steht zusätzlich jeder Track des Videos; ein
+   Klick springt in die Mitte seiner Lebensdauer und wählt ihn aus. Das ist
+   nötig, weil ein kurzlebiger Track nicht durch Anhalten zu treffen ist: eine
+   Spur über drei Bilder ist drei Zehntelsekunden lang zu sehen, und gerade
+   solche Spuren sind interessant — im Volllauf Bräunsdorf ist `P 41` ein
+   deutlich erkennbarer Läufer mit Startnummer, den der Lebenszyklus nie
+   bestätigt hat.
 4. **Athlet**, **kein Athlet** oder **unklar** wählen. Bei Bedarf zusätzlich
    einen **Trackfehler** und eine Notiz.
 5. Sieht man einen Sportler ohne brauchbaren Track: **An dieser Stelle melden**.
@@ -357,6 +376,12 @@ Stufe.
 
 5. **`Athlete fehlt` ist nicht vollständig.** Es zählt nur, was jemand gesehen
    und vermerkt hat — nie alles, was das System übersehen hat.
+
+6. **Ein Urteil ist ein Personenlabel, keine Aussage über den Lebenszyklus.**
+   `P 41 → Athlet` heißt „diese verfolgte Person ist ein Sportler", nicht
+   „provisional war falsch". Beides wird getrennt ausgewertet: aus denselben
+   Daten lassen sich Erkennung, Bestätigung und Rollenklassifikation einzeln
+   messen.
 
 Deshalb: **keine gemeinsame Gesamtquote behaupten**, solange die Datenbasis
 unvollständig ist.

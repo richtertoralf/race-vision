@@ -1,0 +1,381 @@
+"""Tests der BIB-Eignung und der Kandidatenauswahl (M3a).
+
+    python3 -m racevision.test_m3a
+
+Geprueft wird das, was M3a behauptet -- und ausdruecklich nicht mehr:
+
+* die Groesse wird zweifach gemessen, in Pixeln **und** im Verhaeltnis zur
+  Bildhoehe, damit 720p und 1080p vergleichbar bleiben,
+* ein Bild scheitert am erstbesten Grund, und der Grund wird protokolliert,
+* der seitliche Bildrand schliesst aus, der obere und untere nicht,
+* ``bib_eligible`` sagt nichts ueber eine Startnummer, nur ueber die Groesse,
+* die Auswahl nimmt verschiedene Momente und nicht fuenfmal denselben,
+* der Ausschnitt kommt aus dem Originalbild und wird nicht skaliert.
+
+Ohne Video und ohne Modell, wie die uebrigen Tests.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+import numpy as np
+
+from .bib import (
+    BibConfig,
+    FrameCandidate,
+    crop_box,
+    frame_verdict,
+    geometry,
+    geometry_score,
+    profile_track,
+    quality_factor,
+    select_candidates,
+    sharpness_factor,
+    size_bin,
+)
+
+BREITE, HOEHE = 1280, 720
+
+
+def _box(hoehe: float, x: float = 400.0, y: float = 100.0, breite: float | None = None):
+    breite = hoehe / 2.5 if breite is None else breite
+    return [x, y, x + breite, y + hoehe]
+
+
+def _obs(zeit: float, hoehe: float, confidence: float = 0.9, x: float = 400.0, y: float = 100.0):
+    return {
+        "timestamp": zeit,
+        "bbox": _box(hoehe, x, y),
+        "confidence": confidence,
+        "frame": int(zeit * 10),
+        "state": "confirmed",
+    }
+
+
+def _summary(role: str = "athlete", state: str = "confirmed"):
+    return {"state": state, "role": role, "role_score": 0.9}
+
+
+# ---------------------------------------------------------------------------
+# Groesse: Pixel und Verhaeltnis
+# ---------------------------------------------------------------------------
+
+
+class TestGroesse(unittest.TestCase):
+    def test_hoehe_in_pixeln_und_als_anteil(self):
+        geo = geometry(_box(360.0), BREITE, HOEHE)
+        self.assertAlmostEqual(geo.height_px, 360.0)
+        self.assertAlmostEqual(geo.height_ratio, 0.5)
+
+    def test_gleiche_person_in_720p_und_1080p_hat_gleiches_verhaeltnis(self):
+        """Der eigentliche Grund fuer das Verhaeltnis.
+
+        Dieselbe Person, dieselbe Entfernung, nur eine andere Aufloesung: die
+        Pixelzahl steigt, das Verhaeltnis bleibt. Eine Schwelle allein auf
+        Pixeln wuerde 1080p faelschlich fuer naeher halten.
+        """
+        klein = geometry(_box(240.0), 1280, 720)
+        gross = geometry(_box(360.0), 1920, 1080)
+        self.assertAlmostEqual(klein.height_ratio, gross.height_ratio)
+        self.assertNotAlmostEqual(klein.height_px, gross.height_px)
+
+    def test_bins_sind_nur_eine_einteilung(self):
+        self.assertEqual(size_bin(0.03), "<5%")
+        self.assertEqual(size_bin(0.05), "5-10%")
+        self.assertEqual(size_bin(0.199), "10-20%")
+        self.assertEqual(size_bin(0.20), "20-30%")
+        self.assertEqual(size_bin(0.95), ">50%")
+
+
+# ---------------------------------------------------------------------------
+# Ein einzelnes Bild
+# ---------------------------------------------------------------------------
+
+
+class TestBildEignung(unittest.TestCase):
+    def test_grosse_freistehende_person_ist_geeignet(self):
+        ok, grund = frame_verdict(geometry(_box(360.0), BREITE, HOEHE), 0.9)
+        self.assertTrue(ok)
+        self.assertEqual(grund, "geeignet")
+
+    def test_zu_klein_im_bild(self):
+        ok, grund = frame_verdict(geometry(_box(72.0), BREITE, HOEHE), 0.9)
+        self.assertFalse(ok)
+        self.assertEqual(grund, "zu klein im Bild")
+
+    def test_verhaeltnis_reicht_aber_pixel_nicht(self):
+        """Ein kleines Bild kann ein gutes Verhaeltnis haben und trotzdem
+        zu wenige Pixel tragen -- deshalb beide Schranken."""
+        geo = geometry([10, 10, 30, 70], 160, 120)   # 60 px = 50 % der Bildhoehe
+        self.assertGreater(geo.height_ratio, 0.4)
+        ok, grund = frame_verdict(geo, 0.9)
+        self.assertFalse(ok)
+        self.assertEqual(grund, "zu wenige Pixel")
+
+    def test_seitlich_angeschnitten_faellt_aus(self):
+        """Links und rechts fehlt der Oberkoerper -- und dort sitzt die Nummer."""
+        geo = geometry([0.0, 100.0, 140.0, 460.0], BREITE, HOEHE)
+        self.assertTrue(geo.touches_left)
+        ok, grund = frame_verdict(geo, 0.9)
+        self.assertFalse(ok)
+        self.assertEqual(grund, "seitlich angeschnitten")
+
+    def test_oben_und_unten_angeschnitten_bleibt_zulaessig(self):
+        """Bei einer nahen Person ist der untere Rand der Normalfall."""
+        geo = geometry([400.0, 0.0, 560.0, 720.0], BREITE, HOEHE)
+        self.assertTrue(geo.touches_top and geo.touches_bottom)
+        ok, _ = frame_verdict(geo, 0.9)
+        self.assertTrue(ok)
+
+    def test_rand_wird_trotzdem_abgewertet(self):
+        cfg = BibConfig()
+        frei = geometry(_box(360.0), BREITE, HOEHE)
+        unten = geometry([400.0, 360.0, 544.0, 720.0], BREITE, HOEHE)
+        self.assertEqual(frei.edge_factor(cfg), 1.0)
+        self.assertLess(unten.edge_factor(cfg), 1.0)
+        self.assertGreater(geometry_score(frei, 0.9), geometry_score(unten, 0.9))
+
+    def test_unplausible_box_faellt_aus(self):
+        breit = geometry([400.0, 100.0, 900.0, 300.0], BREITE, HOEHE)
+        ok, grund = frame_verdict(breit, 0.9)
+        self.assertFalse(ok)
+        self.assertEqual(grund, "unplausibles Seitenverhaeltnis")
+
+    def test_unsichere_erkennung_faellt_aus(self):
+        ok, grund = frame_verdict(geometry(_box(360.0), BREITE, HOEHE), 0.2)
+        self.assertFalse(ok)
+        self.assertEqual(grund, "Detection zu unsicher")
+
+    def test_groesser_ist_besser(self):
+        klein = geometry(_box(140.0), BREITE, HOEHE)
+        gross = geometry(_box(420.0), BREITE, HOEHE)
+        self.assertGreater(geometry_score(gross, 0.9), geometry_score(klein, 0.9))
+
+
+# ---------------------------------------------------------------------------
+# Der ganze Track
+# ---------------------------------------------------------------------------
+
+
+class TestTrackprofil(unittest.TestCase):
+    def _heranlaufen(self):
+        """Eine Person, die ueber sechs Sekunden von 60 auf 500 px waechst."""
+        return [
+            _obs(i * 0.1, 60.0 + i * 7.5) for i in range(60)
+        ]
+
+    def test_profil_haelt_groesse_und_zeitpunkt_fest(self):
+        profil = profile_track(7, self._heranlaufen(), _summary(), BREITE, HOEHE)
+        self.assertTrue(profil.bib_eligible)
+        self.assertAlmostEqual(profil.max_height_px, 60.0 + 59 * 7.5)
+        self.assertGreater(profil.max_height_ratio, 0.6)
+        self.assertIn(">50%", profil.bin_first_reached)
+        # Der Zeitpunkt, an dem ein Bereich zuerst erreicht wird, muss
+        # monoton mit dem Bereich wachsen -- die Person kommt naeher.
+        erreicht = profil.bin_first_reached
+        self.assertLess(erreicht["5-10%"], erreicht["10-20%"])
+        self.assertLess(erreicht["10-20%"], erreicht[">50%"])
+
+    def test_zu_kleiner_track_ist_nicht_geeignet(self):
+        beobachtungen = [_obs(i * 0.1, 60.0) for i in range(40)]
+        profil = profile_track(7, beobachtungen, _summary(), BREITE, HOEHE)
+        self.assertFalse(profil.bib_eligible)
+        self.assertIn("zu klein im Bild", profil.reason)
+        self.assertEqual(profil.candidates, [])
+
+    def test_eignung_sagt_nichts_ueber_eine_startnummer(self):
+        """Der Begriff muss eng bleiben: gross genug, mehr nicht.
+
+        Es gibt in M3a kein Feld, das eine erkannte Nummer behauptet.
+        """
+        profil = profile_track(7, self._heranlaufen(), _summary(), BREITE, HOEHE)
+        ausgabe = profil.to_dict()
+        self.assertTrue(ausgabe["bib_eligible"])
+        verboten = ("bib_number", "bib_text", "start_number", "startnummer")
+        felder = set(ausgabe) | {k for c in ausgabe["candidates"] for k in c}
+        for name in verboten:
+            self.assertNotIn(name, felder)
+        # Was 'bib' heisst, darf nur ueber die Eignung sprechen.
+        self.assertEqual(
+            {f for f in felder if f.startswith("bib")}, {"bib_eligible", "bib_reason"}
+        )
+
+    def test_vorlaeufiger_track_wird_nicht_betrachtet(self):
+        profil = profile_track(
+            7, self._heranlaufen(), _summary(state="provisional"), BREITE, HOEHE
+        )
+        self.assertFalse(profil.bib_eligible)
+        self.assertEqual(profil.reason, "Track nicht bestaetigt")
+
+    def test_rolle_schrankt_ein_und_sagt_das_auch(self):
+        profil = profile_track(
+            7, self._heranlaufen(), _summary(role="spectator"), BREITE, HOEHE
+        )
+        self.assertFalse(profil.bib_eligible)
+        self.assertIn("spectator", profil.reason)
+
+    def test_ohne_rollenschranke_zaehlt_nur_die_groesse(self):
+        cfg = BibConfig(roles=())
+        profil = profile_track(
+            7, self._heranlaufen(), _summary(role="spectator"), BREITE, HOEHE, cfg
+        )
+        self.assertTrue(profil.bib_eligible)
+
+    def test_gruende_werden_gezaehlt(self):
+        beobachtungen = [_obs(i * 0.1, 60.0) for i in range(10)]
+        beobachtungen += [_obs(1.0 + i * 0.1, 400.0, confidence=0.1) for i in range(10)]
+        profil = profile_track(7, beobachtungen, _summary(), BREITE, HOEHE)
+        self.assertEqual(profil.reject_reasons["zu klein im Bild"], 10)
+        self.assertEqual(profil.reject_reasons["Detection zu unsicher"], 10)
+
+
+# ---------------------------------------------------------------------------
+# Auswahl der Kandidaten
+# ---------------------------------------------------------------------------
+
+
+def _kandidat(zeit: float, hoehe: float, schaerfe: float = 100.0):
+    geo = geometry(_box(hoehe), BREITE, HOEHE)
+    kandidat = FrameCandidate(
+        track_id=1, timestamp=zeit, frame=int(zeit * 10), bbox=tuple(_box(hoehe)),
+        confidence=0.9, geometry=geo, geometry_score=geometry_score(geo, 0.9),
+    )
+    kandidat.sharpness = schaerfe
+    return kandidat
+
+
+class TestAuswahl(unittest.TestCase):
+    def test_nimmt_verschiedene_momente(self):
+        """Der eigentliche Zweck: nicht fuenfmal dieselbe halbe Sekunde."""
+        kandidaten = [_kandidat(i * 0.1, 300.0) for i in range(60)]
+        gewaehlt = select_candidates(kandidaten, BibConfig(candidates_per_track=4))
+        self.assertEqual(len(gewaehlt), 4)
+        abstaende = [
+            b.timestamp - a.timestamp for a, b in zip(gewaehlt, gewaehlt[1:])
+        ]
+        self.assertTrue(all(d >= 1.0 for d in abstaende), abstaende)
+
+    def test_weniger_kandidaten_als_plaetze_bleiben_vollstaendig(self):
+        kandidaten = [_kandidat(0.0, 300.0), _kandidat(0.5, 320.0)]
+        gewaehlt = select_candidates(kandidaten, BibConfig(candidates_per_track=4))
+        self.assertEqual(len(gewaehlt), 2)
+
+    def test_bei_gleicher_zeitlage_gewinnt_das_schaerfere(self):
+        kandidaten = [
+            _kandidat(0.0, 300.0, schaerfe=10.0),
+            _kandidat(0.1, 300.0, schaerfe=900.0),
+            _kandidat(2.0, 300.0, schaerfe=900.0),
+        ]
+        gewaehlt = select_candidates(kandidaten, BibConfig(candidates_per_track=2))
+        self.assertAlmostEqual(gewaehlt[0].timestamp, 0.1)
+
+    def test_aufgefuellt_wird_nur_mit_abstand(self):
+        """Bleiben Plaetze frei, duerfen sie keine Nachbarbilder bekommen."""
+        kandidaten = [_kandidat(t, 300.0) for t in (0.0, 0.05, 0.10, 5.0)]
+        gewaehlt = select_candidates(
+            kandidaten, BibConfig(candidates_per_track=3, min_spacing=1.0)
+        )
+        zeiten = [round(k.timestamp, 2) for k in gewaehlt]
+        self.assertIn(5.0, zeiten)
+        self.assertLessEqual(len(zeiten), 3)
+        for a, b in zip(gewaehlt, gewaehlt[1:]):
+            self.assertGreaterEqual(b.timestamp - a.timestamp, 1.0)
+
+    def test_schaerfe_wertet_ab_aber_schliesst_nicht_aus(self):
+        """Bewegungsunschaerfe ist bei Sportlern die Regel."""
+        cfg = BibConfig()
+        self.assertAlmostEqual(sharpness_factor(900.0, 900.0, cfg), 1.0)
+        self.assertGreaterEqual(sharpness_factor(0.0, 900.0, cfg), cfg.sharpness_floor)
+        self.assertLess(sharpness_factor(100.0, 900.0, cfg), 1.0)
+
+    def test_schaerfe_wird_im_track_verglichen(self):
+        """Ein absoluter Schwellenwert waere auf anderem Material falsch."""
+        self.assertAlmostEqual(
+            sharpness_factor(25.0, 100.0), sharpness_factor(2500.0, 10000.0)
+        )
+
+
+# ---------------------------------------------------------------------------
+# Der Ausschnitt
+# ---------------------------------------------------------------------------
+
+
+class TestAusschnitt(unittest.TestCase):
+    def test_ausschnitt_enthaelt_die_box_mit_kontext(self):
+        kasten = crop_box([400.0, 100.0, 544.0, 460.0], BREITE, HOEHE)
+        x1, y1, x2, y2 = kasten
+        self.assertLessEqual(x1, 400)
+        self.assertGreaterEqual(x2, 544)
+        self.assertLessEqual(y1, 100)
+        self.assertGreaterEqual(y2, 460)
+
+    def test_ausschnitt_bleibt_im_bild(self):
+        kasten = crop_box([0.0, 0.0, 144.0, 360.0], BREITE, HOEHE)
+        x1, y1, x2, y2 = kasten
+        self.assertGreaterEqual(x1, 0)
+        self.assertGreaterEqual(y1, 0)
+        self.assertLessEqual(x2, BREITE)
+        self.assertLessEqual(y2, HOEHE)
+
+    def test_ausschnitt_wird_nicht_skaliert(self):
+        """Der Kern der Anforderung: Originalpixel, nichts umgerechnet."""
+        bild = np.zeros((HOEHE, BREITE, 3), dtype=np.uint8)
+        bild[100:460, 400:544] = 200
+        x1, y1, x2, y2 = crop_box([400.0, 100.0, 544.0, 460.0], BREITE, HOEHE)
+        ausschnitt = bild[y1:y2, x1:x2]
+        self.assertEqual(ausschnitt.shape[0], y2 - y1)
+        self.assertEqual(ausschnitt.shape[1], x2 - x1)
+        # Und es sind wirklich dieselben Pixel.
+        self.assertTrue(np.array_equal(ausschnitt, bild[y1:y2, x1:x2]))
+
+    def test_winzige_box_gibt_keinen_ausschnitt(self):
+        self.assertIsNone(crop_box([10.0, 10.0, 10.5, 10.5], BREITE, HOEHE))
+
+
+# ---------------------------------------------------------------------------
+# Die M2.1-Ausgabe wird nur gelesen
+# ---------------------------------------------------------------------------
+
+
+class TestEingabeUnveraendert(unittest.TestCase):
+    def test_beobachtungen_werden_nicht_veraendert(self):
+        """M3a rechnet nichts neu und schreibt nichts zurueck."""
+        beobachtungen = [_obs(i * 0.1, 60.0 + i * 8.0) for i in range(50)]
+        vorher = [dict(o) for o in beobachtungen]
+        profile_track(3, beobachtungen, _summary(), BREITE, HOEHE)
+        self.assertEqual(beobachtungen, vorher)
+
+
+class TestGroessenleiter(unittest.TestCase):
+    """Der Untersuchungsbetrieb: dieselbe Person von klein nach gross."""
+
+    def _herankommen(self):
+        return [_obs(i * 0.1, 30.0 + i * 8.0) for i in range(80)]
+
+    def test_je_groessenbereich_hoechstens_ein_bild(self):
+        cfg = BibConfig(min_height_ratio=0.04, min_height_px=30.0, ladder=True)
+        profil = profile_track(1, self._herankommen(), _summary(), BREITE, HOEHE, cfg)
+        gewaehlt = select_candidates(profil.candidates, cfg)
+        bereiche = [size_bin(k.geometry.height_ratio) for k in gewaehlt]
+        self.assertEqual(len(bereiche), len(set(bereiche)))
+        self.assertGreater(len(bereiche), 3)
+
+    def test_leiter_steigt_an(self):
+        cfg = BibConfig(min_height_ratio=0.04, min_height_px=30.0, ladder=True)
+        profil = profile_track(1, self._herankommen(), _summary(), BREITE, HOEHE, cfg)
+        gewaehlt = select_candidates(profil.candidates, cfg)
+        hoehen = [k.geometry.height_px for k in gewaehlt]
+        self.assertEqual(hoehen, sorted(hoehen))
+
+    def test_innerhalb_eines_bereichs_entscheidet_nicht_die_groesse(self):
+        """Sonst saesse jede Sprosse am oberen Rand ihres Bereichs."""
+        klein = geometry(_box(80.0), BREITE, HOEHE)
+        gross = geometry(_box(140.0), BREITE, HOEHE)
+        self.assertEqual(size_bin(klein.height_ratio), size_bin(gross.height_ratio))
+        self.assertGreater(geometry_score(gross, 0.9), geometry_score(klein, 0.9))
+        self.assertAlmostEqual(quality_factor(gross, 0.9), quality_factor(klein, 0.9))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -10,7 +10,7 @@ Komponente:
 Bevorzugt sind MIT, BSD und Apache-2.0. Wo eine Lizenz nicht eindeutig geeignet
 ist, wird die Komponente nicht verwendet.
 
-Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2.
+Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2 und für M3a.
 
 ---
 
@@ -124,6 +124,18 @@ Das zugrundeliegende Kalman-Filter-Modell stammt aus derselben Linie
 M2 hat **keine** neue Laufzeitabhängigkeit gebracht. Die visuelle
 Rollenklassifikation läuft über dasselbe `transformers`/`torch`, das der
 Detektor schon benutzt.
+
+**M3a (BIB-Eignung und Kandidatenframes) ebenfalls nicht.** Diese Stufe liest
+die Ausgabe eines abgeschlossenen M2.1-Laufs, holt die Originalframes über das
+ohnehin vorhandene `ffmpeg` und schneidet mit `numpy` aus. Geschrieben wird mit
+`pillow`, die Übersichtsseite ist statisches HTML ohne Bibliothek. Kein neues
+Modell, keine neuen Gewichte, kein neues Paket — und damit auch nichts neu zu
+prüfen.
+
+Für die *zweite* Hälfte von M3a (BIB-Lokalisierung) und für M3b (Zifferlesung)
+gilt das nicht: dort kommen voraussichtlich Modell und Gewichte hinzu. Deren
+Lizenz wird **vor** der ersten Verwendung geprüft und hier eingetragen — auch
+zum Ausprobieren nicht vorher, aus dem oben genannten Grund.
 
 Mitgezogene Abhängigkeiten dieser Pakete sind MIT, BSD, ISC, Apache-2.0 oder
 PSF — mit zwei Ausnahmen:

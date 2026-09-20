@@ -1922,3 +1922,207 @@ alles Übrige ist sichtbar und anklickbar.
 
 Einzelheiten, Datenformat und Grenzen der Aussagekraft:
 [`docs/GROUND_TRUTH_REVIEW.md`](docs/GROUND_TRUTH_REVIEW.md).
+
+---
+
+# Stufe M3a: Wer ist überhaupt groß genug für eine Startnummer?
+
+> Groß genug für einen Leseversuch ist noch keine gelesene Startnummer.
+
+M3a beginnt **nicht** mit OCR. Es beginnt mit der Frage davor: von den
+bestätigten Tracks, die M2.1 meldet — welche zeigen die Person überhaupt so
+groß und so vollständig, dass ein Leseversuch sinnvoll wäre?
+
+Dafür bekommt ein bestätigter `athlete`-Track eine zusätzliche Eigenschaft:
+
+```text
+bib_eligible = true / false
+```
+
+Das heißt **nicht**, dass eine Startnummer erkannt wurde. Es heißt nicht
+einmal, dass die Person eine trägt. Es heißt nur: die Größe reicht. Die
+Rollenklassifikation bleibt unverändert, `bib_eligible` überschreibt nichts.
+
+Einzelheiten, Datenformat und Begründungen:
+[`docs/BIB_CANDIDATES.md`](docs/BIB_CANDIDATES.md).
+
+## Nichts wird neu gerechnet
+
+M3a liest die Ausgabe eines **abgeschlossenen** M2.1-Laufs — Beobachtungen und
+Track-Zusammenfassungen — und holt sich dazu die Originalframes aus dem
+Quellvideo. Detektor, Tracker und Rollenmodell laufen dabei nicht.
+
+Das ist Absicht. M3a bewegt sich auf genau den Tracks, die M2.1 gemeldet hat.
+Ein Unterschied im Ergebnis ist damit auch wirklich M3a zuzuschreiben und nicht
+einem nebenbei geänderten Schwellenwert weiter vorn.
+
+```bash
+.venv/bin/python -m racevision.m3a \
+  --scene        m2.1-A-crosslauf-sport \
+  --observations debug/m2.1-A-crosslauf-sport.jsonl \
+  --summaries    debug/m2.1-A-crosslauf-sport.tracks.jsonl \
+  --video        crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \
+  --out          debug/m3a-candidates
+```
+
+## Zwei Größenmaße
+
+| Maß | Was es sagt |
+|---|---|
+| `person_height_px` | Boxhöhe im Originalbild — entscheidet über die Lesbarkeit |
+| `person_height_ratio` | Boxhöhe / Bildhöhe der Quelle — bleibt über Auflösungen vergleichbar |
+
+Nur Pixel wäre falsch: dieselbe Person in derselben Entfernung hat in 1080p
+anderthalbmal so viele Pixel wie in 720p, ohne dass sie näher wäre. Nur das
+Verhältnis wäre ebenfalls falsch: es würde behaupten, 720p sei so lesbar wie 4K
+derselben Szene. Deshalb gelten beide Schranken.
+
+Das vorhandene Testmaterial ist durchweg 720p — der Unterschied wird erst
+sichtbar, wenn anderes Material dazukommt. Genau dafür steht das Verhältnis
+schon jetzt in den Daten.
+
+## Der Ausschnitt kommt aus dem Originalframe
+
+```text
+Originalvideo 1280x720
+      │
+      ├── Detector-Eingang 640x640  ──►  Boxen, zurückgerechnet auf 1280x720
+      │                                            │
+      ▼                                            ▼
+Originalframe ───────────────── Crop ──────────────┘
+```
+
+Die Rückrechnung passiert bereits in `detection.py`. M3a schneidet daraus einen
+Bildausschnitt und **skaliert ihn nie** — kein Resize, kein quadratischer
+Zuschnitt. Anders als bei der Rollenklassifikation gibt es hier keinen
+Modelleingang fester Kantenlänge, der das verlangen würde. Es gibt die Frage,
+wie viele echte Pixel auf einer Startnummer liegen, und jede Skalierung würde
+sie unbeantwortbar machen.
+
+## Was an den sechs M2.1-Szenen gemessen wurde
+
+**875 bestätigte Tracks** über sechs Szenen, je vier Minuten: Crosslauf
+(einfach und dicht), Rollski (Mischszene und Publikum), Sayda (Zieleinlauf und
+dicht). Größter Wert von `person_height_ratio` je Track:
+
+| Rolle | <5 % | 5–10 % | 10–20 % | 20–30 % | 30–50 % | >50 % | Tracks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `athlete` | 0 | 21 | 20 | 3 | 2 | **68** | 114 |
+| `official` | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| `spectator` | 0 | 2 | **169** | 17 | 5 | 2 | 195 |
+| `unknown` | 15 | 247 | 207 | 59 | 12 | 25 | 565 |
+| zusammen | 15 | 270 | 396 | 79 | 19 | 96 | 875 |
+
+Zwei Dinge fallen auf.
+
+**Die Verteilung ist zweigipflig, nicht glockenförmig.** `athlete`-Tracks sind
+entweder sehr groß (68 von 114 über der halben Bildhöhe) oder klein (41 unter
+20 %). Dazwischen liegt fast nichts. Das ist kein Zufall: eine statische
+Zielkamera zeigt denselben Sportler erst weit weg und dann sehr nah, und der
+Übergang dauert eine Sekunde. Ein Schwellenwert irgendwo zwischen 20 % und 40 %
+trifft deshalb kaum eine Entscheidung — er trennt zwei weit auseinanderliegende
+Häufungen.
+
+**Zuschauer haben eine eigene Größe.** 169 von 195 `spectator`-Tracks liegen im
+Bereich 10–20 %: sie stehen am Rand, in immer derselben Entfernung. Das ist
+keine Erkenntnis über Zuschauer, sondern über die Kameraposition — aber es
+erklärt, warum die relative Größe hier so sauber trennt.
+
+## Ist relative Größe ein brauchbares erstes Gate?
+
+Ja, und mit Abstand. Auf Bildebene, über alle betrachteten `athlete`-Tracks
+(12 580 Beobachtungen):
+
+| Grund, warum ein Bild ausfällt | Anteil |
+|---|---:|
+| zu klein im Bild | 67,8 % |
+| **geeignet** | **30,6 %** |
+| seitlich angeschnitten | 1,3 % |
+| Detection zu unsicher | 0,2 % |
+| unplausibles Seitenverhältnis | 0,1 % |
+| zu schmal | 0,1 % |
+
+Die Größe entscheidet praktisch allein. Alle weiteren Kriterien zusammen
+betreffen 1,7 % der Bilder. Sie sind deshalb **keine Gates, sondern
+Verfeinerungen** — sie sortieren innerhalb der bereits großen Bilder, und genau
+dort verdienen sie ihren Platz: der seitliche Bildanschnitt trifft 166 Bilder,
+und das sind gerade die größten.
+
+## Der Rand zählt nicht überall gleich
+
+* **Links und rechts** fehlt ein Teil des Oberkörpers — und dort sitzt die
+  Nummer. Das schließt aus.
+* **Oben** fehlt der Kopf, **unten** fehlen die Beine. Beides stört eine
+  Brustnummer kaum, und bei einer nahen Person ist der untere Rand der
+  Normalfall.
+
+Eine Regel „Box berührt den Bildrand, also weg" hätte genau die größten und
+damit besten Bilder weggeworfen.
+
+## Die Auswahl verteilt über das brauchbare Fenster, nicht über den Track
+
+Ein Track mit 130 Beobachtungen liefert nicht 130 brauchbare Bilder. Verteilt
+wird deshalb über die Zeit, in der die Person groß genug **war**. Sonst gingen
+bei einem Läufer, der von 60 px auf 500 px heranläuft, zwei von vier Plätzen an
+Bilder, auf denen er noch 60 px hoch war.
+
+Bei den 75 geeigneten Tracks der sechs Szenen ist dieses Fenster im Median
+**4–9 Sekunden** lang und enthält **31–87 brauchbare Bilder**. Vier Kandidaten
+daraus auszuwählen ist also reichlich bedient.
+
+## Laufzeit
+
+| Szene | Profile (ohne Video) | Originalframes holen | gesamt |
+|---|---:|---:|---:|
+| A crosslauf-sport | 0,14 s | 16,9 s | 17,5 s |
+| B rollski-sport | 0,52 s | 27,0 s | 27,9 s |
+| C rollski-publikum | 0,50 s | 2,6 s | 3,5 s |
+| D crosslauf-dicht | 0,17 s | 20,6 s | 21,2 s |
+| E sayda-zieleinlauf | 0,40 s | 1,7 s | 2,5 s |
+| F sayda-dicht | 0,75 s | 12,2 s | 13,4 s |
+
+Die eigentliche Entscheidung kostet **unter einer Sekunde je Vier-Minuten-Szene**.
+Alles Übrige ist Dekodieren, und zwar nur über das Zeitfenster, in dem wirklich
+Ausschnitte gebraucht werden — in Szene C und E liegen alle geeigneten Tracks
+dicht beieinander, deshalb die 2,6 s und 1,7 s.
+
+Zum Vergleich: derselbe Abschnitt hat in M2.1 zwischen 837 s und 946 s
+gebraucht. M3a kostet also **0,3 bis 3 %** davon.
+
+## Zum Ansehen: die Größenleiter
+
+Die Frage „ab welcher Personengröße ist eine Startnummer überhaupt erkennbar?"
+wird hier **nicht automatisch beantwortet**. Sie wird sichtbar gemacht.
+
+`--ladder` wählt je Größenbereich **ein** Bild **derselben** Person, klein
+zuerst. Dieselbe Person, dasselbe Trikot, dieselbe Nummerngröße — nur die
+Entfernung ändert sich:
+
+```bash
+.venv/bin/python -m racevision.m3a --scene … \
+  --out debug/m3a-size-study \
+  --roles alle --min-height-ratio 0.04 --min-height-px 30 --ladder
+```
+
+Die erzeugte Seite zeigt die Ausschnitte in **Originalgröße**; nichts wird
+hochgerechnet, weil eine vergrößerte Ansicht genau die Frage verfälschen würde.
+
+```bash
+python3 -m http.server 8771 --bind 0.0.0.0 -d debug/m3a-size-study
+```
+
+Die Debugdaten gehören nicht ins Repository; `debug/` steht in `.gitignore`.
+
+## Was M3a noch nicht kann
+
+* **Keine Startnummer gelesen**, keine lokalisiert, keine Aussage darüber, ob
+  die Person überhaupt eine trägt. Es gibt in der Ausgabe kein Feld, das so
+  etwas behaupten könnte — die Tests prüfen das nach.
+* **Die Rollenschranke ist die größere Verlustquelle als die Größenschranke.**
+  Über die sechs Szenen erreichen 151 bestätigte Tracks BIB-taugliche Größe,
+  tragen aber nicht die Rolle `athlete` — überwiegend `unknown`. Dem stehen 75
+  als `bib_eligible` erkannte gegenüber. Ob das Fehler sind oder zu Recht
+  aussortierte Zuschauer, ist offen und mit `--roles alle` nachzusehen.
+* **Die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind Startwerte,
+  damit überhaupt eine Verteilung entsteht. Sie sind Argumente der
+  Kommandozeile und keine Konstanten im Code.

@@ -53,6 +53,7 @@ python3 review/server.py --host 127.0.0.1
 | `--host` | Adresse, auf der gelauscht wird | `0.0.0.0` |
 | `--root` | Verzeichnis, das nach Videos durchsucht wird | Repository-Wurzel |
 | `--reviews` | Datei für die Bewertungen | `review/reviews.json` |
+| `--ground-truth` | Datei für die menschliche Track-Bewertung | `review/track_ground_truth.json` |
 
 ---
 
@@ -130,6 +131,27 @@ Zwischenspeicher für die per `ffprobe` ermittelten Laufzeiten.
 
 ---
 
+## Track Review
+
+Liegen zu einem Video Trackdaten vor — also eine `.jsonl` und eine
+`.tracks.jsonl` neben einem `debug/*.mp4` —, erscheint zusätzlich der Bereich
+**Track Review**. Dort lässt sich festhalten, was ein *Mensch* sieht: ob eine
+verfolgte Person ein Sportler ist, ob die Spur kaputt ist, und ob irgendwo ein
+Sportler ganz ohne Track läuft.
+
+Die automatischen Dateien werden dabei **nur gelesen**. Die menschlichen
+Urteile landen getrennt in `review/track_ground_truth.json`.
+
+Was nicht bewertet wurde, ist kein Fehler: eine Sichtung darf jederzeit
+abgebrochen werden, und unbewertete Tracks gehen in keine Quote ein.
+
+Einzelheiten: [`../docs/GROUND_TRUTH_REVIEW.md`](../docs/GROUND_TRUTH_REVIEW.md).
+
+Der Bereich bringt **keine** zusätzlichen Tastenkürzel mit — es bleibt bei den
+vier unten genannten.
+
+---
+
 ## Tastaturkürzel
 
 Bewusst nur vier:
@@ -196,9 +218,16 @@ bisher ist es nicht nötig.
 
 ```bash
 python3 review/test_server.py
+python3 review/test_ground_truth.py
 ```
 
-Die 20 Tests decken die Videosuche, die Bewertungen samt Persistenz über einen
+Die 20 Tests in `test_server.py` decken die Videosuche, die Bewertungen samt Persistenz über einen
 Neustart, die Zeitmarken sowie die Auslieferung der Videos inklusive Range
 Requests und Schutz gegen Pfadausbrüche ab. Sie laufen gegen einen echten Server
 auf einem freien Port und brauchen weder Netzwerkzugang noch die realen Videos.
+
+Die 39 Tests in `test_ground_truth.py` decken die Ablage der menschlichen
+Urteile, das Wiederfinden nach einem Neustart, das Ändern einer Bewertung, die
+Zuordnung aktiver Tracks zum Videozeitpunkt und vor allem die Auswertung ab —
+einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete
+Zeitbereiche in keine Quote eingehen.

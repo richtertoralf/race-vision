@@ -430,3 +430,147 @@ textarea:focus, input[type="text"]:focus {
   font-size: 12px;
   padding: 4px 8px;
 }
+
+/* --------------------------------------------------------- Track Review */
+
+.tag {
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-left: 6px;
+}
+
+.gt-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.gt-source,
+.gt-coverage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.gt-source select {
+  max-width: 340px;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+.gt-block {
+  margin-top: 12px;
+}
+
+.gt-caption {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 6px;
+}
+
+.gt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.gt-row input[type="text"] {
+  flex: 1 1 220px;
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 8px;
+}
+
+.gt-label {
+  min-width: 92px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.gt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gt-item {
+  margin-bottom: 3px;
+}
+
+.gt-pick {
+  display: grid;
+  grid-template-columns: 78px 1fr 62px auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.gt-item.is-current .gt-pick {
+  outline: 2px solid currentColor;
+}
+
+.gt-id {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.gt-box {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 0.6;
+}
+
+/* "noch nicht bewertet" ist ein neutraler Zustand, kein Mangel -- deshalb
+   gedaempft und nicht in einer Warnfarbe. */
+.gt-verdict {
+  font-size: 12px;
+  opacity: 0.45;
+}
+
+.gt-verdict.is-judged {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.gt-ghost {
+  margin-left: auto;
+  opacity: 0.7;
+}
+
+.gt-missing-note {
+  flex: 1;
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.gt-eval {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gt-eval-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+}
+
+.gt-eval-key {
+  opacity: 0.6;
+}

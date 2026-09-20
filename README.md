@@ -1808,3 +1808,117 @@ provisional  → bleibt interne Beobachtung
 
 `TrackingPipeline.confirmed_summaries()` ist die Stelle, an der eine solche
 Schnittstelle später ansetzt.
+
+---
+
+# Zwischenstufe M2.2: menschliche Ground Truth
+
+Nach M2.1 gibt es automatische Aussagen — eine Rolle je Track, einen Score,
+einen Lebenszyklus. Was fehlt, ist der **Maßstab**. Solange niemand hingesehen
+hat, ist `athlete 0,94` nur eine Zahl.
+
+M2.2 erfasst deshalb, was ein Mensch sieht. Der vorhandene Sichtungsplayer
+bekommt dafür einen Bereich **Track Review**; ein zweites Werkzeug gibt es
+nicht.
+
+## Zwei Datensätze, die sich nie berühren
+
+```text
+debug/*.jsonl              was race-vision beobachtet hat   → wird nur gelesen
+debug/*.tracks.jsonl       was race-vision daraus schließt  → wird nur gelesen
+review/track_ground_truth.json   was ein Mensch sieht       → wird geschrieben
+```
+
+Würde ein menschliches Urteil in die automatischen Dateien geschrieben, ginge
+genau die Information verloren, die gebraucht wird: *was hat der Algorithmus
+ausgegeben?* Man könnte nach einer Korrektur nicht mehr sagen, ob eine
+Verbesserung vom neuen Code kam oder davon, dass jemand die alten Zahlen
+überschrieben hat. Ein Test prüft, dass ein Urteil die automatischen Dateien
+**byteweise** unverändert lässt.
+
+## Nicht bewertet ist kein Fehler
+
+Das ist die Regel, an der hier alles hängt. Eine Sichtung darf jederzeit
+abgebrochen werden, und ein Video darf zu drei Prozent gesichtet sein.
+
+| Zustand | zählt als |
+|---|---|
+| Track bewertet | geht in die Auswertung ein |
+| Track **nicht** bewertet | *nicht bewertet* — weder richtig noch falsch |
+| Zeitbereich **nicht** gesichtet | erzeugt keine verpassten Athleten |
+
+Ein unbewerteter Track ist **kein** false negative. Ein nicht gesichteter
+Abschnitt ist **kein** Fehler. `Athlete fehlt` zählt **nur** dort, wo jemand
+ausdrücklich hingesehen und es vermerkt hat. Und es gibt keine Warnung, weil
+eine Sichtung unvollständig ist — unvollständig ist der Normalfall.
+
+In der Oberfläche steht „noch nicht bewertet“ deshalb gedämpft und nicht in
+einer Warnfarbe: eine Feststellung, kein Mangel.
+
+Jede Sitzung trägt zusätzlich einen Abdeckungsgrad, `partial` oder `complete`,
+und optional die tatsächlich gesichteten Zeitbereiche.
+
+## Die Labels
+
+**Person** — bewusst grob, drei Werte:
+
+| Label | Bedeutung |
+|---|---|
+| `athlete` | nimmt am Wettkampf teil |
+| `not_athlete` | für race-vision **kein** Sportler |
+| `unclear` | aus dem Bild nicht sicher zu entscheiden |
+
+Zwischen Kampfrichter, Helfer und Zuschauer wird hier **nicht** unterschieden:
+alle drei sind „kein Sportler“, und die Grenze ist auf einem 200 px hohen
+Ausschnitt ohnehin Auslegungssache. Auch **richtig** erkannte Athleten werden
+markiert — sonst entstünde eine Datei, die nur Fehler enthält, und daraus ließe
+sich keine Precision rechnen.
+
+**Trackfehler** — ein *getrenntes* Feld, keine vierte Rolle. Eine Person kann
+richtig als Sportler eingestuft und die Spur trotzdem kaputt sein:
+`id_switch`, `merged`, `split`, `wrong_box`, `other`. Trackfehler werden
+separat ausgewiesen und verändern Precision und Recall nicht.
+
+**Athlete fehlt** — eine eigene Fehlerklasse: im Bild ist eindeutig ein
+Sportler, für den kein brauchbarer Track existiert. Dort hat nicht die
+Einschätzung versagt, sondern Erkennung oder Tracking. Geht deshalb **nicht**
+in den Recall ein.
+
+## Auswertung
+
+| automatisch | menschlich | zählt als |
+|---|---|---|
+| `athlete` | `athlete` | true positive |
+| `athlete` | `not_athlete` | false positive |
+| nicht `athlete` | `athlete` | verpasster Athlet |
+| nicht `athlete` | `not_athlete` | richtig verworfen |
+| beliebig | `unclear` | **gar nicht** |
+
+Precision und Recall werden **ausschließlich über manuell bewertete Tracks**
+gerechnet. Gibt es nichts zu rechnen, steht dort `–` und nicht `0 %`.
+
+Keine gemeinsame Kennzahl über mehrere Videos: Benchmark- und Stressmaterial
+gehören nicht in denselben Topf.
+
+## Warum nicht nur die Track-ID
+
+Track-Kennungen sind nicht stabil über Algorithmus-Versionen — aus ID 47 wird
+womöglich ID 51. Gespeichert werden deshalb zusätzlich Quellvideo, Zeitstempel
+**im Quellvideo** und die Box zum Zeitpunkt der Bewertung. Die automatische
+Aussage wird mitgeschrieben, nicht nachgeschlagen: sonst änderte sich die
+Auswertung alter Urteile, sobald ein neuer Lauf die Trackdatei ersetzt.
+
+Ein Track wird **einmal** bewertet, nicht Bild für Bild; eine zweite Bewertung
+ersetzt die erste.
+
+## Bedienung
+
+Der Bereich erscheint von selbst, sobald zu einem Video Trackdaten vorliegen —
+also für `debug/*.mp4`. Video laufen lassen, Track in der Liste anklicken,
+Urteil wählen. Keine Eingabe einer Kennung: sie steht in den Daten.
+
+Weiterhin **keine neuen Tastenkürzel** — der Player hat nur die vier aus M1,
+alles Übrige ist sichtbar und anklickbar.
+
+Einzelheiten, Datenformat und Grenzen der Aussagekraft:
+[`docs/GROUND_TRUTH_REVIEW.md`](docs/GROUND_TRUTH_REVIEW.md).

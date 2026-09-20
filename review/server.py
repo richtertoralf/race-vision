@@ -18,13 +18,16 @@ import mimetypes
 import os
 import re
 import shutil
+import sys
 import subprocess
 import threading
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
+
+import groundtruth
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 STATUSES = ("ungeprueft", "geeignet", "ungeeignet")
@@ -37,6 +40,11 @@ RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 
 HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
+
+# Damit "import groundtruth" auch beim Start aus einem anderen Verzeichnis
+# funktioniert.
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
 
 def now_iso() -> str:
@@ -237,6 +245,70 @@ class Library:
             self._save_cache()
         return value
 
+    def frame_rate(self, full: Path) -> float:
+        """Bildrate einer Datei; fuer Debugvideos die Detection Cadence.
+
+        Das Debugvideo hat genau ein Bild je ausgewertetem Bild. Aus der
+        Bildrate und der Abspielposition laesst sich deshalb die Bildnummer
+        berechnen -- und nur ueber die Bildnummer passen Video und
+        Beobachtungen zusammen. Die Zeitstempel tun es nicht: sie gehoeren zur
+        Quelle, nicht zum Debugvideo.
+        """
+        key = f"fps:{full}"
+        with self._lock:
+            if key in self._durations:
+                return self._durations[key] or 0.0
+        if not self._ffprobe:
+            return 0.0
+        try:
+            out = subprocess.run(
+                [
+                    self._ffprobe, "-v", "error",
+                    "-select_streams", "v:0",
+                    "-show_entries", "stream=r_frame_rate",
+                    "-of", "default=noprint_wrappers=1:nokey=1",
+                    str(full),
+                ],
+                capture_output=True, text=True, timeout=20,
+            )
+            text = out.stdout.strip()
+            if "/" in text:
+                num, _, den = text.partition("/")
+                value = float(num) / float(den) if float(den) else 0.0
+            else:
+                value = float(text)
+        except (OSError, ValueError, subprocess.SubprocessError, ZeroDivisionError):
+            value = 0.0
+        with self._lock:
+            self._durations[key] = value
+            self._save_cache()
+        return value
+
+    def guess_source(self, rel: str) -> str:
+        """Raet das Quellvideo zu einem Debugvideo anhand des Dateinamens.
+
+        Nur ein Vorschlag: in der Oberflaeche laesst er sich ueberschreiben.
+        Die Trackdateien selbst wissen nicht, aus welcher Aufnahme sie
+        stammen, und die automatischen Ausgaben werden dafuer nicht
+        nachtraeglich veraendert.
+        """
+        stem = Path(rel).stem.lower()
+        words = {w for w in re.split(r"[^a-z0-9]+", stem) if len(w) > 3}
+        best, score = "", 0
+        for video in self.scan():
+            if video["path"] == rel:
+                continue
+            full = self.root / video["path"]
+            # Ein anderes Debugvideo ist nie die Quelle. Erkennbar daran, dass
+            # es selbst Trackdaten neben sich liegen hat.
+            if Path(str(full.with_suffix("")) + ".tracks.jsonl").is_file():
+                continue
+            candidate = video["path"].lower()
+            hits = sum(1 for w in words if w in candidate)
+            if hits > score:
+                best, score = video["path"], hits
+        return best
+
     def resolve(self, rel: str) -> Path | None:
         """Relativen Pfad auf eine Datei innerhalb der Wurzel abbilden."""
         if not rel:
@@ -264,6 +336,7 @@ class Handler(BaseHTTPRequestHandler):
 
     library: Library
     store: Store
+    ground_truth: groundtruth.GroundTruthStore
 
     # -- Hilfsfunktionen ---------------------------------------------------
 
@@ -305,6 +378,14 @@ class Handler(BaseHTTPRequestHandler):
             self.api_videos()
         elif path == "/api/state":
             self.send_json({"videos": self.store.snapshot()})
+        elif path == "/api/tracks":
+            self.api_tracks(urlparse(self.path).query)
+        elif path == "/api/tracks/frame":
+            self.api_track_frame(urlparse(self.path).query)
+        elif path == "/api/ground-truth":
+            self.send_json({"sessions": self.ground_truth.snapshot()})
+        elif path == "/api/ground-truth/report":
+            self.api_report()
         elif path.startswith("/media/"):
             self.serve_media(unquote(path[len("/media/") :]), body=True)
         else:
@@ -363,8 +444,181 @@ class Handler(BaseHTTPRequestHandler):
             entry = self.store.delete_mark(rel, t)
             self.send_json({"path": rel, "entry": entry})
 
+        elif path.startswith("/api/ground-truth/"):
+            self.api_ground_truth(path, payload, rel)
+
         else:
             self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Pfad")
+
+    # -- Track Review ------------------------------------------------------
+
+    def _track_data(self, rel: str) -> groundtruth.TrackData | None:
+        target = self.library.resolve(rel)
+        if target is None:
+            return None
+        data = groundtruth.TrackData(target, self.library.root)
+        if not data.available():
+            return data
+        data.load()
+        data.fps = self.library.frame_rate(target)
+        return data
+
+    def api_tracks(self, query: str) -> None:
+        """Alles, was die Oberflaeche ueber einen Lauf wissen muss.
+
+        Ohne die Beobachtungen selbst -- ein Volllauf hat davon
+        hunderttausende. Die holt die Oberflaeche bildweise nach.
+        """
+        rel = (parse_qs(query).get("path") or [""])[0]
+        if self.library.resolve(rel) is None:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Video nicht gefunden")
+            return
+        data = self._track_data(rel)
+        payload = data.to_payload() if data else {"has_tracks": False}
+        session = self.ground_truth.session(rel)
+        if payload.get("has_tracks") and not session.get("source_video"):
+            payload["source_hint"] = self.library.guess_source(rel)
+        self.send_json(
+            {
+                "path": rel,
+                **payload,
+                "session": session,
+                "evaluation": groundtruth.evaluate(session, payload.get("tracks", {})),
+            }
+        )
+
+    def api_track_frame(self, query: str) -> None:
+        params = parse_qs(query)
+        rel = (params.get("path") or [""])[0]
+        if self.library.resolve(rel) is None:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Video nicht gefunden")
+            return
+        try:
+            frame = int((params.get("frame") or ["0"])[0])
+        except ValueError:
+            self.send_error_json(HTTPStatus.BAD_REQUEST, "frame ist ungueltig")
+            return
+        data = self._track_data(rel)
+        rows = data.observations_at(frame) if data else []
+        self.send_json(
+            {
+                "path": rel,
+                "frame": frame,
+                "timestamp": rows[0]["timestamp"] if rows else None,
+                "observations": rows,
+            }
+        )
+
+    def api_report(self) -> None:
+        """Auswertung ueber alle Sitzungen, je Video getrennt.
+
+        Bewusst keine gemeinsame Kennzahl ueber alle Videos: Benchmark- und
+        Stressmaterial gehoeren nicht in denselben Topf, und ein zu zehn
+        Prozent gesichtetes Video sagt etwas anderes als ein vollstaendig
+        gesichtetes.
+        """
+        sessions = self.ground_truth.snapshot()
+        report = []
+        for rel, session in sorted(sessions.items()):
+            data = self._track_data(rel)
+            tracks = data.to_payload().get("tracks", {}) if data else {}
+            report.append(
+                {
+                    "path": rel,
+                    "source_video": session.get("source_video", ""),
+                    "evaluation": groundtruth.evaluate(session, tracks),
+                }
+            )
+        self.send_json({"videos": report})
+
+    def api_ground_truth(self, path: str, payload: dict, rel: str) -> None:
+        action = path[len("/api/ground-truth/") :]
+        try:
+            if action == "track":
+                self._gt_track(payload, rel)
+            elif action == "track/delete":
+                self.send_json(
+                    {
+                        "path": rel,
+                        "session": self.ground_truth.delete_track(
+                            rel, int(payload.get("track_id"))
+                        ),
+                    }
+                )
+            elif action == "missing":
+                self._gt_missing(payload, rel)
+            elif action == "missing/delete":
+                self.send_json(
+                    {
+                        "path": rel,
+                        "session": self.ground_truth.delete_missing_athlete(
+                            rel, float(payload.get("t"))
+                        ),
+                    }
+                )
+            elif action == "coverage":
+                session = self.ground_truth.set_coverage(
+                    rel,
+                    coverage=payload.get("coverage"),
+                    note=payload.get("note"),
+                    source_video=str(payload.get("source_video") or ""),
+                )
+                self.send_json({"path": rel, "session": session})
+            elif action == "range":
+                session = self.ground_truth.add_reviewed_range(
+                    rel, float(payload.get("from")), float(payload.get("to"))
+                )
+                self.send_json({"path": rel, "session": session})
+            else:
+                self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Pfad")
+        except (TypeError, ValueError) as exc:
+            self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+
+    def _gt_track(self, payload: dict, rel: str) -> None:
+        track_id = int(payload.get("track_id"))
+        data = self._track_data(rel)
+        observation = None
+        automatic = None
+        if data is not None:
+            frame = payload.get("frame")
+            if frame is not None:
+                observation = data.observation_for(track_id, int(frame))
+            summary = data.tracks.get(track_id)
+            if summary:
+                automatic = {
+                    "role": summary.get("role"),
+                    "role_score": summary.get("role_score"),
+                    "state": summary.get("state"),
+                }
+        entry = self.ground_truth.set_track(
+            rel,
+            track_id,
+            str(payload.get("human_role") or ""),
+            track_error=payload.get("track_error") or None,
+            note=str(payload.get("note") or ""),
+            observation=observation,
+            automatic=automatic,
+            source_video=str(payload.get("source_video") or ""),
+        )
+        self.send_json(
+            {"path": rel, "entry": entry, "session": self.ground_truth.session(rel)}
+        )
+
+    def _gt_missing(self, payload: dict, rel: str) -> None:
+        t = float(payload.get("t"))
+        position = None
+        if payload.get("x") is not None and payload.get("y") is not None:
+            position = (float(payload["x"]), float(payload["y"]))
+        source_t = payload.get("source_t")
+        session = self.ground_truth.add_missing_athlete(
+            rel,
+            t,
+            note=str(payload.get("note") or ""),
+            position=position,
+            source_video=str(payload.get("source_video") or ""),
+            source_t=None if source_t is None else float(source_t),
+        )
+        self.send_json({"path": rel, "session": session})
 
     # -- Auslieferung ------------------------------------------------------
 
@@ -498,11 +752,24 @@ def lan_address() -> str | None:
         return None
 
 
-def build_server(root: Path, reviews: Path, host: str, port: int) -> ThreadingHTTPServer:
+def build_server(
+    root: Path,
+    reviews: Path,
+    host: str,
+    port: int,
+    ground_truth: Path | None = None,
+) -> ThreadingHTTPServer:
     library = Library(root, cache_path=reviews.parent / ".durations.json")
     store = Store(reviews)
+    truth = groundtruth.GroundTruthStore(
+        ground_truth or reviews.parent / "track_ground_truth.json"
+    )
 
-    handler = type("BoundHandler", (Handler,), {"library": library, "store": store})
+    handler = type(
+        "BoundHandler",
+        (Handler,),
+        {"library": library, "store": store, "ground_truth": truth},
+    )
     httpd = ThreadingHTTPServer((host, port), handler)
     httpd.daemon_threads = True
     return httpd
@@ -528,6 +795,13 @@ def main() -> None:
         help="Adresse, auf der gelauscht wird; 127.0.0.1 beschränkt auf diese "
         "Maschine (Standard: 0.0.0.0, also auch aus dem internen Netz erreichbar)",
     )
+    parser.add_argument(
+        "--ground-truth",
+        type=Path,
+        default=HERE / "track_ground_truth.json",
+        help="Datei fuer die menschliche Ground Truth "
+        "(Standard: review/track_ground_truth.json)",
+    )
     parser.add_argument("--port", type=int, default=8770, help="Standard: 8770")
     args = parser.parse_args()
 
@@ -535,7 +809,10 @@ def main() -> None:
     if not root.is_dir():
         raise SystemExit(f"{root} ist kein Verzeichnis")
 
-    httpd = build_server(root, args.reviews.resolve(), args.host, args.port)
+    httpd = build_server(
+        root, args.reviews.resolve(), args.host, args.port,
+        ground_truth=args.ground_truth.resolve(),
+    )
 
     print("race-vision review")
     if args.host == "0.0.0.0":
@@ -549,6 +826,7 @@ def main() -> None:
         print(f"  erreichbar  : http://{args.host}:{args.port}")
     print(f"  Videos aus  : {root}")
     print(f"  Bewertungen : {args.reviews.resolve()}")
+    print(f"  Ground Truth: {args.ground_truth.resolve()}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

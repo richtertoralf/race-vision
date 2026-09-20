@@ -161,6 +161,9 @@ function selectVideo(path) {
   el("workspace").hidden = false;
   renderList();
   renderPanel();
+  // Trackdaten gibt es nur fuer Debugvideos; loadTrackData blendet den
+  // Bereich sonst wieder aus.
+  loadTrackData(path);
 }
 
 function renderPanel() {
@@ -399,3 +402,485 @@ el("mark-note").addEventListener("keydown", (event) => {
 el("player").addEventListener("ratechange", updateRateUI);
 el("reload").addEventListener("click", () => loadVideos());
 loadVideos();
+
+/* ===========================================================================
+   Track Review -- menschliche Ground Truth
+
+   Zwei Dinge sind hier wichtig und deshalb ausgeschrieben:
+
+   1. Das Debugvideo und die Beobachtungen haben verschiedene Zeitachsen.
+      Das Video laeuft mit der Detection Cadence (meist 10 fps), der
+      Zeitstempel in den Daten gehoert zur Quellaufnahme. Verbunden wird
+      deshalb ueber die Bildnummer: frame = round(currentTime * fps).
+
+   2. Nicht bewertet ist kein Fehler. Die Oberflaeche zeigt "noch nicht
+      bewertet" als neutralen Zustand -- keine Warnfarbe, keine Mahnung.
+      Eine abgebrochene Sichtung ist der Normalfall.
+
+   Bewusst ohne neue Tastenkuerzel: alles ist sichtbar und anklickbar.
+   =========================================================================== */
+
+const HUMAN_LABEL = {
+  athlete: "Athlet",
+  not_athlete: "kein Athlet",
+  unclear: "unklar",
+};
+
+const ERROR_LABEL = {
+  id_switch: "ID-Wechsel",
+  merged: "zwei als einer",
+  split: "einer zerteilt",
+  wrong_box: "falsche Box",
+  other: "anders",
+};
+
+const gt = {
+  path: null,       // Debugvideo, zu dem Trackdaten vorliegen
+  fps: 0,
+  tracks: {},       // track_id -> automatische Zusammenfassung
+  session: {},      // menschliche Urteile
+  evaluation: null,
+  frame: -1,
+  selected: null,
+  pendingError: "",
+  rangeStart: null,
+  active: [],
+  busy: false,
+};
+
+function gtEl(id) {
+  return document.getElementById(id);
+}
+
+function gtJudgement(trackId) {
+  return (gt.session.tracks || {})[String(trackId)] || null;
+}
+
+/* ------------------------------------------------------------ Laden */
+
+async function loadTrackData(path) {
+  gt.path = null;
+  gt.selected = null;
+  gt.frame = -1;
+  gt.rangeStart = null;
+  gtEl("track-review").hidden = true;
+
+  const res = await fetch("/api/tracks?path=" + encodeURIComponent(path));
+  if (!res.ok) return;
+  const data = await res.json();
+  if (!data.has_tracks) return;
+
+  gt.path = path;
+  gt.fps = data.fps || 10;
+  gt.tracks = data.tracks || {};
+  gt.session = data.session || {};
+  gt.evaluation = data.evaluation;
+  if (!gt.session.source_video && data.source_hint) {
+    gt.session.source_video = data.source_hint;
+  }
+
+  gtEl("track-review").hidden = false;
+  renderSourceOptions();
+  renderGtChrome();
+  refreshActive(true);
+}
+
+function renderSourceOptions() {
+  const select = gtEl("gt-source");
+  const chosen = gt.session.source_video || "";
+  select.textContent = "";
+
+  const empty = document.createElement("option");
+  empty.value = "";
+  empty.textContent = "— nicht gesetzt —";
+  select.appendChild(empty);
+
+  for (const group of state.groups) {
+    for (const video of group.videos) {
+      if (video.path === gt.path) continue;
+      const option = document.createElement("option");
+      option.value = video.path;
+      option.textContent = video.path;
+      select.appendChild(option);
+    }
+  }
+  select.value = chosen;
+}
+
+/* ---------------------------------------------------- Aktive Tracks */
+
+function currentFrame() {
+  const player = el("player");
+  if (!gt.fps) return 0;
+  return Math.max(0, Math.round(player.currentTime * gt.fps));
+}
+
+async function refreshActive(force = false) {
+  if (!gt.path) return;
+  const frame = currentFrame();
+  if (!force && frame === gt.frame) return;
+  if (gt.busy) return;
+  gt.busy = true;
+  gt.frame = frame;
+  try {
+    const res = await fetch(
+      "/api/tracks/frame?path=" + encodeURIComponent(gt.path) + "&frame=" + frame
+    );
+    if (!res.ok) return;
+    const data = await res.json();
+    gt.active = data.observations || [];
+    gtEl("gt-frame").textContent =
+      `Bild ${frame}` +
+      (data.timestamp != null ? ` · Quelle ${fmtTime(data.timestamp)}` : "");
+    renderActive();
+  } finally {
+    gt.busy = false;
+  }
+}
+
+function renderActive() {
+  const list = gtEl("gt-active");
+  list.textContent = "";
+
+  if (!gt.active.length) {
+    const info = document.createElement("li");
+    info.className = "marks-empty";
+    info.textContent = "Hier ist gerade kein Track aktiv.";
+    list.appendChild(info);
+    return;
+  }
+
+  for (const obs of gt.active) {
+    const auto = gt.tracks[String(obs.track_id)] || {};
+    const judged = gtJudgement(obs.track_id);
+
+    const row = document.createElement("li");
+    row.className =
+      "gt-item" + (gt.selected === obs.track_id ? " is-current" : "");
+
+    const pick = document.createElement("button");
+    pick.type = "button";
+    pick.className = "gt-pick";
+
+    const id = document.createElement("span");
+    id.className = "gt-id";
+    // Dieselbe Schreibweise wie im Debugvideo: P statt ID heisst vorlaeufig.
+    id.textContent = (auto.state === "confirmed" ? "ID " : "P ") + obs.track_id;
+    pick.appendChild(id);
+
+    const role = document.createElement("span");
+    role.className = "gt-auto";
+    const score = auto.role_score ? ` ${Math.round(auto.role_score * 100)} %` : "";
+    role.textContent = `${auto.role || "?"}${score}`;
+    pick.appendChild(role);
+
+    const size = document.createElement("span");
+    size.className = "gt-box";
+    const height = Math.round(obs.bbox[3] - obs.bbox[1]);
+    size.textContent = `${height} px`;
+    pick.appendChild(size);
+
+    const verdict = document.createElement("span");
+    verdict.className = "gt-verdict" + (judged ? " is-judged" : "");
+    if (judged) {
+      const bits = [HUMAN_LABEL[judged.human_role] || judged.human_role];
+      if (judged.track_error) bits.push(ERROR_LABEL[judged.track_error] || "Trackfehler");
+      verdict.textContent = bits.join(" · ");
+    } else {
+      verdict.textContent = "noch nicht bewertet";
+    }
+    pick.appendChild(verdict);
+
+    pick.addEventListener("click", () => selectTrack(obs.track_id));
+    row.appendChild(pick);
+    list.appendChild(row);
+  }
+}
+
+function selectTrack(trackId) {
+  gt.selected = trackId;
+  const judged = gtJudgement(trackId);
+  gt.pendingError = judged?.track_error || "";
+  gtEl("gt-editor").hidden = false;
+
+  const auto = gt.tracks[String(trackId)] || {};
+  gtEl("gt-selected").textContent =
+    `${auto.state === "confirmed" ? "ID" : "P"} ${trackId} · ` +
+    `automatisch ${auto.role || "?"}` +
+    (auto.role_score ? ` ${Math.round(auto.role_score * 100)} %` : "") +
+    ` · ${auto.state || "?"}`;
+
+  gtEl("gt-note").value = judged?.note || "";
+  renderEditorButtons();
+  renderActive();
+}
+
+function renderEditorButtons() {
+  const judged = gt.selected == null ? null : gtJudgement(gt.selected);
+  for (const button of document.querySelectorAll(".human")) {
+    button.classList.toggle(
+      "is-active",
+      !!judged && judged.human_role === button.dataset.role
+    );
+  }
+  for (const button of document.querySelectorAll(".trackerr")) {
+    button.classList.toggle(
+      "is-active",
+      (button.dataset.error || "") === (gt.pendingError || "")
+    );
+  }
+}
+
+/* -------------------------------------------------------- Speichern */
+
+async function saveJudgement(role) {
+  if (gt.selected == null) return;
+  const res = await api("/api/ground-truth/track", {
+    path: gt.path,
+    track_id: gt.selected,
+    human_role: role,
+    track_error: gt.pendingError || null,
+    note: gtEl("gt-note").value,
+    frame: gt.frame,
+    source_video: gtEl("gt-source").value || "",
+  });
+  gt.session = res.session;
+  await refreshEvaluation();
+  renderGtChrome();
+  renderEditorButtons();
+  renderActive();
+}
+
+async function clearJudgement() {
+  if (gt.selected == null) return;
+  const res = await api("/api/ground-truth/track/delete", {
+    path: gt.path,
+    track_id: gt.selected,
+  });
+  gt.session = res.session || {};
+  gt.pendingError = "";
+  gtEl("gt-note").value = "";
+  await refreshEvaluation();
+  renderGtChrome();
+  renderEditorButtons();
+  renderActive();
+}
+
+async function reportMissingAthlete() {
+  if (!gt.path) return;
+  const player = el("player");
+  const note = gtEl("gt-missing-note");
+  const payload = {
+    path: gt.path,
+    t: player.currentTime,
+    note: note.value.trim(),
+    source_video: gtEl("gt-source").value || "",
+  };
+  const stamp = gt.active.length ? gt.active[0].timestamp : null;
+  if (stamp != null) payload.source_t = stamp;
+  const res = await api("/api/ground-truth/missing", payload);
+  note.value = "";
+  gt.session = res.session;
+  await refreshEvaluation();
+  renderGtChrome();
+}
+
+async function setCoverage(coverage) {
+  const res = await api("/api/ground-truth/coverage", {
+    path: gt.path,
+    coverage,
+    source_video: gtEl("gt-source").value || "",
+  });
+  gt.session = res.session;
+  await refreshEvaluation();
+  renderGtChrome();
+}
+
+async function storeRange() {
+  if (gt.rangeStart == null) return;
+  const res = await api("/api/ground-truth/range", {
+    path: gt.path,
+    from: gt.rangeStart,
+    to: el("player").currentTime,
+  });
+  gt.session = res.session;
+  gt.rangeStart = null;
+  renderGtChrome();
+}
+
+async function refreshEvaluation() {
+  const res = await fetch("/api/tracks?path=" + encodeURIComponent(gt.path));
+  if (!res.ok) return;
+  const data = await res.json();
+  gt.evaluation = data.evaluation;
+  gt.session = data.session || {};
+}
+
+/* ---------------------------------------------------------- Anzeige */
+
+function renderGtChrome() {
+  const judged = Object.keys(gt.session.tracks || {}).length;
+  const total = Object.keys(gt.tracks).length;
+  gtEl("gt-progress").textContent =
+    `${judged} von ${total} Tracks bewertet · ` +
+    `${(gt.session.missing_athletes || []).length} mal „Athlete fehlt“`;
+
+  const coverage = gt.session.coverage || "partial";
+  for (const button of document.querySelectorAll(".coverage")) {
+    button.classList.toggle("is-active", button.dataset.coverage === coverage);
+  }
+
+  gtEl("gt-range-state").textContent =
+    gt.rangeStart == null ? "" : `Anfang bei ${fmtTime(gt.rangeStart)}`;
+
+  const ranges = gt.session.reviewed_ranges || [];
+  gtEl("gt-ranges").textContent = ranges.length
+    ? ranges.map((r) => `${fmtTime(r.from)}–${fmtTime(r.to)}`).join(" · ")
+    : "noch keine Bereiche vermerkt";
+
+  renderMissingList();
+  renderEvaluation();
+}
+
+function renderMissingList() {
+  const list = gtEl("gt-missing-list");
+  list.textContent = "";
+  const items = gt.session.missing_athletes || [];
+  if (!items.length) return;
+
+  for (const item of items) {
+    const row = document.createElement("li");
+
+    const jump = document.createElement("button");
+    jump.className = "mark-time";
+    jump.type = "button";
+    jump.textContent = fmtTime(item.t);
+    jump.addEventListener("click", () => {
+      el("player").currentTime = item.t;
+    });
+    row.appendChild(jump);
+
+    const text = document.createElement("span");
+    text.className = "gt-missing-note";
+    text.textContent = item.note || "Athlete ohne brauchbaren Track";
+    row.appendChild(text);
+
+    const del = document.createElement("button");
+    del.className = "mark-del";
+    del.type = "button";
+    del.textContent = "×";
+    del.title = "Meldung entfernen";
+    del.addEventListener("click", async () => {
+      const res = await api("/api/ground-truth/missing/delete", {
+        path: gt.path,
+        t: item.t,
+      });
+      gt.session = res.session || {};
+      await refreshEvaluation();
+      renderGtChrome();
+    });
+    row.appendChild(del);
+
+    list.appendChild(row);
+  }
+}
+
+function renderEvaluation() {
+  const box = gtEl("gt-eval");
+  box.textContent = "";
+  const ev = gt.evaluation;
+  if (!ev) return;
+
+  const pct = (value) => (value == null ? "–" : `${Math.round(value * 100)} %`);
+  const c = ev.counters;
+
+  const rows = [
+    [
+      "Gesichtet",
+      `${ev.tracks_reviewed} von ${ev.tracks_total} Tracks · ` +
+        `${ev.tracks_unreviewed} noch nicht bewertet · ` +
+        `Sichtung ${ev.coverage === "complete" ? "vollständig" : "teilweise"}`,
+    ],
+    [
+      "Mensch",
+      `${ev.human.athlete} Athlet · ${ev.human.not_athlete} kein Athlet · ` +
+        `${ev.human.unclear} unklar`,
+    ],
+    [
+      "Gegenüberstellung",
+      `richtig erkannt ${c.true_positive} · falsch als Athlet ${c.false_positive} · ` +
+        `Athlet verfehlt ${c.missed_athlete} · richtig verworfen ${c.true_negative}`,
+    ],
+    [
+      "Fehlerklassen",
+      `Trackfehler ${c.track_errors} · Athlete fehlt ${ev.missing_athletes}`,
+    ],
+    ["Precision / Recall", `${pct(ev.precision)} / ${pct(ev.recall)}`],
+  ];
+
+  for (const [label, value] of rows) {
+    const line = document.createElement("div");
+    line.className = "gt-eval-row";
+    const key = document.createElement("span");
+    key.className = "gt-eval-key";
+    key.textContent = label;
+    const val = document.createElement("span");
+    val.textContent = value;
+    line.appendChild(key);
+    line.appendChild(val);
+    box.appendChild(line);
+  }
+
+  const basis = document.createElement("div");
+  basis.className = "hint";
+  basis.textContent = ev.basis;
+  box.appendChild(basis);
+}
+
+/* ------------------------------------------------------- Verdrahtung */
+
+for (const button of document.querySelectorAll(".human")) {
+  button.addEventListener("click", () => saveJudgement(button.dataset.role));
+}
+for (const button of document.querySelectorAll(".trackerr")) {
+  button.addEventListener("click", () => {
+    gt.pendingError = button.dataset.error || "";
+    renderEditorButtons();
+    const judged = gt.selected == null ? null : gtJudgement(gt.selected);
+    // Ein Trackfehler allein ist noch kein Urteil ueber die Person: erst wenn
+    // die Person schon bewertet ist, wird er mitgespeichert.
+    if (judged) saveJudgement(judged.human_role);
+  });
+}
+for (const button of document.querySelectorAll(".coverage")) {
+  button.addEventListener("click", () => setCoverage(button.dataset.coverage));
+}
+
+gtEl("gt-clear").addEventListener("click", clearJudgement);
+gtEl("gt-missing").addEventListener("click", reportMissingAthlete);
+gtEl("gt-missing-note").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    reportMissingAthlete();
+  }
+});
+gtEl("gt-range-start").addEventListener("click", () => {
+  gt.rangeStart = el("player").currentTime;
+  renderGtChrome();
+});
+gtEl("gt-range-end").addEventListener("click", storeRange);
+gtEl("gt-source").addEventListener("change", () =>
+  api("/api/ground-truth/coverage", {
+    path: gt.path,
+    source_video: gtEl("gt-source").value || "",
+  }).then((res) => {
+    gt.session = res.session;
+  })
+);
+gtEl("gt-note").addEventListener("change", () => {
+  const judged = gt.selected == null ? null : gtJudgement(gt.selected);
+  if (judged) saveJudgement(judged.human_role);
+});
+
+el("player").addEventListener("timeupdate", () => refreshActive());
+el("player").addEventListener("seeked", () => refreshActive(true));

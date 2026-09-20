@@ -38,73 +38,209 @@ davon unberührt; `bib_eligible` überschreibt nichts und löscht nichts.
 
 ---
 
-## Wer ausgewählt wird: der Mensch, nicht die Heuristik
+## Der Produktionspfad kennt keinen Menschen
 
-Seit M2.2 gibt es menschlich bestätigte Athleten. **Sie sind die
-Entwicklungsbasis für M3a.** Die automatische Rollenklassifikation
-(`athlete` / `official` / `spectator` / `unknown`) spielt für die Auswahl
-keine Rolle mehr — sie wird nur noch mitgeschrieben.
-
-Der Grund ist einfach: sonst erschiene jeder Fehler der Rollenheuristik später
-als BIB-Fehler. Die beiden Fehlerquellen werden hier bewusst getrennt.
-
-Ein Track ist für M3a relevant, wenn **beides** gilt:
+Im Livebetrieb steht niemand daneben und bestätigt Tracks. Deshalb darf **kein
+produktiver Pfad** von `human_role` oder von `track_ground_truth.json`
+abhängen. Die Kette bleibt:
 
 ```text
-track.state == "confirmed"          technischer Lebenszyklus (M2.1)
-ground_truth.human_role == "athlete"  menschliches Urteil (M2.2)
+confirmed track → automatische Athlete-Einstufung → BIB-Eignung
+→ Kandidatenframes → BIB-Lokalisierung → OCR → Beobachtungsereignis
 ```
 
-Das ist nicht dasselbe und wird nie ineinander umgerechnet. Der Lebenszyklus
-ist eine Aussage über die *Spur*, die menschliche Rolle eine über die *Person*.
+Ein M3a-Lauf funktioniert ohne jede Ground-Truth-Datei vollständig. Die
+menschlichen Label hängen sich **daneben**, nicht dazwischen:
 
-| automatisch | menschlich | M3a |
+| | ohne Ground Truth | mit Ground Truth |
 |---|---|---|
-| `athlete` | `athlete` | verwenden |
-| `unknown` | `athlete` | **verwenden** |
-| `spectator` | `athlete` | **verwenden** |
-| `athlete` | `not_athlete` | nicht verwenden |
-| `athlete` | *nicht bewertet* | **nicht verwenden** |
-| beliebig | `unclear` | nicht verwenden |
+| Auswahl der Tracks | `confirmed` + automatisch `athlete` | **unverändert** |
+| Kandidatenframes | aus dem ganzen Track | **unverändert** |
+| zusätzlich | – | Referenzgruppe, Vergleich automatisch/menschlich, Ausschluss verworfener Tracks |
 
-### Nicht bewertet ist keine Aussage
+In der Ausgabe steht das an jedem Track: `production_selected` sagt, ob der
+Produktionspfad ihn gewählt hätte — berechnet ausschließlich aus Lebenszyklus
+und automatischer Rolle, ohne jeden Blick auf ein menschliches Urteil. Genau
+daran lässt sich messen, was die Heuristik verfehlt.
 
-Videos dürfen teilweise gesichtet sein; das ist kein Fehler. Ein Track ohne
-menschliches Urteil wird ignoriert — und zwar **nicht**, weil die Person kein
-Sportler wäre, sondern weil niemand hingesehen hat. In der Ausgabe steht
-deshalb `"human_role": null` und niemals ein ersatzweise angenommenes
-`not_athlete`.
+---
 
-### Die Zuordnung wird geprüft, nicht angenommen
+## Ein menschliches Urteil ist ein Track-Label
 
-Track-Kennungen sind zwischen Läufen nicht stabil. Genau deshalb speichert
-M2.2 zu jedem Urteil zusätzlich Zeitpunkt, Bildnummer und Box.
+Wenn jemand einen Track als `athlete` markiert, heißt das: *diese verfolgte
+Person ist ein Athlet* — für den **ganzen** Track.
 
-M3a nutzt das: zu jedem bewerteten Track wird nachgesehen, ob die gespeicherte
-Box zur Box desselben Tracks zum selben Zeitpunkt in **dieser** Lauf-Ausgabe
-passt. Stimmt etwas nicht, bricht das Werkzeug ab, statt zurechtzubiegen:
+Es heißt ausdrücklich **nicht**:
+
+* dass genau dieses Bild für eine Startnummer geeignet wäre,
+* dass die gespeicherte Box die beste BIB-Position ist,
+* dass die Nummer zu diesem Zeitpunkt gelesen werden soll.
+
+Geklickt wird irgendwann, während die Spur stabil sichtbar ist. Der Track läuft
+davor und danach oft noch Sekunden weiter, und die besten Bilder liegen fast
+immer später:
 
 ```text
-Fehler: Die Bewertungen aus 'debug/…' gehoeren nicht zu dieser Lauf-Ausgabe.
-M3a ordnet nichts zurecht -- pruefe, ob --observations wirklich der Lauf ist,
-an dem gesichtet wurde.
+t =  8,0 s    80 px
+t = 10,0 s   130 px
+t = 12,3 s   190 px   ← hier hat der Mensch bestätigt
+t = 13,5 s   260 px
+t = 15,0 s   470 px   ← hier liegt der brauchbare Bereich
 ```
 
-Damit gilt eine Track-Kennung **nur innerhalb genau des Laufs, an dem
-gesichtet wurde**. Eine Kennung aus einer anderen Sitzung auf einen neu
-erzeugten Lauf zu übertragen wäre geraten — und geraten wird hier nicht.
+Zeitpunkt, Bildnummer und Box eines Urteils sind deshalb **Identitätsanker und
+Provenienz** — die Antwort auf „welchen Track hat der Mensch bewertet?" — und
+niemals ein Kandidat. `bib.py` bekommt den Anker gar nicht erst zu sehen; ein
+Test prüft nach, dass das Wort dort nicht einmal vorkommt.
 
-### Die Datei wird nur gelesen
+Gesucht wird im **ganzen Track**, nicht in einem Fenster um den Anker.
 
-Die Sichtung findet im Review-Player des **Original-Checkouts** statt, und dort
-liegt auch die Wahrheit:
+---
+
+## Zwei Datensätze, nie in einer Kennzahl
+
+Nicht alle Videos und nicht alle Tracks sind gesichtet. Beides wird deshalb
+getrennt geführt, und jeder Ausgabesatz trägt seine Herkunft in
+`selection_source`:
+
+| `selection_source` | Bedingung | Bedeutung |
+|---|---|---|
+| `human_ground_truth` | `confirmed` + `human_role == athlete` | Referenz. Maßgeblich für jede Qualitätsaussage. |
+| `automatic_athlete` | `confirmed` + automatisch `athlete` + **nicht** gesichtet | Exploration. Zusätzliche Beispiele, keine Ground Truth. |
+| *(keiner)* | `human_role` ist `not_athlete` oder `unclear` | Ausgeschlossen. |
+
+`not_athlete` sticht die Heuristik: ein automatisches `athlete`, das ein Mensch
+verworfen hat, fällt aus der BIB-Entwicklung heraus. `unclear` ist weder ein Ja
+noch ein Nein und geht in **keine** Quote ein.
+
+**Nicht bewertet ist keine Aussage.** Ein Track ohne Urteil wird nicht
+ausgeschlossen — er landet in der Exploration. In der Ausgabe steht
+`"human_role": null`, niemals ein ersatzweise angenommenes `not_athlete`.
+
+Die beiden Gruppen werden nie zu einer Zahl addiert. „93 Referenz-Tracks, davon
+88 bib_eligible" und „36 Explorationstracks, davon 3 bib_eligible" sind zwei
+Aussagen; „129 von 124" wäre eine Behauptung über Tracks, die niemand
+angesehen hat.
+
+---
+
+## Migration: M2-Urteile auf M2.1 heben
+
+Ein Teil der Sichtung fand an M2-Debugvideos statt. Diese Läufe sind älter als
+der Lebenszyklus und tragen kein Feld `state`; die Bedingung
+`state == confirmed` lässt sich dort gar nicht prüfen. Die Urteile selbst sind
+trotzdem gültig — sie gelten einer Person, nicht einem Dateiformat.
+
+M2.1 hat am Detektor, an der Duplikatprüfung und am Tracker nichts geändert,
+nur den Lebenszyklus ergänzt. Dieselbe Szene liefert deshalb dieselben
+Erkennungen, Zahl für Zahl — nur die Track-Kennungen können anders vergeben
+sein. Genau dafür speichert M2.2 den Anker.
+
+```bash
+python3 -m racevision.migrate \
+  --ground-truth /home/tori/race-vision/review/track_ground_truth.json \
+  --target-run   debug/m2.1-A-crosslauf-sport.mp4 \
+  --observations $RV/debug/m2.1-A-crosslauf-sport.jsonl \
+  --summaries    $RV/debug/m2.1-A-crosslauf-sport.tracks.jsonl \
+  --from         debug/m2-A-crosslauf-sport.mp4 \
+  --out          debug/m3a-labels/m2.1-A-crosslauf-sport.labels.json
+```
+
+Übertragen wird nur bei **vollständiger Eindeutigkeit**:
+
+1. zum Ankerzeitpunkt gibt es im Ziel-Lauf überhaupt eine Beobachtung,
+2. genau **eine** davon hat innerhalb von **0,15 px** dieselbe Box,
+3. der Ziel-Track ist `confirmed`,
+4. kein zweites Urteil beansprucht denselben Ziel-Track,
+5. ein bereits vorhandenes Urteil widerspricht nicht.
+
+Fällt eine Bedingung aus, wird **nicht** migriert, sondern als `unresolved`
+gemeldet. Keine Nächster-Nachbar-Suche, keine großzügige IoU, keine Vermutung
+über ähnliche Kennungen. Auch eine Dublette — derselbe Track trägt das Urteil
+schon — wird protokolliert statt still übersprungen: eine verschwundene
+Bewertung ist das Letzte, was man in einem Ground-Truth-Werkzeug haben will.
+
+Übertragen wird das **Track-Label**. Aus „M2 Track 17 ist ein Athlet" wird
+„M2.1 Track 22 ist ein Athlet" — für den ganzen Track 22. Der alte
+Bewertungszeitpunkt wird **nicht** zum BIB-Zeitpunkt.
+
+### Provenienz
+
+Nicht so tun, als hätte der Mensch den M2.1-Track erneut gesichtet. Jedes Label
+trägt seine Herkunft:
+
+```json
+{
+  "track_id": 522,
+  "human_role": "athlete",
+  "label_origin": "migrated_from_m2",
+  "source_review_video": "debug/m2-D-crosslauf-dicht.mp4",
+  "source_track_id": 7,
+  "target_run": "debug/m2.1-full-crosslauf-braunsdorf.mp4",
+  "match_method": "source_time+bbox_exact",
+  "match_tolerance_px": 0.15,
+  "review_anchor_t": 919.351,
+  "review_anchor_frame": 9154,
+  "review_anchor_bbox": [512.7, 205.4, 605.1, 447.9]
+}
+```
+
+`review_anchor_*` ist Nachweis der Identität, **kein** BIB-Kandidat.
+
+Geschrieben wird eine eigene Datei im M3a-Arbeitsbaum. Die
+Ground-Truth-Datei wird nur gelesen, und ihr SHA-256 steht vor und nach dem
+Lauf in der Provenienz; ändert sie sich zwischendurch, wird das Ergebnis
+verworfen.
+
+---
+
+## Warum `source_video` in einigen Sitzungen falsch ist
+
+Drei Sitzungen nennen als Quelle ein Debugvideo statt der Aufnahme:
+`debug/m2-B` und `debug/m2-C` nennen `debug/rollski-1200s.mp4`,
+`debug/m2.1-F` nennt `debug/dicht-fps10.mp4` — obwohl F zum Sayda-Video
+gehört.
+
+Ursache ist `Library.guess_source` im Sichtungswerkzeug. Der Vorschlag zählt,
+wie viele Wortbestandteile des Debugvideonamens im Pfad eines Kandidaten
+vorkommen, und hatte zwei Fehler:
+
+1. **Andere Debugvideos wurden nur dann ausgeschlossen, wenn eine
+   `.tracks.jsonl` daneben lag.** Ältere Läufe aus M1 und den ersten
+   M2-Versuchen haben nur die Beobachtungen (`.jsonl`) geschrieben —
+   `debug/rollski-1200s.mp4` und `debug/dicht-fps10.mp4` galten deshalb als
+   mögliche Quelle.
+2. **Bei Gleichstand gewann die Verzeichnisreihenfolge.** „m2-B-rollski-sport"
+   trifft mit dem Wort `rollski` sowohl `debug/rollski-1200s.mp4` als auch die
+   echte Aufnahme — je ein Treffer. Weil `debug` alphabetisch vor `rollski`
+   kommt, gewann das Debugvideo.
+
+Der Vorschlag wird in der Oberfläche in das Quellenfeld übernommen und mit dem
+ersten Urteil gespeichert. So wurde aus einer Vermutung eine Angabe.
+
+Behoben: ein Video gilt als Ausgabe, sobald **irgendeine** gleichnamige
+Trackdatei daneben liegt, und bei Gleichstand wird gar nichts vorgeschlagen —
+ein leeres Feld fällt auf, ein falsches nicht.
+
+**Die vorhandenen Bewertungen sind davon nicht betroffen.** Die Zuordnung läuft
+über Debugvideo, Track-Kennung, Zeitpunkt und Box; alle 104 Urteile wurden
+gegen genau ihren Lauf geprüft und stimmen. M3a bestimmt das Quellvideo
+ausdrücklich über `--video` und meldet eine Abweichung, statt dem vermerkten
+Wert zu folgen. Kein bestehendes Urteil wird umgeschrieben.
+
+---
+
+## Wo die Ground Truth liegt
+
+Gesichtet wird im Review-Player des **Original-Checkouts**:
 
 ```text
 /home/tori/race-vision/review/track_ground_truth.json
 ```
 
-M3a liest diese Datei ausschließlich und schreibt nie hinein. Seine eigenen
-Ergebnisse landen unter `debug/` im M3a-Arbeitsbaum.
+Dort liegt die Wahrheit. M3a liest sie ausschließlich und schreibt seine
+Ergebnisse nur in den eigenen Arbeitsbaum. Eine Datei unter
+`race-vision-m3a/review/` gibt es nicht und wäre nicht aktuell.
 
 ---
 
@@ -280,6 +416,8 @@ noch Tracker noch Rollenmodell laufen dabei.
 Das ist Absicht: M3a bewegt sich auf genau den Tracks, die M2.1 gemeldet hat,
 damit ein Unterschied im Ergebnis auch wirklich M3a zuzuschreiben ist.
 
+Der Produktionspfad, ohne jede Ground Truth:
+
 ```bash
 RV=/home/tori/race-vision      # Original-Checkout: Läufe, Videos, Ground Truth
 
@@ -288,25 +426,29 @@ RV=/home/tori/race-vision      # Original-Checkout: Läufe, Videos, Ground Truth
   --observations $RV/debug/m2.1-F-sayda-dicht.jsonl \
   --summaries    $RV/debug/m2.1-F-sayda-dicht.tracks.jsonl \
   --video        "$RV/youtube/53. Herbstcross-Lauf Sayda 2026 …mp4" \
-  --ground-truth $RV/review/track_ground_truth.json \
-  --out          debug/m3a-groundtruth
+  --out          debug/m3a-candidates
 ```
 
-`--ground-truth-session` benennt das Debugvideo der Sichtungssitzung;
-ohne Angabe wird `debug/<szene>.mp4` genommen. `--human-role` ändert, welche
-Urteile zählen (Standard `athlete`).
-
-Die Größenleiter derselben Athleten, von klein nach groß:
+Mit Evaluationsschicht — dieselbe Auswahl, zusätzlich Referenzgruppe und
+Vergleich:
 
 ```bash
 .venv/bin/python -m racevision.m3a … \
-  --ground-truth $RV/review/track_ground_truth.json \
-  --out debug/m3a-gt-leiter \
-  --min-height-ratio 0.04 --min-height-px 30 --ladder
+  --labels debug/m3a-labels/m2.1-F-sayda-dicht.labels.json
 ```
 
-Ohne `--ground-truth` entscheidet die automatische Rolle (`--roles`). Das
-taugt zum Erkunden, **nicht** als Entwicklungsbasis.
+`--ground-truth` liest stattdessen eine Sitzung direkt aus der M2.2-Datei
+(ohne migrierte Label). `--only reference` bzw. `--only exploration`
+verarbeitet nur eine der beiden Gruppen.
+
+Die Größenleiter der bestätigten Athleten, von klein nach groß:
+
+```bash
+.venv/bin/python -m racevision.m3a … \
+  --labels debug/m3a-labels/<szene>.labels.json --only reference \
+  --out debug/m3a-leiter \
+  --min-height-ratio 0.04 --min-height-px 30 --ladder
+```
 
 ### Zwei Durchgänge
 
@@ -328,6 +470,8 @@ am Ende der ganze Lauf im Speicher.
 ## Ausgabe
 
 ```text
+debug/m3a-labels/
+└── <lauf>.labels.json               menschliche Label mit Provenienz
 debug/m3a-candidates/
 ├── index.html                       Startseite über alle Szenen
 └── <szene>/
@@ -345,7 +489,10 @@ Je Track stehen in `tracks.jsonl` unter anderem:
   "track_id": 47,
   "state": "confirmed",
   "role": "athlete",
-  "human_role": null,
+  "human_role": "athlete",
+  "human_reviewed": true,
+  "production_selected": true,
+  "selection_source": "human_ground_truth",
   "first_seen": 127.548,
   "duration": 10.822,
   "number_of_detections": 100,
@@ -391,6 +538,22 @@ Die Debugdaten gehören **nicht ins Repository**; `debug/` ist in `.gitignore`.
 
 ---
 
+## Drei Aussagen, die nicht dasselbe sind
+
+```text
+Athlet                 der Mensch (oder die Heuristik) sagt: nimmt am Wettkampf teil
+BIB-eligible           die Person ist gross genug, dass ein Leseversuch Sinn ergibt
+BIB sichtbar           auf dem Ausschnitt ist tatsaechlich eine Nummer zu sehen
+```
+
+Die dritte Aussage macht M3a **noch nicht**. Sie gehört zur BIB-Lokalisierung.
+
+Ein bestätigter Athlet in bester Größe kann trotzdem keine sichtbare Nummer
+zeigen: die Nummer sitzt auf der anderen Körperseite, ist gefaltet, verdeckt,
+verdreht — oder er trägt gar keine. Das ist ein **gültiger Fall** und kein
+Fehler der Personenerkennung. Im vorliegenden Crosslauf-Material kommt beides
+vor: Brustnummern, Hüftnummern und Läufer ganz ohne Nummer.
+
 ## Was hier ausdrücklich nicht steht
 
 * keine erkannte Startnummer,
@@ -399,3 +562,15 @@ Die Debugdaten gehören **nicht ins Repository**; `debug/` ist in `.gitignore`.
 
 Es gibt in der Ausgabe kein Feld, das so etwas behaupten könnte — die Tests
 prüfen das ausdrücklich nach.
+
+## Bekannte Grenzen
+
+* **Die Referenz ist nach oben verzerrt.** Im Debugvideo erkennt man einen
+  Athleten als solchen, wenn er groß ist. Von 85 bestätigten Athleten der
+  sechs Szenen erreichen 75 mehr als die halbe Bildhöhe. Für die untere Grenze
+  der Lesbarkeit trägt die Referenz deshalb wenig bei — die Größenleiter hilft,
+  weil sie *dieselben* Athleten in ihren frühen, kleinen Momenten zeigt.
+* **Alles Material ist 720p.** Das Verhältnis `person_height_ratio` steht schon
+  in den Daten, lässt sich aber erst an anderem Material prüfen.
+* **Die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind Startwerte
+  und Argumente der Kommandozeile, keine Konstanten.

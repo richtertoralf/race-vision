@@ -66,6 +66,11 @@ SIZE_BINS: tuple[tuple[float, float, str], ...] = (
 
 BIN_NAMES: tuple[str, ...] = tuple(name for _, _, name in SIZE_BINS)
 
+# Woher ein Track in der Auswertung kommt. Die beiden Gruppen werden nie in
+# einer Kennzahl vermischt: nur die erste ist menschlich bestaetigt.
+REFERENCE = "human_ground_truth"
+EXPLORATION = "automatic_athlete"
+
 
 def size_bin(ratio: float) -> str:
     """Ordnet ein Hoehenverhaeltnis einem Analysebin zu."""
@@ -137,24 +142,40 @@ class BibConfig:
 
     # -- Welche Tracks ueberhaupt betrachtet werden ---------------------------
     #
-    # Zwei Wege, und sie schliessen einander aus.
+    # ``roles`` und ``confirmed_only`` sind der **Produktionspfad**:
     #
-    # ``roles`` ist die **automatische** Rolleneinschaetzung aus M2. Sie war
-    # der erste Weg und taugt zum Erkunden, aber nicht als Entwicklungsbasis:
-    # ein Fehler der Rollenheuristik wuerde als BIB-Fehler erscheinen.
+    #     confirmed track -> automatische Athlete-Einstufung -> BIB-Eignung
     #
-    # ``require_human_role`` ist die **menschliche** Ground Truth aus M2.2.
-    # Damit werden Fehler der Rollenklassifikation von der BIB-Entwicklung
-    # getrennt. Ist sie gesetzt, spielt die automatische Rolle fuer die
-    # Auswahl keine Rolle mehr -- sie wird nur noch mitgeschrieben.
+    # Mehr braucht ein Lauf nicht. Im Livebetrieb gibt es keinen Menschen, der
+    # Tracks bestaetigt, also darf hier nichts von einem menschlichen Urteil
+    # abhaengen. Ohne Ground-Truth-Datei laeuft genau dieser Pfad.
     #
-    # Beides ist nicht dasselbe wie ``confirmed_only``: der Lebenszyklus ist
-    # eine technische Aussage ueber die Spur, die menschliche Rolle eine
-    # fachliche ueber die Person. Fuer M3a wird beides verlangt.
+    # ``roles`` leer heisst **alle Rollen**, nicht keine. Wer den
+    # Produktionspfad ganz abschalten will -- etwa um nur die Referenzgruppe
+    # anzusehen -- setzt ``production = False``. Die beiden ueber dasselbe
+    # Feld auszudruecken hat schon einmal eine Groessenleiter mit 346 statt
+    # 85 Tracks erzeugt.
+    production: bool = True
     roles: tuple[str, ...] = (ATHLETE,)
-    require_human_role: tuple[str, ...] = ()
     confirmed_only: bool = True
     min_usable_frames: int = 1
+
+    # -- Evaluationsschicht ---------------------------------------------------
+    #
+    # Liegen menschliche Label vor, kommen sie **daneben**, nicht dazwischen:
+    #
+    # * ``reference_roles`` -- wen der Mensch bestaetigt hat. Solche Tracks
+    #   kommen in die Referenzgruppe, auch wenn die Heuristik sie verfehlt
+    #   haette. Das ist Evaluationsmaterial, kein Produktionsverhalten.
+    # * ``exclude_human_roles`` -- wen der Mensch verworfen hat. ``unclear``
+    #   ist dabei weder ein Ja noch ein Nein und darf in keine Quote eingehen.
+    #
+    # ``evaluation`` schaltet die Schicht ein. Ist sie aus, sind alle
+    # Track-Profile menschlich unbewertet, und der Verlauf ist derselbe wie
+    # ohne Datei.
+    evaluation: bool = False
+    reference_roles: tuple[str, ...] = ("athlete",)
+    exclude_human_roles: tuple[str, ...] = ("not_athlete", "unclear")
 
 
 @dataclass(frozen=True)
@@ -373,6 +394,12 @@ class TrackProfile:
     role: str
     role_score: float
     human_role: str | None
+    # Haette der Produktionspfad diesen Track ausgewaehlt? Bestimmt sich
+    # ausschliesslich aus Lebenszyklus und automatischer Rolle -- ohne jedes
+    # menschliche Urteil. Genau daran laesst sich spaeter messen, was die
+    # Heuristik verfehlt.
+    production_selected: bool
+    selection_source: str | None
     first_seen: float
     last_seen: float
     duration: float
@@ -411,6 +438,9 @@ class TrackProfile:
             "role": self.role,
             "role_score": round(self.role_score, 3),
             "human_role": self.human_role,
+            "human_reviewed": self.human_role is not None,
+            "production_selected": self.production_selected,
+            "selection_source": self.selection_source,
             "first_seen": round(self.first_seen, 3),
             "last_seen": round(self.last_seen, 3),
             "duration": round(self.duration, 3),
@@ -473,11 +503,15 @@ def profile_track(
         role=str(summary.get("role", "unknown")),
         role_score=float(summary.get("role_score", 0.0)),
         human_role=human_role,
+        production_selected=False,   # gleich unten gesetzt
+        selection_source=None,
         first_seen=times[0] if times else 0.0,
         last_seen=times[-1] if times else 0.0,
         duration=(times[-1] - times[0]) if times else 0.0,
         detections=len(observations),
     )
+    profile.production_selected = production_selects(profile, cfg)
+    profile.selection_source = selection_source(profile, cfg)
     if not observations:
         profile.reason = "keine Beobachtungen"
         return profile
@@ -527,23 +561,54 @@ def profile_track(
     return profile
 
 
+def production_selects(profile: TrackProfile, config: BibConfig | None = None) -> bool:
+    """Waehlt der **Produktionspfad** diesen Track aus?
+
+    Lebenszyklus und automatische Rolle, sonst nichts. Kein Blick auf ein
+    menschliches Urteil -- im Livebetrieb gibt es keines.
+    """
+    cfg = config or BibConfig()
+    if not cfg.production:
+        return False
+    if cfg.confirmed_only and profile.state != "confirmed":
+        return False
+    return not cfg.roles or profile.role in cfg.roles
+
+
+def selection_source(
+    profile: TrackProfile, config: BibConfig | None = None
+) -> str | None:
+    """In welcher Gruppe dieser Track ausgewertet wird -- oder in keiner.
+
+    Die beiden Gruppen werden nie vermischt: ``human_ground_truth`` ist
+    menschlich bestaetigt, ``automatic_athlete`` nur automatisch erkannt und
+    ungesichtet. Eine gemeinsame Quote ueber beide waere eine Behauptung ueber
+    Tracks, die niemand angesehen hat.
+    """
+    cfg = config or BibConfig()
+    if cfg.evaluation:
+        if profile.human_role in cfg.exclude_human_roles:
+            # Der Mensch hat widersprochen. Das sticht die Heuristik, auch
+            # wenn sie 'athlete' gesagt hat.
+            return None
+        if profile.human_role in cfg.reference_roles:
+            return REFERENCE
+    if profile.production_selected:
+        return EXPLORATION if profile.human_role is None else REFERENCE
+    return None
+
+
 def _track_verdict(profile: TrackProfile, cfg: BibConfig) -> tuple[bool, str]:
     """Die Entscheidung ``bib_eligible`` -- und warum.
 
     Die Reihenfolge ist die der Aussagekraft: erst wer der Track ist, dann wie
     gross er wurde. So sagt der Grund etwas, statt nur "nein".
     """
-    if cfg.require_human_role:
-        # Die menschliche Ground Truth steht vorn, weil sie die Auswahl
-        # bestimmt. Ein nicht gesichteter Track faellt heraus -- nicht weil er
-        # kein Sportler waere, sondern weil niemand hingesehen hat.
-        if profile.human_role is None:
-            return False, "nicht menschlich bewertet"
-        if profile.human_role not in cfg.require_human_role:
-            return False, f"menschlich '{profile.human_role}'"
+    if cfg.evaluation and profile.human_role in cfg.exclude_human_roles:
+        return False, f"menschlich '{profile.human_role}'"
     if cfg.confirmed_only and profile.state != "confirmed":
         return False, "Track nicht bestaetigt"
-    if not cfg.require_human_role and cfg.roles and profile.role not in cfg.roles:
+    if profile.selection_source is None:
         return False, f"Rolle '{profile.role}' nicht betrachtet"
     if profile.usable_frames < cfg.min_usable_frames:
         worst = max(profile.reject_reasons.items(), key=lambda kv: kv[1], default=("", 0))

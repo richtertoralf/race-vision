@@ -267,5 +267,57 @@ class ServerTestCase(unittest.TestCase):
                 self.assertEqual(response.status, 200)
 
 
+
+class TestQuellenvorschlag(unittest.TestCase):
+    """Ein falscher Vorschlag ist schlimmer als gar keiner.
+
+    Der Vorschlag wandert in der Oberflaeche in das Quellenfeld und wird mit
+    dem ersten Urteil gespeichert. Was hier danebengeht, steht danach als
+    Tatsache in der Ground Truth -- genau so sind dort
+    ``debug/rollski-1200s.mp4`` und ``debug/dicht-fps10.mp4`` gelandet.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "debug").mkdir()
+        (self.root / "rollski" / "finish-live").mkdir(parents=True)
+        self.addCleanup(self.tmp.cleanup)
+
+    def _video(self, rel, *siblings):
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"")
+        for suffix in siblings:
+            Path(str(path.with_suffix("")) + suffix).write_text("")
+        return rel
+
+    def _library(self):
+        return server.Library(self.root)
+
+    def test_aeltere_debugvideos_ohne_tracks_datei_gelten_trotzdem_als_ausgabe(self):
+        """Der eigentliche Fehler: M1-Laeufe haben nur '.jsonl' geschrieben."""
+        self._video("debug/rollski-1200s.mp4", ".jsonl")
+        echt = self._video("rollski/finish-live/2026-09-13_08-38-04.mp4")
+        lauf = self._video("debug/m2-B-rollski-sport.mp4", ".tracks.jsonl", ".jsonl")
+        self.assertEqual(self._library().guess_source(lauf), echt)
+
+    def test_bei_gleichstand_wird_nicht_geraten(self):
+        self._video("rollski/finish-live/a-rollski.mp4")
+        self._video("rollski/finish-live/b-rollski.mp4")
+        lauf = self._video("debug/m2-B-rollski-sport.mp4", ".tracks.jsonl")
+        self.assertEqual(self._library().guess_source(lauf), "")
+
+    def test_ohne_treffer_kein_vorschlag(self):
+        self._video("rollski/finish-live/irgendwas.mp4")
+        lauf = self._video("debug/m2-B-sayda-dicht.mp4", ".tracks.jsonl")
+        self.assertEqual(self._library().guess_source(lauf), "")
+
+    def test_eindeutiger_treffer_wird_weiterhin_vorgeschlagen(self):
+        echt = self._video("rollski/finish-live/2026-09-13_08-38-04.mp4")
+        self._video("crosslauf/finish-live/2026-09-19_09-31-03.mp4")
+        lauf = self._video("debug/m2-B-rollski-sport.mp4", ".tracks.jsonl")
+        self.assertEqual(self._library().guess_source(lauf), echt)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

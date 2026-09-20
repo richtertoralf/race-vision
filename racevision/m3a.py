@@ -46,6 +46,8 @@ import numpy as np
 
 from .bib import (
     BIN_NAMES,
+    EXPLORATION,
+    REFERENCE,
     BibConfig,
     FrameCandidate,
     TrackProfile,
@@ -54,6 +56,7 @@ from .bib import (
     select_candidates,
     size_bin,
 )
+from . import groundtruth
 from .roles import ALL_ROLES
 from .video import FrameReader, VideoError, probe_video
 from .visual import sharpness
@@ -101,84 +104,54 @@ def load_observations(path: str) -> dict[int, list[dict]]:
     return dict(by_track)
 
 
-# -- Menschliche Ground Truth (M2.2) ------------------------------------------
+# -- Menschliche Label (Evaluationsschicht) -----------------------------------
+#
+# Optional. Ohne Labeldatei laeuft der Produktionspfad unveraendert: bestaetigt
+# plus automatische Rolle. Die Label kommen daneben, nicht dazwischen.
 
 
-class GroundTruthError(RuntimeError):
-    pass
+def resolve_labels(args) -> tuple[dict[int, str], dict]:
+    """Holt die menschlichen Urteile, falls welche angegeben wurden.
 
-
-def load_ground_truth(path: str, session_key: str) -> tuple[dict[int, dict], dict]:
-    """Liest die menschlichen Urteile **einer** Sichtungssitzung.
-
-    Die Datei wird ausschliesslich gelesen. Sie entsteht im Sichtungswerkzeug
-    des Original-Checkouts und ist dort die Quelle der Wahrheit; M3a schreibt
-    nie hinein.
-
-    ``session_key`` ist das Debugvideo, an dem gesichtet wurde -- etwa
-    ``debug/m2.1-F-sayda-dicht.mp4``. Die Track-Kennungen gelten **nur**
-    innerhalb genau dieses Laufs. Eine Kennung aus einer anderen Sitzung auf
-    diesen Lauf zu uebertragen waere geraten, und geraten wird hier nicht.
+    Zwei Wege: eine fertige Labeldatei aus ``racevision.migrate`` (enthaelt
+    auch migrierte Label mit Provenienz) oder direkt eine Sitzung aus der
+    M2.2-Datei. Beide werden nur gelesen.
     """
-    with open(path, encoding="utf-8") as handle:
-        data = json.load(handle)
-    sessions = data.get("sessions", {})
-    session = sessions.get(session_key)
-    if session is None:
-        known = "\n  ".join(sorted(sessions)) or "(keine)"
-        raise GroundTruthError(
-            f"'{session_key}' steht nicht in {path}.\nGesichtet wurde:\n  {known}"
-        )
-    entries = {int(key): value for key, value in session.get("tracks", {}).items()}
-    return entries, session
+    if args.labels:
+        labels, payload = groundtruth.read_labels(args.labels)
+        meta = {
+            "labels_file": os.path.abspath(args.labels),
+            "target_run": payload.get("target_run"),
+            "provenance": payload.get("provenance", {}),
+            "counts": payload.get("counts", {}),
+            "unresolved": len(payload.get("unresolved", [])),
+            "origins": _origin_counts(labels),
+        }
+        return {k: v.human_role for k, v in labels.items()}, meta
+
+    if not args.ground_truth:
+        return {}, {}
+
+    session_key = args.ground_truth_session or f"debug/{args.scene}.mp4"
+    labels, session = groundtruth.load_session(args.ground_truth, session_key)
+    meta = {
+        "ground_truth_file": os.path.abspath(args.ground_truth),
+        "ground_truth_sha256": groundtruth.file_digest(args.ground_truth),
+        "session": session_key,
+        "coverage": session.get("coverage"),
+        "source_video_recorded": session.get("source_video"),
+        "counts": groundtruth.counts(labels),
+        "origins": _origin_counts(labels),
+        "verify_against": os.path.abspath(args.observations),
+    }
+    return {k: v.human_role for k, v in labels.items()}, meta
 
 
-def verify_ground_truth(
-    entries: dict[int, dict], observations: dict[int, list[dict]]
-) -> list[str]:
-    """Prueft, ob die Urteile wirklich zu **dieser** Lauf-Ausgabe gehoeren.
-
-    M2.2 speichert zu jedem Urteil nicht nur die Track-Kennung, sondern auch
-    Zeitpunkt, Bildnummer und Box -- ausdruecklich deshalb, weil Kennungen
-    zwischen Laeufen nicht stabil sind. Genau das wird hier ausgenutzt: passt
-    die gespeicherte Box zur Box desselben Tracks zum selben Zeitpunkt, ist es
-    derselbe Lauf. Passt sie nicht, wird nicht zurechtgebogen, sondern
-    abgebrochen.
-    """
-    problems: list[str] = []
-    for track_id, entry in sorted(entries.items()):
-        stamp = round(float(entry["t"]), 3)
-        rows = observations.get(track_id, [])
-        match = next((r for r in rows if round(r["timestamp"], 3) == stamp), None)
-        if match is None:
-            problems.append(
-                f"Track {track_id}: zur bewerteten Zeit {stamp:.3f} s gibt es in "
-                f"dieser Ausgabe keine Beobachtung"
-            )
-            continue
-        recorded = entry.get("bbox")
-        if recorded and any(
-            abs(float(a) - float(b)) > 0.15 for a, b in zip(match["bbox"], recorded)
-        ):
-            problems.append(
-                f"Track {track_id} bei {stamp:.3f} s: Box {match['bbox']} "
-                f"weicht von der bewerteten Box {recorded} ab"
-            )
-        frame = entry.get("frame")
-        if frame is not None and int(frame) != int(match["frame"]):
-            problems.append(
-                f"Track {track_id} bei {stamp:.3f} s: Bild {match['frame']} "
-                f"statt bewertetem Bild {frame}"
-            )
-    return problems
-
-
-def _count_roles(entries: dict[int, dict]) -> dict[str, int]:
-    counts: dict[str, int] = {}
-    for entry in entries.values():
-        role = str(entry.get("human_role"))
-        counts[role] = counts.get(role, 0) + 1
-    return counts
+def _origin_counts(labels: dict[int, groundtruth.Label]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for label in labels.values():
+        out[label.origin] = out.get(label.origin, 0) + 1
+    return out
 
 
 # -- Durchgang 1: Profile ohne Video ------------------------------------------
@@ -379,22 +352,14 @@ nav a { margin-right: 14px; }
 def _considered(profiles: list[TrackProfile], config: BibConfig) -> list[TrackProfile]:
     """Die Tracks, ueber die diese Auswertung ueberhaupt spricht.
 
-    Mit menschlicher Ground Truth sind das die gesichteten Tracks mit dem
-    verlangten Urteil; ohne sie die der automatischen Rolle. In beiden Faellen
-    zusaetzlich bestaetigt -- Lebenszyklus und Rolle sind zwei verschiedene
-    Aussagen, und M3a verlangt beide.
+    Das ist die Vereinigung beider Gruppen -- sie werden getrennt
+    ausgewiesen, aber gemeinsam verarbeitet.
     """
-    if config.require_human_role:
-        return [
-            p for p in profiles
-            if p.human_role in config.require_human_role
-            and (not config.confirmed_only or p.state == "confirmed")
-        ]
-    return [
-        p for p in profiles
-        if (not config.confirmed_only or p.state == "confirmed")
-        and (not config.roles or p.role in config.roles)
-    ]
+    return [p for p in profiles if p.selection_source is not None]
+
+
+def _group(profiles: list[TrackProfile], source: str) -> list[TrackProfile]:
+    return [p for p in profiles if p.selection_source == source]
 
 
 def _ladder_entry(profile: TrackProfile) -> FrameCandidate | None:
@@ -445,16 +410,26 @@ def write_index(
         (
             "Auswahl",
             (
-                "menschliche Ground Truth: "
-                + esc(", ".join(config.require_human_role))
-                + f" ({truth['session']})"
-                if truth else
-                "automatische Rolle: " + esc(", ".join(config.roles) or "alle")
+                "Produktionspfad: bestaetigt + automatisch "
+                + esc(", ".join(config.roles) or "alle")
+                + (
+                    " &middot; Evaluationsschicht: menschlich "
+                    + esc(", ".join(config.reference_roles))
+                    if truth else ""
+                )
             ),
         ),
         ("Tracks in der Szene", meta["tracks_total"]),
-        ("davon betrachtet", len(considered)),
-        ("davon bib_eligible", len(eligible)),
+        (
+            "Referenz (menschlich best&auml;tigt)",
+            f"{len(_group(considered, REFERENCE))} Tracks, "
+            f"{sum(1 for p in eligible if p.selection_source == REFERENCE)} bib_eligible",
+        ),
+        (
+            "Exploration (automatisch)",
+            f"{len(_group(considered, EXPLORATION))} Tracks, "
+            f"{sum(1 for p in eligible if p.selection_source == EXPLORATION)} bib_eligible",
+        ),
         ("Schwelle person_height_ratio", f"{config.min_height_ratio:.0%}"),
         ("Schwelle person_height_px", f"{config.min_height_px:.0f} px"),
         ("Kandidaten je Track", config.candidates_per_track),
@@ -511,8 +486,13 @@ def write_index(
         + "</p>"
     )
     for profile in sorted(eligible, key=lambda p: -p.max_height_ratio):
+        badge = (
+            "menschlich best&auml;tigt"
+            if profile.selection_source == REFERENCE else "automatisch, ungesichtet"
+        )
         a(
-            f"<h3>Track {profile.track_id} &middot; {esc(profile.role)} "
+            f"<h3>Track {profile.track_id} &middot; <b>{badge}</b> &middot; "
+            f"automatisch {esc(profile.role)} "
             f"{profile.role_score:.2f} &middot; {profile.first_seen:.1f}&ndash;"
             f"{profile.last_seen:.1f}&nbsp;s ({profile.duration:.1f}&nbsp;s) "
             f"&middot; max {profile.max_height_px:.0f}&nbsp;px "
@@ -645,56 +625,113 @@ def report(
 
     truth = meta.get("ground_truth")
     if truth:
-        judged = [p for p in profiles if p.human_role is not None]
-        wanted = [p for p in judged if p.human_role in config.require_human_role]
         print()
-        print("Menschliche Ground Truth (M2.2, nur gelesen)")
-        print(f"  Datei                     {truth['file']}")
-        print(f"  Sichtungssitzung          {truth['session']}")
-        print(f"  Sichtung                  "
-              f"{truth['coverage'] or 'teilweise / nicht vermerkt'}")
-        print(f"  bewertete Tracks          {truth['reviewed']}")
-        for role, count in sorted(truth["counts"].items(), key=lambda kv: -kv[1]):
-            print(f"    {role:24s}{count:4d}")
-        if truth["missing_athletes"]:
-            print(f"  vom Menschen vermisste Athleten ohne Track: "
-                  f"{truth['missing_athletes']}")
-        print(f"  Zuordnung geprueft        ueber Zeitpunkt, Bild und Box")
-        print(f"  verwendet werden          "
-              f"{', '.join(config.require_human_role)} und state == confirmed")
-        not_confirmed = [p for p in wanted if p.state != "confirmed"]
-        if not_confirmed:
-            print(f"  davon nicht bestaetigt    {len(not_confirmed)} "
-                  f"(Tracks {', '.join(str(p.track_id) for p in not_confirmed)})")
-        # Was die automatische Rolle aus diesen Tracks gemacht haette --
-        # der eigentliche Grund, warum jetzt der Mensch entscheidet.
-        by_auto: dict[str, int] = {}
-        for profile in considered:
-            by_auto[profile.role] = by_auto.get(profile.role, 0) + 1
-        print("  automatische Rolle dieser Tracks:")
-        for role, count in sorted(by_auto.items(), key=lambda kv: -kv[1]):
-            marker = "" if role == "athlete" else "   <- von der Heuristik verfehlt"
-            print(f"    {role:24s}{count:4d}{marker}")
+        print("Evaluationsschicht: menschliche Label (M2.2, nur gelesen)")
+        for key, label in (
+            ("labels_file", "Labeldatei"),
+            ("ground_truth_file", "Ground Truth"),
+            ("ground_truth_sha256", "  sha256"),
+            ("session", "Sichtungssitzung"),
+            ("coverage", "Sichtung"),
+        ):
+            if truth.get(key):
+                print(f"  {label:25s} {truth[key]}")
+        provenance = truth.get("provenance") or {}
+        if provenance:
+            print(f"  {'Ground Truth':25s} {provenance.get('ground_truth_file')}")
+            print(f"  {'  sha256':25s} {provenance.get('ground_truth_sha256')}")
+            if provenance.get("direct_session"):
+                print(f"  {'direkt gesichtet an':25s} "
+                      f"{provenance['direct_session']} "
+                      f"({provenance.get('direct_coverage') or 'teilweise'})")
+            for entry in provenance.get("migrated_from", []):
+                print(f"  {'migriert aus':25s} {entry['source_review_video']}: "
+                      f"{entry['migrated']} von {entry['labels_in_source']} "
+                      f"(offen {entry['unresolved']})")
+        for role, count in sorted(truth.get("counts", {}).items()):
+            if "/" not in role:
+                print(f"    {role:23s} {count:4d}")
+        origins = truth.get("origins") or {}
+        if origins:
+            print("  Herkunft der Label:       "
+                  + ", ".join(f"{k} {v}" for k, v in sorted(origins.items())))
+        if truth.get("source_video_mismatch"):
+            print(f"  vermerkte Quelle falsch:  {truth['source_video_mismatch']} "
+                  f"(Vorschlag des Sichtungswerkzeugs, siehe Dokumentation)")
+        print("  Der Bewertungszeitpunkt ist Identitaetsanker, kein BIB-Zeitpunkt;")
+        print("  die Kandidatenauswahl sieht ihn nicht.")
 
-    if config.require_human_role:
+    reference = _group(profiles, REFERENCE)
+    exploration = _group(profiles, EXPLORATION)
+    excluded = [
+        p for p in profiles
+        if config.evaluation and p.human_role in config.exclude_human_roles
+    ]
+
+    print()
+    print("Zwei Datensaetze, nie in einer Kennzahl vermischt")
+    print(f"  {'Referenz (menschlich bestaetigt)':44s}{len(reference):5d} Tracks, "
+          f"{sum(1 for p in reference if p.bib_eligible):4d} bib_eligible")
+    print(f"  {'Exploration (automatisch, ungesichtet)':44s}{len(exploration):5d} Tracks, "
+          f"{sum(1 for p in exploration if p.bib_eligible):4d} bib_eligible")
+    if excluded:
+        print(f"  {'vom Menschen verworfen, nicht verwendet':44s}{len(excluded):5d} Tracks")
+        by_role: dict[str, int] = {}
+        for profile in excluded:
+            key = f"{profile.human_role}, automatisch '{profile.role}'"
+            by_role[key] = by_role.get(key, 0) + 1
+        for key, count in sorted(by_role.items(), key=lambda kv: -kv[1]):
+            print(f"      {key:40s}{count:4d}")
+
+    if config.evaluation and reference:
+        # Die eigentliche Frage an die Rollenheuristik: was haette der
+        # Produktionspfad von den bestaetigten Athleten ueberhaupt gesehen?
+        missed = [p for p in reference if not p.production_selected]
+        hit = [p for p in reference if p.production_selected]
         print()
-        print("Groessenverteilung der menschlich bestaetigten Athleten")
-        header = "  " + "".join(name.rjust(8) for name in BIN_NAMES)
-        print(header + "   Tracks")
+        print("Was die automatische Rollenlogik von der Referenz getroffen haette")
+        print(f"  ausgewaehlt               {len(hit)} von {len(reference)} "
+              f"({len(hit) / len(reference) * 100:.0f} %)")
+        print(f"  verfehlt                  {len(missed)}")
+        for profile in sorted(missed, key=lambda p: -p.max_height_ratio):
+            print(f"    Track {profile.track_id:<5d} automatisch '{profile.role}', "
+                  f"{profile.duration:5.1f} s, max {profile.max_height_px:5.0f} px "
+                  f"({profile.max_height_ratio:.0%})")
+        wrong = [p for p in excluded if p.production_selected]
+        if wrong:
+            print(f"  vom Produktionspfad gewaehlt, vom Menschen verworfen: "
+                  f"{len(wrong)}")
+            for profile in wrong:
+                print(f"    Track {profile.track_id:<5d} menschlich "
+                      f"'{profile.human_role}', automatisch '{profile.role}'")
+
+    for title, group in (
+        ("Referenz -- menschlich bestaetigte Athleten", reference),
+        ("Exploration -- automatisch erkannt, ungesichtet", exploration),
+    ):
+        if not group:
+            continue
+        print()
+        print(f"Groessenverteilung: {title}")
+        print("  " + "".join(name.rjust(8) for name in BIN_NAMES) + "   Tracks")
         counts = [
-            sum(1 for p in considered if size_bin(p.max_height_ratio) == n)
+            sum(1 for p in group if size_bin(p.max_height_ratio) == n)
             for n in BIN_NAMES
         ]
-        print("  " + "".join(f"{c:8d}" for c in counts) + f"{len(considered):9d}")
-        print()
-        print("  Track  Dauer   Beob.   max px   max %   Bin      usable  Fenster  auto")
-        for profile in sorted(considered, key=lambda p: -p.max_height_ratio):
-            print(
-                f"  {profile.track_id:5d} {profile.duration:6.1f}s {profile.detections:6d} "
-                f"{profile.max_height_px:8.1f} {profile.max_height_ratio:6.1%}   "
-                f"{size_bin(profile.max_height_ratio):8s} {profile.usable_frames:5d} "
-                f"{profile.usable_span:7.2f}s  {profile.role}"
-            )
+        print("  " + "".join(f"{c:8d}" for c in counts) + f"{len(group):9d}")
+        if group is reference or len(group) <= 40:
+            print()
+            print("  Track  Dauer   Beob.   max px   max %   Bin      usable  "
+                  "Fenster  Kand.  automatisch")
+            for profile in sorted(group, key=lambda p: -p.max_height_ratio):
+                print(
+                    f"  {profile.track_id:5d} {profile.duration:6.1f}s "
+                    f"{profile.detections:6d} {profile.max_height_px:8.1f} "
+                    f"{profile.max_height_ratio:6.1%}   "
+                    f"{size_bin(profile.max_height_ratio):8s} "
+                    f"{profile.usable_frames:5d} {profile.usable_span:7.2f}s "
+                    f"{len(profile.candidates):5d}  {profile.role}"
+                )
 
     print()
     print("Groessenverteilung aller bestaetigten Tracks nach *automatischer* Rolle")
@@ -713,12 +750,14 @@ def report(
 
     print()
     print("BIB-Eignung")
-    if config.require_human_role:
-        print(f"  Auswahl ueber             menschliche Ground Truth "
-              f"({', '.join(config.require_human_role)})")
-    else:
-        print(f"  Auswahl ueber             automatische Rolle "
-              f"({', '.join(config.roles) or 'alle'})")
+    print(f"  Produktionspfad           " + (
+        f"bestaetigt + automatische Rolle ({', '.join(config.roles) or 'alle'})"
+        if config.production else "abgeschaltet (--only reference)"
+    ))
+    if config.evaluation:
+        print(f"  Evaluationsschicht        Referenz ueber menschlich "
+              f"'{', '.join(config.reference_roles) or '-'}', "
+              f"verworfen '{', '.join(config.exclude_human_roles)}'")
     print(f"  bestaetigte Tracks        {len(confirmed)}")
     print(f"  davon betrachtet          {len(considered)}")
     print(f"  davon bib_eligible        {len(eligible)} "
@@ -747,7 +786,7 @@ def report(
     # Was die Rollenschranke kostet: bestaetigte Tracks, die gross genug
     # werden, aber nicht 'athlete' heissen. Das gehoert in den Bericht und
     # nicht in eine Fussnote -- es ist die wichtigste offene Frage.
-    if config.roles and not config.require_human_role:
+    if config.roles and not config.evaluation:
         missed = [
             p for p in confirmed
             if p.role not in config.roles
@@ -822,21 +861,30 @@ def build_parser() -> argparse.ArgumentParser:
              "'alle' hebt die Schranke auf. Wirkungslos, sobald "
              "--ground-truth gesetzt ist",
     )
-    gate.add_argument(
+    evaluation = parser.add_argument_group(
+        "Evaluationsschicht (optional, aendert den Produktionspfad nicht)"
+    )
+    evaluation.add_argument(
+        "--labels", default=None,
+        help="Labeldatei aus 'python3 -m racevision.migrate' -- enthaelt "
+             "direkte und migrierte menschliche Urteile mit Provenienz",
+    )
+    evaluation.add_argument(
         "--ground-truth", default=None,
-        help="menschliche Ground Truth aus M2.2 (JSON). Ist sie gesetzt, "
-             "entscheidet allein das menschliche Urteil, welche Tracks "
-             "betrachtet werden -- die automatische Rolle wird nur noch "
-             "mitgeschrieben. Die Datei wird ausschliesslich gelesen.",
+        help="stattdessen eine Sitzung direkt aus der M2.2-Datei lesen "
+             "(nur lesend, keine migrierten Label)",
     )
-    gate.add_argument(
+    evaluation.add_argument(
         "--ground-truth-session", default=None,
-        help="Debugvideo der Sichtungssitzung "
-             "(Standard: 'debug/<szene>.mp4')",
+        help="Debugvideo der Sichtungssitzung (Standard: 'debug/<szene>.mp4')",
     )
-    gate.add_argument(
-        "--human-role", default="athlete",
-        help="welche menschlichen Urteile zaehlen, mit Komma getrennt",
+    evaluation.add_argument(
+        "--reference-role", default="athlete",
+        help="welche menschlichen Urteile die Referenzgruppe bilden",
+    )
+    evaluation.add_argument(
+        "--only", choices=("reference", "exploration"), default=None,
+        help="nur eine der beiden Gruppen verarbeiten",
     )
     gate.add_argument(
         "--include-provisional", action="store_true",
@@ -873,13 +921,17 @@ def config_from_args(args: argparse.Namespace) -> BibConfig:
     roles = tuple(
         r.strip() for r in args.roles.split(",") if r.strip() and r.strip() != "alle"
     )
-    human = ()
-    if args.ground_truth:
-        human = tuple(r.strip() for r in args.human_role.split(",") if r.strip())
-        # Die automatische Rolle darf dann nichts mehr aussortieren. Genau
-        # das ist der Zweck: Fehler der Rollenheuristik sollen nicht als
-        # BIB-Fehler wiederauftauchen.
-        roles = ()
+    evaluation = bool(args.labels or args.ground_truth)
+    reference = tuple(
+        r.strip() for r in args.reference_role.split(",") if r.strip()
+    )
+    production = True
+    if args.only == "reference":
+        # Nur die menschlich bestaetigten Tracks: den Produktionspfad ganz
+        # abschalten, nicht seine Rollenschranke oeffnen.
+        production = False
+    elif args.only == "exploration":
+        reference = ()
     return BibConfig(
         min_height_ratio=args.min_height_ratio,
         min_height_px=args.min_height_px,
@@ -889,7 +941,9 @@ def config_from_args(args: argparse.Namespace) -> BibConfig:
         min_spacing=args.min_spacing,
         margin=args.margin,
         roles=roles,
-        require_human_role=human,
+        production=production,
+        evaluation=evaluation,
+        reference_roles=reference,
         confirmed_only=not args.include_provisional,
         ladder=args.ladder,
     )
@@ -907,37 +961,43 @@ def run(args: argparse.Namespace) -> int:
     summaries = load_summaries(args.summaries)
     observations = load_observations(args.observations)
 
-    human_roles: dict[int, str] = {}
-    ground_truth: dict = {}
-    if args.ground_truth:
-        session_key = args.ground_truth_session or f"debug/{args.scene}.mp4"
-        entries, session = load_ground_truth(args.ground_truth, session_key)
-        problems = verify_ground_truth(entries, observations)
-        if problems:
-            raise GroundTruthError(
-                "Die Bewertungen aus '%s' gehoeren nicht zu dieser Lauf-Ausgabe.\n"
-                "M3a ordnet nichts zurecht -- pruefe, ob --observations wirklich "
-                "der Lauf ist, an dem gesichtet wurde.\n  %s"
-                % (session_key, "\n  ".join(problems[:10]))
+    human_roles, ground_truth = resolve_labels(args)
+    if human_roles:
+        # Auch eine fertige Labeldatei wird gegen genau diesen Lauf geprueft.
+        # Track-Kennungen sind zwischen Laeufen nicht stabil; was hier nicht
+        # zusammenpasst, wird nicht zurechtgebogen.
+        labels = {
+            track_id: groundtruth.Label(
+                track_id=track_id, human_role=role, anchor_t=0.0
             )
-        human_roles = {t: e["human_role"] for t, e in entries.items()}
-        ground_truth = {
-            "file": os.path.abspath(args.ground_truth),
-            "session": session_key,
-            "coverage": session.get("coverage"),
-            "source_video": session.get("source_video"),
-            "reviewed": len(entries),
-            "counts": _count_roles(entries),
-            "missing_athletes": len(session.get("missing_athletes", [])),
-            "verified": True,
+            for track_id, role in human_roles.items()
         }
-        recorded = (session.get("source_video") or "").strip()
+        if args.ground_truth and not args.labels:
+            labels, _ = groundtruth.load_session(
+                args.ground_truth,
+                args.ground_truth_session or f"debug/{args.scene}.mp4",
+            )
+            problems = groundtruth.verify(labels, observations)
+            if problems:
+                raise groundtruth.GroundTruthError(
+                    "Die Bewertungen gehoeren nicht zu dieser Lauf-Ausgabe. "
+                    "M3a ordnet nichts zurecht.\n  " + "\n  ".join(problems[:10])
+                )
+        unknown = sorted(set(human_roles) - set(summaries))
+        if unknown:
+            raise groundtruth.GroundTruthError(
+                "Diese bewerteten Tracks gibt es in dieser Lauf-Ausgabe nicht: "
+                + ", ".join(str(t) for t in unknown[:20])
+            )
+        recorded = str(ground_truth.get("source_video_recorded") or "").strip()
         if recorded and os.path.basename(recorded) != os.path.basename(args.video):
+            ground_truth["source_video_mismatch"] = recorded
             print(
-                f"Hinweis: die Sitzung nennt als Quelle '{recorded}', "
-                f"verarbeitet wird '{args.video}'. Die Zuordnung der Tracks ist "
-                f"ueber Zeitpunkt und Box geprueft; die Ausschnitte kommen aus "
-                f"der hier angegebenen Datei.",
+                f"Hinweis: die Sichtung vermerkt als Quelle '{recorded}', "
+                f"verarbeitet wird '{os.path.basename(args.video)}'. Der "
+                f"vermerkte Wert ist ein Vorschlag des Sichtungswerkzeugs und "
+                f"hier nachweislich unzutreffend; die Zuordnung der Tracks "
+                f"haengt nicht davon ab (siehe docs/BIB_CANDIDATES.md).",
                 file=sys.stderr,
             )
 

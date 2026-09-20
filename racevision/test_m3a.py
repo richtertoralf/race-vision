@@ -390,7 +390,7 @@ class TestMenschlicheGroundTruth(unittest.TestCase):
         return [_obs(i * 0.1, 60.0 + i * 8.0) for i in range(60)]
 
     def _profil(self, human, auto="athlete", state="confirmed", **kwargs):
-        cfg = BibConfig(require_human_role=("athlete",), roles=(), **kwargs)
+        cfg = BibConfig(evaluation=True, **kwargs)
         return profile_track(
             1, self._track(), _summary(role=auto, state=state),
             BREITE, HOEHE, cfg, human_role=human,
@@ -399,7 +399,9 @@ class TestMenschlicheGroundTruth(unittest.TestCase):
     def test_mensch_athlete_zaehlt_egal_was_die_heuristik_sagt(self):
         for auto in ("athlete", "unknown", "spectator", "official"):
             with self.subTest(auto=auto):
-                self.assertTrue(self._profil("athlete", auto=auto).bib_eligible)
+                profil = self._profil("athlete", auto=auto)
+                self.assertTrue(profil.bib_eligible)
+                self.assertEqual(profil.selection_source, "human_ground_truth")
 
     def test_mensch_not_athlete_faellt_aus_obwohl_auto_athlete(self):
         profil = self._profil("not_athlete", auto="athlete")
@@ -409,10 +411,16 @@ class TestMenschlicheGroundTruth(unittest.TestCase):
     def test_unclear_faellt_aus(self):
         self.assertFalse(self._profil("unclear").bib_eligible)
 
-    def test_unbewertet_faellt_aus_auch_bei_auto_athlete(self):
+    def test_unbewertet_bleibt_im_produktionspfad(self):
+        """Ohne Urteil entscheidet die Heuristik -- wie im Livebetrieb."""
         profil = self._profil(None, auto="athlete")
+        self.assertTrue(profil.bib_eligible)
+        self.assertEqual(profil.selection_source, "automatic_athlete")
+
+    def test_unbewertet_und_auto_kein_athlet_faellt_aus(self):
+        profil = self._profil(None, auto="spectator")
         self.assertFalse(profil.bib_eligible)
-        self.assertEqual(profil.reason, "nicht menschlich bewertet")
+        self.assertIn("spectator", profil.reason)
 
     def test_unbewertet_ist_keine_aussage_ueber_die_person(self):
         """Eine Teilsichtung ist kein Fehler.
@@ -434,6 +442,8 @@ class TestMenschlicheGroundTruth(unittest.TestCase):
         ausgabe = self._profil("athlete", auto="spectator").to_dict()
         self.assertEqual(ausgabe["role"], "spectator")
         self.assertEqual(ausgabe["human_role"], "athlete")
+        self.assertFalse(ausgabe["production_selected"])
+        self.assertEqual(ausgabe["selection_source"], "human_ground_truth")
 
 
 class TestGroundTruthZuordnung(unittest.TestCase):
@@ -442,49 +452,330 @@ class TestGroundTruthZuordnung(unittest.TestCase):
     def _beobachtungen(self):
         return {1: [_obs(0.5, 300.0), _obs(0.6, 310.0)]}
 
+    def _label(self, obs, **kwargs):
+        from .groundtruth import Label
+
+        felder = dict(
+            track_id=1, human_role="athlete", anchor_t=0.5,
+            anchor_frame=obs[1][0]["frame"], anchor_bbox=tuple(obs[1][0]["bbox"]),
+        )
+        felder.update(kwargs)
+        return {felder["track_id"]: Label(**felder)}
+
     def test_passende_bewertung_wird_bestaetigt(self):
-        from .m3a import verify_ground_truth
+        from .groundtruth import verify
 
         obs = self._beobachtungen()
-        eintrag = {
-            1: {
-                "human_role": "athlete",
-                "t": 0.5,
-                "frame": obs[1][0]["frame"],
-                "bbox": obs[1][0]["bbox"],
-            }
-        }
-        self.assertEqual(verify_ground_truth(eintrag, obs), [])
+        self.assertEqual(verify(self._label(obs), obs), [])
 
     def test_abweichende_box_wird_nicht_zurechtgebogen(self):
-        from .m3a import verify_ground_truth
+        from .groundtruth import verify
 
         obs = self._beobachtungen()
-        eintrag = {1: {"human_role": "athlete", "t": 0.5, "frame": obs[1][0]["frame"],
-                       "bbox": [0.0, 0.0, 10.0, 20.0]}}
-        problems = verify_ground_truth(eintrag, obs)
+        problems = verify(self._label(obs, anchor_bbox=(0.0, 0.0, 10.0, 20.0)), obs)
         self.assertEqual(len(problems), 1)
         self.assertIn("weicht", problems[0])
 
     def test_fehlender_zeitpunkt_faellt_auf(self):
-        from .m3a import verify_ground_truth
+        from .groundtruth import verify
 
-        eintrag = {1: {"human_role": "athlete", "t": 99.0, "bbox": None}}
-        problems = verify_ground_truth(eintrag, self._beobachtungen())
+        obs = self._beobachtungen()
+        problems = verify(self._label(obs, anchor_t=99.0), obs)
         self.assertEqual(len(problems), 1)
         self.assertIn("keine Beobachtung", problems[0])
 
     def test_unbekannte_sitzung_wird_abgelehnt(self):
-        import json, tempfile
+        import json
+        import tempfile
 
-        from .m3a import GroundTruthError, load_ground_truth
+        from .groundtruth import GroundTruthError, load_session
 
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
             json.dump({"version": 1, "sessions": {"debug/a.mp4": {"tracks": {}}}}, handle)
             pfad = handle.name
-        with self.assertRaises(GroundTruthError):
-            load_ground_truth(pfad, "debug/b.mp4")
-        os.unlink(pfad)
+        try:
+            with self.assertRaises(GroundTruthError):
+                load_session(pfad, "debug/b.mp4")
+        finally:
+            os.unlink(pfad)
+
+
+# ---------------------------------------------------------------------------
+# Migration M2 -> M2.1
+# ---------------------------------------------------------------------------
+
+
+def _ziel(track_id=22, hoehe=300.0, zeit=12.3, state="confirmed"):
+    """Ein Ziel-Lauf mit einem Track, der zum Ankerzeitpunkt existiert."""
+    beobachtungen = {
+        track_id: [
+            _obs(zeit - 0.2, hoehe - 20),
+            _obs(zeit, hoehe),
+            _obs(zeit + 0.2, hoehe + 20),
+        ]
+    }
+    return beobachtungen, {track_id: state}
+
+
+def _quelle(track_id=17, hoehe=300.0, zeit=12.3, role="athlete"):
+    from .groundtruth import Label
+
+    return {
+        track_id: Label(
+            track_id=track_id, human_role=role, anchor_t=zeit,
+            anchor_frame=int(zeit * 10), anchor_bbox=tuple(_box(hoehe)),
+            source_review_video="debug/m2-A.mp4",
+        )
+    }
+
+
+class TestMigration(unittest.TestCase):
+    """Uebertragen wird ein Track-Label -- streng eindeutig oder gar nicht."""
+
+    def _migrate(self, quelle, beobachtungen, states, **kwargs):
+        from .groundtruth import migrate
+
+        return migrate(
+            quelle, "debug/m2-A.mp4", "debug/m2.1-A.mp4",
+            beobachtungen, states, **kwargs,
+        )
+
+    def test_eindeutiger_treffer_wird_migriert(self):
+        obs, states = _ziel()
+        migriert, offen = self._migrate(_quelle(), obs, states)
+        self.assertEqual(offen, [])
+        self.assertEqual(list(migriert), [22])
+        self.assertEqual(migriert[22].human_role, "athlete")
+
+    def test_provenienz_bleibt_erhalten(self):
+        """Nicht so tun, als haette der Mensch den M2.1-Track gesichtet."""
+        obs, states = _ziel()
+        migriert, _ = self._migrate(_quelle(), obs, states)
+        ausgabe = migriert[22].to_dict()
+        self.assertEqual(ausgabe["label_origin"], "migrated_from_m2")
+        self.assertEqual(ausgabe["source_review_video"], "debug/m2-A.mp4")
+        self.assertEqual(ausgabe["source_track_id"], 17)
+        self.assertEqual(ausgabe["target_run"], "debug/m2.1-A.mp4")
+        self.assertEqual(ausgabe["match_method"], "source_time+bbox_exact")
+        self.assertIn("review_anchor_t", ausgabe)
+        self.assertIn("review_anchor_bbox", ausgabe)
+
+    def test_abweichende_box_verhindert_migration(self):
+        obs, states = _ziel()
+        migriert, offen = self._migrate(_quelle(hoehe=320.0), obs, states)
+        self.assertEqual(migriert, {})
+        self.assertIn("Toleranz", offen[0].reason)
+
+    def test_keine_grosszuegige_toleranz(self):
+        """Eine um 2 px verschobene Box ist keine Uebereinstimmung."""
+        from .groundtruth import Label
+
+        obs, states = _ziel()
+        verschoben = tuple(v + 2.0 for v in _box(300.0))
+        quelle = {17: Label(track_id=17, human_role="athlete", anchor_t=12.3,
+                            anchor_bbox=verschoben)}
+        migriert, offen = self._migrate(quelle, obs, states)
+        self.assertEqual(migriert, {})
+        self.assertEqual(len(offen), 1)
+
+    def test_abweichender_zeitpunkt_verhindert_migration(self):
+        obs, states = _ziel()
+        migriert, offen = self._migrate(_quelle(zeit=12.4), obs, states)
+        self.assertEqual(migriert, {})
+        self.assertIn("keine Beobachtung", offen[0].reason)
+
+    def test_mehrdeutigkeit_verhindert_migration(self):
+        """Zwei Tracks mit derselben Box zum selben Zeitpunkt -- also keiner."""
+        obs, states = _ziel()
+        obs[23] = [_obs(12.3, 300.0)]
+        states[23] = "confirmed"
+        migriert, offen = self._migrate(_quelle(), obs, states)
+        self.assertEqual(migriert, {})
+        self.assertIn("mehrdeutig", offen[0].reason)
+        self.assertEqual(sorted(offen[0].candidates), [22, 23])
+
+    def test_nicht_bestaetigter_zieltrack_verhindert_migration(self):
+        obs, states = _ziel(state="provisional")
+        migriert, offen = self._migrate(_quelle(), obs, states)
+        self.assertEqual(migriert, {})
+        self.assertIn("nicht confirmed", offen[0].reason)
+
+    def test_vorhandenes_gleiches_urteil_wird_als_dublette_gemeldet(self):
+        """Still verschwinden darf keine Bewertung -- auch keine doppelte."""
+        from .groundtruth import Label
+
+        obs, states = _ziel()
+        vorhanden = {22: Label(track_id=22, human_role="athlete", anchor_t=12.3)}
+        migriert, offen = self._migrate(_quelle(), obs, states, existing=vorhanden)
+        self.assertEqual(migriert, {})
+        self.assertEqual(len(offen), 1)
+        self.assertTrue(offen[0].is_duplicate)
+
+    def test_widersprechende_bewertung_verhindert_migration(self):
+        from .groundtruth import Label
+
+        obs, states = _ziel()
+        vorhanden = {22: Label(track_id=22, human_role="not_athlete", anchor_t=12.3)}
+        migriert, offen = self._migrate(_quelle(), obs, states, existing=vorhanden)
+        self.assertEqual(migriert, {})
+        self.assertIn("widerspricht", offen[0].reason)
+        self.assertFalse(offen[0].is_duplicate)
+
+    def test_zwei_quelltracks_auf_ein_ziel_ist_mehrdeutig(self):
+        obs, states = _ziel()
+        quelle = _quelle(17)
+        quelle.update(_quelle(18))
+        migriert, offen = self._migrate(quelle, obs, states)
+        self.assertEqual(len(migriert), 1)
+        self.assertEqual(len(offen), 1)
+        self.assertIn("beansprucht", offen[0].reason)
+
+    def test_not_athlete_wird_ebenfalls_migriert(self):
+        """Auch ein Nein ist ein Urteil und geht nicht verloren."""
+        obs, states = _ziel()
+        migriert, offen = self._migrate(_quelle(role="not_athlete"), obs, states)
+        self.assertEqual(migriert[22].human_role, "not_athlete")
+
+
+# ---------------------------------------------------------------------------
+# Der Review Anchor ist kein BIB-Zeitpunkt
+# ---------------------------------------------------------------------------
+
+
+class TestReviewAnchor(unittest.TestCase):
+    """Ein menschliches Urteil gilt dem Track, nicht dem angeklickten Bild."""
+
+    def _herankommen(self):
+        # 8,0 s bei 80 px bis 15,8 s bei 620 px -- geklickt wird bei 12,3 s.
+        return [_obs(8.0 + i * 0.1, 80.0 + i * 7.0) for i in range(78)]
+
+    def test_auswahl_bevorzugt_den_ankerzeitpunkt_nicht(self):
+        cfg = BibConfig(evaluation=True)
+        profil = profile_track(
+            1, self._herankommen(), _summary(role="unknown"), BREITE, HOEHE, cfg,
+            human_role="athlete",
+        )
+        gewaehlt = select_candidates(profil.candidates, cfg)
+        zeiten = [k.timestamp for k in gewaehlt]
+        self.assertTrue(profil.bib_eligible)
+        # Der Anker liegt bei 12,3 s. Gewaehlt wird ueber das ganze brauchbare
+        # Fenster -- davor und danach. Der Klick bekommt keinen Vorzug.
+        self.assertTrue(any(t < 12.3 for t in zeiten), zeiten)
+        self.assertTrue(any(t > 12.3 for t in zeiten), zeiten)
+        # Und das groesste Bild liegt spaeter als der Klick, weil die Person
+        # danach noch naeher kommt.
+        groesstes = max(gewaehlt, key=lambda k: k.geometry.height_px)
+        self.assertGreater(groesstes.timestamp, 12.3)
+
+    def test_der_ganze_track_ist_suchraum(self):
+        """Nicht nur ein Fenster um den Anker."""
+        cfg = BibConfig(evaluation=True, min_height_ratio=0.04, min_height_px=30.0)
+        profil = profile_track(
+            1, self._herankommen(), _summary(), BREITE, HOEHE, cfg,
+            human_role="athlete",
+        )
+        self.assertLess(profil.usable_first, 12.3)
+        self.assertGreater(profil.usable_last, 12.3)
+        zeiten = [k.timestamp for k in profil.candidates]
+        self.assertTrue(any(t < 12.3 for t in zeiten))
+        self.assertTrue(any(t > 12.3 for t in zeiten))
+
+    def test_auswahl_kennt_den_anker_gar_nicht(self):
+        """Die Auswahl bekommt ihn nicht einmal zu sehen."""
+        import inspect
+
+        from . import bib
+
+        quelle = inspect.getsource(bib)
+        self.assertNotIn("anchor", quelle)
+        # bib.py kennt die Ground Truth ueberhaupt nicht, nur eine Rolle als
+        # Zeichenkette. Damit kann der Bewertungszeitpunkt die Auswahl nicht
+        # einmal versehentlich erreichen.
+        self.assertNotIn("groundtruth", quelle)
+        self.assertNotIn("anchor", str(inspect.signature(bib.profile_track)))
+
+
+# ---------------------------------------------------------------------------
+# Produktionspfad und Evaluationsschicht
+# ---------------------------------------------------------------------------
+
+
+class TestProduktionUndEvaluation(unittest.TestCase):
+    """Im Livebetrieb gibt es keinen Menschen -- also darf nichts davon abhaengen."""
+
+    def _track(self):
+        return [_obs(i * 0.1, 60.0 + i * 8.0) for i in range(60)]
+
+    def test_ohne_ground_truth_laeuft_der_produktionspfad(self):
+        profil = profile_track(1, self._track(), _summary(), BREITE, HOEHE)
+        self.assertTrue(profil.bib_eligible)
+        self.assertTrue(profil.production_selected)
+        self.assertEqual(profil.selection_source, "automatic_athlete")
+        self.assertIsNone(profil.to_dict()["human_role"])
+
+    def test_evaluationsschicht_aendert_den_produktionspfad_nicht(self):
+        ohne = profile_track(1, self._track(), _summary(), BREITE, HOEHE)
+        mit = profile_track(
+            1, self._track(), _summary(), BREITE, HOEHE,
+            BibConfig(evaluation=True), human_role="athlete",
+        )
+        self.assertEqual(ohne.production_selected, mit.production_selected)
+        self.assertEqual(
+            [c.timestamp for c in ohne.candidates],
+            [c.timestamp for c in mit.candidates],
+        )
+
+    def test_production_selected_ignoriert_das_menschliche_urteil(self):
+        for human in (None, "athlete", "not_athlete", "unclear"):
+            with self.subTest(human=human):
+                profil = profile_track(
+                    1, self._track(), _summary(role="athlete"), BREITE, HOEHE,
+                    BibConfig(evaluation=True), human_role=human,
+                )
+                self.assertTrue(profil.production_selected)
+
+    def test_gruppen_werden_nicht_vermischt(self):
+        cfg = BibConfig(evaluation=True)
+        referenz = profile_track(
+            1, self._track(), _summary(role="unknown"), BREITE, HOEHE, cfg,
+            human_role="athlete",
+        )
+        exploration = profile_track(
+            2, self._track(), _summary(role="athlete"), BREITE, HOEHE, cfg,
+        )
+        self.assertEqual(referenz.selection_source, "human_ground_truth")
+        self.assertEqual(exploration.selection_source, "automatic_athlete")
+
+    def test_leere_rollenliste_heisst_alle_rollen(self):
+        """Und nicht 'keine' -- das hat schon einmal eine Leiter geflutet."""
+        profil = profile_track(
+            1, self._track(), _summary(role="spectator"), BREITE, HOEHE,
+            BibConfig(roles=()),
+        )
+        self.assertTrue(profil.production_selected)
+
+    def test_produktionspfad_laesst_sich_ganz_abschalten(self):
+        cfg = BibConfig(production=False, evaluation=True)
+        ohne_urteil = profile_track(
+            2, self._track(), _summary(role="athlete"), BREITE, HOEHE, cfg
+        )
+        mit_urteil = profile_track(
+            1, self._track(), _summary(role="athlete"), BREITE, HOEHE, cfg,
+            human_role="athlete",
+        )
+        self.assertFalse(ohne_urteil.production_selected)
+        self.assertIsNone(ohne_urteil.selection_source)
+        self.assertEqual(mit_urteil.selection_source, "human_ground_truth")
+
+    def test_menschliches_nein_sticht_die_heuristik(self):
+        cfg = BibConfig(evaluation=True)
+        profil = profile_track(
+            1, self._track(), _summary(role="athlete"), BREITE, HOEHE, cfg,
+            human_role="not_athlete",
+        )
+        self.assertTrue(profil.production_selected)
+        self.assertIsNone(profil.selection_source)
+        self.assertFalse(profil.bib_eligible)
 
 
 if __name__ == "__main__":

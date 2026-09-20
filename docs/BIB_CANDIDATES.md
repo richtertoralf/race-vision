@@ -274,6 +274,27 @@ Wert zu folgen. Kein bestehendes Urteil wird umgeschrieben.
 
 ---
 
+## Für eine Messung: den Stand einfrieren
+
+Die Ground-Truth-Datei ist **live** — sie ändert sich, während im
+Review-Player gesichtet wird. Für eine Messreihe, deren Zahlen zueinander
+passen sollen, wird sie deshalb einmal kopiert und danach nur noch die Kopie
+benutzt:
+
+```bash
+cp /home/tori/race-vision/review/track_ground_truth.json \
+   debug/m3a-groundtruth-snapshot.json
+# ab hier: --ground-truth debug/m3a-groundtruth-snapshot.json
+```
+
+Ohne das bekommt jeder Lauf einen anderen Stand, und die Zahlen lassen sich
+nicht mehr nebeneinanderlegen. Jede Labeldatei schreibt den SHA-256 mit, den
+sie tatsächlich gelesen hat — daran fällt so etwas auf. `racevision.migrate`
+prüft die Prüfsumme zusätzlich vor und nach dem Lauf und verwirft das
+Ergebnis, wenn sich die Datei zwischendurch geändert hat.
+
+---
+
 ## Wo die Ground Truth liegt
 
 Gesichtet wird im Review-Player des **Original-Checkouts**:

@@ -8,11 +8,13 @@ die Debugdarstellung. Es bekommt Bilder mit echten Zeitstempeln herein und gibt
 Beobachtungen heraus. Eine andere Bildquelle -- etwa spaeter ein Netzwerkstream
 -- braucht daher nur denselben Iterator zu liefern.
 
-Ein Track wird **abgeschlossen**, sobald der Tracker ihn aufgibt. Erst dann
-entsteht seine Zusammenfassung und erst dann laeuft die Rolleneinschaetzung.
+Im Offline-Runner wird ein Track **abgeschlossen**, sobald der Tracker ihn
+aufgibt. Erst dann entsteht seine Zusammenfassung und laeuft die
+Rolleneinschaetzung. ``assess_record`` selbst benoetigt diesen Abschluss nicht.
 Das hat zwei Gruende: die Rolle folgt aus dem ganzen Lebenslauf, nicht aus einem
-Bild, und der Speicher bleibt beschraenkt -- die gesammelten Crops eines Tracks
-werden beim Abschliessen wieder freigegeben.
+Bild, und die gesammelten Crops eines Tracks werden beim Abschliessen wieder
+freigegeben. Timeline und Zusammenfassungen bleiben fuer die Offline-Ausgabe
+im Speicher; dies ist noch kein begrenzter Live-Puffer.
 
 Seit M2.1 hat jeder Track zusaetzlich einen Lebenszyklus. Das hat hier zwei
 Folgen:
@@ -28,7 +30,7 @@ Folgen:
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Iterable, Iterator
 
 import numpy as np
@@ -36,7 +38,7 @@ import numpy as np
 from .dedup import DedupConfig, DedupDecision, suppress_duplicates
 from .detection import PersonDetector, batched
 from .observation import Observation
-from .roles import RoleConfig, assess, motion_evidence
+from .roles import RoleAssessment, RoleConfig, assess, motion_evidence
 from .summary import TrackRecord, TrackSummary, motion_features
 from .tracking import ByteTracker
 from .video import Frame
@@ -65,8 +67,45 @@ class PipelineStats:
 
     @property
     def realtime_factor(self) -> float:
-        """Verhaeltnis Verarbeitungszeit zu Videolaenge; 1.0 waere Echtzeit."""
+        """Videosekunden pro Laufzeitsekunde; ueber 1.0 heisst schneller als Echtzeit."""
         return self.video_seconds / self.total_seconds if self.total_seconds > 0 else 0.0
+
+
+def assess_record(
+    record: TrackRecord,
+    width: int,
+    height: int,
+    roles: RoleConfig | None = None,
+    classifier=None,
+    crop_config=None,
+    stats: PipelineStats | None = None,
+) -> tuple[dict, RoleAssessment]:
+    """Bewertet vorhandene Evidenz, ohne den Record zu schliessen oder zu leeren.
+
+    Der Offline-Runner ruft dies weiterhin nur beim Trackabschluss auf. Diese
+    Funktion plant keine inkrementellen Bewertungen und behauptet keine
+    Finalitaet; ihre Aussage gilt fuer die uebergebene Historie. Telemetrie ist
+    optional und setzt keinen Laufzeitzähler am Klassifikator voraus.
+    """
+    config = roles or RoleConfig()
+    started = time.perf_counter()
+    features = motion_features(record, width, height)
+    evidence = motion_evidence(features, config)
+    if stats is not None:
+        stats.summary_seconds += time.perf_counter() - started
+
+    visual = None
+    if classifier is not None and record.crops:
+        from .visual import select_crops
+
+        count = getattr(crop_config, "crops_per_track", 4)
+        chosen = select_crops(record.crops, count)
+        if chosen:
+            started = time.perf_counter()
+            visual = classifier.classify([c.image for c in chosen])
+            if stats is not None:
+                stats.visual_seconds += time.perf_counter() - started
+    return features, assess(features, evidence, visual, config)
 
 
 class TrackingPipeline:
@@ -132,30 +171,18 @@ class TrackingPipeline:
         if record is None or len(record) == 0:
             return None
 
-        started = time.perf_counter()
-        features = motion_features(record, self.width, self.height)
-        evidence = motion_evidence(features, self.roles)
-        self.stats.summary_seconds += time.perf_counter() - started
-
-        visual = None
         if self.classifier is not None and record.state != "confirmed":
-            # Vorlaeufige Tracks bekommen ihre Rolle allein aus der Bewegung.
             self.skipped_visual += 1
-        if self.classifier is not None and record.crops:
-            from .visual import select_crops
-
-            count = getattr(self.crop_config, "crops_per_track", 4)
-            chosen = select_crops(record.crops, count)
-            if chosen:
-                before = self.classifier.seconds
-                visual = self.classifier.classify([c.image for c in chosen])
-                self.stats.visual_seconds += self.classifier.seconds - before
+        features, assessment = assess_record(
+            record, self.width, self.height, self.roles,
+            self.classifier, self.crop_config, self.stats,
+        )
 
         summary = TrackSummary(
             track_id=track_id,
             cls=record.cls,
             features=features,
-            assessment=assess(features, evidence, visual, self.roles),
+            assessment=assessment,
             state=record.state,
             confirmed_at=record.confirmed_at,
             confirmed_by=record.confirmed_by,

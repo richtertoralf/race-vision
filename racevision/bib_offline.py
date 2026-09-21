@@ -1,13 +1,14 @@
 """Adapter fuer bestehende M3-JSONL-Laeufe und optionale Evaluationskohorten.
 
 Menschliche Labels bestimmen hier die untersuchte Menge. Sie gelangen nicht in
-Geometrie, Scoring oder Reduktion. Das alte Dateiformat bleibt unveraendert.
+Geometrie, Scoring oder Reduktion. Quell-/Bildmetadaten bleiben erhalten.
 """
 
 from dataclasses import dataclass
 
 from .bib import (BibConfig, TrackProfile, profile_observations, production_selects)
 from .observation import Observation
+from .context import FrameContext
 
 REFERENCE = "human_ground_truth"
 EXPLORATION = "automatic_athlete"
@@ -74,10 +75,17 @@ def profile_track(
         confidence=float(o.get("confidence", 0.0)),
         bbox=tuple(float(v) for v in o["bbox"]), frame=int(o.get("frame", -1)),
         state=o.get("state", "provisional"),
+        frame_context=FrameContext.from_dict(o.get("frame_context")),
     ) for o in observations]
     profile = profile_observations(
         track_id, rows, frame_width, frame_height, cfg, state=state, role=role,
         role_score=float(summary.get("role_score", 0.0)), selection=selection,
+        tracking_first_seen=summary.get("tracking_first_seen"),
     )
+    for name in ("first_frame_context", "last_frame_context"):
+        ref = FrameContext.from_dict(summary.get(name))
+        if ref is not None and (ref.source != profile.source_context or
+                                (ref.width, ref.height) != (frame_width, frame_height)):
+            raise ValueError("summary and observations have different source/run or dimensions")
     return OfflineTrackProfile(**vars(profile), human_role=human_role,
                                production_selected=production_selected, selection_source=source)

@@ -5,8 +5,8 @@ getan hat: wie lange sie im Bild war, wie weit sie sich bewegt hat, ob sie auf
 die Kamera zugekommen ist, ob sie das Bild verlassen hat oder eine Minute lang
 am selben Fleck stand.
 
-Genau darum wird die Rolle nicht aus einem Bild bestimmt, sondern aus dem
-abgeschlossenen Track.
+Der Offline-Aufrufer bewertet die Rolle am Trackende. Die Berechnung selbst
+kann bereits die bis dahin verfuegbare Historie eines laufenden Tracks nutzen.
 
 Alle Bewegungsmasse gibt es zweimal:
 
@@ -18,9 +18,10 @@ Alle Bewegungsmasse gibt es zweimal:
 
 Ausgegeben wird JSON Lines, eine Zeile je abgeschlossenem Track -- **auch fuer
 vorlaeufige Tracks**. Ein Track, der nie bestaetigt wurde, verschwindet nicht
-aus der Ausgabe, er traegt nur ``"state": "provisional"``. Fachlich belastbar
-sind die bestaetigten; die uebrigen bleiben, weil man bei der Entwicklung
-gerade sie ansehen will.
+aus der Ausgabe, er traegt ``"state": "provisional"``. Dies ist technische
+Tracking-Evidenz, keine Entscheidung ueber Consumer-Verwendbarkeit.
+``first_seen`` bleibt der Beginn der ausgegebenen Personenobservations;
+``tracking_first_seen`` erhaelt separat den frueheren internen Trackbeginn.
 
 Keine Datenbank.
 """
@@ -35,6 +36,7 @@ from typing import IO
 import numpy as np
 
 from .roles import RoleAssessment
+from .context import FrameContext
 
 # Abstand zum Bildrand, ab dem eine Box als "am Rand" gilt.
 EDGE_MARGIN_PX = 6.0
@@ -58,6 +60,9 @@ class TrackRecord:
     boxes: list[tuple[float, float, float, float]] = field(default_factory=list)
     confidences: list[float] = field(default_factory=list)
     crops: list = field(default_factory=list)   # CropCandidate, siehe visual.py
+    tracking_first_seen: float | None = None
+    first_frame_context: FrameContext | None = None
+    last_frame_context: FrameContext | None = None
 
     def add(self, timestamp: float, bbox, confidence: float) -> None:
         self.times.append(float(timestamp))
@@ -196,6 +201,9 @@ class TrackSummary:
     confirmed_at: float | None = None
     confirmed_by: str | None = None
     evidence: dict = field(default_factory=dict)
+    tracking_first_seen: float | None = None
+    first_frame_context: FrameContext | None = None
+    last_frame_context: FrameContext | None = None
 
     @property
     def is_confirmed(self) -> bool:
@@ -232,8 +240,7 @@ class TrackSummary:
         out = {
             "track_id": self.track_id,
             "class": self.cls,
-            # Der fachliche Zustand steht bewusst weit vorn: er entscheidet,
-            # ob die Zeile eine Beobachtung ist oder eine Notiz.
+            # Technischer Lifecycle; keine Aussage ueber BIB-Gueltigkeit.
             "state": self.state,
             "confirmed_at": (
                 round(self.confirmed_at, 3) if self.confirmed_at is not None else None
@@ -282,6 +289,11 @@ class TrackSummary:
             out["role"] = "unknown"
             out["role_score"] = 0.0
             out["role_candidates"] = {}
+        out["tracking_first_seen"] = self.tracking_first_seen
+        for name in ("first_frame_context", "last_frame_context"):
+            ref = getattr(self, name)
+            if ref is not None:
+                out[name] = ref.to_dict()
         return out
 
 

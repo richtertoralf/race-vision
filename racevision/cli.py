@@ -5,10 +5,10 @@
       --output debug/crosslauf-tracked.mp4
 
 Der Lauf hat zwei Durchgaenge. Im ersten wird erkannt, verfolgt und bewertet;
-im zweiten wird das Debugvideo gezeichnet. Das ist Absicht: die Rolle eines
-Tracks steht erst fest, wenn er zu Ende ist -- im zweiten Durchgang traegt
-deshalb *jedes* Bild die endgueltige Einschaetzung und nicht eine, die sich
-mitten im Video noch aendert. Dekodieren kostet rund ein halbes Prozent der
+im zweiten wird das Debugvideo gezeichnet. Dieser Offline-Aufrufer bewertet
+die Rolle am Trackende; fuer das Debugvideo verwendet er in jedem Bild diese
+abschliessende Einschaetzung. Die Rollenberechnung selbst akzeptiert auch
+eine Teilhistorie. Dekodieren kostet rund ein halbes Prozent der
 Laufzeit, der zweite Durchgang faellt also nicht ins Gewicht.
 """
 
@@ -18,7 +18,9 @@ import argparse
 import os
 import sys
 import time
+from uuid import uuid4
 
+from .context import SourceContext
 from .dedup import DedupConfig
 from .detection import DEFAULT_MODEL, PersonDetector
 from .draw import draw_tracks
@@ -44,6 +46,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     io_group = parser.add_argument_group("Ein- und Ausgabe")
     io_group.add_argument("--input", required=True, help="Eingabevideo")
+    io_group.add_argument("--source-id", help="Quellenkennung (Standard: absoluter Eingabepfad)")
+    io_group.add_argument("--run-id", help="Laufkennung (Standard: neue UUID)")
     io_group.add_argument(
         "--output", default=None,
         help="annotiertes Debugvideo (fehlt es, wird keins geschrieben)",
@@ -118,7 +122,7 @@ def build_parser() -> argparse.ArgumentParser:
     trk_group = parser.add_argument_group("Tracking (ByteTrack)")
     trk_group.add_argument(
         "--track-thresh", type=float, default=0.5,
-        help="ab hier gilt eine Erkennung als sicher (erste Zuordnungsstufe)",
+        help="Detection-Score fuer die erste Zuordnungsstufe",
     )
     trk_group.add_argument(
         "--new-track-thresh", type=float, default=0.6,
@@ -157,12 +161,12 @@ def build_parser() -> argparse.ArgumentParser:
     life_group.add_argument(
         "--confirm-strong-detections", type=int,
         default=ConfirmationConfig.strong_detections,
-        help="Weg 2: so viele sehr sichere Erkennungen genuegen allein",
+        help="Weg 2: Anzahl Zuordnungen mit hohem Detection-Score",
     )
     life_group.add_argument(
         "--confirm-strong-confidence", type=float,
         default=ConfirmationConfig.strong_confidence,
-        help="ab hier gilt eine Erkennung als sehr sicher",
+        help="Detection-Score fuer Weg 2 der technischen Track-Bestaetigung",
     )
 
     role_group = parser.add_argument_group("Rolleneinschaetzung")
@@ -290,7 +294,9 @@ def run(args: argparse.Namespace) -> int:
     )
     roles = RoleConfig(min_role_score=args.min_role_score)
 
-    reader = FrameReader(info, start=args.start, duration=args.duration, cadence=cadence)
+    context = SourceContext(args.source_id or os.path.abspath(args.input), args.run_id or str(uuid4()))
+    reader = FrameReader(info, start=args.start, duration=args.duration, cadence=cadence,
+                         context=context)
     pipeline = TrackingPipeline(
         detector,
         tracker,
@@ -300,6 +306,7 @@ def run(args: argparse.Namespace) -> int:
         roles=roles,
         classifier=classifier if args.roles == "visual" else None,
         crop_config=crop_config,
+        context=context,
     )
 
     observations_file = ObservationWriter(observations_path) if observations_path else None
@@ -508,7 +515,7 @@ def report(
         print(f"  Tracks ab 5 s             {sum(1 for d in durations if d >= 5.0)}")
 
         print()
-        print("Rollen (nur bestaetigte Tracks sind fachlich belastbar)")
+        print("Rollen (bestaetigt bezeichnet den technischen Track-Lifecycle)")
         for role in ALL_ROLES:
             group = [s for s in summaries if s.role == role]
             group_confirmed = [s for s in group if s.is_confirmed]

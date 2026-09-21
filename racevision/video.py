@@ -12,8 +12,9 @@ Zwei Dinge sind hier bewusst getrennt:
 
 Die Quelle bestimmt die Cadence nicht. ``FrameReader`` dekodiert alles und gibt
 nur die Bilder heraus, die der naechste faellige Auswertezeitpunkt verlangt.
-Jedes herausgegebene Bild traegt seinen **echten** Zeitstempel aus dem Video
-(PTS), nicht ``index / fps``. Das ist der Unterschied zu M1: die vorhandenen
+Die Zeitstempel stammen aus dem Video (PTS). Der Rueckfall auf eine Schaetzung
+aus Startzeit und mittlerer FPS wird als ``estimated`` gekennzeichnet.
+Das ist der Unterschied zu M1: die vorhandenen
 Aufnahmen sind nicht gleichmaessig getaktet -- der Crosslauf-Mitschnitt wechselt
 innerhalb derselben Datei zwischen 15 und 30 fps und hat Luecken bis 0,28 s.
 
@@ -24,6 +25,7 @@ dieselbe Schnittstelle liefern: einen Iterator ueber :class:`Frame`.
 from __future__ import annotations
 
 import json
+import math
 import queue
 import re
 import shutil
@@ -33,6 +35,8 @@ from dataclasses import dataclass
 from typing import Iterator
 
 import numpy as np
+
+from .context import FrameContext, SourceContext
 
 FFMPEG = "ffmpeg"
 FFPROBE = "ffprobe"
@@ -68,15 +72,26 @@ class Frame:
     """Ein dekodiertes Einzelbild.
 
     ``index`` zaehlt die **ausgewerteten** Bilder ab 0, ``source_index`` die
-    dekodierten. ``timestamp`` ist der echte Zeitstempel aus dem Video in
-    Sekunden, ``dt`` der Abstand zum vorigen ausgewerteten Bild.
+    dekodierten innerhalb dieses Reader-Laufs/Seeks (None: unbekannt).
+    ``timestamp`` ist Medienzeit in Sekunden, ``dt`` der Abstand zum vorigen
+    ausgewerteten Bild. timestamp_origin unterscheidet Quell-PTS, Schaetzung
+    und nicht spezifizierte Herkunft. Keine UTC- oder globale Frame-Garantie.
     """
 
     index: int
     timestamp: float
     image: np.ndarray  # (H, W, 3), uint8, RGB
-    source_index: int = 0
+    source_index: int | None = None
     dt: float = 0.0
+    context: SourceContext | None = None
+    timestamp_origin: str = "unspecified"
+
+    def reference(self, context: SourceContext | None = None) -> FrameContext:
+        if context is not None and self.context is not None and context != self.context:
+            raise ValueError("frame belongs to a different source/run")
+        height, width = self.image.shape[:2]
+        return FrameContext(self.context or context, self.timestamp, self.index,
+                            self.source_index, width, height, self.timestamp_origin)
 
 
 def _require(tool: str) -> None:
@@ -215,9 +230,11 @@ class FrameReader:
         start: float = 0.0,
         duration: float | None = None,
         cadence: float | None = None,
+        context: SourceContext | None = None,
     ) -> None:
         _require(FFMPEG)
         self.info = info
+        self.context = context
         self.start = max(0.0, float(start))
         self.duration = float(duration) if duration else None
         self.cadence = float(cadence) if cadence else 0.0
@@ -296,8 +313,10 @@ class FrameReader:
                         "ffmpeg lieferte Bilder ohne Zeitstempel. "
                         "Unterstuetzt dieses ffmpeg den Filter 'showinfo'?"
                     )
-                if timestamp != timestamp:  # NaN
+                timestamp_origin = "source_pts"
+                if not math.isfinite(timestamp):
                     timestamp = self.start + self.decoded / max(self.info.fps, 1e-6)
+                    timestamp_origin = "estimated"
 
                 source_index = self.decoded
                 self.decoded += 1
@@ -324,6 +343,8 @@ class FrameReader:
                     image=image,
                     source_index=source_index,
                     dt=dt,
+                    context=self.context,
+                    timestamp_origin=timestamp_origin,
                 )
                 index += 1
         finally:

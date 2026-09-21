@@ -4,7 +4,7 @@
         -> Tracks -> Zusammenfassung -> Rolleneinschaetzung
 
 Dieses Modul verbindet die Stufen und kennt bewusst weder das Dateiformat noch
-die Debugdarstellung. Es bekommt Bilder mit echten Zeitstempeln herein und gibt
+die Debugdarstellung. Es bekommt Bilder mit Medienzeit und deren Herkunft und gibt
 Beobachtungen heraus. Eine andere Bildquelle -- etwa spaeter ein Netzwerkstream
 -- braucht daher nur denselben Iterator zu liefern.
 
@@ -19,10 +19,9 @@ im Speicher; dies ist noch kein begrenzter Live-Puffer.
 Seit M2.1 hat jeder Track zusaetzlich einen Lebenszyklus. Das hat hier zwei
 Folgen:
 
-* Ausschnitte fuer das Bildmodell werden nur fuer **bestaetigte** Tracks
-  gesammelt und bewertet. Eine Geisterspur aus vier schwachen Erkennungen
-  bekommt keine SigLIP-Auswertung -- sie waere ohnehin wertlos.
-* Die Zusammenfassung entsteht trotzdem fuer *jeden* Track. Vorlaeufige Tracks
+* Ausschnitte fuer das Bildmodell werden nur fuer technisch bestaetigte
+  Tracks gesammelt: eine interne Policy zur Verteilung von Rechenaufwand.
+* Die Zusammenfassung entsteht trotzdem fuer jeden nichtleeren TrackRecord. Vorlaeufige Tracks
   bekommen ihre Bewegungsmerkmale und eine Rolleneinschaetzung allein aus der
   Bewegung; sie verschwinden nicht aus der Ausgabe.
 """
@@ -42,6 +41,7 @@ from .roles import RoleAssessment, RoleConfig, assess, motion_evidence
 from .summary import TrackRecord, TrackSummary, motion_features
 from .tracking import ByteTracker
 from .video import Frame
+from .context import SourceContext
 
 
 @dataclass
@@ -121,6 +121,7 @@ class TrackingPipeline:
         roles: RoleConfig | None = None,
         classifier=None,
         crop_config=None,
+        context: SourceContext | None = None,
     ) -> None:
         self.detector = detector
         self.tracker = tracker
@@ -130,6 +131,8 @@ class TrackingPipeline:
         self.roles = roles or RoleConfig()
         self.classifier = classifier
         self.crop_config = crop_config
+        self.context = context
+        self._frame_dimensions: tuple[int, int] | None = None
 
         self.stats = PipelineStats()
         self.records: dict[int, TrackRecord] = {}
@@ -147,17 +150,19 @@ class TrackingPipeline:
     def _record(self, obs: Observation, image: np.ndarray, track) -> None:
         record = self.records.get(obs.track_id)
         if record is None:
-            record = TrackRecord(track_id=obs.track_id, cls=obs.cls)
+            record = TrackRecord(track_id=obs.track_id, cls=obs.cls,
+                                 tracking_first_seen=track.first_seen,
+                                 first_frame_context=obs.frame_context)
             self.records[obs.track_id] = record
         record.add(obs.timestamp, obs.bbox, obs.confidence)
+        record.last_frame_context = obs.frame_context
 
         record.state = track.lifecycle_name
         record.confirmed_at = track.confirmed_at
         record.confirmed_by = track.confirmed_by
         record.evidence = track.evidence.to_dict()
 
-        # Ausschnitte kosten Zeit und Speicher. Fuer eine Spur, die noch nicht
-        # als Person gilt, lohnt sich beides nicht.
+        # Bestehende technische Crop-Policy; keine Consumer-Freigabe.
         if self.classifier is not None and track.is_confirmed:
             started = time.perf_counter()
             from .visual import consider_crop
@@ -187,6 +192,9 @@ class TrackingPipeline:
             confirmed_at=record.confirmed_at,
             confirmed_by=record.confirmed_by,
             evidence=record.evidence,
+            tracking_first_seen=record.tracking_first_seen,
+            first_frame_context=record.first_frame_context,
+            last_frame_context=record.last_frame_context,
         )
         self.summaries[track_id] = summary
         record.crops.clear()
@@ -197,17 +205,38 @@ class TrackingPipeline:
     def run(
         self, frames: Iterable[Frame], batch_size: int = 1
     ) -> Iterator[tuple[Frame, list[Observation]]]:
-        """Liefert zu jedem ausgewerteten Bild die darin bestaetigten Tracks."""
+        """Liefert Personenobservations beider Lifecycle-Zustaende vor Track-Ende."""
         started = time.perf_counter()
         first_time = None
         last_time = 0.0
 
         for chunk in batched(frames, max(1, batch_size)):
+            # Validate the whole batch before detector/tracker state advances.
+            references = []
+            context = self.context
+            dimensions = self._frame_dimensions
+            for frame in chunk:
+                if frame.context is not None:
+                    if context is not None and frame.context != context:
+                        raise ValueError("one pipeline accepts only one source/run")
+                    if context is None and self.stats.frames:
+                        raise ValueError("cannot identify a run after unidentified frames")
+                    context = frame.context
+            for frame in chunk:
+                ref = frame.reference(context)
+                if self.width not in (0, ref.width) or self.height not in (0, ref.height):
+                    raise ValueError("frame dimensions differ from pipeline dimensions")
+                if dimensions is not None and dimensions != (ref.width, ref.height):
+                    raise ValueError("frame dimensions changed within one run")
+                dimensions = (ref.width, ref.height)
+                references.append(ref)
+            self.context = context
+            self._frame_dimensions = dimensions
             t0 = time.perf_counter()
             detections_per_frame = self.detector.detect_batch([f.image for f in chunk])
             self.stats.detect_seconds += time.perf_counter() - t0
 
-            for frame, detections in zip(chunk, detections_per_frame):
+            for frame, detections, reference in zip(chunk, detections_per_frame, references):
                 if first_time is None:
                     first_time = frame.timestamp
                 last_time = frame.timestamp
@@ -236,6 +265,7 @@ class TrackingPipeline:
                         bbox=tuple(float(v) for v in track.tlbr),
                         frame=frame.index,
                         state=track.lifecycle_name,
+                        frame_context=reference,
                     )
                     for track in tracks
                 ]
@@ -268,8 +298,7 @@ class TrackingPipeline:
         return sorted(self.summaries.values(), key=lambda s: s.first_seen)
 
     def confirmed_summaries(self) -> list[TrackSummary]:
-        """Die fachlich belastbaren Tracks -- nur diese duerfen spaeter ein
-        Ereignis nach aussen erzeugen."""
+        """Optionaler technischer Lifecycle-Filter, keine externe Ausgaberegel."""
         return [s for s in self.sorted_summaries() if s.is_confirmed]
 
     def roles_by_track(self) -> dict[int, TrackSummary]:

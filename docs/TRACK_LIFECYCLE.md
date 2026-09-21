@@ -1,10 +1,13 @@
 # Track Lifecycle
 
-> Eine Erkennung ist noch keine Beobachtung.
+> Track-Bestätigung ist ein technischer Zustand, keine BIB-Bestätigung.
 
-Dieses Dokument beschreibt, wie `race-vision` zwischen einer Spur, die der
-Tracker gerade führt, und einer Beobachtung unterscheidet, auf die ein
-nachgelagertes System etwas bauen darf.
+Dieses Dokument beschreibt den bestehenden technischen Lifecycle einer Spur.
+`provisional` und `confirmed` kennzeichnen die gesammelte Tracking-Evidenz;
+beide Zustände kommen bereits in Personenbeobachtungen vor. `confirmed`
+bestätigt weder einen Athleten noch eine Startnummer und entscheidet nicht,
+ob ein Consumer eine Beobachtung verwenden darf. Der geplante fachliche
+Datenvertrag ist im [Pipeline-Leitfaden](PIPELINE.md) beschrieben.
 
 Umgesetzt in [`racevision/tracking/lifecycle.py`](../racevision/tracking/lifecycle.py).
 
@@ -24,10 +27,10 @@ Detektionsartefakte: eine teilverdeckte Person im Hintergrund, ein Stück
 Absperrband, ein Schatten am Fahrzeug. Sie entstehen, leben zwei bis vier
 Bilder und verschwinden wieder.
 
-Das ist für den Tracker kein Problem — er soll sofort arbeiten und nichts
-wegwerfen. Es ist ein Problem für alles, was *danach* kommt. Wenn später ein
-Ereignis „Person X hat Linie A passiert" entsteht, darf dahinter kein
-Detektionsartefakt stehen.
+Der Lifecycle sammelt deshalb Evidenz über die Stabilität einer Spur. Diese
+kann die interne Weiterverarbeitung steuern, etwa den Aufwand für das
+Bildmodell. Ob die verfügbaren Beobachtungen für eine nachgelagerte Anwendung
+ausreichen, entscheidet deren Consumer anhand der Daten und numerischen Werte.
 
 Die naheliegende Lösung wäre, kurze Tracks zu löschen. Das wäre aus zwei
 Gründen falsch:
@@ -58,14 +61,13 @@ Deshalb wird nicht gelöscht, sondern **unterschieden**.
 
 | Zustand | Bedeutung |
 |---|---|
-| `provisional` | Der Tracker führt die Spur. Ob ein Mensch dahintersteht, ist offen. |
-| `confirmed` | Genug Evidenz. Eine Beobachtung, auf die man etwas bauen darf. |
+| `provisional` | Der Tracker führt die Spur; die technische Bestätigungsregel ist noch nicht erfüllt. |
+| `confirmed` | Die technische Bestätigungsregel wurde erfüllt. Keine Garantie für Identität, Rolle oder BIB-Richtigkeit. |
 
-Der Übergang ist **einseitig**. Ein bestätigter Track wird nie wieder
-vorläufig. Sonst verlöre eine Person, die kurz hinter einem Pfosten
-verschwindet oder deren Confidence im Pulk einbricht, plötzlich ihren
-Stellenwert — und ein nachgelagertes System müsste mit Beobachtungen rechnen,
-die sich rückwirkend zurücknehmen.
+Der Übergang ist **einseitig**. Ein technisch bestätigter Track wird nie wieder
+vorläufig. Eine kurze Verdeckung oder niedrigere Detection-Scores nehmen das
+Erfüllen der Regel nicht zurück. Das ist keine Zusage über die Richtigkeit
+einer späteren BIB-Erkennung.
 
 ### Verhältnis zu ByteTracks eigenem Zustand
 
@@ -78,7 +80,7 @@ Die beiden sind bewusst getrennt:
 
 | | ByteTrack `state` | Lifecycle |
 |---|---|---|
-| Frage | Darf die Spur weiter zugeordnet werden? | Steht dahinter ein Mensch? |
+| Frage | Darf die Spur weiter zugeordnet werden? | Ist die technische Bestätigungsregel erfüllt? |
 | Werte | `NEW`, `TRACKED`, `LOST`, `REMOVED` | `provisional`, `confirmed` |
 | Zugriff | `track.state` | `track.lifecycle`, `track.lifecycle_name` |
 | Richtung | hin und zurück | nur vorwärts |
@@ -129,7 +131,7 @@ Grundbedingung        detections   >= 3
                             │
               ┌─────────────┴─────────────┐
               ▼                           ▼
-   Weg 1: Dauer                Weg 2: Sicherheit
+   Weg 1: Dauer                Weg 2: Detection-Scores
    duration   >= 0,8 s         starke Erkennungen >= 3
    mean_conf  >= 0,50          (jeweils conf >= 0,85)
               │                           │
@@ -156,7 +158,8 @@ sie zählt keine Bilder, sondern setzt Treffer ins Verhältnis zu Versuchen. Bei
 
 * **`detections >= 3`** — zwei Beobachtungen sind eine Linie durch zwei Punkte.
   Sie belegen keine Kontinuität, und eine einzelne Fehldetektion, die zufällig
-  zweimal am selben Fleck auftritt, soll keine Beobachtung erzeugen.
+  zweimal am selben Fleck auftritt, soll die technische Bestätigungsregel
+  noch nicht erfüllen. Eine vorläufige Beobachtung kann trotzdem entstehen.
 * **`continuity >= 0,6`** — eine Spur, die nur in jeder dritten Aktualisierung
   eine Erkennung bekommt, ist keine stabile Person, sondern ein Flackern.
 * **Weg 1** ist der Normalfall: der Track hält eine Weile *und* ist dabei
@@ -184,7 +187,7 @@ Alle Schwellen sitzen in `ConfirmationConfig` und liegen an der Kommandozeile:
 `confirmation_reason()` liefert nicht `True`/`False`, sondern den Namen des
 Weges: `"duration"` oder `"confidence"`. Der steht anschließend in der
 Track-Zusammenfassung unter `confirmed_by`. Damit lässt sich in der Auswertung
-nachlesen, *warum* eine Spur als Beobachtung gilt — und ob ein Weg in der
+nachlesen, *warum* eine Spur technisch bestätigt wurde — und ob ein Weg in der
 Praxis zu großzügig ist.
 
 ---
@@ -193,7 +196,7 @@ Praxis zu großzügig ist.
 
 Der Lifecycle erbt die Zeitbasis aus M2 vollständig:
 
-* `duration` ist reale Zeit in Sekunden, aus den echten Videozeitstempeln (PTS),
+* `duration` ist Medienzeit in Sekunden, aus den Videozeitstempeln (PTS),
   nicht `Anzahl Bilder / fps`.
 * `confirmed_at` ist der Zeitstempel der Zuordnung, die die Bestätigung
   ausgelöst hat.
@@ -204,6 +207,31 @@ Der Lifecycle erbt die Zeitbasis aus M2 vollständig:
 
 Kein Schwellenwert der Regel zählt Bilder.
 
+### Trackbeginn, erste Personenbeobachtung und erste BIB-Beobachtung
+
+Diese drei Zeitpunkte dürfen nicht gleichgesetzt werden:
+
+| Zeitpunkt | Tatsächlicher Repository-Stand |
+|---|---|
+| Beginn des Tracks im Tracking | `Track.activate()` setzt `Track.first_seen` auf die erste diesem Track zugeordnete Detection. Das ist die erste erfasste Sichtbarkeit dieser Spur, nicht zwingend das physische Erscheinen der Person im Video. |
+| Erste ausgegebene Personenbeobachtung | `ByteTracker.update()` gibt nur aktivierte Tracks aus, zusätzlich gefiltert nach Mindestboxfläche. Ein später im Lauf neuer Track wird zunächst noch nicht ausgegeben. `TrackRecord` beginnt erst mit der ersten ausgegebenen Observation; daraus entstehen das heutige Summary-`first_seen` und die M3-Zeitspanne. |
+| Erste BIB-Beobachtung | Noch nicht vorhanden, weil Localization und Recognition fehlen. Weder `confirmed_at` noch die erste M3-Eignung ersetzt diesen Zeitpunkt. |
+
+ByteTracks `is_activated` ist dabei nicht dasselbe wie Lifecycle `confirmed`:
+eine ausgegebene Spur kann weiterhin `provisional` sein. Der tatsächliche
+Trackingbeginn kann deshalb vor dem heutigen Summary-`first_seen` liegen.
+Auch die Dauer in `confirmation_evidence` kann von der Observation-Dauer
+abweichen, weil sie früher zu zählen beginnt.
+
+**Implementiert:** `Track.first_seen` wird als `tracking_first_seen` in den
+`TrackRecord`, die `TrackSummary` und das M3-Profil weitergegeben. Reaktivierung
+setzt diesen Beginn nicht zurück. `first_seen` und `duration` behalten ihre
+Bedeutung als Beginn und Spanne ausgegebener Personenbeobachtungen.
+`first_frame_context` und `last_frame_context` referenzieren deren erstes und
+letztes Bild einschließlich Source/Run und ungerundeter Medienzeit, nicht das
+Aktivierungsbild. Eine erste BIB-Beobachtung bleibt eine spätere Ergänzung.
+Die Tests decken später entstandene und vorübergehend verlorene Tracks ab.
+
 ---
 
 ## Verhalten beim Track-Ende
@@ -213,12 +241,20 @@ ohne Zuordnung, beim Auflösen eines Duplikats oder am Ende des Abschnitts.
 
 Dann gilt:
 
-* Es entsteht **immer** eine Track-Zusammenfassung, auch für vorläufige Tracks.
+* Für jeden Track mit einem nichtleeren `TrackRecord` entsteht eine
+  Zusammenfassung, auch für vorläufige Tracks. Eine nie ausgegebene Spur ohne
+  Personenbeobachtung hat keinen solchen Record.
 * Der Zustand im Moment des Endes ist der Endzustand. Ein Track, der nie
   bestätigt wurde, endet als `provisional` und ist in der Ausgabe als solcher
   erkennbar.
-* Es wird **nichts gelöscht**. Die Trennung ist fachlicher Natur, kein
-  Aufräumen.
+* Vorhandene Beobachtungen bleiben in der Offline-Ausgabe. Der aktive Record
+  wird beim Abschluss entfernt und seine Rollen-Crops werden freigegeben.
+
+`last_seen` der Summary ist die letzte gespeicherte Personenbeobachtung, nicht
+die spätere Timeout-Zeit. Ein Abschluss am Abschnittsende bedeutet nicht, dass
+die Person das Bild verlassen hat. Der CLI schreibt die Zusammenfassungen
+erst nach dem gesamten Lauf; Personenbeobachtungen schreibt er bereits
+währenddessen, mit gepuffertem Datei-I/O.
 
 ---
 
@@ -233,16 +269,16 @@ unverändert. Der Lifecycle steuert nur, *wie viel Aufwand* getrieben wird:
 | Rolleneinschätzung aus Bewegung | ja | ja |
 | Personenausschnitte sammeln | **nein** | ja |
 | SigLIP-2-Bewertung | **nein** | ja |
-| fachlich belastbar | nein | ja |
+| Technische Bestätigungsregel erfüllt | nein | ja |
 
 Vorläufige Tracks bekommen also weiterhin eine vollständige Zusammenfassung
 samt Bewegungsmerkmalen und einer Rolleneinschätzung — nur eben ohne
 Bildevidenz. In der Praxis landen sie fast alle bei `unknown`, weil die
 Verlässlichkeit bei drei Beobachtungen ohnehin gering ist.
 
-Der gesparte Rechenaufwand ist ein Nebeneffekt, nicht der Zweck. Der Zweck ist,
-dass eine Geisterspur keine Rollenaussage erzeugt, die wie ein Ergebnis
-aussieht.
+Diese interne Policy begrenzt die visuelle Weiterverarbeitung. Sie ist weder
+eine BIB-Erkennungsschwelle noch eine Consumer-Freigabe. Auch die automatische
+Rolle ist eine Bildeinschätzung und keine bestätigte Wettkampfteilnahme.
 
 ---
 
@@ -286,10 +322,11 @@ Bei einem nie bestätigten Track:
 }
 ```
 
-Die drei Felder stehen bewusst weit vorn: `state` entscheidet, ob die Zeile eine
-Beobachtung ist oder eine Notiz.
+`state`, `confirmed_at` und `confirmed_by` beschreiben den technischen
+Lifecycle. Beide Zustände sind Daten; keiner erklärt eine BIB für gültig.
 
-Nur bestätigte Tracks filtern:
+Beispiel für eine gezielte technische Auswertung bestätigter Tracks, keine
+Vorgabe für externe Verwendbarkeit:
 
 ```bash
 jq -c 'select(.state == "confirmed")' debug/lauf.tracks.jsonl
@@ -304,8 +341,8 @@ Jede Beobachtungszeile trägt den Zustand **zu diesem Zeitpunkt**:
  "bbox": [812.4, 254.3, 867.4, 455.8], "frame": 431, "state": "provisional"}
 ```
 
-Damit lässt sich nachlesen, ab wann eine Spur als Beobachtung galt — nicht nur,
-wie sie am Ende eingestuft wurde.
+Damit lässt sich nachlesen, ab wann die technische Bestätigungsregel erfüllt
+war — nicht nur, wie die Spur am Ende eingestuft wurde.
 
 ### Debugvideo
 
@@ -317,8 +354,9 @@ athlete 82 %     unknown
 
 `P` statt `ID` markiert einen Track, der **nie** bestätigt wurde. Gezeigt wird
 der Endzustand, nicht der Zustand im jeweiligen Bild: beim Ansehen lautet die
-Frage „war diese Spur je eine Beobachtung?", und die lässt sich nur am fertigen
-Track beantworten.
+Frage „wurde diese Spur jemals technisch bestätigt?“. Diese Offline-Darstellung
+ist kein zeitgetreuer Live-State; dafür tragen die Observations ihren Zustand
+zum jeweiligen Bildzeitpunkt.
 
 Ein Zeichen genügt. Das Bild ist ohnehin voll.
 
@@ -326,17 +364,19 @@ Ein Zeichen genügt. Das Bild ist ohnehin voll.
 
 ## Spätere Bedeutung: Observation Events
 
-Es gibt noch **keine** Schnittstelle nach außen — keine Live Production Engine,
-keine Ereignisse, kein RTSP. M2.1 bereitet nur die Semantik vor:
+Es gibt noch keinen produktiven Live-/Event-Publisher. Die bestehenden
+JSONL-Ausgaben enthalten auch `provisional`-Beobachtungen und entsprechende
+Zusammenfassungen.
 
-```text
-confirmed    → darf später ein Observation Event erzeugen
-provisional  → bleibt interne Beobachtung
-```
+**Geplanter Vertrag:** Verfügbare BIB-Beobachtungen werden vor Track-Ende
+bereitgestellt. Lifecycle- und Rollenfilter dürfen zuvor interne Verarbeitung
+steuern; `confirmed` ist aber keine verbindliche Voraussetzung dafür, dass ein
+Consumer eine ausgegebene Observation verwenden darf. Numerische Werte,
+Medienzeit und Position bleiben maßgeblich für dessen eigene Entscheidung.
 
-Wenn diese Schnittstelle kommt, ist die Regel damit schon entschieden und muss
-nicht nachträglich in eine gewachsene Ausgabe hineingelegt werden.
-`TrackingPipeline.confirmed_summaries()` ist die Stelle, an der sie ansetzt.
+`TrackingPipeline.confirmed_summaries()` bleibt ein optionaler technischer
+Filter. Sein Docstring benennt ausdrücklich, dass er keine externe
+Ausgaberegel festlegt.
 
 ---
 
@@ -357,10 +397,9 @@ nicht nachträglich in eine gewachsene Ausgabe hineingelegt werden.
    große, späte Ausschnitte —, für eine spätere Startnummernerkennung wäre es
    zu prüfen.
 
-4. **Eine einzelne, sehr sichere Erkennung genügt nie.** Das ist Absicht, aber
-   es heißt auch: eine Person, die genau einmal im Bild ist, wird nie eine
-   Beobachtung. Bei 10 Hz ist das eine Zehntelsekunde; das Risiko ist gering,
-   aber es besteht.
+4. **Eine einzelne Detection genügt nie für Lifecycle `confirmed`.** Ob sie
+   bereits eine `provisional`-Observation erzeugt, hängt von ByteTracks
+   Aktivierung und Ausgabefiltern ab; im ersten Update ist das möglich.
 
 5. **Der Lifecycle räumt die Geisterspuren nicht weg**, er kennzeichnet sie
    nur. Wer sie im Debugvideo nicht sehen will, muss sie beim Zeichnen

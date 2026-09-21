@@ -128,7 +128,7 @@ class Track:
 
     @property
     def lifecycle_name(self) -> str:
-        """Der fachliche Zustand als Text -- ``state`` ist hier schon von
+        """Der technische Lifecycle als Text -- ``state`` ist hier schon von
         ByteTracks eigenem Zustandsautomaten belegt."""
         return self.lifecycle.value
 
@@ -185,8 +185,8 @@ class Track:
         self.mean, self.covariance = self.shared_kalman.initiate(self._to_xyah(self._tlwh))
         self.length = 0
         self.state = TrackState.TRACKED
-        # Ein Track im allerersten Bild gilt sofort als bestaetigt, sonst
-        # entstuende am Videoanfang eine unnoetige Luecke.
+        # Im ersten Update sofort fuer die Ausgabe aktiviert.
+        # Dies ist unabhaengig von Lifecycle.CONFIRMED.
         self.is_activated = frame_id == 1
         self.frame_id = frame_id
         self.start_frame = frame_id
@@ -338,7 +338,7 @@ class ByteTracker:
 
         ``boxes`` hat die Form (N, 4) mit (x1, y1, x2, y2), ``scores`` die Form
         (N,). ``timestamp`` ist der echte Zeitstempel der Beobachtung in
-        Sekunden. Zurueck kommen die zu diesem Zeitpunkt bestaetigten Tracks.
+        Sekunden. Zurueck kommen aktivierte Tracks, auch Lifecycle provisional.
         """
         cfg = self.config
         self.frame_id += 1
@@ -452,8 +452,7 @@ class ByteTracker:
         self.removed_ids.update(t.track_id for t in merged)
         removed_now.extend(merged)
 
-        # Nur wirklich vergebene Kennungen melden: unbestaetigte Tracks hatten
-        # nie eine.
+        # Tracks mit vergebener lokaler Kennung melden, auch ohne Lifecycle-Bestaetigung.
         self.finished = [t for t in removed_now if t.track_id > 0]
 
         result = [t for t in self.tracked if t.is_activated]

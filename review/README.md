@@ -191,11 +191,11 @@ python3 review/server.py --m3a /home/tori/race-vision-m3a/debug/m3a-candidates
 Fehlt das Verzeichnis, fehlt der ganze Bereich. Das ist kein Fehler, sondern
 der Normalfall, solange kein M3a-Lauf vorliegt. Die Datei wird **nur gelesen**.
 
-### Nur, was an dieser Stelle schon vorlag
+### Zeitlich gefilterte Sicht auf Offline-Kandidaten
 
 `tracks.jsonl` beschreibt den **fertigen** Track — vier Kandidaten, der beste
-mit 91 %. Beim Ansehen des Videos ist davon nur zu sehen, was zur laufenden
-Sekunde bereits feststand:
+mit einem M3a-Score von 91 %. Beim Ansehen des Videos zeigt der Server daraus
+nur Kandidaten, deren Quellzeit bis zum angezeigten Bild erreicht ist:
 
 ```text
 Bild 118   t = 62,2 s   BIB-Kandidat: noch keiner · 10-20%
@@ -204,9 +204,12 @@ Bild 145   t = 64,8 s   BIB-Kandidat · M3a-Score 43 %            · Bild 2/4 ·
 Bild 162   t = 66,6 s   BIB-Kandidat · M3a-Score 91 %            · Bild 3/4 · >50%
 ```
 
-Bei Sekunde 63,4 sind die 91 % **nicht** zu sehen. Sonst zeigte die Sichtung
-eine Sicherheit, die das System an dieser Stelle nicht hatte — und genau die
-Frage, ob früh genug etwas Brauchbares vorlag, wäre nicht mehr zu beantworten.
+Bei Sekunde 63,4 sind die 91 % **nicht** zu sehen. Der Wert ist eine
+Auswahlbewertung, keine Erkennungssicherheit. Diese Ansicht ist kein Nachweis
+einer Live-Ausgabe: Kandidatenauswahl und relative Schärfebewertung stammen
+aus dem fertigen Offline-Lauf und können spätere Bilder berücksichtigen.
+Ein echter inkrementeller Lauf müsste die Auswahl mit der jeweils verfügbaren
+Historie berechnen. Weder Ausgabezeit noch Live-Latenz werden hier gemessen.
 
 Aus demselben Grund erscheint auch das Endurteil eines Tracks — *kein
 BIB-Kandidat* samt Grund — erst, wenn der Track vorbei ist. Vorher wäre es eine
@@ -234,16 +237,31 @@ genannten.
 
 ### Platz für die echte Erkennung
 
-Jeder Datensatz führt ein Feld `recognition`. Es ist heute immer `null`, weil
-nichts es füllt. Liefert der race-vision-Kern später echte Ergebnisse — mit
-mindestens `track_id`, `source_pts`, `bib` und `evidence` —, landen sie in
-diesem Feld und werden dann, und erst dann, als `BIB 128 · 95 %` dargestellt.
+Jeder aufbereitete M3a-Datensatz führt ein Feld `recognition`. Es ist heute
+immer `null`, weil nichts es füllt. Die bisherigen Platzhalterbegriffe
+`track_id`, `source_pts`, `bib` und `evidence` in `bibresults.py` sind keine
+implementierte OCR-Schnittstelle und kein festgelegtes öffentliches Schema.
+Eine spätere Anzeige echter BIB-Ergebnisse braucht einen eigenen Adapter für
+deren fachlichen Datenvertrag.
 
-Die fachlichen Fragen bleiben bis dahin offen und gehören in den Kern, nicht
-hierher: Aggregation über mehrere Leseversuche, die endgültige Entscheidung für
-eine Nummer, Evidenzschwellen und der Umgang mit widersprüchlichen Ergebnissen.
-Das Sichtungswerkzeug enthält davon nichts — es bleibt reiner Abnehmer
-vorhandener Artefakte.
+**Geplante Verantwortung des Kerns:** BIB-Beobachtungen mit Medienzeit,
+Personen-/BIB-Position und getrennten numerischen Erkennungswerten; später
+numerische Aggregation derselben Beobachtungen für laufende und abgeschlossene
+Tracks. Vorhandene alternative Nummernkandidaten sollen erhalten bleiben.
+
+**Verantwortung der Consumer:** ob eine Nummer für ihren Zweck ausreichend
+sicher oder verwendbar ist, Startlistenabgleich sowie Renn-, GFX- und
+Produktionsentscheidungen. Dafür legt Race Vision keine verbindlichen
+Evidenzschwellen oder endgültige Bestätigung fest. Der interne Lifecycle
+`confirmed` und die M3-Auswahl steuern technische Verarbeitung, keine
+Consumer-Freigabe.
+
+Review bleibt Abnehmer von Entwicklungsartefakten und ist keine öffentliche
+Live-API. Debugzustände und menschliche Labels müssen nicht in den geplanten
+Beobachtungsvertrag gelangen. Details:
+[`../docs/PIPELINE.md`](../docs/PIPELINE.md). Auch die Docstrings in
+`bibresults.py` beschreiben künftige BIB-Ergebnisse ohne Consumer-Freigabe;
+dadurch entsteht noch keine implementierte Localization oder Recognition.
 
 Damit eine gelesene Nummer nicht versehentlich als Eignung erscheint, wird eine
 Zeile mit solchen Feldern beim Einlesen übergangen statt umgedeutet.

@@ -1,4 +1,4 @@
-"""Rolleneinschaetzung fuer einen vollstaendigen Person-Track.
+"""Rolleneinschaetzung aus der verfuegbaren Person-Track-Historie.
 
 race-vision erkennt Personen. Ob eine Person *wahrscheinlich* ein Sportler ist,
 ist eine zusaetzliche Beobachtung -- keine Auswahl. Der Track bleibt immer
@@ -7,7 +7,7 @@ Zuschauer eingeschaetzt wurde.
 
 Vier moegliche Rollen:
 
-``athlete``     nimmt am Wettkampf teil
+``athlete``     Bildevidenz fuer Sportlerrolle, keine bestaetigte Teilnahme
 ``official``    Kampfrichter, Streckenposten, Helfer
 ``spectator``   Zuschauer
 ``unknown``     die Evidenz reicht nicht

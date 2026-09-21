@@ -23,8 +23,16 @@ TIME_TOLERANCE = 0.002
 def candidate_times(profiles: list[TrackProfile]) -> tuple[np.ndarray, dict[float, list]]:
     """Sammelt die Zeitpunkte, zu denen ein Originalframe gebraucht wird."""
     wanted: dict[float, list[tuple[TrackProfile, FrameCandidate]]] = defaultdict(list)
+    sources = {p.source_context for p in profiles}
+    if len(sources) > 1:
+        raise ValueError("candidate batch must belong to one source/run")
+    if len({p.track_id for p in profiles}) != len(profiles):
+        raise ValueError("duplicate track in candidate batch")
     for profile in profiles:
         for candidate in profile.candidates:
+            ref = candidate.frame_context
+            if candidate.track_id != profile.track_id or (ref.source if ref else None) != profile.source_context:
+                raise ValueError("candidate does not belong to its profile")
             wanted[candidate.timestamp].append((profile, candidate))
     return np.array(sorted(wanted), dtype=np.float64), dict(wanted)
 
@@ -45,6 +53,7 @@ def collect_candidate_crops(
     stats = {"decoded": 0, "matched": 0, "missing": 0, "seconds": 0.0, "peak_tracks": 0}
     if times.size == 0:
         return stats
+    source = profiles[0].source_context
 
     remaining = {p.track_id: len(p.candidates) for p in profiles if p.candidates}
     by_track = {p.track_id: p for p in profiles}
@@ -53,6 +62,8 @@ def collect_candidate_crops(
     started = time.perf_counter()
     seen: set[float] = set()
     for frame in frames:
+        if frame.context is not None and frame.context != source:
+            raise ValueError("pixel source differs from candidate source/run")
         stats["decoded"] += 1
         index = int(np.searchsorted(times, frame.timestamp))
         for probe in (index - 1, index):
@@ -65,11 +76,16 @@ def collect_candidate_crops(
             stats["matched"] += 1
             for profile, candidate in wanted[key]:
                 height, width = frame.image.shape[:2]
+                ref = candidate.frame_context
+                if ref is not None and (width, height) != (ref.width, ref.height):
+                    raise ValueError("pixel dimensions differ from candidate frame")
                 box = crop_box(candidate.bbox, width, height, config)
                 if box is not None:
                     x1, y1, x2, y2 = box
                     candidate.sharpness = sharpness(frame.image[y1:y2, x1:x2])
                     candidate.crop_bbox = box
+                    candidate.crop_timestamp = frame.timestamp
+                    candidate.crop_timestamp_origin = frame.timestamp_origin
                     candidate.crop_size = (x2 - x1, y2 - y1)
                     # Own the crop before the caller advances or reuses its
                     # frame buffer; callbacks may outlive the source frame.

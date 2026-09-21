@@ -21,8 +21,26 @@ from .video import Frame
 from .visual import CropConfig
 
 
+# These new metadata fields are tested in test_context. This projection is
+# only a regression comparison against the frozen pre-change algorithm output;
+# production serialization has exactly one representation.
+CONTEXT_FIELDS = {
+    "frame_context", "source_context", "tracking_first_seen",
+    "first_frame_context", "last_frame_context", "crop_bbox", "crop_timestamp",
+    "crop_timestamp_origin", "geometry_score", "quality_score", "sharp_quality",
+}
+
+
+def baseline_values(value):
+    if isinstance(value, dict):
+        return {k: baseline_values(v) for k, v in value.items() if k not in CONTEXT_FIELDS}
+    if isinstance(value, list):
+        return [baseline_values(v) for v in value]
+    return value
+
+
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(baseline_values(value), sort_keys=True).encode()).hexdigest()
 
 
 def observations():
@@ -78,7 +96,7 @@ def pipeline_baseline():
     pipeline, classifier, frames = pipeline_case()
     rows = [o.to_dict() for _, obs in pipeline.run(frames) for o in obs]
     return dict(observations_sha256=digest(rows),
-                summaries=[s.to_dict() for s in pipeline.sorted_summaries()],
+                summaries=[baseline_values(s.to_dict()) for s in pipeline.sorted_summaries()],
                 classifier_calls=classifier.calls, classifier_crops=classifier.crops,
                 skipped_visual=pipeline.skipped_visual,
                 records_left=len(pipeline.records))

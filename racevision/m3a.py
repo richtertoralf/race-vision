@@ -49,6 +49,8 @@ from .bib import (
     FrameCandidate,
     size_bin,
 )
+from .context import FrameContext
+
 from .bib_offline import (
     EXPLORATION, REFERENCE, OfflineBibConfig as BibConfig,
     OfflineTrackProfile as TrackProfile, profile_track,
@@ -63,11 +65,17 @@ from .bib_pixels import candidate_times, collect_candidate_crops, reduce_availab
 
 def load_summaries(path: str) -> dict[int, dict]:
     summaries: dict[int, dict] = {}
+    sources = set()
     with open(path, encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
                 record = json.loads(line)
-                summaries[int(record["track_id"])] = record
+                ref = FrameContext.from_dict(record.get("first_frame_context"))
+                sources.add(ref.source if ref else None)
+                track_id = int(record["track_id"])
+                if len(sources) > 1 or track_id in summaries:
+                    raise ValueError("summary file mixes sources/runs or repeats a track")
+                summaries[track_id] = record
     return summaries
 
 
@@ -78,11 +86,16 @@ def load_observations(path: str) -> dict[int, list[dict]]:
     bleibt die Reihenfolge damit erhalten.
     """
     by_track: dict[int, list[dict]] = defaultdict(list)
+    sources = set()
     with open(path, encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
                 continue
             record = json.loads(line)
+            ref = FrameContext.from_dict(record.get("frame_context"))
+            sources.add(ref.source if ref else None)
+            if len(sources) > 1:
+                raise ValueError("observation file mixes sources/runs")
             by_track[int(record["track_id"])].append(
                 {
                     "timestamp": float(record["timestamp"]),
@@ -90,6 +103,7 @@ def load_observations(path: str) -> dict[int, list[dict]]:
                     "confidence": float(record.get("confidence", 0.0)),
                     "frame": int(record.get("frame", -1)),
                     "state": record.get("state", "provisional"),
+                    "frame_context": record.get("frame_context"),
                 }
             )
     return dict(by_track)

@@ -306,6 +306,13 @@ Auswertung unter `/api/ground-truth/report` weist deshalb je Video getrennt aus.
 
 ## Vollständig oder teilweise gesichtet
 
+Ground Truth darf in einem Evaluationslauf festlegen, welche Tracks zur
+bewerteten Kohorte gehören. Das ist eine Eigenschaft der Messung. Der
+produktive Detector-, Tracking- und M3-Pfad verwendet diese Labels nicht; ein
+Label kann dort weder einen Track auswählen noch eine Kandidatenentscheidung
+ändern. Deshalb sind Kohortenwahl und Produktionsabhängigkeit getrennt zu
+berichten.
+
 | `coverage` | Bedeutung |
 |---|---|
 | `partial` | Vorgabe. Es wurde ein Teil gesichtet; über den Rest wird nichts behauptet. |

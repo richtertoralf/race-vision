@@ -2,12 +2,12 @@
 
 > Groß genug für einen Leseversuch ist noch keine gelesene Startnummer.
 
-Dieses Dokument beschreibt die erste Hälfte von M3a: die Entscheidung, **welche
-bestätigten Tracks überhaupt für eine Startnummernerkennung taugen**, und die
-Auswahl der wenigen Originalframes, die ein späterer Leseversuch bekommt.
+Dieses Dokument beschreibt M3: die Entscheidung, **welche Tracks überhaupt für
+eine spätere Startnummernerkennung taugen**, und die Auswahl der wenigen
+Originalframes, die ein späterer Leseversuch bekommt.
 
-Es wird **keine Startnummer gelesen und keine lokalisiert.** Das gehört zur
-zweiten Hälfte von M3a beziehungsweise zu M3b.
+Es wird **keine Startnummer gelesen und keine lokalisiert.** Localization und
+Recognition/OCR sind nachgelagerte Stufen und noch nicht implementiert.
 
 Umgesetzt in [`racevision/bib.py`](../racevision/bib.py), aufgerufen über
 [`racevision/m3a.py`](../racevision/m3a.py).
@@ -49,19 +49,19 @@ confirmed track → automatische Athlete-Einstufung → BIB-Eignung
 → Kandidatenframes → BIB-Lokalisierung → OCR → Beobachtungsereignis
 ```
 
-Ein M3a-Lauf funktioniert ohne jede Ground-Truth-Datei vollständig. Die
-menschlichen Label hängen sich **daneben**, nicht dazwischen:
+Ein M3-Lauf funktioniert ohne jede Ground-Truth-Datei vollständig. Die
+menschlichen Labels gehören ausschließlich in einen separaten Evaluationslauf:
 
 | | ohne Ground Truth | mit Ground Truth |
 |---|---|---|
-| Auswahl der Tracks | `confirmed` + automatisch `athlete` | **unverändert** |
-| Kandidatenframes | aus dem ganzen Track | **unverändert** |
-| zusätzlich | – | Referenzgruppe, Vergleich automatisch/menschlich, Ausschluss verworfener Tracks |
+| Auswahl der Tracks | Produktionspolicy aus Lifecycle/Rolle | **unverändert** |
+| Kandidatenframes | aus den ausgewählten Tracks | **unverändert** |
+| zusätzlich | – | Bewertete Kohorte anhand menschlicher Labels |
 
-In der Ausgabe steht das an jedem Track: `production_selected` sagt, ob der
-Produktionspfad ihn gewählt hätte — berechnet ausschließlich aus Lebenszyklus
-und automatischer Rolle, ohne jeden Blick auf ein menschliches Urteil. Genau
-daran lässt sich messen, was die Heuristik verfehlt.
+Im Legacy-Evaluationsformat sagt `production_selected`, ob der Produktionspfad
+ihn gewählt hätte. Das wird unabhängig vom menschlichen Urteil berechnet. Die
+Labels dürfen die bewertete Kohorte bestimmen; sie verändern nicht die
+Produktionsberechnung.
 
 ---
 
@@ -474,9 +474,9 @@ Nummerngrößen die Frage verwaschen.
 
 ## Aufruf
 
-M3a **rechnet nichts neu.** Es liest die Ausgabe eines abgeschlossenen
-M2.1-Laufs und holt sich die Originalframes aus dem Quellvideo. Weder Detektor
-noch Tracker noch Rollenmodell laufen dabei.
+M3 führt weder Detektor, Tracker noch Rollenmodell erneut aus. Es liest die
+Ausgabe eines M2.1-Laufs, berechnet daraus die M3-Profile und holt sich die
+Originalframes aus dem Quellvideo.
 
 Das ist Absicht: M3a bewegt sich auf genau den Tracks, die M2.1 gemeldet hat,
 damit ein Unterschied im Ergebnis auch wirklich M3a zuzuschreiben ist.
@@ -526,9 +526,11 @@ Die Größenleiter der bestätigten Athleten, von klein nach groß:
 Die Schärfe braucht die Pixel, die Größe nicht. Deshalb diese Reihenfolge:
 dekodiert wird nur, was die Geometrie schon überstanden hat.
 
-Ein Track wird abgeschlossen, sobald sein letzter vorausgewählter Zeitpunkt
-vorbeigelaufen ist; seine Ausschnitte sind danach wieder frei. Ohne das läge
-am Ende der ganze Lauf im Speicher.
+Die wiederverwendbaren Profil- und Pixelberechnungen benötigen keinen
+abgeschlossenen Track. Der bestehende Offline-Adapter verarbeitet weiterhin
+den vollständigen Lauf und gibt die bisherigen Dateien aus; ein späterer
+inkrementeller Aufrufer kann eine bereits verfügbare Kandidatenmenge früher
+weitergeben.
 
 ---
 

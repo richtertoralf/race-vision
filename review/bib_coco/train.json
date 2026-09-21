@@ -1,0 +1,4339 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "file_name": "m2.1-A-crosslauf-sport/track-0006/01_t00063.431.jpg",
+      "width": 77,
+      "height": 208,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 6,
+      "timestamp": 63.431,
+      "frame": 131,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 2,
+      "file_name": "m2.1-A-crosslauf-sport/track-0006/02_t00064.764.jpg",
+      "width": 104,
+      "height": 292,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 6,
+      "timestamp": 64.764,
+      "frame": 144,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 3,
+      "file_name": "m2.1-A-crosslauf-sport/track-0016/01_t00098.094.jpg",
+      "width": 80,
+      "height": 252,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 16,
+      "timestamp": 98.094,
+      "frame": 471,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 4,
+      "file_name": "m2.1-A-crosslauf-sport/track-0016/04_t00100.710.jpg",
+      "width": 175,
+      "height": 307,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 16,
+      "timestamp": 100.71,
+      "frame": 494,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 5,
+      "file_name": "m2.1-A-crosslauf-sport/track-0019/01_t00106.309.jpg",
+      "width": 77,
+      "height": 225,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 19,
+      "timestamp": 106.309,
+      "frame": 550,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 25,
+          "crop": "track-0025/01_t00106.309.jpg"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file_name": "m2.1-A-crosslauf-sport/track-0019/02_t00107.642.jpg",
+      "width": 112,
+      "height": 342,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 19,
+      "timestamp": 107.642,
+      "frame": 563,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 7,
+      "file_name": "m2.1-A-crosslauf-sport/track-0038/01_t00111.740.jpg",
+      "width": 116,
+      "height": 288,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 38,
+      "timestamp": 111.74,
+      "frame": 601,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 8,
+      "file_name": "m2.1-A-crosslauf-sport/track-0038/02_t00112.173.jpg",
+      "width": 169,
+      "height": 415,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 38,
+      "timestamp": 112.173,
+      "frame": 604,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 9,
+      "file_name": "m2.1-A-crosslauf-sport/track-0043/01_t00124.528.jpg",
+      "width": 70,
+      "height": 207,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 43,
+      "timestamp": 124.528,
+      "frame": 727,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 10,
+      "file_name": "m2.1-A-crosslauf-sport/track-0043/02_t00125.994.jpg",
+      "width": 100,
+      "height": 305,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 43,
+      "timestamp": 125.994,
+      "frame": 742,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 11,
+      "file_name": "m2.1-A-crosslauf-sport/track-0047/01_t00134.554.jpg",
+      "width": 96,
+      "height": 258,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 47,
+      "timestamp": 134.554,
+      "frame": 823,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 12,
+      "file_name": "m2.1-A-crosslauf-sport/track-0047/02_t00135.588.jpg",
+      "width": 173,
+      "height": 467,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 47,
+      "timestamp": 135.588,
+      "frame": 832,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 13,
+      "file_name": "m2.1-A-crosslauf-sport/track-0052/01_t00136.371.jpg",
+      "width": 73,
+      "height": 214,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 52,
+      "timestamp": 136.371,
+      "frame": 838,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 14,
+      "file_name": "m2.1-A-crosslauf-sport/track-0052/02_t00137.304.jpg",
+      "width": 99,
+      "height": 279,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 52,
+      "timestamp": 137.304,
+      "frame": 847,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 15,
+      "file_name": "m2.1-A-crosslauf-sport/track-0058/01_t00142.836.jpg",
+      "width": 104,
+      "height": 320,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 58,
+      "timestamp": 142.836,
+      "frame": 899,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 16,
+      "file_name": "m2.1-A-crosslauf-sport/track-0058/02_t00143.835.jpg",
+      "width": 177,
+      "height": 472,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 58,
+      "timestamp": 143.835,
+      "frame": 909,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 17,
+      "file_name": "m2.1-A-crosslauf-sport/track-0070/01_t00146.235.jpg",
+      "width": 90,
+      "height": 291,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 70,
+      "timestamp": 146.235,
+      "frame": 933,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 18,
+      "file_name": "m2.1-A-crosslauf-sport/track-0070/02_t00147.035.jpg",
+      "width": 131,
+      "height": 410,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 70,
+      "timestamp": 147.035,
+      "frame": 941,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 19,
+      "file_name": "m2.1-A-crosslauf-sport/track-0071/01_t00153.433.jpg",
+      "width": 98,
+      "height": 253,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 71,
+      "timestamp": 153.433,
+      "frame": 1001,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 20,
+      "file_name": "m2.1-A-crosslauf-sport/track-0071/02_t00154.699.jpg",
+      "width": 128,
+      "height": 369,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 71,
+      "timestamp": 154.699,
+      "frame": 1014,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 21,
+      "file_name": "m2.1-A-crosslauf-sport/track-0078/01_t00177.095.jpg",
+      "width": 96,
+      "height": 281,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 78,
+      "timestamp": 177.095,
+      "frame": 1233,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 22,
+      "file_name": "m2.1-A-crosslauf-sport/track-0078/03_t00178.761.jpg",
+      "width": 164,
+      "height": 471,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 78,
+      "timestamp": 178.761,
+      "frame": 1250,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 23,
+      "file_name": "m2.1-A-crosslauf-sport/track-0079/01_t00173.430.jpg",
+      "width": 78,
+      "height": 239,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 79,
+      "timestamp": 173.43,
+      "frame": 1197,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 24,
+      "file_name": "m2.1-A-crosslauf-sport/track-0079/03_t00175.362.jpg",
+      "width": 143,
+      "height": 403,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 79,
+      "timestamp": 175.362,
+      "frame": 1216,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 25,
+      "file_name": "m2.1-A-crosslauf-sport/track-0088/02_t00181.561.jpg",
+      "width": 54,
+      "height": 161,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 88,
+      "timestamp": 181.561,
+      "frame": 1278,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 94,
+          "crop": "track-0094/02_t00181.561.jpg"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "file_name": "m2.1-A-crosslauf-sport/track-0088/03_t00181.961.jpg",
+      "width": 61,
+      "height": 187,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 88,
+      "timestamp": 181.961,
+      "frame": 1282,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 27,
+      "file_name": "m2.1-A-crosslauf-sport/track-0090/01_t00182.094.jpg",
+      "width": 104,
+      "height": 281,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 90,
+      "timestamp": 182.094,
+      "frame": 1283,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 28,
+      "file_name": "m2.1-A-crosslauf-sport/track-0090/02_t00183.332.jpg",
+      "width": 148,
+      "height": 397,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 90,
+      "timestamp": 183.332,
+      "frame": 1294,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 29,
+      "file_name": "m2.1-A-crosslauf-sport/track-0106/01_t00231.074.jpg",
+      "width": 73,
+      "height": 213,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 106,
+      "timestamp": 231.074,
+      "frame": 1752,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 30,
+      "file_name": "m2.1-A-crosslauf-sport/track-0106/02_t00232.940.jpg",
+      "width": 115,
+      "height": 314,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 106,
+      "timestamp": 232.94,
+      "frame": 1771,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 31,
+      "file_name": "m2.1-A-crosslauf-sport/track-0107/01_t00253.768.jpg",
+      "width": 88,
+      "height": 279,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 107,
+      "timestamp": 253.768,
+      "frame": 1962,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 32,
+      "file_name": "m2.1-A-crosslauf-sport/track-0107/02_t00255.477.jpg",
+      "width": 119,
+      "height": 368,
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 107,
+      "timestamp": 255.477,
+      "frame": 1979,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 33,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0047/t00157.933.jpg",
+      "width": 117,
+      "height": 209,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 47,
+      "timestamp": 157.933,
+      "frame": 479,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 34,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0047/t00158.833.jpg",
+      "width": 128,
+      "height": 228,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 47,
+      "timestamp": 158.833,
+      "frame": 488,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 35,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0072/t00157.334.jpg",
+      "width": 80,
+      "height": 152,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 72,
+      "timestamp": 157.334,
+      "frame": 473,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 36,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0072/t00159.633.jpg",
+      "width": 116,
+      "height": 228,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 72,
+      "timestamp": 159.633,
+      "frame": 496,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 37,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0087/t00178.528.jpg",
+      "width": 84,
+      "height": 182,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 87,
+      "timestamp": 178.528,
+      "frame": 685,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 38,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0087/t00179.228.jpg",
+      "width": 82,
+      "height": 183,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 87,
+      "timestamp": 179.228,
+      "frame": 692,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 39,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0098/t00162.432.jpg",
+      "width": 292,
+      "height": 641,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 98,
+      "timestamp": 162.432,
+      "frame": 524,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 40,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0098/t00163.232.jpg",
+      "width": 402,
+      "height": 720,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 98,
+      "timestamp": 163.232,
+      "frame": 532,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 41,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0130/t00185.326.jpg",
+      "width": 80,
+      "height": 167,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 130,
+      "timestamp": 185.326,
+      "frame": 753,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 42,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0130/t00186.626.jpg",
+      "width": 76,
+      "height": 159,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 130,
+      "timestamp": 186.626,
+      "frame": 766,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 43,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.325.jpg",
+      "width": 74,
+      "height": 155,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 142,
+      "timestamp": 191.325,
+      "frame": 813,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 44,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.425.jpg",
+      "width": 80,
+      "height": 158,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 142,
+      "timestamp": 191.425,
+      "frame": 814,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 45,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0145/t00192.724.jpg",
+      "width": 83,
+      "height": 185,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 145,
+      "timestamp": 192.724,
+      "frame": 827,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 46,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0145/t00193.124.jpg",
+      "width": 87,
+      "height": 189,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 145,
+      "timestamp": 193.124,
+      "frame": 831,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 47,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0146/t00189.825.jpg",
+      "width": 83,
+      "height": 268,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 146,
+      "timestamp": 189.825,
+      "frame": 798,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 48,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0146/t00192.124.jpg",
+      "width": 237,
+      "height": 536,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 146,
+      "timestamp": 192.124,
+      "frame": 821,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 49,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0206/t00268.838.jpg",
+      "width": 93,
+      "height": 173,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 206,
+      "timestamp": 268.838,
+      "frame": 1588,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 50,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0206/t00270.337.jpg",
+      "width": 130,
+      "height": 239,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 206,
+      "timestamp": 270.337,
+      "frame": 1603,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 51,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.130.jpg",
+      "width": 92,
+      "height": 178,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 223,
+      "timestamp": 298.13,
+      "frame": 1881,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 52,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.630.jpg",
+      "width": 83,
+      "height": 170,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 223,
+      "timestamp": 298.63,
+      "frame": 1886,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 53,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0263/t00317.425.jpg",
+      "width": 116,
+      "height": 202,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 263,
+      "timestamp": 317.425,
+      "frame": 2074,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 54,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0263/t00318.125.jpg",
+      "width": 121,
+      "height": 217,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 263,
+      "timestamp": 318.125,
+      "frame": 2081,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 55,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0283/t00321.824.jpg",
+      "width": 141,
+      "height": 486,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 283,
+      "timestamp": 321.824,
+      "frame": 2118,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 56,
+      "file_name": "m2.1-B-rollski-sport/localization_crops/track-0283/t00322.824.jpg",
+      "width": 238,
+      "height": 720,
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 283,
+      "timestamp": 322.824,
+      "frame": 2128,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "localization_smoke"
+    },
+    {
+      "id": 57,
+      "file_name": "m2.1-C-rollski-publikum/track-0119/01_t01299.230.jpg",
+      "width": 56,
+      "height": 168,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 119,
+      "timestamp": 1299.23,
+      "frame": 1492,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 58,
+      "file_name": "m2.1-C-rollski-publikum/track-0119/02_t01300.430.jpg",
+      "width": 99,
+      "height": 293,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 119,
+      "timestamp": 1300.43,
+      "frame": 1504,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 59,
+      "file_name": "m2.1-C-rollski-publikum/track-0125/03_t01299.030.jpg",
+      "width": 93,
+      "height": 298,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 125,
+      "timestamp": 1299.03,
+      "frame": 1490,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 60,
+      "file_name": "m2.1-C-rollski-publikum/track-0125/04_t01299.230.jpg",
+      "width": 115,
+      "height": 338,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 125,
+      "timestamp": 1299.23,
+      "frame": 1492,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 61,
+      "file_name": "m2.1-C-rollski-publikum/track-0130/01_t01296.740.jpg",
+      "width": 89,
+      "height": 201,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 130,
+      "timestamp": 1296.74,
+      "frame": 1467,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 62,
+      "file_name": "m2.1-C-rollski-publikum/track-0130/02_t01297.640.jpg",
+      "width": 133,
+      "height": 264,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 130,
+      "timestamp": 1297.64,
+      "frame": 1476,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 63,
+      "file_name": "m2.1-C-rollski-publikum/track-0131/01_t01296.640.jpg",
+      "width": 98,
+      "height": 194,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 131,
+      "timestamp": 1296.64,
+      "frame": 1466,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 64,
+      "file_name": "m2.1-C-rollski-publikum/track-0131/02_t01297.640.jpg",
+      "width": 131,
+      "height": 236,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 131,
+      "timestamp": 1297.64,
+      "frame": 1476,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 65,
+      "file_name": "m2.1-C-rollski-publikum/track-0133/01_t01296.140.jpg",
+      "width": 73,
+      "height": 156,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 133,
+      "timestamp": 1296.14,
+      "frame": 1461,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-rollski-oederan",
+          "track_id": 1962,
+          "crop": "track-1962/01_t01296.140.jpg"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "file_name": "m2.1-C-rollski-publikum/track-0133/04_t01297.940.jpg",
+      "width": 95,
+      "height": 223,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 133,
+      "timestamp": 1297.94,
+      "frame": 1479,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 67,
+      "file_name": "m2.1-C-rollski-publikum/track-0143/01_t01298.340.jpg",
+      "width": 112,
+      "height": 279,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 143,
+      "timestamp": 1298.34,
+      "frame": 1483,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 68,
+      "file_name": "m2.1-C-rollski-publikum/track-0143/02_t01298.640.jpg",
+      "width": 132,
+      "height": 327,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 143,
+      "timestamp": 1298.64,
+      "frame": 1486,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 69,
+      "file_name": "m2.1-C-rollski-publikum/track-0147/01_t01297.340.jpg",
+      "width": 48,
+      "height": 176,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 147,
+      "timestamp": 1297.34,
+      "frame": 1473,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 70,
+      "file_name": "m2.1-C-rollski-publikum/track-0147/02_t01297.940.jpg",
+      "width": 59,
+      "height": 196,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 147,
+      "timestamp": 1297.94,
+      "frame": 1479,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 71,
+      "file_name": "m2.1-C-rollski-publikum/track-0148/01_t01300.430.jpg",
+      "width": 78,
+      "height": 179,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 148,
+      "timestamp": 1300.43,
+      "frame": 1504,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 72,
+      "file_name": "m2.1-C-rollski-publikum/track-0148/02_t01301.730.jpg",
+      "width": 93,
+      "height": 208,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 148,
+      "timestamp": 1301.73,
+      "frame": 1517,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 73,
+      "file_name": "m2.1-C-rollski-publikum/track-0150/01_t01303.730.jpg",
+      "width": 103,
+      "height": 181,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 150,
+      "timestamp": 1303.73,
+      "frame": 1537,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 74,
+      "file_name": "m2.1-C-rollski-publikum/track-0150/02_t01305.330.jpg",
+      "width": 143,
+      "height": 243,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 150,
+      "timestamp": 1305.33,
+      "frame": 1553,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 75,
+      "file_name": "m2.1-C-rollski-publikum/track-0151/01_t01299.430.jpg",
+      "width": 107,
+      "height": 274,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 151,
+      "timestamp": 1299.43,
+      "frame": 1494,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 76,
+      "file_name": "m2.1-C-rollski-publikum/track-0151/02_t01300.630.jpg",
+      "width": 97,
+      "height": 239,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 151,
+      "timestamp": 1300.63,
+      "frame": 1506,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 77,
+      "file_name": "m2.1-C-rollski-publikum/track-0155/01_t01299.730.jpg",
+      "width": 154,
+      "height": 415,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 155,
+      "timestamp": 1299.73,
+      "frame": 1497,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 78,
+      "file_name": "m2.1-C-rollski-publikum/track-0155/02_t01299.830.jpg",
+      "width": 155,
+      "height": 417,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 155,
+      "timestamp": 1299.83,
+      "frame": 1498,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 79,
+      "file_name": "m2.1-C-rollski-publikum/track-0178/01_t01302.730.jpg",
+      "width": 188,
+      "height": 432,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 178,
+      "timestamp": 1302.73,
+      "frame": 1527,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 80,
+      "file_name": "m2.1-C-rollski-publikum/track-0178/03_t01303.230.jpg",
+      "width": 251,
+      "height": 540,
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 178,
+      "timestamp": 1303.23,
+      "frame": 1532,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 81,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0007/01_t00919.797.jpg",
+      "width": 69,
+      "height": 196,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 7,
+      "timestamp": 919.797,
+      "frame": 188,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 82,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0007/03_t00920.813.jpg",
+      "width": 120,
+      "height": 348,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 7,
+      "timestamp": 920.813,
+      "frame": 196,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 83,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0019/01_t00920.813.jpg",
+      "width": 72,
+      "height": 206,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 19,
+      "timestamp": 920.813,
+      "frame": 196,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 534,
+          "crop": "track-0534/01_t00920.813.jpg"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0019/02_t00921.922.jpg",
+      "width": 102,
+      "height": 301,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 19,
+      "timestamp": 921.922,
+      "frame": 205,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 85,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0024/01_t00925.454.jpg",
+      "width": 79,
+      "height": 238,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 24,
+      "timestamp": 925.454,
+      "frame": 240,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 86,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0024/02_t00926.920.jpg",
+      "width": 120,
+      "height": 349,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 24,
+      "timestamp": 926.92,
+      "frame": 255,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 87,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0045/01_t00938.912.jpg",
+      "width": 104,
+      "height": 304,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 45,
+      "timestamp": 938.912,
+      "frame": 371,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 88,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0050/01_t00947.876.jpg",
+      "width": 80,
+      "height": 248,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 50,
+      "timestamp": 947.876,
+      "frame": 459,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 89,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0050/02_t00949.176.jpg",
+      "width": 109,
+      "height": 319,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 50,
+      "timestamp": 949.176,
+      "frame": 472,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 90,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0072/01_t00960.390.jpg",
+      "width": 76,
+      "height": 227,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 72,
+      "timestamp": 960.39,
+      "frame": 579,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 91,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0072/02_t00961.923.jpg",
+      "width": 113,
+      "height": 330,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 72,
+      "timestamp": 961.923,
+      "frame": 594,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 92,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0079/01_t00967.588.jpg",
+      "width": 63,
+      "height": 175,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 79,
+      "timestamp": 967.588,
+      "frame": 651,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 93,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0079/02_t00968.588.jpg",
+      "width": 105,
+      "height": 288,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 79,
+      "timestamp": 968.588,
+      "frame": 661,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 94,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0087/01_t00977.428.jpg",
+      "width": 68,
+      "height": 202,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 87,
+      "timestamp": 977.428,
+      "frame": 743,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 602,
+          "crop": "track-0602/01_t00977.428.jpg"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0087/02_t00978.528.jpg",
+      "width": 112,
+      "height": 320,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 87,
+      "timestamp": 978.528,
+      "frame": 754,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 96,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0116/01_t01013.410.jpg",
+      "width": 79,
+      "height": 217,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 116,
+      "timestamp": 1013.41,
+      "frame": 1094,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 97,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0116/03_t01014.510.jpg",
+      "width": 127,
+      "height": 370,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 116,
+      "timestamp": 1014.51,
+      "frame": 1105,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 98,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0124/01_t01042.370.jpg",
+      "width": 74,
+      "height": 211,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 124,
+      "timestamp": 1042.37,
+      "frame": 1383,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 99,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0124/02_t01043.300.jpg",
+      "width": 100,
+      "height": 279,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 124,
+      "timestamp": 1043.3,
+      "frame": 1392,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 100,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0128/01_t01055.110.jpg",
+      "width": 100,
+      "height": 282,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 128,
+      "timestamp": 1055.11,
+      "frame": 1505,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 101,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0128/02_t01055.810.jpg",
+      "width": 120,
+      "height": 347,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 128,
+      "timestamp": 1055.81,
+      "frame": 1512,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 102,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0130/01_t01064.910.jpg",
+      "width": 76,
+      "height": 235,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 130,
+      "timestamp": 1064.91,
+      "frame": 1603,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 103,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0130/02_t01066.610.jpg",
+      "width": 109,
+      "height": 312,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 130,
+      "timestamp": 1066.61,
+      "frame": 1620,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 104,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0134/01_t01086.180.jpg",
+      "width": 83,
+      "height": 246,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 134,
+      "timestamp": 1086.18,
+      "frame": 1809,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 649,
+          "crop": "track-0649/01_t01086.180.jpg"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0134/02_t01088.080.jpg",
+      "width": 112,
+      "height": 339,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 134,
+      "timestamp": 1088.08,
+      "frame": 1828,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 106,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0146/01_t01101.250.jpg",
+      "width": 80,
+      "height": 212,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 146,
+      "timestamp": 1101.25,
+      "frame": 1955,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 661,
+          "crop": "track-0661/01_t01101.250.jpg"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0146/02_t01102.160.jpg",
+      "width": 120,
+      "height": 312,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 146,
+      "timestamp": 1102.16,
+      "frame": 1963,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 108,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0153/01_t01124.560.jpg",
+      "width": 94,
+      "height": 251,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 153,
+      "timestamp": 1124.56,
+      "frame": 2185,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 109,
+      "file_name": "m2.1-D-crosslauf-dicht/track-0153/02_t01126.760.jpg",
+      "width": 111,
+      "height": 324,
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 153,
+      "timestamp": 1126.76,
+      "frame": 2207,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 110,
+      "file_name": "m2.1-E-sayda-zieleinlauf/track-0119/01_t04996.570.jpg",
+      "width": 203,
+      "height": 473,
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 119,
+      "timestamp": 4996.57,
+      "frame": 1965,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 111,
+      "file_name": "m2.1-E-sayda-zieleinlauf/track-0119/02_t04999.070.jpg",
+      "width": 307,
+      "height": 613,
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 119,
+      "timestamp": 4999.07,
+      "frame": 1990,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 112,
+      "file_name": "m2.1-F-sayda-dicht/track-0154/01_t01344.430.jpg",
+      "width": 84,
+      "height": 218,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 154,
+      "timestamp": 1344.43,
+      "frame": 1444,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 113,
+      "file_name": "m2.1-F-sayda-dicht/track-0154/02_t01346.330.jpg",
+      "width": 163,
+      "height": 408,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 154,
+      "timestamp": 1346.33,
+      "frame": 1463,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 114,
+      "file_name": "m2.1-F-sayda-dicht/track-0170/01_t01353.630.jpg",
+      "width": 85,
+      "height": 235,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 170,
+      "timestamp": 1353.63,
+      "frame": 1536,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 115,
+      "file_name": "m2.1-F-sayda-dicht/track-0170/02_t01355.330.jpg",
+      "width": 149,
+      "height": 389,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 170,
+      "timestamp": 1355.33,
+      "frame": 1553,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 116,
+      "file_name": "m2.1-F-sayda-dicht/track-0185/01_t01355.630.jpg",
+      "width": 79,
+      "height": 231,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 185,
+      "timestamp": 1355.63,
+      "frame": 1556,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 117,
+      "file_name": "m2.1-F-sayda-dicht/track-0185/02_t01358.130.jpg",
+      "width": 140,
+      "height": 412,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 185,
+      "timestamp": 1358.13,
+      "frame": 1581,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 118,
+      "file_name": "m2.1-F-sayda-dicht/track-0212/01_t01382.030.jpg",
+      "width": 73,
+      "height": 211,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 212,
+      "timestamp": 1382.03,
+      "frame": 1820,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 119,
+      "file_name": "m2.1-F-sayda-dicht/track-0212/02_t01384.230.jpg",
+      "width": 127,
+      "height": 358,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 212,
+      "timestamp": 1384.23,
+      "frame": 1842,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 120,
+      "file_name": "m2.1-F-sayda-dicht/track-0223/01_t01405.530.jpg",
+      "width": 70,
+      "height": 201,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 223,
+      "timestamp": 1405.53,
+      "frame": 2055,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 121,
+      "file_name": "m2.1-F-sayda-dicht/track-0223/02_t01407.230.jpg",
+      "width": 95,
+      "height": 280,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 223,
+      "timestamp": 1407.23,
+      "frame": 2072,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 122,
+      "file_name": "m2.1-F-sayda-dicht/track-0231/01_t01396.330.jpg",
+      "width": 73,
+      "height": 205,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 231,
+      "timestamp": 1396.33,
+      "frame": 1963,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 123,
+      "file_name": "m2.1-F-sayda-dicht/track-0231/02_t01397.630.jpg",
+      "width": 115,
+      "height": 308,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 231,
+      "timestamp": 1397.63,
+      "frame": 1976,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 124,
+      "file_name": "m2.1-F-sayda-dicht/track-0257/01_t01426.130.jpg",
+      "width": 76,
+      "height": 207,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 257,
+      "timestamp": 1426.13,
+      "frame": 2261,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 125,
+      "file_name": "m2.1-F-sayda-dicht/track-0257/02_t01427.830.jpg",
+      "width": 97,
+      "height": 266,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 257,
+      "timestamp": 1427.83,
+      "frame": 2278,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 126,
+      "file_name": "m2.1-F-sayda-dicht/track-0262/01_t01416.830.jpg",
+      "width": 67,
+      "height": 200,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 262,
+      "timestamp": 1416.83,
+      "frame": 2168,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 127,
+      "file_name": "m2.1-F-sayda-dicht/track-0262/02_t01419.030.jpg",
+      "width": 108,
+      "height": 334,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 262,
+      "timestamp": 1419.03,
+      "frame": 2190,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 128,
+      "file_name": "m2.1-F-sayda-dicht/track-0277/01_t01428.230.jpg",
+      "width": 61,
+      "height": 186,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 277,
+      "timestamp": 1428.23,
+      "frame": 2282,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 129,
+      "file_name": "m2.1-F-sayda-dicht/track-0277/03_t01431.930.jpg",
+      "width": 118,
+      "height": 357,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 277,
+      "timestamp": 1431.93,
+      "frame": 2319,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 130,
+      "file_name": "m2.1-F-sayda-dicht/track-0289/01_t01438.230.jpg",
+      "width": 52,
+      "height": 163,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 289,
+      "timestamp": 1438.23,
+      "frame": 2382,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 131,
+      "file_name": "m2.1-F-sayda-dicht/track-0289/02_t01438.930.jpg",
+      "width": 57,
+      "height": 171,
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 289,
+      "timestamp": 1438.93,
+      "frame": 2389,
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "sport": "sayda",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 132,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0101/01_t00186.357.jpg",
+      "width": 174,
+      "height": 438,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 101,
+      "timestamp": 186.357,
+      "frame": 1759,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 133,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0101/02_t00186.556.jpg",
+      "width": 193,
+      "height": 480,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 101,
+      "timestamp": 186.556,
+      "frame": 1761,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 134,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0119/01_t00285.767.jpg",
+      "width": 88,
+      "height": 213,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 119,
+      "timestamp": 285.767,
+      "frame": 2712,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 135,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0167/01_t00423.382.jpg",
+      "width": 75,
+      "height": 188,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 167,
+      "timestamp": 423.382,
+      "frame": 3996,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 136,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0190/01_t00490.318.jpg",
+      "width": 67,
+      "height": 184,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 190,
+      "timestamp": 490.318,
+      "frame": 4603,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 137,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0235/01_t00535.832.jpg",
+      "width": 82,
+      "height": 229,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 235,
+      "timestamp": 535.832,
+      "frame": 5052,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 138,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0333/01_t00644.818.jpg",
+      "width": 75,
+      "height": 197,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 333,
+      "timestamp": 644.818,
+      "frame": 6074,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 139,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0677/01_t01149.350.jpg",
+      "width": 70,
+      "height": 198,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 677,
+      "timestamp": 1149.35,
+      "frame": 11010,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 140,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0684/01_t01160.850.jpg",
+      "width": 79,
+      "height": 220,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 684,
+      "timestamp": 1160.85,
+      "frame": 11125,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 141,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0753/01_t01418.560.jpg",
+      "width": 86,
+      "height": 234,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 753,
+      "timestamp": 1418.56,
+      "frame": 13660,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 142,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0804/01_t01612.220.jpg",
+      "width": 84,
+      "height": 213,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 804,
+      "timestamp": 1612.22,
+      "frame": 15552,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 143,
+      "file_name": "m2.1-full-crosslauf-braunsdorf/track-0946/01_t02183.380.jpg",
+      "width": 99,
+      "height": 155,
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 946,
+      "timestamp": 2183.38,
+      "frame": 21119,
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "sport": "crosslauf",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 144,
+      "file_name": "m2.1-full-rollski-oederan/track-0701/02_t00179.828.jpg",
+      "width": 110,
+      "height": 239,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 701,
+      "timestamp": 179.828,
+      "frame": 1797,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 145,
+      "file_name": "m2.1-full-rollski-oederan/track-0744/01_t00185.826.jpg",
+      "width": 84,
+      "height": 168,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 744,
+      "timestamp": 185.826,
+      "frame": 1857,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 146,
+      "file_name": "m2.1-full-rollski-oederan/track-1077/01_t00545.932.jpg",
+      "width": 81,
+      "height": 161,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1077,
+      "timestamp": 545.932,
+      "frame": 5458,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 147,
+      "file_name": "m2.1-full-rollski-oederan/track-1077/04_t00548.731.jpg",
+      "width": 120,
+      "height": 244,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1077,
+      "timestamp": 548.731,
+      "frame": 5486,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 148,
+      "file_name": "m2.1-full-rollski-oederan/track-1119/01_t00557.529.jpg",
+      "width": 64,
+      "height": 152,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1119,
+      "timestamp": 557.529,
+      "frame": 5574,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 149,
+      "file_name": "m2.1-full-rollski-oederan/track-1119/02_t00558.429.jpg",
+      "width": 66,
+      "height": 162,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1119,
+      "timestamp": 558.429,
+      "frame": 5583,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 150,
+      "file_name": "m2.1-full-rollski-oederan/track-1233/01_t00640.707.jpg",
+      "width": 71,
+      "height": 159,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1233,
+      "timestamp": 640.707,
+      "frame": 6406,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 151,
+      "file_name": "m2.1-full-rollski-oederan/track-1233/02_t00640.907.jpg",
+      "width": 68,
+      "height": 156,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1233,
+      "timestamp": 640.907,
+      "frame": 6408,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 152,
+      "file_name": "m2.1-full-rollski-oederan/track-1289/01_t00702.325.jpg",
+      "width": 81,
+      "height": 155,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1289,
+      "timestamp": 702.325,
+      "frame": 7022,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 153,
+      "file_name": "m2.1-full-rollski-oederan/track-1289/02_t00702.424.jpg",
+      "width": 80,
+      "height": 158,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1289,
+      "timestamp": 702.424,
+      "frame": 7023,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 154,
+      "file_name": "m2.1-full-rollski-oederan/track-1496/01_t00891.608.jpg",
+      "width": 57,
+      "height": 165,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1496,
+      "timestamp": 891.608,
+      "frame": 8915,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 155,
+      "file_name": "m2.1-full-rollski-oederan/track-1496/02_t00892.008.jpg",
+      "width": 52,
+      "height": 152,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1496,
+      "timestamp": 892.008,
+      "frame": 8919,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 156,
+      "file_name": "m2.1-full-rollski-oederan/track-1962/02_t01296.840.jpg",
+      "width": 91,
+      "height": 176,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1962,
+      "timestamp": 1296.84,
+      "frame": 12967,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 157,
+      "file_name": "m2.1-full-rollski-oederan/track-2158/01_t01422.640.jpg",
+      "width": 97,
+      "height": 198,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2158,
+      "timestamp": 1422.64,
+      "frame": 14225,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 158,
+      "file_name": "m2.1-full-rollski-oederan/track-2828/01_t02003.220.jpg",
+      "width": 99,
+      "height": 186,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2828,
+      "timestamp": 2003.22,
+      "frame": 20031,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 159,
+      "file_name": "m2.1-full-rollski-oederan/track-2911/01_t02125.220.jpg",
+      "width": 112,
+      "height": 196,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2911,
+      "timestamp": 2125.22,
+      "frame": 21251,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 160,
+      "file_name": "m2.1-full-rollski-oederan/track-3085/02_t02327.930.jpg",
+      "width": 113,
+      "height": 223,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3085,
+      "timestamp": 2327.93,
+      "frame": 23278,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 161,
+      "file_name": "m2.1-full-rollski-oederan/track-3092/01_t02330.730.jpg",
+      "width": 60,
+      "height": 158,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3092,
+      "timestamp": 2330.73,
+      "frame": 23306,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 162,
+      "file_name": "m2.1-full-rollski-oederan/track-3092/02_t02330.830.jpg",
+      "width": 58,
+      "height": 156,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3092,
+      "timestamp": 2330.83,
+      "frame": 23307,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 163,
+      "file_name": "m2.1-full-rollski-oederan/track-3380/02_t02735.020.jpg",
+      "width": 126,
+      "height": 245,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3380,
+      "timestamp": 2735.02,
+      "frame": 27349,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 164,
+      "file_name": "m2.1-full-rollski-oederan/track-3477/01_t02815.030.jpg",
+      "width": 120,
+      "height": 206,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3477,
+      "timestamp": 2815.03,
+      "frame": 28149,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 165,
+      "file_name": "m2.1-full-rollski-oederan/track-3609/02_t02953.730.jpg",
+      "width": 60,
+      "height": 160,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3609,
+      "timestamp": 2953.73,
+      "frame": 29536,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 166,
+      "file_name": "m2.1-full-rollski-oederan/track-3609/03_t02953.830.jpg",
+      "width": 60,
+      "height": 162,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3609,
+      "timestamp": 2953.83,
+      "frame": 29537,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 167,
+      "file_name": "m2.1-full-rollski-oederan/track-3743/02_t03106.430.jpg",
+      "width": 118,
+      "height": 237,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3743,
+      "timestamp": 3106.43,
+      "frame": 31063,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    },
+    {
+      "id": 168,
+      "file_name": "m2.1-full-rollski-oederan/track-3973/01_t03354.430.jpg",
+      "width": 113,
+      "height": 195,
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3973,
+      "timestamp": 3354.43,
+      "frame": 33543,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "sport": "rollski",
+      "crop_pool": "m3a_candidate"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        17.0,
+        85.6,
+        32.0,
+        25.0
+      ],
+      "area": 800.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        32.0,
+        98.6,
+        34.0,
+        28.0
+      ],
+      "area": 952.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        17.9,
+        146.9,
+        65.4,
+        43.6
+      ],
+      "area": 2851.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        92.6,
+        30.0,
+        23.0
+      ],
+      "area": 690.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 5,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        140.6,
+        33.0,
+        25.0
+      ],
+      "area": 825.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 6,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        33.0,
+        122.6,
+        32.0,
+        23.0
+      ],
+      "area": 736.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 7,
+      "image_id": 8,
+      "category_id": 1,
+      "bbox": [
+        57.0,
+        160.4,
+        49.5,
+        37.2
+      ],
+      "area": 1841.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 8,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        32.0,
+        76.6,
+        24.0,
+        24.0
+      ],
+      "area": 576.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 9,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        31.0,
+        115.6,
+        32.0,
+        26.0
+      ],
+      "area": 832.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 10,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        112.6,
+        23.0,
+        23.0
+      ],
+      "area": 529.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 11,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        23.1,
+        154.0,
+        34.6,
+        32.3
+      ],
+      "area": 1117.6,
+      "iscrowd": 0
+    },
+    {
+      "id": 12,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        95.6,
+        23.0,
+        23.0
+      ],
+      "area": 529.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 13,
+      "image_id": 20,
+      "category_id": 1,
+      "bbox": [
+        39.4,
+        136.5,
+        31.2,
+        35.3
+      ],
+      "area": 1101.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 14,
+      "image_id": 21,
+      "category_id": 1,
+      "bbox": [
+        26.0,
+        114.6,
+        33.0,
+        25.0
+      ],
+      "area": 825.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 15,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        31.8,
+        196.8,
+        58.3,
+        35.8
+      ],
+      "area": 2087.1,
+      "iscrowd": 0
+    },
+    {
+      "id": 16,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        28.0,
+        90.6,
+        25.0,
+        18.0
+      ],
+      "area": 450.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 17,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        10.0,
+        60.6,
+        25.0,
+        20.0
+      ],
+      "area": 500.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 18,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        14.0,
+        72.6,
+        23.0,
+        20.0
+      ],
+      "area": 460.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 19,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        37.0,
+        105.6,
+        30.0,
+        20.0
+      ],
+      "area": 600.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 20,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        87.6,
+        23.0,
+        19.0
+      ],
+      "area": 437.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 21,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        120.6,
+        32.0,
+        24.0
+      ],
+      "area": 768.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 22,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        101.6,
+        29.0,
+        23.0
+      ],
+      "area": 667.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 23,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        43.5,
+        143.4,
+        36.2,
+        26.9
+      ],
+      "area": 973.8,
+      "iscrowd": 0
+    },
+    {
+      "id": 24,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        33.0,
+        65.6,
+        38.0,
+        19.0
+      ],
+      "area": 722.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 25,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        41.0,
+        75.6,
+        39.0,
+        24.0
+      ],
+      "area": 936.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 26,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        38.0,
+        46.6,
+        31.0,
+        20.0
+      ],
+      "area": 620.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 27,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        65.6,
+        41.0,
+        21.0
+      ],
+      "area": 861.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 28,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        54.6,
+        33.0,
+        18.0
+      ],
+      "area": 594.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 29,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        22.0,
+        56.6,
+        34.0,
+        14.0
+      ],
+      "area": 476.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 30,
+      "image_id": 39,
+      "category_id": 1,
+      "bbox": [
+        66.3,
+        155.2,
+        113.4,
+        59.9
+      ],
+      "area": 6792.7,
+      "iscrowd": 0
+    },
+    {
+      "id": 31,
+      "image_id": 40,
+      "category_id": 1,
+      "bbox": [
+        64.8,
+        249.1,
+        179.7,
+        97.2
+      ],
+      "area": 17466.8,
+      "iscrowd": 0
+    },
+    {
+      "id": 32,
+      "image_id": 41,
+      "category_id": 1,
+      "bbox": [
+        32.0,
+        49.6,
+        32.0,
+        16.0
+      ],
+      "area": 512.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 33,
+      "image_id": 42,
+      "category_id": 1,
+      "bbox": [
+        19.0,
+        40.6,
+        33.0,
+        16.0
+      ],
+      "area": 528.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 34,
+      "image_id": 43,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        50.6,
+        31.0,
+        17.0
+      ],
+      "area": 527.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 35,
+      "image_id": 44,
+      "category_id": 1,
+      "bbox": [
+        19.0,
+        50.6,
+        30.0,
+        18.0
+      ],
+      "area": 540.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 36,
+      "image_id": 45,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        58.6,
+        33.0,
+        20.0
+      ],
+      "area": 660.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 37,
+      "image_id": 46,
+      "category_id": 1,
+      "bbox": [
+        30.0,
+        61.6,
+        34.0,
+        15.0
+      ],
+      "area": 510.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 38,
+      "image_id": 48,
+      "category_id": 1,
+      "bbox": [
+        79.9,
+        138.2,
+        88.5,
+        48.6
+      ],
+      "area": 4301.1,
+      "iscrowd": 0
+    },
+    {
+      "id": 39,
+      "image_id": 49,
+      "category_id": 1,
+      "bbox": [
+        30.0,
+        52.6,
+        32.0,
+        18.0
+      ],
+      "area": 576.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 40,
+      "image_id": 50,
+      "category_id": 1,
+      "bbox": [
+        29.0,
+        72.6,
+        40.0,
+        22.0
+      ],
+      "area": 880.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 41,
+      "image_id": 51,
+      "category_id": 1,
+      "bbox": [
+        30.0,
+        50.6,
+        30.0,
+        22.0
+      ],
+      "area": 660.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 42,
+      "image_id": 52,
+      "category_id": 1,
+      "bbox": [
+        12.0,
+        56.6,
+        30.0,
+        14.0
+      ],
+      "area": 420.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 43,
+      "image_id": 53,
+      "category_id": 1,
+      "bbox": [
+        47.0,
+        64.6,
+        42.0,
+        22.0
+      ],
+      "area": 924.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 44,
+      "image_id": 54,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        68.6,
+        41.0,
+        22.0
+      ],
+      "area": 902.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 45,
+      "image_id": 55,
+      "category_id": 1,
+      "bbox": [
+        31.4,
+        156.6,
+        76.6,
+        39.6
+      ],
+      "area": 3033.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 46,
+      "image_id": 56,
+      "category_id": 1,
+      "bbox": [
+        24.3,
+        256.3,
+        135.7,
+        52.7
+      ],
+      "area": 7151.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 47,
+      "image_id": 61,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        53.6,
+        36.0,
+        24.0
+      ],
+      "area": 864.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 48,
+      "image_id": 62,
+      "category_id": 1,
+      "bbox": [
+        52.0,
+        75.6,
+        40.0,
+        28.0
+      ],
+      "area": 1120.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 49,
+      "image_id": 63,
+      "category_id": 1,
+      "bbox": [
+        32.0,
+        50.6,
+        34.0,
+        20.0
+      ],
+      "area": 680.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 50,
+      "image_id": 64,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        66.6,
+        40.0,
+        21.0
+      ],
+      "area": 840.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 51,
+      "image_id": 65,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        42.6,
+        32.0,
+        18.0
+      ],
+      "area": 576.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 52,
+      "image_id": 65,
+      "category_id": 1,
+      "bbox": [
+        61.0,
+        52.6,
+        12.0,
+        18.0
+      ],
+      "area": 216.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 53,
+      "image_id": 66,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        63.6,
+        38.0,
+        23.0
+      ],
+      "area": 874.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 54,
+      "image_id": 66,
+      "category_id": 1,
+      "bbox": [
+        79.3,
+        83.6,
+        15.7,
+        21.0
+      ],
+      "area": 329.7,
+      "iscrowd": 0
+    },
+    {
+      "id": 55,
+      "image_id": 67,
+      "category_id": 1,
+      "bbox": [
+        42.0,
+        77.6,
+        45.0,
+        28.0
+      ],
+      "area": 1260.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 56,
+      "image_id": 67,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        81.6,
+        33.3,
+        29.0
+      ],
+      "area": 965.7,
+      "iscrowd": 0
+    },
+    {
+      "id": 57,
+      "image_id": 68,
+      "category_id": 1,
+      "bbox": [
+        40.0,
+        85.6,
+        49.0,
+        33.0
+      ],
+      "area": 1617.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 58,
+      "image_id": 68,
+      "category_id": 1,
+      "bbox": [
+        92.3,
+        110.6,
+        39.7,
+        29.0
+      ],
+      "area": 1151.3,
+      "iscrowd": 0
+    },
+    {
+      "id": 59,
+      "image_id": 68,
+      "category_id": 1,
+      "bbox": [
+        5.3,
+        110.6,
+        39.0,
+        23.0
+      ],
+      "area": 897.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 60,
+      "image_id": 69,
+      "category_id": 1,
+      "bbox": [
+        6.0,
+        51.6,
+        32.0,
+        19.0
+      ],
+      "area": 608.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 61,
+      "image_id": 70,
+      "category_id": 1,
+      "bbox": [
+        15.0,
+        57.6,
+        40.0,
+        23.0
+      ],
+      "area": 920.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 62,
+      "image_id": 71,
+      "category_id": 1,
+      "bbox": [
+        20.0,
+        48.6,
+        35.0,
+        17.0
+      ],
+      "area": 595.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 63,
+      "image_id": 72,
+      "category_id": 1,
+      "bbox": [
+        6.0,
+        64.6,
+        40.0,
+        22.0
+      ],
+      "area": 880.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 64,
+      "image_id": 73,
+      "category_id": 1,
+      "bbox": [
+        40.0,
+        56.6,
+        40.0,
+        22.0
+      ],
+      "area": 880.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 65,
+      "image_id": 74,
+      "category_id": 1,
+      "bbox": [
+        61.8,
+        72.9,
+        49.3,
+        29.3
+      ],
+      "area": 1444.5,
+      "iscrowd": 0
+    },
+    {
+      "id": 66,
+      "image_id": 75,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        96.6,
+        26.0,
+        28.0
+      ],
+      "area": 728.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 67,
+      "image_id": 75,
+      "category_id": 1,
+      "bbox": [
+        20.3,
+        65.6,
+        38.0,
+        23.0
+      ],
+      "area": 874.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 68,
+      "image_id": 76,
+      "category_id": 1,
+      "bbox": [
+        25.0,
+        69.6,
+        42.0,
+        22.0
+      ],
+      "area": 924.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 69,
+      "image_id": 77,
+      "category_id": 1,
+      "bbox": [
+        40.9,
+        116.2,
+        68.8,
+        43.2
+      ],
+      "area": 2972.2,
+      "iscrowd": 0
+    },
+    {
+      "id": 70,
+      "image_id": 77,
+      "category_id": 1,
+      "bbox": [
+        128.3,
+        162.6,
+        25.7,
+        48.0
+      ],
+      "area": 1233.6,
+      "iscrowd": 0
+    },
+    {
+      "id": 71,
+      "image_id": 78,
+      "category_id": 1,
+      "bbox": [
+        52.8,
+        132.0,
+        70.4,
+        35.2
+      ],
+      "area": 2478.1,
+      "iscrowd": 0
+    },
+    {
+      "id": 72,
+      "image_id": 79,
+      "category_id": 1,
+      "bbox": [
+        55.1,
+        102.7,
+        78.5,
+        44.1
+      ],
+      "area": 3461.9,
+      "iscrowd": 0
+    },
+    {
+      "id": 73,
+      "image_id": 80,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        161.0,
+        80.9,
+        46.0
+      ],
+      "area": 3721.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 74,
+      "image_id": 80,
+      "category_id": 1,
+      "bbox": [
+        147.1,
+        87.5,
+        60.7,
+        33.1
+      ],
+      "area": 2009.2,
+      "iscrowd": 0
+    },
+    {
+      "id": 75,
+      "image_id": 81,
+      "category_id": 1,
+      "bbox": [
+        38.0,
+        87.6,
+        24.0,
+        18.0
+      ],
+      "area": 432.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 76,
+      "image_id": 82,
+      "category_id": 1,
+      "bbox": [
+        66.0,
+        148.6,
+        33.0,
+        23.0
+      ],
+      "area": 759.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 77,
+      "image_id": 83,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        76.6,
+        26.0,
+        22.0
+      ],
+      "area": 572.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 78,
+      "image_id": 84,
+      "category_id": 1,
+      "bbox": [
+        44.0,
+        119.6,
+        32.0,
+        23.0
+      ],
+      "area": 736.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 79,
+      "image_id": 85,
+      "category_id": 1,
+      "bbox": [
+        12.0,
+        88.6,
+        25.0,
+        24.0
+      ],
+      "area": 600.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 80,
+      "image_id": 86,
+      "category_id": 1,
+      "bbox": [
+        31.0,
+        126.6,
+        37.0,
+        29.0
+      ],
+      "area": 1073.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 81,
+      "image_id": 87,
+      "category_id": 1,
+      "bbox": [
+        33.0,
+        114.6,
+        36.0,
+        22.0
+      ],
+      "area": 792.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 82,
+      "image_id": 88,
+      "category_id": 1,
+      "bbox": [
+        19.0,
+        96.6,
+        33.0,
+        23.0
+      ],
+      "area": 759.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 83,
+      "image_id": 89,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        125.6,
+        36.0,
+        25.0
+      ],
+      "area": 900.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 84,
+      "image_id": 90,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        88.6,
+        25.0,
+        17.0
+      ],
+      "area": 425.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 85,
+      "image_id": 91,
+      "category_id": 1,
+      "bbox": [
+        51.0,
+        122.6,
+        33.0,
+        23.0
+      ],
+      "area": 759.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 86,
+      "image_id": 92,
+      "category_id": 1,
+      "bbox": [
+        13.0,
+        69.6,
+        25.0,
+        21.0
+      ],
+      "area": 525.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 87,
+      "image_id": 93,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        110.6,
+        28.0,
+        24.0
+      ],
+      "area": 672.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 88,
+      "image_id": 94,
+      "category_id": 1,
+      "bbox": [
+        24.0,
+        84.6,
+        25.0,
+        17.0
+      ],
+      "area": 425.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 89,
+      "image_id": 95,
+      "category_id": 1,
+      "bbox": [
+        29.0,
+        128.6,
+        33.0,
+        23.0
+      ],
+      "area": 759.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 90,
+      "image_id": 96,
+      "category_id": 1,
+      "bbox": [
+        24.0,
+        92.6,
+        21.0,
+        18.0
+      ],
+      "area": 378.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 91,
+      "image_id": 97,
+      "category_id": 1,
+      "bbox": [
+        31.2,
+        160.9,
+        34.4,
+        28.1
+      ],
+      "area": 966.6,
+      "iscrowd": 0
+    },
+    {
+      "id": 92,
+      "image_id": 98,
+      "category_id": 1,
+      "bbox": [
+        14.0,
+        89.6,
+        30.0,
+        20.0
+      ],
+      "area": 600.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 93,
+      "image_id": 99,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        136.6,
+        37.0,
+        23.0
+      ],
+      "area": 851.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 94,
+      "image_id": 100,
+      "category_id": 1,
+      "bbox": [
+        33.0,
+        135.6,
+        35.0,
+        24.0
+      ],
+      "area": 840.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 95,
+      "image_id": 101,
+      "category_id": 1,
+      "bbox": [
+        36.0,
+        160.6,
+        41.0,
+        31.0
+      ],
+      "area": 1271.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 96,
+      "image_id": 104,
+      "category_id": 1,
+      "bbox": [
+        28.0,
+        101.6,
+        27.0,
+        21.0
+      ],
+      "area": 567.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 97,
+      "image_id": 105,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        132.6,
+        42.0,
+        28.0
+      ],
+      "area": 1176.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 98,
+      "image_id": 106,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        97.6,
+        22.0,
+        23.0
+      ],
+      "area": 506.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 99,
+      "image_id": 107,
+      "category_id": 1,
+      "bbox": [
+        67.0,
+        152.6,
+        34.0,
+        28.0
+      ],
+      "area": 952.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 100,
+      "image_id": 108,
+      "category_id": 1,
+      "bbox": [
+        52.0,
+        92.6,
+        22.0,
+        23.0
+      ],
+      "area": 506.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 101,
+      "image_id": 109,
+      "category_id": 1,
+      "bbox": [
+        66.0,
+        128.6,
+        27.0,
+        25.0
+      ],
+      "area": 675.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 102,
+      "image_id": 110,
+      "category_id": 1,
+      "bbox": [
+        104.1,
+        215.0,
+        52.1,
+        44.6
+      ],
+      "area": 2323.7,
+      "iscrowd": 0
+    },
+    {
+      "id": 103,
+      "image_id": 110,
+      "category_id": 1,
+      "bbox": [
+        160.3,
+        54.6,
+        31.0,
+        23.0
+      ],
+      "area": 713.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 104,
+      "image_id": 111,
+      "category_id": 1,
+      "bbox": [
+        60.7,
+        446.6,
+        126.0,
+        94.5
+      ],
+      "area": 11907.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 105,
+      "image_id": 111,
+      "category_id": 1,
+      "bbox": [
+        165.9,
+        0.0,
+        35.0,
+        22.7
+      ],
+      "area": 794.5,
+      "iscrowd": 0
+    },
+    {
+      "id": 106,
+      "image_id": 112,
+      "category_id": 1,
+      "bbox": [
+        16.0,
+        89.6,
+        23.0,
+        20.0
+      ],
+      "area": 460.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 107,
+      "image_id": 113,
+      "category_id": 1,
+      "bbox": [
+        16.7,
+        160.7,
+        29.9,
+        35.8
+      ],
+      "area": 1070.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 108,
+      "image_id": 114,
+      "category_id": 1,
+      "bbox": [
+        25.0,
+        97.6,
+        34.0,
+        24.0
+      ],
+      "area": 816.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 109,
+      "image_id": 115,
+      "category_id": 1,
+      "bbox": [
+        62.4,
+        153.8,
+        48.1,
+        31.7
+      ],
+      "area": 1524.8,
+      "iscrowd": 0
+    },
+    {
+      "id": 110,
+      "image_id": 116,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        94.6,
+        32.0,
+        23.0
+      ],
+      "area": 736.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 111,
+      "image_id": 117,
+      "category_id": 1,
+      "bbox": [
+        17.4,
+        162.9,
+        52.1,
+        37.1
+      ],
+      "area": 1932.9,
+      "iscrowd": 0
+    },
+    {
+      "id": 112,
+      "image_id": 118,
+      "category_id": 1,
+      "bbox": [
+        20.0,
+        82.6,
+        27.0,
+        20.0
+      ],
+      "area": 540.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 113,
+      "image_id": 119,
+      "category_id": 1,
+      "bbox": [
+        31.2,
+        136.5,
+        38.3,
+        30.2
+      ],
+      "area": 1156.7,
+      "iscrowd": 0
+    },
+    {
+      "id": 114,
+      "image_id": 120,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        82.6,
+        27.0,
+        19.0
+      ],
+      "area": 513.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 115,
+      "image_id": 121,
+      "category_id": 1,
+      "bbox": [
+        20.0,
+        117.6,
+        38.0,
+        25.0
+      ],
+      "area": 950.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 116,
+      "image_id": 122,
+      "category_id": 1,
+      "bbox": [
+        17.0,
+        85.6,
+        23.0,
+        21.0
+      ],
+      "area": 483.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 117,
+      "image_id": 123,
+      "category_id": 1,
+      "bbox": [
+        37.0,
+        124.6,
+        33.0,
+        26.0
+      ],
+      "area": 858.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 118,
+      "image_id": 124,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        83.6,
+        23.0,
+        20.0
+      ],
+      "area": 460.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 119,
+      "image_id": 125,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        112.6,
+        26.0,
+        22.0
+      ],
+      "area": 572.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 120,
+      "image_id": 126,
+      "category_id": 1,
+      "bbox": [
+        13.0,
+        76.6,
+        23.0,
+        20.0
+      ],
+      "area": 460.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 121,
+      "image_id": 127,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        137.6,
+        36.0,
+        27.0
+      ],
+      "area": 972.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 122,
+      "image_id": 130,
+      "category_id": 1,
+      "bbox": [
+        11.0,
+        60.6,
+        23.0,
+        17.0
+      ],
+      "area": 391.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 123,
+      "image_id": 131,
+      "category_id": 1,
+      "bbox": [
+        12.0,
+        64.6,
+        20.0,
+        18.0
+      ],
+      "area": 360.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 124,
+      "image_id": 132,
+      "category_id": 1,
+      "bbox": [
+        56.1,
+        172.8,
+        48.4,
+        48.5
+      ],
+      "area": 2347.4,
+      "iscrowd": 0
+    },
+    {
+      "id": 125,
+      "image_id": 133,
+      "category_id": 1,
+      "bbox": [
+        60.8,
+        186.0,
+        53.7,
+        49.5
+      ],
+      "area": 2658.2,
+      "iscrowd": 0
+    },
+    {
+      "id": 126,
+      "image_id": 134,
+      "category_id": 1,
+      "bbox": [
+        30.0,
+        83.6,
+        31.0,
+        18.0
+      ],
+      "area": 558.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 127,
+      "image_id": 135,
+      "category_id": 1,
+      "bbox": [
+        26.0,
+        81.6,
+        26.0,
+        19.0
+      ],
+      "area": 494.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 128,
+      "image_id": 136,
+      "category_id": 1,
+      "bbox": [
+        15.0,
+        75.6,
+        31.0,
+        19.0
+      ],
+      "area": 589.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 129,
+      "image_id": 138,
+      "category_id": 1,
+      "bbox": [
+        25.0,
+        90.6,
+        25.0,
+        16.0
+      ],
+      "area": 400.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 130,
+      "image_id": 139,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        76.6,
+        23.0,
+        21.0
+      ],
+      "area": 483.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 131,
+      "image_id": 140,
+      "category_id": 1,
+      "bbox": [
+        23.0,
+        87.6,
+        32.0,
+        19.0
+      ],
+      "area": 608.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 132,
+      "image_id": 141,
+      "category_id": 1,
+      "bbox": [
+        27.0,
+        98.6,
+        32.0,
+        20.0
+      ],
+      "area": 640.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 133,
+      "image_id": 142,
+      "category_id": 1,
+      "bbox": [
+        17.0,
+        90.6,
+        20.0,
+        20.0
+      ],
+      "area": 400.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 134,
+      "image_id": 144,
+      "category_id": 1,
+      "bbox": [
+        28.0,
+        64.6,
+        42.0,
+        22.0
+      ],
+      "area": 924.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 135,
+      "image_id": 145,
+      "category_id": 1,
+      "bbox": [
+        36.0,
+        55.6,
+        32.0,
+        18.0
+      ],
+      "area": 576.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 136,
+      "image_id": 145,
+      "category_id": 1,
+      "bbox": [
+        16.0,
+        38.6,
+        25.0,
+        14.0
+      ],
+      "area": 350.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 137,
+      "image_id": 145,
+      "category_id": 1,
+      "bbox": [
+        56.3,
+        17.6,
+        15.0,
+        11.0
+      ],
+      "area": 165.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 138,
+      "image_id": 146,
+      "category_id": 1,
+      "bbox": [
+        30.0,
+        52.6,
+        33.0,
+        18.0
+      ],
+      "area": 594.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 139,
+      "image_id": 147,
+      "category_id": 1,
+      "bbox": [
+        41.0,
+        71.6,
+        43.0,
+        24.0
+      ],
+      "area": 1032.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 140,
+      "image_id": 147,
+      "category_id": 1,
+      "bbox": [
+        27.3,
+        37.6,
+        21.0,
+        19.0
+      ],
+      "area": 399.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 141,
+      "image_id": 148,
+      "category_id": 1,
+      "bbox": [
+        18.0,
+        43.6,
+        32.0,
+        23.0
+      ],
+      "area": 736.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 142,
+      "image_id": 149,
+      "category_id": 1,
+      "bbox": [
+        19.0,
+        53.6,
+        30.0,
+        19.0
+      ],
+      "area": 570.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 143,
+      "image_id": 150,
+      "category_id": 1,
+      "bbox": [
+        22.0,
+        45.6,
+        26.0,
+        17.0
+      ],
+      "area": 442.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 144,
+      "image_id": 150,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        38.6,
+        16.0,
+        18.0
+      ],
+      "area": 288.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 145,
+      "image_id": 151,
+      "category_id": 1,
+      "bbox": [
+        12.0,
+        49.6,
+        32.0,
+        20.0
+      ],
+      "area": 640.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 146,
+      "image_id": 152,
+      "category_id": 1,
+      "bbox": [
+        28.0,
+        50.6,
+        28.0,
+        19.0
+      ],
+      "area": 532.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 147,
+      "image_id": 153,
+      "category_id": 1,
+      "bbox": [
+        26.0,
+        57.6,
+        27.0,
+        16.0
+      ],
+      "area": 432.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 148,
+      "image_id": 154,
+      "category_id": 1,
+      "bbox": [
+        39.0,
+        96.6,
+        18.0,
+        26.0
+      ],
+      "area": 468.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 149,
+      "image_id": 156,
+      "category_id": 1,
+      "bbox": [
+        48.0,
+        51.6,
+        30.0,
+        23.0
+      ],
+      "area": 690.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 150,
+      "image_id": 157,
+      "category_id": 1,
+      "bbox": [
+        31.0,
+        53.6,
+        33.0,
+        20.0
+      ],
+      "area": 660.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 151,
+      "image_id": 158,
+      "category_id": 1,
+      "bbox": [
+        34.0,
+        49.6,
+        29.0,
+        18.0
+      ],
+      "area": 522.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 152,
+      "image_id": 159,
+      "category_id": 1,
+      "bbox": [
+        29.3,
+        52.6,
+        42.0,
+        30.0
+      ],
+      "area": 1260.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 153,
+      "image_id": 160,
+      "category_id": 1,
+      "bbox": [
+        37.0,
+        57.6,
+        40.0,
+        23.0
+      ],
+      "area": 920.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 154,
+      "image_id": 161,
+      "category_id": 1,
+      "bbox": [
+        50.0,
+        97.6,
+        10.0,
+        31.0
+      ],
+      "area": 310.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 155,
+      "image_id": 162,
+      "category_id": 1,
+      "bbox": [
+        44.0,
+        89.6,
+        14.0,
+        39.0
+      ],
+      "area": 546.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 156,
+      "image_id": 163,
+      "category_id": 1,
+      "bbox": [
+        39.0,
+        67.6,
+        45.0,
+        19.0
+      ],
+      "area": 855.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 157,
+      "image_id": 164,
+      "category_id": 1,
+      "bbox": [
+        31.0,
+        54.6,
+        36.0,
+        22.0
+      ],
+      "area": 792.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 158,
+      "image_id": 165,
+      "category_id": 1,
+      "bbox": [
+        19.0,
+        41.6,
+        29.0,
+        19.0
+      ],
+      "area": 551.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 159,
+      "image_id": 166,
+      "category_id": 1,
+      "bbox": [
+        21.0,
+        40.6,
+        35.0,
+        19.0
+      ],
+      "area": 665.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 160,
+      "image_id": 167,
+      "category_id": 1,
+      "bbox": [
+        35.0,
+        70.6,
+        48.0,
+        23.0
+      ],
+      "area": 1104.0,
+      "iscrowd": 0
+    },
+    {
+      "id": 161,
+      "image_id": 168,
+      "category_id": 1,
+      "bbox": [
+        45.0,
+        55.6,
+        41.0,
+        28.0
+      ],
+      "area": 1148.0,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "bib",
+      "supercategory": "none"
+    }
+  ]
+}

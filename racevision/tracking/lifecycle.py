@@ -1,23 +1,10 @@
-"""Der Lebenszyklus eines Tracks: wann ist eine Spur eine Beobachtung?
+"""Technischer Lifecycle eines Tracks, unabhaengig von BIB-Erkennung.
 
-ByteTrack hat einen eigenen Zustandsautomaten -- ``NEW``, ``TRACKED``,
-``LOST``, ``REMOVED``. Der beantwortet aber eine andere Frage, naemlich ob
-eine Spur im naechsten Bild noch zugeordnet werden darf. Er sagt nichts
-darueber, ob hinter der Spur wirklich ein Mensch steht.
-
-Genau das ist der Unterschied, den M2.1 einfuehrt:
-
-``provisional``
-    Der Tracker fuehrt die Spur, aber sie ist noch nichts, worauf man etwas
-    bauen wuerde. Vielleicht ein Mensch, vielleicht ein Detektionsartefakt.
-
-``confirmed``
-    Genug Evidenz. Ab hier ist es eine Beobachtung, die spaeter ein Ereignis
-    nach aussen erzeugen darf.
-
-Der Uebergang ist einseitig. Einmal bestaetigt, bleibt bestaetigt -- sonst
-haette eine Person, die kurz hinter einem Pfosten verschwindet, ploetzlich
-wieder einen geringeren Stellenwert.
+ByteTracks NEW/TRACKED/LOST/REMOVED steuern die Zuordnung. Der zusaetzliche
+Lifecycle provisional/confirmed beschreibt, ob konfigurierte Evidenzregeln
+erfuellt wurden. Beide koennen in ausgegebenen Personenobservations vorkommen.
+Der einseitige Uebergang ist weder Identitaetsgarantie noch Consumer-Freigabe.
+Interne Weiterverarbeitung darf diese technische Evidenz nutzen.
 
 Warum nicht einfach eine Mindestdauer
 -------------------------------------
@@ -47,7 +34,7 @@ from enum import Enum
 
 
 class Lifecycle(Enum):
-    """Der fachliche Zustand eines Tracks."""
+    """Der technische Evidenzzustand eines Tracks."""
 
     PROVISIONAL = "provisional"
     CONFIRMED = "confirmed"
@@ -55,7 +42,7 @@ class Lifecycle(Enum):
 
 @dataclass(frozen=True)
 class ConfirmationConfig:
-    """Wann aus einer Spur eine Beobachtung wird.
+    """Wann die technische Bestätigungsregel erfuellt ist.
 
     Die Regel hat eine Grundbedingung und danach **zwei** Wege. Das ist der
     Kern: ein kurzer, aber sehr eindeutiger Track soll nicht an einer
@@ -94,7 +81,7 @@ class ConfirmationConfig:
     """
 
     strong_confidence: float = 0.85
-    """Ab hier gilt eine einzelne Erkennung als sehr sicher."""
+    """Detection-Score-Schwelle fuer den technischen strong_detections-Zaehler."""
 
 
 @dataclass
@@ -145,7 +132,7 @@ def confirmation_reason(
 
     Liefert ``None``, solange der Track vorlaeufig bleibt, sonst den Namen des
     Weges, ueber den er bestaetigt wurde -- damit in der Ausgabe steht, *warum*
-    ein Track als Beobachtung gilt.
+    die technische Lifecycle-Regel erfuellt ist.
     """
     cfg = config or ConfirmationConfig()
 

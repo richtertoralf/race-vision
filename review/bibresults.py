@@ -3,7 +3,7 @@
 
 Drei Aussagen, die nicht dasselbe sind (``docs/BIB_CANDIDATES.md``)::
 
-    Athlet          die Person nimmt am Wettkampf teil
+    Athlet          automatische Rollenbewertung, keine bestaetigte Teilnahme
     BIB-Kandidat    die Person ist groß genug, dass ein Leseversuch Sinn ergäbe
     BIB erkannt     eine Startnummer wurde tatsächlich gelesen
 
@@ -22,12 +22,11 @@ Platz für später
 ----------------
 
 Jeder Datensatz führt ein Feld ``recognition``. Es ist heute immer ``None``,
-weil nichts es füllt. Kommt die Erkennung, schreibt der race-vision-Kern
-Datensätze mit mindestens ``track_id``, ``source_pts``, ``bib`` und
-``evidence``; sie landen in genau diesem Feld und werden dann -- und erst dann
--- als ``BIB <nummer> · <evidence> %`` dargestellt. Aggregationsregeln,
-Schwellen und Konfliktauflösung gehören in den Kern und werden hier nicht
-vorweggenommen.
+weil nichts es füllt. Die bisherigen Feldnamen sind Platzhalter, kein
+öffentlicher Recognition-Vertrag. Eine spätere Anzeige benötigt einen Adapter
+für echte BIB-Beobachtungen mit Medienzeit, Positionen und numerischen Scores.
+Numerische Aggregation gehört zum künftigen Vision-Kern; Akzeptanzschwellen,
+Startlistenabgleich und Produktionsentscheidungen gehören zu Consumern.
 
 Wie bei ``groundtruth.TrackData`` gilt: die automatischen Dateien werden nur
 gelesen, nie geschrieben.

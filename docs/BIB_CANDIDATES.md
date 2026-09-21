@@ -2,9 +2,10 @@
 
 > Groß genug für einen Leseversuch ist noch keine gelesene Startnummer.
 
-Dieses Dokument beschreibt M3: die Entscheidung, **welche Tracks überhaupt für
-eine spätere Startnummernerkennung taugen**, und die Auswahl der wenigen
-Originalframes, die ein späterer Leseversuch bekommt.
+Dieses Dokument beschreibt M3: die interne Auswahl von Tracks und wenigen
+Originalframes, in deren spätere Startnummernerkennung Rechenaufwand investiert
+werden soll. Das ist keine Aussage über die Verwendbarkeit einer BIB für
+einen Consumer.
 
 Es wird **keine Startnummer gelesen und keine lokalisiert.** Localization und
 Recognition/OCR sind nachgelagerte Stufen und noch nicht implementiert.
@@ -25,16 +26,17 @@ wahrscheinlich ein Sportler  Rolle
 ```
 
 Keine dieser Aussagen sagt, ob auf dem Bild genug Pixel liegen, um eine Nummer
-zu entziffern. Eine Person 60 px hoch am Bildrand ist ein völlig korrekter
-`athlete`-Track — und für eine Startnummer wertlos.
+zu entziffern. Ein `athlete`-Track kann beispielsweise nur eine 60 px hohe
+Person am Bildrand zeigen und damit an den aktuellen M3-Auswahlregeln scheitern.
 
-`bib_eligible` sagt genau das und **nichts anderes**:
+`bib_eligible` beschreibt die aktuelle Auswahlpolicy:
 
-> Die Person ist im Originalbild groß und vollständig genug, dass ein
-> Leseversuch sinnvoll wäre.
+> Der Track wurde ausgewählt und hat nach den konfigurierten Regeln genügend
+> geometrisch geeignete Bilder für einen Leseversuch.
 
-Es ist kein Ergebnis, es ist eine Vorbedingung. Die Rollenzuordnung bleibt
-davon unberührt; `bib_eligible` überschreibt nichts und löscht nichts.
+Es ist kein BIB-Ergebnis. Die Rollenzuordnung bleibt davon unberührt;
+`bib_eligible` überschreibt nichts und löscht nichts. Eine negative Auswahl
+belegt nicht, dass keine BIB sichtbar oder lesbar ist.
 
 ---
 
@@ -42,12 +44,26 @@ davon unberührt; `bib_eligible` überschreibt nichts und löscht nichts.
 
 Im Livebetrieb steht niemand daneben und bestätigt Tracks. Deshalb darf **kein
 produktiver Pfad** von `human_role` oder von `track_ground_truth.json`
-abhängen. Die Kette bleibt:
+abhängen. Die bestehende Standardpolicy ist:
 
 ```text
 confirmed track → automatische Athlete-Einstufung → BIB-Eignung
-→ Kandidatenframes → BIB-Lokalisierung → OCR → Beobachtungsereignis
+→ Kandidatenframes
+
+geplant: Kandidatenframes → BIB-Lokalisierung → OCR → Beobachtung
 ```
+
+`confirmed_only=True` und `roles=(athlete,)` sind die aktuellen Vorgaben in
+`BibConfig`. Andere Rollen lassen sich über die Konfiguration berücksichtigen
+(`roles=()` betrachtet alle Rollen); `confirmed_only=False` hebt den
+Lifecycle-Filter auf. Diese Möglichkeiten bestehen bereits. Sie trennen die
+interne Auswahl von einer Bestätigung von Athleten oder Nummern.
+
+Der bestehende Offline-Lauf verwendet die Rolle aus der Track-Summary. Die
+Kernfunktion `profile_observations()` akzeptiert dagegen laufende
+Beobachtungsfolgen und einen expliziten Zustand/eine Rolle. Eine automatische
+inkrementelle Ausführung existiert noch nicht. Technische Auswahlfilter dürfen
+Rechenaufwand steuern, aber keine Consumer-Schwelle wie „gültige BIB“ festlegen.
 
 Ein M3-Lauf funktioniert ohne jede Ground-Truth-Datei vollständig. Die
 menschlichen Labels gehören ausschließlich in einen separaten Evaluationslauf:
@@ -532,6 +548,14 @@ den vollständigen Lauf und gibt die bisherigen Dateien aus; ein späterer
 inkrementeller Aufrufer kann eine bereits verfügbare Kandidatenmenge früher
 weitergeben.
 
+Eine erneute Berechnung mit längerer Historie kann die Auswahl und die
+relative Schärfebewertung ändern. Ein zeitlich gefilterter Ausschnitt aus dem
+fertigen M3-Ergebnis belegt daher nicht, welche Kandidaten ein damaliger
+Live-Lauf gewählt hätte. Für den geplanten Live-Pfad braucht es einen Aufrufer,
+der nur die bis dahin verfügbaren Bilder verarbeitet und die benötigten
+Originalpixel begrenzt vorhält. Eine bereits erzeugte BIB-Beobachtung soll
+dann unmittelbar weitergegeben werden können, unabhängig vom Track-Ende.
+
 ---
 
 ## Ausgabe
@@ -548,6 +572,30 @@ debug/m3a-candidates/
         ├── 01_t00134.554.jpg        Originalausschnitt, unskaliert
         └── …
 ```
+
+Dies ist das bestehende Offline-/Evaluationsformat, kein öffentlicher
+BIB-Datenvertrag. `candidates` enthält Bildkandidaten; alternative gelesene
+Nummern gibt es noch nicht. Personenboxen stehen als `(x1, y1, x2, y2)` in
+Originalpixeln in den Kandidaten, `confidence` ist der Person-Detection-Score,
+`score` die M3-Auswahlbewertung und `sharpness` ein Schärfemaß. Keiner dieser
+Werte ist BIB-Detection-, Recognition- oder Aggregate-Score.
+
+`FrameCandidate.crop_bbox` und das gleichnamige JSON-Feld enthalten den
+tatsächlichen Zuschnitt in Originalpixeln mit Kontext und Randbegrenzung. Eine
+spätere Localization kann damit ihre Box oder ein tatsächlich erkanntes
+Polygon auf das Originalbild zurückrechnen. Weder Personenbox noch Crop ist
+bereits eine BIB-Position.
+
+`frame_context` erhält Source-/Run-ID, Bildabmessungen, Analyse-/Decoderindex
+und ungerundete Medienzeit samt Herkunft der ursprünglichen Observation.
+Beim Replay können die lokalen Bildzähler abweichen; `crop_timestamp` und
+`crop_timestamp_origin` beschreiben deshalb separat das tatsächlich verwendete
+Bild. Die bestehende Zuordnungstoleranz bleibt 2 ms.
+`geometry_score`, `quality_score` und `sharp_quality` werden neben den
+bisherigen Auswahlwerten ebenfalls numerisch serialisiert. Das sind
+M3-Messwerte, keine BIB-Erkennungswerte. Profile tragen `source_context` und
+`tracking_first_seen`; unbekannter Kontext wird nicht erfunden. Details und
+der geplante öffentliche Vertrag stehen in [PIPELINE.md](PIPELINE.md).
 
 Je Track stehen in `tracks.jsonl` unter anderem:
 
@@ -588,8 +636,14 @@ Track liegt bei 13 % — der Maximalwert von 80 % beschreibt die letzten
 Sekunden, nicht den Track.
 
 `size_bin_first_reached_after` ist deshalb der praktisch interessante Wert: wie
-viele Sekunden nach Trackbeginn die Person eine brauchbare Größe erreicht —
+viele Sekunden nach der ersten gelieferten Personenbeobachtung die Person eine
+brauchbare Größe erreicht —
 also wie viel Zeit für einen Leseversuch bleibt, bevor sie wieder weg ist.
+
+Dieser Profilbeginn ist nicht zwingend der separat erhaltene
+`tracking_first_seen` und keinesfalls der Zeitpunkt einer gelesenen BIB. Die drei Zeitpunkte sind in
+[Track Lifecycle](TRACK_LIFECYCLE.md#trackbeginn-erste-personenbeobachtung-und-erste-bib-beobachtung)
+getrennt beschrieben.
 
 Die Seite zeigt die Ausschnitte in **Originalgröße**. Nichts wird
 hochgerechnet; eine vergrößerte Ansicht würde genau die Frage verfälschen, um
@@ -608,18 +662,23 @@ Die Debugdaten gehören **nicht ins Repository**; `debug/` ist in `.gitignore`.
 ## Drei Aussagen, die nicht dasselbe sind
 
 ```text
-Athlet                 der Mensch (oder die Heuristik) sagt: nimmt am Wettkampf teil
-BIB-eligible           die Person ist gross genug, dass ein Leseversuch Sinn ergibt
+Athlet                 Rollenbewertung aus dem Bild (oder separates Review-Label)
+BIB-eligible           die interne Policy hat geeignete Bilder ausgewaehlt
 BIB sichtbar           auf dem Ausschnitt ist tatsaechlich eine Nummer zu sehen
 ```
 
 Die dritte Aussage macht M3a **noch nicht**. Sie gehört zur BIB-Lokalisierung.
 
-Ein bestätigter Athlet in bester Größe kann trotzdem keine sichtbare Nummer
-zeigen: die Nummer sitzt auf der anderen Körperseite, ist gefaltet, verdeckt,
+Ein technisch bestätigter Track mit Rolle `athlete` und großer Box kann
+trotzdem keine sichtbare Nummer zeigen: die Nummer sitzt auf der anderen
+Körperseite, ist gefaltet, verdeckt,
 verdreht — oder er trägt gar keine. Das ist ein **gültiger Fall** und kein
 Fehler der Personenerkennung. Im vorliegenden Crosslauf-Material kommt beides
 vor: Brustnummern, Hüftnummern und Läufer ganz ohne Nummer.
+
+Die automatische Rolle bestätigt keine Wettkampfteilnahme, Wertung oder
+Finisher-Eigenschaft. Menschliche Ziellauf-Labels in den historischen
+Auswertungen beschreiben ausschließlich den dort gesichteten Scope.
 
 ## Was hier ausdrücklich nicht steht
 

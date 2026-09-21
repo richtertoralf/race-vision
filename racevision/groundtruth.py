@@ -7,7 +7,10 @@ race-vision darf von ``human_role`` oder von ``track_ground_truth.json``
 abhaengen. Die Kette bleibt:
 
     confirmed track -> automatische Athlete-Einstufung -> BIB-Eignung
-    -> Kandidatenframes -> BIB-Lokalisierung -> OCR -> Ereignis
+    -> Kandidatenframes
+
+Lokalisierung/OCR sind geplante Folgestufen. Die obige Standardpolicy steuert
+Rechenaufwand, keine Consumer-Verwendbarkeit einer BIB-Beobachtung.
 
 Dieses Modul haengt sich **daneben**, nicht dazwischen. Ohne
 Ground-Truth-Datei laeuft M3a unveraendert; mit ihr kommen zusaetzliche

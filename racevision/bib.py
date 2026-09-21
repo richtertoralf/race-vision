@@ -50,6 +50,7 @@ from dataclasses import dataclass, field
 from typing import Sequence
 
 from .observation import Observation
+from .context import FrameContext, SourceContext
 
 import numpy as np
 
@@ -339,10 +340,13 @@ class FrameCandidate:
     crop_path: str | None = None
     crop_size: tuple[int, int] | None = None
     # Tatsaechlicher Ausschnitt im Originalbild; inkl. Kontext/Randbegrenzung.
-    # Intern fuer nachfolgende Bildverarbeitung, altes JSON bleibt unveraendert.
+    # Im Kandidatendatensatz erhalten fuer nachfolgende Bildverarbeitung.
     crop_bbox: tuple[int, int, int, int] | None = None
     # Bewertung ohne Groesseneinfluss, erst nach ``finalize`` gesetzt.
     sharp_quality: float = 0.0
+    frame_context: FrameContext | None = None
+    crop_timestamp: float | None = None
+    crop_timestamp_origin: str | None = None
 
     def finalize(self, sharpness_reference: float, config: BibConfig | None = None) -> None:
         """Rechnet die Schaerfe in die Bewertung ein.
@@ -367,6 +371,14 @@ class FrameCandidate:
             out["crop"] = self.crop_path
         if self.crop_size:
             out["crop_size"] = list(self.crop_size)
+        if self.frame_context is not None:
+            out["frame_context"] = self.frame_context.to_dict()
+        out.update(crop_bbox=list(self.crop_bbox) if self.crop_bbox else None,
+                   crop_timestamp=self.crop_timestamp,
+                   crop_timestamp_origin=self.crop_timestamp_origin,
+                   geometry_score=self.geometry_score,
+                   quality_score=self.quality_score,
+                   sharp_quality=self.sharp_quality)
         return out
 
 
@@ -401,6 +413,8 @@ class TrackProfile:
     bib_eligible: bool = False
     reason: str = ""
     candidates: list[FrameCandidate] = field(default_factory=list)
+    source_context: SourceContext | None = None
+    tracking_first_seen: float | None = None
 
     @property
     def usable_span(self) -> float:
@@ -409,7 +423,7 @@ class TrackProfile:
         return self.usable_last - self.usable_first
 
     def to_dict(self) -> dict:
-        return {
+        out = {
             "track_id": self.track_id,
             "state": self.state,
             "role": self.role,
@@ -447,6 +461,9 @@ class TrackProfile:
             "bib_reason": self.reason,
             "candidates": [c.to_dict() for c in self.candidates],
         }
+        out["source_context"] = self.source_context.to_dict() if self.source_context else None
+        out["tracking_first_seen"] = self.tracking_first_seen
+        return out
 
 
 def profile_observations(
@@ -460,6 +477,7 @@ def profile_observations(
     role: str = "unknown",
     role_score: float = 0.0,
     selection: tuple[bool, str] | None = None,
+    tracking_first_seen: float | None = None,
 ) -> TrackProfile:
     """Bewertet die vorliegenden Beobachtungen; kein Trackabschluss erforderlich.
 
@@ -471,6 +489,15 @@ def profile_observations(
     eine ausdrueckliche Auswahlentscheidung mit Begruendung uebergeben.
     """
     cfg = config or BibConfig()
+    sources = {o.frame_context.source if o.frame_context else None for o in observations}
+    if len(sources) > 1:
+        raise ValueError("observations must belong to one source/run")
+    for obs in observations:
+        if obs.track_id != track_id:
+            raise ValueError("observation belongs to a different track")
+        ref = obs.frame_context
+        if ref is not None and (ref.width, ref.height) != (frame_width, frame_height):
+            raise ValueError("observation dimensions differ from profile dimensions")
     selected, reason = selection if selection is not None else production_decision(state, role, cfg)
     times = [o.timestamp for o in observations]
     profile = TrackProfile(
@@ -480,6 +507,8 @@ def profile_observations(
         last_seen=times[-1] if times else 0.0,
         duration=(times[-1] - times[0]) if times else 0.0,
         detections=len(observations),
+        source_context=next(iter(sources), None),
+        tracking_first_seen=tracking_first_seen,
     )
     if not observations:
         profile.reason = "keine Beobachtungen"
@@ -516,6 +545,7 @@ def profile_observations(
                 geometry=geo,
                 geometry_score=geometry_score(geo, confidence, cfg),
                 quality_score=quality_factor(geo, confidence, cfg),
+                frame_context=obs.frame_context,
             )
         )
 

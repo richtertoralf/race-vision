@@ -1362,6 +1362,13 @@
           "x2": 50.0,
           "y1": 42.6,
           "y2": 60.6
+        },
+        {
+          "target_track": null,
+          "x1": 61.0,
+          "x2": 73.0,
+          "y1": 52.6,
+          "y2": 70.6
         }
       ],
       "created_at": "2026-09-21T21:00:55+02:00",
@@ -1371,7 +1378,7 @@
       "state": "boxes",
       "timestamp": 1296.14,
       "track_id": 133,
-      "updated_at": "2026-09-21T21:00:56+02:00"
+      "updated_at": "2026-09-21T22:34:50+02:00"
     },
     "m2.1-C-rollski-publikum/track-0133/04_t01297.940.jpg": {
       "boxes": [
@@ -4155,6 +4162,25 @@
       "timestamp": 2034.31,
       "track_id": 2859,
       "updated_at": "2026-09-21T21:12:48+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2911/01_t02125.220.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.3,
+          "x2": 71.3,
+          "y1": 52.6,
+          "y2": 82.6
+        }
+      ],
+      "created_at": "2026-09-21T22:27:27+02:00",
+      "frame": 21251,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2125.22,
+      "track_id": 2911,
+      "updated_at": "2026-09-21T22:27:27+02:00"
     },
     "m2.1-full-rollski-oederan/track-2917/02_t02148.610.jpg": {
       "boxes": [

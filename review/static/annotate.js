@@ -46,6 +46,45 @@ async function api(path, payload) {
   return res.json();
 }
 
+/* ------------------------------------------------------------ Sonderfaelle
+   Fest verdrahtete Liste bekannter offener/strittiger Faelle aus der
+   fachlichen Bestandsaufnahme -- keine Heuristik, damit sie nicht durch
+   erneutes Annotieren verschwinden oder sich verschieben. */
+
+const SPECIAL_CASES = [
+  { label: "Track 2911 (offen)",
+    key: "m2.1-full-rollski-oederan/track-2911/01_t02125.220.jpg" },
+  { label: "Duplikat 1a: C Track 133",
+    key: "m2.1-C-rollski-publikum/track-0133/01_t01296.140.jpg" },
+  { label: "Duplikat 1b: full Track 1962",
+    key: "m2.1-full-rollski-oederan/track-1962/01_t01296.140.jpg" },
+  { label: "Duplikat 2a: C Track 134",
+    key: "m2.1-C-rollski-publikum/track-0134/01_t01296.540.jpg" },
+  { label: "Duplikat 2b: full Track 1963",
+    key: "m2.1-full-rollski-oederan/track-1963/01_t01296.540.jpg" },
+  { label: "Duplikat 3a: C Track 136",
+    key: "m2.1-C-rollski-publikum/track-0136/01_t01295.540.jpg" },
+  { label: "Duplikat 3b: full Track 1965",
+    key: "m2.1-full-rollski-oederan/track-1965/01_t01295.540.jpg" },
+  { label: "Track 3092, Bild 1 (schmal)",
+    key: "m2.1-full-rollski-oederan/track-3092/01_t02330.730.jpg" },
+  { label: "Track 3092, Bild 2 (schmal)",
+    key: "m2.1-full-rollski-oederan/track-3092/02_t02330.830.jpg" },
+];
+
+function renderSpecialCases() {
+  const wrap = el("ann-special-cases");
+  wrap.textContent = "";
+  for (const { label, key } of SPECIAL_CASES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "status";
+    btn.textContent = label;
+    btn.addEventListener("click", () => jumpToKey(key));
+    wrap.appendChild(btn);
+  }
+}
+
 /* ------------------------------------------------------------ Laden */
 
 async function load() {
@@ -57,6 +96,7 @@ async function load() {
   }
   ann.images = data.images;
   ann.progress = data.progress;
+  renderSpecialCases();
 
   const wantedKey = new URLSearchParams(location.search).get("key");
   const jumpIndex = wantedKey ? ann.images.findIndex((img) => img.key === wantedKey) : -1;
@@ -353,19 +393,6 @@ function renderBoxList() {
     const label = document.createElement("span");
     label.textContent = `Box ${index + 1} · ${Math.round(box.x2 - box.x1)}×${Math.round(box.y2 - box.y1)} px`;
     row.appendChild(label);
-
-    const target = document.createElement("label");
-    target.className = "loc-better";
-    const box_input = document.createElement("input");
-    box_input.type = "checkbox";
-    box_input.checked = box.target_track === true;
-    box_input.addEventListener("change", () => {
-      ann.boxes[index] = { ...box, target_track: box_input.checked };
-      saveBoxes();
-    });
-    target.appendChild(box_input);
-    target.append("Ziel-Athlet");
-    row.appendChild(target);
 
     const del = document.createElement("button");
     del.type = "button";

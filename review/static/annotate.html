@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIB-Box-Annotation – race-vision review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="ann-app">
+  <header id="ann-header">
+    <div>
+      <h1>BIB-Box-Annotation</h1>
+      <div id="ann-subtitle" class="hint">
+        Klasse <code>bib</code>: die sichtbare nummerntragende Startnummernfläche.
+        Keine einzelnen Ziffern, kein Sponsorentext, nicht pauschal das ganze
+        Trikot. Automatische Detektorregionen werden hier nicht angezeigt.
+      </div>
+    </div>
+    <a href="/" class="loc-jump">zurück zur Videosichtung</a>
+  </header>
+
+  <div id="ann-progress" class="hint"></div>
+
+  <div id="ann-body">
+    <div id="ann-stage">
+      <div id="ann-canvas-wrap">
+        <img id="ann-image" draggable="false" alt="">
+        <div id="ann-overlay"></div>
+      </div>
+      <div id="ann-context" class="hint"></div>
+    </div>
+
+    <div id="ann-side">
+      <div class="field">
+        <label>Bildzustand</label>
+        <div id="ann-states" class="loc-states"></div>
+      </div>
+
+      <div class="field">
+        <label>Boxen <span class="tag" id="ann-box-count"></span></label>
+        <ul id="ann-box-list" class="gt-list gt-scroll"></ul>
+      </div>
+
+      <div class="field">
+        <label>Bemerkung</label>
+        <input id="ann-note" type="text" placeholder="optional">
+      </div>
+
+      <div class="field">
+        <div class="gt-row">
+          <button id="ann-prev" class="status">← zurück</button>
+          <button id="ann-next" class="status">weiter →</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Direkt zu einem Bild</label>
+        <div class="gt-row">
+          <input id="ann-jump-key" type="text" placeholder="szene/track-.../bild.jpg">
+          <button id="ann-jump-go" class="status">los</button>
+        </div>
+        <div class="hint">Auch als Link aufrufbar: <code>/annotate?key=&lt;szene&gt;/&lt;crop&gt;</code></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="shortcut-hint">
+    ←/→: Bild zurück/vor · Entf: ausgewählte Box löschen · alles andere per Klick
+  </footer>
+</main>
+
+<script src="/static/annotate.js"></script>
+</body>
+</html>

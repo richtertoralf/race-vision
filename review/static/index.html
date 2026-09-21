@@ -176,6 +176,21 @@
         <ul id="bib-list" class="gt-list gt-scroll"></ul>
       </div>
 
+      <div class="field" id="loc-review" hidden>
+        <label>BIB Localization
+          <span class="tag">Smoke-Test – kein trainiertes Modell, keine OCR</span>
+        </label>
+        <div class="hint">
+          Vortrainierter, allgemeiner Scene-Text-Detektor (ohne OCR) auf den
+          Personen-Crops der effektiven Athlete-Tracks. Regionen sind
+          Kandidaten, keine gelesene Startnummer; Sponsorentext und andere
+          Fremdtreffer sind absichtlich nicht herausgefiltert. Review-Einheit
+          ist der Track, nicht das einzelne Bild.
+        </div>
+        <div id="loc-summary" class="hint"></div>
+        <ul id="loc-list" class="gt-list"></ul>
+      </div>
+
       <div class="field">
         <label>Zeitmarken</label>
         <div class="markbar">

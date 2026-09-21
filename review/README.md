@@ -54,6 +54,7 @@ python3 review/server.py --host 127.0.0.1
 | `--root` | Verzeichnis, das nach Videos durchsucht wird | Repository-Wurzel |
 | `--reviews` | Datei für die Bewertungen | `review/reviews.json` |
 | `--ground-truth` | Datei für die menschliche Track-Bewertung | `review/track_ground_truth.json` |
+| `--m3a` | Verzeichnis mit der M3a-Ausgabe | `debug/m3a-candidates` |
 
 ---
 
@@ -152,6 +153,103 @@ vier unten genannten.
 
 ---
 
+## BIB-Kandidaten (M3a)
+
+> Eine Eignung ist keine gelesene Startnummer.
+
+Liegt zu einem Lauf eine M3a-Ausgabe vor, zeigt die Oberfläche zusätzlich an,
+welche Tracks race-vision für einen späteren Leseversuch ausgewählt hat.
+
+**Was das nicht ist.** BIB Localization und BIB Recognition gibt es noch nicht.
+Es gibt keine erkannte Startnummer, keine Erkennungssicherheit und nichts, was
+sich in eine umrechnen ließe. Was hier steht, ist die *Eignung*: war die Person
+groß und vollständig genug im Bild, und wie brauchbar ist der gewählte
+Ausschnitt (Größe × Qualität × Schärfe). Der Wert heißt deshalb überall
+**M3a-Score** und nirgends BIB-Confidence. Einzelheiten:
+[`../docs/BIB_CANDIDATES.md`](../docs/BIB_CANDIDATES.md).
+
+### Wo die Ausgabe gefunden wird
+
+Erwartet wird der Aufbau, den `python3 -m racevision.m3a` schreibt:
+
+```text
+<verzeichnis>/<szene>/tracks.jsonl
+```
+
+Die Szene ist der Dateiname des Debugvideos ohne Endung — zu
+`debug/m2.1-A-crosslauf-sport.mp4` gehört also
+`<verzeichnis>/m2.1-A-crosslauf-sport/tracks.jsonl`.
+
+Das Verzeichnis wird **ausdrücklich angegeben**; gesucht wird nirgendwo sonst,
+insbesondere nicht in Nachbarverzeichnissen. Liegt der M3a-Lauf in einem
+anderen Checkout:
+
+```bash
+python3 review/server.py --m3a /home/tori/race-vision-m3a/debug/m3a-candidates
+```
+
+Fehlt das Verzeichnis, fehlt der ganze Bereich. Das ist kein Fehler, sondern
+der Normalfall, solange kein M3a-Lauf vorliegt. Die Datei wird **nur gelesen**.
+
+### Nur, was an dieser Stelle schon vorlag
+
+`tracks.jsonl` beschreibt den **fertigen** Track — vier Kandidaten, der beste
+mit 91 %. Beim Ansehen des Videos ist davon nur zu sehen, was zur laufenden
+Sekunde bereits feststand:
+
+```text
+Bild 118   t = 62,2 s   BIB-Kandidat: noch keiner · 10-20%
+Bild 131   t = 63,4 s   BIB-Kandidat · M3a-Score 19 %            · Bild 1/4 · 20-30%
+Bild 145   t = 64,8 s   BIB-Kandidat · M3a-Score 43 %            · Bild 2/4 · 30-50%
+Bild 162   t = 66,6 s   BIB-Kandidat · M3a-Score 91 %            · Bild 3/4 · >50%
+```
+
+Bei Sekunde 63,4 sind die 91 % **nicht** zu sehen. Sonst zeigte die Sichtung
+eine Sicherheit, die das System an dieser Stelle nicht hatte — und genau die
+Frage, ob früh genug etwas Brauchbares vorlag, wäre nicht mehr zu beantworten.
+
+Aus demselben Grund erscheint auch das Endurteil eines Tracks — *kein
+BIB-Kandidat* samt Grund — erst, wenn der Track vorbei ist. Vorher wäre es eine
+Behauptung über Bilder, die noch kommen.
+
+Gefiltert wird im Server (`bibresults.at_time`), damit diese Regel an einer
+Stelle steht und geprüft werden kann. Die Oberfläche stellt nur dar.
+
+### Zwei Stellen in der Oberfläche
+
+* **Am Track**, als zusätzliche Zeile unter der vorhandenen Trackzeile in
+  „Tracks an dieser Stelle". Kennung, Rolle, Boxhöhe und menschliches Urteil
+  bleiben unverändert darüber stehen; die Eignung kommt darunter.
+* **Unterhalb des Videos**, im read-only Feld **BIB-Kandidaten**: je Track eine
+  Zeile mit dem bisherigen Verlauf.
+
+  ```text
+  Track 6    BIB-Kandidat · M3a-Score 19 % → 43 % → 91 % · Bild 3/4 · >50%
+  Track 35   kein BIB-Kandidat · 20-30% · Track nicht bestaetigt
+  ```
+
+Das Feld hat **keine Bedienelemente**: kein Klick, kein Sprung, keine neue
+Navigation und keine zusätzlichen Tastenkürzel. Es bleibt bei den vier unten
+genannten.
+
+### Platz für die echte Erkennung
+
+Jeder Datensatz führt ein Feld `recognition`. Es ist heute immer `null`, weil
+nichts es füllt. Liefert der race-vision-Kern später echte Ergebnisse — mit
+mindestens `track_id`, `source_pts`, `bib` und `evidence` —, landen sie in
+diesem Feld und werden dann, und erst dann, als `BIB 128 · 95 %` dargestellt.
+
+Die fachlichen Fragen bleiben bis dahin offen und gehören in den Kern, nicht
+hierher: Aggregation über mehrere Leseversuche, die endgültige Entscheidung für
+eine Nummer, Evidenzschwellen und der Umgang mit widersprüchlichen Ergebnissen.
+Das Sichtungswerkzeug enthält davon nichts — es bleibt reiner Abnehmer
+vorhandener Artefakte.
+
+Damit eine gelesene Nummer nicht versehentlich als Eignung erscheint, wird eine
+Zeile mit solchen Feldern beim Einlesen übergangen statt umgedeutet.
+
+---
+
 ## Tastaturkürzel
 
 Bewusst nur vier:
@@ -219,6 +317,7 @@ bisher ist es nicht nötig.
 ```bash
 python3 review/test_server.py
 python3 review/test_ground_truth.py
+python3 review/test_bib_candidates.py
 ```
 
 Die 20 Tests in `test_server.py` decken die Videosuche, die Bewertungen samt Persistenz über einen
@@ -233,3 +332,12 @@ einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete
 Zeitbereiche in keine Quote eingehen. Dazu die Invariante, dass jeder im
 Debugbild gezeichnete Track für genau dieses Bild auch abrufbar ist —
 unabhängig davon, ob er bestätigt wurde oder wie kurz er lebte.
+
+Die 48 Tests in `test_bib_candidates.py` decken die Anzeige der M3a-Eignung ab.
+Drei Regeln stehen im Mittelpunkt, weil sie am leichtesten verlorengehen: dass
+kein Feld eine Startnummer oder eine Erkennungssicherheit behauptet, dass zu
+einem Videozeitpunkt nur zu sehen ist, was bis dahin feststand, und dass eine
+fehlende M3a-Ausgabe der Normalfall ist und kein Fehler. Dieselbe Serverprüfung
+läuft zweimal — einmal mit und einmal ohne M3a-Ausgabe —, und beide Male wird
+nachgeprüft, dass die vorhandenen Antworten von `/api/tracks` und
+`/api/tracks/frame` unverändert bleiben und sich weiterhin bewerten lässt.

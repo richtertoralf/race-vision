@@ -23,18 +23,18 @@ import unittest
 import numpy as np
 
 from .bib import (
-    BibConfig,
     FrameCandidate,
     crop_box,
     frame_verdict,
     geometry,
     geometry_score,
-    profile_track,
     quality_factor,
     select_candidates,
     sharpness_factor,
     size_bin,
 )
+
+from .bib_offline import OfflineBibConfig as BibConfig, profile_track
 
 BREITE, HOEHE = 1280, 720
 
@@ -692,7 +692,7 @@ class TestReviewAnchor(unittest.TestCase):
         # Zeichenkette. Damit kann der Bewertungszeitpunkt die Auswahl nicht
         # einmal versehentlich erreichen.
         self.assertNotIn("groundtruth", quelle)
-        self.assertNotIn("anchor", str(inspect.signature(bib.profile_track)))
+        self.assertNotIn("anchor", str(inspect.signature(bib.profile_observations)))
 
 
 # ---------------------------------------------------------------------------

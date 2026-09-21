@@ -7,11 +7,11 @@
       --video       crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 \\
       --out         debug/m3a-candidates
 
-Dieses Werkzeug **rechnet nichts neu**. Es liest die Ausgabe eines
-abgeschlossenen M2.1-Laufs -- Beobachtungen und Track-Zusammenfassungen -- und
-holt sich zu den ausgewaehlten Zeitpunkten die **Originalframes** aus dem
-Quellvideo. Weder Detektor noch Tracker noch Rollenmodell laufen dabei; die
-Bestaetigung und die Rolle kommen unveraendert aus M2.1.
+Dieses Werkzeug fuehrt weder Detektor, Tracker noch Rollenmodell erneut aus.
+Es liest die Ausgabe eines M2.1-Laufs -- Beobachtungen und
+Track-Zusammenfassungen -- und holt sich zu den ausgewaehlten Zeitpunkten die
+**Originalframes** aus dem Quellvideo. Die wiederverwendbaren Berechnungen
+benoetigen keinen abgeschlossenen Track.
 
 Das ist Absicht. M3a soll sich auf denselben Tracks bewegen, die M2.1 gemeldet
 hat, damit ein Unterschied im Ergebnis auch wirklich M3a zuzuschreiben ist.
@@ -46,26 +46,17 @@ import numpy as np
 
 from .bib import (
     BIN_NAMES,
-    EXPLORATION,
-    REFERENCE,
-    BibConfig,
     FrameCandidate,
-    TrackProfile,
-    crop_box,
-    profile_track,
-    select_candidates,
     size_bin,
+)
+from .bib_offline import (
+    EXPLORATION, REFERENCE, OfflineBibConfig as BibConfig,
+    OfflineTrackProfile as TrackProfile, profile_track,
 )
 from . import groundtruth
 from .roles import ALL_ROLES
 from .video import FrameReader, VideoError, probe_video
-from .visual import sharpness
-
-# Wie genau ein dekodierter Zeitstempel zu einem aus der Beobachtungsdatei
-# passen muss. Die Beobachtungsdatei rundet auf Millisekunden; zwei Bilder
-# liegen nie so dicht beieinander, dass daraus eine Verwechslung wuerde.
-TIME_TOLERANCE = 0.002
-
+from .bib_pixels import candidate_times, collect_candidate_crops, reduce_available_candidates
 
 # -- Einlesen der M2.1-Ausgabe ------------------------------------------------
 
@@ -180,15 +171,6 @@ def build_profiles(
 # -- Durchgang 2: Originalframes ----------------------------------------------
 
 
-def _needed(profiles: list[TrackProfile]) -> tuple[np.ndarray, dict[float, list]]:
-    """Sammelt die Zeitpunkte, zu denen ein Originalframe gebraucht wird."""
-    wanted: dict[float, list[tuple[TrackProfile, FrameCandidate]]] = defaultdict(list)
-    for profile in profiles:
-        for candidate in profile.candidates:
-            wanted[candidate.timestamp].append((profile, candidate))
-    return np.array(sorted(wanted), dtype=np.float64), dict(wanted)
-
-
 def harvest_crops(
     video: str,
     profiles: list[TrackProfile],
@@ -196,80 +178,44 @@ def harvest_crops(
     on_track_ready,
     quiet: bool = False,
 ) -> dict:
-    """Holt zu jedem vorausgewaehlten Zeitpunkt den Ausschnitt aus dem Original.
+    """Offline-Adapter: liest das benoetigte Fenster und liefert fertige Kandidaten.
 
-    Das Video wird **einmal** und vollstaendig dekodiert -- ohne Cadence, weil
-    genau die Bilder gebraucht werden, die M2.1 damals ausgewertet hat, und
-    nicht ein neues Raster. Dekodieren ist billig; ein eigener Suchlauf je
-    Ausschnitt waere es nicht.
-
-    Ein Track wird ``on_track_ready`` uebergeben, sobald sein letzter
-    vorausgewaehlter Zeitpunkt vorbeigelaufen ist. Danach sind seine
-    Bildausschnitte wieder frei. Ohne das haette am Ende der ganze Lauf im
-    Speicher gelegen -- bei einem langen Video sind das Gigabyte.
+    ``on_track_ready`` bleibt der Callback des bisherigen Dateilaufs. Er wird
+    aufgerufen, wenn die angefragten Bilder vorliegen, nicht bei Track-Ende.
     """
-    times, wanted = _needed(profiles)
-    stats = {"decoded": 0, "matched": 0, "missing": 0, "seconds": 0.0, "peak_tracks": 0}
+    times, _ = candidate_times(profiles)
     if times.size == 0:
-        return stats
-
-    remaining = {p.track_id: len(p.candidates) for p in profiles if p.candidates}
-    by_track = {p.track_id: p for p in profiles}
-    held: dict[int, dict[float, np.ndarray]] = defaultdict(dict)
-
+        return {"decoded": 0, "matched": 0, "missing": 0, "seconds": 0.0, "peak_tracks": 0}
     info = probe_video(video)
-    # Grosszuegig um das benoetigte Fenster herum, damit der Tastensprung von
-    # ffmpeg nicht den ersten gesuchten Zeitpunkt verschluckt.
     start = max(0.0, float(times[0]) - 2.0)
     duration = float(times[-1]) - start + 2.0
+    last_report = time.perf_counter()
 
-    started = time.perf_counter()
-    reader = FrameReader(info, start=start, duration=duration, cadence=0.0)
-    seen: set[float] = set()
-    last_report = started
-    for frame in reader:
-        stats["decoded"] += 1
-        index = int(np.searchsorted(times, frame.timestamp))
-        for probe in (index - 1, index):
-            if not 0 <= probe < times.size:
-                continue
-            key = float(times[probe])
-            if abs(key - frame.timestamp) > TIME_TOLERANCE or key in seen:
-                continue
-            seen.add(key)
-            stats["matched"] += 1
-            for profile, candidate in wanted[key]:
-                box = crop_box(candidate.bbox, info.width, info.height, config)
-                if box is not None:
-                    x1, y1, x2, y2 = box
-                    candidate.sharpness = sharpness(frame.image[y1:y2, x1:x2])
-                    candidate.crop_size = (x2 - x1, y2 - y1)
-                    held[profile.track_id][key] = np.ascontiguousarray(
-                        frame.image[y1:y2, x1:x2]
-                    )
-                remaining[profile.track_id] -= 1
-                if remaining[profile.track_id] <= 0:
-                    on_track_ready(profile, held.pop(profile.track_id, {}))
-                    del remaining[profile.track_id]
-        stats["peak_tracks"] = max(stats["peak_tracks"], len(held))
+    def progress(stats, timestamp, count):
+        nonlocal last_report
         now = time.perf_counter()
         if not quiet and now - last_report >= 2.0:
             print(
-                f"\r  dekodiert {stats['decoded']:6d}  t={frame.timestamp:8.2f} s  "
-                f"Ausschnitte {stats['matched']:5d}/{times.size}",
+                f"\r  dekodiert {stats['decoded']:6d}  t={timestamp:8.2f} s  "
+                f"Ausschnitte {stats['matched']:5d}/{count}",
                 end="", file=sys.stderr, flush=True,
             )
             last_report = now
+
+    def ready(profile, crops):
+        reduce_available_candidates(profile, crops, config)
+        on_track_ready(profile, crops)
+
+    frames = iter(FrameReader(info, start=start, duration=duration, cadence=0.0))
+    try:
+        stats = collect_candidate_crops(frames, profiles, config, ready, progress)
+    finally:
+        # Auch bei einem Fehler im Consumer den Decoder freigeben.
+        close = getattr(frames, "close", None)
+        if close is not None:
+            close()
     if not quiet:
         print("\r" + " " * 78 + "\r", end="", file=sys.stderr)
-
-    # Was uebrig bleibt, hat nicht alle Zeitpunkte wiedergefunden. Es wird
-    # trotzdem abgeschlossen -- mit dem, was da ist.
-    for track_id in list(remaining):
-        on_track_ready(by_track[track_id], held.pop(track_id, {}))
-
-    stats["missing"] = int(times.size) - stats["matched"]
-    stats["seconds"] = time.perf_counter() - started
     return stats
 
 
@@ -277,27 +223,22 @@ def harvest_crops(
 
 
 class CropWriter:
-    """Waehlt beim Trackabschluss endgueltig aus und schreibt die Ausschnitte.
+    """Schreibt die bereits ausgewaehlten Ausschnitte.
 
     Geschrieben wird **unskaliert**. Der Ausschnitt ist ein Stueck
     Originalbild, nichts weiter -- jede Skalierung wuerde die Frage, wie viele
     echte Pixel auf einer Startnummer liegen, unbeantwortbar machen.
     """
 
-    def __init__(self, directory: str, config: BibConfig, image_format: str = "jpg") -> None:
+    def __init__(self, directory: str, image_format: str = "jpg") -> None:
         self.directory = directory
-        self.config = config
         self.format = image_format
         self.written = 0
 
     def __call__(self, profile: TrackProfile, crops: dict[float, np.ndarray]) -> None:
         from PIL import Image
 
-        available = [c for c in profile.candidates if c.timestamp in crops]
-        profile.candidates = select_candidates(available, self.config)
         if not profile.candidates:
-            profile.bib_eligible = False
-            profile.reason = "kein Originalframe gefunden"
             return
 
         folder = os.path.join(self.directory, f"track-{profile.track_id:04d}")
@@ -825,7 +766,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python3 -m racevision.m3a",
         description=(
-            "Beurteilt aus einem abgeschlossenen M2.1-Lauf, welche bestaetigten "
+            "Beurteilt aus einem M2.1-Lauf, welche bestaetigten "
             "Tracks gross genug fuer einen Startnummernversuch sind, und "
             "schneidet die besten Originalframes heraus. Liest keine "
             "Startnummer."
@@ -858,8 +799,8 @@ def build_parser() -> argparse.ArgumentParser:
     gate.add_argument(
         "--roles", default=",".join(defaults.roles),
         help="betrachtete *automatische* Rollen, mit Komma getrennt; "
-             "'alle' hebt die Schranke auf. Wirkungslos, sobald "
-             "--ground-truth gesetzt ist",
+             "'alle' hebt die Produktionsschranke auf. Labels aendern "
+             "diese Produktionsentscheidung nicht",
     )
     evaluation = parser.add_argument_group(
         "Evaluationsschicht (optional, aendert den Produktionspfad nicht)"
@@ -1015,7 +956,7 @@ def run(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
 
-    writer = CropWriter(directory, config, args.format)
+    writer = CropWriter(directory, args.format)
     harvest_stats = harvest_crops(args.video, profiles, config, writer, quiet=args.quiet)
 
     t1 = time.perf_counter()

@@ -1,0 +1,415 @@
+{
+  "m3": {
+    "production": {
+      "profile_sha256": "1ffd4e9ac72deaa1a11db40f6bdcdd4d1429afe7b02ffa908b5cfb11136fcee7",
+      "selected_sha256": "d3cac23658d5d4330eea38c10a8206f6b68c124305a7c1c10f4ba7605fd63567",
+      "production_selected": true,
+      "bib_eligible": true,
+      "reason": "geeignet",
+      "shortlist": [
+        101.79400000000001,
+        102.342,
+        102.89,
+        103.438,
+        103.986,
+        104.534,
+        105.21900000000001,
+        105.76700000000001,
+        105.90400000000001,
+        106.452,
+        107.0,
+        107.548
+      ],
+      "selected": [
+        102.89,
+        104.534,
+        105.90400000000001,
+        107.548
+      ]
+    },
+    "unknown": {
+      "profile_sha256": "084b743f54d2a1359a2ba69bdb1c0ca1a3ea8b8a3b8b3d49174b1d9620bc5010",
+      "selected_sha256": "084b743f54d2a1359a2ba69bdb1c0ca1a3ea8b8a3b8b3d49174b1d9620bc5010",
+      "production_selected": false,
+      "bib_eligible": false,
+      "reason": "Rolle 'unknown' nicht betrachtet",
+      "shortlist": [],
+      "selected": []
+    },
+    "reference": {
+      "profile_sha256": "0202b79d381257ed8bef34ac54a6132b22da3bbd4bb6c5a81ae241fa0e6c5a01",
+      "selected_sha256": "c4ba1e0375c79455ce1bc8624d450180582eca78f06066fcc2eec971c6ba1ee4",
+      "production_selected": false,
+      "bib_eligible": true,
+      "reason": "geeignet",
+      "shortlist": [
+        101.79400000000001,
+        102.342,
+        102.89,
+        103.438,
+        103.986,
+        104.534,
+        105.21900000000001,
+        105.76700000000001,
+        105.90400000000001,
+        106.452,
+        107.0,
+        107.548
+      ],
+      "selected": [
+        102.89,
+        104.534,
+        105.90400000000001,
+        107.548
+      ]
+    },
+    "excluded": {
+      "profile_sha256": "69e63166de49c02410dee13e7901f61e28f9659f73b85b6a68afcb9c598506b1",
+      "selected_sha256": "69e63166de49c02410dee13e7901f61e28f9659f73b85b6a68afcb9c598506b1",
+      "production_selected": true,
+      "bib_eligible": false,
+      "reason": "menschlich 'not_athlete'",
+      "shortlist": [],
+      "selected": []
+    },
+    "reference_only": {
+      "profile_sha256": "43bc27ffcaf7e5982ea1d8b41d7d7254be0f465e20ce67b860b25f3568f750ce",
+      "selected_sha256": "091e3da86e1b8bb6cebee6515a09779ce208c08a578efcd341077e2fefbef750",
+      "production_selected": false,
+      "bib_eligible": true,
+      "reason": "geeignet",
+      "shortlist": [
+        101.79400000000001,
+        102.342,
+        102.89,
+        103.438,
+        103.986,
+        104.534,
+        105.21900000000001,
+        105.76700000000001,
+        105.90400000000001,
+        106.452,
+        107.0,
+        107.548
+      ],
+      "selected": [
+        102.89,
+        104.534,
+        105.90400000000001,
+        107.548
+      ]
+    },
+    "ladder": {
+      "profile_sha256": "a557de3fd8cc1b7b8eb5c67226d0fd5322f0fe6362dc4903653c5409d1f0b43b",
+      "selected_sha256": "17350aee71e4bc08c7b40da2ad15ad244a77efa87a78b16a1cbfa37d7d43569b",
+      "production_selected": true,
+      "bib_eligible": true,
+      "reason": "geeignet",
+      "shortlist": [
+        101.24600000000001,
+        101.38300000000001,
+        101.52000000000001,
+        101.65700000000001,
+        101.79400000000001,
+        102.753,
+        102.89,
+        103.027,
+        105.21900000000001,
+        105.35600000000001,
+        105.49300000000001
+      ],
+      "selected": [
+        101.38300000000001,
+        101.79400000000001,
+        102.753,
+        105.49300000000001
+      ]
+    }
+  },
+  "pipeline": {
+    "observations_sha256": "63ff458e288566920688d5767339c8d907b10a3da077c1ac7148ed05b7e7cb1d",
+    "summaries": [
+      {
+        "track_id": 1,
+        "class": "person",
+        "state": "confirmed",
+        "confirmed_at": 50.291,
+        "confirmed_by": "confidence",
+        "confirmation_evidence": {
+          "detections": 20,
+          "strong_detections": 20,
+          "mean_confidence": 0.9,
+          "max_confidence": 0.9,
+          "continuity": 1.0,
+          "duration": 2.603
+        },
+        "first_seen": 50.017,
+        "last_seen": 52.62,
+        "duration": 2.603,
+        "number_of_detections": 20,
+        "detection_rate": 7.68,
+        "max_gap": 0.137,
+        "bbox_start": [
+          200.0,
+          100.0,
+          280.0,
+          350.0
+        ],
+        "bbox_end": [
+          257.0,
+          100.0,
+          337.0,
+          350.0
+        ],
+        "min_bbox_size": [
+          80.0,
+          250.0
+        ],
+        "max_bbox_size": [
+          80.0,
+          250.0
+        ],
+        "distance_travelled_in_image": 57.0,
+        "net_displacement": 57.0,
+        "average_motion": 21.9,
+        "max_motion": 22.07,
+        "motion": {
+          "path_body_heights": 0.228,
+          "average_speed_bh": 0.088,
+          "peak_speed_bh": 0.088,
+          "moving_fraction": 0.0,
+          "straightness": 1.0,
+          "height_start": 250.0,
+          "height_end": 250.0,
+          "height_growth": 1.0,
+          "direction": [
+            57.0,
+            0.0
+          ],
+          "image_position": [
+            0.21,
+            0.312
+          ],
+          "edge_fraction": 0.0,
+          "enters_frame": false,
+          "leaves_frame": false
+        },
+        "confidence": 0.9,
+        "role": "athlete",
+        "role_score": 0.447,
+        "role_candidates": {
+          "athlete": 0.447,
+          "official": 0.186,
+          "spectator": 0.186,
+          "unknown": 0.18
+        },
+        "reliability": 0.82,
+        "motion_evidence": {
+          "athlete": 0.165,
+          "bystander": 0.835,
+          "strength": 1.0,
+          "cues": {
+            "bewegt sich zuegig": 0.0,
+            "ueberwiegend in Bewegung": 0.0,
+            "geradlinige Bahn": 1.0,
+            "kommt auf die Kamera zu": 0.0,
+            "durchquert das Bild": 0.0,
+            "kurze Spitzengeschwindigkeit": 0.0,
+            "bleibt nahezu stehen": 0.875,
+            "Groesse bleibt gleich": 1.0,
+            "lange im Bild": 0.0,
+            "bleibt an derselben Stelle": 1.0
+          }
+        },
+        "visual_evidence": {
+          "scores": {
+            "athlete": 0.8,
+            "official": 0.1,
+            "spectator": 0.1
+          },
+          "raw": {
+            "athlete": 0.2,
+            "official": 0.02,
+            "spectator": 0.02
+          },
+          "crops": 4,
+          "strength": 0.9
+        }
+      },
+      {
+        "track_id": 2,
+        "class": "person",
+        "state": "provisional",
+        "confirmed_at": null,
+        "confirmed_by": null,
+        "confirmation_evidence": {
+          "detections": 2,
+          "strong_detections": 0,
+          "mean_confidence": 0.7,
+          "max_confidence": 0.7,
+          "continuity": 1.0,
+          "duration": 0.137
+        },
+        "first_seen": 55.634,
+        "last_seen": 55.634,
+        "duration": 0.0,
+        "number_of_detections": 1,
+        "detection_rate": 0.0,
+        "max_gap": 0.0,
+        "bbox_start": [
+          900.0,
+          100.0,
+          980.0,
+          350.0
+        ],
+        "bbox_end": [
+          900.0,
+          100.0,
+          980.0,
+          350.0
+        ],
+        "min_bbox_size": [
+          80.0,
+          250.0
+        ],
+        "max_bbox_size": [
+          80.0,
+          250.0
+        ],
+        "distance_travelled_in_image": 0.0,
+        "net_displacement": 0.0,
+        "average_motion": 0.0,
+        "max_motion": 0.0,
+        "motion": {
+          "path_body_heights": 0.0,
+          "average_speed_bh": 0.0,
+          "peak_speed_bh": 0.0,
+          "moving_fraction": 0.0,
+          "straightness": 0.0,
+          "height_start": 250.0,
+          "height_end": 250.0,
+          "height_growth": 1.0,
+          "direction": [
+            0.0,
+            0.0
+          ],
+          "image_position": [
+            0.734,
+            0.312
+          ],
+          "edge_fraction": 0.0,
+          "enters_frame": false,
+          "leaves_frame": false
+        },
+        "confidence": 0.7,
+        "role": "unknown",
+        "role_score": 1.0,
+        "role_candidates": {
+          "athlete": 0.0,
+          "official": 0.0,
+          "spectator": 0.0,
+          "unknown": 1.0
+        },
+        "reliability": 0.0,
+        "motion_evidence": {
+          "athlete": 0.0,
+          "bystander": 1.0,
+          "strength": 1.0,
+          "cues": {
+            "bewegt sich zuegig": 0.0,
+            "ueberwiegend in Bewegung": 0.0,
+            "geradlinige Bahn": 0.0,
+            "kommt auf die Kamera zu": 0.0,
+            "durchquert das Bild": 0.0,
+            "kurze Spitzengeschwindigkeit": 0.0,
+            "bleibt nahezu stehen": 1.0,
+            "Groesse bleibt gleich": 1.0,
+            "lange im Bild": 0.0,
+            "bleibt an derselben Stelle": 1.0
+          }
+        },
+        "visual_evidence": null
+      }
+    ],
+    "classifier_calls": 1,
+    "classifier_crops": 4,
+    "skipped_visual": 1,
+    "records_left": 0
+  },
+  "pixels": {
+    "profiles_sha256": "82f54c5e587a25eb8ff1db17393f2e4019ed5b6b36371b4e0f465965a2b4c51d",
+    "images": {
+      "track-0007/01_t00103.438.png": {
+        "shape": [
+          302,
+          122,
+          3
+        ],
+        "sha256": "f187616f1f0218704925b359df9d50cd3d93c6e7934c534c20e30b0fafe12ea9"
+      },
+      "track-0007/02_t00104.534.png": {
+        "shape": [
+          376,
+          151,
+          3
+        ],
+        "sha256": "365b11280c7abbc979adbc0797f75f85992f34a2600853c6bb64a8a37a54c813"
+      },
+      "track-0007/03_t00105.767.png": {
+        "shape": [
+          460,
+          185,
+          3
+        ],
+        "sha256": "61281c2d0411acc64cc1dc38c28be55c1f0e7d00db42783257e2fe4d25212e4f"
+      },
+      "track-0007/04_t00107.000.png": {
+        "shape": [
+          544,
+          218,
+          3
+        ],
+        "sha256": "ffb6b1966d5aa446bc0a1805a26f5a607d8a7d7672db85acee989cac5f239501"
+      },
+      "track-0008/01_t00103.438.png": {
+        "shape": [
+          302,
+          122,
+          3
+        ],
+        "sha256": "f187616f1f0218704925b359df9d50cd3d93c6e7934c534c20e30b0fafe12ea9"
+      },
+      "track-0008/02_t00104.534.png": {
+        "shape": [
+          376,
+          151,
+          3
+        ],
+        "sha256": "365b11280c7abbc979adbc0797f75f85992f34a2600853c6bb64a8a37a54c813"
+      },
+      "track-0008/03_t00105.767.png": {
+        "shape": [
+          460,
+          185,
+          3
+        ],
+        "sha256": "61281c2d0411acc64cc1dc38c28be55c1f0e7d00db42783257e2fe4d25212e4f"
+      },
+      "track-0008/04_t00107.000.png": {
+        "shape": [
+          544,
+          218,
+          3
+        ],
+        "sha256": "ffb6b1966d5aa446bc0a1805a26f5a607d8a7d7672db85acee989cac5f239501"
+      }
+    },
+    "written": 8,
+    "stats": {
+      "decoded": 10,
+      "matched": 10,
+      "missing": 14,
+      "peak_tracks": 2
+    }
+  }
+}

@@ -8,9 +8,9 @@ Dieses Modul liest **keine** Startnummer. Es beantwortet die Frage davor:
 
 Das ist bewusst eine eigene Stufe. Die Erkennung sagt "da ist eine Person",
 der Track sagt "sie ist gelaufen", die Rolle sagt "wahrscheinlich Sportler".
-Keine dieser Aussagen sagt etwas darueber, ob auf dem Bild ueberhaupt genug
-Pixel liegen, um eine Nummer zu lesen. ``bib_eligible`` sagt genau das und
-nichts anderes.
+Keine dieser Aussagen garantiert eine lesbare Nummer. ``bib_eligible``
+verknuepft die Track-Auswahl mit der Verfuegbarkeit brauchbarer Kandidaten;
+es behauptet weder eine lokalisierte noch eine erkannte Startnummer.
 
 Zwei Groessenmasse, nicht eins
 ------------------------------
@@ -47,6 +47,9 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from typing import Sequence
+
+from .observation import Observation
 
 import numpy as np
 
@@ -65,11 +68,6 @@ SIZE_BINS: tuple[tuple[float, float, str], ...] = (
 )
 
 BIN_NAMES: tuple[str, ...] = tuple(name for _, _, name in SIZE_BINS)
-
-# Woher ein Track in der Auswertung kommt. Die beiden Gruppen werden nie in
-# einer Kennzahl vermischt: nur die erste ist menschlich bestaetigt.
-REFERENCE = "human_ground_truth"
-EXPLORATION = "automatic_athlete"
 
 
 def size_bin(ratio: float) -> str:
@@ -160,22 +158,6 @@ class BibConfig:
     confirmed_only: bool = True
     min_usable_frames: int = 1
 
-    # -- Evaluationsschicht ---------------------------------------------------
-    #
-    # Liegen menschliche Label vor, kommen sie **daneben**, nicht dazwischen:
-    #
-    # * ``reference_roles`` -- wen der Mensch bestaetigt hat. Solche Tracks
-    #   kommen in die Referenzgruppe, auch wenn die Heuristik sie verfehlt
-    #   haette. Das ist Evaluationsmaterial, kein Produktionsverhalten.
-    # * ``exclude_human_roles`` -- wen der Mensch verworfen hat. ``unclear``
-    #   ist dabei weder ein Ja noch ein Nein und darf in keine Quote eingehen.
-    #
-    # ``evaluation`` schaltet die Schicht ein. Ist sie aus, sind alle
-    # Track-Profile menschlich unbewertet, und der Verlauf ist derselbe wie
-    # ohne Datei.
-    evaluation: bool = False
-    reference_roles: tuple[str, ...] = ("athlete",)
-    exclude_human_roles: tuple[str, ...] = ("not_athlete", "unclear")
 
 
 @dataclass(frozen=True)
@@ -356,6 +338,9 @@ class FrameCandidate:
     score: float = 0.0
     crop_path: str | None = None
     crop_size: tuple[int, int] | None = None
+    # Tatsaechlicher Ausschnitt im Originalbild; inkl. Kontext/Randbegrenzung.
+    # Intern fuer nachfolgende Bildverarbeitung, altes JSON bleibt unveraendert.
+    crop_bbox: tuple[int, int, int, int] | None = None
     # Bewertung ohne Groesseneinfluss, erst nach ``finalize`` gesetzt.
     sharp_quality: float = 0.0
 
@@ -387,19 +372,13 @@ class FrameCandidate:
 
 @dataclass
 class TrackProfile:
-    """Was ein ganzer Track ueber seine BIB-Tauglichkeit sagt."""
+    """BIB-Profil der vorliegenden Track-Beobachtungen, auch vor Track-Ende."""
 
     track_id: int
     state: str
     role: str
     role_score: float
-    human_role: str | None
-    # Haette der Produktionspfad diesen Track ausgewaehlt? Bestimmt sich
-    # ausschliesslich aus Lebenszyklus und automatischer Rolle -- ohne jedes
-    # menschliche Urteil. Genau daran laesst sich spaeter messen, was die
-    # Heuristik verfehlt.
-    production_selected: bool
-    selection_source: str | None
+    track_selected: bool
     first_seen: float
     last_seen: float
     duration: float
@@ -433,14 +412,9 @@ class TrackProfile:
         return {
             "track_id": self.track_id,
             "state": self.state,
-            # Automatische Einschaetzung und menschliches Urteil stehen
-            # nebeneinander und werden nie ineinander umgerechnet.
             "role": self.role,
             "role_score": round(self.role_score, 3),
-            "human_role": self.human_role,
-            "human_reviewed": self.human_role is not None,
-            "production_selected": self.production_selected,
-            "selection_source": self.selection_source,
+            "track_selected": self.track_selected,
             "first_seen": round(self.first_seen, 3),
             "last_seen": round(self.last_seen, 3),
             "duration": round(self.duration, 3),
@@ -475,43 +449,38 @@ class TrackProfile:
         }
 
 
-def profile_track(
+def profile_observations(
     track_id: int,
-    observations: list[dict],
-    summary: dict | None,
+    observations: Sequence[Observation],
     frame_width: int,
     frame_height: int,
     config: BibConfig | None = None,
-    human_role: str | None = None,
+    *,
+    state: str,
+    role: str = "unknown",
+    role_score: float = 0.0,
+    selection: tuple[bool, str] | None = None,
 ) -> TrackProfile:
-    """Baut das Groessenprofil eines Tracks aus seinen Beobachtungen.
+    """Bewertet die vorliegenden Beobachtungen; kein Trackabschluss erforderlich.
 
-    ``observations`` sind die Zeilen der M2.1-Beobachtungsdatei dieses Tracks,
-    zeitlich sortiert. Sie werden nur gelesen.
-
-    ``human_role`` ist das menschliche Urteil aus M2.2, falls dieser Track
-    gesichtet wurde. ``None`` heisst **nicht bewertet** -- und das ist
-    ausdruecklich keine Aussage darueber, dass die Person kein Sportler sei.
+    Die Folge muss chronologisch sein und zu einem Track eines Laufs gehoeren.
+    ``state`` ist der aktuelle Lifecycle, nicht ByteTracks Aktivierungszustand.
+    Eine laengere Folge kann spaeter andere Kandidaten ergeben. Hier wird weder
+    ein Tracker geschlossen noch eine Rollenbewertung ausgeloest.
+    Ohne ``selection`` gilt die bestehende Produktionsregel. Ein Aufrufer kann
+    eine ausdrueckliche Auswahlentscheidung mit Begruendung uebergeben.
     """
     cfg = config or BibConfig()
-    summary = summary or {}
-    times = [float(o["timestamp"]) for o in observations]
-
+    selected, reason = selection if selection is not None else production_decision(state, role, cfg)
+    times = [o.timestamp for o in observations]
     profile = TrackProfile(
-        track_id=track_id,
-        state=str(summary.get("state") or (observations[-1]["state"] if observations else "?")),
-        role=str(summary.get("role", "unknown")),
-        role_score=float(summary.get("role_score", 0.0)),
-        human_role=human_role,
-        production_selected=False,   # gleich unten gesetzt
-        selection_source=None,
+        track_id=track_id, state=state, role=role, role_score=role_score,
+        track_selected=selected, reason=reason,
         first_seen=times[0] if times else 0.0,
         last_seen=times[-1] if times else 0.0,
         duration=(times[-1] - times[0]) if times else 0.0,
         detections=len(observations),
     )
-    profile.production_selected = production_selects(profile, cfg)
-    profile.selection_source = selection_source(profile, cfg)
     if not observations:
         profile.reason = "keine Beobachtungen"
         return profile
@@ -519,12 +488,12 @@ def profile_track(
     ratios: list[float] = []
     usable: list[FrameCandidate] = []
     for obs in observations:
-        geo = geometry(obs["bbox"], frame_width, frame_height, cfg)
+        geo = geometry(obs.bbox, frame_width, frame_height, cfg)
         ratios.append(geo.height_ratio)
 
         name = size_bin(geo.height_ratio)
         profile.bin_counts[name] = profile.bin_counts.get(name, 0) + 1
-        stamp = float(obs["timestamp"])
+        stamp = obs.timestamp
         if name not in profile.bin_first_reached:
             profile.bin_first_reached[name] = stamp
 
@@ -532,7 +501,7 @@ def profile_track(
             profile.max_height_px = geo.height_px
             profile.max_height_ratio = geo.height_ratio
 
-        confidence = float(obs.get("confidence", 0.0))
+        confidence = obs.confidence
         ok, why = frame_verdict(geo, confidence, cfg)
         if not ok:
             profile.reject_reasons[why] = profile.reject_reasons.get(why, 0) + 1
@@ -541,8 +510,8 @@ def profile_track(
             FrameCandidate(
                 track_id=track_id,
                 timestamp=stamp,
-                frame=int(obs.get("frame", -1)),
-                bbox=tuple(float(v) for v in obs["bbox"]),
+                frame=obs.frame,
+                bbox=tuple(float(v) for v in obs.bbox),
                 confidence=confidence,
                 geometry=geo,
                 geometry_score=geometry_score(geo, confidence, cfg),
@@ -561,41 +530,22 @@ def profile_track(
     return profile
 
 
-def production_selects(profile: TrackProfile, config: BibConfig | None = None) -> bool:
-    """Waehlt der **Produktionspfad** diesen Track aus?
-
-    Lebenszyklus und automatische Rolle, sonst nichts. Kein Blick auf ein
-    menschliches Urteil -- im Livebetrieb gibt es keines.
-    """
+def production_selects(state: str, role: str, config: BibConfig | None = None) -> bool:
+    """Bestehende Track-Auswahlregel; nur Lifecycle, Rolle und Konfiguration."""
     cfg = config or BibConfig()
     if not cfg.production:
         return False
-    if cfg.confirmed_only and profile.state != "confirmed":
+    if cfg.confirmed_only and state != "confirmed":
         return False
-    return not cfg.roles or profile.role in cfg.roles
+    return not cfg.roles or role in cfg.roles
 
 
-def selection_source(
-    profile: TrackProfile, config: BibConfig | None = None
-) -> str | None:
-    """In welcher Gruppe dieser Track ausgewertet wird -- oder in keiner.
-
-    Die beiden Gruppen werden nie vermischt: ``human_ground_truth`` ist
-    menschlich bestaetigt, ``automatic_athlete`` nur automatisch erkannt und
-    ungesichtet. Eine gemeinsame Quote ueber beide waere eine Behauptung ueber
-    Tracks, die niemand angesehen hat.
-    """
-    cfg = config or BibConfig()
-    if cfg.evaluation:
-        if profile.human_role in cfg.exclude_human_roles:
-            # Der Mensch hat widersprochen. Das sticht die Heuristik, auch
-            # wenn sie 'athlete' gesagt hat.
-            return None
-        if profile.human_role in cfg.reference_roles:
-            return REFERENCE
-    if profile.production_selected:
-        return EXPLORATION if profile.human_role is None else REFERENCE
-    return None
+def production_decision(state: str, role: str, config: BibConfig) -> tuple[bool, str]:
+    if config.confirmed_only and state != "confirmed":
+        return False, "Track nicht bestaetigt"
+    if not production_selects(state, role, config):
+        return False, f"Rolle '{role}' nicht betrachtet"
+    return True, "geeignet"
 
 
 def _track_verdict(profile: TrackProfile, cfg: BibConfig) -> tuple[bool, str]:
@@ -604,12 +554,8 @@ def _track_verdict(profile: TrackProfile, cfg: BibConfig) -> tuple[bool, str]:
     Die Reihenfolge ist die der Aussagekraft: erst wer der Track ist, dann wie
     gross er wurde. So sagt der Grund etwas, statt nur "nein".
     """
-    if cfg.evaluation and profile.human_role in cfg.exclude_human_roles:
-        return False, f"menschlich '{profile.human_role}'"
-    if cfg.confirmed_only and profile.state != "confirmed":
-        return False, "Track nicht bestaetigt"
-    if profile.selection_source is None:
-        return False, f"Rolle '{profile.role}' nicht betrachtet"
+    if not profile.track_selected:
+        return False, profile.reason
     if profile.usable_frames < cfg.min_usable_frames:
         worst = max(profile.reject_reasons.items(), key=lambda kv: kv[1], default=("", 0))
         return False, f"kein brauchbares Bild ({worst[0]})" if worst[1] else "kein brauchbares Bild"

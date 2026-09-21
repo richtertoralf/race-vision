@@ -693,3 +693,55 @@ textarea:focus, input[type="text"]:focus {
   background: var(--panel-2);
   border-color: var(--accent);
 }
+
+/* BIB-Kandidaten (M3a) ----------------------------------------------------
+
+   Eine Eignung ist kein Ergebnis. Die Darstellung bleibt deshalb bewusst
+   zurueckhaltend -- gedaempft, in derselben Schrift, ohne Signalfarbe -- damit
+   sie sich nicht wie eine gelesene Startnummer liest. Eine kraeftige Auszeich-
+   nung bleibt fuer den Tag reserviert, an dem hier eine echte Nummer steht. */
+
+.gt-bibline {
+  /* 78px Spaltenbreite + 10px Abstand: die Zeile beginnt unter der Rolle. */
+  padding: 1px 0 5px 88px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.gt-bibline.is-kandidat {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.gt-bibline.is-recognition {
+  color: inherit;
+  font-weight: 600;
+}
+
+.bib-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 3px 4px;
+  font-size: 13px;
+}
+
+.bib-row + .bib-row {
+  border-top: 1px solid var(--line);
+}
+
+.bib-text {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.bib-row.is-kandidat .bib-text {
+  color: inherit;
+}
+
+.bib-row.is-recognition .bib-text {
+  color: inherit;
+  font-weight: 600;
+}

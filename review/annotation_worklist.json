@@ -1,0 +1,5654 @@
+{
+  "version": 1,
+  "seed": 20260921,
+  "target_size": 250,
+  "max_per_track": 2,
+  "pool_size": 1930,
+  "images": [
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 6,
+      "timestamp": 63.431,
+      "frame": 131,
+      "crop": "track-0006/01_t00063.431.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        674,
+        271,
+        751,
+        479
+      ],
+      "crop_size": [
+        77,
+        208
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 6,
+      "timestamp": 64.764,
+      "frame": 144,
+      "crop": "track-0006/02_t00064.764.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        703,
+        261,
+        807,
+        553
+      ],
+      "crop_size": [
+        104,
+        292
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 16,
+      "timestamp": 98.094,
+      "frame": 471,
+      "crop": "track-0016/01_t00098.094.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        683,
+        241,
+        763,
+        493
+      ],
+      "crop_size": [
+        80,
+        252
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 16,
+      "timestamp": 100.71,
+      "frame": 494,
+      "crop": "track-0016/04_t00100.710.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1028,
+        413,
+        1203,
+        720
+      ],
+      "crop_size": [
+        175,
+        307
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 19,
+      "timestamp": 106.309,
+      "frame": 550,
+      "crop": "track-0019/01_t00106.309.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        668,
+        243,
+        745,
+        468
+      ],
+      "crop_size": [
+        77,
+        225
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 25,
+          "crop": "track-0025/01_t00106.309.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 19,
+      "timestamp": 107.642,
+      "frame": 563,
+      "crop": "track-0019/02_t00107.642.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        705,
+        223,
+        817,
+        565
+      ],
+      "crop_size": [
+        112,
+        342
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 38,
+      "timestamp": 111.74,
+      "frame": 601,
+      "crop": "track-0038/01_t00111.740.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        708,
+        263,
+        824,
+        551
+      ],
+      "crop_size": [
+        116,
+        288
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 38,
+      "timestamp": 112.173,
+      "frame": 604,
+      "crop": "track-0038/02_t00112.173.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        736,
+        256,
+        905,
+        671
+      ],
+      "crop_size": [
+        169,
+        415
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 42,
+      "timestamp": 123.195,
+      "frame": 714,
+      "crop": "track-0042/01_t00123.195.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        666,
+        249,
+        736,
+        446
+      ],
+      "crop_size": [
+        70,
+        197
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 42,
+      "timestamp": 124.195,
+      "frame": 724,
+      "crop": "track-0042/03_t00124.195.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        766,
+        224,
+        908,
+        635
+      ],
+      "crop_size": [
+        142,
+        411
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 43,
+      "timestamp": 124.528,
+      "frame": 727,
+      "crop": "track-0043/01_t00124.528.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        657,
+        242,
+        727,
+        449
+      ],
+      "crop_size": [
+        70,
+        207
+      ],
+      "sport": "crosslauf",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 43,
+      "timestamp": 125.994,
+      "frame": 742,
+      "crop": "track-0043/02_t00125.994.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        718,
+        231,
+        818,
+        536
+      ],
+      "crop_size": [
+        100,
+        305
+      ],
+      "sport": "crosslauf",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 47,
+      "timestamp": 134.554,
+      "frame": 823,
+      "crop": "track-0047/01_t00134.554.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        665,
+        219,
+        761,
+        477
+      ],
+      "crop_size": [
+        96,
+        258
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 47,
+      "timestamp": 135.588,
+      "frame": 832,
+      "crop": "track-0047/02_t00135.588.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        712,
+        195,
+        885,
+        662
+      ],
+      "crop_size": [
+        173,
+        467
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 52,
+      "timestamp": 136.371,
+      "frame": 838,
+      "crop": "track-0052/01_t00136.371.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        664,
+        257,
+        737,
+        471
+      ],
+      "crop_size": [
+        73,
+        214
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 52,
+      "timestamp": 137.304,
+      "frame": 847,
+      "crop": "track-0052/02_t00137.304.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        699,
+        250,
+        798,
+        529
+      ],
+      "crop_size": [
+        99,
+        279
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 58,
+      "timestamp": 142.836,
+      "frame": 899,
+      "crop": "track-0058/01_t00142.836.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        708,
+        234,
+        812,
+        554
+      ],
+      "crop_size": [
+        104,
+        320
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 58,
+      "timestamp": 143.835,
+      "frame": 909,
+      "crop": "track-0058/02_t00143.835.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        752,
+        233,
+        929,
+        705
+      ],
+      "crop_size": [
+        177,
+        472
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 70,
+      "timestamp": 146.235,
+      "frame": 933,
+      "crop": "track-0070/01_t00146.235.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        757,
+        258,
+        847,
+        549
+      ],
+      "crop_size": [
+        90,
+        291
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 70,
+      "timestamp": 147.035,
+      "frame": 941,
+      "crop": "track-0070/02_t00147.035.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        817,
+        251,
+        948,
+        661
+      ],
+      "crop_size": [
+        131,
+        410
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 71,
+      "timestamp": 153.433,
+      "frame": 1001,
+      "crop": "track-0071/01_t00153.433.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        708,
+        283,
+        806,
+        536
+      ],
+      "crop_size": [
+        98,
+        253
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 71,
+      "timestamp": 154.699,
+      "frame": 1014,
+      "crop": "track-0071/02_t00154.699.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        752,
+        272,
+        880,
+        641
+      ],
+      "crop_size": [
+        128,
+        369
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 78,
+      "timestamp": 177.095,
+      "frame": 1233,
+      "crop": "track-0078/01_t00177.095.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        720,
+        264,
+        816,
+        545
+      ],
+      "crop_size": [
+        96,
+        281
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 78,
+      "timestamp": 178.761,
+      "frame": 1250,
+      "crop": "track-0078/03_t00178.761.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        805,
+        249,
+        969,
+        720
+      ],
+      "crop_size": [
+        164,
+        471
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 79,
+      "timestamp": 173.43,
+      "frame": 1197,
+      "crop": "track-0079/01_t00173.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        247,
+        733,
+        486
+      ],
+      "crop_size": [
+        78,
+        239
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 79,
+      "timestamp": 175.362,
+      "frame": 1216,
+      "crop": "track-0079/03_t00175.362.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        728,
+        235,
+        871,
+        638
+      ],
+      "crop_size": [
+        143,
+        403
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 88,
+      "timestamp": 181.561,
+      "frame": 1278,
+      "crop": "track-0088/02_t00181.561.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        642,
+        266,
+        696,
+        427
+      ],
+      "crop_size": [
+        54,
+        161
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 94,
+          "crop": "track-0094/02_t00181.561.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 88,
+      "timestamp": 181.961,
+      "frame": 1282,
+      "crop": "track-0088/03_t00181.961.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        652,
+        262,
+        713,
+        449
+      ],
+      "crop_size": [
+        61,
+        187
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 90,
+      "timestamp": 182.094,
+      "frame": 1283,
+      "crop": "track-0090/01_t00182.094.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        685,
+        242,
+        789,
+        523
+      ],
+      "crop_size": [
+        104,
+        281
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 90,
+      "timestamp": 183.332,
+      "frame": 1294,
+      "crop": "track-0090/02_t00183.332.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        677,
+        231,
+        825,
+        628
+      ],
+      "crop_size": [
+        148,
+        397
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 106,
+      "timestamp": 231.074,
+      "frame": 1752,
+      "crop": "track-0106/01_t00231.074.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        663,
+        258,
+        736,
+        471
+      ],
+      "crop_size": [
+        73,
+        213
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 106,
+      "timestamp": 232.94,
+      "frame": 1771,
+      "crop": "track-0106/02_t00232.940.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        689,
+        245,
+        804,
+        559
+      ],
+      "crop_size": [
+        115,
+        314
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 107,
+      "timestamp": 253.768,
+      "frame": 1962,
+      "crop": "track-0107/01_t00253.768.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        696,
+        241,
+        784,
+        520
+      ],
+      "crop_size": [
+        88,
+        279
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 107,
+      "timestamp": 255.477,
+      "frame": 1979,
+      "crop": "track-0107/02_t00255.477.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        725,
+        234,
+        844,
+        602
+      ],
+      "crop_size": [
+        119,
+        368
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 113,
+      "timestamp": 285.167,
+      "frame": 2267,
+      "crop": "track-0113/01_t00285.167.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        648,
+        273,
+        728,
+        468
+      ],
+      "crop_size": [
+        80,
+        195
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-A-crosslauf-sport",
+      "track_id": 113,
+      "timestamp": 286.167,
+      "frame": 2277,
+      "crop": "track-0113/02_t00286.167.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        660,
+        271,
+        756,
+        496
+      ],
+      "crop_size": [
+        96,
+        225
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 11,
+      "timestamp": 123.443,
+      "frame": 134,
+      "crop": "localization_crops/track-0011/t00123.443.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        990,
+        73,
+        1068,
+        229
+      ],
+      "crop_size": [
+        78,
+        156
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 11,
+      "timestamp": 124.042,
+      "frame": 140,
+      "crop": "localization_crops/track-0011/t00124.042.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        926,
+        65,
+        1021,
+        248
+      ],
+      "crop_size": [
+        95,
+        183
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 46,
+      "timestamp": 150.535,
+      "frame": 405,
+      "crop": "localization_crops/track-0046/t00150.535.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        959,
+        70,
+        1034,
+        224
+      ],
+      "crop_size": [
+        75,
+        154
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 46,
+      "timestamp": 151.135,
+      "frame": 411,
+      "crop": "localization_crops/track-0046/t00151.135.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        972,
+        44,
+        1074,
+        237
+      ],
+      "crop_size": [
+        102,
+        193
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 47,
+      "timestamp": 157.933,
+      "frame": 479,
+      "crop": "localization_crops/track-0047/t00157.933.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        981,
+        47,
+        1098,
+        256
+      ],
+      "crop_size": [
+        117,
+        209
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 47,
+      "timestamp": 158.833,
+      "frame": 488,
+      "crop": "localization_crops/track-0047/t00158.833.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        951,
+        63,
+        1079,
+        291
+      ],
+      "crop_size": [
+        128,
+        228
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 72,
+      "timestamp": 157.334,
+      "frame": 473,
+      "crop": "localization_crops/track-0072/t00157.334.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        841,
+        66,
+        921,
+        218
+      ],
+      "crop_size": [
+        80,
+        152
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 72,
+      "timestamp": 159.633,
+      "frame": 496,
+      "crop": "localization_crops/track-0072/t00159.633.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        678,
+        62,
+        794,
+        290
+      ],
+      "crop_size": [
+        116,
+        228
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 87,
+      "timestamp": 178.528,
+      "frame": 685,
+      "crop": "localization_crops/track-0087/t00178.528.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        898,
+        53,
+        982,
+        235
+      ],
+      "crop_size": [
+        84,
+        182
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 87,
+      "timestamp": 179.228,
+      "frame": 692,
+      "crop": "localization_crops/track-0087/t00179.228.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        912,
+        61,
+        994,
+        244
+      ],
+      "crop_size": [
+        82,
+        183
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 98,
+      "timestamp": 162.432,
+      "frame": 524,
+      "crop": "localization_crops/track-0098/t00162.432.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        511,
+        0,
+        803,
+        641
+      ],
+      "crop_size": [
+        292,
+        641
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 98,
+      "timestamp": 163.232,
+      "frame": 532,
+      "crop": "localization_crops/track-0098/t00163.232.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        19,
+        0,
+        421,
+        720
+      ],
+      "crop_size": [
+        402,
+        720
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 121,
+      "timestamp": 186.026,
+      "frame": 760,
+      "crop": "localization_crops/track-0121/t00186.026.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        954,
+        47,
+        1026,
+        206
+      ],
+      "crop_size": [
+        72,
+        159
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 121,
+      "timestamp": 186.726,
+      "frame": 767,
+      "crop": "localization_crops/track-0121/t00186.726.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        942,
+        60,
+        1021,
+        224
+      ],
+      "crop_size": [
+        79,
+        164
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 130,
+      "timestamp": 185.326,
+      "frame": 753,
+      "crop": "localization_crops/track-0130/t00185.326.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        986,
+        47,
+        1066,
+        214
+      ],
+      "crop_size": [
+        80,
+        167
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 130,
+      "timestamp": 186.626,
+      "frame": 766,
+      "crop": "localization_crops/track-0130/t00186.626.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1017,
+        83,
+        1093,
+        242
+      ],
+      "crop_size": [
+        76,
+        159
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 142,
+      "timestamp": 191.325,
+      "frame": 813,
+      "crop": "localization_crops/track-0142/t00191.325.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1022,
+        63,
+        1096,
+        218
+      ],
+      "crop_size": [
+        74,
+        155
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 142,
+      "timestamp": 191.425,
+      "frame": 814,
+      "crop": "localization_crops/track-0142/t00191.425.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1016,
+        63,
+        1096,
+        221
+      ],
+      "crop_size": [
+        80,
+        158
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 145,
+      "timestamp": 192.724,
+      "frame": 827,
+      "crop": "localization_crops/track-0145/t00192.724.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        909,
+        54,
+        992,
+        239
+      ],
+      "crop_size": [
+        83,
+        185
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 145,
+      "timestamp": 193.124,
+      "frame": 831,
+      "crop": "localization_crops/track-0145/t00193.124.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        874,
+        60,
+        961,
+        249
+      ],
+      "crop_size": [
+        87,
+        189
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 146,
+      "timestamp": 189.825,
+      "frame": 798,
+      "crop": "localization_crops/track-0146/t00189.825.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        787,
+        47,
+        870,
+        315
+      ],
+      "crop_size": [
+        83,
+        268
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 146,
+      "timestamp": 192.124,
+      "frame": 821,
+      "crop": "localization_crops/track-0146/t00192.124.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        396,
+        0,
+        633,
+        536
+      ],
+      "crop_size": [
+        237,
+        536
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 206,
+      "timestamp": 268.838,
+      "frame": 1588,
+      "crop": "localization_crops/track-0206/t00268.838.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        949,
+        56,
+        1042,
+        229
+      ],
+      "crop_size": [
+        93,
+        173
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 206,
+      "timestamp": 270.337,
+      "frame": 1603,
+      "crop": "localization_crops/track-0206/t00270.337.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        907,
+        50,
+        1037,
+        289
+      ],
+      "crop_size": [
+        130,
+        239
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 223,
+      "timestamp": 298.13,
+      "frame": 1881,
+      "crop": "localization_crops/track-0223/t00298.130.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        977,
+        45,
+        1069,
+        223
+      ],
+      "crop_size": [
+        92,
+        178
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 223,
+      "timestamp": 298.63,
+      "frame": 1886,
+      "crop": "localization_crops/track-0223/t00298.630.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        993,
+        69,
+        1076,
+        239
+      ],
+      "crop_size": [
+        83,
+        170
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 263,
+      "timestamp": 317.425,
+      "frame": 2074,
+      "crop": "localization_crops/track-0263/t00317.425.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        966,
+        51,
+        1082,
+        253
+      ],
+      "crop_size": [
+        116,
+        202
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 263,
+      "timestamp": 318.125,
+      "frame": 2081,
+      "crop": "localization_crops/track-0263/t00318.125.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        967,
+        65,
+        1088,
+        282
+      ],
+      "crop_size": [
+        121,
+        217
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 282,
+      "timestamp": 321.324,
+      "frame": 2113,
+      "crop": "localization_crops/track-0282/t00321.324.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        657,
+        0,
+        944,
+        490
+      ],
+      "crop_size": [
+        287,
+        490
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 282,
+      "timestamp": 322.224,
+      "frame": 2122,
+      "crop": "localization_crops/track-0282/t00322.224.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        251,
+        0,
+        671,
+        720
+      ],
+      "crop_size": [
+        420,
+        720
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 283,
+      "timestamp": 321.824,
+      "frame": 2118,
+      "crop": "localization_crops/track-0283/t00321.824.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        454,
+        17,
+        595,
+        503
+      ],
+      "crop_size": [
+        141,
+        486
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-B-rollski-sport",
+      "track_id": 283,
+      "timestamp": 322.824,
+      "frame": 2128,
+      "crop": "localization_crops/track-0283/t00322.824.jpg",
+      "crop_pool": "localization_smoke",
+      "size_bin": null,
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        0,
+        0,
+        238,
+        720
+      ],
+      "crop_size": [
+        238,
+        720
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 58,
+      "timestamp": 1300.03,
+      "frame": 1500,
+      "crop": "track-0058/01_t01300.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        762,
+        11,
+        896,
+        374
+      ],
+      "crop_size": [
+        134,
+        363
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 58,
+      "timestamp": 1300.83,
+      "frame": 1508,
+      "crop": "track-0058/03_t01300.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        678,
+        42,
+        875,
+        511
+      ],
+      "crop_size": [
+        197,
+        469
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 119,
+      "timestamp": 1299.23,
+      "frame": 1492,
+      "crop": "track-0119/01_t01299.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        617,
+        42,
+        673,
+        210
+      ],
+      "crop_size": [
+        56,
+        168
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 119,
+      "timestamp": 1300.43,
+      "frame": 1504,
+      "crop": "track-0119/02_t01300.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        690,
+        42,
+        789,
+        335
+      ],
+      "crop_size": [
+        99,
+        293
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 125,
+      "timestamp": 1299.03,
+      "frame": 1490,
+      "crop": "track-0125/03_t01299.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        620,
+        50,
+        713,
+        348
+      ],
+      "crop_size": [
+        93,
+        298
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 125,
+      "timestamp": 1299.23,
+      "frame": 1492,
+      "crop": "track-0125/04_t01299.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        590,
+        33,
+        705,
+        371
+      ],
+      "crop_size": [
+        115,
+        338
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 130,
+      "timestamp": 1296.74,
+      "frame": 1467,
+      "crop": "track-0130/01_t01296.740.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        884,
+        34,
+        973,
+        235
+      ],
+      "crop_size": [
+        89,
+        201
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 130,
+      "timestamp": 1297.64,
+      "frame": 1476,
+      "crop": "track-0130/02_t01297.640.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        794,
+        19,
+        927,
+        283
+      ],
+      "crop_size": [
+        133,
+        264
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 131,
+      "timestamp": 1296.64,
+      "frame": 1466,
+      "crop": "track-0131/01_t01296.640.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1025,
+        30,
+        1123,
+        224
+      ],
+      "crop_size": [
+        98,
+        194
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 131,
+      "timestamp": 1297.64,
+      "frame": 1476,
+      "crop": "track-0131/02_t01297.640.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        939,
+        20,
+        1070,
+        256
+      ],
+      "crop_size": [
+        131,
+        236
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 133,
+      "timestamp": 1296.14,
+      "frame": 1461,
+      "crop": "track-0133/01_t01296.140.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        866,
+        52,
+        939,
+        208
+      ],
+      "crop_size": [
+        73,
+        156
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 133,
+      "timestamp": 1297.94,
+      "frame": 1479,
+      "crop": "track-0133/04_t01297.940.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        751,
+        48,
+        846,
+        271
+      ],
+      "crop_size": [
+        95,
+        223
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 134,
+      "timestamp": 1296.54,
+      "frame": 1465,
+      "crop": "track-0134/01_t01296.540.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        890,
+        45,
+        945,
+        199
+      ],
+      "crop_size": [
+        55,
+        154
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 136,
+      "timestamp": 1295.54,
+      "frame": 1455,
+      "crop": "track-0136/01_t01295.540.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        932,
+        48,
+        1004,
+        201
+      ],
+      "crop_size": [
+        72,
+        153
+      ],
+      "sport": "rollski",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 143,
+      "timestamp": 1298.34,
+      "frame": 1483,
+      "crop": "track-0143/01_t01298.340.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        867,
+        26,
+        979,
+        305
+      ],
+      "crop_size": [
+        112,
+        279
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 143,
+      "timestamp": 1298.64,
+      "frame": 1486,
+      "crop": "track-0143/02_t01298.640.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        852,
+        1,
+        984,
+        328
+      ],
+      "crop_size": [
+        132,
+        327
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 147,
+      "timestamp": 1297.34,
+      "frame": 1473,
+      "crop": "track-0147/01_t01297.340.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        892,
+        43,
+        940,
+        219
+      ],
+      "crop_size": [
+        48,
+        176
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 147,
+      "timestamp": 1297.94,
+      "frame": 1479,
+      "crop": "track-0147/02_t01297.940.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        866,
+        43,
+        925,
+        239
+      ],
+      "crop_size": [
+        59,
+        196
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 148,
+      "timestamp": 1300.43,
+      "frame": 1504,
+      "crop": "track-0148/01_t01300.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        934,
+        44,
+        1012,
+        223
+      ],
+      "crop_size": [
+        78,
+        179
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 148,
+      "timestamp": 1301.73,
+      "frame": 1517,
+      "crop": "track-0148/02_t01301.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        895,
+        53,
+        988,
+        261
+      ],
+      "crop_size": [
+        93,
+        208
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 150,
+      "timestamp": 1303.73,
+      "frame": 1537,
+      "crop": "track-0150/01_t01303.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        927,
+        57,
+        1030,
+        238
+      ],
+      "crop_size": [
+        103,
+        181
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 150,
+      "timestamp": 1305.33,
+      "frame": 1553,
+      "crop": "track-0150/02_t01305.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        811,
+        46,
+        954,
+        289
+      ],
+      "crop_size": [
+        143,
+        243
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 151,
+      "timestamp": 1299.43,
+      "frame": 1494,
+      "crop": "track-0151/01_t01299.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        905,
+        35,
+        1012,
+        309
+      ],
+      "crop_size": [
+        107,
+        274
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 151,
+      "timestamp": 1300.63,
+      "frame": 1506,
+      "crop": "track-0151/02_t01300.630.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        849,
+        21,
+        946,
+        260
+      ],
+      "crop_size": [
+        97,
+        239
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 155,
+      "timestamp": 1299.73,
+      "frame": 1497,
+      "crop": "track-0155/01_t01299.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        273,
+        18,
+        427,
+        433
+      ],
+      "crop_size": [
+        154,
+        415
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 155,
+      "timestamp": 1299.83,
+      "frame": 1498,
+      "crop": "track-0155/02_t01299.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        211,
+        33,
+        366,
+        450
+      ],
+      "crop_size": [
+        155,
+        417
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 176,
+      "timestamp": 1302.03,
+      "frame": 1520,
+      "crop": "track-0176/01_t01302.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        762,
+        32,
+        827,
+        248
+      ],
+      "crop_size": [
+        65,
+        216
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 176,
+      "timestamp": 1303.73,
+      "frame": 1537,
+      "crop": "track-0176/02_t01303.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        548,
+        27,
+        662,
+        307
+      ],
+      "crop_size": [
+        114,
+        280
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 178,
+      "timestamp": 1302.73,
+      "frame": 1527,
+      "crop": "track-0178/01_t01302.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        608,
+        0,
+        796,
+        432
+      ],
+      "crop_size": [
+        188,
+        432
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-C-rollski-publikum",
+      "track_id": 178,
+      "timestamp": 1303.23,
+      "frame": 1532,
+      "crop": "track-0178/03_t01303.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        502,
+        0,
+        753,
+        540
+      ],
+      "crop_size": [
+        251,
+        540
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 1,
+      "timestamp": 901.142,
+      "frame": 11,
+      "crop": "track-0001/01_t00901.142.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        692,
+        220,
+        793,
+        509
+      ],
+      "crop_size": [
+        101,
+        289
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 1,
+      "timestamp": 901.941,
+      "frame": 19,
+      "crop": "track-0001/02_t00901.941.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        718,
+        206,
+        852,
+        566
+      ],
+      "crop_size": [
+        134,
+        360
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 7,
+      "timestamp": 919.797,
+      "frame": 188,
+      "crop": "track-0007/01_t00919.797.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        245,
+        724,
+        441
+      ],
+      "crop_size": [
+        69,
+        196
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 7,
+      "timestamp": 920.813,
+      "frame": 196,
+      "crop": "track-0007/03_t00920.813.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        692,
+        208,
+        812,
+        556
+      ],
+      "crop_size": [
+        120,
+        348
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 19,
+      "timestamp": 920.813,
+      "frame": 196,
+      "crop": "track-0019/01_t00920.813.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        637,
+        254,
+        709,
+        460
+      ],
+      "crop_size": [
+        72,
+        206
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 534,
+          "crop": "track-0534/01_t00920.813.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 19,
+      "timestamp": 921.922,
+      "frame": 205,
+      "crop": "track-0019/02_t00921.922.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        678,
+        246,
+        780,
+        547
+      ],
+      "crop_size": [
+        102,
+        301
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 24,
+      "timestamp": 925.454,
+      "frame": 240,
+      "crop": "track-0024/01_t00925.454.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        690,
+        246,
+        769,
+        484
+      ],
+      "crop_size": [
+        79,
+        238
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 24,
+      "timestamp": 926.92,
+      "frame": 255,
+      "crop": "track-0024/02_t00926.920.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        733,
+        235,
+        853,
+        584
+      ],
+      "crop_size": [
+        120,
+        349
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 33,
+      "timestamp": 935.118,
+      "frame": 337,
+      "crop": "track-0033/01_t00935.118.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        637,
+        240,
+        727,
+        503
+      ],
+      "crop_size": [
+        90,
+        263
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 33,
+      "timestamp": 935.718,
+      "frame": 343,
+      "crop": "track-0033/02_t00935.718.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        642,
+        220,
+        757,
+        574
+      ],
+      "crop_size": [
+        115,
+        354
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 45,
+      "timestamp": 938.912,
+      "frame": 371,
+      "crop": "track-0045/01_t00938.912.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        656,
+        220,
+        760,
+        524
+      ],
+      "crop_size": [
+        104,
+        304
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 47,
+      "timestamp": 937.687,
+      "frame": 360,
+      "crop": "track-0047/01_t00937.687.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        662,
+        235,
+        746,
+        460
+      ],
+      "crop_size": [
+        84,
+        225
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 50,
+      "timestamp": 947.876,
+      "frame": 459,
+      "crop": "track-0050/01_t00947.876.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        678,
+        243,
+        758,
+        491
+      ],
+      "crop_size": [
+        80,
+        248
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 50,
+      "timestamp": 949.176,
+      "frame": 472,
+      "crop": "track-0050/02_t00949.176.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        699,
+        232,
+        808,
+        551
+      ],
+      "crop_size": [
+        109,
+        319
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 72,
+      "timestamp": 960.39,
+      "frame": 579,
+      "crop": "track-0072/01_t00960.390.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        235,
+        731,
+        462
+      ],
+      "crop_size": [
+        76,
+        227
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 72,
+      "timestamp": 961.923,
+      "frame": 594,
+      "crop": "track-0072/02_t00961.923.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        708,
+        232,
+        821,
+        562
+      ],
+      "crop_size": [
+        113,
+        330
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 79,
+      "timestamp": 967.588,
+      "frame": 651,
+      "crop": "track-0079/01_t00967.588.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        668,
+        275,
+        731,
+        450
+      ],
+      "crop_size": [
+        63,
+        175
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 79,
+      "timestamp": 968.588,
+      "frame": 661,
+      "crop": "track-0079/02_t00968.588.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        719,
+        253,
+        824,
+        541
+      ],
+      "crop_size": [
+        105,
+        288
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 87,
+      "timestamp": 977.428,
+      "frame": 743,
+      "crop": "track-0087/01_t00977.428.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        652,
+        247,
+        720,
+        449
+      ],
+      "crop_size": [
+        68,
+        202
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 602,
+          "crop": "track-0602/01_t00977.428.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 87,
+      "timestamp": 978.528,
+      "frame": 754,
+      "crop": "track-0087/02_t00978.528.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        708,
+        226,
+        820,
+        546
+      ],
+      "crop_size": [
+        112,
+        320
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 112,
+      "timestamp": 1000.45,
+      "frame": 967,
+      "crop": "track-0112/01_t01000.450.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        244,
+        725,
+        457
+      ],
+      "crop_size": [
+        70,
+        213
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 627,
+          "crop": "track-0627/01_t01000.450.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 112,
+      "timestamp": 1001.05,
+      "frame": 973,
+      "crop": "track-0112/02_t01001.050.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        673,
+        230,
+        762,
+        499
+      ],
+      "crop_size": [
+        89,
+        269
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 116,
+      "timestamp": 1013.41,
+      "frame": 1094,
+      "crop": "track-0116/01_t01013.410.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        643,
+        241,
+        722,
+        458
+      ],
+      "crop_size": [
+        79,
+        217
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 116,
+      "timestamp": 1014.51,
+      "frame": 1105,
+      "crop": "track-0116/03_t01014.510.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        701,
+        201,
+        828,
+        571
+      ],
+      "crop_size": [
+        127,
+        370
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 122,
+      "timestamp": 1037.7,
+      "frame": 1337,
+      "crop": "track-0122/01_t01037.700.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        664,
+        233,
+        747,
+        464
+      ],
+      "crop_size": [
+        83,
+        231
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 122,
+      "timestamp": 1038.7,
+      "frame": 1347,
+      "crop": "track-0122/02_t01038.700.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        717,
+        207,
+        850,
+        586
+      ],
+      "crop_size": [
+        133,
+        379
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 124,
+      "timestamp": 1042.37,
+      "frame": 1383,
+      "crop": "track-0124/01_t01042.370.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        240,
+        729,
+        451
+      ],
+      "crop_size": [
+        74,
+        211
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 124,
+      "timestamp": 1043.3,
+      "frame": 1392,
+      "crop": "track-0124/02_t01043.300.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        693,
+        228,
+        793,
+        507
+      ],
+      "crop_size": [
+        100,
+        279
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 128,
+      "timestamp": 1055.11,
+      "frame": 1505,
+      "crop": "track-0128/01_t01055.110.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        662,
+        247,
+        762,
+        529
+      ],
+      "crop_size": [
+        100,
+        282
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 128,
+      "timestamp": 1055.81,
+      "frame": 1512,
+      "crop": "track-0128/02_t01055.810.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        680,
+        242,
+        800,
+        589
+      ],
+      "crop_size": [
+        120,
+        347
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 130,
+      "timestamp": 1064.91,
+      "frame": 1603,
+      "crop": "track-0130/01_t01064.910.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        645,
+        235,
+        721,
+        470
+      ],
+      "crop_size": [
+        76,
+        235
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 130,
+      "timestamp": 1066.61,
+      "frame": 1620,
+      "crop": "track-0130/02_t01066.610.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        673,
+        221,
+        782,
+        533
+      ],
+      "crop_size": [
+        109,
+        312
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 134,
+      "timestamp": 1086.18,
+      "frame": 1809,
+      "crop": "track-0134/01_t01086.180.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        695,
+        235,
+        778,
+        481
+      ],
+      "crop_size": [
+        83,
+        246
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 649,
+          "crop": "track-0649/01_t01086.180.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 134,
+      "timestamp": 1088.08,
+      "frame": 1828,
+      "crop": "track-0134/02_t01088.080.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        757,
+        224,
+        869,
+        563
+      ],
+      "crop_size": [
+        112,
+        339
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 146,
+      "timestamp": 1101.25,
+      "frame": 1955,
+      "crop": "track-0146/01_t01101.250.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        664,
+        250,
+        744,
+        462
+      ],
+      "crop_size": [
+        80,
+        212
+      ],
+      "sport": "crosslauf",
+      "merged_duplicates": [
+        {
+          "scene": "m2.1-full-crosslauf-braunsdorf",
+          "track_id": 661,
+          "crop": "track-0661/01_t01101.250.jpg"
+        }
+      ]
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 146,
+      "timestamp": 1102.16,
+      "frame": 1963,
+      "crop": "track-0146/02_t01102.160.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        713,
+        233,
+        833,
+        545
+      ],
+      "crop_size": [
+        120,
+        312
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 153,
+      "timestamp": 1124.56,
+      "frame": 2185,
+      "crop": "track-0153/01_t01124.560.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        677,
+        242,
+        771,
+        493
+      ],
+      "crop_size": [
+        94,
+        251
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-D-crosslauf-dicht",
+      "track_id": 153,
+      "timestamp": 1126.76,
+      "frame": 2207,
+      "crop": "track-0153/02_t01126.760.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        680,
+        229,
+        791,
+        553
+      ],
+      "crop_size": [
+        111,
+        324
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 119,
+      "timestamp": 4996.57,
+      "frame": 1965,
+      "crop": "track-0119/01_t04996.570.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        868,
+        21,
+        1071,
+        494
+      ],
+      "crop_size": [
+        203,
+        473
+      ],
+      "sport": "sayda",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 119,
+      "timestamp": 4999.07,
+      "frame": 1990,
+      "crop": "track-0119/02_t04999.070.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        819,
+        107,
+        1126,
+        720
+      ],
+      "crop_size": [
+        307,
+        613
+      ],
+      "sport": "sayda",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 132,
+      "timestamp": 4998.67,
+      "frame": 1986,
+      "crop": "track-0132/01_t04998.670.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        981,
+        15,
+        1056,
+        211
+      ],
+      "crop_size": [
+        75,
+        196
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "track_id": 132,
+      "timestamp": 4999.57,
+      "frame": 1995,
+      "crop": "track-0132/02_t04999.570.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        941,
+        22,
+        1040,
+        264
+      ],
+      "crop_size": [
+        99,
+        242
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 154,
+      "timestamp": 1344.43,
+      "frame": 1444,
+      "crop": "track-0154/01_t01344.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        746,
+        157,
+        830,
+        375
+      ],
+      "crop_size": [
+        84,
+        218
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 154,
+      "timestamp": 1346.33,
+      "frame": 1463,
+      "crop": "track-0154/02_t01346.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        625,
+        225,
+        788,
+        633
+      ],
+      "crop_size": [
+        163,
+        408
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 170,
+      "timestamp": 1353.63,
+      "frame": 1536,
+      "crop": "track-0170/01_t01353.630.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        791,
+        147,
+        876,
+        382
+      ],
+      "crop_size": [
+        85,
+        235
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 170,
+      "timestamp": 1355.33,
+      "frame": 1553,
+      "crop": "track-0170/02_t01355.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        710,
+        147,
+        859,
+        536
+      ],
+      "crop_size": [
+        149,
+        389
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 185,
+      "timestamp": 1355.63,
+      "frame": 1556,
+      "crop": "track-0185/01_t01355.630.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        831,
+        142,
+        910,
+        373
+      ],
+      "crop_size": [
+        79,
+        231
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 185,
+      "timestamp": 1358.13,
+      "frame": 1581,
+      "crop": "track-0185/02_t01358.130.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        729,
+        185,
+        869,
+        597
+      ],
+      "crop_size": [
+        140,
+        412
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 204,
+      "timestamp": 1375.03,
+      "frame": 1750,
+      "crop": "track-0204/01_t01375.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        781,
+        138,
+        868,
+        374
+      ],
+      "crop_size": [
+        87,
+        236
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 204,
+      "timestamp": 1377.33,
+      "frame": 1773,
+      "crop": "track-0204/02_t01377.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        593,
+        186,
+        766,
+        638
+      ],
+      "crop_size": [
+        173,
+        452
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 212,
+      "timestamp": 1382.03,
+      "frame": 1820,
+      "crop": "track-0212/01_t01382.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        837,
+        146,
+        910,
+        357
+      ],
+      "crop_size": [
+        73,
+        211
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 212,
+      "timestamp": 1384.23,
+      "frame": 1842,
+      "crop": "track-0212/02_t01384.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        712,
+        182,
+        839,
+        540
+      ],
+      "crop_size": [
+        127,
+        358
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 223,
+      "timestamp": 1405.53,
+      "frame": 2055,
+      "crop": "track-0223/01_t01405.530.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        795,
+        155,
+        865,
+        356
+      ],
+      "crop_size": [
+        70,
+        201
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 223,
+      "timestamp": 1407.23,
+      "frame": 2072,
+      "crop": "track-0223/02_t01407.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        699,
+        181,
+        794,
+        461
+      ],
+      "crop_size": [
+        95,
+        280
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 231,
+      "timestamp": 1396.33,
+      "frame": 1963,
+      "crop": "track-0231/01_t01396.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        801,
+        136,
+        874,
+        341
+      ],
+      "crop_size": [
+        73,
+        205
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 231,
+      "timestamp": 1397.63,
+      "frame": 1976,
+      "crop": "track-0231/02_t01397.630.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        698,
+        152,
+        813,
+        460
+      ],
+      "crop_size": [
+        115,
+        308
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 257,
+      "timestamp": 1426.13,
+      "frame": 2261,
+      "crop": "track-0257/01_t01426.130.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        852,
+        143,
+        928,
+        350
+      ],
+      "crop_size": [
+        76,
+        207
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 257,
+      "timestamp": 1427.83,
+      "frame": 2278,
+      "crop": "track-0257/02_t01427.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        800,
+        162,
+        897,
+        428
+      ],
+      "crop_size": [
+        97,
+        266
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 262,
+      "timestamp": 1416.83,
+      "frame": 2168,
+      "crop": "track-0262/01_t01416.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        816,
+        138,
+        883,
+        338
+      ],
+      "crop_size": [
+        67,
+        200
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 262,
+      "timestamp": 1419.03,
+      "frame": 2190,
+      "crop": "track-0262/02_t01419.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        730,
+        149,
+        838,
+        483
+      ],
+      "crop_size": [
+        108,
+        334
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 277,
+      "timestamp": 1428.23,
+      "frame": 2282,
+      "crop": "track-0277/01_t01428.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        878,
+        139,
+        939,
+        325
+      ],
+      "crop_size": [
+        61,
+        186
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 277,
+      "timestamp": 1431.93,
+      "frame": 2319,
+      "crop": "track-0277/03_t01431.930.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        731,
+        190,
+        849,
+        547
+      ],
+      "crop_size": [
+        118,
+        357
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 289,
+      "timestamp": 1438.23,
+      "frame": 2382,
+      "crop": "track-0289/01_t01438.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        900,
+        133,
+        952,
+        296
+      ],
+      "crop_size": [
+        52,
+        163
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 289,
+      "timestamp": 1438.93,
+      "frame": 2389,
+      "crop": "track-0289/02_t01438.930.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        894,
+        135,
+        951,
+        306
+      ],
+      "crop_size": [
+        57,
+        171
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 295,
+      "timestamp": 1432.03,
+      "frame": 2320,
+      "crop": "track-0295/01_t01432.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        834,
+        143,
+        909,
+        358
+      ],
+      "crop_size": [
+        75,
+        215
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-F-sayda-dicht",
+      "track_id": 295,
+      "timestamp": 1434.33,
+      "frame": 2343,
+      "crop": "track-0295/02_t01434.330.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "30-50%",
+      "video": "/home/tori/race-vision/youtube/53. Herbstcross-Lauf Sayda 2026 ｜ Zieleinläufe & Ergebnisse-rjSVceWVi1w.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        784,
+        181,
+        894,
+        513
+      ],
+      "crop_size": [
+        110,
+        332
+      ],
+      "sport": "sayda"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 72,
+      "timestamp": 145.702,
+      "frame": 1367,
+      "crop": "track-0072/01_t00145.702.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        662,
+        271,
+        739,
+        482
+      ],
+      "crop_size": [
+        77,
+        211
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 101,
+      "timestamp": 186.357,
+      "frame": 1759,
+      "crop": "track-0101/01_t00186.357.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        781,
+        232,
+        955,
+        670
+      ],
+      "crop_size": [
+        174,
+        438
+      ],
+      "sport": "crosslauf",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 101,
+      "timestamp": 186.556,
+      "frame": 1761,
+      "crop": "track-0101/02_t00186.556.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": ">50%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        777,
+        229,
+        970,
+        709
+      ],
+      "crop_size": [
+        193,
+        480
+      ],
+      "sport": "crosslauf",
+      "forced_hard_case": true
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 119,
+      "timestamp": 285.767,
+      "frame": 2712,
+      "crop": "track-0119/01_t00285.767.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        659,
+        275,
+        747,
+        488
+      ],
+      "crop_size": [
+        88,
+        213
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 123,
+      "timestamp": 294.065,
+      "frame": 2795,
+      "crop": "track-0123/01_t00294.065.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        706,
+        258,
+        784,
+        501
+      ],
+      "crop_size": [
+        78,
+        243
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 135,
+      "timestamp": 320.458,
+      "frame": 3056,
+      "crop": "track-0135/01_t00320.458.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        661,
+        244,
+        751,
+        491
+      ],
+      "crop_size": [
+        90,
+        247
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 167,
+      "timestamp": 423.382,
+      "frame": 3996,
+      "crop": "track-0167/01_t00423.382.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        651,
+        258,
+        726,
+        446
+      ],
+      "crop_size": [
+        75,
+        188
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 174,
+      "timestamp": 452.775,
+      "frame": 4242,
+      "crop": "track-0174/01_t00452.775.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        649,
+        237,
+        726,
+        453
+      ],
+      "crop_size": [
+        77,
+        216
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 190,
+      "timestamp": 490.318,
+      "frame": 4603,
+      "crop": "track-0190/01_t00490.318.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        661,
+        266,
+        728,
+        450
+      ],
+      "crop_size": [
+        67,
+        184
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 235,
+      "timestamp": 535.832,
+      "frame": 5052,
+      "crop": "track-0235/01_t00535.832.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        645,
+        245,
+        727,
+        474
+      ],
+      "crop_size": [
+        82,
+        229
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 263,
+      "timestamp": 550.661,
+      "frame": 5196,
+      "crop": "track-0263/01_t00550.661.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        657,
+        266,
+        729,
+        459
+      ],
+      "crop_size": [
+        72,
+        193
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 279,
+      "timestamp": 562.641,
+      "frame": 5313,
+      "crop": "track-0279/01_t00562.641.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        674,
+        249,
+        751,
+        467
+      ],
+      "crop_size": [
+        77,
+        218
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 333,
+      "timestamp": 644.818,
+      "frame": 6074,
+      "crop": "track-0333/01_t00644.818.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        655,
+        238,
+        730,
+        435
+      ],
+      "crop_size": [
+        75,
+        197
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 377,
+      "timestamp": 734.743,
+      "frame": 6947,
+      "crop": "track-0377/01_t00734.743.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        664,
+        252,
+        743,
+        447
+      ],
+      "crop_size": [
+        79,
+        195
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 390,
+      "timestamp": 753.139,
+      "frame": 7131,
+      "crop": "track-0390/01_t00753.139.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        645,
+        232,
+        716,
+        447
+      ],
+      "crop_size": [
+        71,
+        215
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 464,
+      "timestamp": 865.274,
+      "frame": 8238,
+      "crop": "track-0464/01_t00865.274.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        632,
+        248,
+        690,
+        427
+      ],
+      "crop_size": [
+        58,
+        179
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 677,
+      "timestamp": 1149.35,
+      "frame": 11010,
+      "crop": "track-0677/01_t01149.350.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        667,
+        261,
+        737,
+        459
+      ],
+      "crop_size": [
+        70,
+        198
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 684,
+      "timestamp": 1160.85,
+      "frame": 11125,
+      "crop": "track-0684/01_t01160.850.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        682,
+        252,
+        761,
+        472
+      ],
+      "crop_size": [
+        79,
+        220
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 753,
+      "timestamp": 1418.56,
+      "frame": 13660,
+      "crop": "track-0753/01_t01418.560.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        665,
+        246,
+        751,
+        480
+      ],
+      "crop_size": [
+        86,
+        234
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 776,
+      "timestamp": 1484.2,
+      "frame": 14299,
+      "crop": "track-0776/01_t01484.200.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        673,
+        249,
+        756,
+        492
+      ],
+      "crop_size": [
+        83,
+        243
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 789,
+      "timestamp": 1562.23,
+      "frame": 15057,
+      "crop": "track-0789/01_t01562.230.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        645,
+        238,
+        721,
+        451
+      ],
+      "crop_size": [
+        76,
+        213
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 804,
+      "timestamp": 1612.22,
+      "frame": 15552,
+      "crop": "track-0804/01_t01612.220.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        670,
+        240,
+        754,
+        453
+      ],
+      "crop_size": [
+        84,
+        213
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 814,
+      "timestamp": 1636.55,
+      "frame": 15792,
+      "crop": "track-0814/01_t01636.550.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        645,
+        231,
+        729,
+        462
+      ],
+      "crop_size": [
+        84,
+        231
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 828,
+      "timestamp": 1749.96,
+      "frame": 16904,
+      "crop": "track-0828/01_t01749.960.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        676,
+        252,
+        743,
+        482
+      ],
+      "crop_size": [
+        67,
+        230
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 889,
+      "timestamp": 1945.96,
+      "frame": 18795,
+      "crop": "track-0889/01_t01945.960.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1163,
+        260,
+        1239,
+        413
+      ],
+      "crop_size": [
+        76,
+        153
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 890,
+      "timestamp": 1980.56,
+      "frame": 19135,
+      "crop": "track-0890/01_t01980.560.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        648,
+        241,
+        721,
+        455
+      ],
+      "crop_size": [
+        73,
+        214
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 908,
+      "timestamp": 2042.79,
+      "frame": 19743,
+      "crop": "track-0908/01_t02042.790.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        652,
+        240,
+        737,
+        450
+      ],
+      "crop_size": [
+        85,
+        210
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 911,
+      "timestamp": 2044.19,
+      "frame": 19757,
+      "crop": "track-0911/01_t02044.190.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        650,
+        241,
+        720,
+        434
+      ],
+      "crop_size": [
+        70,
+        193
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 946,
+      "timestamp": 2183.38,
+      "frame": 21119,
+      "crop": "track-0946/01_t02183.380.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        3,
+        228,
+        102,
+        383
+      ],
+      "crop_size": [
+        99,
+        155
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 967,
+      "timestamp": 2276.59,
+      "frame": 22027,
+      "crop": "track-0967/01_t02276.590.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        663,
+        237,
+        746,
+        469
+      ],
+      "crop_size": [
+        83,
+        232
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 1020,
+      "timestamp": 2451.43,
+      "frame": 23718,
+      "crop": "track-1020/01_t02451.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        631,
+        235,
+        696,
+        443
+      ],
+      "crop_size": [
+        65,
+        208
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "track_id": 1179,
+      "timestamp": 3125.03,
+      "frame": 30248,
+      "crop": "track-1179/01_t03125.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        659,
+        266,
+        737,
+        485
+      ],
+      "crop_size": [
+        78,
+        219
+      ],
+      "sport": "crosslauf"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 159,
+      "timestamp": 56.328,
+      "frame": 562,
+      "crop": "track-0159/02_t00056.328.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        307,
+        219,
+        393,
+        377
+      ],
+      "crop_size": [
+        86,
+        158
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 657,
+      "timestamp": 151.235,
+      "frame": 1511,
+      "crop": "track-0657/01_t00151.235.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        972,
+        46,
+        1072,
+        242
+      ],
+      "crop_size": [
+        100,
+        196
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 701,
+      "timestamp": 179.828,
+      "frame": 1797,
+      "crop": "track-0701/02_t00179.828.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        850,
+        34,
+        960,
+        273
+      ],
+      "crop_size": [
+        110,
+        239
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 744,
+      "timestamp": 185.826,
+      "frame": 1857,
+      "crop": "track-0744/01_t00185.826.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        973,
+        61,
+        1057,
+        229
+      ],
+      "crop_size": [
+        84,
+        168
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1077,
+      "timestamp": 545.932,
+      "frame": 5458,
+      "crop": "track-1077/01_t00545.932.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        994,
+        44,
+        1075,
+        205
+      ],
+      "crop_size": [
+        81,
+        161
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1077,
+      "timestamp": 548.731,
+      "frame": 5486,
+      "crop": "track-1077/04_t00548.731.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        960,
+        32,
+        1080,
+        276
+      ],
+      "crop_size": [
+        120,
+        244
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1119,
+      "timestamp": 557.529,
+      "frame": 5574,
+      "crop": "track-1119/01_t00557.529.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        909,
+        48,
+        973,
+        200
+      ],
+      "crop_size": [
+        64,
+        152
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1119,
+      "timestamp": 558.429,
+      "frame": 5583,
+      "crop": "track-1119/02_t00558.429.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        913,
+        55,
+        979,
+        217
+      ],
+      "crop_size": [
+        66,
+        162
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1233,
+      "timestamp": 640.707,
+      "frame": 6406,
+      "crop": "track-1233/01_t00640.707.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1027,
+        56,
+        1098,
+        215
+      ],
+      "crop_size": [
+        71,
+        159
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1233,
+      "timestamp": 640.907,
+      "frame": 6408,
+      "crop": "track-1233/02_t00640.907.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1031,
+        64,
+        1099,
+        220
+      ],
+      "crop_size": [
+        68,
+        156
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1289,
+      "timestamp": 702.325,
+      "frame": 7022,
+      "crop": "track-1289/01_t00702.325.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        994,
+        44,
+        1075,
+        199
+      ],
+      "crop_size": [
+        81,
+        155
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1289,
+      "timestamp": 702.424,
+      "frame": 7023,
+      "crop": "track-1289/02_t00702.424.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        998,
+        43,
+        1078,
+        201
+      ],
+      "crop_size": [
+        80,
+        158
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1306,
+      "timestamp": 710.422,
+      "frame": 7103,
+      "crop": "track-1306/02_t00710.422.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        909,
+        29,
+        1025,
+        262
+      ],
+      "crop_size": [
+        116,
+        233
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1496,
+      "timestamp": 891.608,
+      "frame": 8915,
+      "crop": "track-1496/01_t00891.608.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        694,
+        52,
+        751,
+        217
+      ],
+      "crop_size": [
+        57,
+        165
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1496,
+      "timestamp": 892.008,
+      "frame": 8919,
+      "crop": "track-1496/02_t00892.008.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        700,
+        52,
+        752,
+        204
+      ],
+      "crop_size": [
+        52,
+        152
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1616,
+      "timestamp": 962.123,
+      "frame": 9620,
+      "crop": "track-1616/01_t00962.123.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1015,
+        55,
+        1108,
+        223
+      ],
+      "crop_size": [
+        93,
+        168
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1962,
+      "timestamp": 1296.14,
+      "frame": 12960,
+      "crop": "track-1962/01_t01296.140.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        866,
+        52,
+        939,
+        208
+      ],
+      "crop_size": [
+        73,
+        156
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1962,
+      "timestamp": 1296.84,
+      "frame": 12967,
+      "crop": "track-1962/02_t01296.840.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        810,
+        49,
+        901,
+        225
+      ],
+      "crop_size": [
+        91,
+        176
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1963,
+      "timestamp": 1296.54,
+      "frame": 12964,
+      "crop": "track-1963/01_t01296.540.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        890,
+        45,
+        945,
+        199
+      ],
+      "crop_size": [
+        55,
+        154
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 1965,
+      "timestamp": 1295.54,
+      "frame": 12954,
+      "crop": "track-1965/01_t01295.540.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        932,
+        48,
+        1004,
+        201
+      ],
+      "crop_size": [
+        72,
+        153
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2158,
+      "timestamp": 1422.64,
+      "frame": 14225,
+      "crop": "track-2158/01_t01422.640.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        823,
+        34,
+        920,
+        232
+      ],
+      "crop_size": [
+        97,
+        198
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2207,
+      "timestamp": 1443.83,
+      "frame": 14437,
+      "crop": "track-2207/01_t01443.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        937,
+        39,
+        1035,
+        231
+      ],
+      "crop_size": [
+        98,
+        192
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2310,
+      "timestamp": 1502.21,
+      "frame": 15021,
+      "crop": "track-2310/01_t01502.210.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        981,
+        57,
+        1091,
+        254
+      ],
+      "crop_size": [
+        110,
+        197
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2392,
+      "timestamp": 1557.93,
+      "frame": 15578,
+      "crop": "track-2392/01_t01557.930.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1014,
+        38,
+        1091,
+        191
+      ],
+      "crop_size": [
+        77,
+        153
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2658,
+      "timestamp": 1807.63,
+      "frame": 18075,
+      "crop": "track-2658/01_t01807.630.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        926,
+        32,
+        1032,
+        220
+      ],
+      "crop_size": [
+        106,
+        188
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2828,
+      "timestamp": 2003.22,
+      "frame": 20031,
+      "crop": "track-2828/01_t02003.220.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        918,
+        36,
+        1017,
+        222
+      ],
+      "crop_size": [
+        99,
+        186
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2847,
+      "timestamp": 2033.01,
+      "frame": 20329,
+      "crop": "track-2847/01_t02033.010.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        876,
+        40,
+        970,
+        237
+      ],
+      "crop_size": [
+        94,
+        197
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2859,
+      "timestamp": 2034.31,
+      "frame": 20342,
+      "crop": "track-2859/01_t02034.310.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        864,
+        37,
+        945,
+        190
+      ],
+      "crop_size": [
+        81,
+        153
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2911,
+      "timestamp": 2125.22,
+      "frame": 21251,
+      "crop": "track-2911/01_t02125.220.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        1014,
+        58,
+        1126,
+        254
+      ],
+      "crop_size": [
+        112,
+        196
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2917,
+      "timestamp": 2148.61,
+      "frame": 21485,
+      "crop": "track-2917/02_t02148.610.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        782,
+        26,
+        912,
+        269
+      ],
+      "crop_size": [
+        130,
+        243
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 2926,
+      "timestamp": 2155.51,
+      "frame": 21554,
+      "crop": "track-2926/01_t02155.510.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        797,
+        46,
+        898,
+        235
+      ],
+      "crop_size": [
+        101,
+        189
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3027,
+      "timestamp": 2291.71,
+      "frame": 22916,
+      "crop": "track-3027/02_t02291.710.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        887,
+        23,
+        1000,
+        237
+      ],
+      "crop_size": [
+        113,
+        214
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3085,
+      "timestamp": 2327.93,
+      "frame": 23278,
+      "crop": "track-3085/02_t02327.930.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        728,
+        38,
+        841,
+        261
+      ],
+      "crop_size": [
+        113,
+        223
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3092,
+      "timestamp": 2330.73,
+      "frame": 23306,
+      "crop": "track-3092/01_t02330.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        903,
+        27,
+        963,
+        185
+      ],
+      "crop_size": [
+        60,
+        158
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3092,
+      "timestamp": 2330.83,
+      "frame": 23307,
+      "crop": "track-3092/02_t02330.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        908,
+        28,
+        966,
+        184
+      ],
+      "crop_size": [
+        58,
+        156
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3134,
+      "timestamp": 2377.42,
+      "frame": 23773,
+      "crop": "track-3134/01_t02377.420.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        990,
+        40,
+        1061,
+        194
+      ],
+      "crop_size": [
+        71,
+        154
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3248,
+      "timestamp": 2517.21,
+      "frame": 25171,
+      "crop": "track-3248/02_t02517.210.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        868,
+        41,
+        998,
+        290
+      ],
+      "crop_size": [
+        130,
+        249
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3340,
+      "timestamp": 2654.61,
+      "frame": 26545,
+      "crop": "track-3340/01_t02654.610.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        995,
+        45,
+        1087,
+        222
+      ],
+      "crop_size": [
+        92,
+        177
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3380,
+      "timestamp": 2735.02,
+      "frame": 27349,
+      "crop": "track-3380/02_t02735.020.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        859,
+        29,
+        985,
+        274
+      ],
+      "crop_size": [
+        126,
+        245
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3477,
+      "timestamp": 2815.03,
+      "frame": 28149,
+      "crop": "track-3477/01_t02815.030.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        909,
+        33,
+        1029,
+        239
+      ],
+      "crop_size": [
+        120,
+        206
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3483,
+      "timestamp": 2820.93,
+      "frame": 28208,
+      "crop": "track-3483/01_t02820.930.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        936,
+        36,
+        1034,
+        216
+      ],
+      "crop_size": [
+        98,
+        180
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3575,
+      "timestamp": 2931.54,
+      "frame": 29314,
+      "crop": "track-3575/01_t02931.540.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        942,
+        39,
+        1049,
+        240
+      ],
+      "crop_size": [
+        107,
+        201
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3609,
+      "timestamp": 2953.73,
+      "frame": 29536,
+      "crop": "track-3609/02_t02953.730.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        886,
+        45,
+        946,
+        205
+      ],
+      "crop_size": [
+        60,
+        160
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3609,
+      "timestamp": 2953.83,
+      "frame": 29537,
+      "crop": "track-3609/03_t02953.830.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "10-20%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        874,
+        45,
+        934,
+        207
+      ],
+      "crop_size": [
+        60,
+        162
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3715,
+      "timestamp": 3061.74,
+      "frame": 30616,
+      "crop": "track-3715/01_t03061.740.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        870,
+        45,
+        958,
+        226
+      ],
+      "crop_size": [
+        88,
+        181
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3743,
+      "timestamp": 3106.43,
+      "frame": 31063,
+      "crop": "track-3743/02_t03106.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        916,
+        34,
+        1034,
+        271
+      ],
+      "crop_size": [
+        118,
+        237
+      ],
+      "sport": "rollski"
+    },
+    {
+      "scene": "m2.1-full-rollski-oederan",
+      "track_id": 3973,
+      "timestamp": 3354.43,
+      "frame": 33543,
+      "crop": "track-3973/01_t03354.430.jpg",
+      "crop_pool": "m3a_candidate",
+      "size_bin": "20-30%",
+      "video": "/home/tori/race-vision/rollski/finish-live/2026-09-13_08-38-04-673392.mp4",
+      "source_id": null,
+      "run_id": null,
+      "crop_bbox": [
+        981,
+        56,
+        1094,
+        251
+      ],
+      "crop_size": [
+        113,
+        195
+      ],
+      "sport": "rollski"
+    }
+  ]
+}

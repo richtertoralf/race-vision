@@ -1,0 +1,4517 @@
+{
+  "images": {
+    "m2.1-A-crosslauf-sport/track-0006/01_t00063.431.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 17.0,
+          "x2": 49.0,
+          "y1": 85.6,
+          "y2": 110.6
+        }
+      ],
+      "created_at": "2026-09-21T20:51:39+02:00",
+      "frame": 131,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 63.431,
+      "track_id": 6,
+      "updated_at": "2026-09-21T20:51:39+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0006/02_t00064.764.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:51:46+02:00",
+      "frame": 144,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 64.764,
+      "track_id": 6,
+      "updated_at": "2026-09-21T20:51:48+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0016/01_t00098.094.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 32.0,
+          "x2": 66.0,
+          "y1": 98.6,
+          "y2": 126.6
+        }
+      ],
+      "created_at": "2026-09-21T20:51:55+02:00",
+      "frame": 471,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 98.094,
+      "track_id": 16,
+      "updated_at": "2026-09-21T20:51:55+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0016/04_t00100.710.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 17.9,
+          "x2": 83.3,
+          "y1": 146.9,
+          "y2": 190.5
+        }
+      ],
+      "created_at": "2026-09-21T20:52:05+02:00",
+      "frame": 494,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 100.71,
+      "track_id": 16,
+      "updated_at": "2026-09-21T20:52:05+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0019/01_t00106.309.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 51.0,
+          "y1": 92.6,
+          "y2": 115.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:10+02:00",
+      "frame": 550,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 106.309,
+      "track_id": 19,
+      "updated_at": "2026-09-21T20:52:10+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0019/02_t00107.642.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 67.0,
+          "y1": 140.6,
+          "y2": 165.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:14+02:00",
+      "frame": 563,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 107.642,
+      "track_id": 19,
+      "updated_at": "2026-09-21T20:52:14+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0038/01_t00111.740.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 65.0,
+          "y1": 122.6,
+          "y2": 145.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:19+02:00",
+      "frame": 601,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 111.74,
+      "track_id": 38,
+      "updated_at": "2026-09-21T20:52:19+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0038/02_t00112.173.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 57.0,
+          "x2": 106.5,
+          "y1": 160.4,
+          "y2": 197.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:24+02:00",
+      "frame": 604,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 112.173,
+      "track_id": 38,
+      "updated_at": "2026-09-21T20:52:24+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0042/01_t00123.195.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:27+02:00",
+      "frame": 714,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 123.195,
+      "track_id": 42,
+      "updated_at": "2026-09-21T20:52:27+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0042/03_t00124.195.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:31+02:00",
+      "frame": 724,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 124.195,
+      "track_id": 42,
+      "updated_at": "2026-09-21T20:52:31+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0043/01_t00124.528.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:35+02:00",
+      "frame": 727,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 124.528,
+      "track_id": 43,
+      "updated_at": "2026-09-21T20:52:35+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0043/02_t00125.994.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:37+02:00",
+      "frame": 742,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 125.994,
+      "track_id": 43,
+      "updated_at": "2026-09-21T20:52:37+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0047/01_t00134.554.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:39+02:00",
+      "frame": 823,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 134.554,
+      "track_id": 47,
+      "updated_at": "2026-09-21T20:52:39+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0047/02_t00135.588.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:41+02:00",
+      "frame": 832,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 135.588,
+      "track_id": 47,
+      "updated_at": "2026-09-21T20:52:41+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0052/01_t00136.371.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 32.0,
+          "x2": 56.0,
+          "y1": 76.6,
+          "y2": 100.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:45+02:00",
+      "frame": 838,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 136.371,
+      "track_id": 52,
+      "updated_at": "2026-09-21T20:52:45+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0052/02_t00137.304.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 63.0,
+          "y1": 115.6,
+          "y2": 141.6
+        }
+      ],
+      "created_at": "2026-09-21T20:52:51+02:00",
+      "frame": 847,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 137.304,
+      "track_id": 52,
+      "updated_at": "2026-09-21T20:52:51+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0058/01_t00142.836.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:53+02:00",
+      "frame": 899,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 142.836,
+      "track_id": 58,
+      "updated_at": "2026-09-21T20:52:53+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0058/02_t00143.835.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:52:55+02:00",
+      "frame": 909,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 143.835,
+      "track_id": 58,
+      "updated_at": "2026-09-21T20:52:55+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0070/01_t00146.235.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 50.0,
+          "y1": 112.6,
+          "y2": 135.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:02+02:00",
+      "frame": 933,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 146.235,
+      "track_id": 70,
+      "updated_at": "2026-09-21T20:53:02+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0070/02_t00147.035.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.1,
+          "x2": 57.7,
+          "y1": 154.0,
+          "y2": 186.3
+        }
+      ],
+      "created_at": "2026-09-21T20:53:07+02:00",
+      "frame": 941,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 147.035,
+      "track_id": 70,
+      "updated_at": "2026-09-21T20:53:07+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0071/01_t00153.433.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 46.0,
+          "y1": 95.6,
+          "y2": 118.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:11+02:00",
+      "frame": 1001,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 153.433,
+      "track_id": 71,
+      "updated_at": "2026-09-21T20:53:11+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0071/02_t00154.699.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 39.4,
+          "x2": 70.6,
+          "y1": 136.5,
+          "y2": 171.8
+        }
+      ],
+      "created_at": "2026-09-21T20:53:16+02:00",
+      "frame": 1014,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 154.699,
+      "track_id": 71,
+      "updated_at": "2026-09-21T20:53:16+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0078/01_t00177.095.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 26.0,
+          "x2": 59.0,
+          "y1": 114.6,
+          "y2": 139.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:19+02:00",
+      "frame": 1233,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 177.095,
+      "track_id": 78,
+      "updated_at": "2026-09-21T20:53:19+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0078/03_t00178.761.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.8,
+          "x2": 90.1,
+          "y1": 196.8,
+          "y2": 232.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:22+02:00",
+      "frame": 1250,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 178.761,
+      "track_id": 78,
+      "updated_at": "2026-09-21T20:53:22+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0079/01_t00173.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 53.0,
+          "y1": 90.6,
+          "y2": 108.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:26+02:00",
+      "frame": 1197,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 173.43,
+      "track_id": 79,
+      "updated_at": "2026-09-21T20:53:26+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0079/03_t00175.362.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:53:28+02:00",
+      "frame": 1216,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 175.362,
+      "track_id": 79,
+      "updated_at": "2026-09-21T20:53:28+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0088/02_t00181.561.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 10.0,
+          "x2": 35.0,
+          "y1": 60.6,
+          "y2": 80.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:32+02:00",
+      "frame": 1278,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 181.561,
+      "track_id": 88,
+      "updated_at": "2026-09-21T20:53:32+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0088/03_t00181.961.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 14.0,
+          "x2": 37.0,
+          "y1": 72.6,
+          "y2": 92.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:37+02:00",
+      "frame": 1282,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 181.961,
+      "track_id": 88,
+      "updated_at": "2026-09-21T20:53:37+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0090/01_t00182.094.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 37.0,
+          "x2": 67.0,
+          "y1": 105.6,
+          "y2": 125.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:40+02:00",
+      "frame": 1283,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 182.094,
+      "track_id": 90,
+      "updated_at": "2026-09-21T20:53:40+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0090/02_t00183.332.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:53:42+02:00",
+      "frame": 1294,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "no_bib_visible",
+      "timestamp": 183.332,
+      "track_id": 90,
+      "updated_at": "2026-09-21T20:53:42+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0106/01_t00231.074.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 41.0,
+          "y1": 87.6,
+          "y2": 106.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:46+02:00",
+      "frame": 1752,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 231.074,
+      "track_id": 106,
+      "updated_at": "2026-09-21T20:53:46+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0106/02_t00232.940.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 59.0,
+          "y1": 120.6,
+          "y2": 144.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:49+02:00",
+      "frame": 1771,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 232.94,
+      "track_id": 106,
+      "updated_at": "2026-09-21T20:53:49+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0107/01_t00253.768.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 56.0,
+          "y1": 101.6,
+          "y2": 124.6
+        }
+      ],
+      "created_at": "2026-09-21T20:53:52+02:00",
+      "frame": 1962,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 253.768,
+      "track_id": 107,
+      "updated_at": "2026-09-21T20:53:52+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0107/02_t00255.477.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 43.5,
+          "x2": 79.7,
+          "y1": 143.4,
+          "y2": 170.3
+        }
+      ],
+      "created_at": "2026-09-21T20:53:56+02:00",
+      "frame": 1979,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 255.477,
+      "track_id": 107,
+      "updated_at": "2026-09-21T20:53:56+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0113/01_t00285.167.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 57.0,
+          "y1": 77.6,
+          "y2": 95.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:00+02:00",
+      "frame": 2267,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 285.167,
+      "track_id": 113,
+      "updated_at": "2026-09-21T20:54:00+02:00"
+    },
+    "m2.1-A-crosslauf-sport/track-0113/02_t00286.167.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 63.0,
+          "y1": 88.6,
+          "y2": 108.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:05+02:00",
+      "frame": 2277,
+      "note": "",
+      "scene": "m2.1-A-crosslauf-sport",
+      "state": "boxes",
+      "timestamp": 286.167,
+      "track_id": 113,
+      "updated_at": "2026-09-21T20:54:05+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0011/t00123.443.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 13.0,
+          "x2": 43.0,
+          "y1": 50.6,
+          "y2": 65.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:15+02:00",
+      "frame": 134,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 123.443,
+      "track_id": 11,
+      "updated_at": "2026-09-21T20:54:15+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0011/t00124.042.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 62.0,
+          "y1": 58.6,
+          "y2": 76.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:19+02:00",
+      "frame": 140,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 124.042,
+      "track_id": 11,
+      "updated_at": "2026-09-21T20:54:19+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0046/t00150.535.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 61.0,
+          "y1": 50.6,
+          "y2": 68.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:23+02:00",
+      "frame": 405,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 150.535,
+      "track_id": 46,
+      "updated_at": "2026-09-21T20:54:23+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0046/t00151.135.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 61.0,
+          "y1": 56.6,
+          "y2": 76.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:28+02:00",
+      "frame": 411,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 151.135,
+      "track_id": 46,
+      "updated_at": "2026-09-21T20:54:28+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0047/t00157.933.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 71.0,
+          "y1": 65.6,
+          "y2": 84.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:32+02:00",
+      "frame": 479,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 157.933,
+      "track_id": 47,
+      "updated_at": "2026-09-21T20:54:32+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0047/t00158.833.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 41.0,
+          "x2": 80.0,
+          "y1": 75.6,
+          "y2": 99.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:36+02:00",
+      "frame": 488,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 158.833,
+      "track_id": 47,
+      "updated_at": "2026-09-21T20:54:36+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0072/t00157.334.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 69.0,
+          "y1": 46.6,
+          "y2": 66.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:43+02:00",
+      "frame": 473,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 157.334,
+      "track_id": 72,
+      "updated_at": "2026-09-21T20:54:43+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0072/t00159.633.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 68.0,
+          "y1": 65.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:47+02:00",
+      "frame": 496,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 159.633,
+      "track_id": 72,
+      "updated_at": "2026-09-21T20:54:47+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0087/t00178.528.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 67.0,
+          "y1": 54.6,
+          "y2": 72.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:51+02:00",
+      "frame": 685,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 178.528,
+      "track_id": 87,
+      "updated_at": "2026-09-21T20:54:51+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0087/t00179.228.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 22.0,
+          "x2": 56.0,
+          "y1": 56.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T20:54:55+02:00",
+      "frame": 692,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 179.228,
+      "track_id": 87,
+      "updated_at": "2026-09-21T20:54:55+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0098/t00162.432.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 66.3,
+          "x2": 179.7,
+          "y1": 155.2,
+          "y2": 215.1
+        }
+      ],
+      "created_at": "2026-09-21T20:54:59+02:00",
+      "frame": 524,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 162.432,
+      "track_id": 98,
+      "updated_at": "2026-09-21T20:54:59+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0098/t00163.232.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 64.8,
+          "x2": 244.5,
+          "y1": 249.1,
+          "y2": 346.3
+        }
+      ],
+      "created_at": "2026-09-21T20:55:03+02:00",
+      "frame": 532,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 163.232,
+      "track_id": 98,
+      "updated_at": "2026-09-21T20:55:03+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0121/t00186.026.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 22.0,
+          "x2": 52.0,
+          "y1": 47.6,
+          "y2": 63.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:07+02:00",
+      "frame": 760,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 186.026,
+      "track_id": 121,
+      "updated_at": "2026-09-21T20:55:07+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0121/t00186.726.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 61.0,
+          "y1": 45.6,
+          "y2": 64.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:12+02:00",
+      "frame": 767,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 186.726,
+      "track_id": 121,
+      "updated_at": "2026-09-21T20:55:12+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0130/t00185.326.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 32.0,
+          "x2": 64.0,
+          "y1": 49.6,
+          "y2": 65.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:17+02:00",
+      "frame": 753,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 185.326,
+      "track_id": 130,
+      "updated_at": "2026-09-21T20:55:17+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0130/t00186.626.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 52.0,
+          "y1": 40.6,
+          "y2": 56.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:27+02:00",
+      "frame": 766,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 186.626,
+      "track_id": 130,
+      "updated_at": "2026-09-21T20:55:27+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.325.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 49.0,
+          "y1": 50.6,
+          "y2": 67.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:30+02:00",
+      "frame": 813,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 191.325,
+      "track_id": 142,
+      "updated_at": "2026-09-21T20:55:30+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.425.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 49.0,
+          "y1": 50.6,
+          "y2": 68.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:33+02:00",
+      "frame": 814,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 191.425,
+      "track_id": 142,
+      "updated_at": "2026-09-21T20:55:33+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0145/t00192.724.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 54.0,
+          "y1": 58.6,
+          "y2": 78.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:36+02:00",
+      "frame": 827,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 192.724,
+      "track_id": 145,
+      "updated_at": "2026-09-21T20:55:36+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0145/t00193.124.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 64.0,
+          "y1": 61.6,
+          "y2": 76.6
+        }
+      ],
+      "created_at": "2026-09-21T20:55:41+02:00",
+      "frame": 831,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 193.124,
+      "track_id": 145,
+      "updated_at": "2026-09-21T20:55:41+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0146/t00189.825.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T20:55:46+02:00",
+      "frame": 798,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "no_bib_visible",
+      "timestamp": 189.825,
+      "track_id": 146,
+      "updated_at": "2026-09-21T20:55:46+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0146/t00192.124.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 79.9,
+          "x2": 168.4,
+          "y1": 138.2,
+          "y2": 186.8
+        }
+      ],
+      "created_at": "2026-09-21T20:55:52+02:00",
+      "frame": 821,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 192.124,
+      "track_id": 146,
+      "updated_at": "2026-09-21T20:55:52+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0206/t00268.838.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 62.0,
+          "y1": 52.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:18+02:00",
+      "frame": 1588,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 268.838,
+      "track_id": 206,
+      "updated_at": "2026-09-21T20:59:18+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0206/t00270.337.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 69.0,
+          "y1": 72.6,
+          "y2": 94.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:22+02:00",
+      "frame": 1603,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 270.337,
+      "track_id": 206,
+      "updated_at": "2026-09-21T20:59:22+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.130.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 60.0,
+          "y1": 50.6,
+          "y2": 72.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:27+02:00",
+      "frame": 1881,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 298.13,
+      "track_id": 223,
+      "updated_at": "2026-09-21T20:59:27+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 12.0,
+          "x2": 42.0,
+          "y1": 56.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:31+02:00",
+      "frame": 1886,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 298.63,
+      "track_id": 223,
+      "updated_at": "2026-09-21T20:59:31+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0263/t00317.425.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 47.0,
+          "x2": 89.0,
+          "y1": 64.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:35+02:00",
+      "frame": 2074,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 317.425,
+      "track_id": 263,
+      "updated_at": "2026-09-21T20:59:35+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0263/t00318.125.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 64.0,
+          "y1": 68.6,
+          "y2": 90.6
+        }
+      ],
+      "created_at": "2026-09-21T20:59:39+02:00",
+      "frame": 2081,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 318.125,
+      "track_id": 263,
+      "updated_at": "2026-09-21T20:59:39+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0282/t00321.324.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 86.2,
+          "x2": 170.3,
+          "y1": 131.6,
+          "y2": 179.9
+        }
+      ],
+      "created_at": "2026-09-21T20:59:43+02:00",
+      "frame": 2113,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 321.324,
+      "track_id": 282,
+      "updated_at": "2026-09-21T20:59:43+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0282/t00322.224.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 110.8,
+          "x2": 252.3,
+          "y1": 164.8,
+          "y2": 232.5
+        }
+      ],
+      "created_at": "2026-09-21T20:59:47+02:00",
+      "frame": 2122,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 322.224,
+      "track_id": 282,
+      "updated_at": "2026-09-21T20:59:47+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0283/t00321.824.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.4,
+          "x2": 108.0,
+          "y1": 156.6,
+          "y2": 196.2
+        }
+      ],
+      "created_at": "2026-09-21T20:59:51+02:00",
+      "frame": 2118,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 321.824,
+      "track_id": 283,
+      "updated_at": "2026-09-21T20:59:51+02:00"
+    },
+    "m2.1-B-rollski-sport/localization_crops/track-0283/t00322.824.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 24.3,
+          "x2": 160.0,
+          "y1": 256.3,
+          "y2": 309.0
+        }
+      ],
+      "created_at": "2026-09-21T20:59:56+02:00",
+      "frame": 2128,
+      "note": "",
+      "scene": "m2.1-B-rollski-sport",
+      "state": "boxes",
+      "timestamp": 322.824,
+      "track_id": 283,
+      "updated_at": "2026-09-21T20:59:56+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0058/01_t01300.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 24.5,
+          "x2": 86.8,
+          "y1": 124.1,
+          "y2": 151.7
+        }
+      ],
+      "created_at": "2026-09-21T21:00:11+02:00",
+      "frame": 1500,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1300.03,
+      "track_id": 58,
+      "updated_at": "2026-09-21T21:00:11+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0058/03_t01300.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 36.1,
+          "x2": 129.9,
+          "y1": 156.7,
+          "y2": 194.2
+        }
+      ],
+      "created_at": "2026-09-21T21:00:15+02:00",
+      "frame": 1508,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1300.83,
+      "track_id": 58,
+      "updated_at": "2026-09-21T21:00:15+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0119/01_t01299.230.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:00:17+02:00",
+      "frame": 1492,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "no_bib_visible",
+      "timestamp": 1299.23,
+      "track_id": 119,
+      "updated_at": "2026-09-21T21:00:17+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0119/02_t01300.430.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:00:20+02:00",
+      "frame": 1504,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "no_bib_visible",
+      "timestamp": 1300.43,
+      "track_id": 119,
+      "updated_at": "2026-09-21T21:00:20+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0125/03_t01299.030.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:00:22+02:00",
+      "frame": 1490,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "no_bib_visible",
+      "timestamp": 1299.03,
+      "track_id": 125,
+      "updated_at": "2026-09-21T21:00:22+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0125/04_t01299.230.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:00:24+02:00",
+      "frame": 1492,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "no_bib_visible",
+      "timestamp": 1299.23,
+      "track_id": 125,
+      "updated_at": "2026-09-21T21:00:24+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0130/01_t01296.740.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 57.0,
+          "y1": 53.6,
+          "y2": 77.6
+        }
+      ],
+      "created_at": "2026-09-21T21:00:28+02:00",
+      "frame": 1467,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1296.74,
+      "track_id": 130,
+      "updated_at": "2026-09-21T21:00:28+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0130/02_t01297.640.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 52.0,
+          "x2": 92.0,
+          "y1": 75.6,
+          "y2": 103.6
+        }
+      ],
+      "created_at": "2026-09-21T21:00:32+02:00",
+      "frame": 1476,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1297.64,
+      "track_id": 130,
+      "updated_at": "2026-09-21T21:00:32+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0131/01_t01296.640.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 32.0,
+          "x2": 66.0,
+          "y1": 50.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T21:00:35+02:00",
+      "frame": 1466,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1296.64,
+      "track_id": 131,
+      "updated_at": "2026-09-21T21:00:35+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0131/02_t01297.640.jpg": {
+      "boxes": [
+        {
+          "target_track": true,
+          "x1": 34.0,
+          "x2": 74.0,
+          "y1": 66.6,
+          "y2": 87.6
+        }
+      ],
+      "created_at": "2026-09-21T21:00:39+02:00",
+      "frame": 1476,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1297.64,
+      "track_id": 131,
+      "updated_at": "2026-09-21T21:00:50+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0133/01_t01296.140.jpg": {
+      "boxes": [
+        {
+          "target_track": true,
+          "x1": 18.0,
+          "x2": 50.0,
+          "y1": 42.6,
+          "y2": 60.6
+        }
+      ],
+      "created_at": "2026-09-21T21:00:55+02:00",
+      "frame": 1461,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1296.14,
+      "track_id": 133,
+      "updated_at": "2026-09-21T21:00:56+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0133/04_t01297.940.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 56.0,
+          "y1": 63.6,
+          "y2": 86.6
+        },
+        {
+          "target_track": null,
+          "x1": 79.3,
+          "x2": 95.0,
+          "y1": 83.6,
+          "y2": 104.6
+        }
+      ],
+      "created_at": "2026-09-21T21:02:41+02:00",
+      "frame": 1479,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1297.94,
+      "track_id": 133,
+      "updated_at": "2026-09-21T21:25:26+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0134/01_t01296.540.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 39.0,
+          "x2": 55.0,
+          "y1": 51.6,
+          "y2": 75.6
+        },
+        {
+          "target_track": null,
+          "x1": 9.3,
+          "x2": 37.3,
+          "y1": 43.6,
+          "y2": 68.6
+        }
+      ],
+      "created_at": "2026-09-21T21:02:47+02:00",
+      "frame": 1465,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1296.54,
+      "track_id": 134,
+      "updated_at": "2026-09-21T21:25:32+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0136/01_t01295.540.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 40.0,
+          "x2": 69.0,
+          "y1": 43.6,
+          "y2": 64.6
+        },
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 25.3,
+          "y1": 53.6,
+          "y2": 75.6
+        }
+      ],
+      "created_at": "2026-09-21T21:02:50+02:00",
+      "frame": 1455,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1295.54,
+      "track_id": 136,
+      "updated_at": "2026-09-21T21:25:37+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0143/01_t01298.340.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 42.0,
+          "x2": 87.0,
+          "y1": 77.6,
+          "y2": 105.6
+        },
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 33.3,
+          "y1": 81.6,
+          "y2": 110.6
+        }
+      ],
+      "created_at": "2026-09-21T21:02:54+02:00",
+      "frame": 1483,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1298.34,
+      "track_id": 143,
+      "updated_at": "2026-09-21T21:25:41+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0143/02_t01298.640.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 40.0,
+          "x2": 89.0,
+          "y1": 85.6,
+          "y2": 118.6
+        },
+        {
+          "target_track": null,
+          "x1": 92.3,
+          "x2": 132.0,
+          "y1": 110.6,
+          "y2": 139.6
+        },
+        {
+          "target_track": null,
+          "x1": 5.3,
+          "x2": 44.3,
+          "y1": 110.6,
+          "y2": 133.6
+        }
+      ],
+      "created_at": "2026-09-21T21:02:58+02:00",
+      "frame": 1486,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1298.64,
+      "track_id": 143,
+      "updated_at": "2026-09-21T21:25:48+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0147/01_t01297.340.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 6.0,
+          "x2": 38.0,
+          "y1": 51.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:01+02:00",
+      "frame": 1473,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1297.34,
+      "track_id": 147,
+      "updated_at": "2026-09-21T21:03:01+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0147/02_t01297.940.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 15.0,
+          "x2": 55.0,
+          "y1": 57.6,
+          "y2": 80.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:05+02:00",
+      "frame": 1479,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1297.94,
+      "track_id": 147,
+      "updated_at": "2026-09-21T21:03:05+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0148/01_t01300.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 20.0,
+          "x2": 55.0,
+          "y1": 48.6,
+          "y2": 65.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:08+02:00",
+      "frame": 1504,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1300.43,
+      "track_id": 148,
+      "updated_at": "2026-09-21T21:03:08+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0148/02_t01301.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 6.0,
+          "x2": 46.0,
+          "y1": 64.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:12+02:00",
+      "frame": 1517,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1301.73,
+      "track_id": 148,
+      "updated_at": "2026-09-21T21:03:12+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0150/01_t01303.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 40.0,
+          "x2": 80.0,
+          "y1": 56.6,
+          "y2": 78.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:15+02:00",
+      "frame": 1537,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1303.73,
+      "track_id": 150,
+      "updated_at": "2026-09-21T21:03:15+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0150/02_t01305.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 61.8,
+          "x2": 111.1,
+          "y1": 72.9,
+          "y2": 102.2
+        }
+      ],
+      "created_at": "2026-09-21T21:03:19+02:00",
+      "frame": 1553,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1305.33,
+      "track_id": 150,
+      "updated_at": "2026-09-21T21:03:19+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0151/01_t01299.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 26.0,
+          "y1": 96.6,
+          "y2": 124.6
+        },
+        {
+          "target_track": null,
+          "x1": 20.3,
+          "x2": 58.3,
+          "y1": 65.6,
+          "y2": 88.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:25+02:00",
+      "frame": 1494,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1299.43,
+      "track_id": 151,
+      "updated_at": "2026-09-21T21:24:59+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0151/02_t01300.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 25.0,
+          "x2": 67.0,
+          "y1": 69.6,
+          "y2": 91.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:28+02:00",
+      "frame": 1506,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1300.63,
+      "track_id": 151,
+      "updated_at": "2026-09-21T21:03:28+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0155/01_t01299.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 40.9,
+          "x2": 109.7,
+          "y1": 116.2,
+          "y2": 159.4
+        },
+        {
+          "target_track": null,
+          "x1": 128.3,
+          "x2": 154.0,
+          "y1": 162.6,
+          "y2": 210.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:35+02:00",
+      "frame": 1497,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1299.73,
+      "track_id": 155,
+      "updated_at": "2026-09-21T21:24:52+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0155/02_t01299.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 52.8,
+          "x2": 123.2,
+          "y1": 132.0,
+          "y2": 167.2
+        }
+      ],
+      "created_at": "2026-09-21T21:03:39+02:00",
+      "frame": 1498,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1299.83,
+      "track_id": 155,
+      "updated_at": "2026-09-21T21:03:39+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0176/01_t01302.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 39.0,
+          "y1": 62.6,
+          "y2": 84.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:43+02:00",
+      "frame": 1520,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1302.03,
+      "track_id": 176,
+      "updated_at": "2026-09-21T21:03:43+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0176/02_t01303.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 90.0,
+          "y1": 87.6,
+          "y2": 110.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:46+02:00",
+      "frame": 1537,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1303.73,
+      "track_id": 176,
+      "updated_at": "2026-09-21T21:03:46+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0178/01_t01302.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 55.1,
+          "x2": 133.6,
+          "y1": 102.7,
+          "y2": 146.8
+        }
+      ],
+      "created_at": "2026-09-21T21:03:50+02:00",
+      "frame": 1527,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1302.73,
+      "track_id": 178,
+      "updated_at": "2026-09-21T21:03:50+02:00"
+    },
+    "m2.1-C-rollski-publikum/track-0178/03_t01303.230.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 80.9,
+          "y1": 161.0,
+          "y2": 207.0
+        },
+        {
+          "target_track": null,
+          "x1": 147.1,
+          "x2": 207.8,
+          "y1": 87.5,
+          "y2": 120.6
+        }
+      ],
+      "created_at": "2026-09-21T21:03:56+02:00",
+      "frame": 1532,
+      "note": "",
+      "scene": "m2.1-C-rollski-publikum",
+      "state": "boxes",
+      "timestamp": 1303.23,
+      "track_id": 178,
+      "updated_at": "2026-09-21T21:04:00+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0001/01_t00901.142.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 22.0,
+          "x2": 54.0,
+          "y1": 123.6,
+          "y2": 143.6
+        }
+      ],
+      "created_at": "2026-09-21T21:04:07+02:00",
+      "frame": 11,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 901.142,
+      "track_id": 1,
+      "updated_at": "2026-09-21T21:04:07+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0001/02_t00901.941.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.4,
+          "x2": 69.9,
+          "y1": 163.6,
+          "y2": 193.0
+        }
+      ],
+      "created_at": "2026-09-21T21:04:11+02:00",
+      "frame": 19,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 901.941,
+      "track_id": 1,
+      "updated_at": "2026-09-21T21:04:11+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0007/01_t00919.797.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 62.0,
+          "y1": 87.6,
+          "y2": 105.6
+        }
+      ],
+      "created_at": "2026-09-21T21:04:14+02:00",
+      "frame": 188,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 919.797,
+      "track_id": 7,
+      "updated_at": "2026-09-21T21:04:14+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0007/03_t00920.813.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 66.0,
+          "x2": 99.0,
+          "y1": 148.6,
+          "y2": 171.6
+        }
+      ],
+      "created_at": "2026-09-21T21:04:19+02:00",
+      "frame": 196,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 920.813,
+      "track_id": 7,
+      "updated_at": "2026-09-21T21:04:19+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0019/01_t00920.813.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 49.0,
+          "y1": 76.6,
+          "y2": 98.6
+        }
+      ],
+      "created_at": "2026-09-21T21:04:22+02:00",
+      "frame": 196,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 920.813,
+      "track_id": 19,
+      "updated_at": "2026-09-21T21:04:22+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0019/02_t00921.922.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 44.0,
+          "x2": 76.0,
+          "y1": 119.6,
+          "y2": 142.6
+        }
+      ],
+      "created_at": "2026-09-21T21:04:25+02:00",
+      "frame": 205,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 921.922,
+      "track_id": 19,
+      "updated_at": "2026-09-21T21:04:25+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0024/01_t00925.454.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 12.0,
+          "x2": 37.0,
+          "y1": 88.6,
+          "y2": 112.6
+        }
+      ],
+      "created_at": "2026-09-21T21:05:56+02:00",
+      "frame": 240,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 925.454,
+      "track_id": 24,
+      "updated_at": "2026-09-21T21:05:56+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0024/02_t00926.920.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 68.0,
+          "y1": 126.6,
+          "y2": 155.6
+        }
+      ],
+      "created_at": "2026-09-21T21:05:59+02:00",
+      "frame": 255,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 926.92,
+      "track_id": 24,
+      "updated_at": "2026-09-21T21:05:59+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0033/01_t00935.118.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 65.0,
+          "y1": 107.6,
+          "y2": 134.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:02+02:00",
+      "frame": 337,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 935.118,
+      "track_id": 33,
+      "updated_at": "2026-09-21T21:06:02+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0033/02_t00935.718.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 43.0,
+          "x2": 80.0,
+          "y1": 135.6,
+          "y2": 161.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:05+02:00",
+      "frame": 343,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 935.718,
+      "track_id": 33,
+      "updated_at": "2026-09-21T21:06:05+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0045/01_t00938.912.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 69.0,
+          "y1": 114.6,
+          "y2": 136.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:08+02:00",
+      "frame": 371,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 938.912,
+      "track_id": 45,
+      "updated_at": "2026-09-21T21:06:08+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0047/01_t00937.687.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:06:10+02:00",
+      "frame": 360,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "no_bib_visible",
+      "timestamp": 937.687,
+      "track_id": 47,
+      "updated_at": "2026-09-21T21:26:25+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0050/01_t00947.876.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 52.0,
+          "y1": 96.6,
+          "y2": 119.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:14+02:00",
+      "frame": 459,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 947.876,
+      "track_id": 50,
+      "updated_at": "2026-09-21T21:06:14+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0050/02_t00949.176.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 59.0,
+          "y1": 125.6,
+          "y2": 150.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:17+02:00",
+      "frame": 472,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 949.176,
+      "track_id": 50,
+      "updated_at": "2026-09-21T21:06:17+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0072/01_t00960.390.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 59.0,
+          "y1": 88.6,
+          "y2": 105.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:20+02:00",
+      "frame": 579,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 960.39,
+      "track_id": 72,
+      "updated_at": "2026-09-21T21:06:20+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0072/02_t00961.923.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 51.0,
+          "x2": 84.0,
+          "y1": 122.6,
+          "y2": 145.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:23+02:00",
+      "frame": 594,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 961.923,
+      "track_id": 72,
+      "updated_at": "2026-09-21T21:06:23+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0079/01_t00967.588.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 13.0,
+          "x2": 38.0,
+          "y1": 69.6,
+          "y2": 90.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:26+02:00",
+      "frame": 651,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 967.588,
+      "track_id": 79,
+      "updated_at": "2026-09-21T21:06:26+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0079/02_t00968.588.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 49.0,
+          "y1": 110.6,
+          "y2": 134.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:29+02:00",
+      "frame": 661,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 968.588,
+      "track_id": 79,
+      "updated_at": "2026-09-21T21:06:29+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0087/01_t00977.428.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 24.0,
+          "x2": 49.0,
+          "y1": 84.6,
+          "y2": 101.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:32+02:00",
+      "frame": 743,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 977.428,
+      "track_id": 87,
+      "updated_at": "2026-09-21T21:06:32+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0087/02_t00978.528.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 62.0,
+          "y1": 128.6,
+          "y2": 151.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:35+02:00",
+      "frame": 754,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 978.528,
+      "track_id": 87,
+      "updated_at": "2026-09-21T21:06:35+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0112/01_t01000.450.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 46.0,
+          "y1": 100.6,
+          "y2": 116.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:38+02:00",
+      "frame": 967,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1000.45,
+      "track_id": 112,
+      "updated_at": "2026-09-21T21:06:38+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0112/02_t01001.050.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 62.0,
+          "y1": 127.6,
+          "y2": 147.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:41+02:00",
+      "frame": 973,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1001.05,
+      "track_id": 112,
+      "updated_at": "2026-09-21T21:06:41+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0116/01_t01013.410.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 24.0,
+          "x2": 45.0,
+          "y1": 92.6,
+          "y2": 110.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:44+02:00",
+      "frame": 1094,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1013.41,
+      "track_id": 116,
+      "updated_at": "2026-09-21T21:06:44+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0116/03_t01014.510.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.2,
+          "x2": 65.6,
+          "y1": 160.9,
+          "y2": 189.0
+        }
+      ],
+      "created_at": "2026-09-21T21:06:47+02:00",
+      "frame": 1105,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1014.51,
+      "track_id": 116,
+      "updated_at": "2026-09-21T21:06:47+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0122/01_t01037.700.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 52.0,
+          "x2": 71.0,
+          "y1": 106.6,
+          "y2": 128.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:51+02:00",
+      "frame": 1337,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1037.7,
+      "track_id": 122,
+      "updated_at": "2026-09-21T21:06:51+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0122/02_t01038.700.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 76.8,
+          "x2": 103.4,
+          "y1": 157.3,
+          "y2": 183.9
+        }
+      ],
+      "created_at": "2026-09-21T21:06:54+02:00",
+      "frame": 1347,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1038.7,
+      "track_id": 122,
+      "updated_at": "2026-09-21T21:06:54+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0124/01_t01042.370.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 14.0,
+          "x2": 44.0,
+          "y1": 89.6,
+          "y2": 109.6
+        }
+      ],
+      "created_at": "2026-09-21T21:06:57+02:00",
+      "frame": 1383,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1042.37,
+      "track_id": 124,
+      "updated_at": "2026-09-21T21:06:57+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0124/02_t01043.300.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 58.0,
+          "y1": 136.6,
+          "y2": 159.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:00+02:00",
+      "frame": 1392,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1043.3,
+      "track_id": 124,
+      "updated_at": "2026-09-21T21:07:00+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0128/01_t01055.110.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 68.0,
+          "y1": 135.6,
+          "y2": 159.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:03+02:00",
+      "frame": 1505,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1055.11,
+      "track_id": 128,
+      "updated_at": "2026-09-21T21:07:03+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0128/02_t01055.810.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 36.0,
+          "x2": 77.0,
+          "y1": 160.6,
+          "y2": 191.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:07+02:00",
+      "frame": 1512,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1055.81,
+      "track_id": 128,
+      "updated_at": "2026-09-21T21:07:07+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0130/01_t01064.910.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:07:09+02:00",
+      "frame": 1603,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "no_bib_visible",
+      "timestamp": 1064.91,
+      "track_id": 130,
+      "updated_at": "2026-09-21T21:26:44+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0130/02_t01066.610.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:07:12+02:00",
+      "frame": 1620,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "no_bib_visible",
+      "timestamp": 1066.61,
+      "track_id": 130,
+      "updated_at": "2026-09-21T21:26:47+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0134/01_t01086.180.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 55.0,
+          "y1": 101.6,
+          "y2": 122.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:15+02:00",
+      "frame": 1809,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1086.18,
+      "track_id": 134,
+      "updated_at": "2026-09-21T21:07:15+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0134/02_t01088.080.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 76.0,
+          "y1": 132.6,
+          "y2": 160.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:18+02:00",
+      "frame": 1828,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1088.08,
+      "track_id": 134,
+      "updated_at": "2026-09-21T21:07:18+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0146/01_t01101.250.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 56.0,
+          "y1": 97.6,
+          "y2": 120.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:21+02:00",
+      "frame": 1955,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1101.25,
+      "track_id": 146,
+      "updated_at": "2026-09-21T21:07:21+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0146/02_t01102.160.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 67.0,
+          "x2": 101.0,
+          "y1": 152.6,
+          "y2": 180.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:24+02:00",
+      "frame": 1963,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1102.16,
+      "track_id": 146,
+      "updated_at": "2026-09-21T21:07:24+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0153/01_t01124.560.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 52.0,
+          "x2": 74.0,
+          "y1": 92.6,
+          "y2": 115.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:27+02:00",
+      "frame": 2185,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1124.56,
+      "track_id": 153,
+      "updated_at": "2026-09-21T21:07:27+02:00"
+    },
+    "m2.1-D-crosslauf-dicht/track-0153/02_t01126.760.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 66.0,
+          "x2": 93.0,
+          "y1": 128.6,
+          "y2": 153.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:30+02:00",
+      "frame": 2207,
+      "note": "",
+      "scene": "m2.1-D-crosslauf-dicht",
+      "state": "boxes",
+      "timestamp": 1126.76,
+      "track_id": 153,
+      "updated_at": "2026-09-21T21:07:30+02:00"
+    },
+    "m2.1-E-sayda-zieleinlauf/track-0119/01_t04996.570.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 104.1,
+          "x2": 156.2,
+          "y1": 215.0,
+          "y2": 259.6
+        },
+        {
+          "target_track": null,
+          "x1": 160.3,
+          "x2": 191.3,
+          "y1": 54.6,
+          "y2": 77.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:33+02:00",
+      "frame": 1965,
+      "note": "",
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "state": "boxes",
+      "timestamp": 4996.57,
+      "track_id": 119,
+      "updated_at": "2026-09-21T21:24:04+02:00"
+    },
+    "m2.1-E-sayda-zieleinlauf/track-0119/02_t04999.070.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 60.7,
+          "x2": 186.7,
+          "y1": 446.6,
+          "y2": 541.1
+        },
+        {
+          "target_track": null,
+          "x1": 165.9,
+          "x2": 200.9,
+          "y1": 0.0,
+          "y2": 22.7
+        }
+      ],
+      "created_at": "2026-09-21T21:07:36+02:00",
+      "frame": 1990,
+      "note": "",
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "state": "boxes",
+      "timestamp": 4999.07,
+      "track_id": 119,
+      "updated_at": "2026-09-21T21:27:01+02:00"
+    },
+    "m2.1-E-sayda-zieleinlauf/track-0132/01_t04998.670.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 15.0,
+          "x2": 44.0,
+          "y1": 80.6,
+          "y2": 100.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:39+02:00",
+      "frame": 1986,
+      "note": "",
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "state": "boxes",
+      "timestamp": 4998.67,
+      "track_id": 132,
+      "updated_at": "2026-09-21T21:07:39+02:00"
+    },
+    "m2.1-E-sayda-zieleinlauf/track-0132/02_t04999.570.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 25.0,
+          "x2": 60.0,
+          "y1": 99.6,
+          "y2": 119.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:41+02:00",
+      "frame": 1995,
+      "note": "",
+      "scene": "m2.1-E-sayda-zieleinlauf",
+      "state": "boxes",
+      "timestamp": 4999.57,
+      "track_id": 132,
+      "updated_at": "2026-09-21T21:07:41+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0154/01_t01344.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 16.0,
+          "x2": 39.0,
+          "y1": 89.6,
+          "y2": 109.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:45+02:00",
+      "frame": 1444,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1344.43,
+      "track_id": 154,
+      "updated_at": "2026-09-21T21:07:45+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0154/02_t01346.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 16.7,
+          "x2": 46.6,
+          "y1": 160.7,
+          "y2": 196.5
+        }
+      ],
+      "created_at": "2026-09-21T21:07:48+02:00",
+      "frame": 1463,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1346.33,
+      "track_id": 154,
+      "updated_at": "2026-09-21T21:07:48+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0170/01_t01353.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 25.0,
+          "x2": 59.0,
+          "y1": 97.6,
+          "y2": 121.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:51+02:00",
+      "frame": 1536,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1353.63,
+      "track_id": 170,
+      "updated_at": "2026-09-21T21:07:51+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0170/02_t01355.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 62.4,
+          "x2": 110.5,
+          "y1": 153.8,
+          "y2": 185.5
+        }
+      ],
+      "created_at": "2026-09-21T21:07:54+02:00",
+      "frame": 1553,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1355.33,
+      "track_id": 170,
+      "updated_at": "2026-09-21T21:07:54+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0185/01_t01355.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 53.0,
+          "y1": 94.6,
+          "y2": 117.6
+        }
+      ],
+      "created_at": "2026-09-21T21:07:57+02:00",
+      "frame": 1556,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1355.63,
+      "track_id": 185,
+      "updated_at": "2026-09-21T21:07:57+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0185/02_t01358.130.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 17.4,
+          "x2": 69.5,
+          "y1": 162.9,
+          "y2": 200.0
+        }
+      ],
+      "created_at": "2026-09-21T21:07:59+02:00",
+      "frame": 1581,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1358.13,
+      "track_id": 185,
+      "updated_at": "2026-09-21T21:07:59+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0204/01_t01375.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 10.0,
+          "x2": 37.0,
+          "y1": 101.6,
+          "y2": 122.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:03+02:00",
+      "frame": 1750,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1375.03,
+      "track_id": 204,
+      "updated_at": "2026-09-21T21:08:03+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0204/02_t01377.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 52.1,
+          "x2": 99.2,
+          "y1": 190.1,
+          "y2": 227.0
+        }
+      ],
+      "created_at": "2026-09-21T21:08:06+02:00",
+      "frame": 1773,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1377.33,
+      "track_id": 204,
+      "updated_at": "2026-09-21T21:08:06+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0212/01_t01382.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 20.0,
+          "x2": 47.0,
+          "y1": 82.6,
+          "y2": 102.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:11+02:00",
+      "frame": 1820,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1382.03,
+      "track_id": 212,
+      "updated_at": "2026-09-21T21:08:11+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0212/02_t01384.230.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.2,
+          "x2": 69.5,
+          "y1": 136.5,
+          "y2": 166.7
+        }
+      ],
+      "created_at": "2026-09-21T21:08:14+02:00",
+      "frame": 1842,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1384.23,
+      "track_id": 212,
+      "updated_at": "2026-09-21T21:08:14+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0223/01_t01405.530.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 45.0,
+          "y1": 82.6,
+          "y2": 101.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:17+02:00",
+      "frame": 2055,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1405.53,
+      "track_id": 223,
+      "updated_at": "2026-09-21T21:08:17+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0223/02_t01407.230.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 20.0,
+          "x2": 58.0,
+          "y1": 117.6,
+          "y2": 142.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:20+02:00",
+      "frame": 2072,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1407.23,
+      "track_id": 223,
+      "updated_at": "2026-09-21T21:08:20+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0231/01_t01396.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 17.0,
+          "x2": 40.0,
+          "y1": 85.6,
+          "y2": 106.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:23+02:00",
+      "frame": 1963,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1396.33,
+      "track_id": 231,
+      "updated_at": "2026-09-21T21:08:23+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0231/02_t01397.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 37.0,
+          "x2": 70.0,
+          "y1": 124.6,
+          "y2": 150.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:26+02:00",
+      "frame": 1976,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1397.63,
+      "track_id": 231,
+      "updated_at": "2026-09-21T21:08:26+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0257/01_t01426.130.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 46.0,
+          "y1": 83.6,
+          "y2": 103.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:30+02:00",
+      "frame": 2261,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1426.13,
+      "track_id": 257,
+      "updated_at": "2026-09-21T21:08:30+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0257/02_t01427.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 60.0,
+          "y1": 112.6,
+          "y2": 134.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:33+02:00",
+      "frame": 2278,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1427.83,
+      "track_id": 257,
+      "updated_at": "2026-09-21T21:08:33+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0262/01_t01416.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 13.0,
+          "x2": 36.0,
+          "y1": 76.6,
+          "y2": 96.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:36+02:00",
+      "frame": 2168,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1416.83,
+      "track_id": 262,
+      "updated_at": "2026-09-21T21:08:36+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0262/02_t01419.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 70.0,
+          "y1": 137.6,
+          "y2": 164.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:40+02:00",
+      "frame": 2190,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1419.03,
+      "track_id": 262,
+      "updated_at": "2026-09-21T21:08:40+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0277/01_t01428.230.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:08:42+02:00",
+      "frame": 2282,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "no_bib_visible",
+      "timestamp": 1428.23,
+      "track_id": 277,
+      "updated_at": "2026-09-21T21:27:22+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0277/03_t01431.930.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:08:44+02:00",
+      "frame": 2319,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "no_bib_visible",
+      "timestamp": 1431.93,
+      "track_id": 277,
+      "updated_at": "2026-09-21T21:27:25+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0289/01_t01438.230.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 11.0,
+          "x2": 34.0,
+          "y1": 60.6,
+          "y2": 77.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:48+02:00",
+      "frame": 2382,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1438.23,
+      "track_id": 289,
+      "updated_at": "2026-09-21T21:08:48+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0289/02_t01438.930.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 12.0,
+          "x2": 32.0,
+          "y1": 64.6,
+          "y2": 82.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:52+02:00",
+      "frame": 2389,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1438.93,
+      "track_id": 289,
+      "updated_at": "2026-09-21T21:08:52+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0295/01_t01432.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 22.0,
+          "x2": 49.0,
+          "y1": 89.6,
+          "y2": 112.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:55+02:00",
+      "frame": 2320,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1432.03,
+      "track_id": 295,
+      "updated_at": "2026-09-21T21:08:55+02:00"
+    },
+    "m2.1-F-sayda-dicht/track-0295/02_t01434.330.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 35.0,
+          "x2": 76.0,
+          "y1": 134.6,
+          "y2": 162.6
+        }
+      ],
+      "created_at": "2026-09-21T21:08:58+02:00",
+      "frame": 2343,
+      "note": "",
+      "scene": "m2.1-F-sayda-dicht",
+      "state": "boxes",
+      "timestamp": 1434.33,
+      "track_id": 295,
+      "updated_at": "2026-09-21T21:08:58+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0072/01_t00145.702.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 43.0,
+          "y1": 83.6,
+          "y2": 105.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:06+02:00",
+      "frame": 1367,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 145.702,
+      "track_id": 72,
+      "updated_at": "2026-09-21T21:09:06+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0101/01_t00186.357.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 56.1,
+          "x2": 104.5,
+          "y1": 172.8,
+          "y2": 221.3
+        }
+      ],
+      "created_at": "2026-09-21T21:09:12+02:00",
+      "frame": 1759,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 186.357,
+      "track_id": 101,
+      "updated_at": "2026-09-21T21:09:12+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0101/02_t00186.556.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 60.8,
+          "x2": 114.5,
+          "y1": 186.0,
+          "y2": 235.5
+        }
+      ],
+      "created_at": "2026-09-21T21:09:15+02:00",
+      "frame": 1761,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 186.556,
+      "track_id": 101,
+      "updated_at": "2026-09-21T21:09:15+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0119/01_t00285.767.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 61.0,
+          "y1": 83.6,
+          "y2": 101.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:17+02:00",
+      "frame": 2712,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 285.767,
+      "track_id": 119,
+      "updated_at": "2026-09-21T21:09:17+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0123/01_t00294.065.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 57.0,
+          "y1": 92.6,
+          "y2": 115.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:20+02:00",
+      "frame": 2795,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 294.065,
+      "track_id": 123,
+      "updated_at": "2026-09-21T21:09:20+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0135/01_t00320.458.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 53.0,
+          "x2": 70.0,
+          "y1": 95.6,
+          "y2": 115.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:23+02:00",
+      "frame": 3056,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 320.458,
+      "track_id": 135,
+      "updated_at": "2026-09-21T21:09:23+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0167/01_t00423.382.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 26.0,
+          "x2": 52.0,
+          "y1": 81.6,
+          "y2": 100.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:26+02:00",
+      "frame": 3996,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 423.382,
+      "track_id": 167,
+      "updated_at": "2026-09-21T21:09:26+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0174/01_t00452.775.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 13.0,
+          "x2": 36.0,
+          "y1": 88.6,
+          "y2": 108.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:30+02:00",
+      "frame": 4242,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 452.775,
+      "track_id": 174,
+      "updated_at": "2026-09-21T21:09:30+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0190/01_t00490.318.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 15.0,
+          "x2": 46.0,
+          "y1": 75.6,
+          "y2": 94.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:33+02:00",
+      "frame": 4603,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 490.318,
+      "track_id": 190,
+      "updated_at": "2026-09-21T21:09:33+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0235/01_t00535.832.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:09:35+02:00",
+      "frame": 5052,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 535.832,
+      "track_id": 235,
+      "updated_at": "2026-09-21T21:27:41+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0263/01_t00550.661.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:09:37+02:00",
+      "frame": 5196,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 550.661,
+      "track_id": 263,
+      "updated_at": "2026-09-21T21:27:44+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0279/01_t00562.641.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:09:38+02:00",
+      "frame": 5313,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 562.641,
+      "track_id": 279,
+      "updated_at": "2026-09-21T21:27:46+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0333/01_t00644.818.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 25.0,
+          "x2": 50.0,
+          "y1": 90.6,
+          "y2": 106.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:41+02:00",
+      "frame": 6074,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 644.818,
+      "track_id": 333,
+      "updated_at": "2026-09-21T21:09:41+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0377/01_t00734.743.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 60.0,
+          "y1": 88.6,
+          "y2": 107.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:45+02:00",
+      "frame": 6947,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 734.743,
+      "track_id": 377,
+      "updated_at": "2026-09-21T21:09:45+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0390/01_t00753.139.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 53.0,
+          "y1": 100.6,
+          "y2": 119.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:48+02:00",
+      "frame": 7131,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 753.139,
+      "track_id": 390,
+      "updated_at": "2026-09-21T21:09:48+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0464/01_t00865.274.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 14.0,
+          "x2": 40.0,
+          "y1": 80.6,
+          "y2": 98.6
+        }
+      ],
+      "created_at": "2026-09-21T21:09:50+02:00",
+      "frame": 8238,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 865.274,
+      "track_id": 464,
+      "updated_at": "2026-09-21T21:09:50+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0677/01_t01149.350.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 50.0,
+          "y1": 76.6,
+          "y2": 97.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:08+02:00",
+      "frame": 11010,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1149.35,
+      "track_id": 677,
+      "updated_at": "2026-09-21T21:10:08+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0684/01_t01160.850.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 55.0,
+          "y1": 87.6,
+          "y2": 106.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:11+02:00",
+      "frame": 11125,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1160.85,
+      "track_id": 684,
+      "updated_at": "2026-09-21T21:10:11+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0753/01_t01418.560.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 27.0,
+          "x2": 59.0,
+          "y1": 98.6,
+          "y2": 118.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:14+02:00",
+      "frame": 13660,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1418.56,
+      "track_id": 753,
+      "updated_at": "2026-09-21T21:10:14+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0776/01_t01484.200.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 63.0,
+          "y1": 89.6,
+          "y2": 114.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:16+02:00",
+      "frame": 14299,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1484.2,
+      "track_id": 776,
+      "updated_at": "2026-09-21T21:10:16+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0789/01_t01562.230.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 35.0,
+          "x2": 62.0,
+          "y1": 75.6,
+          "y2": 95.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:19+02:00",
+      "frame": 15057,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1562.23,
+      "track_id": 789,
+      "updated_at": "2026-09-21T21:10:19+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0804/01_t01612.220.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 17.0,
+          "x2": 37.0,
+          "y1": 90.6,
+          "y2": 110.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:21+02:00",
+      "frame": 15552,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1612.22,
+      "track_id": 804,
+      "updated_at": "2026-09-21T21:10:21+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0814/01_t01636.550.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 65.0,
+          "y1": 66.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:24+02:00",
+      "frame": 15792,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1636.55,
+      "track_id": 814,
+      "updated_at": "2026-09-21T21:10:24+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0828/01_t01749.960.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 64.0,
+          "y1": 85.6,
+          "y2": 107.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:27+02:00",
+      "frame": 16904,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1749.96,
+      "track_id": 828,
+      "updated_at": "2026-09-21T21:10:27+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0889/01_t01945.960.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:10:30+02:00",
+      "frame": 18795,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 1945.96,
+      "track_id": 889,
+      "updated_at": "2026-09-21T21:28:00+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0890/01_t01980.560.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 9.0,
+          "x2": 30.0,
+          "y1": 98.6,
+          "y2": 119.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:33+02:00",
+      "frame": 19135,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 1980.56,
+      "track_id": 890,
+      "updated_at": "2026-09-21T21:10:33+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0908/01_t02042.790.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 56.0,
+          "y1": 95.6,
+          "y2": 114.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:36+02:00",
+      "frame": 19743,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 2042.79,
+      "track_id": 908,
+      "updated_at": "2026-09-21T21:10:36+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0911/01_t02044.190.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 32.0,
+          "x2": 56.0,
+          "y1": 82.6,
+          "y2": 101.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:39+02:00",
+      "frame": 19757,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 2044.19,
+      "track_id": 911,
+      "updated_at": "2026-09-21T21:10:39+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0946/01_t02183.380.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:10:41+02:00",
+      "frame": 21119,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 2183.38,
+      "track_id": 946,
+      "updated_at": "2026-09-21T21:28:04+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-0967/01_t02276.590.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:10:42+02:00",
+      "frame": 22027,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 2276.59,
+      "track_id": 967,
+      "updated_at": "2026-09-21T21:28:06+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-1020/01_t02451.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 13.0,
+          "x2": 39.0,
+          "y1": 99.6,
+          "y2": 115.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:46+02:00",
+      "frame": 23718,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "boxes",
+      "timestamp": 2451.43,
+      "track_id": 1020,
+      "updated_at": "2026-09-21T21:10:46+02:00"
+    },
+    "m2.1-full-crosslauf-braunsdorf/track-1179/01_t03125.030.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:10:48+02:00",
+      "frame": 30248,
+      "note": "",
+      "scene": "m2.1-full-crosslauf-braunsdorf",
+      "state": "no_bib_visible",
+      "timestamp": 3125.03,
+      "track_id": 1179,
+      "updated_at": "2026-09-21T21:28:09+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-0159/02_t00056.328.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:10:49+02:00",
+      "frame": 562,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "no_bib_visible",
+      "timestamp": 56.328,
+      "track_id": 159,
+      "updated_at": "2026-09-21T21:28:11+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-0657/01_t00151.235.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 64.0,
+          "y1": 57.6,
+          "y2": 77.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:54+02:00",
+      "frame": 1511,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 151.235,
+      "track_id": 657,
+      "updated_at": "2026-09-21T21:10:54+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-0701/02_t00179.828.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 70.0,
+          "y1": 64.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T21:10:57+02:00",
+      "frame": 1797,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 179.828,
+      "track_id": 701,
+      "updated_at": "2026-09-21T21:10:57+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-0744/01_t00185.826.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 36.0,
+          "x2": 68.0,
+          "y1": 55.6,
+          "y2": 73.6
+        },
+        {
+          "target_track": null,
+          "x1": 16.0,
+          "x2": 41.0,
+          "y1": 38.6,
+          "y2": 52.6
+        },
+        {
+          "target_track": null,
+          "x1": 56.3,
+          "x2": 71.3,
+          "y1": 17.6,
+          "y2": 28.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:01+02:00",
+      "frame": 1857,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 185.826,
+      "track_id": 744,
+      "updated_at": "2026-09-21T21:28:19+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1077/01_t00545.932.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 63.0,
+          "y1": 52.6,
+          "y2": 70.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:13+02:00",
+      "frame": 5458,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 545.932,
+      "track_id": 1077,
+      "updated_at": "2026-09-21T21:11:13+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1077/04_t00548.731.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 41.0,
+          "x2": 84.0,
+          "y1": 71.6,
+          "y2": 95.6
+        },
+        {
+          "target_track": null,
+          "x1": 27.3,
+          "x2": 48.3,
+          "y1": 37.6,
+          "y2": 56.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:16+02:00",
+      "frame": 5486,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 548.731,
+      "track_id": 1077,
+      "updated_at": "2026-09-21T21:28:25+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1119/01_t00557.529.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 50.0,
+          "y1": 43.6,
+          "y2": 66.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:19+02:00",
+      "frame": 5574,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 557.529,
+      "track_id": 1119,
+      "updated_at": "2026-09-21T21:11:19+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1119/02_t00558.429.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 49.0,
+          "y1": 53.6,
+          "y2": 72.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:22+02:00",
+      "frame": 5583,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 558.429,
+      "track_id": 1119,
+      "updated_at": "2026-09-21T21:11:22+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1233/01_t00640.707.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 22.0,
+          "x2": 48.0,
+          "y1": 45.6,
+          "y2": 62.6
+        },
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 16.0,
+          "y1": 38.6,
+          "y2": 56.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:25+02:00",
+      "frame": 6406,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 640.707,
+      "track_id": 1233,
+      "updated_at": "2026-09-21T21:11:28+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1233/02_t00640.907.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 12.0,
+          "x2": 44.0,
+          "y1": 49.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:32+02:00",
+      "frame": 6408,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 640.907,
+      "track_id": 1233,
+      "updated_at": "2026-09-21T21:11:32+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1289/01_t00702.325.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 56.0,
+          "y1": 50.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:35+02:00",
+      "frame": 7022,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 702.325,
+      "track_id": 1289,
+      "updated_at": "2026-09-21T21:11:35+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1289/02_t00702.424.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 26.0,
+          "x2": 53.0,
+          "y1": 57.6,
+          "y2": 73.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:39+02:00",
+      "frame": 7023,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 702.424,
+      "track_id": 1289,
+      "updated_at": "2026-09-21T21:11:39+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1306/02_t00710.422.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 41.0,
+          "x2": 77.0,
+          "y1": 67.6,
+          "y2": 92.6
+        },
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 42.0,
+          "y1": 62.6,
+          "y2": 83.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:43+02:00",
+      "frame": 7103,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 710.422,
+      "track_id": 1306,
+      "updated_at": "2026-09-21T21:11:45+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1496/01_t00891.608.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 39.0,
+          "x2": 57.0,
+          "y1": 96.6,
+          "y2": 122.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:48+02:00",
+      "frame": 8915,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 891.608,
+      "track_id": 1496,
+      "updated_at": "2026-09-21T21:11:48+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1496/02_t00892.008.jpg": {
+      "boxes": [],
+      "created_at": "2026-09-21T21:19:11+02:00",
+      "frame": 8919,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "no_bib_visible",
+      "timestamp": 892.008,
+      "track_id": 1496,
+      "updated_at": "2026-09-21T21:19:11+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1616/01_t00962.123.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 61.0,
+          "y1": 50.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:53+02:00",
+      "frame": 9620,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 962.123,
+      "track_id": 1616,
+      "updated_at": "2026-09-21T21:11:53+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1962/01_t01296.140.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 18.0,
+          "x2": 50.0,
+          "y1": 43.6,
+          "y2": 59.6
+        },
+        {
+          "target_track": null,
+          "x1": 59.0,
+          "x2": 73.0,
+          "y1": 49.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:11:55+02:00",
+      "frame": 12960,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1296.14,
+      "track_id": 1962,
+      "updated_at": "2026-09-21T21:11:57+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1962/02_t01296.840.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 48.0,
+          "x2": 78.0,
+          "y1": 51.6,
+          "y2": 74.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:00+02:00",
+      "frame": 12967,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1296.84,
+      "track_id": 1962,
+      "updated_at": "2026-09-21T21:12:01+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1963/01_t01296.540.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 12.0,
+          "x2": 34.0,
+          "y1": 45.6,
+          "y2": 65.6
+        },
+        {
+          "target_track": null,
+          "x1": 40.0,
+          "x2": 55.0,
+          "y1": 55.6,
+          "y2": 71.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:05+02:00",
+      "frame": 12964,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1296.54,
+      "track_id": 1963,
+      "updated_at": "2026-09-21T21:12:09+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-1965/01_t01295.540.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 41.0,
+          "x2": 70.0,
+          "y1": 45.6,
+          "y2": 63.6
+        },
+        {
+          "target_track": null,
+          "x1": 1.0,
+          "x2": 27.0,
+          "y1": 56.6,
+          "y2": 72.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:13+02:00",
+      "frame": 12954,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1295.54,
+      "track_id": 1965,
+      "updated_at": "2026-09-21T21:12:16+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2158/01_t01422.640.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 64.0,
+          "y1": 53.6,
+          "y2": 73.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:19+02:00",
+      "frame": 14225,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1422.64,
+      "track_id": 2158,
+      "updated_at": "2026-09-21T21:12:19+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2207/01_t01443.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 64.0,
+          "y1": 52.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:22+02:00",
+      "frame": 14437,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1443.83,
+      "track_id": 2207,
+      "updated_at": "2026-09-21T21:12:22+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2310/01_t01502.210.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 72.0,
+          "y1": 61.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:26+02:00",
+      "frame": 15021,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1502.21,
+      "track_id": 2310,
+      "updated_at": "2026-09-21T21:12:26+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2392/01_t01557.930.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 25.0,
+          "y1": 59.6,
+          "y2": 83.6
+        },
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 45.0,
+          "y1": 42.6,
+          "y2": 59.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:30+02:00",
+      "frame": 15578,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1557.93,
+      "track_id": 2392,
+      "updated_at": "2026-09-21T21:12:33+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2658/01_t01807.630.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 73.0,
+          "y1": 54.6,
+          "y2": 71.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:36+02:00",
+      "frame": 18075,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 1807.63,
+      "track_id": 2658,
+      "updated_at": "2026-09-21T21:12:36+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2828/01_t02003.220.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 34.0,
+          "x2": 63.0,
+          "y1": 49.6,
+          "y2": 67.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:39+02:00",
+      "frame": 20031,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2003.22,
+      "track_id": 2828,
+      "updated_at": "2026-09-21T21:12:39+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2847/01_t02033.010.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 64.0,
+          "y1": 52.6,
+          "y2": 72.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:43+02:00",
+      "frame": 20329,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2033.01,
+      "track_id": 2847,
+      "updated_at": "2026-09-21T21:12:43+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2859/01_t02034.310.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 27.0,
+          "y1": 77.6,
+          "y2": 98.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:48+02:00",
+      "frame": 20342,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2034.31,
+      "track_id": 2859,
+      "updated_at": "2026-09-21T21:12:48+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2917/02_t02148.610.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 33.0,
+          "x2": 78.0,
+          "y1": 68.6,
+          "y2": 91.6
+        }
+      ],
+      "created_at": "2026-09-21T21:12:57+02:00",
+      "frame": 21485,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2148.61,
+      "track_id": 2917,
+      "updated_at": "2026-09-21T21:12:57+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-2926/01_t02155.510.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 30.0,
+          "x2": 68.0,
+          "y1": 51.6,
+          "y2": 75.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:00+02:00",
+      "frame": 21554,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2155.51,
+      "track_id": 2926,
+      "updated_at": "2026-09-21T21:13:00+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3027/02_t02291.710.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 37.0,
+          "x2": 79.0,
+          "y1": 62.6,
+          "y2": 85.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:02+02:00",
+      "frame": 22916,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2291.71,
+      "track_id": 3027,
+      "updated_at": "2026-09-21T21:13:02+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3085/02_t02327.930.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 37.0,
+          "x2": 77.0,
+          "y1": 57.6,
+          "y2": 80.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:05+02:00",
+      "frame": 23278,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2327.93,
+      "track_id": 3085,
+      "updated_at": "2026-09-21T21:13:05+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3092/01_t02330.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 50.0,
+          "x2": 60.0,
+          "y1": 97.6,
+          "y2": 128.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:08+02:00",
+      "frame": 23306,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2330.73,
+      "track_id": 3092,
+      "updated_at": "2026-09-21T21:13:08+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3092/02_t02330.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 44.0,
+          "x2": 58.0,
+          "y1": 89.6,
+          "y2": 128.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:10+02:00",
+      "frame": 23307,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2330.83,
+      "track_id": 3092,
+      "updated_at": "2026-09-21T21:13:10+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3134/01_t02377.420.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 0.0,
+          "x2": 18.0,
+          "y1": 58.6,
+          "y2": 81.6
+        },
+        {
+          "target_track": null,
+          "x1": 23.0,
+          "x2": 49.0,
+          "y1": 58.6,
+          "y2": 78.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:15+02:00",
+      "frame": 23773,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2377.42,
+      "track_id": 3134,
+      "updated_at": "2026-09-21T21:13:18+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3248/02_t02517.210.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 45.0,
+          "x2": 85.0,
+          "y1": 68.6,
+          "y2": 99.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:22+02:00",
+      "frame": 25171,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2517.21,
+      "track_id": 3248,
+      "updated_at": "2026-09-21T21:13:22+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3340/01_t02654.610.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 29.0,
+          "x2": 57.0,
+          "y1": 62.6,
+          "y2": 79.6
+        },
+        {
+          "target_track": null,
+          "x1": 40.0,
+          "x2": 62.0,
+          "y1": 30.6,
+          "y2": 44.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:25+02:00",
+      "frame": 26545,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2654.61,
+      "track_id": 3340,
+      "updated_at": "2026-09-21T21:13:27+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3380/02_t02735.020.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 39.0,
+          "x2": 84.0,
+          "y1": 67.6,
+          "y2": 86.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:31+02:00",
+      "frame": 27349,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2735.02,
+      "track_id": 3380,
+      "updated_at": "2026-09-21T21:13:31+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3477/01_t02815.030.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 31.0,
+          "x2": 67.0,
+          "y1": 54.6,
+          "y2": 76.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:34+02:00",
+      "frame": 28149,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2815.03,
+      "track_id": 3477,
+      "updated_at": "2026-09-21T21:13:34+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3483/01_t02820.930.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 55.0,
+          "y1": 48.6,
+          "y2": 64.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:38+02:00",
+      "frame": 28208,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2820.93,
+      "track_id": 3483,
+      "updated_at": "2026-09-21T21:13:38+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3575/01_t02931.540.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 38.0,
+          "x2": 68.0,
+          "y1": 60.6,
+          "y2": 76.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:42+02:00",
+      "frame": 29314,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2931.54,
+      "track_id": 3575,
+      "updated_at": "2026-09-21T21:13:42+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3609/02_t02953.730.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 19.0,
+          "x2": 48.0,
+          "y1": 41.6,
+          "y2": 60.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:46+02:00",
+      "frame": 29536,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2953.73,
+      "track_id": 3609,
+      "updated_at": "2026-09-21T21:13:46+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3609/03_t02953.830.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 21.0,
+          "x2": 56.0,
+          "y1": 40.6,
+          "y2": 59.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:49+02:00",
+      "frame": 29537,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 2953.83,
+      "track_id": 3609,
+      "updated_at": "2026-09-21T21:13:49+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3715/01_t03061.740.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 28.0,
+          "x2": 62.0,
+          "y1": 47.6,
+          "y2": 69.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:52+02:00",
+      "frame": 30616,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 3061.74,
+      "track_id": 3715,
+      "updated_at": "2026-09-21T21:13:52+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3743/02_t03106.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 35.0,
+          "x2": 83.0,
+          "y1": 70.6,
+          "y2": 93.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:56+02:00",
+      "frame": 31063,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 3106.43,
+      "track_id": 3743,
+      "updated_at": "2026-09-21T21:13:56+02:00"
+    },
+    "m2.1-full-rollski-oederan/track-3973/01_t03354.430.jpg": {
+      "boxes": [
+        {
+          "target_track": null,
+          "x1": 45.0,
+          "x2": 86.0,
+          "y1": 55.6,
+          "y2": 83.6
+        }
+      ],
+      "created_at": "2026-09-21T21:13:59+02:00",
+      "frame": 33543,
+      "note": "",
+      "scene": "m2.1-full-rollski-oederan",
+      "state": "boxes",
+      "timestamp": 3354.43,
+      "track_id": 3973,
+      "updated_at": "2026-09-21T21:13:59+02:00"
+    }
+  },
+  "version": 1
+}

@@ -485,6 +485,10 @@ const gt = {
   pendingError: "",
   rangeStart: null,
   active: [],
+  // M3a-Eignung, wie sie an der aktuellen Stelle bereits vorlag. Kommt fertig
+  // gefiltert vom Server; hier wird nur dargestellt.
+  bib: { available: false, active: {}, history: [] },
+  bibKey: null,     // Signatur der zuletzt gezeichneten BIB-Liste
   spans: {},        // track_id -> [erstes Bild, letztes Bild]
   trackFilter: "alle",
   // Laufende Nummer der Bildabfrage. Eine Antwort, die zu einer aelteren
@@ -508,7 +512,10 @@ async function loadTrackData(path) {
   gt.selected = null;
   gt.frame = -1;
   gt.rangeStart = null;
+  gt.bib = { available: false, active: {}, history: [] };
+  gt.bibKey = null;
   gtEl("track-review").hidden = true;
+  gtEl("bib-review").hidden = true;
 
   const res = await fetch("/api/tracks?path=" + encodeURIComponent(path));
   if (!res.ok) return;
@@ -528,6 +535,7 @@ async function loadTrackData(path) {
   }
 
   gtEl("track-review").hidden = false;
+  gtEl("bib-review").hidden = !data.has_bib;
   renderSourceOptions();
   renderGtChrome();
   renderAllTracks();
@@ -582,10 +590,12 @@ async function refreshActive(force = false) {
   if (seq !== gt.seq) return;
 
   gt.active = data.observations || [];
+  gt.bib = data.bib || { available: false, active: {}, history: [] };
   gtEl("gt-frame").textContent =
     `Bild ${data.frame}` +
     (data.timestamp != null ? ` · Quelle ${fmtTime(data.timestamp)}` : "");
   renderActive();
+  renderBib();
 }
 
 function renderActive() {
@@ -643,7 +653,124 @@ function renderActive() {
 
     pick.addEventListener("click", () => selectTrack(obs.track_id));
     row.appendChild(pick);
+
+    // Zusaetzliche Zeile: die M3a-Eignung. Die bestehende Trackzeile darueber
+    // -- Kennung, Rolle, Boxhoehe, menschliches Urteil -- bleibt unberuehrt.
+    const bib = bibText((gt.bib.active || {})[String(obs.track_id)], false);
+    if (bib) {
+      const line = document.createElement("div");
+      line.className = "gt-bibline is-" + bib.kind;
+      line.textContent = bib.text;
+      row.appendChild(line);
+    }
+
     list.appendChild(row);
+  }
+}
+
+/* BIB-Kandidaten -------------------------------------------------------
+
+   Das Review-Tool rechnet hier nichts. Es zeigt, was M3a bereits ermittelt
+   hat, und zwar nur so weit, wie es an dieser Stelle des Videos schon
+   feststand -- gefiltert wird im Server (``bibresults.at_time``).
+
+   M3a-Eignung ist **keine** BIB-Recognition. Der Score ist die Brauchbarkeit
+   eines Bildausschnitts (Groesse x Qualitaet x Schaerfe), nicht die Sicherheit
+   einer gelesenen Nummer: BIB Localization und Recognition gibt es noch nicht.
+   Deshalb steht an jeder Zahl, was sie ist.
+
+   Liefert der Kern spaeter echte Ergebnisse -- track_id, source_pts, bib,
+   evidence --, fuellt der Server ``recognition``, und erst dann entsteht hier
+   die Zeile "BIB 128 · 95 %". */
+
+const BIB_STAGE = {
+  wartet: "BIB-Kandidat: noch keiner",
+  kandidat: "BIB-Kandidat",
+  verworfen: "kein BIB-Kandidat",
+};
+
+function bibPercent(value) {
+  return `${Math.round(value * 100)} %`;
+}
+
+/** Text zur BIB-Eignung eines Tracks, oder null, wenn es nichts zu sagen gibt.
+
+    ``history`` schaltet zwischen den beiden Darstellungen um: am Track steht
+    der zuletzt erreichte Score, im Feld unter dem Video der ganze bisherige
+    Verlauf. Beides endet beim aktuellen Zeitpunkt. */
+function bibText(view, history) {
+  if (!view) return null;
+
+  // Noch nicht erreichbar: nichts fuellt dieses Feld, solange es keine
+  // BIB Recognition gibt. Der Zweig steht hier, damit spaetere echte
+  // Ergebnisse an genau dieser Stelle erscheinen.
+  if (view.recognition) {
+    const found = view.recognition;
+    return {
+      kind: "recognition",
+      text: `BIB ${found.bib} · ${bibPercent(found.evidence)}`,
+    };
+  }
+
+  if (view.stage === "aus") return null;
+  const bits = [BIB_STAGE[view.stage] || view.stage];
+
+  if (view.stage === "kandidat") {
+    const scores = view.m3a_scores || [];
+    const shown = history
+      ? scores.map(bibPercent).join(" → ")
+      : bibPercent(scores[scores.length - 1]);
+    bits.push(`M3a-Score ${shown}`);
+    bits.push(`Bild ${scores.length}/${view.candidate_total}`);
+  }
+  if (view.size_bin) bits.push(view.size_bin);
+  if (view.reason) bits.push(view.reason);
+
+  return { kind: view.stage, text: bits.join(" · ") };
+}
+
+function renderBib() {
+  const list = gtEl("bib-list");
+  const rows = (gt.bib && gt.bib.history) || [];
+
+  // Die Liste waechst ueber einen Lauf auf einige hundert Zeilen. Sie wird
+  // deshalb nur neu gezeichnet, wenn sich an ihr etwas geaendert hat, und
+  // nicht viermal je Sekunde.
+  const key = rows
+    .map((row) =>
+      `${row.track_id}:${row.stage}:${row.size_bin}:` +
+      `${(row.m3a_scores || []).length}`)
+    .join("|");
+  if (key === gt.bibKey) return;
+  gt.bibKey = key;
+
+  list.textContent = "";
+  if (!rows.length) {
+    const info = document.createElement("li");
+    info.className = "marks-empty";
+    info.textContent = "Bis hier hat M3a noch keinen Track betrachtet.";
+    list.appendChild(info);
+    return;
+  }
+
+  for (const row of rows) {
+    const bib = bibText(row, true);
+    if (!bib) continue;
+
+    const item = document.createElement("li");
+    item.className = "bib-row is-" + bib.kind;
+
+    const name = document.createElement("span");
+    name.className = "gt-id";
+    name.textContent = `Track ${row.track_id}`;
+    item.appendChild(name);
+
+    const text = document.createElement("span");
+    text.className = "bib-text";
+    text.textContent = bib.text;
+    item.appendChild(text);
+
+    list.appendChild(item);
   }
 }
 

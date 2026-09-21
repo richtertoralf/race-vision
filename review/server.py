@@ -27,6 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+import bibresults
 import groundtruth
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
@@ -358,6 +359,7 @@ class Handler(BaseHTTPRequestHandler):
     library: Library
     store: Store
     ground_truth: groundtruth.GroundTruthStore
+    bib: bibresults.BibLibrary
 
     # -- Hilfsfunktionen ---------------------------------------------------
 
@@ -528,6 +530,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = self._track_data(rel)
         payload = data.to_payload() if data else {"has_tracks": False}
+        results = self.bib.results(Path(rel).stem)
+        payload["has_bib"] = bool(results and results.tracks)
         session = self.ground_truth.session(rel)
         if payload.get("has_tracks") and not session.get("source_video"):
             payload["source_hint"] = self.library.guess_source(rel)
@@ -543,6 +547,27 @@ class Handler(BaseHTTPRequestHandler):
             }
         )
 
+    def _bib_view(self, rel: str, timestamp: float | None, active_ids) -> dict:
+        """M3a-Eignung, wie sie zum Quellzeitpunkt bereits vorlag.
+
+        Gefiltert wird im Server, damit die Regel -- nichts Späteres zeigen --
+        an einer Stelle steht und geprüft werden kann. Die Oberfläche stellt
+        nur dar, was sie bekommt.
+
+        Das ist die Eignung für einen späteren Leseversuch, **keine** gelesene
+        Startnummer: BIB Localization und Recognition gibt es noch nicht.
+        """
+        results = self.bib.results(Path(rel).stem)
+        if results is None or not results.tracks:
+            return {"available": False, "active": {}, "history": []}
+        if timestamp is None:
+            return {"available": True, "timestamp": None, "active": {}, "history": []}
+        return {
+            "available": True,
+            "timestamp": timestamp,
+            **results.view(timestamp, active_ids),
+        }
+
     def api_track_frame(self, query: str) -> None:
         params = parse_qs(query)
         rel = (params.get("path") or [""])[0]
@@ -556,12 +581,16 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = self._track_data(rel)
         rows = data.observations_at(frame) if data else []
+        # Fuer die M3a-Anzeige auch in einer Luecke ohne Beobachtung ein
+        # Quellzeitpunkt; das gemeldete "timestamp" bleibt unveraendert.
+        at = rows[0]["timestamp"] if rows else (data.time_of(frame) if data else None)
         self.send_json(
             {
                 "path": rel,
                 "frame": frame,
                 "timestamp": rows[0]["timestamp"] if rows else None,
                 "observations": rows,
+                "bib": self._bib_view(rel, at, [row["track_id"] for row in rows]),
             }
         )
 
@@ -823,17 +852,19 @@ def build_server(
     host: str,
     port: int,
     ground_truth: Path | None = None,
+    m3a: Path | None = None,
 ) -> ThreadingHTTPServer:
     library = Library(root, cache_path=reviews.parent / ".durations.json")
     store = Store(reviews)
     truth = groundtruth.GroundTruthStore(
         ground_truth or reviews.parent / "track_ground_truth.json"
     )
+    bib = bibresults.BibLibrary(m3a)
 
     handler = type(
         "BoundHandler",
         (Handler,),
-        {"library": library, "store": store, "ground_truth": truth},
+        {"library": library, "store": store, "ground_truth": truth, "bib": bib},
     )
     httpd = ThreadingHTTPServer((host, port), handler)
     httpd.daemon_threads = True
@@ -867,6 +898,14 @@ def main() -> None:
         help="Datei fuer die menschliche Ground Truth "
         "(Standard: review/track_ground_truth.json)",
     )
+    parser.add_argument(
+        "--m3a",
+        type=Path,
+        default=HERE.parent / "debug" / "m3a-candidates",
+        help="Verzeichnis mit der M3a-Ausgabe, also <verzeichnis>/<szene>/tracks.jsonl "
+        "(Standard: debug/m3a-candidates). Liegt der M3a-Lauf in einem anderen "
+        "Checkout, wird der Pfad hier angegeben; gesucht wird nirgendwo sonst.",
+    )
     parser.add_argument("--port", type=int, default=8770, help="Standard: 8770")
     args = parser.parse_args()
 
@@ -874,9 +913,11 @@ def main() -> None:
     if not root.is_dir():
         raise SystemExit(f"{root} ist kein Verzeichnis")
 
+    m3a = args.m3a.resolve() if args.m3a else None
     httpd = build_server(
         root, args.reviews.resolve(), args.host, args.port,
         ground_truth=args.ground_truth.resolve(),
+        m3a=m3a,
     )
 
     print("race-vision review")
@@ -892,6 +933,10 @@ def main() -> None:
     print(f"  Videos aus  : {root}")
     print(f"  Bewertungen : {args.reviews.resolve()}")
     print(f"  Ground Truth: {args.ground_truth.resolve()}")
+    if m3a and m3a.is_dir():
+        print(f"  M3a-Eignung : {m3a}")
+    else:
+        print(f"  M3a-Eignung : keine Ausgabe unter {m3a} – Bereich bleibt verborgen")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

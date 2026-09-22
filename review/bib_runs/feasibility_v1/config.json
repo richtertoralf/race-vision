@@ -1,0 +1,26 @@
+{
+  "model_name": "PekingU/rtdetr_v2_r18vd",
+  "seed": 20260921,
+  "epochs": 40,
+  "batch_size": 4,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "freeze_backbone": true,
+  "patience": 8,
+  "sanity": false,
+  "sanity_n": null,
+  "augmentation": "horizontal_flip(p=0.5) + brightness_jitter(0.85-1.15,p=0.5) + contrast_jitter(0.85-1.15,p=0.5)",
+  "image_size": {
+    "height": 640,
+    "width": 640
+  },
+  "num_train_images": 168,
+  "num_val_images": 36,
+  "trainable_param_count": 8883060,
+  "total_param_count": 20073172,
+  "git_commit": "8af291265a02b44ac29e8c270e135dc030c91329",
+  "coco_category_id": 1,
+  "hf_label": 0,
+  "device": "cpu",
+  "torch_version": "2.8.0+cpu"
+}

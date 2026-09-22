@@ -1,0 +1,31 @@
+{
+  "checkpoint": "review/bib_runs/feasibility_v1/best",
+  "coco_json": "review/bib_coco/test.json",
+  "score_threshold": 0.1,
+  "iou_threshold": 0.5,
+  "n_images": 36,
+  "n_positive_images": 32,
+  "n_negative_images": 4,
+  "total_gt_boxes": 36,
+  "total_tp": 29,
+  "total_fp": 8,
+  "total_fn": 7,
+  "recall_at_iou0.5": 0.8055555555555556,
+  "precision_at_iou0.5": 0.7837837837837838,
+  "ap50_simple": 0.792242300324197,
+  "false_positives_on_no_bib_visible_images": 1,
+  "images_with_at_least_one_correct_hit": 28,
+  "images_with_at_least_one_correct_hit_over_positive_images": 0.875,
+  "size_breakdown": {
+    "median_gt_area_px2": 623.9999999999999,
+    "small_below_median": {
+      "n": 18,
+      "recall": 0.7777777777777778
+    },
+    "large_at_or_above_median": {
+      "n": 18,
+      "recall": 0.8333333333333334
+    },
+    "note": "Median-Split innerhalb dieses Splits, kein absoluter COCO-Groessenmassstab -- bei so wenigen Boxen nur als grobe Tendenz zu lesen."
+  }
+}

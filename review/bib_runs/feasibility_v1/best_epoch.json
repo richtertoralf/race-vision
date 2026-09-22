@@ -1,0 +1,5 @@
+{
+  "epoch": 33,
+  "val_loss": 6.00054211086697,
+  "val_recall_at_iou0.5": 0.0
+}

@@ -1,0 +1,1214 @@
+{
+  "dataset_version": "bib-dataset-v1",
+  "num_images": 240,
+  "archive_name": "bib-dataset-v1.tar.zst",
+  "archive_sha256": "7a3986473dd4dc7625ee5cff570bbed8d88f9d2232918d9f3d3e4d627f0f2d5a",
+  "archive_size_bytes": 3800176,
+  "split_counts": {
+    "train": 168,
+    "val": 36,
+    "test": 36
+  },
+  "images": [
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0006/01_t00063.431.jpg",
+      "sha256": "eff50f67888cac49bbb869a2f7f8af9f3ca63148570de32758e6bc8eeaa433e9",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0006/02_t00064.764.jpg",
+      "sha256": "80fd5244ef223cb3ddf80d8609752307b1fe61d07a9c3dfda7679136a7eee853",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0016/01_t00098.094.jpg",
+      "sha256": "eae213ea8f0d1780e6fc057154fda78d398d008e7ccd091d4655065bbdb026bd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0016/04_t00100.710.jpg",
+      "sha256": "8340cb84a22dbf0f8a5fffa02ddd954c5dc518959fbc4abc7ac512f0ce666a68",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0019/01_t00106.309.jpg",
+      "sha256": "73bf4296512bb0d616f5b1f37b9b0bb9684beec0c3109b8e24b59e401e578abc",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0019/02_t00107.642.jpg",
+      "sha256": "ad857d9ba6568f1a64d7dfa84d13528c8e69265831a13e95d3752974484d5dc9",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0038/01_t00111.740.jpg",
+      "sha256": "87f9b6119e4eba693eca5409368656fc0f0815bf0884d6252af5870cde9cc899",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0038/02_t00112.173.jpg",
+      "sha256": "f0157c5638a878f9366ad8a6b71eaedf6ac7d7ac782e29e7845598b3a60a03d5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0042/01_t00123.195.jpg",
+      "sha256": "42bac3620931e113d1c6d10b8f2f0c48b3f04340ccc636f4c1e987d10e6d0419",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0042/03_t00124.195.jpg",
+      "sha256": "cf58b40103349172118fb263128ab6ff4abf359f24d9c69a10eadbfb54a20e49",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0043/01_t00124.528.jpg",
+      "sha256": "ee057bd9189ca040a8da0e52e1e638e0fbddd860e5d4dded280cc1ba9c35f946",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0043/02_t00125.994.jpg",
+      "sha256": "bb58e8064bc2f1069f55c0a495fe45db90241d50338b11f1538a06d96ccab2ff",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0047/01_t00134.554.jpg",
+      "sha256": "eaca3488282a2bc27d3fba6c0379babadd2de5f8ce983013199008e2ad689120",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0047/02_t00135.588.jpg",
+      "sha256": "3bda769339f2c42133a8a96167b392599d9876eaf6016bd474fe57b7fde7c3a5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0052/01_t00136.371.jpg",
+      "sha256": "cda6e2c2064d91da608f6e2799b96745c7e052aee141f8cd1fe2982a1d689c7c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0052/02_t00137.304.jpg",
+      "sha256": "1408003422ce34176f5dd07e053512051d2940a4f4f72a6287b23740c9936dd7",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0058/01_t00142.836.jpg",
+      "sha256": "42706abfd36dfad45cbbc6e6c5d15aff4b8ed756626963e95748b84fb90e5778",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0058/02_t00143.835.jpg",
+      "sha256": "00d62932b2897ee7e9cbcbce9fbff870b06e09de4ee4eda23911e58d160d3069",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0070/01_t00146.235.jpg",
+      "sha256": "46d9551d8b01becb8a9ffb2d7b7da5dc84f90f5684fde93c5c503ae69abc2406",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0070/02_t00147.035.jpg",
+      "sha256": "49b0679ca0290334711bf8459cbc779f82658d2bf6e2129c923dc1273bafe003",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0071/01_t00153.433.jpg",
+      "sha256": "f29acde8b4850b01f936687e944e1267fd5241b3f455683e29c00a20b8614c42",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0071/02_t00154.699.jpg",
+      "sha256": "2484db7e2016d74e4ac34a35e46c16908f3cf572b6dd67597a25bb8af9bd14dd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0078/01_t00177.095.jpg",
+      "sha256": "b81b8850bb32e2226b5382b8e9d76d22bdb224710a11dd6e14460a059df96b94",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0078/03_t00178.761.jpg",
+      "sha256": "86da8cba6bb722bc5cb1e38f8aca53f5a7043fbb0f1b6868acefc30a1bfbfcb0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0079/01_t00173.430.jpg",
+      "sha256": "e72d1244108340280eb78ecc20479f0fb3c6a37edbf6c0df1bc0092374fef64c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0079/03_t00175.362.jpg",
+      "sha256": "bceb015b00ed2bd830f1d0ccf8f5489b3607ead5770aab38b356b478e19bc43c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0088/02_t00181.561.jpg",
+      "sha256": "57609b9b20427d0414dd4addb01a51358ec8ba74128f752adcd20ba85308015c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0088/03_t00181.961.jpg",
+      "sha256": "2f49c45814640474b7cb989092149fb6c7aef7a5bd2a28871699249067882aa5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0090/01_t00182.094.jpg",
+      "sha256": "6cd2bedb29278be0e707e26f8f00bea1a343211d61438c128045b4bdeffd89d1",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0090/02_t00183.332.jpg",
+      "sha256": "5a64582e741c2be75766be9121d6c0efc34124f86fcc411a5a61f82695bc5757",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0106/01_t00231.074.jpg",
+      "sha256": "cd7cbf504457e80387e91b1f09e0ebb4d213a1eba5990f420436520fc87b69d0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0106/02_t00232.940.jpg",
+      "sha256": "aa2db811913398c51b18d180fb4961c50afee4f6c0812e68cc9590981a04c448",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0107/01_t00253.768.jpg",
+      "sha256": "6cee84182316cc413936c7a39f475f0ebce48b403f8abadc67e15564e073a9d1",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0107/02_t00255.477.jpg",
+      "sha256": "014e02275bd73b96005b07c9230b7e018d27885f9a18435f421d22925fafdd99",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0113/01_t00285.167.jpg",
+      "sha256": "0af25a6b4ce894137b14523f15c8fbe08e2f0729cec5ec3ebfe74bd6447cddcf",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-A-crosslauf-sport/track-0113/02_t00286.167.jpg",
+      "sha256": "f7fc87a0f390065fd3e744e94f8b0c0313018d9ba26fed3303bc4e4ce1ab8f36",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0011/t00123.443.jpg",
+      "sha256": "ca7f1cf1d7db6b9b71f4071a8273c61b2d0da3f298ae55868f13af2478079895",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0011/t00124.042.jpg",
+      "sha256": "f8bb2f0d94c0d7a9a2e248ee7512225ef406f3f6efdd8655f382e53ca8ed52c1",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0046/t00150.535.jpg",
+      "sha256": "47bd6a248412885ff467d33e274ca0f3d8cef46e2c299f1ea9fcc3c877fe1fc3",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0046/t00151.135.jpg",
+      "sha256": "268931cad5d5ee1ba22255d63eb3af31d9663c3a38d673779ba2e0871e89bf4c",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0047/t00157.933.jpg",
+      "sha256": "02ba4db0b023bcf03e762721067c6592fe3cbfda279ca17d2a8a5574930fc08e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0047/t00158.833.jpg",
+      "sha256": "7887416fcfa1279594f6222e780c2c257002f50a63ce8f465d694125e0cba8b0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0072/t00157.334.jpg",
+      "sha256": "8a6c47e77fb9d6234aef4b969981b1af67ceb96d5844ca9c6c72b52d68b284c3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0072/t00159.633.jpg",
+      "sha256": "4671e706ff8bde6b1eb7b98cac99a36906bb7e392286d171d260b984e296b8d1",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0087/t00178.528.jpg",
+      "sha256": "3383af4c6db2259a33049a76232b80628904910f15545af3e4bf1d994eb0fc35",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0087/t00179.228.jpg",
+      "sha256": "d54e8f0bb26676e4f4dd4b23e139d5438e540126597ad532a826d35b889e3cde",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0098/t00162.432.jpg",
+      "sha256": "d004a0ac0cd91f966691458e65eee4c32e6f450cc06595c54eb592fba73bc76d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0098/t00163.232.jpg",
+      "sha256": "b44a54813e09fde720b19f5bfd20a7653ab089697fb5e6214718c6c28778d229",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0121/t00186.026.jpg",
+      "sha256": "2ed77ef44f8675f99d82bea80bdfd4200cc22339d8e950ba1ca1c011d593dcc3",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0121/t00186.726.jpg",
+      "sha256": "7bf5cf32e55a9127d3f0bfe646d9f3c6d8a2493ab3b6adcaec2faba61590f738",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0130/t00185.326.jpg",
+      "sha256": "96ce39a7f9b80b397fe3642a34e1d032279dfd5251edfd8f4602382989ebb329",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0130/t00186.626.jpg",
+      "sha256": "2d2f912a963983d94fc438f48284af5e326d9560a34bcd1c8ff11f16741b3131",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.325.jpg",
+      "sha256": "6fba47584b8a29df030b8455503d48cb7e42e9dbdc21b5d9d055e994bb6efcac",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0142/t00191.425.jpg",
+      "sha256": "07f8952acf6ab06d6248192974569eadb9c91e0dbeab626ea314332e1c363937",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0145/t00192.724.jpg",
+      "sha256": "e0aacc98718c34115145ad8ab8ca4b8717392947f6579eeea847c1557b301397",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0145/t00193.124.jpg",
+      "sha256": "b0bde51b0aa19415ef83eadcfe8f1115e8f72a8abffd0a23b1541fb4eea0bb24",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0146/t00189.825.jpg",
+      "sha256": "c492abd3442c47900e739693522299259400ad42da8c393117d391e7c6fdd850",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0146/t00192.124.jpg",
+      "sha256": "3953135e9ef9bdd6438b7d3448dffad17b7a50695717fd0de8296179f75a9ec3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0206/t00268.838.jpg",
+      "sha256": "0d946674825b7c7a1a961a32e4912962f900b3ccf37d13c1998d2eac5832c3b3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0206/t00270.337.jpg",
+      "sha256": "2adda06623c1cf24e4a6860f7888110680322dc55a1502f373df8f4ffeab561b",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.130.jpg",
+      "sha256": "4ce76d517b426b75f2882f78e1918bf829bfd1c4053ed30dbfb1972b0630b961",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0223/t00298.630.jpg",
+      "sha256": "36ac907d5769510559b97c1fb06be956eac20f3349f1f26ac19e2af539115828",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0263/t00317.425.jpg",
+      "sha256": "6291ad2c4134a459c87feb605a36a51efaf6b84a82a64df5047be96792b37341",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0263/t00318.125.jpg",
+      "sha256": "482a849fba7e54f77075e8e5c08cb619fadde8645e12087571ead51640ac8229",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0282/t00321.324.jpg",
+      "sha256": "bd90a4c48c80ee163734278551e274f1930be5bc473646d9519366220599c6e4",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0282/t00322.224.jpg",
+      "sha256": "261a7e8b56b2563d232bee562e76473e92d3fbba1ad28df34fb8e2407b7e32e7",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0283/t00321.824.jpg",
+      "sha256": "dd78f374edee28fd0ff36aac22df22ce2a796473accccea92538ed5122b51966",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-B-rollski-sport/localization_crops/track-0283/t00322.824.jpg",
+      "sha256": "a2dc90fac00c3d20c913b0ee9135302f9f72087afd0e38d419263475573763be",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0058/01_t01300.030.jpg",
+      "sha256": "564b115be7da3d3d2fb50d38a85b636fa11c87680063be8eea35291dc34a0984",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0058/03_t01300.830.jpg",
+      "sha256": "714f0a6c48351cce6917acd72e00924c402290edfcdbc2db1a4ef9729269ab56",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0119/01_t01299.230.jpg",
+      "sha256": "89baff97b39b62d6dfe50808f5eb5bec58c21a1e8d08193f011869b4fed0cba3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0119/02_t01300.430.jpg",
+      "sha256": "0c11b9c4c186301b3da633908ddbe60478267937e0baa7edcc239106ecee00c5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0125/03_t01299.030.jpg",
+      "sha256": "844f407308c62e8ad554705c3e5f1312f3f383cda9b202c47f7645bbc242e2c7",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0125/04_t01299.230.jpg",
+      "sha256": "3fe84a5296c4daf4c5f48fe0a53f0d4566d7f67e15378450e327685b65c57a61",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0130/01_t01296.740.jpg",
+      "sha256": "3c5cec255947d935929f65bdd10b7d5844a2113b943b70f62dac07d93e1eebbd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0130/02_t01297.640.jpg",
+      "sha256": "66a5a01a9cec1896e564eac26480c3806500592e61c17b1f701133d25685b219",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0131/01_t01296.640.jpg",
+      "sha256": "e4830e8ccc147c8298ec21636f39ae85fb45a3fcd9e7b3af6842d111f11569f5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0131/02_t01297.640.jpg",
+      "sha256": "cead82bdd17294e7c9ea642340c686db51d9f0dd96186801d56fb154ba6f924c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0133/01_t01296.140.jpg",
+      "sha256": "d1c089f8563f07467f385e91aa91bd5e23c5fb7deac8921f75aa6fd2ff60434e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0133/04_t01297.940.jpg",
+      "sha256": "f81c893269f755308850cddfaac1c94e0d3c5e1e1eaef2e64281cf09bfc27107",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0134/01_t01296.540.jpg",
+      "sha256": "d84635036062660baac3073ae4dff578dbbc7366ab94e25cc1b1801359a0914c",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0136/01_t01295.540.jpg",
+      "sha256": "7375239791cf1eb13099af58c19df50e4d2e2d8fd3c0bb9e9ff0b3817cc6bed6",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0143/01_t01298.340.jpg",
+      "sha256": "d253b741872aaa722ad8a90255f717af91439f222b4e4ff5ee4a9ef75596d5d2",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0143/02_t01298.640.jpg",
+      "sha256": "9dd062d37960d8d652105e738767a0794399a386860fc5ab87f1c3ddfb4c8516",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0147/01_t01297.340.jpg",
+      "sha256": "deb8b3f37bc4e08cb831163d6fb198baef08fc0370c4e79f4b37b8c371febb8d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0147/02_t01297.940.jpg",
+      "sha256": "97ae193d2406f1c13010fff13f323c596602f61f1005478ff0387656dddb773a",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0148/01_t01300.430.jpg",
+      "sha256": "124d328b9160b972e36a89eac057376c569897468629375355aa8a552b5e79d5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0148/02_t01301.730.jpg",
+      "sha256": "8a18d55562086aa58e454ede12b3a2211ce8f7297eb8610371c6d05449aead67",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0150/01_t01303.730.jpg",
+      "sha256": "a937336b1bde6e809c0e7e22533a4db817812defbe4aed34029cf396a88f50b6",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0150/02_t01305.330.jpg",
+      "sha256": "860c74d27f3169257502edb38732ac697d55f21574d500b4c4ecc0fcdfdb238c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0151/01_t01299.430.jpg",
+      "sha256": "5f7306d8abde67dea015d8d86edc3b1eb826d51566b01bc407107d2a3a02b9db",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0151/02_t01300.630.jpg",
+      "sha256": "731f20107c847c8e278f51f728f708c4a2a220df35b2b2e33c6e673e2f1d412f",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0155/01_t01299.730.jpg",
+      "sha256": "aeb13c15daea8244f4ddc985e6bc27ff953fdb84ea98991b09292e9c7aa797be",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0155/02_t01299.830.jpg",
+      "sha256": "75c0be62385386dfc52dcee5a35b0547d47ed4725260a27ccbd1c53120e35ec7",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0176/01_t01302.030.jpg",
+      "sha256": "be36aae437928e4cfee203753582468a32ebe6cf1a13c728f4a5923d15424ecd",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0176/02_t01303.730.jpg",
+      "sha256": "7ea70cf921b5b5eb82014b8a0744c33d9661dd136319c7abd1ed391678156ac1",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0178/01_t01302.730.jpg",
+      "sha256": "0a9c9696747d0c95daa117ea4e719909aba8144fa6b6eb87784ef7ed8efddace",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-C-rollski-publikum/track-0178/03_t01303.230.jpg",
+      "sha256": "fcc004890b71dddc75a4a31e7de5a48399d34c3fe5cf9ca7a8b62d75a5fa6945",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0001/01_t00901.142.jpg",
+      "sha256": "c8bff99db59d4ce17abc2eab78f07937daabdae8af3ea9e9f3d74e2cc7c6cf2c",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0001/02_t00901.941.jpg",
+      "sha256": "7de50467367d343da4398e8ed9ddd147bcb6bf33cc07f6542006508db9fbf267",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0007/01_t00919.797.jpg",
+      "sha256": "a769e0c4e3388213315d07f6ab9efae92ec9a632035facabc0cfcd619b7fa15d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0007/03_t00920.813.jpg",
+      "sha256": "e2261b3912da9db8467dc03bda532d8c9404556d2fd820d497eccd1a5015f7a7",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0019/01_t00920.813.jpg",
+      "sha256": "6da9ec363664732ece30d48e9718806042beed0dd28094553bcdacce8b4750d4",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0019/02_t00921.922.jpg",
+      "sha256": "e5c5aeefcaedb7955650e76d0417979a338f073168951cf91464eadd2437a9bd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0024/01_t00925.454.jpg",
+      "sha256": "d9d4b227eb10f4dc0ea39150db1149d91db893b571b590152d10b50f6b1d1f10",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0024/02_t00926.920.jpg",
+      "sha256": "ae916c8fcacae3f036b27403360a7184e4e0eee59b74fa6eb76ba651b754fe9d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0033/01_t00935.118.jpg",
+      "sha256": "2b86bcdb42108657fc535ddcda174cd058d015596a843bf6be466eac5e0f1478",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0033/02_t00935.718.jpg",
+      "sha256": "e39cf9880263204f1dac3048a1b669d85b7092929ed4b9199f33d8369ec9328c",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0045/01_t00938.912.jpg",
+      "sha256": "d58787f367c0a17206981e002af12f880b5c96757d3e03778586f67871e91e18",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0047/01_t00937.687.jpg",
+      "sha256": "8438bcb9c90bbf244a104dad4e6ba89a64ed49c2f7278461c1baf4a5fc9d226a",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0050/01_t00947.876.jpg",
+      "sha256": "08aa9f8f0ae772680707b8f02d5f12e71570e4809ee8c6254e7333685f4469ea",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0050/02_t00949.176.jpg",
+      "sha256": "52435e2b91caa44c902e67dacfc6efb846b79da306161dbfce7f59443bbc57ed",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0072/01_t00960.390.jpg",
+      "sha256": "9d22d966ef97787e53884d0f8dca3dd4a4cacfb28813eb84064e7d4143303f65",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0072/02_t00961.923.jpg",
+      "sha256": "f110c74678872d70b75aadbc99b3384d5a9eb4ed006c813f8d3489175995dfe5",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0079/01_t00967.588.jpg",
+      "sha256": "5dd9f506bdd90cacb11808a4d3b9d15606ef7185cd0fb2b38b1889c042ef9562",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0079/02_t00968.588.jpg",
+      "sha256": "6e2cb856f4e5487838685b50c42a5496d8e455632166a27608c51ce409ef3bda",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0087/01_t00977.428.jpg",
+      "sha256": "8400de5f9d7c50acecb28af9c43477738d5344ba758865a0dac47fc4efac3bf1",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0087/02_t00978.528.jpg",
+      "sha256": "a3804b419be2823742988de59cc58f1dc9f137f64b0ab9d38547a38a3cc954a3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0112/01_t01000.450.jpg",
+      "sha256": "7030791c2aa87d8812b858327efccaf0f1bae6cc52a995390b9b5f3993be4c71",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0112/02_t01001.050.jpg",
+      "sha256": "1e4af60f70cda16a8b44783c63af545f0d0cb1eacc2a345b3a9f143b875c41a7",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0116/01_t01013.410.jpg",
+      "sha256": "2b6c8040d06a80896f248a54399b0d3186f12930f4d1bdc59f855bb553934661",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0116/03_t01014.510.jpg",
+      "sha256": "c0236358a7e928c6032508446389bb8565ee8d94312ffda5d4514cdc47f4dd17",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0122/01_t01037.700.jpg",
+      "sha256": "87313a6ea2135fdac1b11ee230493abd650edd56cd10b0c674b11481c9429d31",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0122/02_t01038.700.jpg",
+      "sha256": "42a8aabc007ebd766c33df2d4aec81280a7ee60065d11b9eca69cc3b898a0002",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0124/01_t01042.370.jpg",
+      "sha256": "d6145e8e4c7eb501dd5091846ee11840d939d5b224f686e5e13b30a982238001",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0124/02_t01043.300.jpg",
+      "sha256": "3e8aa8f14d4a82d2e933f0af23a29c50cdcec92b0cc248f96944d8d782c35e7f",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0128/01_t01055.110.jpg",
+      "sha256": "050c2cef4b5f1505a51886c17761f3627932d3bc62ca4bf993908810ba58e5fc",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0128/02_t01055.810.jpg",
+      "sha256": "6b0bdab522352b364c392c1eded5d72a7ee53335fb285aec39ed1f2f1ec521c7",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0130/01_t01064.910.jpg",
+      "sha256": "f99fb08dd07b46f309ab00d12a0cd92c68561d08284bbdb3a727dcb7a8357c11",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0130/02_t01066.610.jpg",
+      "sha256": "eeb702e9a20571f70083cf64bd753fc3aa5bc014b5e31dce9f973719d3a7ae52",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0134/01_t01086.180.jpg",
+      "sha256": "91f7a20d1e0095fe7ecf38b90dec960cd7412538bfad202caa38607c9aaf5b56",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0134/02_t01088.080.jpg",
+      "sha256": "1c387e524e5a4c2cd4d1f70cc9f41fce29bee12eb30e966b8c2c71360ba1c95e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0146/01_t01101.250.jpg",
+      "sha256": "905d457f7ce00fede45290d94be554ffb53c32e656ed20f8af77f6add1554359",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0146/02_t01102.160.jpg",
+      "sha256": "c48ae51362181c410a3fc741077a0821a7a14ffb6b135668ae7d5897b1340e41",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0153/01_t01124.560.jpg",
+      "sha256": "7e452958fea2307c3cacf03a99092fd4ba3714f61c8184a36014d76d646b1026",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-D-crosslauf-dicht/track-0153/02_t01126.760.jpg",
+      "sha256": "e0bc9b0520f699b6fac02cd824f3f39aa5ba106688bc2e823091efc3b20bc242",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-E-sayda-zieleinlauf/track-0119/01_t04996.570.jpg",
+      "sha256": "54325d3d04321b1b01ca3a07bc43eaae554d4d5ff275f9a454fb04ec7462d168",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-E-sayda-zieleinlauf/track-0119/02_t04999.070.jpg",
+      "sha256": "95f501f0eda4963f080006075fff396d4788ba5a84939c579647aca73fa5a08b",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-E-sayda-zieleinlauf/track-0132/01_t04998.670.jpg",
+      "sha256": "2327fc2193b3c4df2a1e16ca1edbaa4727913a030290f4b26c24a698a4625a86",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-E-sayda-zieleinlauf/track-0132/02_t04999.570.jpg",
+      "sha256": "8dfbfb1071288c18718d9690c1f1007b04df24e4dd49969694d6f22480df8e8d",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0154/01_t01344.430.jpg",
+      "sha256": "3ffd7afc57fefbb967f8bef2cd0e9789bc59bf93c570623f74229f4247840c80",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0154/02_t01346.330.jpg",
+      "sha256": "aa47ecec2938047d7c238dd649a96ba3dbfa7d69324db366cf087ceebbea4fdf",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0170/01_t01353.630.jpg",
+      "sha256": "260b968a149b686f05bbcdc67b01f63d7cb06202ba964cfef13704268ccbfe40",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0170/02_t01355.330.jpg",
+      "sha256": "c3922571b5b34c5b2ffd25549ba3ff8776cad7394b769aa825e6fb0625f8208c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0185/01_t01355.630.jpg",
+      "sha256": "e49c1c1ebd59bd4a25fbad4c771daad9c4db05f9e9093f5d2d0cb6cc5a7f19e0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0185/02_t01358.130.jpg",
+      "sha256": "7cfbcca0d598ac9aac3641d5e07a9deb0a33941d2c093969a2f580ca1f7f5946",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0204/01_t01375.030.jpg",
+      "sha256": "16e255fce0340c3d6c2fba26c9465f3660c33cd3fab5f4329c446346effbf11c",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0204/02_t01377.330.jpg",
+      "sha256": "48d8b82f691252a51991d4582b05ada005b85b731017e0dc573de46c43c5b560",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0212/01_t01382.030.jpg",
+      "sha256": "3a0cde5ab71eefa75b4c2e9b770d8336338ce87aec62b0108a12670ddbd495ab",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0212/02_t01384.230.jpg",
+      "sha256": "8a34bd16b76aa56d96187528a6980f9e7f7ae3dc647d5067245e0ccd7b0ecff6",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0223/01_t01405.530.jpg",
+      "sha256": "526d04576491ec3bb9fd756aba11a5b40a7c43fa87848a57775154d3e0b15d44",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0223/02_t01407.230.jpg",
+      "sha256": "028d19ddbf7b3b04ba91cd732da9b97185d1171673391985d40e0230d3816588",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0231/01_t01396.330.jpg",
+      "sha256": "b37a648d9733b58ff037347076b083c97b6a2c741c205632d348be0a2f507874",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0231/02_t01397.630.jpg",
+      "sha256": "a2dcbea1e7570d14d47246a9dd6bfee247edb9d9e0c0daee1014fd6cdae358b4",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0257/01_t01426.130.jpg",
+      "sha256": "a9d048982e690c23b9379eb0549b5a183128bf3097518f932e5f0c340b4b1460",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0257/02_t01427.830.jpg",
+      "sha256": "c09f3bf34e82f3822e01e8ff744e1beb738744475bf6eb6b7db4308128b21943",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0262/01_t01416.830.jpg",
+      "sha256": "1c3116abc65ab7024701bbcc83fe87d348e528d003cc17e695ba96aa13578431",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0262/02_t01419.030.jpg",
+      "sha256": "a67fd88647722ec747fb68660dab9eb846e05831b0bc9b08e9cda23e3d95b1d0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0277/01_t01428.230.jpg",
+      "sha256": "cb8d9bc0bbe6e7b5675616f90fc3da1416cc9ff55349a0affe201228d50b1bfa",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0277/03_t01431.930.jpg",
+      "sha256": "c8959478822c458929de57d4b2380361ad4d13b85fec86b52f523dd4878fc360",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0289/01_t01438.230.jpg",
+      "sha256": "3cd94b0eaebbdb0e690eb963cd3dfd53ca31546d2514d12010ce6338c099fc80",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0289/02_t01438.930.jpg",
+      "sha256": "5c7862b27bc821c16dbf5d73f4e90debdaf5b0c191258d1e86dfd5f0a2afcedb",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0295/01_t01432.030.jpg",
+      "sha256": "2e59cfb8a466b4d2572c5484f88d4d5b201037eb43573640f0ec92717e69e6ee",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-F-sayda-dicht/track-0295/02_t01434.330.jpg",
+      "sha256": "598b5dda14b7fcfd76c315e5531977355e61c2f65efa0422cd2cd2d0219ce980",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0072/01_t00145.702.jpg",
+      "sha256": "d5e73045437a4333a9ffe2610a01db08a852fe317f19b7d67b35cdb3b294cd1b",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0101/01_t00186.357.jpg",
+      "sha256": "97822cb3810d3f86f68cfdbc80971f30fa045e2ba249e3966b63b4e27b21169a",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0101/02_t00186.556.jpg",
+      "sha256": "2fc4a2914a688e84fb8c47aac4c9be681f0a3064536defa1b3ca48cc4814d33a",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0119/01_t00285.767.jpg",
+      "sha256": "52dbf0a7ff839c54f7f51fb5a421dc65891a8f2663c1d6ce919a2bdaf728a884",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0123/01_t00294.065.jpg",
+      "sha256": "483509e6948dd2ee1a180224c25ea17d0b52d23e65cfa34902be4ebaa51703dd",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0135/01_t00320.458.jpg",
+      "sha256": "1626813f121986c97bb8104e963ac003a85be9c6d93936520faa1eadfa327a52",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0167/01_t00423.382.jpg",
+      "sha256": "4e41d4549b284dff10f27b6ed0775b72b651b5f843b0ea26fea1db5d4021ba80",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0174/01_t00452.775.jpg",
+      "sha256": "b150d099cfb2862f6b3549c39af9a90f5e1418c7e01f9d806766f50a56c1773a",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0190/01_t00490.318.jpg",
+      "sha256": "7913234624ac6952ebc8eb318c002acc57bf845e41b5354760750273de9ab7dd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0235/01_t00535.832.jpg",
+      "sha256": "7373575a49e8ae76c58c28e440df05627b00879ef3c3f97ba7028272d4890d40",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0263/01_t00550.661.jpg",
+      "sha256": "7403b348cd7ef71cb9d793118851efc9d4ffceed038d8a439de04bce2b2e02c9",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0279/01_t00562.641.jpg",
+      "sha256": "1e9ada8bcd53e3cd1cc281ce8d8c6253f31444a70af30a3251544de559246112",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0333/01_t00644.818.jpg",
+      "sha256": "c8bd1453a7df46b0bbf313bd7ec729a6bc4910febc3364705bf1e7cf1aefcc6d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0377/01_t00734.743.jpg",
+      "sha256": "d2b891365fc66c3597ac3bc610b3ba9ad7ed9453ec3c75a7ba9cef7ffd564964",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0390/01_t00753.139.jpg",
+      "sha256": "7053ea2f115c0b747feaab8aa330147ead0e357598b420eb45bd31c73d2fb9c6",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0464/01_t00865.274.jpg",
+      "sha256": "d1abe093910dbfd136e92c94beee7a394b82cb1d4c87a7348ffb616960c31a56",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0677/01_t01149.350.jpg",
+      "sha256": "666b4cb02b271044bf4e29cee06bd486af53ee6597d4a8845bb4325b95792ef0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0684/01_t01160.850.jpg",
+      "sha256": "23bdfc86c62a3d51f46c3fe6b1171fef9aac2fad3c92526260aef5797106654e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0753/01_t01418.560.jpg",
+      "sha256": "e0790f24f64902f445c592f325cfa74d9d7ba39b40282eefa0a4adceccd30f29",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0776/01_t01484.200.jpg",
+      "sha256": "3d5305ed7d2724c3706f3688ec95b5458c44efe134ba39a3f0b2f521e313e84e",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0789/01_t01562.230.jpg",
+      "sha256": "6d917062196739dcadeefd430699e11bae7689109ae7ed2dd9f04d48ffb8101b",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0804/01_t01612.220.jpg",
+      "sha256": "ddfc3de639819fda86b21a360f12d6bc2091aada393e462d09802c6e66e3263c",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0814/01_t01636.550.jpg",
+      "sha256": "87ad9c8babf24c655c600a35a4744942bab2c009dbd4e896b2da19b4861a502c",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0828/01_t01749.960.jpg",
+      "sha256": "b41ca4a3d61af3121ecd8f0d7425762186f2ad2465e6271af2174b56467ca42e",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0889/01_t01945.960.jpg",
+      "sha256": "66031746b941cf21242174997cc8ae6bc7a5ccf9061f0a46bdf6846bec62c475",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0890/01_t01980.560.jpg",
+      "sha256": "975ac904cedb4d1a6d89ff0cd1dab184e127a2e464f6638863bb9df142ea2266",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0908/01_t02042.790.jpg",
+      "sha256": "f80dffb678d2c5ac418efc846aa706fc9d7c51360e35f801286283f87f64beee",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0911/01_t02044.190.jpg",
+      "sha256": "3211c38ef15ee7f21b26ec4f44885bc64cd7e3160ba433927987331abdfb11bb",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0946/01_t02183.380.jpg",
+      "sha256": "45ce13accb897705812d521dc3d95f9216d1dba4789490ff5301cc247930a945",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-0967/01_t02276.590.jpg",
+      "sha256": "ebec02fc5549079a61403bce57b56f466277e67bd5865274bbb980e4faf85cf7",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-1020/01_t02451.430.jpg",
+      "sha256": "26b435f86761a290b57eab9abb2b99578e07c84c8651842767f5de8ed6c16522",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-crosslauf-braunsdorf/track-1179/01_t03125.030.jpg",
+      "sha256": "948a6caa45848d2546005da15bbb25cdafee0ce3b252eeffaff86c51a2c664e0",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-0159/02_t00056.328.jpg",
+      "sha256": "c42576e6b51f9e835a97c5d6b8dbe4f4f72eba19ce36c72edddf3f13cfacf593",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-0657/01_t00151.235.jpg",
+      "sha256": "b0c4ee007e67bf29bb91c56d76617ce623b12dd0a14bbf239ab3c1bb8a84e541",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-0701/02_t00179.828.jpg",
+      "sha256": "672c12dcdf09856f12ca2b63013d2ca267f301090c565bc9cf41b45437c71580",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-0744/01_t00185.826.jpg",
+      "sha256": "fa5118aa35ec71d37ff9c04c2812703ca780bc504c5ce89fa7fe2e8ebf0cb41d",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1077/01_t00545.932.jpg",
+      "sha256": "951f7d9b4698bb3d9109a9e3b1702cd2676b2a5a49f7a78e8eb0a70eaba456fd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1077/04_t00548.731.jpg",
+      "sha256": "d5170b1cba76a21c961feda54171115ddcd313a9e2bf1eab3f08da6787aac762",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1119/01_t00557.529.jpg",
+      "sha256": "9352ed93da3a6c803711ddad7132b04ef86d3c7986c95727cc9d53e62d112ff3",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1119/02_t00558.429.jpg",
+      "sha256": "fca0bba10895d7b399b65c0e99b17e93676e440f5819d7fd400ae72779ed555e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1233/01_t00640.707.jpg",
+      "sha256": "af5073152c880f103dab26899b5926235815a0ce0a99db5e1c257cdb7e131bda",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1233/02_t00640.907.jpg",
+      "sha256": "9f5265f6d66fcba26a2dcc43997d3e891aad3c9634be585f55b0249dd2b69554",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1289/01_t00702.325.jpg",
+      "sha256": "94a3a08482adf9b24fb36c7df8b22a068823157069eff56f75888a4ba8af1481",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1289/02_t00702.424.jpg",
+      "sha256": "3e3c03ec5f4d7733875ec3aaa3fa3de058cc7632006d0fc19a4f4a3a744e72fd",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1306/02_t00710.422.jpg",
+      "sha256": "daef3655a13fe4523fefb1466964935008a9dd3f5f31dff4ca5e4574804007d3",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1496/01_t00891.608.jpg",
+      "sha256": "ede7e52df3da1602867677d1a4005aa9abd7cb0cb505239ee760d4362ee61c7e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1496/02_t00892.008.jpg",
+      "sha256": "030e7aa90ea94412d2550368ad92718f2bda7ec92f1852bea7d4d779aba2fb6b",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1616/01_t00962.123.jpg",
+      "sha256": "1ff0695699dd6ceb32f9695128df3ab977853894d5f6cc6ca51370c4e92db73a",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-1962/02_t01296.840.jpg",
+      "sha256": "ba4f2b1863ebd17db7c738f996acb9f56821248fd193f6cdfab9d01999de2729",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2158/01_t01422.640.jpg",
+      "sha256": "19a4468f05627f4b828556d27543b08d21288f570461b2d642e7582ffb5b99b6",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2207/01_t01443.830.jpg",
+      "sha256": "4ea60c52edeafd054ecbf7cb97e7daf7af6721cc10456e672981e9296ecfdf74",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2310/01_t01502.210.jpg",
+      "sha256": "438b144abb217ae895a2e6a4b4d2b2d0086619623cb957fb9e221e90325f51c3",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2392/01_t01557.930.jpg",
+      "sha256": "2fcd874e2c40fc68661d51606389035872ac4b3e4012b55adc23562083d83510",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2658/01_t01807.630.jpg",
+      "sha256": "fddea60ef2ae1f9eb476f465f54322c971f154d7d8352119f12869e06534a800",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2828/01_t02003.220.jpg",
+      "sha256": "6ffde959f7ed958ffcb3624cc2cc946c3e10805df5b655f41c46b745e9c5e40e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2847/01_t02033.010.jpg",
+      "sha256": "69627bf8b77a552d9f83662d5796fe4d6011e25f6294010a3a1d5e44360af939",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2859/01_t02034.310.jpg",
+      "sha256": "b95adbe71580f90d6582450b331ebacdc2fd2b66af30b2a9d009a91bcb4d2aa3",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2911/01_t02125.220.jpg",
+      "sha256": "e1c32e2f72ffd940fea96bd62efba63cbf750d693fbb263c8daaf59a6e6b8445",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2917/02_t02148.610.jpg",
+      "sha256": "9a61056785146efac778fd1a1587e8663d5a82ee22971906b128529cc570c976",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-2926/01_t02155.510.jpg",
+      "sha256": "85ec57e3f78a89a54f98da034dde78549d406fc6314362f14a6f95f8af3cce81",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3027/02_t02291.710.jpg",
+      "sha256": "d8e17be56b16ead7df0e1ef538428fb7c95946c0c7f458236897d7e38fe9796d",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3085/02_t02327.930.jpg",
+      "sha256": "2f72cf32c269e05f2db3aa5808241103d689f6eaa91093d2f29cc0076c8e5c69",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3092/01_t02330.730.jpg",
+      "sha256": "1b9c80d3898872045ff1213746ca112b0f6812b7d1e69e2598b66297ef5eaae8",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3092/02_t02330.830.jpg",
+      "sha256": "83f94f7b6bb4bf70da5bfb4a9cef049f876613034b1531721e65b23ca82292f2",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3134/01_t02377.420.jpg",
+      "sha256": "e7bbb18a9d37b465d3dd4a7d01a7d922e8af63348da9b7293e2f15b9e8783b98",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3248/02_t02517.210.jpg",
+      "sha256": "0c8faf25f24cdaadee1d2a3d1abe0f92c8a2a2c95817dbbe0efee376bd560983",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3340/01_t02654.610.jpg",
+      "sha256": "1090c534db418bec712c38b0ee60e7ba2f86c04ecc0bc0c104d10b0ef100d0e5",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3380/02_t02735.020.jpg",
+      "sha256": "3889a8bc42ba10af49175c0700ed3ebdccf72aee0aeb0ef2b61d9ea1d1fa3313",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3477/01_t02815.030.jpg",
+      "sha256": "8b88dbd148296b9582d74d6ccb962026b9c362dd867b8f730c1ec493f0e980f0",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3483/01_t02820.930.jpg",
+      "sha256": "d297eef5c6f73004313bb1417d430b755e795c7fff95afc0d64571f75bb25c73",
+      "split": "val"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3575/01_t02931.540.jpg",
+      "sha256": "5d0174efd0f085725d8729c73931113773d7d7886cdc5d60c752aed9760997f2",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3609/02_t02953.730.jpg",
+      "sha256": "6001d349f57eb9c18a614951b2191fd3999d8e821a1afae8465ac8684bc2feee",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3609/03_t02953.830.jpg",
+      "sha256": "566b3cb5c026c0152f5e29cc7a3e6652c19913bc0d7c295f03701b163512aa66",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3715/01_t03061.740.jpg",
+      "sha256": "c3ccf24aa16b80aed3c34a9941e8187b77f90ab04d1e81bec9603cf38155b274",
+      "split": "test"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3743/02_t03106.430.jpg",
+      "sha256": "d4c3713ff6ef937628b1e1afdc8ce63226c9fc0857e8abd7cc8eeefac1c4811e",
+      "split": "train"
+    },
+    {
+      "path": "m2.1-full-rollski-oederan/track-3973/01_t03354.430.jpg",
+      "sha256": "bdcc15038053b3f5ace98152b0e7f16e19cb3083338d281c8cc9246a49dd5890",
+      "split": "train"
+    }
+  ]
+}

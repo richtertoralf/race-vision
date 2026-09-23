@@ -30,6 +30,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Bewertung von Localizer-Modellen: Rolle der Datensätze, Trennung dev/test, Zuordnung Zielperson/andere Person, Kennzahlen, Testbuch | [BIB_EVALUATION.md](BIB_EVALUATION.md) |
 | Baseline `feasibility_v1` gegen `holdout-v1-bibs` (dev): Zahlen, Fehlerbilder, korrigierte Annahmen | [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md) |
 | OCR-Architekturversuch (docTR) und Zielbild der Stufen Lokalisieren → Zuordnen → Lesen → Track-Entscheidung | [OCR_PROBE_V1.md](OCR_PROBE_V1.md) |
+| Track-Entscheidung v1: eine Nummer je Track aus OCR-Lesungen, Filter gegen Einblendungen (Offline-Versuch) | [TRACK_DECISION_V1.md](TRACK_DECISION_V1.md) |
 | Holdout-Test `holdout_v1`, Holdout-Review, Befunde, Beobachtungsgelegenheiten je Track, eingefrorener Stand | [HOLDOUT_V1.md](HOLDOUT_V1.md) |
 | Temporale BIB-Studie v1: Design, vorab festgelegte Kennzahlen, Ergebnisse | [TEMPORAL_BIB_V1.md](TEMPORAL_BIB_V1.md) |
 | Messwerte: Stufenkosten, Durchsatz gegenüber konfigurierter Rate, historische Baseline | [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) |

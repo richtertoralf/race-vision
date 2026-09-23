@@ -1109,3 +1109,7 @@ textarea:focus, input[type="text"]:focus {
 #hr-context a {
   color: var(--accent);
 }
+
+.hr-ladder-open {
+  color: var(--warn);
+}

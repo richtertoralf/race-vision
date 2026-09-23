@@ -856,10 +856,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"available": False, "directory": str(self.holdout.directory)})
             return
         snapshot = self.holdout_store.snapshot()
-        items = [
-            {**holdout_review.blinded(item), "judgement": snapshot.get(item["item_id"])}
-            for item in self.holdout.items
-        ]
+        items = []
+        for item in self.holdout.items:
+            judgement = snapshot.get(item["item_id"])
+            if judgement is not None:
+                # Vollstaendigkeit nach der aktuellen Regel, nicht nach dem
+                # beim Speichern abgelegten Flag.
+                judgement["complete"] = holdout_review.is_complete(
+                    judgement["answers"], holdout_review.ladder_ids(item))
+            items.append({**holdout_review.blinded(item), "judgement": judgement})
         self.send_json({
             "available": True,
             "review_id": self.holdout.data.get("review_id"),

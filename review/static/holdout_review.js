@@ -191,7 +191,9 @@ function renderQuestions(item) {
     const field = document.createElement("div");
     field.className = "field";
     const label = document.createElement("label");
-    label.textContent = spec.label + (spec.required ? "" : " (optional)");
+    const needed = spec.required && Object.entries(spec.required_if || {})
+      .every(([other, allowed]) => allowed.includes(a[other]));
+    label.textContent = spec.label + (needed ? "" : " (optional)");
     field.appendChild(label);
     const group = document.createElement("div");
     group.className = "loc-states";
@@ -205,6 +207,23 @@ function renderQuestions(item) {
     }
     field.appendChild(group);
     wrap.appendChild(field);
+  }
+  // Die Leiter steht unter der grossen Ansicht und ist leicht zu uebersehen.
+  if (ladderUnlocked(item)) {
+    const given = a.ladder || {};
+    const open = item.ladder.filter((f) => !given[f.id]).length;
+    if (open > 0) {
+      const field = document.createElement("div");
+      field.className = "field hr-ladder-open";
+      field.textContent = `Größenleiter: ${open} von ${item.ladder.length} Bildern noch offen. `;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "status";
+      btn.textContent = "zur Größenleiter";
+      btn.addEventListener("click", () => el("hr-ladder").scrollIntoView({ behavior: "smooth" }));
+      field.appendChild(btn);
+      wrap.appendChild(field);
+    }
   }
 }
 

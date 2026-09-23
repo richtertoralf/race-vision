@@ -170,7 +170,10 @@ QUESTIONS: dict[str, dict] = {
             "not_visible": "keine BIB zu sehen",
             "unclear": "unklar",
         },
+        # Nur fuer Athleten (und unklare Personen) erforderlich: bei
+        # Nicht-Athleten spielt die BIB fuer keine Auswertung eine Rolle.
         "required": True,
+        "required_if": {"person": ["athlete", "unclear"]},
     },
     "not_visible_reason": {
         "label": "Warum keine BIB?",
@@ -241,8 +244,23 @@ def validate_answers(answers: dict, ladder_ids: list[str]) -> dict:
     return cleaned
 
 
+def gate_complete(answers: dict) -> bool:
+    """Reicht das Urteil fuer die Schicht-Auswertung (Person, ggf. BIB)?
+
+    Die Groessenleiter gehoert nicht dazu: sie wird getrennt ausgewertet,
+    damit eine fehlende Leiter nicht das Personen-/BIB-Urteil verwirft.
+    """
+    for key, spec in QUESTIONS.items():
+        if not spec["required"]:
+            continue
+        conditions = spec.get("required_if", {})
+        if all(answers.get(other) in allowed for other, allowed in conditions.items()) and not answers.get(key):
+            return False
+    return True
+
+
 def is_complete(answers: dict, ladder_ids: list[str]) -> bool:
-    if any(spec["required"] and not answers.get(key) for key, spec in QUESTIONS.items()):
+    if not gate_complete(answers):
         return False
     if ladder_required(answers, ladder_ids):
         return set(answers.get("ladder", {})) == set(ladder_ids)
@@ -347,7 +365,9 @@ class JudgementStore:
 def progress(review: ReviewSet, store: JudgementStore) -> dict:
     snapshot = store.snapshot()
     items = review.items
-    done = sum(1 for i in items if snapshot.get(i["item_id"], {}).get("complete"))
+    # Neu berechnet statt des gespeicherten Flags: so gilt immer die aktuelle Regel.
+    done = sum(1 for i in items if i["item_id"] in snapshot
+               and is_complete(snapshot[i["item_id"]]["answers"], ladder_ids(i)))
     started = sum(1 for i in items if i["item_id"] in snapshot)
     return {"total": len(items), "complete": done, "started": started, "open": len(items) - started}
 
@@ -400,12 +420,29 @@ def build_report(manifest: dict, judgements: dict) -> dict:
     items = {i["item_id"]: i for i in manifest["items"]}
     judged: dict[tuple[str, str], list[dict]] = {}
     ladder_rows: list[dict] = []
+    status = {"entries": 0, "gate_evaluable": 0, "not_evaluable": [],
+              "ladder_expected_tracks": 0, "ladder_answered_tracks": 0,
+              "ladder_expected_frames": 0, "ladder_answered_frames": 0}
     for item_id, entry in judgements.items():
         item = items.get(item_id)
-        if item is None or not entry.get("complete"):
+        if item is None:
             continue
         answers = entry["answers"]
+        status["entries"] += 1
+        # Vollstaendigkeit wird aus den Antworten neu bestimmt, nicht aus dem
+        # beim Speichern abgelegten Flag.
+        if not gate_complete(answers):
+            status["not_evaluable"].append(item_id)
+            continue
+        status["gate_evaluable"] += 1
         judged.setdefault((item["source"], item["stratum"]), []).append(answers)
+        ids = ladder_ids(item)
+        if ladder_required(answers, ids):
+            given = answers.get("ladder", {})
+            status["ladder_expected_tracks"] += 1
+            status["ladder_expected_frames"] += len(ids)
+            status["ladder_answered_tracks"] += bool(given)
+            status["ladder_answered_frames"] += len(given)
         for frame in item.get("ladder", []):
             level = answers.get("ladder", {}).get(frame["id"])
             if level:
@@ -455,6 +492,7 @@ def build_report(manifest: dict, judgements: dict) -> dict:
         "review_id": manifest.get("review_id"),
         "run_dir": manifest.get("run_dir"),
         "unit": "Tracks (keine Personen; Fragmentierung nicht korrigiert)",
+        "status": status,
         "strata": strata_out,
         "ladder_by_px": ladder_out,
     }
@@ -470,8 +508,16 @@ def _fmt_share(s: dict) -> str:
 def render_markdown(report: dict) -> str:
     lines = [f"# Holdout-Review {report['review_id']}", "",
              f"Lauf: `{report['run_dir']}` · Einheit: {report['unit']}", "",
-             "Anteile: k/n (Anteil; 95-%-Wilson-Intervall), nur vollständige Urteile. "
+             "Anteile: k/n (Anteil; 95-%-Wilson-Intervall). "
              "Hochrechnung = Anteil × Schichtgröße, Intervall ohne Endlichkeitskorrektur.", "",
+             "## Datenlage", "",
+             f"* Einträge: {report['status']['entries']}, davon für die Schichten auswertbar "
+             f"(Person, bei Athleten auch BIB): {report['status']['gate_evaluable']}",
+             f"* nicht auswertbar: {', '.join(report['status']['not_evaluable']) or '–'}",
+             f"* Größenleiter: {report['status']['ladder_answered_frames']}/"
+             f"{report['status']['ladder_expected_frames']} Bilder in "
+             f"{report['status']['ladder_answered_tracks']}/{report['status']['ladder_expected_tracks']} Tracks beantwortet",
+             "",
              "## Schichten", "",
              "| Quelle | Schicht | N | beurteilt | Athlet | BIB sichtbar | lesbar | Athlet + BIB sichtbar | Tracks gesch. |",
              "|---|---|---:|---:|---|---|---|---|---|"]

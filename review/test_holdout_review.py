@@ -107,6 +107,11 @@ class TestUrteile(unittest.TestCase):
         # Ohne sichtbare BIB wird die Leiter nicht gefragt.
         self.assertTrue(hr.is_complete({"person": "athlete", "bib": "not_visible"}, ["a"]))
         self.assertFalse(hr.is_complete({"person": "athlete"}, []))
+        # Bei Nicht-Athleten und Boxfehlern ist die BIB-Frage nicht erforderlich.
+        self.assertTrue(hr.is_complete({"person": "not_athlete"}, ["a"]))
+        self.assertTrue(hr.is_complete({"person": "box_error"}, []))
+        self.assertFalse(hr.is_complete({"person": "unclear"}, []))
+        self.assertFalse(hr.is_complete({"bib": "unclear"}, []))
 
     def test_speichern_ueberlebt_neustart_und_zuruecksetzen(self):
         store = hr.JudgementStore(self.path, "r1")
@@ -172,9 +177,18 @@ class TestAuswertung(unittest.TestCase):
         ladder = {r["px_bin"]: r for r in report["ladder_by_px"]}
         self.assertEqual(ladder["100-130 px"]["readable"]["k"], 0)
         self.assertEqual(ladder["130-160 px"]["readable"]["k"], 1)
+        self.assertEqual(report["status"]["ladder_answered_frames"], 2)
+        # Das gespeicherte Flag zaehlt nicht; eine fehlende Leiter verwirft
+        # das Personen-/BIB-Urteil nicht, ein fehlendes BIB-Urteil schon.
         judgements["s/track-0001"]["complete"] = False
+        del judgements["s/track-0001"]["answers"]["ladder"]
         report = hr.build_report(manifest(), judgements)
         self.assertEqual(report["ladder_by_px"], [])
+        self.assertEqual(report["status"]["gate_evaluable"], 2)
+        self.assertEqual(report["status"]["ladder_answered_frames"], 0)
+        del judgements["s/track-0001"]["answers"]["bib"]
+        report = hr.build_report(manifest(), judgements)
+        self.assertEqual(report["status"]["not_evaluable"], ["s/track-0001"])
         self.assertIn("Vollerhebung", hr.render_markdown(report))
 
 

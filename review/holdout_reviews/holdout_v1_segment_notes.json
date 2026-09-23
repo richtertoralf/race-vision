@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "run": "review/holdout_runs/holdout_v1",
+  "config": "review/holdout_intervals_v1.json",
+  "note": "Nachtraeglich beobachtete Eigenschaften der Segmente. Die vor der Inferenz festgelegte Config (kind: active/negative) bleibt unveraendert und gilt fuer die Reproduktion von holdout_v1. Diese Datei ersetzt sie nicht, sondern ergaenzt die Interpretation.",
+  "classes": {
+    "active": "wie geplant: Athleten im Bild",
+    "mixed_negative_invalidated": "als Negativsegment geplant, enthaelt aber Athleten mit sichtbarer BIB -- darf nicht als Negativkontrolle ausgewertet werden",
+    "bib_negative_control": "keine BIB-tragenden Athleten in den geprueften Ausschnitten; Personen koennen vorkommen. Taugt als Negativkontrolle fuer BIB-Localization, nicht fuer Personendetektion oder Athlete-Gating"
+  },
+  "segments": {
+    "holdout-erdmannsdorf-negative1": {
+      "observed_kind": "mixed_negative_invalidated",
+      "status": "belegt",
+      "evidence": "5 bib_eligible-Tracks, 12/19 M3-Crops mit BIB-Box; BIBs 131 und 137 visuell lesbar; zusaetzlich Broadcast-Einblendung mit Name und Nummer als Fehltreffer."
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1": {
+      "observed_kind": "mixed_negative_invalidated",
+      "status": "belegt",
+      "evidence": "48 bestaetigte athlete-Tracks, 14 bib_eligible, 23/55 M3-Crops mit BIB-Box; BIBs 56, 59 und 61 visuell lesbar."
+    },
+    "holdout-erdmannsdorf-negative2": {
+      "observed_kind": "bib_negative_control",
+      "status": "vorlaeufig",
+      "evidence": "0/4 M3-Crops mit BIB-Box; sichtbar ist eine Kopf-Nahaufnahme vor der Kamera (automatisch als athlete eingestuft). Nicht vollstaendig gesichtet."
+    },
+    "holdout-erdmannsdorf-negative3": {
+      "observed_kind": "bib_negative_control",
+      "status": "vorlaeufig",
+      "evidence": "0/12 M3-Crops mit BIB-Box; Kopf-Nahaufnahme und zwei Personen im Hintergrund ohne erkennbare BIB. Nicht vollstaendig gesichtet."
+    }
+  }
+}

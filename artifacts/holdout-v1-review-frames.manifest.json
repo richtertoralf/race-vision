@@ -1,0 +1,2872 @@
+{
+  "archive_name": "holdout-v1-review-frames.tar.zst",
+  "archive_sha256": "2164ad31f2212b0081c149b5d10e8bf1868d14d34dfc90ca53f83895ef8a7aeb",
+  "archive_size_bytes": 20274073,
+  "uncompressed_size_bytes": 20812701,
+  "num_files": 572,
+  "created_at": "2026-09-23T08:30:05+02:00",
+  "description": "Die 572 Bildausschnitte, die im holdout_v1_review gezeigt werden (review/holdout_reviews/holdout_v1_review/frames/), unskaliert aus den Quellvideos geschnitten von review/holdout_review_sample.py (Seed 20260923) auf Code-Stand 5e1d366. Reproduzierbar aus Laufdaten und Quellvideos (zwei unabhaengige Erzeugungen bytegleich); archiviert, damit jedes Urteil auch ohne die Quellvideos an genau das gezeigte Bild gebunden bleibt. SHA-256 je Bild zusaetzlich im Review-Manifest.",
+  "restore": "git lfs pull --include artifacts/holdout-v1-review-frames.tar.zst && zstd -dc artifacts/holdout-v1-review-frames.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0048/t000079.600.jpg",
+      "size_bytes": 58961,
+      "sha256": "1622c699a041a9556b8a8e86d163d6d22e2af6ed0db35e9c1d979e4cf8c33da5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0048/t000080.700.jpg",
+      "size_bytes": 47572,
+      "sha256": "a353bb3f028e1a753efb9be0ad3ca16444576dea088446496a4fe51dcbdee100"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0048/t000081.500.jpg",
+      "size_bytes": 49041,
+      "sha256": "1127178bdf6c815fdf881c138e62e7d532e2ad648da1bb4759f3a1348d4a4f13"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0048/t000082.100.jpg",
+      "size_bytes": 65741,
+      "sha256": "a815f91b04ab0a1d9281c06f7d42f0c894fcda97d821b810f6bff94844d5de8a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0048/t000082.400.jpg",
+      "size_bytes": 21944,
+      "sha256": "af1d25fadf3a162835d6b6759472d8762a5432456d5707f8ec912c77be894235"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0063/t000089.900.jpg",
+      "size_bytes": 24265,
+      "sha256": "e7fad1c53ba42a388ddf319473b54a96ac1e45deba177c10ddb0f18b7cf9abb0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0063/t000090.600.jpg",
+      "size_bytes": 23125,
+      "sha256": "10625a24bca7feeb219be8eb52daa35d1b3ae884804516429308df9a27c17064"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0088/t000105.800.jpg",
+      "size_bytes": 6280,
+      "sha256": "bdfdaea7e599bfb75a9178946bc277d0d8b3476aa1f19b055e3cedda0fa644c7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0088/t000109.700.jpg",
+      "size_bytes": 23895,
+      "sha256": "ca2eb9544670b9b122b797f972972285ba089b397740a0ccf147ac7dd70184ec"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000155.700.jpg",
+      "size_bytes": 15643,
+      "sha256": "3a83c96c73b9317b705818875304ec2ea201d9a43f4e6eab17663ab853cc42de"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000156.700.jpg",
+      "size_bytes": 7302,
+      "sha256": "a6871cfd6bcf8d78cbd79b07fe25a81d333c982f62581a1b7c6f60a93133e3ad"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000158.200.jpg",
+      "size_bytes": 11082,
+      "sha256": "db58baea40beef4e2961264100e55b3f3f298e45834023a2abd5ab8b1360a19d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000159.200.jpg",
+      "size_bytes": 12379,
+      "sha256": "6a22c0127caf2d5b7e7ae33777f18d9c0bd6d2c695f805b3d504d2fb3731a6f6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000160.200.jpg",
+      "size_bytes": 10549,
+      "sha256": "2b9181052d096aaa1fabcf56e6d8cf51ea08693981687efbfbc8bc5c8ad35a19"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0177/t000161.000.jpg",
+      "size_bytes": 13466,
+      "sha256": "358faad175013aa881dd3b6b339f932e44d30fa8f3c420eae9ceff04656f7835"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000160.700.jpg",
+      "size_bytes": 6709,
+      "sha256": "46e4d697081523187540740ea5c92818c627f4ff921ab2e16cfc955c769b1484"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000162.100.jpg",
+      "size_bytes": 8331,
+      "sha256": "d89e4013cb22e2f82a2a6b77aa81c99f2fdee8b012b9163e86c793187c614b77"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000162.800.jpg",
+      "size_bytes": 12857,
+      "sha256": "483410fb1b37d51732b6e95d4f9e78771a14780ea30f4065233070a90ccb103c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000162.900.jpg",
+      "size_bytes": 12992,
+      "sha256": "c1c2db8b1c5b43721a628d10c80a6d109c11fb9cb982e8275ca3c52f488d0e70"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000165.700.jpg",
+      "size_bytes": 28195,
+      "sha256": "5c63da92b13e0a4e32de38776d0941d5dcef7d6cd05f1529fa7fc24786e285da"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000168.000.jpg",
+      "size_bytes": 70795,
+      "sha256": "ecfd171e6c01034565dbc73a881c42fa2a6c2cf5248325d1a8fc6f0052e04a86"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000169.000.jpg",
+      "size_bytes": 106632,
+      "sha256": "5e80e0abeacf341d2710005e660e2f4a1e0ed804a372f98a23dab5dba86c17a9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0187/t000170.200.jpg",
+      "size_bytes": 68137,
+      "sha256": "56d7018948c427149729538aeb1112330867743168e098bbdf27c429ddb26a02"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000180.300.jpg",
+      "size_bytes": 4408,
+      "sha256": "16c9de923de357ac2bdf0828f71fbf6fd19526fcb7623bb595d7f1208b7eaf93"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000181.500.jpg",
+      "size_bytes": 8457,
+      "sha256": "b532f70099c8138fecdbf7b18495ff05272619cc9e7def6bef35a926ce4ad9d2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000181.900.jpg",
+      "size_bytes": 11588,
+      "sha256": "1736aa788e6e71ba103f737422aaae1c2e789c09fdb46cd0a9e30dc4d8d1a5ca"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000184.200.jpg",
+      "size_bytes": 11226,
+      "sha256": "9456d2761bf83aab7f2391acf2638033b28961db7a4650090dd52da08effb5b3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000185.800.jpg",
+      "size_bytes": 35375,
+      "sha256": "37014584f0c6334f39db055c782d2028db5046212d022946e2a7ee4ee04deed2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000187.500.jpg",
+      "size_bytes": 81616,
+      "sha256": "cdb543f08d6cfd5e4bc8869b2016fe4238d2754f4c89e216d153d5e0226091f0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000188.500.jpg",
+      "size_bytes": 145040,
+      "sha256": "08d30cc800933fbe0fc488b1dc006701911ce5e34a8b26a74061342e6675248b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0234/t000189.300.jpg",
+      "size_bytes": 43430,
+      "sha256": "3fc350ae5c84123b7804d9404606ab41035b52efe225bc6756b9ca393f9e619f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0244/t000178.900.jpg",
+      "size_bytes": 75647,
+      "sha256": "90be3252bac6638fa92af09c38511189e81d616ca28f0fd956610873fac70b77"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0256/t000183.000.jpg",
+      "size_bytes": 63218,
+      "sha256": "db627c57262db2c2d1216e04a4f00291041d3e3fa88d6c9b7a2fd037cba3b4dc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0256/t000183.600.jpg",
+      "size_bytes": 70406,
+      "sha256": "5610903e5219bc398a33a69d163fcbe4ae4b07133bf42edf743e3a7e55e32742"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0273/t000187.300.jpg",
+      "size_bytes": 14564,
+      "sha256": "c7920fdd23b2f97bad267d10242eeb8ca1b1f0d4d875735cf2859afee48de778"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0274/t000187.500.jpg",
+      "size_bytes": 91217,
+      "sha256": "b4a5b54fe4fea15e1081011387d0d63fc38fb97e778a7398ff851a43bb4dc946"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0274/t000188.400.jpg",
+      "size_bytes": 136053,
+      "sha256": "9c0d0d23e153067deacc2cc869de0d5c482ddf2be69cc62946a45cfdec1ddde5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0312/t000197.400.jpg",
+      "size_bytes": 96158,
+      "sha256": "2faf0d7eb3512de828955c8d9daa604071831dc56afb6fe543a555157d9084c6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0312/t000197.800.jpg",
+      "size_bytes": 159717,
+      "sha256": "7a3964e5a99b5032d773c9a4a669ec0573cefc3eb229db314e5cc0357820553b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0312/t000198.900.jpg",
+      "size_bytes": 156615,
+      "sha256": "f0163406a5cb2842f6092f0615c964542fd74a10720243a7266a72f4891431a8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0312/t000200.700.jpg",
+      "size_bytes": 156709,
+      "sha256": "05cd091e84873ecaa867ed2bfed96ef8ee622733356fbc5bda0069cd49aa4d50"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0312/t000202.200.jpg",
+      "size_bytes": 119360,
+      "sha256": "5bee90d0fb591525ec0be7335666d58147283a6cbf14cec217ddb681b0e65be3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000200.900.jpg",
+      "size_bytes": 5785,
+      "sha256": "6543db1b8fbf4af0e9e49e67b6d64ffbe5ae5ec3c9524dc815aecd539eec5f69"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000201.200.jpg",
+      "size_bytes": 9289,
+      "sha256": "9e6a0a3424a34430ec7cda0a22b3ffa09881f49a7d1111eb352cc500aa2a473c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000201.400.jpg",
+      "size_bytes": 11626,
+      "sha256": "c0cf7134142b1b73d5b7cd331a240e125516ec6d74d0ac536f0db6acbb04c12d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000201.600.jpg",
+      "size_bytes": 7242,
+      "sha256": "2f59031c61ad11ac139022867dce61d9290794b193deba2d2e868cb614dd3509"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000205.000.jpg",
+      "size_bytes": 35002,
+      "sha256": "e57d17c8036d9d13680e42ec138238206e1ea05e6ca8a1c4353fa067a6b1b5bb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000208.700.jpg",
+      "size_bytes": 122095,
+      "sha256": "0b9a081e3cc1bf336d0b22ee77fd905fc7f07bf3595234ca9b1e737ab2b7a6e4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0318/t000211.700.jpg",
+      "size_bytes": 63238,
+      "sha256": "16b2830a463f9854c05a1b844a164b50db5cd506937ecf1556b9c56a2c86da25"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0329/t000202.800.jpg",
+      "size_bytes": 170889,
+      "sha256": "faffc7b8ad6ba581f6a6bacb493cbcfc7015f94d7ed451439d58ccaf57b6eb06"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0329/t000204.100.jpg",
+      "size_bytes": 97869,
+      "sha256": "6b5aa278f74479184b56bef29a0fad611ba8ea4628ca22e4dc69e0ff063e6c30"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0329/t000205.500.jpg",
+      "size_bytes": 111437,
+      "sha256": "395c89f21ddedca3d61a2f83012fc74419ea106e8e45e791e34caad2fdbc7ba4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0329/t000207.200.jpg",
+      "size_bytes": 76237,
+      "sha256": "5766c17e4abad929c5f2611d4b374ec9a55682d5b90e06783bbaa8babe82056f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0341/t000204.700.jpg",
+      "size_bytes": 66447,
+      "sha256": "89d557bbbf46ba9429a4ca6c2d8db70daf585c00714c293f84de7919c0e466a1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0341/t000205.000.jpg",
+      "size_bytes": 73871,
+      "sha256": "0df91f9b564091e80941b1df97e92cb6e2f71f03e65c42ceeb9fc746c73845ca"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0341/t000205.400.jpg",
+      "size_bytes": 74602,
+      "sha256": "4471748487f3493b294aaee902cdc035608dd8909438af967283271e70f6ce8f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0341/t000205.900.jpg",
+      "size_bytes": 25788,
+      "sha256": "08356a3e0dd410ae3a600a2a14c72e3e6f5d88b50f27f66c0442aaf48c4dfc4e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000207.400.jpg",
+      "size_bytes": 4147,
+      "sha256": "ddcc4be834efd7f90fc614563f12d7307a6331147f538f12fbb698c75fe67e08"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000210.000.jpg",
+      "size_bytes": 6873,
+      "sha256": "9f0ca41c563bd6501d1035bc5ff51cc805113fa375b4bef42b7eb0b61d0772d1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000211.800.jpg",
+      "size_bytes": 11963,
+      "sha256": "6ad81b37f652b08a994ee571e80cf7b3e603cdd547e3328e9eb5d416f7c39ef2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000212.000.jpg",
+      "size_bytes": 13156,
+      "sha256": "5066b83046d4c384cf643d49d7c9223001fd0c871658d8bf4a288704d0412334"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000214.300.jpg",
+      "size_bytes": 29645,
+      "sha256": "da0a3bb9b56ab59cf79674b20c4e9c12f1ae6dda561b47ad453f728b24ffd843"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000216.500.jpg",
+      "size_bytes": 69962,
+      "sha256": "cfac487bbab6fe93845023d7a5c23ace0f89250de8e164ce2b811234260e41c3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000217.100.jpg",
+      "size_bytes": 83651,
+      "sha256": "aa0d7a9e040711eb09fcf46cee806d0452026fd56a8320257cce67866dfd71a2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0351/t000218.700.jpg",
+      "size_bytes": 84796,
+      "sha256": "e723c832a655574e5022e0012a8bc463345ab6a3b5f33b0a9a4e65ee1c2449f4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0388/t000217.200.jpg",
+      "size_bytes": 21056,
+      "sha256": "081380d4e5c5834e7f27c02c7b6a78ad7d518ee826209525ac4ad51f4eae35b1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0388/t000217.700.jpg",
+      "size_bytes": 22201,
+      "sha256": "4e39016ea2331f0b6efd34d5c90276db9512034a3ff489520b8581c2eb10407d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0388/t000218.300.jpg",
+      "size_bytes": 104196,
+      "sha256": "af2045b7c33bc1ba912b92681c76aa6486ba952ea463d0d424ac5b49028d2807"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0388/t000219.100.jpg",
+      "size_bytes": 6825,
+      "sha256": "107cdd015424b4717a36cbd35706667303a124fc7b5d2aa89d66e00be84930a6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0388/t000219.200.jpg",
+      "size_bytes": 4968,
+      "sha256": "284f0bfa1ddf528b56e2fdb298564424e020640fdfea875ccb58821d8d1035a7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0389/t000219.800.jpg",
+      "size_bytes": 5306,
+      "sha256": "f20d97821e039d46ea3ec6b532fbf216b05bf594157d86f12433eb8d16d61790"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0389/t000222.100.jpg",
+      "size_bytes": 7528,
+      "sha256": "cc30ba952ca10795eca37aa946d53e404ab889fee5afa43fbb432e5e2012ceab"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0389/t000224.500.jpg",
+      "size_bytes": 11891,
+      "sha256": "33cd71264dcc96dd3491f66de6f41aa18020e7d73b49edf100978a68822bbfd5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0389/t000224.900.jpg",
+      "size_bytes": 27765,
+      "sha256": "35b99810a24028a92edd18f1948f6c21c34771f0da0c62ec15e2ab997295edb1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0389/t000225.400.jpg",
+      "size_bytes": 36217,
+      "sha256": "ff0ec4439e588d55c0515a7f0b1450ca0fc69a0054db3f9e4fefc6bf5a4ab0b2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0399/t000222.000.jpg",
+      "size_bytes": 33331,
+      "sha256": "f90cc4a5c5ca866c5b319cfc1c7b0cbfbb2503adb802336942a5401c8437467a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0399/t000222.300.jpg",
+      "size_bytes": 23576,
+      "sha256": "f6f3457595cd28e29e6e9d6c1e012a32c240971ae60951ffe8fc022160942ff9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0426/t000229.400.jpg",
+      "size_bytes": 36434,
+      "sha256": "25b140a3367e62f7a1c22d1e90e16a25d2d83f2f453d4c53d9de60bef1393ca0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0426/t000230.100.jpg",
+      "size_bytes": 80731,
+      "sha256": "ac36f061406c9daeffb62d6508d44736a8945e1694cdb62a411b833b4a2dd81d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0436/t000233.000.jpg",
+      "size_bytes": 5502,
+      "sha256": "e92f1e46067bf387ff6e915a363632572e2cdff07bedd89000cafbbe6316f696"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0436/t000233.400.jpg",
+      "size_bytes": 19075,
+      "sha256": "d71a8175b7177f2d12d9daf40bd464724715a7ecf546b68753f697aed2966520"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000242.100.jpg",
+      "size_bytes": 5120,
+      "sha256": "984ca4b148cde913cff3d15158be926fc1536b939856172578c7428fcf8a98aa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000243.400.jpg",
+      "size_bytes": 5550,
+      "sha256": "f111a86cbe2eb60b6045a52b5b2a65dda99c12b10f54e9a92b127eabadbfa2ae"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000245.500.jpg",
+      "size_bytes": 12199,
+      "sha256": "e37da253bdbdf180e46fa5fd67fe5c49e36d7789132b2cbba27e1ed7c31b521a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000246.800.jpg",
+      "size_bytes": 7996,
+      "sha256": "cfe56a953e51e25c92cb02fed159f157c0c95c4a61ccd2a7a42f8aa9c0cdeb31"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000253.900.jpg",
+      "size_bytes": 67979,
+      "sha256": "77bc94bd229cae7284ffbf2521f20dff643c0a9a58980b53de64ea38afb7396d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000255.600.jpg",
+      "size_bytes": 198211,
+      "sha256": "89efe6fe2d28143bdf62780f7cfeed5f3fe8ccafcfc6067467e10cb26357e37e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000262.100.jpg",
+      "size_bytes": 50728,
+      "sha256": "6308a293ab5aec3ae1e9338ebecb5082181af820631372f008a596c16737cb26"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0458/t000270.100.jpg",
+      "size_bytes": 48843,
+      "sha256": "240e97fbd2ec54910336efd9afeb683835e1eeaf0182b97ac76ee1ee9c27c3f6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000254.300.jpg",
+      "size_bytes": 23454,
+      "sha256": "f33ad13649f024abc1c7bee1a533669faa20cc92576b57df5ac444f3693b702e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000260.800.jpg",
+      "size_bytes": 7048,
+      "sha256": "4143d2e7aa696e4f6d1c209651ec50fb3c97cf14b8cf88ba838ad7fa32490786"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000261.000.jpg",
+      "size_bytes": 9571,
+      "sha256": "a04aea29a5fc38e4998cc8695b6e4e2ec89df863411c19f8a06e93e4d31154ff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000264.200.jpg",
+      "size_bytes": 17194,
+      "sha256": "c9193017812aae706471d0ac1c0587a4a82cd3b2000123b566ea68b6d3d67751"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000271.600.jpg",
+      "size_bytes": 15571,
+      "sha256": "7451d2e93facdafaec4794f8e1bd12dd8c2f18200d9534de397cb1043c8911b6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0492/t000279.600.jpg",
+      "size_bytes": 28699,
+      "sha256": "7af697a1f8752904faa0001bc3f11abedd6158242ec7e58c1d300cfe66b25638"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000260.900.jpg",
+      "size_bytes": 4786,
+      "sha256": "5abd0cafef40be5dd84d28e9f6d2f3729f3762d593070407d8ed4bf9113f901b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000264.600.jpg",
+      "size_bytes": 8517,
+      "sha256": "c100bcba90e2858e81ade160375153c3e7e0ed15fb1cab09dfb3db9e53376f03"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000267.700.jpg",
+      "size_bytes": 10266,
+      "sha256": "b943021c2cb8ec81ea9a70b0bf465b5cb92085ec46dc365ac0dce46bd6dbb175"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000267.900.jpg",
+      "size_bytes": 22599,
+      "sha256": "ef05ba7dcb41d834341dfec75fb5b802149f142bf7328a01d515868cdbdad725"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000268.700.jpg",
+      "size_bytes": 31598,
+      "sha256": "944c4dc89484b739ace944eb5784d6656df2cf7a5bba7ff56e347503bf97dfd0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000269.400.jpg",
+      "size_bytes": 38208,
+      "sha256": "f7cbf723ac40fcdae4ab5c4287ba594e39909cd690388f93b9d07c2f6ddb0365"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000269.800.jpg",
+      "size_bytes": 52158,
+      "sha256": "237315ce6629f42a6fd0022ce4f9d376fd3878c6a1108ea093ee06d35bb0b733"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0496/t000270.200.jpg",
+      "size_bytes": 17243,
+      "sha256": "9e405094515800b1ace5b6ded1a1405d356226011b8878e75b03c13438a258f2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000281.500.jpg",
+      "size_bytes": 20151,
+      "sha256": "202dac382e9953342cb286efdeb60624870ed4ea52623ebb343da1405f9c1ace"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000285.900.jpg",
+      "size_bytes": 27059,
+      "sha256": "d34e20b2bab8e502508183b0f9a7fde63e2264f179607e1efcc2ea69c620a6e3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000289.900.jpg",
+      "size_bytes": 19792,
+      "sha256": "d7ddfd8c4f586ddeca6fd1c26f526de63a2bd147b5c61e9e86196a1ffe6c5cd7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000299.200.jpg",
+      "size_bytes": 13311,
+      "sha256": "14b59ed0748ef18dd4610e0aba1a944862cd943255fe84defcca1477d8cf60d0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000301.633.jpg",
+      "size_bytes": 7354,
+      "sha256": "014ce7531b8afe2b3cad6119a9d646bf25f714bdb4a2027b9b79c0940b2f38b9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000301.733.jpg",
+      "size_bytes": 9812,
+      "sha256": "9fa825ff7db74e6addcb8d15eec153dfde54d82e70da2141b739cf9ccc1c005e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0545/t000307.233.jpg",
+      "size_bytes": 12688,
+      "sha256": "60d6c0a333be57607fd14168695a16b8a2cb614a05ad794b10c51a34a52a3776"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0547/t000280.100.jpg",
+      "size_bytes": 19613,
+      "sha256": "f61501ada50aaf244171a3384f84d07918ee0d2f975c1e9905e1be5dc5331d44"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0547/t000280.600.jpg",
+      "size_bytes": 16507,
+      "sha256": "a797942b9e816904991d68c82c55aa6f1d195ac4a064121b7658fcf4fe04a99b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0547/t000281.200.jpg",
+      "size_bytes": 18425,
+      "sha256": "f1f86c14c793497cf4c8ad3e9ee4f5df7c5f5f4ddafe3c714f1aed869ee754fd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0547/t000281.700.jpg",
+      "size_bytes": 12491,
+      "sha256": "4a98039ba4648d80fd937b81dfa2551bb0706210545748821676c57d31ffb2b1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0582/t000290.700.jpg",
+      "size_bytes": 11953,
+      "sha256": "d59b2f2f59061e70356851b6975cfb9f4995acf023abda1a4fca4b2c56e141c6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0582/t000291.200.jpg",
+      "size_bytes": 130883,
+      "sha256": "0647ebc84616b2b75ec1a9a851dd4fc91bc64a6c1e049ba312163bb334dfbcc5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0582/t000291.800.jpg",
+      "size_bytes": 104335,
+      "sha256": "e82b6cacc78929e7bf70fe56ecb410c82c0ad2ee6c337560b6f4e0e69048205e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0582/t000292.600.jpg",
+      "size_bytes": 79489,
+      "sha256": "569b0782ece4ee538250cf2924c81737a9cb278a370356fbcc3249f41a4b7575"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0582/t000293.300.jpg",
+      "size_bytes": 72484,
+      "sha256": "004fea9c758347909b9a09cfe5040281281e0f2836f278b0f6a7dd2c56701cac"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0606/t000296.500.jpg",
+      "size_bytes": 5320,
+      "sha256": "87feb0ccad7469ff661c562351c958ed56f9c8b0248e38799a81247970d5b7a5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0606/t000296.600.jpg",
+      "size_bytes": 6851,
+      "sha256": "40d4247890afbda99ca55b96d055d1fc7ef2df6fc53d940ac4d08eee5ef68654"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0606/t000296.800.jpg",
+      "size_bytes": 19132,
+      "sha256": "ff890c96309c6af74744f7ec110b415d4f405dd2df824d08dac7c1fe222b53f0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000305.333.jpg",
+      "size_bytes": 7216,
+      "sha256": "eb676b046c55f27a3a00a155b3cead12ce2013a5716d27c05750f09c6fa2bcfd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000313.533.jpg",
+      "size_bytes": 9143,
+      "sha256": "390c73ae3c81a9c249cf76c7409862e69182a8a0de06727a292b7d8d29eaa383"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000313.833.jpg",
+      "size_bytes": 14763,
+      "sha256": "8f762fc25cc24edcda8bf8ccf4d2a771c128151d0fc03d3c3d8dfbd0912a6af2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000314.333.jpg",
+      "size_bytes": 11913,
+      "sha256": "d6d4a68f2d809b7563580838f14f72c745cd46990a0b8a6a4b5bb78fb0424ebc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000316.433.jpg",
+      "size_bytes": 29495,
+      "sha256": "5868fb06c65f4b6f2abca22b2b7439aa4e548d2aa788b8ae26a4a25854011b82"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000318.833.jpg",
+      "size_bytes": 71777,
+      "sha256": "65ce0af76e076ee48bf34f35d5bc918d23aed9b35b85cce4ae92281fcbb3304d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000321.133.jpg",
+      "size_bytes": 90915,
+      "sha256": "6fa0167d5d7319953f1478c355fa6faa28f4195c03a63b3bd6ccd0d2e94149fa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0627/t000323.033.jpg",
+      "size_bytes": 12946,
+      "sha256": "468c962e8fdc856bb1fe2d7a81467e5713bba8c7cda9892f900a6b5877db8285"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000302.733.jpg",
+      "size_bytes": 7549,
+      "sha256": "c02b5e5d5a6ba07ad0f487cf5bb5e691683e831f80e8097c16e0a387ec1e6613"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000303.333.jpg",
+      "size_bytes": 6608,
+      "sha256": "7fe3725b04fd087594a3f3cc701f687e79c691529a42f8be9ceda101a02f6ada"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000303.833.jpg",
+      "size_bytes": 14171,
+      "sha256": "63a6496916ae02167f77f3c92f389cfeab4151c94c5455a88f97f1afb8488fef"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000304.133.jpg",
+      "size_bytes": 52324,
+      "sha256": "b5906c888deaef6ccf79f274ed411fd51891333209e346ca75f9aeeb430f721a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000305.933.jpg",
+      "size_bytes": 76612,
+      "sha256": "b59d58bb316b2b3bc417767ac32b700f37b1afdc64052c568f3ca9201c6450a9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000307.633.jpg",
+      "size_bytes": 63815,
+      "sha256": "d04b8db88ec8fd1b6de5f0ab69c7a5092e88f8ca12875e8611f6a0a5cbe3e0ff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0635/t000309.933.jpg",
+      "size_bytes": 113255,
+      "sha256": "6f77c9e756c91670aab7f1d4abb70b3d8dd8c2391bf976707636f483e2b1656d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0681/t000320.233.jpg",
+      "size_bytes": 18500,
+      "sha256": "102f207201c7857ec4e75d352557837d0f47ccb09afa2dfc2611bf107f02abb1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0681/t000320.533.jpg",
+      "size_bytes": 17404,
+      "sha256": "c630e9f3d185bfe15917aa43c8e84d86b3fea8258775f3f9277b4085fa2cda86"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000327.233.jpg",
+      "size_bytes": 4195,
+      "sha256": "92852b66782240537e213a57cda6bbeedfeb7cd516fde7ce0477767ab1c46eec"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000331.333.jpg",
+      "size_bytes": 7936,
+      "sha256": "853d678b15cd5212231529a2a30985716a7a574d3198eed3c9cb5f4ed61a36ae"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000332.733.jpg",
+      "size_bytes": 11716,
+      "sha256": "55411e022ec7a9a3fbb6a7c2d5bd245a0e96096b363f310ccadba382da631f1b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000332.833.jpg",
+      "size_bytes": 11804,
+      "sha256": "87fa72746fcb1910bfd2715f674aec537dc078c275eb06a18a80173028539c8b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000334.733.jpg",
+      "size_bytes": 23102,
+      "sha256": "e6c2855c30a83cd99b03fd67c34248fa83bb80ebeba00e0c0063a0f056a5e0b2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000336.433.jpg",
+      "size_bytes": 37889,
+      "sha256": "3b1c0b0e0a1f4df1404abe287ce4c29e22bbb2b00e2fe6273b808049663c9779"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active1/track-0694/t000338.033.jpg",
+      "size_bytes": 91243,
+      "sha256": "09af537cf2d50cad70a64c34a79482a517193093c2d5cfc9217babfbef31ad19"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0002/t000960.000.jpg",
+      "size_bytes": 94879,
+      "sha256": "14eefba10d85116cec29e181fddabc8d53890bb65e266700253f9c2fb2cb8828"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0002/t000960.833.jpg",
+      "size_bytes": 145586,
+      "sha256": "22feeadeee608b4e0a4667b9b2e2dec561f89edcb7427ba448f3b06e139d5c86"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0002/t000961.733.jpg",
+      "size_bytes": 199536,
+      "sha256": "bcc096bf2b9cec953038ec065bb858012ec85363fd7e5157a1226987a3dd3c00"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0002/t000962.133.jpg",
+      "size_bytes": 169563,
+      "sha256": "cf684a3f080994e07ef129bcdda7fe7fc8a625268f1d7de27b0bb5b1fb5421b3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0002/t000962.533.jpg",
+      "size_bytes": 144942,
+      "sha256": "be42e450dfce156dff8d2190ab2d67377e142627a0f81d8ad7eb6cc4b0d0f5fa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0067/t001007.930.jpg",
+      "size_bytes": 16411,
+      "sha256": "e88a074601cf4eb80a0ae4ab8f223dee72d22de73239d65a0372b0e611ff372c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0144/t001073.400.jpg",
+      "size_bytes": 30038,
+      "sha256": "05b0a8f4c2f2b3b95c4a4ad69f3d89ef0920c4da2e6486e8b96eac369c11da8d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0159/t001081.800.jpg",
+      "size_bytes": 140479,
+      "sha256": "53a936aa86081e7049b9369aada16de77fdafe0db03ec6a3b8a72a975dcb10b1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001097.700.jpg",
+      "size_bytes": 12105,
+      "sha256": "99826d41efe8bf275498b4ab643bc0acc2ba611abc2279b61832c9e4a197972e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001097.900.jpg",
+      "size_bytes": 19312,
+      "sha256": "14eae1abea2d7feee6f301e46906ab8f15d9ba8f61a47af98947118e9299f718"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001099.400.jpg",
+      "size_bytes": 73269,
+      "sha256": "69b9b45ef1b0739998e781e6c22ed6e7e8a135419af3d4c79f59486e4572ba92"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001100.400.jpg",
+      "size_bytes": 102396,
+      "sha256": "86e7a2582e44dd4b9f84be7ebc20265e519731df903507f976e6461b4958efc4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001101.000.jpg",
+      "size_bytes": 71500,
+      "sha256": "7d62915327e7afd34b879cf92887c2f118027468040b3f84044ba9a4a8fcc0c9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0182/t001102.500.jpg",
+      "size_bytes": 12174,
+      "sha256": "b748f8af28d0b7d79ca1a0e02c8fd258fba1d185192de76441e175ce1b0d3170"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0187/t001099.900.jpg",
+      "size_bytes": 88045,
+      "sha256": "ec08c70e54779679e77638694ca406c3fa41c87887ab05e237d17e868cdbd99c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0187/t001101.100.jpg",
+      "size_bytes": 126230,
+      "sha256": "215000468c21e5f0544ea64251ceb293b03819721f4044886fda4477e208482f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0187/t001101.400.jpg",
+      "size_bytes": 128070,
+      "sha256": "a9cc6ea73afdc3d3cd8be171298750044e32d567b75bb7460347d018576e9197"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0187/t001102.200.jpg",
+      "size_bytes": 118341,
+      "sha256": "01033861878709bce3492b97b21e0e2b226680bf89a66b4945eac0ef4b1332b3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0187/t001103.400.jpg",
+      "size_bytes": 113836,
+      "sha256": "5bd43fbc07625cf7ba5fa91b34913802061dccc2ac4e87ab6e8cb0a1f7946b26"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0228/t001150.200.jpg",
+      "size_bytes": 66768,
+      "sha256": "463e87acc1f3639736783dd0ed56078253e0a67179609895f3460ee859822b11"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0228/t001156.600.jpg",
+      "size_bytes": 69845,
+      "sha256": "3dc32b0baab85363c7973ed58fff4508795883a1614212bf0069cbc58cd592e6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0228/t001163.200.jpg",
+      "size_bytes": 88269,
+      "sha256": "358cbc8888fd5521f32d286047e66ebad03497243e45f6f926f9a765fb4c2b2a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0228/t001170.300.jpg",
+      "size_bytes": 30451,
+      "sha256": "425e5376270cf82dadf0372c366ec4bbf96303004461132f4e19d594cec25f3f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0228/t001170.500.jpg",
+      "size_bytes": 6161,
+      "sha256": "24a96eeab27ac0f29b137d6608518be0f32f634937ed1a3c3fa300027f6217e1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0261/t001172.100.jpg",
+      "size_bytes": 139980,
+      "sha256": "cb4be4dd04c74a1aba675baf599f656c98ca4a27d0c83363f66aedeac6c3e36a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0261/t001172.500.jpg",
+      "size_bytes": 151462,
+      "sha256": "e795f829185abaa9a7bb8820ef17758f30df7ddcfd9f697a097715d87c72bf34"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0261/t001173.100.jpg",
+      "size_bytes": 115824,
+      "sha256": "b1bfe4998b90baa2fea18367cecb3157a6114d1e10d41bd780702dae7052a5f1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0261/t001173.400.jpg",
+      "size_bytes": 107471,
+      "sha256": "b707c47a894552cc09b32d01dc1fc84f18217147e165d0e277cd1e54be47444e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0268/t001173.700.jpg",
+      "size_bytes": 56731,
+      "sha256": "8f2d1d4953333b387edc780e026423109256ca2cea7cafbe05afc0f7f1ba03b6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001174.000.jpg",
+      "size_bytes": 7369,
+      "sha256": "1d63d8d3f36137eb600cf12077a6dbcf677ea0ca6952a2df0445f11e8c7a8d8a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001174.500.jpg",
+      "size_bytes": 5122,
+      "sha256": "66cca4c02ffb8227e0cb999e96bb7c903d6bf40e1feb9823461aca95c1d95187"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001174.600.jpg",
+      "size_bytes": 10461,
+      "sha256": "e7ea107ab960e732e8a05d07acc27fbf32b169aa54647c0bb333dc46a47016a7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001174.700.jpg",
+      "size_bytes": 13250,
+      "sha256": "4f31f21e18f559adde88e8cb3db6bfd96713c6701aacdabfe298565bf1cbdd6b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001176.600.jpg",
+      "size_bytes": 133188,
+      "sha256": "240b58b00819834e8a6fe2c68a1c0400536869c97dce25f6f2eee28273c4a204"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001178.800.jpg",
+      "size_bytes": 171331,
+      "sha256": "fd6dd0188d4cd89b86f5f3ecde303cffc00a9eb768b49bf76ee9e6ff2fec465b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0269/t001180.700.jpg",
+      "size_bytes": 19259,
+      "sha256": "5a81761988f3a0ec773eaf9aed6ade7b31c460671a934f031c983317da83ba22"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001196.800.jpg",
+      "size_bytes": 3726,
+      "sha256": "b5b969120b133f7b891eada43ca240ae2b851f233d60308afd332811e2d1d0aa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001198.900.jpg",
+      "size_bytes": 4703,
+      "sha256": "566009a6943daee2024d4df920487a219c82e49cc094aabf84b843c9a0c8d6f6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001202.400.jpg",
+      "size_bytes": 9310,
+      "sha256": "394237bd5def914493ce80c95efe66e6ae90fb62705c41841ed8d59677327a13"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001202.600.jpg",
+      "size_bytes": 9399,
+      "sha256": "7bb6ba2d1a1b71ddae863adc5f6bb4b17e718e1d9b4a398d1983e900b41415a3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001203.100.jpg",
+      "size_bytes": 12662,
+      "sha256": "db53f2688a5da7ab8524aca6761c22a129091ebc0250d93e75efa16d19d117c2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001203.700.jpg",
+      "size_bytes": 13443,
+      "sha256": "64778cd7f625988d9688cc6e42fbc196770cc8e524bbefa4a09a382800d697b4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0314/t001204.200.jpg",
+      "size_bytes": 16061,
+      "sha256": "89e746d1daf8803d0062abe31fd6d77b62229239c822e60cff199d00499c1e23"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0319/t001191.400.jpg",
+      "size_bytes": 24509,
+      "sha256": "0ee4d9081ef404be9c0037c44eca0c2c0d59dfa18d511f7d61ad07d889025b73"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0320/t001192.200.jpg",
+      "size_bytes": 72267,
+      "sha256": "9d3455175c2406e2a143b5a2cd2a1e13ecb0a95b698503407278bceb6426e762"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0320/t001192.600.jpg",
+      "size_bytes": 150193,
+      "sha256": "024c20544d94134487878070244ae535cd7c08ef391aaf4ee899d1c7e8de3fff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0320/t001192.900.jpg",
+      "size_bytes": 135681,
+      "sha256": "d039e538b5e386ae8e1d691f9e98799c5e5ab9d5e65fa0b84ad97c7e4b4c536e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0321/t001192.400.jpg",
+      "size_bytes": 20851,
+      "sha256": "b5c460690ca4cb995268e8f956ecbd26082b5dd6e29e24eb6f1ff42a583b7499"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0328/t001197.700.jpg",
+      "size_bytes": 20736,
+      "sha256": "2a372043ea79185e45f7b181aa003473fd06fe23ebc04a1853405d02e1b8d330"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0328/t001199.700.jpg",
+      "size_bytes": 32492,
+      "sha256": "cdc3eb1577e79beea3a9dd7f8e78c013a24ee3a1affbed77a6f9376f57e44335"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0328/t001201.600.jpg",
+      "size_bytes": 76236,
+      "sha256": "4fcd2a2e8e1bef85d6932e4b4b1513f66ccedccb5e5fd1ac633f62fca479c586"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0328/t001202.600.jpg",
+      "size_bytes": 146403,
+      "sha256": "db440bb7a3ab86d5907b8326211399c1b0e6c9b8fab639111aedb8349373e14c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0328/t001208.400.jpg",
+      "size_bytes": 59386,
+      "sha256": "c8c048c645186b70f50218ff35bc446f06db0e5386f958b1ac270d83e9b90f48"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001217.800.jpg",
+      "size_bytes": 5241,
+      "sha256": "7467efc666a1b7fce71ca5daefc0e56b3fd7581487bd5daf39a7e5f59dbd89f8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001228.900.jpg",
+      "size_bytes": 7033,
+      "sha256": "827fb186ffedb4bd55b0bfc492e2b3adf4160f8ebb2cf4309e1d789b5eaa6491"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001230.500.jpg",
+      "size_bytes": 10854,
+      "sha256": "abca6277c77a03570d80be4e8f6b325f82698ad33e7f320e79f66311f288cb91"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001230.600.jpg",
+      "size_bytes": 11764,
+      "sha256": "cfc82292ec67d28fd8bf32800ca98cda8ecf3f5b0c3694d13442714e73b5603c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001234.100.jpg",
+      "size_bytes": 26494,
+      "sha256": "d8ebdf4121cc2f2e83e58ad300d07eca1d50dec580ef2f62fb113afc7061a4a5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001237.400.jpg",
+      "size_bytes": 59149,
+      "sha256": "b7adea9450e5bbc624850052a6a3d63c105f311473e83ae889c977ea8e6dc279"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001240.200.jpg",
+      "size_bytes": 152506,
+      "sha256": "61ee4828cec8fbf5758b6fac01b29a2d66f25d789e663e158bf552da1a343e61"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active2/track-0342/t001240.800.jpg",
+      "size_bytes": 145515,
+      "sha256": "141b127ae66fb55e40bb9dc55c1bd847a8f908ca3752e80023f0f3f0717b8379"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0001/t002160.000.jpg",
+      "size_bytes": 20726,
+      "sha256": "b47292bfe1275e48ac828a8186981d4faeb1bc9d2123752de44a2e89d0773e84"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0001/t002162.200.jpg",
+      "size_bytes": 38094,
+      "sha256": "7672d2ffc97565d5192307d006d7ada625eeb82f60e40542660a707cf78b0809"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0001/t002164.500.jpg",
+      "size_bytes": 95286,
+      "sha256": "6c9adb0ae7ca51050e36b66aa071fba8a948bdf62751f396bae5f0c139a82622"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0001/t002166.500.jpg",
+      "size_bytes": 158369,
+      "sha256": "e359569d8329c4913a1f4e438cbbf1f83411fdb374cfc70f974c0533ff27218f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0001/t002166.800.jpg",
+      "size_bytes": 140182,
+      "sha256": "2206d1fd467a409eeceb638808f0674423f096bc367b6e7c74e66c01fc2513dd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0030/t002246.300.jpg",
+      "size_bytes": 61882,
+      "sha256": "576700d53cdd5d7418c16e0e184d1966879dd0f650de2dc7ec0fc55ac7d1ca17"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002331.000.jpg",
+      "size_bytes": 4867,
+      "sha256": "0ade7d4732832eafe8ca5153512c63bb7981c65f2b07768564cb9c437ce7b481"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002332.700.jpg",
+      "size_bytes": 6993,
+      "sha256": "c71096f4d6fab7e5eb8a3effeb68b0e7c32b0a8bd0a175457746a1ca4812080f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002334.800.jpg",
+      "size_bytes": 12998,
+      "sha256": "cc920ce6a21ad8a270a71aae27abb1b7929add387b7729da2c360e025c7de4d1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002336.300.jpg",
+      "size_bytes": 11194,
+      "sha256": "9ed477266745f6eef9fe44fe7bdf9e715b4642cbd343353673d4e582d79932ed"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002338.200.jpg",
+      "size_bytes": 37174,
+      "sha256": "adb25071d0f25c1b4967fc1f94f35e396171866c88495164306eac441c9efc7f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002341.400.jpg",
+      "size_bytes": 169634,
+      "sha256": "bd09b01d992c97e2df0ea95010c666a71c09036f2217b1f2bea51c5292be349d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002342.200.jpg",
+      "size_bytes": 148333,
+      "sha256": "bc6a28bfba3ff688ec53f4a7ebf55ac1f432d7b7994e1d47bf46dde1d241785c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0085/t002348.300.jpg",
+      "size_bytes": 130278,
+      "sha256": "9da95c4bf3418ad5714ee2b81a3e99f564350eda3e7f85d805222bb7b8d1abf8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002334.600.jpg",
+      "size_bytes": 4860,
+      "sha256": "1f82732c37ea54bf3d45e53cdfeae4835c6511b657a7bce23ca7fc72ce6141ea"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002336.500.jpg",
+      "size_bytes": 5455,
+      "sha256": "5f4226492baaa9e60a36b3e6915fafc58fea354d4e58569a7e735cafc90948ee"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002340.800.jpg",
+      "size_bytes": 14376,
+      "sha256": "0ddbe3ae94bba0e20b730306559204c4c2bdfb9577576718f5ba8b7bba6e503d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002342.000.jpg",
+      "size_bytes": 11616,
+      "sha256": "dc6a0273806886c69ee7123c5c16c105d78eaca46954eb620c31543b1c9a0d8e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002344.000.jpg",
+      "size_bytes": 29933,
+      "sha256": "7ef3009522c100d3a12b482b72ad26e2d18af807c38380e967f4e18871bb5f28"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002346.600.jpg",
+      "size_bytes": 86523,
+      "sha256": "a9376c5ed23552a99e50069bd5b34459fcbc8caf052543f1a5c3219c8dd92377"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002349.000.jpg",
+      "size_bytes": 174265,
+      "sha256": "213e5a5f8bfc92a23550981c79e4785a74f4bfb1ec734eb253957c9fdcb70a10"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0090/t002349.300.jpg",
+      "size_bytes": 152211,
+      "sha256": "577456368fc65c5e6a4e466cdfebe7b2f1cbd837c2a8b29c02412eaff4fdd236"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002351.400.jpg",
+      "size_bytes": 4723,
+      "sha256": "39cd2d91dea1188ad801338f0a9a3d2cc638d74c85f99d4b693e2b4cf658bad0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002353.900.jpg",
+      "size_bytes": 6068,
+      "sha256": "606adc182df6e0e163ba184ff7f272bca10604bfff007b4863298d7cdc3c686e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002354.600.jpg",
+      "size_bytes": 9385,
+      "sha256": "e655ea8cd3a312b22634b119be00e816a73c6820866f5f2115f88c37a1816dc9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002354.900.jpg",
+      "size_bytes": 12758,
+      "sha256": "c7726eb7376690f095cf8c6826952ce2fc5f179f618b401c2ce03de5f0e69e58"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002357.700.jpg",
+      "size_bytes": 26368,
+      "sha256": "f64aca2f2b245e1f6dcd22a0b62a94efa7a402f1296165ede42a709b2e24921e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002360.200.jpg",
+      "size_bytes": 67314,
+      "sha256": "110115be1543abd1aa20972227e1424161b77c74eef933fefdfc060b5fd2b2ec"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002362.300.jpg",
+      "size_bytes": 135624,
+      "sha256": "3498e80b6014bba010ba0a8595658c8b72940b834d772c85b469f36aefa927df"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0094/t002362.800.jpg",
+      "size_bytes": 99737,
+      "sha256": "f7f26b1261ed9dd57ccc6664ac7b6bfb1f5398a76b28ab22bacc857ea78cf679"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0103/t002362.400.jpg",
+      "size_bytes": 30301,
+      "sha256": "9388e8f4be39c3af3f28cfb9d92e6be8a198234a227e2cf39f7c143372bca808"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0103/t002363.000.jpg",
+      "size_bytes": 12225,
+      "sha256": "6dd7de2fcbd29889b8718e49c53a92ad76ad100f3e3c24e5a76db67d681daa00"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002372.800.jpg",
+      "size_bytes": 5012,
+      "sha256": "9ed04d1a331ca597de9dec83a3dbec50d75d414e6fc714e0f83898418cc01c9d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002375.500.jpg",
+      "size_bytes": 6596,
+      "sha256": "d3beea12528275fb3b4b0dea011c31ceced1af2696fede7f91b9f8f6b8227cb9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002378.100.jpg",
+      "size_bytes": 10986,
+      "sha256": "542a508308466e771cd1c8498e1a8a0692d0ea6ef1da8fedf974e93b388c3855"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002378.500.jpg",
+      "size_bytes": 12193,
+      "sha256": "675916d5db16d6e0f2bea1a2d4518d9ccca434cffffee11817e3501888162dd3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002381.800.jpg",
+      "size_bytes": 27059,
+      "sha256": "c4f02d30f67749c65965d161e6c53ebc329832ff48c8acd67f52065955cd2119"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002385.000.jpg",
+      "size_bytes": 84409,
+      "sha256": "6b9ab101dff2b770656896a8837b35a6e38ced9435751386d64cf458df4fa744"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0105/t002387.900.jpg",
+      "size_bytes": 154200,
+      "sha256": "15d53f8ef6561f6d470a45213597b1e9448bf7155a7ec22bba2180fff061722e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0111/t002377.300.jpg",
+      "size_bytes": 7220,
+      "sha256": "17029b8fac9ba41ca4e0ccc82a87d00c6bb461915772fcf792d2f368924a5d0b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0111/t002379.700.jpg",
+      "size_bytes": 9049,
+      "sha256": "f1da3fba39c97440c4c383fe4e6ad5eedb4ed85a6aaa29621aeb43a040dcdcd8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0111/t002388.200.jpg",
+      "size_bytes": 14126,
+      "sha256": "63c9a121058a443f4dd38ed7a5eaca656963eb0419f1eb014df8ffa9bc02d03c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0111/t002388.700.jpg",
+      "size_bytes": 13945,
+      "sha256": "9c3e722056387144b03ef91993e2822f55dfe5cf4edbdf17f15901ed2b431a92"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0111/t002393.700.jpg",
+      "size_bytes": 3884,
+      "sha256": "da7c9588b419070b87db56c566956bc94332ead2a95a8d4ce4f7246a36648e31"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active3/track-0132/t002398.400.jpg",
+      "size_bytes": 8207,
+      "sha256": "15ab58ba40510a4680610a007f2963e6ee4ae517b2056d30d03a1f75e869c146"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0029/t002755.300.jpg",
+      "size_bytes": 116970,
+      "sha256": "3063e653c88b060c6d1edb8625b1c818ca730aed47d67557ec3ee788b5d4de41"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0029/t002756.200.jpg",
+      "size_bytes": 118085,
+      "sha256": "620a4eac24b56ce9bbcfea993695b74765db1f54765f151fad19665e2c4f1478"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002830.800.jpg",
+      "size_bytes": 4270,
+      "sha256": "d93e3a070eb822226c945352aa2cc1bcf9843efba2c90ecf83ad8a7df1a67c46"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002834.700.jpg",
+      "size_bytes": 6299,
+      "sha256": "edf8a35570759e6c784b070368dacc2f8511ed6b2d7a9877cd1dcf070fae5b3a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002837.200.jpg",
+      "size_bytes": 9368,
+      "sha256": "c0e6b96ebc70587e2bcd63b8f63fa2257249cf325ca6494b17e0414f002a6fcc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002838.300.jpg",
+      "size_bytes": 11854,
+      "sha256": "e19790a10a0b2650be5dbcc480ab7e1cc1e7da31655e6e72af0218cbf07659e9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002841.600.jpg",
+      "size_bytes": 24870,
+      "sha256": "ae668613475b436ba910a2ae550cab633d2700199da57f821bd4d7c6d05440fe"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002844.800.jpg",
+      "size_bytes": 55630,
+      "sha256": "896b1a6b994e84daf98bd69b1ecfd08e2287acbbd0473b4c6fed9ec3d2bd14ee"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002847.300.jpg",
+      "size_bytes": 115290,
+      "sha256": "1303362f1568bf4e4f7e0dd3d25d9993329cb2aaf3d5676906666bb90fdf76d3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-active4/track-0081/t002848.100.jpg",
+      "size_bytes": 65808,
+      "sha256": "91716bc434e2b7e237cb74c8ced19b93d36aa2eb35137614ac46f2caa0dd74c7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0009/t003186.300.jpg",
+      "size_bytes": 49749,
+      "sha256": "fc7a80b4c8818b74549dc2f22c709cdb77a5872b647fb25093c0714ae4c21d85"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0010/t003191.300.jpg",
+      "size_bytes": 17120,
+      "sha256": "bfcc5aff91e835f2508ed87ec98fa94dd8509cd34154461c3259be07ba4eb49a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003216.900.jpg",
+      "size_bytes": 4501,
+      "sha256": "5541d71c8c6c006d48b3c171e9dd4cf95967cf0650a1d441ed21de4712932ee1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003221.500.jpg",
+      "size_bytes": 6437,
+      "sha256": "840082fb480eea1b54e7cfda54ef728b0e5590dd6aed24d3868c384ca3f94a3a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003223.400.jpg",
+      "size_bytes": 10584,
+      "sha256": "808b9f0d820e785880a0255978e8705051097cc376c2d7976fc541eb61e79e79"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003224.500.jpg",
+      "size_bytes": 12466,
+      "sha256": "7a5411e453eb4a7b995eb89c724077b4161a4ee2fdfa6fd6383173e732f00493"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003226.300.jpg",
+      "size_bytes": 18472,
+      "sha256": "8e951add3cbac6404ded528dd2088be7293a62e0bd6c31af5577baf94360a36d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003228.100.jpg",
+      "size_bytes": 24948,
+      "sha256": "0f5025ef4abc52f8943729c28cf76601b2e2d8f51b6e30eeb7e8ef6b863fd687"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative1/track-0012/t003229.800.jpg",
+      "size_bytes": 37238,
+      "sha256": "fa78b401c9734a88a917bcc75922a58372db6a7f8498da4b27d5d6fcb578de09"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative3/track-0008/t003571.900.jpg",
+      "size_bytes": 6134,
+      "sha256": "abeee18d140ae55633e2bc6d91aab09c474ee5163a32916332dfef48fec244d6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative3/track-0008/t003573.100.jpg",
+      "size_bytes": 4368,
+      "sha256": "63e2f1925f712690872c6f7c0cc4edeb9f46bf14872993f5435a296b71ca48db"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative3/track-0008/t003573.600.jpg",
+      "size_bytes": 14012,
+      "sha256": "bd2df519c0658640949ae1bfdd6600fb916f456f1418d1ff6d4d9ddbde6df62a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative3/track-0008/t003574.000.jpg",
+      "size_bytes": 14872,
+      "sha256": "b55b6f1939adb71d07de767b4d04293ad7081fc99d1bb4ecb0d53e8b8825a4c8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-erdmannsdorf-negative3/track-0008/t003574.800.jpg",
+      "size_bytes": 10958,
+      "sha256": "aed9070ffd8c87dc445ff1fd141342bc54213cf90b802454510cc2fe8fd8a53d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000502.033.jpg",
+      "size_bytes": 17242,
+      "sha256": "4c62dfd205966355905c3e551f3dddfb7cb1107ace669a1486e50e295e6aa1b1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000560.433.jpg",
+      "size_bytes": 27800,
+      "sha256": "35d648474e6458ecca3a52ee2ce2e9e3256b8a6a644695c377ddb8a3c6657398"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000591.733.jpg",
+      "size_bytes": 24663,
+      "sha256": "e757dee34d66bf0f749460ceddf6baa957553336a1dc50e3f8b1534e243f6c77"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000639.633.jpg",
+      "size_bytes": 27429,
+      "sha256": "7098fc6688fa38c74382394b695fe78fd9affe962777b1ea789f19532f5807a7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000760.333.jpg",
+      "size_bytes": 28243,
+      "sha256": "64c2c80d6436c93d088b9f4bfd764a65cea9aa82e9bfdbc518023e5c0a8dc454"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000772.633.jpg",
+      "size_bytes": 28006,
+      "sha256": "6328452d783f0cd155e2e4cd1d4ca59501402b3fdce2d78155e32fb3140eaafe"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011/t000773.033.jpg",
+      "size_bytes": 28074,
+      "sha256": "b2c8c10bb605cb90ca419020d68f62d50aa00824b6b171e2d7eff845f9cd98b0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000473.533.jpg",
+      "size_bytes": 35559,
+      "sha256": "b59246979807e9853234f7a16cf918dc5e03d4242c25124684295aec03fcfa77"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000489.233.jpg",
+      "size_bytes": 24562,
+      "sha256": "09846f0a1ae0bd7f7e4bbd30483bd7b11d2847b39ff68e00d743ab1ea4069685"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000504.633.jpg",
+      "size_bytes": 42016,
+      "sha256": "f59e131b6c8f3c99c9af744108c3b059d34f44486bef5e7ba4a86fcb600efe55"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000519.933.jpg",
+      "size_bytes": 74408,
+      "sha256": "3c1409c1af2f249a24fde7d93c6c8485504c5ccf4ced85c56b94bdf789a47a2c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000520.633.jpg",
+      "size_bytes": 44463,
+      "sha256": "edd4440647308ec591e33e83d780d2c8e6bf5828cf056a8dab08bd739da52ddc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017/t000520.733.jpg",
+      "size_bytes": 14931,
+      "sha256": "f1b917d99a9566a5f83b7a0eb2db2dd34a5b9b394b9ab16429311d6d5ba997f4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0085/t000517.933.jpg",
+      "size_bytes": 28457,
+      "sha256": "3ded696efb0f6c9e689888ea977d8c05463e59900072c62ebf53c35bc5bbc1cf"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0085/t000518.433.jpg",
+      "size_bytes": 27460,
+      "sha256": "0afde8e0132588d12c4c6398f9e9f6de3031ac6a73eb6bc4b48ef6be43fd8042"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0085/t000518.833.jpg",
+      "size_bytes": 8224,
+      "sha256": "a1cb0a32de954a8b80c68f06961f542efec4cb486c7d16a0616394a5f7b1a165"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000520.533.jpg",
+      "size_bytes": 35398,
+      "sha256": "a416cd1a18e9828c2e6a61d555462eb48d4d2b3016cf5acc9de397c8d5a088f9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000521.233.jpg",
+      "size_bytes": 72727,
+      "sha256": "409d5f9e8c43c06db5be68b51d653ff902df5521bcd4d9f44df82b445d1327d5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000521.533.jpg",
+      "size_bytes": 55242,
+      "sha256": "0d7281e5e4919eeb5895f48cab34cbd7e0d67904b5a7d6bf968a20c0704d2beb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000522.633.jpg",
+      "size_bytes": 27634,
+      "sha256": "178af702c9aacb61b0276db8b099e3f2d80c7435a8d39c13095f9a19eb9555f2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000523.633.jpg",
+      "size_bytes": 22347,
+      "sha256": "2c17fce10519aa69bae08be69783a217e4b4a438f9dfc8b34a76bb6271252f37"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000524.033.jpg",
+      "size_bytes": 10090,
+      "sha256": "3395436bd7f79a56fde77f189d61cf900ba91e77f2343b0a57d099ba62b2ce0d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000524.133.jpg",
+      "size_bytes": 10883,
+      "sha256": "3d925453b96d9c23c2f9f14193a9f990eb6d7cc922b4cc796675647060eee826"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000537.533.jpg",
+      "size_bytes": 24145,
+      "sha256": "818d663fd3a2d655731ed6dea550b884c38a2ebf8752da5a55115ce074bf5be0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000537.833.jpg",
+      "size_bytes": 46552,
+      "sha256": "e9cef38d816407627552eaf2c392ac982389d76fa69a82375a57f94d0055e02c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000539.633.jpg",
+      "size_bytes": 41640,
+      "sha256": "895b51558e2f9cad4e677471a6110f313727799f18f62ab2f1e14258ce174c1c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000541.433.jpg",
+      "size_bytes": 30567,
+      "sha256": "8169128cd41dfa627efa8304c0b072413fc92794fe687281b5fbaa82269e6dfa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000543.033.jpg",
+      "size_bytes": 75308,
+      "sha256": "53bed6ed38e14b641ddd2b08425b267ceb571bbea985c305acb5bc4f711814d4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180/t000579.633.jpg",
+      "size_bytes": 31581,
+      "sha256": "3be65b5c89156160f945a4ab56e9d9aa8d6a1c1c0709a4438f972581f1bd2a63"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180/t000581.833.jpg",
+      "size_bytes": 28605,
+      "sha256": "15f4da3c67a42e95877fee6a722e46319e8d0cc180c8a59e2e24bd73ecec1bf0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180/t000582.633.jpg",
+      "size_bytes": 32103,
+      "sha256": "5e3638c11f2d3702830b4e0c3feeecd4124d14ccf9109443f64b6996ae7d3bc5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180/t000584.233.jpg",
+      "size_bytes": 19907,
+      "sha256": "7047987319486bd8c57abf12f84e1dab37b476da18890bda102c8d22718e74b1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180/t000586.433.jpg",
+      "size_bytes": 33121,
+      "sha256": "c14b75955ed092dc7b7dd52bb0d5352ffbd989a10a270a5b488800e4b7c0c86d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000583.733.jpg",
+      "size_bytes": 24243,
+      "sha256": "fa2e2f0780fb2c67d77143fb3396eb6b06f9046b197f60ef21920f2622160685"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000586.133.jpg",
+      "size_bytes": 36193,
+      "sha256": "4f8f2a3746bb3b3a644523b92ce70f858f7a1cdc7050334ce85aa8c558156d72"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000587.133.jpg",
+      "size_bytes": 32388,
+      "sha256": "9993ffa0e96f9bb3011120776b26115873d62c2ddeeb40876f4b842c98663f85"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000589.933.jpg",
+      "size_bytes": 34252,
+      "sha256": "ed6d02950ba6597612df0dfb0e8bf9626270022261c70f67a8c85a9917f047a2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000592.933.jpg",
+      "size_bytes": 31699,
+      "sha256": "e24ec55f5ded5481f6c0ea0f0d1ec3a78b50c7ca8b967936075f8e0d90bec7c9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221/t000612.333.jpg",
+      "size_bytes": 32501,
+      "sha256": "51b3d1c587542414228543a219c8b1eeea503285fd159627ce4f16db9434e551"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221/t000615.633.jpg",
+      "size_bytes": 34778,
+      "sha256": "ff07e88e8a50d8fce09b67b3edfa464cf9e7c8a6f3f1d8819813499d80b48da3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221/t000617.433.jpg",
+      "size_bytes": 33610,
+      "sha256": "8d50ddcf5d0c71f475a8fcaa458a26ba09952dfc90c5999445cdad00c194a2cf"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221/t000619.033.jpg",
+      "size_bytes": 32624,
+      "sha256": "775922824ea4abbb580c433d4a68e880d683d335d6de5dbbf459f8aa74e15e09"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221/t000622.433.jpg",
+      "size_bytes": 32021,
+      "sha256": "02c8ed20b93bef6c908966638399e82c3b9076c75233a0375fa6fe1da8426b32"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000621.733.jpg",
+      "size_bytes": 9875,
+      "sha256": "b611a9ce531779d0519f329d4a57a05210a0ff546cc960fc699807a605c7cdb6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000622.633.jpg",
+      "size_bytes": 15807,
+      "sha256": "cde8cce8eec8a6e730556026d1ca6dfc33a701d1a23567cadaa981576aef71ff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000623.733.jpg",
+      "size_bytes": 19631,
+      "sha256": "56228c46d80465d44e156aaa909fee27a6a972ae463534452ec831477ecfda06"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000623.933.jpg",
+      "size_bytes": 79083,
+      "sha256": "2315df35efae3563a24c7c5531be4a1e975a8bbdf02c7db7b6490595549f307d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000624.733.jpg",
+      "size_bytes": 41801,
+      "sha256": "c287528418e04a5ed7ddcfc94e2621e3a565e712ab7768b79871efe43c6cc4b2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000625.733.jpg",
+      "size_bytes": 30895,
+      "sha256": "7d3092d72b96e8cb2c98d1dec084c0e8c2e1364c943a7e15dfbd929353e8d0fc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000626.633.jpg",
+      "size_bytes": 43022,
+      "sha256": "6c837435ec52bd37a0fbeafcfb1483e2580f09c3199eeed24c692882b51a98ad"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231/t000623.433.jpg",
+      "size_bytes": 66549,
+      "sha256": "f3890f44df96d08b6d5426bc36f698ad8b27a869c2e83c4cd7cb053780f6992b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231/t000624.333.jpg",
+      "size_bytes": 35549,
+      "sha256": "bc77e057ab8e1b2d2873194d2231c14a5f83b707fa9426bb2b406b877994fc29"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231/t000625.133.jpg",
+      "size_bytes": 38181,
+      "sha256": "ff07251757d9f3894f6983817ea981e77ebf8bc64685d55f33ff6a053b9a42da"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231/t000626.133.jpg",
+      "size_bytes": 36271,
+      "sha256": "b29812813b5c4c7981952ff932129aedb64e978251fd17dded95784caa4b255a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231/t000626.233.jpg",
+      "size_bytes": 9554,
+      "sha256": "2bc097e4ff1615eb6767024416fa811cd475c07e45e9ee8a2b165c544ecb576a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0237/t000625.033.jpg",
+      "size_bytes": 25957,
+      "sha256": "5770898dee10d6f3e089bfcbeffb617584494e00fe788adb63ad7cd1feb06174"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0237/t000625.433.jpg",
+      "size_bytes": 41792,
+      "sha256": "a5aaa2807b555cf341c954cce7d8fdf50e5f517a9248f8adf1776619eed82a8d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0248/t000631.333.jpg",
+      "size_bytes": 13118,
+      "sha256": "48f21de2be22ee0bf4ad0064b776989952565228e7bf03faa2ba4e94fcead20a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0248/t000631.633.jpg",
+      "size_bytes": 15513,
+      "sha256": "37942b7d2eada1dcb4b7220e5079b1b8ee3c4a7467618398f25aa75e90f2340f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0286/t000648.733.jpg",
+      "size_bytes": 19117,
+      "sha256": "7a63f756d28471328d372debaa73aa9594fb3203400847edd74c363ff3d71016"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0286/t000649.033.jpg",
+      "size_bytes": 26954,
+      "sha256": "056e7e00cb59066c66392b42ef1dbdb46405751371a8d7f26ed4bfd4f57e214d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0286/t000649.633.jpg",
+      "size_bytes": 30383,
+      "sha256": "0a1535a33d712338934ab884c4998d8fb4fa6d5173b1c1660aa5df42a596f962"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000653.033.jpg",
+      "size_bytes": 8443,
+      "sha256": "7f2be9dde10039f431f8b1a6a72b2a14b788d2c9f70a02870bc0de5dc85a2382"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000654.333.jpg",
+      "size_bytes": 12920,
+      "sha256": "2b32ace113bf357b8e06e9c1987518950fa038ec7c2ee74a4d823ee7a7ec961f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000654.533.jpg",
+      "size_bytes": 28555,
+      "sha256": "613f920c63018e7fd251ea8a9f3aa096cd065bf8046b21638ae3551e6462e7eb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000654.933.jpg",
+      "size_bytes": 73606,
+      "sha256": "9e230be389a1aa1ad5cb9033b123906bf67adcf4c5fe72e7e57946d12630adad"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000657.333.jpg",
+      "size_bytes": 30436,
+      "sha256": "f55cf382ee1313759444e3173a23fcc82ea3e07f9326e3877999855fc1dafb6e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000660.133.jpg",
+      "size_bytes": 34886,
+      "sha256": "e042491dbb248c2535ff115fe22e5c597bb0a30dd79576c4ed0c83b19d15c33e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000662.933.jpg",
+      "size_bytes": 37319,
+      "sha256": "80829b76cf93bbf27db3898fa07f1e456795166da5043b4542c0f1052f870df9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000663.233.jpg",
+      "size_bytes": 10751,
+      "sha256": "26601e0da528383b79a71d025d9b9f02bac52422ae50e4c987c47e7df2d10410"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000676.933.jpg",
+      "size_bytes": 11885,
+      "sha256": "0552ae0ffde4c6d0c52196b2d14897e0c3399deec4de223d4d93e0551caceb22"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000680.933.jpg",
+      "size_bytes": 21225,
+      "sha256": "90cd76f4adbb30ed132d20c523f27704220fb54a657611de0d21a48ea297158e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000681.133.jpg",
+      "size_bytes": 22123,
+      "sha256": "87a433cdf3f528bf07a4df2ce9cc8b9b17ca8e5d269804195df0d9ba0fc55809"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000685.433.jpg",
+      "size_bytes": 22180,
+      "sha256": "5a46c3ca3951386cf76325dd6e1b8f3890ca8afef060f877e6d732c407c910f4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000688.433.jpg",
+      "size_bytes": 24508,
+      "sha256": "b31002518010cb53912678a840550be94433efdb490d27a7a782c700a48da1d6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000692.133.jpg",
+      "size_bytes": 25482,
+      "sha256": "fa12ed10f8b4d280709bcec80aa22490560db1eff6def28334c89e64ca5e716e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337/t000694.533.jpg",
+      "size_bytes": 22873,
+      "sha256": "1600609f8971ce95c6b4a6591d20873a76d30bafb5e21a5a3f0f3ad52e32f828"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0369/t000695.233.jpg",
+      "size_bytes": 28952,
+      "sha256": "5e8b6d60dd8c28064c72482bf4c060b0dc8a457180141ad57121c9fbcaca6b94"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428/t000741.133.jpg",
+      "size_bytes": 11956,
+      "sha256": "cc38286494b01d3e67320bbfb2af1a5fb9d90e01cb263b248a638171e070f2c3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428/t000743.733.jpg",
+      "size_bytes": 18057,
+      "sha256": "24f11f59835f0d7c9092a1ade02236af4d5a087de1cee8ea57eacd51b199dfc1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428/t000743.833.jpg",
+      "size_bytes": 24091,
+      "sha256": "c18194198df718b0d2c11435f163d5afd29df3a859b250996f1f6d6a4beb4c27"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428/t000743.933.jpg",
+      "size_bytes": 23646,
+      "sha256": "e6ea9042fe577cd8b3f8e9d9fd090b3d1129f7d3bedad6a8111dc4eb9211344a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000768.333.jpg",
+      "size_bytes": 26036,
+      "sha256": "0c4ad35ad533fa3a4299c94b4399fd9845f601be6799b6765f4a74a1586dc334"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000779.433.jpg",
+      "size_bytes": 40446,
+      "sha256": "1fb32df7c0ee0d02670883bebb8a581258ca25be250f76a0a6e694835d353e97"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000780.233.jpg",
+      "size_bytes": 40153,
+      "sha256": "8e38f4c00aa46242f4ed9159470f93db16b0e2fa4ecb4f524f0ebbfcedf69453"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000790.233.jpg",
+      "size_bytes": 24314,
+      "sha256": "650659d6913a32fd7a0508f6d6b7a9d9ef7c03d6b6ae654cfbec8d9159d860ee"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000799.933.jpg",
+      "size_bytes": 24636,
+      "sha256": "ba5be9306f78486986509be0c8e403b5018df8b0b1b1436375e008e5c5eafb29"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0019/t001382.700.jpg",
+      "size_bytes": 35543,
+      "sha256": "01298ea4ff67acb0a4efdded6155e01764d2e1fdd7a2dd420d717597ec6dc03a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0019/t001383.200.jpg",
+      "size_bytes": 38654,
+      "sha256": "220607a77f442c400d5c7249fde88a3ac4f52ab3f4d2d59bd47ed62fe3fed41a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0019/t001383.700.jpg",
+      "size_bytes": 72060,
+      "sha256": "9a5cc70d46536649345a8614f5681f28f8dc5d59f07afbbdac5f3dc77b3aa9fa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0019/t001384.200.jpg",
+      "size_bytes": 82876,
+      "sha256": "6748b0fd2ad3cd6bcd22f623819461a038e660a93cf269283e0015e08e85d257"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037/t001399.700.jpg",
+      "size_bytes": 24447,
+      "sha256": "5f1fcaf1951788f7a3ac704d1fc09eb0a33f572662aab438c171b258c3222d15"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037/t001401.300.jpg",
+      "size_bytes": 25405,
+      "sha256": "b4a7a5ca86c404bf4d24334a5be190da143d643873ed3222db3c423e8492248c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037/t001428.700.jpg",
+      "size_bytes": 18375,
+      "sha256": "d335b6b718f3a3cd51091ddbe6d7624d28fb0c4da315397f7272372020c5abff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037/t001428.900.jpg",
+      "size_bytes": 19008,
+      "sha256": "728a07880d0a575a69bcc6837f53bc30dda3d058773e728f709fdb7a44c6c10a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037/t001429.800.jpg",
+      "size_bytes": 29842,
+      "sha256": "6390807442dea2a1da22eb2da2e6bb0ac3ea1680b39550c71169df9efe2cab5f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001465.100.jpg",
+      "size_bytes": 43530,
+      "sha256": "8cd87f83e71bb7acf328c2d931e4368ad02e079a8e1f9b068b6908b8614c0e72"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001468.700.jpg",
+      "size_bytes": 37000,
+      "sha256": "7e8ea7c027ac488c64986878652392a2afc900a537d2a78fdf3825b5652fc0f7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001470.700.jpg",
+      "size_bytes": 32884,
+      "sha256": "66072287333add741363faa1ac5eae5a7339b102b75bab55c4498b2dd89615ea"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001472.300.jpg",
+      "size_bytes": 36928,
+      "sha256": "29fce73e602c3bf764a1f95eb057e28501ad55a81aeee6a43f797780cb413df7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001475.300.jpg",
+      "size_bytes": 13954,
+      "sha256": "fe82aace0c8332d4c517e711f85292cbc664ee12fcae04ffec0efa40b574364f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001476.400.jpg",
+      "size_bytes": 14948,
+      "sha256": "60b7a0a54e2abe06b6329a0daf34b692a2db2422a33e325e5777d74b7c55389a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001492.800.jpg",
+      "size_bytes": 7587,
+      "sha256": "84c996b0dfa5a17fab42b78be9b1cbf60ed91532ef9f2f63fe034782c533bd2e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001493.000.jpg",
+      "size_bytes": 9286,
+      "sha256": "5419f7d9290482ec893cf805b0a12252c8d2aad9cb3eff93eb2ef4e431b8f0f4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001493.700.jpg",
+      "size_bytes": 12075,
+      "sha256": "a458ae4dc058bbf4d42aef489516c825df44a9319cdfe815407e05235a327f1c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001494.100.jpg",
+      "size_bytes": 17272,
+      "sha256": "42e8ad6c418f3e241517df5b95138696eeda08de7c2fd136bb5eb876df1fc392"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001494.400.jpg",
+      "size_bytes": 22316,
+      "sha256": "24d3d8e61c45864f9326a54fb194c42e83feec55fb7a8a1aa9ace251ff7fa8f8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001494.800.jpg",
+      "size_bytes": 32339,
+      "sha256": "e0469a564ebb36ddc2f0628d91314d3e06b786f9b709a5a6ee3131454b335ab7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0172/t001496.200.jpg",
+      "size_bytes": 12239,
+      "sha256": "0559dbf97e0cdf70834bc069a165ec8bb4f1363addc41f429d828ace199b3c9a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0172/t001496.300.jpg",
+      "size_bytes": 23646,
+      "sha256": "a40f64d66e1a0358065e6cce408be4080b2b7153c2db8e0881908082220cd235"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0172/t001496.700.jpg",
+      "size_bytes": 23846,
+      "sha256": "8c1bc38c3cebeddd88ade7472e23c3c659ab221b205f18398d16d631e2ae2782"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001517.000.jpg",
+      "size_bytes": 14325,
+      "sha256": "dca7af7992ff197d8f4242713da47cb20ac7787313f1e722605ff395c4f5eea3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001517.300.jpg",
+      "size_bytes": 39533,
+      "sha256": "9a0e0efd29aa1fc1bb781f482636c91cb3d85a8553cd71ff970d051ff7bdb0ff"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001530.100.jpg",
+      "size_bytes": 34114,
+      "sha256": "02f8def657c61c0e00f53a97455f0fb885e82ac0e33c9721dc0b3e8c0da6ee68"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001534.200.jpg",
+      "size_bytes": 33564,
+      "sha256": "b95db03be4208c83bc820b4243d1ebcb5c18e1697309ab63e6607cc0cd4d45a5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001535.700.jpg",
+      "size_bytes": 19251,
+      "sha256": "d90b63197594d55e61b0247e7d5ece6600496e049f996a816fbfbf514dd3cefa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001538.600.jpg",
+      "size_bytes": 13663,
+      "sha256": "e34e9d7b82367fa52b48ae18e7cf1c2c58d53d1f5eee4ddd8565e977a32cd70d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001546.500.jpg",
+      "size_bytes": 33890,
+      "sha256": "2a9d49685e34e2edd1b22a0acb79f678f634b05e708b040590d2f2eacc348b6b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202/t001559.300.jpg",
+      "size_bytes": 21083,
+      "sha256": "33f0ae16225bb72e87ce62c7dc75051f07dde864cd285ad279a1e1c9e1fecc3b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001624.900.jpg",
+      "size_bytes": 6312,
+      "sha256": "25e7b0974f105a272bbc260da7184e779aece19ed2256cb8581a0d8e6e728fe5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001626.400.jpg",
+      "size_bytes": 10620,
+      "sha256": "3ef117ffeea068d48a84895b5293bbb4d7724b4890cc0137a060b1c5ea4e9159"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001626.800.jpg",
+      "size_bytes": 12103,
+      "sha256": "f9d99668cd659dfaae76799beb51ff5d6c8f5736fa7e83e4e53c6e67c94f5e06"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001627.200.jpg",
+      "size_bytes": 20170,
+      "sha256": "ef0331510d8cb5cb38a52493d02013ef87f0e526dd1a02f4d9ae2a655744e49b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001627.600.jpg",
+      "size_bytes": 21888,
+      "sha256": "0c9d4d7e108d7fb56a80da13ca6fdf2b7129a87f49cea5d757ee4c0512bde251"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346/t001628.300.jpg",
+      "size_bytes": 40536,
+      "sha256": "e8b789a570945822aa68c19b605534df0df567af03a7695f8088e32376792cae"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383/t001642.700.jpg",
+      "size_bytes": 7518,
+      "sha256": "568a13b89c1177a330a8d9ce3a364f029d4973477d76cdfee4611c30de794899"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383/t001643.400.jpg",
+      "size_bytes": 9467,
+      "sha256": "de22bbdc95b46e889b241fa09a697ddc926a2473b71d203aa7d9948f7f8dcf15"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383/t001643.900.jpg",
+      "size_bytes": 15364,
+      "sha256": "2063ed5324f72a91fd2191d71e11dcd90a453455e69cfa70b414a7598098e87c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383/t001644.800.jpg",
+      "size_bytes": 41908,
+      "sha256": "0f29ae9867050646125cf6d36a4bf1d83271282bf40de2c8ed2ef739573c76a4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383/t001645.200.jpg",
+      "size_bytes": 18401,
+      "sha256": "44c7bf6168444e10211872f73e878073f42d432d0ef58317b2123d46763776c2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001673.500.jpg",
+      "size_bytes": 23492,
+      "sha256": "c76bbfca8c6669a7b067a126049f5573a6af270b6ba926a99db412eb9a919e0d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001683.400.jpg",
+      "size_bytes": 25138,
+      "sha256": "d5f1203846e447839a37a0df047c684e06ad6a1674e5006049813016eb18beb4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001690.900.jpg",
+      "size_bytes": 26505,
+      "sha256": "ed3291606bf0084f3cc689a601eab0bddffcc7e61f7318ab894e71c13ec1f518"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001694.200.jpg",
+      "size_bytes": 16099,
+      "sha256": "d07e45c22f0211a306b302722db386954ef0150e255915dc262f0e4ed0709f08"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001698.700.jpg",
+      "size_bytes": 21447,
+      "sha256": "496e1eacb2aa8f62ace88f020c7b0d96a6493363f26da291e3339a5c25e411bc"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434/t001700.000.jpg",
+      "size_bytes": 32050,
+      "sha256": "3fc53a2d98f98482abd46ddae56a972409ff4a887e4f8ea1e48dff72ed38b395"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001714.800.jpg",
+      "size_bytes": 10580,
+      "sha256": "f6d9296e7c7d5a3ac39706d2f34a926cd2cbd295336f5900fcd56162bbcc0487"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001715.500.jpg",
+      "size_bytes": 21247,
+      "sha256": "a835505e941979eeab7bc9bf217cfab070ec2f179a2aec57c4143729860ce0ce"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001716.600.jpg",
+      "size_bytes": 18563,
+      "sha256": "5dcc2b49d8f2324be32eba5d8b1f0790c223e5bf8fa54e806f96318adc39a01f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001717.500.jpg",
+      "size_bytes": 21982,
+      "sha256": "1fdc17f69d230a9e59de207d6c42bfb6ccc29d3f98471e14af12f9706e275549"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001718.200.jpg",
+      "size_bytes": 22153,
+      "sha256": "6913d81bb6c0ad362525b112be17c01f757d9feb500c78848b485664f6deeeda"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001718.700.jpg",
+      "size_bytes": 22066,
+      "sha256": "e0d821fd9fd516b749b138627d15371b6a9478ec529c6c148aa0e61dd4d4ed1e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490/t001719.700.jpg",
+      "size_bytes": 15179,
+      "sha256": "1aa81c4b7a091f2def1374d18a01d9f32ef2066ae0c804c4e42090eb25dacadd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0492/t001723.900.jpg",
+      "size_bytes": 21095,
+      "sha256": "36a46452257252d419535c696732c656ba4677f76f53e48fbd3fd0b7ff2f0077"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0492/t001724.000.jpg",
+      "size_bytes": 20577,
+      "sha256": "9ccd042f7682a759e4ffa5c95616450e7931547f5a5eff5b59b1e260ad074433"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0492/t001726.200.jpg",
+      "size_bytes": 29236,
+      "sha256": "3a8110e551b33bde187df5975ffc6483209a6bd2d13fe13bfe8be2e1d8adf3db"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499/t001723.600.jpg",
+      "size_bytes": 7515,
+      "sha256": "1432a6b146bcb2d12f9d61529234c1967e79aa048d1eba2f2daebb49fe87bb21"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499/t001724.300.jpg",
+      "size_bytes": 9027,
+      "sha256": "33ad5af32b062af4aacd527ac696069f35df03a3094424187dd27ff990a886eb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499/t001725.100.jpg",
+      "size_bytes": 10836,
+      "sha256": "b9857925918694efff7155920141164345e721109510a3f1462302eb44be86c7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499/t001725.300.jpg",
+      "size_bytes": 17008,
+      "sha256": "493b16567ded1bc1a1f5fc7837cd52fe97fd0b7d850f747905e0a10ca302db79"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499/t001725.800.jpg",
+      "size_bytes": 26457,
+      "sha256": "03c672847a6ad91072287802282e5f56f5381a08d2d8802f76db56631049f8f0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001777.600.jpg",
+      "size_bytes": 7975,
+      "sha256": "7d129e6529167451255cd1535f6671364c8aa49d1e500fbe7d767c5ab05e07f1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001777.700.jpg",
+      "size_bytes": 8726,
+      "sha256": "0e6b52d77b80f74c816e4c1305409ce5da6dcc10046950ff2800e72c4a16e5e3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001779.300.jpg",
+      "size_bytes": 13166,
+      "sha256": "9316f734c38b0d7b729c06ba9ece42ed4a528ee268579a7376b7002dcd018858"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001779.400.jpg",
+      "size_bytes": 16930,
+      "sha256": "e9a56c32dd427bf12cc7470b354aabd2b439649d647eb46cc72d8ed6c3916189"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001779.800.jpg",
+      "size_bytes": 23204,
+      "sha256": "02eebe38f293755f1693abb96cb98e70089ee0f6188b965ecab98c3c8c1e74ec"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001780.500.jpg",
+      "size_bytes": 53841,
+      "sha256": "76cda21202440d40aafa1e7bf17ce3ceecbc08e24a79bb7daaf94bf717ad288a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001764.800.jpg",
+      "size_bytes": 22055,
+      "sha256": "6120fc658a00a1e07ac75555660dbfe4542d56a364028ccfa0e1b5b1da88e8c9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001770.900.jpg",
+      "size_bytes": 22393,
+      "sha256": "970ec0562476df912bc160f4f144e044ca6f29d3c0c9c68c929b30af2fa1daa6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001774.400.jpg",
+      "size_bytes": 14732,
+      "sha256": "e946275c8f0f83c9f37cf498cf8a96efbbf59392001af83b29342a81997ad810"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001787.100.jpg",
+      "size_bytes": 21775,
+      "sha256": "82eeccc1734350d02250925a32ebb928a40ba8e3c54c8f0b0b4ebcab8e28c9f8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001796.000.jpg",
+      "size_bytes": 22535,
+      "sha256": "bf8b980dd3823998e01ed90b03e22d175f43b3324b23e247cadbaa8ab801c21b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566/t001797.900.jpg",
+      "size_bytes": 22339,
+      "sha256": "26154b2c8852b9eb9e65465d456956bdd2ba74700a2d31b695068bffd2ac56a0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598/t001799.100.jpg",
+      "size_bytes": 35117,
+      "sha256": "fa2509b67307e0a9336413d7dc270d2e33487b395fa96366efa245852ce1b551"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598/t001799.400.jpg",
+      "size_bytes": 36447,
+      "sha256": "f165530af5feb501cb773e4c4e7ff27b59532853ee9b0775460b01db4fb285e9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598/t001799.800.jpg",
+      "size_bytes": 36251,
+      "sha256": "ed23beded2fff71dc2be132d1af8c3ae8a221c441a94663ea9c57868ffbf9c02"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007397.630.jpg",
+      "size_bytes": 16891,
+      "sha256": "e817542b942b869be8097373f3eda5aac0d19fae9189a45d80da2cfc6f57c166"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007412.930.jpg",
+      "size_bytes": 18198,
+      "sha256": "5cf5dd094da67bdc0599febbea95dd748877c1cf4fd0015f656232ebdb8eb732"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007459.330.jpg",
+      "size_bytes": 20274,
+      "sha256": "c44b2335c0b68c25faff81b9e7de43dd82b82c5ede1213eb8ac1f1d7ee1f057a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0097/t007371.030.jpg",
+      "size_bytes": 19701,
+      "sha256": "56712b46902b850bc02659f39a673f7c6ab35b8c63d7d5661c3447f3b7e38567"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0097/t007371.330.jpg",
+      "size_bytes": 21553,
+      "sha256": "5cd97e95d8234d945c254d21d088d68ff9c34cfda82b12e658b4f941e961fa5b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007447.330.jpg",
+      "size_bytes": 17854,
+      "sha256": "38c13c19b75a8159533398a8226f3b59f07e9ad4cb9791a7f84b74105fb4f1d4"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007447.630.jpg",
+      "size_bytes": 15974,
+      "sha256": "27c0775b57b50ef025739101e81fef003f65c26c61708fb1a73bc17fbb463491"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007449.530.jpg",
+      "size_bytes": 10788,
+      "sha256": "23fe3c5358b17d6433f4f1e9ca37f18f92d34834e1d3259ab514a7333ed1788c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007450.230.jpg",
+      "size_bytes": 10597,
+      "sha256": "1564ae761b09a70a948b66efb9ce6232983c58cf75f4d1088a149e501af6a988"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007458.930.jpg",
+      "size_bytes": 16002,
+      "sha256": "842f15e641ef5254c945e48f563b58f5a2b67976218e823a7bda06d717fbe393"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007459.630.jpg",
+      "size_bytes": 20016,
+      "sha256": "baffc8fff712ff0bedd80df8d532215e126c9069e2620a192b06228c6aaa7efd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007527.430.jpg",
+      "size_bytes": 10751,
+      "sha256": "028a8f41aa72702a78faebc71f53682a162464d8e00f6fc39f628ea1991da3b6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007528.230.jpg",
+      "size_bytes": 9879,
+      "sha256": "790a5d0bcab78d77f2ba84c29d141196ec915c0d269e5821f9103df39f87d49d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007532.030.jpg",
+      "size_bytes": 20175,
+      "sha256": "d61b03a7919fae1ac416331f965211be30644196b6449fcf9e797d89526be118"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007532.330.jpg",
+      "size_bytes": 19979,
+      "sha256": "2b428b1b8311f21758f5bd29c6eed6e0d39a19d4ecb3b7d56986b940e0c63c78"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007532.530.jpg",
+      "size_bytes": 14674,
+      "sha256": "372b541a6e4e9dfdb37f982e57ef7f5c7dd3762ad29c7868c2c7ef60115c6217"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007546.330.jpg",
+      "size_bytes": 45364,
+      "sha256": "e1b0a6a9b956b881a6848bd00ec4c53e00f6a1d1de7437bff6c4b5cb40df729b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007546.930.jpg",
+      "size_bytes": 56224,
+      "sha256": "cd33f3a35c1cede3ea659d4f84e29c2812b64098949299e4292ffb56f672c9cf"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007550.730.jpg",
+      "size_bytes": 23056,
+      "sha256": "733f5419bbcf3ca13482b9072395be116dbd07467873abd74e78f4ae7ce3097b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007552.930.jpg",
+      "size_bytes": 7314,
+      "sha256": "add2cbb156b5fd85c91d92ffd0e26d54fde9ba4803f47a2e7f3c970133b7d15d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007553.230.jpg",
+      "size_bytes": 13356,
+      "sha256": "b7e62ee4fce2854b4f8f654880cdacb677fc5f1e5273f883f78b330af23bcdee"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007555.530.jpg",
+      "size_bytes": 23617,
+      "sha256": "775faac293ae25453a12ea8d3ef9381bca2164ea9728ffa8a06550ce636a1e91"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007559.930.jpg",
+      "size_bytes": 24204,
+      "sha256": "e341f24e1bb242ab858186161da3607c98ced0b9cdc18115b103a467e644e7c6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007551.130.jpg",
+      "size_bytes": 36191,
+      "sha256": "bd6d0b1eae4d6ae7bc2bccb12bf712ec8fc206043f3b62f5d9dcd3601b74dfce"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007552.130.jpg",
+      "size_bytes": 35092,
+      "sha256": "48072a3c6d977afd7899ea11fadd3c0783d44a7e5d6d81b5cd496bb5707ce067"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007553.130.jpg",
+      "size_bytes": 32264,
+      "sha256": "7d0adbac3e514098f60046c66a23724196984f4f400ded3554dd93fa88e7ed73"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007554.130.jpg",
+      "size_bytes": 70507,
+      "sha256": "fd8c9775658389b3a527042ec3070e711d2f8829931818d8dd7939a0b2b35cdb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008186.530.jpg",
+      "size_bytes": 24069,
+      "sha256": "aefa2add49a686b6ca844dafb60124bbff7a42c936d9ed2d3faf55d645715d31"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008199.130.jpg",
+      "size_bytes": 24959,
+      "sha256": "108ef1422f66de23fe2ebd4c20d290206b5620ccc4f09a3e34c933709b532b34"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008206.130.jpg",
+      "size_bytes": 26816,
+      "sha256": "8fa9a7581e377d8e872bb28f2c30c17598086ac4a485966c542fb7ea9ef8f9df"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008219.230.jpg",
+      "size_bytes": 25066,
+      "sha256": "088f6014c858ee1db79e5c9e48e5ea6017802894a1183783de98b0a708be4d63"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008226.730.jpg",
+      "size_bytes": 26116,
+      "sha256": "d459e451884cc2e1a267906112e7de3276906c1a403c8cf0434ffebd14491748"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008243.230.jpg",
+      "size_bytes": 19067,
+      "sha256": "aac1f67204c2be8179399b0981b3113f2d45ed358195ab13a13bc265c74cbc7f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008261.630.jpg",
+      "size_bytes": 25888,
+      "sha256": "381ee8dc313e1ba18c6ff4ee73434ec4b8ee0f65609b36c8b8bfc7c7b08ec2c9"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008187.530.jpg",
+      "size_bytes": 30217,
+      "sha256": "1e77994f76b78b0554f9ab50fd161f9814c7effb3b0388e99a2a91b1c46605bf"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008205.930.jpg",
+      "size_bytes": 28006,
+      "sha256": "c0ad23b217988b8737db0d836955213822d643b20ddd496b9398575b2c2e3995"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008226.330.jpg",
+      "size_bytes": 55750,
+      "sha256": "b269111e467d3726537e77a1f348ca741e16a3880f5c9bf36882addca70ab5c0"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008245.930.jpg",
+      "size_bytes": 54094,
+      "sha256": "a2a1640a6b3fab121c1943cbc5a2d641645e244859c9a35d7dbd7b59ff370b16"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008248.930.jpg",
+      "size_bytes": 54138,
+      "sha256": "a1f8bbf24e416086f1e0706ddbb096683ced09b018db9fc4845bde6a9f5cd889"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008222.530.jpg",
+      "size_bytes": 30759,
+      "sha256": "ca24031db7d2a35a232af4fa1dcbce4167943a006a5c7d9b9e82f612f627ed75"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008227.930.jpg",
+      "size_bytes": 32439,
+      "sha256": "02b79a4c588883f198b606fd49e8f902f1b642626c1049f42d5089f745662493"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008233.830.jpg",
+      "size_bytes": 55416,
+      "sha256": "45b682151ab9c22e6e427b39e98aee82ad5e03ff4d0b6565aa01260162e42e34"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008236.230.jpg",
+      "size_bytes": 55140,
+      "sha256": "3601d424be5ba35d17ec1089ba8561ec3e347de6f981a96d2f333564ec553392"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008239.130.jpg",
+      "size_bytes": 32516,
+      "sha256": "22c32d782b2dc3aabe0de1e5d53ff12b9d3b609d621c6c8c9af8dd6049badd6b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111/t008248.230.jpg",
+      "size_bytes": 31674,
+      "sha256": "9f08c1fc0a2a538993fcdee279f16e0a2205df7875546dd300b6fbc0a0d157c7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111/t008249.030.jpg",
+      "size_bytes": 33713,
+      "sha256": "b1f76993276e56793574744e9f84dd5948fa48ee0b18afb6be6de322411cc776"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111/t008249.430.jpg",
+      "size_bytes": 30242,
+      "sha256": "6183a2d2dcc5b46178577d0b25cbdd5845f1249a5b87cff6fa4d2060c0cae89e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008268.930.jpg",
+      "size_bytes": 14649,
+      "sha256": "ed1afe9d560652929185269a24dba969000c973322bf9a249e89bafa207524a3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008281.230.jpg",
+      "size_bytes": 20437,
+      "sha256": "6edc147a39af473cd01591c208353070d8126545abfc4188527c66ebab83435a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008297.330.jpg",
+      "size_bytes": 23107,
+      "sha256": "756cf3696d09bfc20cd56d5cad41618f72fd263c1f2d820a70d7ba569ceb24bd"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008301.030.jpg",
+      "size_bytes": 18155,
+      "sha256": "6896315b0535428268a48ab699ba1ca4a8a08a89434fc4717372f3f2e405f439"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132/t008270.930.jpg",
+      "size_bytes": 31374,
+      "sha256": "ec91af7ce22bd674748ba62ce1ece689ffae3b94eb82523736d05e0ec212e93e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132/t008271.330.jpg",
+      "size_bytes": 31226,
+      "sha256": "2ad99e46ed0434dd66f7c5b8b6e19208988e611033ca154ce25cb723f03b9360"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132/t008272.630.jpg",
+      "size_bytes": 19485,
+      "sha256": "d2d258006284c87291151a94e4e18309577ab547cecc615a3304a17aee6fc080"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008305.830.jpg",
+      "size_bytes": 17529,
+      "sha256": "7350947339a028708546e98844808159d958c523522d56686f6bd474f0d1e2b3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008309.630.jpg",
+      "size_bytes": 15042,
+      "sha256": "76fac678a748f8775555da3f5499637a8de102d4761199dce73a797a7457ef89"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008309.730.jpg",
+      "size_bytes": 16152,
+      "sha256": "ecd4a873c2a02f628381ed9c3493f587667b2227a3ac5179144381711457d065"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008312.330.jpg",
+      "size_bytes": 8172,
+      "sha256": "35fcd0fc281d0290dee63f1307b98d337f7fe54e9179acf149ae102131ee3d2c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008313.730.jpg",
+      "size_bytes": 8056,
+      "sha256": "d6402996d38cf293fde996581535e88a3daab466a3a7ac2deb06ce4be501e1d2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008330.130.jpg",
+      "size_bytes": 7147,
+      "sha256": "ba2e2117a75fea4730634c33a6d9ebc87c70ae848340a3a69ee9409de27da3e7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008331.030.jpg",
+      "size_bytes": 9381,
+      "sha256": "e7a040775e7a64a17b1acc827cebbf3e7c74dd25c558746c5ae831568e830d1a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008331.430.jpg",
+      "size_bytes": 15519,
+      "sha256": "a41084879bbc32b15df71dfabb4b6ea4540c9f846fd0810a2de548f9b9489caa"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008331.730.jpg",
+      "size_bytes": 16519,
+      "sha256": "a4c7fb1319e15292377c27afe09e6d52ee061f9cae0d07517f09df148686207d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008332.230.jpg",
+      "size_bytes": 23006,
+      "sha256": "03fc83725f1bf7ae8482bb2c5cd847e286c5abd1009432bfe668cbe12ec48578"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008332.830.jpg",
+      "size_bytes": 33583,
+      "sha256": "fbd95768c7b7655d16baa119eb7e72f78bd312778a63f7487a950d69f8314fc8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008333.330.jpg",
+      "size_bytes": 53667,
+      "sha256": "92c38931cba5c0e9e45d4a72971a4db663a174e23e78984cc0ccbf6a02251120"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0049/t003593.700.jpg",
+      "size_bytes": 8660,
+      "sha256": "eec05fb885bd34f312c1bda83fa77cb4b8c5e60572e665960479116ae1ed1744"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0049/t003594.700.jpg",
+      "size_bytes": 8508,
+      "sha256": "750221da7f83d977bf81fe2849a5892a58bf251c92a3aefa40d727052f39625b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0049/t003595.200.jpg",
+      "size_bytes": 13410,
+      "sha256": "7a620aaeba7b2cde66af46bdcd2567d49da383e30126e33aed8a823b557431df"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0049/t003595.600.jpg",
+      "size_bytes": 16161,
+      "sha256": "808eb4c345d43a4126f73b770e514574b319455392010ea62aacba780d52ae41"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0049/t003596.200.jpg",
+      "size_bytes": 28050,
+      "sha256": "6b80c7394f2f643cd64f730bb09225a7d5ac2c55e2e00fcf98f4154969fdbd89"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003650.000.jpg",
+      "size_bytes": 6569,
+      "sha256": "cbd8fa18321d819b6ff4109d4284ff399a200b645675cc51f171504c08391809"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003650.900.jpg",
+      "size_bytes": 9798,
+      "sha256": "787e81018f55c4811f3596aca4617fab6a502ac7b3067af588b1381f560eb94a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003651.100.jpg",
+      "size_bytes": 11285,
+      "sha256": "951eff3d9c92677ea3e43f827a933314147d724f27c078119448ea4dda5d2cbf"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003651.500.jpg",
+      "size_bytes": 14496,
+      "sha256": "f6e56d05f0bab71f48c3930454916d61118546ed9b6703b7d12eb18b6f7fc1b5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003651.900.jpg",
+      "size_bytes": 15149,
+      "sha256": "4630359588476d45e1322393227584f453d8e2cb8617908a4f5d8e49469b77e3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0116/t003652.300.jpg",
+      "size_bytes": 28124,
+      "sha256": "aa1557cfa7d569c9230446ba1435b2847534cd0e0b47d9742550f12f3480523f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003677.400.jpg",
+      "size_bytes": 6937,
+      "sha256": "e8c41fae0aac6d662b31133e20ba313780867cac72111401cb5d9b3825777083"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003679.300.jpg",
+      "size_bytes": 10096,
+      "sha256": "abaec691a42df32c2dc58d86d03188adf4bd667cfe54febd8be086b53ce45ece"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003679.600.jpg",
+      "size_bytes": 11329,
+      "sha256": "f5685263f0aa0ba044cc260eb694b5b15dcc744c7e8eaf95a6b20adf4efea32b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003679.700.jpg",
+      "size_bytes": 18009,
+      "sha256": "6ea6ea79f76c1a50e55ce187bb6e75c34c0e00026b298f7342073b8dd900345c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003680.200.jpg",
+      "size_bytes": 17004,
+      "sha256": "930dbfd0cf372144376be18101894392ba952b66de276e398e204eab7e221194"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003680.600.jpg",
+      "size_bytes": 18694,
+      "sha256": "5ee388d3cb45263797a2af5b68228e9b04e298c98ed572ab74143925ebbbb61d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0151/t003681.000.jpg",
+      "size_bytes": 39750,
+      "sha256": "a8af7f65b26e39e05ff9c5785c34811e0665c2986b0e8ca384ac6808c72cca0d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0195/t003694.300.jpg",
+      "size_bytes": 18697,
+      "sha256": "39c7c72f611e74aaffa650924596520f46183acb225efe212ad3d182cc2b405b"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0195/t003695.800.jpg",
+      "size_bytes": 25170,
+      "sha256": "259b0216eb1d01913335b2c08439e055a454595f6bfd2e5596b5473203bf9b0a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003717.500.jpg",
+      "size_bytes": 8086,
+      "sha256": "f0fffd6abf991de588a4f43f5902b34c01d2b6c63ddb439d26317ff3655130d3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003718.100.jpg",
+      "size_bytes": 8201,
+      "sha256": "2384d121e58c084dc80e98b9e7b41439c95702e898da87473ef9284164142f25"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003718.900.jpg",
+      "size_bytes": 12216,
+      "sha256": "781a0d7b6e1d0ff1dc364e1773a0d9eab4f23bfb9736b6967b907816c87c63f6"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003719.300.jpg",
+      "size_bytes": 13244,
+      "sha256": "45391010bef591ee854f84fafbedb798167c3a9a04fc0e3b118e7408f63a97ef"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003719.900.jpg",
+      "size_bytes": 13365,
+      "sha256": "116194a11617669686b8503fbbd2411587a560fb46e1e70d3df0ac3c2696d355"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003720.300.jpg",
+      "size_bytes": 19852,
+      "sha256": "47a13c81f92ecd139d273b9cc0a7ffc8c78b63a04e0a182239838fdd9c800d44"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0213/t003720.700.jpg",
+      "size_bytes": 26925,
+      "sha256": "bf17a653da37afb62936dfd70d596d25cae4a1c43bc6a917113a8d8e09784875"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0228/t003728.400.jpg",
+      "size_bytes": 39013,
+      "sha256": "b9c88c5accb6dac880dc40e2b5c7f75ea4ba28b4cff56bc5018ea97af63517da"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0233/t003729.600.jpg",
+      "size_bytes": 13893,
+      "sha256": "5e0cfc6076d467d774c32571a5335ca106e4f6427bd5a39da42d43652166732d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0233/t003729.700.jpg",
+      "size_bytes": 33126,
+      "sha256": "5fc07a26426885e3af4584fcf98bbab88849e9343bbbd8581e1fdbd37ce055a1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0253/t003751.600.jpg",
+      "size_bytes": 7546,
+      "sha256": "254f0dab8f4e39fb5b61971f927676be2f7939795fae72908357f14c8494ef6c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0253/t003753.000.jpg",
+      "size_bytes": 12075,
+      "sha256": "6479cfca4d5a44f60def3be78d817cdc78737941218de408206165045cadb928"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0253/t003753.500.jpg",
+      "size_bytes": 16991,
+      "sha256": "66cb07ceef6e3fcb98169f0277aa7522166c2ad888206fab08db4a7cafe4dbeb"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0253/t003753.700.jpg",
+      "size_bytes": 16005,
+      "sha256": "9e4cdfec8fe9a9f8eb6e4c53c2effc968dfb0c6d5bcd60f93348eae42109b62a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0253/t003754.700.jpg",
+      "size_bytes": 21507,
+      "sha256": "1cc4a6427a7a3300a3167d81ff887e85cc1c4fe93c6029da39f365733ead9350"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0343/t003805.700.jpg",
+      "size_bytes": 9964,
+      "sha256": "293fa7d630ee959f00bc88160375bcd74d0a58e64ec47375d0b6f491c54d4f7f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0343/t003806.400.jpg",
+      "size_bytes": 11337,
+      "sha256": "e173e4a8155364ee2f00444bcaab2eb94aa64d61e0cb7d5be7aa451acc093f60"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0343/t003811.300.jpg",
+      "size_bytes": 17463,
+      "sha256": "f09751fff94cd43c79ab6dd36aef449f32cef49951770d7d0e6d0b1b1c8bb979"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0343/t003811.800.jpg",
+      "size_bytes": 16298,
+      "sha256": "3b15de8ec693043e5e84e752a825f92fa766138f0069ea0f90f8a8f25f6bc4c1"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0345/t003806.900.jpg",
+      "size_bytes": 32403,
+      "sha256": "eef6d2fd1c8687bedb6953e64965a7fb0c5ebc26ce0dd8b7ef3ba1e5a10003c7"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0345/t003807.700.jpg",
+      "size_bytes": 31272,
+      "sha256": "9aee82c0dca46263a7aa81978ec1468268602ee6b2b70a742b5b771729b8f104"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0345/t003808.500.jpg",
+      "size_bytes": 37287,
+      "sha256": "f299131ec111671e3bfe59b556091714a8dd14dab821ceff90e89d32d90ac347"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0345/t003808.900.jpg",
+      "size_bytes": 59345,
+      "sha256": "7c20ce4a9c8b86b5c5cef4af4b4883981caaaae9b3a2d92225dcb7c7f5351c29"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0345/t003809.300.jpg",
+      "size_bytes": 29716,
+      "sha256": "9b2ed248e7d4dbc0fb812a8fe3a4a9c974f7c0eaf4467624dffe2b5f8d4aef7c"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003817.000.jpg",
+      "size_bytes": 16209,
+      "sha256": "24beb4952ac69e7ee48eedb321b703cdec8dd98bd2a21878308c1d0e7c53dee3"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003817.200.jpg",
+      "size_bytes": 27176,
+      "sha256": "2ed068fea9514e09e75df39d86550b5b2225b3e3995587ea3e635c57e98f8d25"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003817.300.jpg",
+      "size_bytes": 28278,
+      "sha256": "321059552b9cf99a41927bdd9d6521f8d2c79bab2c81665304e04ffabbcd266e"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003818.200.jpg",
+      "size_bytes": 27276,
+      "sha256": "2d6692c053db68dd460b92ab349a3df5b980b974f5d18588b3f9f3f016f902f8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003818.800.jpg",
+      "size_bytes": 26544,
+      "sha256": "444b9e70db1faa21e8ca134c715f02f1363c6dd813d40e14ddb13c2dc0c7f72a"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003822.700.jpg",
+      "size_bytes": 33892,
+      "sha256": "7410be42e4a2c29979842dfd9346bbd2126a7b5b2ba3897af8b8d5fc94cb692f"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003822.800.jpg",
+      "size_bytes": 13387,
+      "sha256": "f57abbaf6ed12e0794c27fba7001bdf21d4d826b6e351c0c25b40a04f31e5f76"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0353/t003823.500.jpg",
+      "size_bytes": 35050,
+      "sha256": "539c80a0494caa3e7a5fd572bfe6e028a1aad385252ea24c64648c3b30ee240d"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0372/t003827.200.jpg",
+      "size_bytes": 14287,
+      "sha256": "e4c20b3caf916cd738074cd8015c95c561a8bb8dc44e6a7ff8aa02fbacd62cf5"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0372/t003828.500.jpg",
+      "size_bytes": 35027,
+      "sha256": "bbad6cfbc8d14d93101417f4449e5f524bbd1804c071b621930298412b51dbe2"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003836.400.jpg",
+      "size_bytes": 38585,
+      "sha256": "2f7b23292b488ffa44211fda5083c5deae42d4022ba1ab9409c73591cbb89416"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003836.700.jpg",
+      "size_bytes": 14619,
+      "sha256": "919280e096abf792ed539db23d913fd27a3a07cc19e3bbad40b4581b3cb1d070"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003836.900.jpg",
+      "size_bytes": 38998,
+      "sha256": "7f87f75db1b6c920a387dda2215a8ced4500e9d3c3d1fce166ea22280bef7483"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003837.500.jpg",
+      "size_bytes": 33864,
+      "sha256": "f8b5d2116b2089fe4562e6a72d19e7474329426bdc6e2db06b8220fc1957bcce"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003838.400.jpg",
+      "size_bytes": 23493,
+      "sha256": "b45cbeb3f4920661d59776728348206ffb4c8c4eea222da1ccd0ac7e7406fd64"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003839.400.jpg",
+      "size_bytes": 26672,
+      "sha256": "17b86980f1ac6d6dcfed7c7faf204e510284606791bb23207cf16e7923eb25ad"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003839.500.jpg",
+      "size_bytes": 6760,
+      "sha256": "d9f05757456de0cfaec1836f3ba97f151731e8a67342bbde75369a38a9e296ef"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003839.900.jpg",
+      "size_bytes": 5415,
+      "sha256": "d24a8637b894659c4840778b6e9d69e85f4fc8dba782be81fadd3f6c7d799572"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0398/t003837.900.jpg",
+      "size_bytes": 15786,
+      "sha256": "23beefa703b4366e7adb38ab11a37ab894d89310d196985254c1bfee5f61cfd8"
+    },
+    {
+      "path": "review/holdout_reviews/holdout_v1_review/frames/holdout-rollski_oederan_kontrollpunkt-negative1/track-0398/t003838.100.jpg",
+      "size_bytes": 32239,
+      "sha256": "6673e326196ff4b6974a0f0fcff88305962f0f8ad6544012e35fb5ba0b06a6e8"
+    }
+  ]
+}

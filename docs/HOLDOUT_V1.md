@@ -164,13 +164,13 @@ Vollständiger Report: `review/holdout_reviews/holdout_v1_review/report.md`.
 | Erdmannsdorf | `role_blocked` | 223 | 2/25 (8 %) | 18 (5–56) |
 | Erdmannsdorf | `lifecycle_blocked` | 53 | 0/12 | 0 (0–13) |
 | Rollski | `reference` | 62 | 12/25 (48 %) | 30 (19–41) |
-| Rollski | `role_blocked` | 250 | 7/24 (29 %) | 73 (37–123) |
+| Rollski | `role_blocked` | 250 | 8/25 (32 %) | 80 (43–129) |
 | Rollski | `lifecycle_blocked` | 27 | 0/12 | 0 (0–7) |
 
 * **Rolle (Bewegungsmodus):** In Erdmannsdorf verliert das Gate wenig
   (Punktschätzung rund 8 % der relevanten geeigneten Tracks). Bei Rollski
-  verliert es mehr relevante Tracks, als es durchlässt: rund 70 % (grob
-  47–87 %). Gemessen ist das Gate *ohne* Bildmodell.
+  verliert es mehr relevante Tracks, als es durchlässt: rund 73 % (grob
+  51–87 %). Gemessen ist das Gate *ohne* Bildmodell.
 * **Lifecycle:** 0 von 24 nie bestätigten, geometrisch geeigneten Tracks
   sind relevant. Kein wesentlicher Verlust.
 * **Präzision des Gates:** Von den Tracks, die heute den Localizer erreichen,
@@ -179,8 +179,33 @@ Vollständiger Report: `review/holdout_reviews/holdout_v1_review/report.md`.
 * **Lesbarkeit:** Bei Rollski ist die BIB häufig sichtbar, aber nicht lesbar
   (`reference` 12 sichtbar, 7 lesbar); in Erdmannsdorf sind fast alle
   sichtbaren BIBs lesbar.
-* **Größenleiter:** nicht beantwortet (0 von 94 Bildern). Die Größenfrage ist
-  damit offen.
+* **Größenleiter:** nur 12 von 97 Bildern in 4 Tracks beantwortet und bewusst
+  abgebrochen – sie misst bei Rollski nicht die Größe (nächster Abschnitt).
+  Die Größenfrage bleibt offen.
+
+### Befund aus der Sichtung: BIB-Sichtbarkeit ist zeitlich spärlich
+
+Bei Rollski und Skilanglauf ist die BIB derselben Person innerhalb weniger
+Sekunden oft nur auf wenigen Bildern erkennbar – Arme, Stöcke und die
+Körperdrehung im Schritt verdecken sie immer wieder, auch bei 5 ausgewerteten
+Bildern je Sekunde. Die beantworteten Leitern zeigen das direkt: Track 490
+ist bei 126 px sichtbar, bei 154 px nicht zu sehen, bei 187 px lesbar; Track
+428 bei 117 px sichtbar, bei 159 px lesbar, bei 194 px wieder nur sichtbar.
+
+Folgen:
+
+* **Ein Bild je Größenband misst den Moment, nicht die Größe.** Eine
+  Größenschwelle lässt sich für diese Sportarten nur aus dem *besten* Bild
+  eines Größenbereichs bestimmen, also aus vielen Bildern je Band.
+* **Die Bildauswahl wird wichtiger als die Größenschwelle.** M3 wählt je
+  Track vier zeitlich verteilte Bilder nach Größe, Schärfe und Detection –
+  ohne Rücksicht darauf, ob die BIB gerade frei ist. Bei spärlicher
+  Sichtbarkeit verfehlt das leicht genau die wenigen brauchbaren Momente.
+  Das betrifft den Localizer-Recall pro Track unmittelbar.
+* **Für den Live-Betrieb** heißt das: viele Versuche je Track in dichter
+  zeitlicher Folge und Aggregation über den Track, statt weniger
+  ausgewählter Bilder. Wie dicht, ist eine Messfrage (Detektion läuft mit
+  10 Bildern je Sekunde).
 
 Abweichung vom Protokoll, offen dokumentiert: Das eingefrorene Instrument
 verlangte die BIB-Frage auch bei Nicht-Athleten und behandelte Tracks mit
@@ -226,7 +251,7 @@ Lauf, Seed und Code erzeugt dieselben 124 Tracks, dieselben Bildzeitpunkte und
 
 ## Empfohlene Reihenfolge
 
-1. **Review** (124 Tracks, etwa 45 Minuten) und `python3 review/holdout_review.py report`.
+1. ~~Review~~ – erledigt, Ergebnisse oben.
 2. **BIB-Boxen auf Holdout-Crops** als echter Holdout-Testsatz für jedes
    künftige Modell, getrennt nach Quelle.
 3. **Ohne neuen Detektionslauf:** den bestehenden Localizer auch auf die
@@ -234,5 +259,11 @@ Lauf, Seed und Code erzeugt dieselben 124 Tracks, dieselben Bildzeitpunkte und
    den vorhandenen Rohdaten mit `--roles alle --include-provisional`). Das zeigt, ob der Localizer
    selbst Athleten von Nicht-Athleten trennt – die eigentliche Frage hinter dem
    Rollen-Gate.
-4. Erst danach Architektur (Rolle als Evidenz/Priorität statt Gate),
+4. **Zeitliche Dichte messen, ohne neue Annotation:** den bestehenden
+   Localizer auf *allen* Detektionsbildern der als relevant beurteilten Tracks
+   laufen lassen (statt auf vier M3-Crops). Gemessen wird je Track, auf wie
+   vielen Bildern und in welchen Abständen eine BIB-Box in der Torsozone
+   erscheint, und ob „irgendein Bild“ deutlich mehr Tracks findet als die
+   M3-Auswahl.
+5. Erst danach Architektur (Rolle als Evidenz/Priorität statt Gate),
    Größenkriterium und ein kontrolliertes Trainingsexperiment.

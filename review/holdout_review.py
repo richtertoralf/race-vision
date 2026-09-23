@@ -535,6 +535,9 @@ def render_markdown(report: dict) -> str:
         for r in reasons:
             lines.append(f"* {r['source']} / {r['stratum']}: {r['not_visible_reasons']}")
     lines += ["", "## Größenleiter (dieselbe Person, BIB im besten Bild sichtbar)", "",
+              "Nur ein Bild je Größenband. Bei Rollski/Skilanglauf wechselt die Sichtbarkeit der BIB "
+              "innerhalb weniger Bilder (Arme, Stöcke, Drehung); ein einzelnes Bild misst dann den "
+              "Moment, nicht die Größe. Keine Größenkurve – siehe docs/HOLDOUT_V1.md.", "",
               "| Quelle | Pixelhöhe | Tracks | lesbar | sichtbar |", "|---|---|---:|---|---|"]
     for r in report["ladder_by_px"]:
         lines.append(f"| {r['source']} | {r['px_bin']} | {r['tracks']} | "

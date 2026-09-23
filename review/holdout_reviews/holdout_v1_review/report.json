@@ -4,14 +4,12 @@
   "unit": "Tracks (keine Personen; Fragmentierung nicht korrigiert)",
   "status": {
     "entries": 124,
-    "gate_evaluable": 123,
-    "not_evaluable": [
-      "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490"
-    ],
-    "ladder_expected_tracks": 34,
-    "ladder_answered_tracks": 0,
-    "ladder_expected_frames": 94,
-    "ladder_answered_frames": 0
+    "gate_evaluable": 124,
+    "not_evaluable": [],
+    "ladder_expected_tracks": 35,
+    "ladder_answered_tracks": 4,
+    "ladder_expected_frames": 97,
+    "ladder_answered_frames": 12
   },
   "strata": [
     {
@@ -303,42 +301,42 @@
       "stratum": "role_blocked",
       "population": 250,
       "sampled": 25,
-      "judged": 24,
+      "judged": 25,
       "census": false,
       "athlete": {
-        "k": 11,
-        "n": 24,
-        "p": 0.4583333333333333,
+        "k": 12,
+        "n": 25,
+        "p": 0.48,
         "ci95": [
-          0.2789105835168143,
-          0.6492544644689336
+          0.30031003928960015,
+          0.6650178204685269
         ]
       },
       "bib_visible": {
-        "k": 7,
-        "n": 24,
-        "p": 0.2916666666666667,
+        "k": 8,
+        "n": 25,
+        "p": 0.32,
         "ci95": [
-          0.14914460334164278,
-          0.49168063658709704
+          0.17204987516891143,
+          0.5159008626542329
         ]
       },
       "bib_readable": {
         "k": 6,
-        "n": 24,
-        "p": 0.25,
+        "n": 25,
+        "p": 0.24,
         "ci95": [
-          0.1199920347934233,
-          0.4489982531210644
+          0.11496157730326725,
+          0.43430059955238565
         ]
       },
       "relevant": {
-        "k": 7,
-        "n": 24,
-        "p": 0.2916666666666667,
+        "k": 8,
+        "n": 25,
+        "p": 0.32,
         "ci95": [
-          0.14914460334164278,
-          0.49168063658709704
+          0.17204987516891143,
+          0.5159008626542329
         ]
       },
       "not_visible_reasons": {
@@ -346,10 +344,10 @@
         "none_worn": 2
       },
       "relevant_tracks_est": {
-        "est": 72.91666666666667,
+        "est": 80.0,
         "ci95": [
-          37.286150835410695,
-          122.92015914677427
+          43.01246879222786,
+          128.9752156635582
         ]
       }
     },
@@ -472,5 +470,121 @@
       "not_visible_reasons": {}
     }
   ],
-  "ladder_by_px": []
+  "ladder_by_px": [
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "<100 px",
+      "tracks": 1,
+      "readable": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ]
+      },
+      "visible": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "100-130 px",
+      "tracks": 1,
+      "readable": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "visible": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "100-130 px",
+      "tracks": 3,
+      "readable": {
+        "k": 0,
+        "n": 4,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      },
+      "visible": {
+        "k": 4,
+        "n": 4,
+        "p": 1.0,
+        "ci95": [
+          0.5100999795960008,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "130-160 px",
+      "tracks": 2,
+      "readable": {
+        "k": 1,
+        "n": 2,
+        "p": 0.5,
+        "ci95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      },
+      "visible": {
+        "k": 1,
+        "n": 2,
+        "p": 0.5,
+        "ci95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "160-200 px",
+      "tracks": 3,
+      "readable": {
+        "k": 1,
+        "n": 3,
+        "p": 0.3333333333333333,
+        "ci95": [
+          0.0614903152761605,
+          0.7923450448735121
+        ]
+      },
+      "visible": {
+        "k": 3,
+        "n": 3,
+        "p": 1.0,
+        "ci95": [
+          0.43849391955098227,
+          1.0
+        ]
+      }
+    }
+  ]
 }

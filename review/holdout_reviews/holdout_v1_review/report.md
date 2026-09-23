@@ -6,9 +6,9 @@ Anteile: k/n (Anteil; 95-%-Wilson-Intervall). Hochrechnung = Anteil × Schichtgr
 
 ## Datenlage
 
-* Einträge: 124, davon für die Schichten auswertbar (Person, bei Athleten auch BIB): 123
-* nicht auswertbar: holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490
-* Größenleiter: 0/94 Bilder in 0/34 Tracks beantwortet
+* Einträge: 124, davon für die Schichten auswertbar (Person, bei Athleten auch BIB): 124
+* nicht auswertbar: –
+* Größenleiter: 12/97 Bilder in 4/35 Tracks beantwortet
 
 ## Schichten
 
@@ -20,7 +20,7 @@ Anteile: k/n (Anteil; 95-%-Wilson-Intervall). Hochrechnung = Anteil × Schichtgr
 | erdmannsdorf | geometry_blocked | 302 | 0/0 | – | – | – | – | – |
 | erdmannsdorf | provisional_other | 125 | 0/0 | – | – | – | – | – |
 | rollski_oederan_kontrollpunkt | reference | 62 | 25/25 | 17/25 (68%; 48%–83%) | 12/25 (48%; 30%–67%) | 7/25 (28%; 14%–48%) | 12/25 (48%; 30%–67%) | 30 (19–41) |
-| rollski_oederan_kontrollpunkt | role_blocked | 250 | 24/25 | 11/24 (46%; 28%–65%) | 7/24 (29%; 15%–49%) | 6/24 (25%; 12%–45%) | 7/24 (29%; 15%–49%) | 73 (37–123) |
+| rollski_oederan_kontrollpunkt | role_blocked | 250 | 25/25 | 12/25 (48%; 30%–67%) | 8/25 (32%; 17%–52%) | 6/25 (24%; 11%–43%) | 8/25 (32%; 17%–52%) | 80 (43–129) |
 | rollski_oederan_kontrollpunkt | lifecycle_blocked | 27 | 12/12 | 0/12 (0%; 0%–24%) | 0/12 (0%; 0%–24%) | 0/12 (0%; 0%–24%) | 0/12 (0%; 0%–24%) | 0 (0–7) |
 | rollski_oederan_kontrollpunkt | geometry_blocked | 832 | 0/0 | – | – | – | – | – |
 | rollski_oederan_kontrollpunkt | provisional_other | 492 | 0/0 | – | – | – | – | – |
@@ -35,5 +35,12 @@ Anteile: k/n (Anteil; 95-%-Wilson-Intervall). Hochrechnung = Anteil × Schichtgr
 
 ## Größenleiter (dieselbe Person, BIB im besten Bild sichtbar)
 
+Nur ein Bild je Größenband. Bei Rollski/Skilanglauf wechselt die Sichtbarkeit der BIB innerhalb weniger Bilder (Arme, Stöcke, Drehung); ein einzelnes Bild misst dann den Moment, nicht die Größe. Keine Größenkurve – siehe docs/HOLDOUT_V1.md.
+
 | Quelle | Pixelhöhe | Tracks | lesbar | sichtbar |
 |---|---|---:|---|---|
+| erdmannsdorf | <100 px | 1 | 2/2 (100%; 34%–100%) | 2/2 (100%; 34%–100%) |
+| erdmannsdorf | 100-130 px | 1 | 1/1 (100%; 21%–100%) | 1/1 (100%; 21%–100%) |
+| rollski_oederan_kontrollpunkt | 100-130 px | 3 | 0/4 (0%; 0%–49%) | 4/4 (100%; 51%–100%) |
+| rollski_oederan_kontrollpunkt | 130-160 px | 2 | 1/2 (50%; 9%–91%) | 1/2 (50%; 9%–91%) |
+| rollski_oederan_kontrollpunkt | 160-200 px | 3 | 1/3 (33%; 6%–79%) | 3/3 (100%; 44%–100%) |

@@ -4,7 +4,7 @@
   "checkpoint": "review/bib_runs/feasibility_v1/best",
   "checkpoint_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
   "ground_truth_sha256": "c3f8685c9a2fff526e256e1806ab5db7126631f74ea7716616cf3c083a182305",
-  "code": "49a71fb3efbe0b3d921495705e1fc9ae86de49cc",
+  "code": "d92bb06c4a30e2bb3e00c3a25ce79b1d1257ac10",
   "iou_main": 0.5,
   "iou_loose": 0.3,
   "fp_budget_per_image": 0.1,

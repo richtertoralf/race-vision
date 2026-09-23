@@ -153,6 +153,43 @@ Tracks steht daneben. Bei 25 je Schicht ist ein Anteil auf etwa ±19
 Prozentpunkte bestimmt; das reicht für die Frage „vernachlässigbar oder
 wesentlich“, nicht für Feinvergleiche.
 
+## Ergebnisse `holdout_v1_review` (Sichtung 2026-09-23)
+
+Vollständiger Report: `review/holdout_reviews/holdout_v1_review/report.md`.
+„Relevant“ = Athlet mit mindestens sichtbarer BIB. Tracks, keine Personen.
+
+| Quelle | Schicht | N | relevant | Tracks gesch. (95 %) |
+|---|---|---:|---|---|
+| Erdmannsdorf | `reference` | 287 | 17/25 (68 %) | 195 (139–238) |
+| Erdmannsdorf | `role_blocked` | 223 | 2/25 (8 %) | 18 (5–56) |
+| Erdmannsdorf | `lifecycle_blocked` | 53 | 0/12 | 0 (0–13) |
+| Rollski | `reference` | 62 | 12/25 (48 %) | 30 (19–41) |
+| Rollski | `role_blocked` | 250 | 7/24 (29 %) | 73 (37–123) |
+| Rollski | `lifecycle_blocked` | 27 | 0/12 | 0 (0–7) |
+
+* **Rolle (Bewegungsmodus):** In Erdmannsdorf verliert das Gate wenig
+  (Punktschätzung rund 8 % der relevanten geeigneten Tracks). Bei Rollski
+  verliert es mehr relevante Tracks, als es durchlässt: rund 70 % (grob
+  47–87 %). Gemessen ist das Gate *ohne* Bildmodell.
+* **Lifecycle:** 0 von 24 nie bestätigten, geometrisch geeigneten Tracks
+  sind relevant. Kein wesentlicher Verlust.
+* **Präzision des Gates:** Von den Tracks, die heute den Localizer erreichen,
+  sind 80 % (Erdmannsdorf) bzw. 68 % (Rollski) Athleten, relevant 68 % bzw.
+  48 %.
+* **Lesbarkeit:** Bei Rollski ist die BIB häufig sichtbar, aber nicht lesbar
+  (`reference` 12 sichtbar, 7 lesbar); in Erdmannsdorf sind fast alle
+  sichtbaren BIBs lesbar.
+* **Größenleiter:** nicht beantwortet (0 von 94 Bildern). Die Größenfrage ist
+  damit offen.
+
+Abweichung vom Protokoll, offen dokumentiert: Das eingefrorene Instrument
+verlangte die BIB-Frage auch bei Nicht-Athleten und behandelte Tracks mit
+offener Leiter als unvollständig; nach dieser Regel wären nur 19 Urteile
+auswertbar gewesen. Die Rohurteile wurden unverändert committet, erst danach
+die Regel geändert: BIB nur bei Athleten oder unklarer Person, Leiter
+getrennt ausgewiesen. Die Relevanzdefinition bleibt dieselbe (Nicht-Athleten
+sind nie relevant). Ein Track (Person offen) ist nicht auswertbar.
+
 ## Eingefrorener Stand und Wiederherstellung
 
 Das Messinstrument wurde **vor der ersten manuellen Annotation** eingefroren.

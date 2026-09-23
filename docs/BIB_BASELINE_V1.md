@@ -60,6 +60,33 @@ verwendet im Holdout-Review und in der temporalen Studie): 37 Bilder mit
 Treffer, davon ist die beste Box in 19 Fällen die Ziel-BIB und in 18 Fällen
 **keine BIB**. Bei Crosslauf sind es 6 echte gegenüber 11 falschen.
 
+## Erweitertes dev (holdout-v1-bibs dev + dev2)
+
+Nach der Erweiterung ([BIB_DATASET.md](BIB_DATASET.md#holdout-v1-bibs-dev2))
+enthält dev 460 Bilder aus 233 Tracks mit 179 Ziel-BIBs, davon 65 lesbar. Die
+Zahlen oben (144 Bilder) bleiben als erste Messung stehen. Beide Teile liefern
+dasselbe Bild (Recall bei 0,10: 47 % bzw. 46 %).
+
+| Kennzahl (IoU ≥ 0,3, Schwelle 0,10, 95 %-Intervall) | gesamt | Crosslauf | Rollski |
+|---|---|---|---|
+| Recall Ziel-BIB | 82/179 = 46 % (39–53) | 37/74 = 50 % | 45/105 = 43 % |
+| Recall lesbare Ziel-BIB | 48/65 = **74 %** (62–83) | 20/21 = **95 %** | 28/44 = **64 %** |
+| Recall nicht lesbare Ziel-BIB | 34/114 = 30 % | 17/53 | 17/61 |
+| Recall Schicht A / B | 59 % / 32 % | 65 % / 23 % | 53 % / 35 % |
+| Fehltreffer je Bild (ohne BIB) | 0,37 (0,46) | 0,48 (0,60) | 0,27 (0,28) |
+| Primärkennzahl (IoU ≥ 0,5, ≤ 0,10 Fehltreffer je Bild) | 23 % (Bootstrap 16–30) | 24 % | 31 % |
+| operative Treffer, davon keine BIB | 122, davon 45 | 59, davon 27 | 63, davon 18 |
+
+*Gedeutet:* Auf Crosslauf-Startnummern (Papier, weiß) findet `feasibility_v1`
+lesbare BIBs fast immer; die Schwäche liegt bei den Rollski-Westen und bei
+Fehltreffern auf Crosslauf-Einblendungen. Das bestätigt Befund 4 mit
+belastbarer Zahl.
+
+**Lesbarkeit nach BIB-Höhe** (modellfrei, alle 718 annotierten Bilder, 257
+Ziel-BIBs): unter 17 px 10/103 lesbar, 17–20 px 9/33, 20–26 px 32/52, ab 26 px
+49/69. Rollski-Westen sind schon ab 14–17 px teilweise lesbar (10/30), weil die
+Ziffern die Fläche stärker ausfüllen.
+
 ## Befunde
 
 ### 1. Die Generalisierung ist das Hauptproblem, nicht Feinheiten der Pipeline
@@ -162,11 +189,15 @@ getrennt berichtet (so bereits in [BIB_EVALUATION.md](BIB_EVALUATION.md)).
 
 ## Grenzen dieser Messung
 
-- **dev ist zu klein für feine Modellwahl.** Mit 45 Ziel-BIBs (18 lesbar)
-  unterscheidet dev nur Modelle, die sich um etwa 20 Prozentpunkte
-  unterscheiden.
+- **dev ist klein.** Mit 45 Ziel-BIBs (18 lesbar) unterschied dev nur
+  Modelle mit etwa 20 Prozentpunkten Abstand; nach der Erweiterung (179 bzw.
+  65) liegt die Grenze bei etwa 10–15 Prozentpunkten.
 - Der Arbeitspunkt der Primärkennzahl wird auf denselben Daten gewählt, auf
   denen er gemessen wird. Das ist optimistisch, für Vergleiche aber fair.
 - YouTube-Material (720p AV1 mit 0,9 Mbit/s bzw. 1080p mit 1,9 Mbit/s) mit
-  Einblendungen; ob es die späteren Kameras vertritt, ist offen.
+  Einblendungen. Im geplanten Betrieb ist das Material nach Angabe des
+  Projekts besser (1080p, 25 oder 50 fps, höhere Bitrate, bessere
+  Kamerapositionen); auch früheres Material war schwach (Bräunsdorf etwa
+  0,6 Mbit/s wegen schlechten Mobilfunks, ein Rollski-Wettkampf in Oberhof
+  720p mit einfacher Kamera). Die Zahlen hier sind eher eine Untergrenze.
 - Eine annotierende Person, keine Doppelannotation.

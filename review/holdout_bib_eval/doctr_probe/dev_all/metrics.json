@@ -1,0 +1,3340 @@
+{
+  "doctr": "v1.1.0",
+  "detector": "db_resnet50",
+  "recognizer": "parseq",
+  "seconds": [
+    {
+      "images": 460,
+      "seconds": 1340.6
+    }
+  ],
+  "n_images": 460,
+  "reading_readable_targets": {
+    "oracle/text": {
+      "correct": 39,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 11,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 28,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 8,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 14,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 17,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "BUS",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "85",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "37",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "Baur",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "Ra",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "501",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "174",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "Bet",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "871",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "ar",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "1100",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "ne",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "1557",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "m",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "Sany",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "EBI",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "E",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "Mara",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "D",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "567",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "une",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "TVA",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "BU",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "120",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "125",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "924",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "AN3",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "6033",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "552",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "US",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93,",
+          "correct": true
+        }
+      ]
+    },
+    "oracle/digits": {
+      "correct": 40,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 12,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 28,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 8,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 14,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 18,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "81",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "85",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "37",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "8888",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "19",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "501",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "174",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "804",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "871",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "31",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "100",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "110",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "1557",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "1",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "540",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "5511",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "1",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "318",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "567",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "103",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "80",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "120",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "125",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "924",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "603",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "552",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "113",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        }
+      ]
+    },
+    "v1top/text": {
+      "correct": 28,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 8,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 20,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 7,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 12,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 9,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "BUS",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "85",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "888",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "ses",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "85",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "RES",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "507",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "180",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "620",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "an",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "(100",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "mo",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "1557",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "ma",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "Sar",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "Eert",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "E",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163\"",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "-",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "SELL",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "E",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "5597",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "UT",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "ma",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "BO",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "la",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "20",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "123)",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "4",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "M3",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "562",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "115",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93.",
+          "correct": true
+        }
+      ]
+    },
+    "v1top/digits": {
+      "correct": 27,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 7,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 20,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 7,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 12,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 8,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "808",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "85",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "888",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "565",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "85",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "195",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "507",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "180",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "620",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "23",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "1100",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "00",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "1557",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "1",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "541",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "5811",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "1",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "5",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "101",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "6",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "5597",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "113",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "80",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "11",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "20",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "1133",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "4",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "562",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "115",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        }
+      ]
+    },
+    "e2e/text": {
+      "correct": 41,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 17,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 24,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 6,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 15,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 20,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "21",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "9",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "507",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "174",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "100",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "1585",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "554",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "567",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "8644",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "125",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "413",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "562",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "552",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "115",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        }
+      ]
+    },
+    "e2e/digits": {
+      "correct": 41,
+      "n": 65,
+      "by_source": {
+        "erdmannsdorf": {
+          "correct": 17,
+          "n": 21
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "correct": 24,
+          "n": 44
+        }
+      },
+      "by_height": {
+        "<20 px": {
+          "correct": 6,
+          "n": 13
+        },
+        "20-25 px": {
+          "correct": 15,
+          "n": 23
+        },
+        ">=25 px": {
+          "correct": 20,
+          "n": 29
+        }
+      },
+      "rows": [
+        {
+          "image": "holdout_v1_bibs#43",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.0,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#48",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.2,
+          "truth": "80",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#65",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.7,
+          "truth": "85",
+          "read": "5",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#92",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.1,
+          "truth": "81/87",
+          "read": "2",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#116",
+          "source": "erdmannsdorf",
+          "bib_height": 26.9,
+          "truth": "579",
+          "read": "579",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#118",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.0,
+          "truth": "81",
+          "read": "81",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#133",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.1,
+          "truth": "94",
+          "read": "94",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#157",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.5,
+          "truth": "88",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#178",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#179",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#241",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 26.2,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#245",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.6,
+          "truth": "79",
+          "read": "9",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#250",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 34.5,
+          "truth": "79",
+          "read": "79",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#282",
+          "source": "erdmannsdorf",
+          "bib_height": 26.4,
+          "truth": "507",
+          "read": "507",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#298",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "572",
+          "read": "572",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#315",
+          "source": "erdmannsdorf",
+          "bib_height": 42.3,
+          "truth": "174",
+          "read": "174",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs#325",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.9,
+          "truth": "80",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs#381",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.1,
+          "truth": "79",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#4",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.3,
+          "truth": "114",
+          "read": "114",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#6",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 18.8,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#9",
+          "source": "erdmannsdorf",
+          "bib_height": 30.8,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#21",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.1,
+          "truth": "81",
+          "read": "1",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#26",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.7,
+          "truth": "89",
+          "read": "89",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#32",
+          "source": "erdmannsdorf",
+          "bib_height": 52.4,
+          "truth": "100",
+          "read": "100",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#39",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.4,
+          "truth": "114",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#42",
+          "source": "erdmannsdorf",
+          "bib_height": 49.1,
+          "truth": "585",
+          "read": "15851",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#47",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 19.4,
+          "truth": "112",
+          "read": "112",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#69",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#77",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.0,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#78",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.6,
+          "truth": "87",
+          "read": "87",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#96",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.4,
+          "truth": "82",
+          "read": "82",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#105",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.1,
+          "truth": "117",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#109",
+          "source": "erdmannsdorf",
+          "bib_height": 25.7,
+          "truth": "414",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#115",
+          "source": "erdmannsdorf",
+          "bib_height": 30.0,
+          "truth": "554",
+          "read": "554",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#116",
+          "source": "erdmannsdorf",
+          "bib_height": 63.6,
+          "truth": "126",
+          "read": "126",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#119",
+          "source": "erdmannsdorf",
+          "bib_height": 24.1,
+          "truth": "542",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#120",
+          "source": "erdmannsdorf",
+          "bib_height": 61.3,
+          "truth": "163",
+          "read": "163",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#139",
+          "source": "erdmannsdorf",
+          "bib_height": 53.0,
+          "truth": "413",
+          "read": "13",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#140",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.5,
+          "truth": "115",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#141",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.6,
+          "truth": "112",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#142",
+          "source": "erdmannsdorf",
+          "bib_height": 47.9,
+          "truth": "567",
+          "read": "567",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#143",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 29.3,
+          "truth": "79",
+          "read": "000",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#161",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.4,
+          "truth": "117",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#170",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 15.6,
+          "truth": "116",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#177",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 32.8,
+          "truth": "86",
+          "read": "8644",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#201",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 28.2,
+          "truth": "86",
+          "read": "80",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#202",
+          "source": "erdmannsdorf",
+          "bib_height": 42.4,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#204",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "92",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#207",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 17.1,
+          "truth": "81",
+          "read": "11",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#213",
+          "source": "erdmannsdorf",
+          "bib_height": 42.0,
+          "truth": "520",
+          "read": "520",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#217",
+          "source": "erdmannsdorf",
+          "bib_height": 28.6,
+          "truth": "125",
+          "read": "125",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#219",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.8,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#223",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 23.7,
+          "truth": "86",
+          "read": "86",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#236",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 16.1,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#242",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.2,
+          "truth": "92",
+          "read": "92",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#247",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.3,
+          "truth": "92",
+          "read": "",
+          "correct": false
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#259",
+          "source": "erdmannsdorf",
+          "bib_height": 62.7,
+          "truth": "413",
+          "read": "413",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#271",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 24.6,
+          "truth": "113",
+          "read": "113",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#283",
+          "source": "erdmannsdorf",
+          "bib_height": 22.0,
+          "truth": "585",
+          "read": "585",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#299",
+          "source": "erdmannsdorf",
+          "bib_height": 39.5,
+          "truth": "562",
+          "read": "562",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#301",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 21.2,
+          "truth": "91",
+          "read": "91",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#304",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.3,
+          "truth": "90",
+          "read": "90",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#305",
+          "source": "erdmannsdorf",
+          "bib_height": 51.4,
+          "truth": "552",
+          "read": "552",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#308",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 22.8,
+          "truth": "115",
+          "read": "115",
+          "correct": true
+        },
+        {
+          "image": "holdout_v1_bibs_dev2#310",
+          "source": "rollski_oederan_kontrollpunkt",
+          "bib_height": 20.7,
+          "truth": "93",
+          "read": "93",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "e2e_detection": {
+    "bib_found": {
+      "other_person": {
+        "k": 2,
+        "n": 23
+      },
+      "target_readable": {
+        "k": 51,
+        "n": 65
+      },
+      "target_unreadable": {
+        "k": 7,
+        "n": 114
+      }
+    },
+    "words_by_place": {
+      "other_bib/number": 1,
+      "other_bib/text": 1,
+      "outside_bib/number": 203,
+      "outside_bib/text": 786,
+      "target_bib/number": 50,
+      "target_bib/text": 18
+    },
+    "numbers_in_torso_not_on_target_bib": 59,
+    "images_with_such_a_number": 35
+  }
+}

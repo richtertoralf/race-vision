@@ -101,9 +101,55 @@ kleinere Eingangsgrößen wurden nicht versucht.
    trifft die BIB oft, aber seine Box taugt schlechter zum Lesen als die
    menschliche Box.
 
-**Hypothesen**, noch nicht geprüft: Ein auf Ziffern beschränkter Erkenner
-würde einen Teil der Lesefehler beheben. Kleinere Eingangsgrößen würden docTR
-deutlich schneller machen, ohne lesbare BIBs zu verlieren.
+**Hypothese**, noch nicht geprüft: Kleinere Eingangsgrößen würden docTR
+deutlich schneller machen, ohne lesbare BIBs zu verlieren. Die zweite
+Hypothese (Ziffernmaske) ist im folgenden Abschnitt geprüft und widerlegt.
+
+## Nachmessung: erweitertes dev und Ziffernmaske
+
+Auf dem erweiterten dev (460 Bilder, 65 lesbare Ziel-BIBs mit Nummer; Nummern
+aus `holdout-v1-bibs-dev2` bzw. `transcriptions_dev.json`), nur noch mit
+`db_resnet50`. Jede Lesung zusätzlich mit **Ziffernmaske**: Die Ausgabeschicht
+des Erkenners lässt beim Dekodieren nur Ziffern und Wortende zu (echtes
+eingeschränktes Dekodieren, kein nachträgliches Umdeuten). Ergebnisse unter
+`review/holdout_bib_eval/doctr_probe/dev_all/`; die erste Messung oben bleibt
+in `doctr_probe/dev/`.
+
+| Bedingung | richtig gelesen | mit Ziffernmaske | Crosslauf | Rollski |
+|---|---:|---:|---:|---:|
+| docTR komplett | 41/65 = 63 % | 41/65 | 17/21 | 24/44 |
+| perfekte Box + Erkenner | 39/65 = 60 % | 40/65 | 11/21 | 28/44 |
+| `feasibility_v1`-Box + Erkenner | 28/65 = 43 % | 27/65 | 8/21 | 20/44 |
+
+- **Ziffernmaske: kein Gewinn** (±1). Die Lesefehler sind echte
+  Ziffernverwechslungen und Teillesungen, keine Buchstaben-statt-Ziffer-Fehler.
+- **Fehlerzerlegung docTR komplett:** 41 richtig, 14 BIBs nicht gefunden,
+  10 gefunden, aber falsch – meist Teillesungen (79 → 9, 413 → 13) oder
+  zusätzliche Ziffern (585 → 1585).
+- **Detektion:** 51/65 lesbare Ziel-BIBs gefunden (78 %; `feasibility_v1`
+  bei 0,10: 74 %), nicht lesbare 7/114 (`feasibility_v1`: 30 %), BIBs anderer
+  Personen 2/23.
+- **Fremde Zahlen:** 59 Zahlen in der Torsozone, die nicht auf der Ziel-BIB
+  stehen, in 35 von 460 Bildern (8 %), weiterhin überwiegend Einblendungen.
+- **Track-Ebene:** Von 42 Tracks mit mindestens einer lesbaren Ziel-BIB wird
+  bei 32 (76 %) die Nummer in mindestens einem der höchstens vier Bilder
+  richtig gelesen – ohne jede Zusammenführung über die Zeit.
+- **Die perfekte Box ist nicht die beste Lesebox:** Bei Crosslauf liest der
+  Erkenner auf der eigenen, engen Wortbox von docTR 17/21, auf der
+  menschlichen BIB-Box mit Rand nur 11/21. Die Box für das Lesen sollte die
+  Ziffern umfassen, nicht die ganze Startnummer.
+
+**Nebenbefund – Nummernkonflikte innerhalb eines Tracks:** In 5 Tracks
+tragen verschiedene Bilder verschiedene menschliche Nummern. Gesichtet: 1 Fall
+ist ein Identitätswechsel des Trackers (112/113, zwei verschiedene Personen
+im stehenden Rollski-Start, 35 s auseinander), 3 Fälle sind vermutlich
+Fehllesungen der annotierenden Person auf kleinen oder unscharfen Bildern
+(542/562, 85/86, 88/80), 1 Fall ist offen (114/116). Folgen: Auch die
+menschliche Nummer ist auf diesem Material nicht fehlerfrei, und die
+Track-Entscheidung muss widersprüchliche Lesungen und Identitätswechsel
+aushalten, statt einfach die häufigste Nummer zu nehmen. Umgekehrt hilft die
+Zusammenführung: Bild 92 („81 oder 87“) ist durch drei weitere Bilder
+desselben Tracks eindeutig 81.
 
 ## Folgerung für die Stufen
 

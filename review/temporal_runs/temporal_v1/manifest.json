@@ -1,0 +1,81 @@
+{
+  "study": "temporal_bib_v1",
+  "created_at": "2026-09-23T12:40:10+0200",
+  "review_manifest": "review/holdout_reviews/holdout_v1_review/manifest.json",
+  "review_manifest_sha256": "36ed287bea5724b79877ef1e75abfa8364ed740378c847569735ce684643804e",
+  "run_dir": "review/holdout_runs/holdout_v1",
+  "run_provenance_sha256": {
+    "config.json": "df70f56d691b313165a172ad3f508b72666715960ec4c7353202e1b41de4d254",
+    "crops/holdout-erdmannsdorf-active1/tracks.jsonl": "ff93dafb6058f122327f87ce2a22d1d45ff9d103acabd4532f5ee36b3eed3d77",
+    "raw/holdout-erdmannsdorf-active1.jsonl": "189a5f5492029a0705ea5f39e174b604ed00fd9b350fa43fc1b3820385a3f544",
+    "raw/holdout-erdmannsdorf-active1.tracks.jsonl": "6defffda6529762b8553cd8ff766053759f384efd71d412c03c18d483290d90e",
+    "crops/holdout-erdmannsdorf-active2/tracks.jsonl": "7594fa66d8c7867fdb37e77a7148233371f2cf8d5d36df6bb8e91d43cc4b3378",
+    "raw/holdout-erdmannsdorf-active2.jsonl": "86a5057cce32a369842a9d6d3cfb7af9549bbf2043aa8bdb1264cc39e181d919",
+    "raw/holdout-erdmannsdorf-active2.tracks.jsonl": "2d686e35b3c1996d07592eb60b4e493ec5f4e7fe536749d5b2d4ddca41ba5c00",
+    "crops/holdout-erdmannsdorf-active3/tracks.jsonl": "69af3f31e55bd818d3203620520981b74b2a9967117e05e2c7d7f9be6802ef8c",
+    "raw/holdout-erdmannsdorf-active3.jsonl": "f73b91ed6095de128b55249c5f554802b228a74534e45efd0b22ba55b3e74f88",
+    "raw/holdout-erdmannsdorf-active3.tracks.jsonl": "ae5e26f0eac842b7f4b6908b0bbc5d5b06fb005818afa29698d1b089c6f4d7d6",
+    "crops/holdout-erdmannsdorf-active4/tracks.jsonl": "32067a2c2108a1018238c3b4cb77d5a114f985bb390d61dc5e68ff07deb52a19",
+    "raw/holdout-erdmannsdorf-active4.jsonl": "479d79a7c1b91357b2da5224deb00357c3785c279e7726be2dfbd652e998ebd5",
+    "raw/holdout-erdmannsdorf-active4.tracks.jsonl": "17610c12fa99d5b075e3311b8586997201d674225df1fd83374cbc131f55ca02",
+    "crops/holdout-erdmannsdorf-active5/tracks.jsonl": "13252c8d7ca4c48970270d5dc77874afe57d1b26d4c801fb88b8f1c6b35baeba",
+    "raw/holdout-erdmannsdorf-active5.jsonl": "88f88b6e371097c88dec92b99fb16e96fa3e652acf6376e7e5c2f8646f08a915",
+    "raw/holdout-erdmannsdorf-active5.tracks.jsonl": "60d3401f99f4fca7917ed1357e66499a3ec3089967f5689950d123d0cd0257eb",
+    "crops/holdout-erdmannsdorf-negative1/tracks.jsonl": "0e6ffe487024bdf83da10d5540da90fcd6e567b288d6628b8bdbe9558e5157e4",
+    "raw/holdout-erdmannsdorf-negative1.jsonl": "f1b4197c7b2c974e2cd7e90921fa86b364acc4938607b46c8e1deac667e1f52a",
+    "raw/holdout-erdmannsdorf-negative1.tracks.jsonl": "6f86846d50caf0aec6d8e1549f52a9e25f6511a6a442e816906c4d0fbc8463e4",
+    "crops/holdout-erdmannsdorf-negative2/tracks.jsonl": "c0d790157938915e819c13a4ea9f0d4bc32d2ad42943029fdddc93ca9e60fe44",
+    "raw/holdout-erdmannsdorf-negative2.jsonl": "9a420108e0daeb64562faf5bbab3e4ad15796e0a9e250e1bcc779b6094f62cf9",
+    "raw/holdout-erdmannsdorf-negative2.tracks.jsonl": "af630feff693897b1e85bf613e1f70d244d2c176dd29e8c57d8181993040dac4",
+    "crops/holdout-erdmannsdorf-negative3/tracks.jsonl": "d02220841ac7c609c906e1ab865790d6dafca33d5825a46b64e1ecb1c5702fc1",
+    "raw/holdout-erdmannsdorf-negative3.jsonl": "f2c419a39006eed464dbf77b7508304ecad99923d5803ab2b1cdbfc55882c050",
+    "raw/holdout-erdmannsdorf-negative3.tracks.jsonl": "831cfc73511e4d4bc43dd27c37b7ae3df06fe293ef8ff86c6f8f5631a32d94ff",
+    "crops/holdout-rollski_oederan_kontrollpunkt-frauenstart/tracks.jsonl": "1239bbb4dad116f29901ee9b0c14086112779a32c24097cf565355c586b5e70a",
+    "raw/holdout-rollski_oederan_kontrollpunkt-frauenstart.jsonl": "756d11ec72da13681f32c652c400698dc62726f540213ce89f2793fe146698bb",
+    "raw/holdout-rollski_oederan_kontrollpunkt-frauenstart.tracks.jsonl": "4b8462d9889148074e3457ffb5357ac0b33e650943c899c222d093798f0948a6",
+    "crops/holdout-rollski_oederan_kontrollpunkt-frauenziel/tracks.jsonl": "2a617beea5a36c918752dc813fa89e62040c28eb1bcdf1a0428ae88332f0f720",
+    "raw/holdout-rollski_oederan_kontrollpunkt-frauenziel.jsonl": "47ca403e7492434416c09dc97b5e101b03f7025ff4c77b879eafd7e822e8d09d",
+    "raw/holdout-rollski_oederan_kontrollpunkt-frauenziel.tracks.jsonl": "73233fc816ad248c8bb0b2582257a9c4bf7bd3b64f45e50ec4ffe6cc191a75d8",
+    "crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/tracks.jsonl": "38442bfe71b588e87e0b4eae78cb526fb23d372f09150ae507784778d74196df",
+    "raw/holdout-rollski_oederan_kontrollpunkt-maenner_a.jsonl": "05cd038751619d723d0e19d47abc9c39e20fe5e4bc616b050affcdef157a4d6e",
+    "raw/holdout-rollski_oederan_kontrollpunkt-maenner_a.tracks.jsonl": "014148d562d1dcfb0508c76d75162962241d5afc6e99eb726962c2b2abd05449",
+    "crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/tracks.jsonl": "89313b840514797b69f6ffb3c5fe8273a08bab2cf97ce50eefe6c9185ee6c056",
+    "raw/holdout-rollski_oederan_kontrollpunkt-maenner_b.jsonl": "fd5a72fc1b5cb7d6e991fae5a67fded75930fe58860345e1972e9965b5f21de9",
+    "raw/holdout-rollski_oederan_kontrollpunkt-maenner_b.tracks.jsonl": "4341d086c2567b1f213e18c8ab95835afc2153f39e8aee8cc35be6726f99be22",
+    "crops/holdout-rollski_oederan_kontrollpunkt-negative1/tracks.jsonl": "e7bd7f3d85530a0fb89f0299cde61f3f0900a40988b388cff71386d902fd1560",
+    "raw/holdout-rollski_oederan_kontrollpunkt-negative1.jsonl": "647f71d8917bc4d23da4d2f4f8db1b8560ec7455ddebb990f3a4e448aea3f1d1",
+    "raw/holdout-rollski_oederan_kontrollpunkt-negative1.tracks.jsonl": "113d9f416bf828807cdc4c6b2f01e6883c3e00913fca6e23b28f1d22eb8662bb"
+  },
+  "checkpoint": "review/bib_runs/feasibility_v1/best",
+  "checkpoint_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+  "code": {
+    "commit": "aae187c50770dfa8ba445d7516e28566cea7acc5",
+    "uncommitted": []
+  },
+  "study_code_uncommitted": [],
+  "tools": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+  },
+  "config": {
+    "threshold": 0.1,
+    "input_size": 640,
+    "cap_low": 30,
+    "low_band": [
+      0.1,
+      0.18
+    ]
+  },
+  "counts": {
+    "tracks": 124,
+    "crops": 7025,
+    "missing": 0,
+    "layer_a": 5789,
+    "layer_b": 1236
+  },
+  "localizer_seconds": 3111.5,
+  "total_seconds": 3415.4,
+  "frames_jsonl_sha256": "ea6804039dd5556e5fb606ce64188e363e08f5fa3e4b9159a3b906b372d3da79"
+}

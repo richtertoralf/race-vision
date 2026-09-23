@@ -3,8 +3,9 @@
 Primärer Ort für Design, Durchführung und Ergebnisse der ersten temporalen
 BIB-Studie (Issue [#5](https://github.com/richtertoralf/race-vision/issues/5)).
 
-**Stand:** Design und Kennzahlen vor der Messung festgelegt (dieser Abschnitt).
-Ergebnisse folgen unten, sobald der Lauf ausgewertet ist.
+**Stand:** Design und Kennzahlen vor der Messung festgelegt (Commit
+`aae187c`); Lauf am 2026-09-23 durchgeführt und ausgewertet (Abschnitt
+[Ergebnisse](#ergebnisse)).
 
 ## Fragen
 
@@ -93,3 +94,120 @@ Ablage unter `review/temporal_runs/temporal_v1/`: `manifest.json`
 (Herkunft, Prüfsummen, Code-Stand, Konfiguration), `frames.jsonl` (ein
 Datensatz je Bild mit Predictions), `crops/`, `report.md`, `report.json`,
 `check.html` (bester Treffer je Track zur Handprüfung).
+
+## Ergebnisse
+
+Lauf: 124 Tracks, 7025 Crops (Schicht A 5789, Schicht B 1236), keiner
+fehlend, 57 Minuten auf der Entwicklungs-VM; gestartet aus committetem Code
+(`aae187c`). Vollständige Tabellen: `review/temporal_runs/temporal_v1/report.md`.
+
+### Gemessen
+
+**Strategien (Schicht A, Tracks mit Treffer):**
+
+| | Crosslauf relevant (19) | Crosslauf nicht relevant (43) | Rollski relevant (20) | Rollski nicht relevant (42) |
+|---|---|---|---|---|
+| `m3_actual` (nur `reference`) | 17/17 | 3/8 | 10/12 | 1/13 |
+| `spread4` | 18 | 12 | 15 | 11 |
+| `rate_1hz` | 19 | 10 | 13 | 10 |
+| `rate_5hz` | 19 | 16 | 15 | 15 |
+| `all_10hz` (Ø 70 bzw. 23 Versuche) | 19 | 18 | 15 | 19 |
+| `quality4` | 17 | 13 | 12 | 7 |
+| Schicht A + B | 19 | 19 | **19** | 25 |
+
+- **Mehr Versuche in Schicht A bringen relevanten Tracks kaum etwas**
+  (Rollski: 4 verteilte Bilder und alle Bilder finden dieselben 15 von 20),
+  erhöhen aber die Fehltreffer-Tracks bei Nicht-Relevanten deutlich (26 → 45 %).
+- **Gleichmäßig über das Fenster verteilt schlägt feste Frequenz:** Bei Rollski
+  findet `rate_1hz` weniger Tracks (13) als `spread4` (15), weil die
+  tauglichen Fenster kurz sind (Median 1,3 s).
+- **Die Auswahl nach Schärfe × Größe ist schlechter als Verteilen**
+  (`quality4` 12 statt 15 bei Rollski): Die größten, schärfsten Bilder
+  liegen zeitlich beieinander.
+- **Schicht B rettet 4 der 5 Rollski-Tracks ohne Treffer in Schicht A.** Diese
+  Tracks haben ein taugliches Fenster von 0,2–3 s oder nur 3–7 taugliche
+  Bilder. Kosten: +6 Fehltreffer-Tracks bei Nicht-Relevanten. Bei Crosslauf
+  bringt Schicht B nichts.
+- **Das taugliche Fenster ist bei Rollski zerstückelt:** Innerhalb des
+  Fensters scheitern 57 % der Beobachtungen an „zu klein“ (Crosslauf 4 %).
+  Die Boxhöhe schwankt bei beiden Quellen um etwa 5 %; Personen nahe der
+  18-%-Grenze kippen dadurch ständig darüber und darunter. Zusammenhängende
+  Stücke der Schicht A sind im Median 4 Bilder (0,4 s) lang.
+- **Treffer-Folgen** (relevante Tracks, 10 Hz): Median 2 Bilder, 37–42 % sind
+  Einzelbilder, die längsten 32 (Rollski) bzw. 60 Bilder (Crosslauf); Lücken
+  zwischen Folgen meist 1 Bild. Anteil Bilder mit Treffer je Track im Median
+  47 % (Rollski) bzw. 77 % (Crosslauf).
+- **Rollen-Gate:** Auf allen Bildern haben nicht relevante Tracks in 6–16 % der
+  Bilder einen Treffer, relevante in 50–85 %. Auf Track-Ebene treffen aber
+  41–48 % der an der Rolle blockierten Nicht-Relevanten mindestens einmal.
+
+### Kontrollstichprobe
+
+Statt nur des besten Treffers je Track (vorab geplant) wurde nach Sichtung der
+Ergebnisse eine geschichtete Zufallsstichprobe auf Bildebene angesehen (Seed
+`20260923`; je Quelle 16 Treffer relevanter Tracks, 16 Nicht-Treffer
+relevanter Tracks, 16 Treffer nicht relevanter Tracks). Grund: Nur Bilder
+**ohne** Treffer zeigen, ob Verdeckung oder Modell die Ursache ist. Die
+Sichtung erfolgte durch den Agenten, ist also eine Plausibilitätsprüfung, keine
+menschliche Wahrheit.
+
+- Treffer bei relevanten Tracks sind fast immer die BIB der Person (Rollski
+  16/16, Crosslauf etwa 14/16).
+- Nicht-Treffer bei relevanten **Rollski**-Tracks zeigen überwiegend eine gut
+  lesbare Weste – der Localizer verfehlt sie. Bei **Crosslauf** ist es
+  gemischt: echte Verdeckung und Bewegungsunschärfe, aber auch Hüftnummern
+  unterhalb der Torsozone (y > 70 %), die die Trefferdefinition nicht zählt.
+- Fehltreffer bei Nicht-Relevanten: Einblendungen mit Zeiten und Nummern
+  (Crosslauf), bedruckte Jacken von Offiziellen, oft dieselbe Person über
+  viele Bilder (Rollski), echte BIBs benachbarter Personen.
+
+### Interpretation
+
+- Die gemessene „Sichtbarkeit“ ist bei Rollski vor allem der Recall von
+  `feasibility_v1`, nicht die Verdeckung. Aussagen über echte
+  BIB-Sichtfenster (Dauer, Periodizität) tragen diese Daten nicht.
+- Solange der Localizer so arbeitet, ist nicht die Zahl der Versuche der
+  Engpass, sondern (1) sein Recall auf Westen, (2) seine Fehltreffer auf
+  Einblendungen und Aufdrucken und (3) die Größengrenze, die bei Rollski die
+  Gelegenheiten zerstückelt.
+- Weil mehr Versuche vor allem Fehltreffer vermehren, braucht jede Strategie
+  mit vielen Versuchen eine Aggregation, die wiederholte Treffer an derselben
+  Stelle und auf Nicht-Athleten erkennt. Einzelne Treffer pro Track sind keine
+  belastbare Evidenz.
+
+### Domänenhypothesen, die diese Daten nicht prüfen können
+
+- **Etwa 0,3-s-Sichtfenster in einem ungefähr 1-s-Zyklus (Doppelstockschub):**
+  Das Rollski-Material ist Skating (freie Technik), kein Doppelstockschub.
+  Die Autokorrelation der Boxhöhe zeigt keine klare Periode; Schicht A ist zu
+  zerstückelt, und die Treffer spiegeln das Modell. Weder bestätigt noch
+  widerlegt.
+- **Phasenverschobene Sichtfenster mehrerer Athleten:** Die Stichprobe enthält
+  keine zeitgleichen relevanten Rollski-Tracks (Zufallsstichprobe über
+  Segmente). Nicht prüfbar.
+
+Dafür wäre nötig: ein szenenvollständiger Ausschnitt (alle Tracks eines kurzen
+Zeitfensters mit mehreren Athleten, möglichst mit Doppelstockschub), alle
+30-fps-Bilder mit interpolierten Boxen, und eine **menschliche** Beurteilung
+der BIB-Sichtbarkeit je Bild – damit Verdeckung und Modellfehler getrennt
+sind.
+
+### Architekturhypothesen (nicht beschlossen)
+
+- Versuche über das verfügbare Gelegenheitsfenster verteilen statt fester
+  Frequenz; zeitliche Vielfalt vor Bildqualität.
+- Für Rollski eher Gelegenheiten unterhalb der heutigen 18-%-Grenze nutzen
+  als dichter abtasten – abhängig von einem Localizer mit weniger
+  Fehltreffern.
+- Rolle nicht als hartes Gate: Die an der Rolle blockierten relevanten
+  Rollski-Tracks werden zu 5/8 (A) bzw. 7/8 (A+B) gefunden. Ohne Gate steigen
+  aber die Fehltreffer; Voraussetzung ist ein präziserer Localizer oder eine
+  Aggregation über den Track.
+
+### Ablage
+
+`review/temporal_runs/temporal_v1/` enthält `manifest.json`, `report.md`,
+`report.json` (versioniert). `frames.jsonl` ist mit Manifest und Auswertung in
+`artifacts/temporal-bib-v1-run.tar.zst` archiviert. Die 7025 Crops (144 MB)
+sind nicht archiviert: Sie sind aus dem Holdout-Laufarchiv und den
+Quellvideos reproduzierbar, jeder Crop-Hash steht in `frames.jsonl`.

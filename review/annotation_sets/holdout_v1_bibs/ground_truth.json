@@ -1,5 +1,29 @@
 {
   "images": {
+    "holdout-erdmannsdorf-active1/track-0001/t000003.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 3.233,
+      "track_id": 1,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0001/t000004.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 4.4,
+      "track_id": 1,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0040/t000081.200.jpg": {
       "boxes": [
         {
@@ -67,6 +91,18 @@
       "track_id": 54,
       "updated_at": "2026-09-23T14:12:03+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0071/t000093.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 93.2,
+      "track_id": 71,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0073/t000100.000.jpg": {
       "boxes": [
         {
@@ -106,6 +142,30 @@
       "timestamp": 101.9,
       "track_id": 73,
       "updated_at": "2026-09-23T14:04:21+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0120/t000122.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 122.2,
+      "track_id": 120,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0120/t000124.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 124.5,
+      "track_id": 120,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0122/t000121.500.jpg": {
       "boxes": [
@@ -147,6 +207,30 @@
       "track_id": 122,
       "updated_at": "2026-09-23T14:19:29+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0145/t000141.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 141.4,
+      "track_id": 145,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0164/t000151.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 151.7,
+      "track_id": 164,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0164/t000156.400.jpg": {
       "boxes": [
         {
@@ -186,6 +270,18 @@
       "timestamp": 164.6,
       "track_id": 174,
       "updated_at": "2026-09-23T14:16:17+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0198/t000166.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 166.0,
+      "track_id": 198,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0246/t000180.600.jpg": {
       "boxes": [
@@ -247,6 +343,30 @@
       "track_id": 248,
       "updated_at": "2026-09-23T14:15:30+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0248/t000183.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 183.1,
+      "track_id": 248,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0255/t000185.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 185.8,
+      "track_id": 255,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0255/t000187.800.jpg": {
       "boxes": [
         {
@@ -266,6 +386,18 @@
       "timestamp": 187.8,
       "track_id": 255,
       "updated_at": "2026-09-23T14:19:15+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0268/t000185.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 185.4,
+      "track_id": 268,
+      "updated_at": "2026-09-23T14:28:07+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0268/t000185.600.jpg": {
       "boxes": [
@@ -367,6 +499,126 @@
       "track_id": 286,
       "updated_at": "2026-09-23T14:16:45+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0289/t000197.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 197.5,
+      "track_id": 289,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0289/t000197.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 197.9,
+      "track_id": 289,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0300/t000193.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 193.9,
+      "track_id": 300,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0300/t000194.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 194.1,
+      "track_id": 300,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0302/t000198.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 198.7,
+      "track_id": 302,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0302/t000202.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 202.5,
+      "track_id": 302,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0321/t000200.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 200.0,
+      "track_id": 321,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0321/t000201.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 201.1,
+      "track_id": 321,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0331/t000202.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 202.4,
+      "track_id": 331,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0331/t000202.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 202.9,
+      "track_id": 331,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0333/t000202.500.jpg": {
       "boxes": [
         {
@@ -393,6 +645,18 @@
       "timestamp": 202.5,
       "track_id": 333,
       "updated_at": "2026-09-23T14:08:11+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0333/t000210.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 210.3,
+      "track_id": 333,
+      "updated_at": "2026-09-23T14:28:07+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0353/t000207.900.jpg": {
       "boxes": [
@@ -433,6 +697,30 @@
       "timestamp": 209.1,
       "track_id": 353,
       "updated_at": "2026-09-23T14:13:52+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0355/t000220.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 220.3,
+      "track_id": 355,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0355/t000228.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 228.8,
+      "track_id": 355,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0360/t000211.800.jpg": {
       "boxes": [
@@ -514,6 +802,174 @@
       "track_id": 369,
       "updated_at": "2026-09-23T14:08:15+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0404/t000224.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 224.4,
+      "track_id": 404,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0404/t000225.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 225.6,
+      "track_id": 404,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0405/t000227.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 227.5,
+      "track_id": 405,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0405/t000232.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 232.2,
+      "track_id": 405,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0411/t000226.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 226.1,
+      "track_id": 411,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0411/t000234.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 234.4,
+      "track_id": 411,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0413/t000226.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 226.5,
+      "track_id": 413,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0417/t000227.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 227.5,
+      "track_id": 417,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0417/t000229.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 229.1,
+      "track_id": 417,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0419/t000228.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 228.6,
+      "track_id": 419,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0419/t000229.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 229.5,
+      "track_id": 419,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0420/t000228.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 228.2,
+      "track_id": 420,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0422/t000229.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 229.8,
+      "track_id": 422,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0422/t000239.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 239.0,
+      "track_id": 422,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0424/t000229.200.jpg": {
       "boxes": [],
       "complete": true,
@@ -525,6 +981,42 @@
       "timestamp": 229.2,
       "track_id": 424,
       "updated_at": "2026-09-23T14:05:45+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0426/t000229.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 229.4,
+      "track_id": 426,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0426/t000230.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 230.0,
+      "track_id": 426,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0435/t000232.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 232.6,
+      "track_id": 435,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0451/t000247.800.jpg": {
       "boxes": [],
@@ -557,6 +1049,102 @@
       "timestamp": 253.2,
       "track_id": 451,
       "updated_at": "2026-09-23T14:07:50+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0455/t000238.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 238.8,
+      "track_id": 455,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0455/t000239.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 239.3,
+      "track_id": 455,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0476/t000254.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 254.4,
+      "track_id": 476,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0476/t000255.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 255.3,
+      "track_id": 476,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0491/t000260.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 260.5,
+      "track_id": 491,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0491/t000263.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 263.6,
+      "track_id": 491,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0492/t000260.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 260.4,
+      "track_id": 492,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0492/t000277.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 277.0,
+      "track_id": 492,
+      "updated_at": "2026-09-23T14:28:07+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0503/t000257.200.jpg": {
       "boxes": [
@@ -658,6 +1246,54 @@
       "track_id": 513,
       "updated_at": "2026-09-23T14:13:10+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0513/t000289.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 289.7,
+      "track_id": 513,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0521/t000276.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 276.9,
+      "track_id": 521,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0521/t000278.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 278.8,
+      "track_id": 521,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0522/t000275.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 275.9,
+      "track_id": 522,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0522/t000276.400.jpg": {
       "boxes": [
         {
@@ -705,6 +1341,30 @@
       "track_id": 532,
       "updated_at": "2026-09-23T14:17:36+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0532/t000289.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 289.6,
+      "track_id": 532,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0542/t000279.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 279.3,
+      "track_id": 542,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0554/t000281.700.jpg": {
       "boxes": [
         {
@@ -724,6 +1384,18 @@
       "timestamp": 281.7,
       "track_id": 554,
       "updated_at": "2026-09-23T14:19:01+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0554/t000282.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 282.2,
+      "track_id": 554,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0586/t000293.600.jpg": {
       "boxes": [],
@@ -757,6 +1429,18 @@
       "track_id": 586,
       "updated_at": "2026-09-23T14:05:57+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0602/t000295.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 295.2,
+      "track_id": 602,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0602/t000295.800.jpg": {
       "boxes": [],
       "complete": true,
@@ -768,6 +1452,30 @@
       "timestamp": 295.8,
       "track_id": 602,
       "updated_at": "2026-09-23T14:05:31+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0603/t000296.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 296.3,
+      "track_id": 603,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0603/t000299.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 299.3,
+      "track_id": 603,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0621/t000304.333.jpg": {
       "boxes": [
@@ -789,6 +1497,18 @@
       "track_id": 621,
       "updated_at": "2026-09-23T14:10:30+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0624/t000302.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 302.733,
+      "track_id": 624,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
     "holdout-erdmannsdorf-active1/track-0624/t000304.333.jpg": {
       "boxes": [
         {
@@ -808,6 +1528,42 @@
       "timestamp": 304.333,
       "track_id": 624,
       "updated_at": "2026-09-23T14:13:36+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0628/t000304.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 304.633,
+      "track_id": 628,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0628/t000305.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 305.233,
+      "track_id": 628,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0683/t000330.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 330.033,
+      "track_id": 683,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0709/t000340.833.jpg": {
       "boxes": [
@@ -849,6 +1605,30 @@
       "track_id": 709,
       "updated_at": "2026-09-23T14:06:12+02:00"
     },
+    "holdout-erdmannsdorf-active1/track-0725/t000342.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 342.933,
+      "track_id": 725,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0725/t000344.333.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active1",
+      "state": "no_bib_visible",
+      "timestamp": 344.333,
+      "track_id": 725,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
     "holdout-erdmannsdorf-active2/track-0015/t000974.133.jpg": {
       "boxes": [
         {
@@ -889,6 +1669,42 @@
       "track_id": 15,
       "updated_at": "2026-09-23T14:16:50+02:00"
     },
+    "holdout-erdmannsdorf-active2/track-0035/t000976.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 976.933,
+      "track_id": 35,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0035/t000977.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 977.733,
+      "track_id": 35,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0043/t000989.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 989.133,
+      "track_id": 43,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active2/track-0043/t000990.233.jpg": {
       "boxes": [
         {
@@ -908,6 +1724,54 @@
       "timestamp": 990.233,
       "track_id": 43,
       "updated_at": "2026-09-23T14:17:43+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0044/t000988.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 988.933,
+      "track_id": 44,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0044/t000995.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 995.733,
+      "track_id": 44,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0054/t001001.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1001.53,
+      "track_id": 54,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0070/t001015.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1015.13,
+      "track_id": 70,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-erdmannsdorf-active2/track-0070/t001016.130.jpg": {
       "boxes": [],
@@ -961,6 +1825,30 @@
       "track_id": 79,
       "updated_at": "2026-09-23T14:15:54+02:00"
     },
+    "holdout-erdmannsdorf-active2/track-0156/t001079.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1079.3,
+      "track_id": 156,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0156/t001080.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1080.3,
+      "track_id": 156,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active2/track-0160/t001093.700.jpg": {
       "boxes": [
         {
@@ -1000,6 +1888,66 @@
       "timestamp": 1095.8,
       "track_id": 160,
       "updated_at": "2026-09-23T14:04:52+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0161/t001082.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1082.2,
+      "track_id": 161,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0161/t001082.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1082.8,
+      "track_id": 161,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0166/t001099.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1099.6,
+      "track_id": 166,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0178/t001099.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1099.7,
+      "track_id": 178,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0178/t001102.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1102.0,
+      "track_id": 178,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-erdmannsdorf-active2/track-0181/t001097.600.jpg": {
       "boxes": [
@@ -1048,6 +1996,90 @@
       "track_id": 181,
       "updated_at": "2026-09-23T14:16:32+02:00"
     },
+    "holdout-erdmannsdorf-active2/track-0194/t001105.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1105.9,
+      "track_id": 194,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0194/t001107.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1107.2,
+      "track_id": 194,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0195/t001106.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1106.4,
+      "track_id": 195,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0205/t001137.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1137.1,
+      "track_id": 205,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0205/t001137.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1137.9,
+      "track_id": 205,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0236/t001165.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1165.0,
+      "track_id": 236,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0236/t001183.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1183.8,
+      "track_id": 236,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-erdmannsdorf-active2/track-0253/t001170.600.jpg": {
       "boxes": [],
       "complete": true,
@@ -1060,6 +2092,90 @@
       "track_id": 253,
       "updated_at": "2026-09-23T14:04:15+02:00"
     },
+    "holdout-erdmannsdorf-active2/track-0253/t001171.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1171.2,
+      "track_id": 253,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0258/t001171.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1171.3,
+      "track_id": 258,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0258/t001173.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1173.8,
+      "track_id": 258,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0261/t001172.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1172.6,
+      "track_id": 261,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0261/t001173.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1173.3,
+      "track_id": 261,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0322/t001194.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1194.3,
+      "track_id": 322,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0322/t001198.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1198.4,
+      "track_id": 322,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active2/track-0327/t001197.100.jpg": {
       "boxes": [],
       "complete": true,
@@ -1071,6 +2187,18 @@
       "timestamp": 1197.1,
       "track_id": 327,
       "updated_at": "2026-09-23T14:05:33+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0327/t001199.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1199.4,
+      "track_id": 327,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-erdmannsdorf-active2/track-0342/t001231.900.jpg": {
       "boxes": [
@@ -1112,6 +2240,54 @@
       "track_id": 342,
       "updated_at": "2026-09-23T14:09:24+02:00"
     },
+    "holdout-erdmannsdorf-active2/track-0354/t001222.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1222.0,
+      "track_id": 354,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0354/t001223.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1223.6,
+      "track_id": 354,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0373/t001259.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1259.3,
+      "track_id": 373,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0373/t001259.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1259.9,
+      "track_id": 373,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-erdmannsdorf-active3/track-0001/t002160.000.jpg": {
       "boxes": [
         {
@@ -1152,6 +2328,198 @@
       "track_id": 1,
       "updated_at": "2026-09-23T14:17:09+02:00"
     },
+    "holdout-erdmannsdorf-active3/track-0002/t002183.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2183.4,
+      "track_id": 2,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0004/t002170.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2170.2,
+      "track_id": 4,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0004/t002175.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2175.1,
+      "track_id": 4,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0020/t002199.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2199.4,
+      "track_id": 20,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0029/t002219.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2219.0,
+      "track_id": 29,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0030/t002246.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2246.3,
+      "track_id": 30,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0032/t002226.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2226.1,
+      "track_id": 32,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0032/t002227.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2227.3,
+      "track_id": 32,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0054/t002277.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2277.8,
+      "track_id": 54,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0054/t002278.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2278.3,
+      "track_id": 54,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0076/t002322.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2322.1,
+      "track_id": 76,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0079/t002323.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2323.1,
+      "track_id": 79,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0079/t002323.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2323.9,
+      "track_id": 79,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0097/t002368.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2368.0,
+      "track_id": 97,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0097/t002374.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2374.7,
+      "track_id": 97,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0109/t002384.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2384.3,
+      "track_id": 109,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
     "holdout-erdmannsdorf-active3/track-0109/t002384.900.jpg": {
       "boxes": [
         {
@@ -1171,6 +2539,90 @@
       "timestamp": 2384.9,
       "track_id": 109,
       "updated_at": "2026-09-23T14:12:35+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0119/t002386.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2386.9,
+      "track_id": 119,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0119/t002388.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2388.3,
+      "track_id": 119,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0008/t002718.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active4",
+      "state": "no_bib_visible",
+      "timestamp": 2718.9,
+      "track_id": 8,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0032/t002756.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active4",
+      "state": "no_bib_visible",
+      "timestamp": 2756.6,
+      "track_id": 32,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0037/t002769.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active4",
+      "state": "no_bib_visible",
+      "timestamp": 2769.3,
+      "track_id": 37,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0051/t002801.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active4",
+      "state": "no_bib_visible",
+      "timestamp": 2801.2,
+      "track_id": 51,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0051/t002803.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active4",
+      "state": "no_bib_visible",
+      "timestamp": 2803.3,
+      "track_id": 51,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-erdmannsdorf-active4/track-0080/t002843.500.jpg": {
       "boxes": [
@@ -1212,6 +2664,30 @@
       "track_id": 80,
       "updated_at": "2026-09-23T14:15:34+02:00"
     },
+    "holdout-erdmannsdorf-active5/track-0024/t003123.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active5",
+      "state": "no_bib_visible",
+      "timestamp": 3123.0,
+      "track_id": 24,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-active5/track-0024/t003140.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-active5",
+      "state": "no_bib_visible",
+      "timestamp": 3140.9,
+      "track_id": 24,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-erdmannsdorf-negative1/track-0011/t003205.400.jpg": {
       "boxes": [
         {
@@ -1252,6 +2728,150 @@
       "track_id": 11,
       "updated_at": "2026-09-23T14:07:22+02:00"
     },
+    "holdout-erdmannsdorf-negative1/track-0015/t003214.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3214.9,
+      "track_id": 15,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-erdmannsdorf-negative1/track-0015/t003215.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3215.9,
+      "track_id": 15,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-negative3/track-0001/t003564.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative3",
+      "state": "no_bib_visible",
+      "timestamp": 3564.3,
+      "track_id": 1,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-erdmannsdorf-negative3/track-0001/t003567.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative3",
+      "state": "no_bib_visible",
+      "timestamp": 3567.7,
+      "track_id": 1,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-negative3/track-0012/t003597.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative3",
+      "state": "no_bib_visible",
+      "timestamp": 3597.5,
+      "track_id": 12,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-erdmannsdorf-negative3/track-0012/t003598.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-erdmannsdorf-negative3",
+      "state": "no_bib_visible",
+      "timestamp": 3598.8,
+      "track_id": 12,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0005/t000540.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 540.133,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0005/t000559.833.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 559.833,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0069/t000513.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 513.033,
+      "track_id": 69,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0069/t000514.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 514.133,
+      "track_id": 69,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000522.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 522.233,
+      "track_id": 100,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100/t000524.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 524.033,
+      "track_id": 100,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0104/t000524.133.jpg": {
       "boxes": [
         {
@@ -1284,6 +2904,90 @@
       "track_id": 117,
       "updated_at": "2026-09-23T14:04:36+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117/t000540.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 540.933,
+      "track_id": 117,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0146/t000553.433.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 553.433,
+      "track_id": 146,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0173/t000578.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 578.733,
+      "track_id": 173,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0173/t000657.833.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 657.833,
+      "track_id": 173,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000584.433.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 584.433,
+      "track_id": 183,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183/t000590.833.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 590.833,
+      "track_id": 183,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0198/t000591.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 591.633,
+      "track_id": 198,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0198/t000594.733.jpg": {
       "boxes": [
         {
@@ -1303,6 +3007,222 @@
       "timestamp": 594.733,
       "track_id": 198,
       "updated_at": "2026-09-23T14:14:56+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000623.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 623.033,
+      "track_id": 229,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229/t000624.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 624.733,
+      "track_id": 229,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0241/t000633.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 633.133,
+      "track_id": 241,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0241/t000635.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 635.133,
+      "track_id": 241,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0294/t000650.533.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 650.533,
+      "track_id": 294,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0294/t000651.333.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 651.333,
+      "track_id": 294,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000653.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 653.633,
+      "track_id": 295,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295/t000655.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 655.733,
+      "track_id": 295,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0308/t000661.333.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 661.333,
+      "track_id": 308,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0308/t000661.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 661.933,
+      "track_id": 308,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0342/t000679.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 679.733,
+      "track_id": 342,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0342/t000682.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 682.233,
+      "track_id": 342,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0362/t000692.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 692.733,
+      "track_id": 362,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0362/t000693.333.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 693.333,
+      "track_id": 362,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0368/t000695.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 695.633,
+      "track_id": 368,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0368/t000697.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 697.133,
+      "track_id": 368,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0378/t000700.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 700.033,
+      "track_id": 378,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0378/t000702.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 702.633,
+      "track_id": 378,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0429/t000742.133.jpg": {
       "boxes": [
@@ -1343,6 +3263,54 @@
       "timestamp": 753.833,
       "track_id": 429,
       "updated_at": "2026-09-23T14:11:25+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0443/t000749.133.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 749.133,
+      "track_id": 443,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0443/t000753.533.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 753.533,
+      "track_id": 443,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000773.533.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 773.533,
+      "track_id": 465,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465/t000793.033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenstart",
+      "state": "no_bib_visible",
+      "timestamp": 793.033,
+      "track_id": 465,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0001/t001381.700.jpg": {
       "boxes": [
@@ -1430,6 +3398,42 @@
       "timestamp": 1397.7,
       "track_id": 4,
       "updated_at": "2026-09-23T14:06:42+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0005/t001388.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1388.2,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0005/t001413.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1413.3,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0011/t001393.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1393.3,
+      "track_id": 11,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0011/t001402.900.jpg": {
       "boxes": [],
@@ -1550,6 +3554,90 @@
       "track_id": 119,
       "updated_at": "2026-09-23T14:08:36+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0119/t001454.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1454.9,
+      "track_id": 119,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001473.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1473.0,
+      "track_id": 131,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131/t001474.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1474.0,
+      "track_id": 131,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0139/t001471.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1471.0,
+      "track_id": 139,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0139/t001473.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1473.6,
+      "track_id": 139,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0151/t001496.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1496.5,
+      "track_id": 151,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0151/t001498.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1498.0,
+      "track_id": 151,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152/t001493.800.jpg": {
       "boxes": [
         {
@@ -1630,6 +3718,18 @@
       "track_id": 283,
       "updated_at": "2026-09-23T14:06:27+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0297/t001580.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1580.4,
+      "track_id": 297,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0314/t001601.000.jpg": {
       "boxes": [
         {
@@ -1649,6 +3749,42 @@
       "timestamp": 1601.0,
       "track_id": 314,
       "updated_at": "2026-09-23T14:11:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0314/t001608.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1608.3,
+      "track_id": 314,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0327/t001610.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1610.2,
+      "track_id": 327,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0327/t001615.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1615.9,
+      "track_id": 327,
+      "updated_at": "2026-09-23T14:28:07+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0328/t001622.200.jpg": {
       "boxes": [
@@ -1689,6 +3825,30 @@
       "timestamp": 1623.5,
       "track_id": 328,
       "updated_at": "2026-09-23T14:16:39+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0356/t001621.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1621.9,
+      "track_id": 356,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0356/t001623.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1623.1,
+      "track_id": 356,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0366/t001625.900.jpg": {
       "boxes": [
@@ -1757,6 +3917,90 @@
       "track_id": 397,
       "updated_at": "2026-09-23T14:19:50+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0406/t001647.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1647.0,
+      "track_id": 406,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0406/t001649.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1649.6,
+      "track_id": 406,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0438/t001665.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1665.8,
+      "track_id": 438,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0438/t001670.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1670.6,
+      "track_id": 438,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0454/t001731.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1731.6,
+      "track_id": 454,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0454/t001785.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1785.0,
+      "track_id": 454,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0464/t001690.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1690.3,
+      "track_id": 464,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0464/t001694.500.jpg": {
       "boxes": [
         {
@@ -1817,6 +4061,30 @@
       "track_id": 502,
       "updated_at": "2026-09-23T14:05:39+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0506/t001736.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1736.0,
+      "track_id": 506,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0506/t001738.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1738.8,
+      "track_id": 506,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0509/t001736.300.jpg": {
       "boxes": [
         {
@@ -1836,6 +4104,18 @@
       "timestamp": 1736.3,
       "track_id": 509,
       "updated_at": "2026-09-23T14:19:35+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0509/t001738.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1738.0,
+      "track_id": 509,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0523/t001750.000.jpg": {
       "boxes": [
@@ -1889,6 +4169,18 @@
       "track_id": 562,
       "updated_at": "2026-09-23T14:05:35+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0562/t001762.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1762.8,
+      "track_id": 562,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564/t001779.100.jpg": {
       "boxes": [
         {
@@ -1929,6 +4221,30 @@
       "track_id": 564,
       "updated_at": "2026-09-23T14:18:20+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0570/t001767.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1767.7,
+      "track_id": 570,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0570/t001772.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1772.0,
+      "track_id": 570,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0581/t001796.400.jpg": {
       "boxes": [
         {
@@ -1968,6 +4284,54 @@
       "timestamp": 1797.4,
       "track_id": 581,
       "updated_at": "2026-09-23T14:12:18+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598/t001799.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1799.3,
+      "track_id": 598,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598/t001799.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-frauenziel",
+      "state": "no_bib_visible",
+      "timestamp": 1799.8,
+      "track_id": 598,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0003/t007324.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7324.33,
+      "track_id": 3,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0003/t007329.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7329.73,
+      "track_id": 3,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0004/t007325.030.jpg": {
       "boxes": [
@@ -2084,6 +4448,54 @@
       "track_id": 30,
       "updated_at": "2026-09-23T14:08:25+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007412.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7412.93,
+      "track_id": 36,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007437.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7437.83,
+      "track_id": 36,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007352.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7352.83,
+      "track_id": 58,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007354.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7354.53,
+      "track_id": 58,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0090/t007376.230.jpg": {
       "boxes": [
         {
@@ -2123,6 +4535,198 @@
       "timestamp": 7379.03,
       "track_id": 90,
       "updated_at": "2026-09-23T14:17:25+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007372.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7372.53,
+      "track_id": 94,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007373.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7373.23,
+      "track_id": 94,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0097/t007371.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7371.33,
+      "track_id": 97,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0097/t007371.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7371.53,
+      "track_id": 97,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007405.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7405.93,
+      "track_id": 149,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007413.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7413.33,
+      "track_id": 149,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0174/t007423.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7423.63,
+      "track_id": 174,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0174/t007425.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7425.13,
+      "track_id": 174,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0175/t007428.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7428.73,
+      "track_id": 175,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0175/t007440.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7440.03,
+      "track_id": 175,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0199/t007442.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7442.43,
+      "track_id": 199,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0199/t007452.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7452.23,
+      "track_id": 199,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007447.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7447.33,
+      "track_id": 209,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007449.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7449.83,
+      "track_id": 209,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0223/t007460.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7460.43,
+      "track_id": 223,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0223/t007461.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7461.83,
+      "track_id": 223,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0240/t007468.430.jpg": {
       "boxes": [
@@ -2164,6 +4768,30 @@
       "track_id": 240,
       "updated_at": "2026-09-23T14:05:53+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007480.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7480.03,
+      "track_id": 272,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007481.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7481.73,
+      "track_id": 272,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0274/t007481.630.jpg": {
       "boxes": [
         {
@@ -2204,6 +4832,30 @@
       "track_id": 274,
       "updated_at": "2026-09-23T14:14:16+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0325/t007525.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7525.73,
+      "track_id": 325,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0325/t007531.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7531.43,
+      "track_id": 325,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347/t007527.730.jpg": {
       "boxes": [
         {
@@ -2243,6 +4895,30 @@
       "timestamp": 7532.23,
       "track_id": 347,
       "updated_at": "2026-09-23T14:15:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007548.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7548.83,
+      "track_id": 364,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007553.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7553.13,
+      "track_id": 364,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0367/t007553.030.jpg": {
       "boxes": [
@@ -2296,6 +4972,30 @@
       "track_id": 374,
       "updated_at": "2026-09-23T14:04:38+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007551.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7551.73,
+      "track_id": 374,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0003/t008161.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8161.43,
+      "track_id": 3,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0003/t008224.830.jpg": {
       "boxes": [
         {
@@ -2315,6 +5015,30 @@
       "timestamp": 8224.83,
       "track_id": 3,
       "updated_at": "2026-09-23T14:14:37+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0005/t008160.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8160.73,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0005/t008163.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8163.23,
+      "track_id": 5,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0020/t008171.730.jpg": {
       "boxes": [
@@ -2403,6 +5127,18 @@
       "track_id": 39,
       "updated_at": "2026-09-23T14:19:41+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0071/t008214.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8214.63,
+      "track_id": 71,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0071/t008215.330.jpg": {
       "boxes": [
         {
@@ -2462,6 +5198,78 @@
       "timestamp": 8225.53,
       "track_id": 81,
       "updated_at": "2026-09-23T14:19:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008235.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8235.03,
+      "track_id": 84,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084/t008236.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8236.33,
+      "track_id": 84,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111/t008248.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8248.23,
+      "track_id": 111,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111/t008249.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8249.13,
+      "track_id": 111,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0112/t008262.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8262.13,
+      "track_id": 112,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0112/t008282.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8282.73,
+      "track_id": 112,
+      "updated_at": "2026-09-23T14:28:03+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008258.830.jpg": {
       "boxes": [
@@ -2542,6 +5350,54 @@
       "timestamp": 8269.13,
       "track_id": 119,
       "updated_at": "2026-09-23T14:08:42+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132/t008271.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8271.23,
+      "track_id": 132,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132/t008272.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8272.63,
+      "track_id": 132,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0154/t008290.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8290.33,
+      "track_id": 154,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0154/t008312.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8312.63,
+      "track_id": 154,
+      "updated_at": "2026-09-23T14:28:05+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0159/t008295.130.jpg": {
       "boxes": [
@@ -2703,6 +5559,54 @@
       "track_id": 3,
       "updated_at": "2026-09-23T14:17:31+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0044/t003599.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3599.5,
+      "track_id": 44,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0044/t003600.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3600.7,
+      "track_id": 44,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0103/t003639.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3639.9,
+      "track_id": 103,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0103/t003643.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3643.1,
+      "track_id": 103,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-negative1/track-0109/t003646.100.jpg": {
       "boxes": [
         {
@@ -2743,6 +5647,42 @@
       "track_id": 109,
       "updated_at": "2026-09-23T14:11:18+02:00"
     },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0139/t003665.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3665.0,
+      "track_id": 139,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0139/t003684.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3684.3,
+      "track_id": 139,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0211/t003709.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3709.3,
+      "track_id": 211,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
     "holdout-rollski_oederan_kontrollpunkt-negative1/track-0211/t003710.500.jpg": {
       "boxes": [
         {
@@ -2774,6 +5714,54 @@
       "timestamp": 3715.1,
       "track_id": 214,
       "updated_at": "2026-09-23T14:04:58+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0214/t003718.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3718.0,
+      "track_id": 214,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0228/t003728.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3728.5,
+      "track_id": 228,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0233/t003729.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3729.5,
+      "track_id": 233,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0233/t003729.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3729.7,
+      "track_id": 233,
+      "updated_at": "2026-09-23T14:28:04+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-negative1/track-0242/t003734.800.jpg": {
       "boxes": [
@@ -2814,6 +5802,42 @@
       "timestamp": 3737.9,
       "track_id": 242,
       "updated_at": "2026-09-23T14:17:54+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0291/t003781.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3781.2,
+      "track_id": 291,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0291/t003783.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:04+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3783.5,
+      "track_id": 291,
+      "updated_at": "2026-09-23T14:28:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0340/t003803.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3803.0,
+      "track_id": 340,
+      "updated_at": "2026-09-23T14:28:06+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-negative1/track-0344/t003806.700.jpg": {
       "boxes": [
@@ -2874,6 +5898,78 @@
       "timestamp": 3807.5,
       "track_id": 345,
       "updated_at": "2026-09-23T14:15:11+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0358/t003815.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:06+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3815.1,
+      "track_id": 358,
+      "updated_at": "2026-09-23T14:28:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0358/t003815.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3815.7,
+      "track_id": 358,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003838.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:03+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3838.0,
+      "track_id": 396,
+      "updated_at": "2026-09-23T14:28:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0396/t003839.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:05+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3839.5,
+      "track_id": 396,
+      "updated_at": "2026-09-23T14:28:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0400/t003838.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3838.5,
+      "track_id": 400,
+      "updated_at": "2026-09-23T14:28:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0400/t003839.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T14:28:07+02:00",
+      "frame": null,
+      "note": "Nachtrag 2026-09-23: im ersten Durchgang ohne Eintrag; laut Annotator bedeutet das 'kein BIB sichtbar' (der Knopf zeigte damals keine Rückmeldung).",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-negative1",
+      "state": "no_bib_visible",
+      "timestamp": 3839.4,
+      "track_id": 400,
+      "updated_at": "2026-09-23T14:28:07+02:00"
     }
   },
   "version": 1

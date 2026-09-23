@@ -11,6 +11,9 @@ Bevorzugt sind MIT, BSD und Apache-2.0. Wo eine Lizenz nicht eindeutig geeignet
 ist, wird die Komponente nicht verwendet.
 
 Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2 und für M3a.
+Am 2026-09-23 nachgetragen: BIB-Localizer `feasibility_v1` und der
+Textdetektor des Localization-Smoke-Tests – beide wurden verwendet, bevor sie
+hier eingetragen waren.
 
 ---
 
@@ -89,6 +92,37 @@ insbesondere kein `sentencepiece`.
 
 ---
 
+## BIB-Localizer (`feasibility_v1`)
+
+| | |
+|---|---|
+| Ausgangsmodell | `PekingU/rtdetr_v2_r18vd`, dieselben Apache-2.0-Gewichte wie der Detektor oben |
+| Verwendete Implementierung | `transformers`, `RTDetrV2ForObjectDetection` – **Apache-2.0** |
+| Eigenes Training | Feinjustierung auf eigenen BIB-Box-Annotationen ([docs/BIB_DATASET.md](docs/BIB_DATASET.md)); Gewichte unter `review/bib_runs/feasibility_v1/best/` (Git LFS) |
+| Status | Machbarkeitsmodell, offline; nicht Teil der Pipeline |
+
+Die Modelllizenz ist unproblematisch. **Offen** ist die Frage nach den
+Rechten am Trainingsmaterial: Die Crops stammen aus eigenen Aufnahmen und aus
+einem öffentlich verfügbaren YouTube-Video (Herbstcross Sayda). Das ist nicht
+Gegenstand dieser Lizenzprüfung und vor einer kommerziellen Verwendung des
+Modells zu klären. Die Holdout-Videos werden nur zur Evaluation verwendet.
+
+---
+
+## Localization-Smoke-Test (docTR)
+
+| | |
+|---|---|
+| Paket | `python-doctr` 1.1.0 – **Apache-2.0** (laut Paketmetadaten) |
+| Modell | `db_mobilenet_v3_large`, nur die Detection-Stufe, vortrainierte Gewichte über docTR |
+| Verwendung | nur im historischen Smoke-Test `review/localize_smoke.py`; nicht in `requirements.txt`, nicht in der Pipeline |
+
+Die Lizenz der vortrainierten docTR-Gewichte wurde nicht gesondert geprüft.
+Für eine Verwendung über den abgeschlossenen Smoke-Test hinaus ist das
+nachzuholen.
+
+---
+
 ## Tracker
 
 **ByteTrack**
@@ -132,10 +166,11 @@ ohnehin vorhandene `ffmpeg` und schneidet mit `numpy` aus. Geschrieben wird mit
 Modell, keine neuen Gewichte, kein neues Paket — und damit auch nichts neu zu
 prüfen.
 
-Für die *zweite* Hälfte von M3a (BIB-Lokalisierung) und für M3b (Zifferlesung)
-gilt das nicht: dort kommen voraussichtlich Modell und Gewichte hinzu. Deren
-Lizenz wird **vor** der ersten Verwendung geprüft und hier eingetragen — auch
-zum Ausprobieren nicht vorher, aus dem oben genannten Grund.
+Für die BIB-Lokalisierung und eine spätere Zifferlesung gilt das nicht: dort
+kommen Modelle und Gewichte hinzu. Deren Lizenz wird **vor** der ersten
+Verwendung geprüft und hier eingetragen — auch zum Ausprobieren nicht vorher,
+aus dem oben genannten Grund. Für `feasibility_v1` und den docTR-Smoke-Test
+ist das nachträglich geschehen (siehe oben).
 
 Mitgezogene Abhängigkeiten dieser Pakete sind MIT, BSD, ISC, Apache-2.0 oder
 PSF — mit zwei Ausnahmen:

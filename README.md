@@ -1,163 +1,132 @@
 # Race Vision
 
-Race Vision is an independent video observation system. It aims to describe
-what was detected, when it appeared in the source video, where it was in the
-image, and the associated numerical detection/recognition values. Its product
-goal is:
+Race Vision analysiert Videos von Ausdauerwettkämpfen – derzeit Crosslauf und
+Rollski – und soll daraus zeitgestempelte Beobachtungen liefern: welche
+Startnummer (BIB) wann und wo im Bild zu sehen war, mit den zugehörigen
+numerischen Erkennungswerten.
+
+Heute erkennt Race Vision Personen, verfolgt sie als Tracks, schätzt ihre
+Rolle ein und wählt je Track geeignete Originalbilder für einen späteren
+Leseversuch aus. Das Lokalisieren und Lesen von Startnummern ist in
+Entwicklung und noch nicht Teil der Verarbeitungskette.
+
+## Verantwortung
+
+Race Vision liefert Beobachtungen. Es entscheidet **nicht** über
+Teilnehmerauflösung, Ergebnisse, Platzierungen, Finisher,
+Produktionsentscheidungen, Grafikeinblendungen oder consumer-spezifische
+Confidence-Grenzen. Startlistenabgleich und Produktionslogik gehören zu den
+Consumern (etwa GFX Engine oder Live Production Engine), nicht zum Kern.
+
+## Verarbeitungsebenen
 
 ```text
-video → persons → tracks → athletes → BIB candidates →
-BIB localization/recognition → observations / current track state / track summary
+Video → Personen → Tracks → Athleten → BIB-Kandidaten
+      → BIB-Lokalisierung → BIB-Erkennung → Beobachtungen
 ```
 
-The current repository implements the person, tracking, lifecycle, role
-assessment, and M3 candidate selection and original-crop export tools.
-Localization and OCR are the next planned stages; they are not implemented
-yet. The supported development baseline uses static cameras.
+| Ebene | Stand |
+|---|---|
+| **Person** – Personendetektion mit RT-DETRv2 | implementiert |
+| **Track** – Tracking mit ByteTrack/Kalman und technischem Lifecycle `provisional`/`confirmed` | implementiert |
+| **Athlete / Role Assessment** – Rolle aus Bewegung, optional zusätzlich Bildmodell SigLIP2 | implementiert; `unknown` ist ein gültiges Ergebnis |
+| **BIB Candidate** (M3) – Auswahl weniger Originalbilder je Track, Export unskalierter Crops | implementiert |
+| **BIB Localization** – Fläche der Startnummer im Crop finden | in Entwicklung: erstes Machbarkeitsmodell, offline trainiert und evaluiert, nicht in der Pipeline |
+| **BIB Recognition** – Nummer lesen | Zielbild, nicht implementiert |
+| **Observation** – Ausgabe | Personenbeobachtungen als JSONL implementiert; BIB-Beobachtungen, Track-Zustand und öffentliche Schnittstelle sind Zielbild |
 
-Race Vision supplies observation data; consumers such as GFX Engine and Live
-Production Engine decide how to use it. Race Vision does not confirm a BIB,
-declare a result safe or usable, resolve participants, determine finishers or
-rankings, choose consumer score thresholds, or control graphics and their
-display duration. Start-list matching and production decisions belong to
-consumers. Debug drawings and review labels are development tools.
+`confirmed` ist ein technischer Tracking-Zustand: Die Spur ist stabil. Er
+bestätigt weder einen Athleten noch eine Startnummer. Ebenso ist eine
+automatische Rolle keine bestätigte Wettkampfteilnahme und ein BIB-Kandidat
+keine gelesene Nummer. Rolle, Lifecycle und Kandidatenauswahl verteilen
+Rechenaufwand; ob eine Beobachtung verwendbar ist, entscheidet der Consumer.
 
-## Current scope
+Der geplante Beobachtungsvertrag – Live-Beobachtungen, aktueller
+Track-Zustand, abgeschlossene Zusammenfassung – und die bereits vorhandenen
+Felder für Zeit, Quelle und Position stehen in
+[docs/PIPELINE.md](docs/PIPELINE.md).
 
-The supported development path is offline video analysis from a fixed camera.
-It includes RT-DETRv2 person detection, ByteTrack/Kalman tracking, provisional
-and confirmed tracks, motion and optional SigLIP2 role assessment, and the M3
-candidate selection and original-crop export tools. Unknown role assessments
-remain possible and are not a substitute for BIB evidence. `confirmed` is a
-technical track-lifecycle state, not confirmation of an athlete or BIB.
-Lifecycle, role and M3 filters may allocate processing effort; they do not
-determine whether an observation is usable by a consumer.
+## Aktueller Stand
 
-Moving or PTZ cameras, camera-motion compensation, live workers, public APIs,
-OCR/localization, start lists, LPE integration, and production orchestration
-are outside the current implementation. Ground truth and review tools are
-development and evaluation tools only; they are not inputs to production
-processing.
+- **Offline-Analyse** eines Videos: Detektion, Tracking, Lifecycle, Rollen,
+  Ausgabe von Beobachtungen und Track-Zusammenfassungen als JSONL,
+  Debugvideo.
+- **M3-Kandidatenauswahl** mit Export unskalierter Crops aus den
+  Originalbildern.
+- **Review-Anwendung** zum Sichten von Videos und Tracks, für menschliche
+  Track-Urteile, zur BIB-Box-Annotation (`/annotate`) und für
+  Holdout-Reviews.
+- **BIB-Datensatz:** Für die Entwicklung der BIB-Lokalisierung steht ein
+  vollständig annotierter und validierter BIB-Box-Datensatz mit
+  reproduzierbarem Train/Validation/Test-Split und COCO-Export zur Verfügung.
+- **Erster BIB-Localizer** (`feasibility_v1`) als Machbarkeitsnachweis,
+  evaluiert auf dem Testsplit und auf einem ersten Holdout mit neuen Quellen.
+- **Nächster Schritt:** Auswertung des Holdouts abschließen und messen, wie
+  viele und welche Bilder je Track für einen BIB-Treffer nötig sind
+  (Issue [#5](https://github.com/richtertoralf/race-vision/issues/5)); danach
+  die Lokalisierung in die Pipeline einbinden.
 
-## Processing at a glance
+Nicht implementiert: BIB-Erkennung/OCR, Live-Worker, öffentliche API,
+Startlistenabgleich, Integration in Produktionssysteme.
 
-The offline path reads frames with source timestamps, detects people, assigns
-detections to tracks, and yields person observations during processing. It
-builds summaries on track completion; the CLI writes the summary file after
-the entire run. Observation JSONL is written during the run, with buffered I/O
-and no immediate-delivery guarantee. M3 subsequently selects a small set of
-original-frame candidates from those files. The reusable candidate and
-assessment functions already accept observations before track finalization;
-the current offline runner does not schedule that incremental processing.
+## Kamera-Baseline
 
-No current stage localizes or reads a BIB number. M3 candidates are selected
-images, not alternative recognized numbers.
-
-## Target data contract — not yet implemented
-
-One observation history should support three temporal views:
-
-- **Live observations:** publish available BIB observations while the track is
-  active, without waiting for track completion. Consumers with no or little
-  Time Machine delay can act on them immediately.
-- **Current track state:** expose the known presence, latest position,
-  accumulated BIB candidates, numerical scores and observation counts while
-  processing continues.
-- **Closed track / presence summary:** add presence duration and aggregated
-  BIB results, including first, last and best BIB observations. Consumers with
-  a 60- or 120-second Time Machine can use this additional view; it does not
-  replace live observations.
-
-Presence starts independently of BIB visibility. The tracker already records
-its first detection. Records, summaries and M3 profiles preserve that time as
-`tracking_first_seen`; summary `first_seen` remains the first emitted person
-observation and can be later. Neither is the first BIB observation, which does
-not exist yet. Tracking does not establish when an undetected person first
-entered the image.
-
-Current person boxes use original-image pixels (`x1, y1, x2, y2`), and
-`timestamp` uses source media seconds. The target contract must retain person
-and BIB positions, source/frame context, and distinct detection, recognition
-and aggregate scores when available. Normalized output can be derived at the
-boundary; it does not require replacing internal pixel models. BIB polygons
-and alternative number candidates should be exposed only if the models
-actually supply them.
-
-Source/run identity, frame dimensions, analysis/decoder indices and media-time
-provenance now accompany person observations and M3 candidates. Crop output
-also retains the actual original-image crop bounds and matched media time.
-Media time and emission time must be distinguishable; emission timestamps,
-BIB results and their aggregation are still missing.
-This is a stable consumer-facing contract to develop, not a promise to publish
-every internal state or review artifact. See the [pipeline reference](docs/PIPELINE.md)
-for the existing fields, gaps and limited architecture check.
+Entwicklungsbasis ist eine **statische Kamera** mit direkter Sicht auf die
+Athleten. Bewegte Produktionskameras, PTZ und Kamerabewegungskompensation
+sind ein eigenes, späteres Thema (Issue
+[#1](https://github.com/richtertoralf/race-vision/issues/1)).
 
 ## Quickstart
 
-Create the project environment and install the pinned dependencies:
+Umgebung anlegen (FFmpeg muss installiert sein):
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-FFmpeg is required by the video readers. The main runner can process a local
-video and write the existing debug outputs:
+Ein Video analysieren:
 
 ```bash
 .venv/bin/python -m racevision \
-  --input path/to/video.mp4 \
+  --input pfad/zum/video.mp4 \
   --start 0 --duration 30 \
-  --roles visual \
-  --output debug/run.mp4
+  --output debug/lauf.mp4
 ```
 
-The runner assigns a new UUID to each run and uses the absolute input path as
-the default source ID. Set `--source-id Course01 --run-id your-run-id` when the
-caller manages these identities. Local track IDs are scoped to source/run.
+Das schreibt ein Debugvideo sowie `debug/lauf.jsonl` (Beobachtungen) und
+`debug/lauf.tracks.jsonl` (Track-Zusammenfassungen). `--roles visual`
+ergänzt die Rolleneinschätzung um das Bildmodell.
 
-M3 consumes the runner's observation and track-summary files and writes its
-candidate output:
+BIB-Kandidaten aus diesem Lauf auswählen und ausschneiden:
 
 ```bash
 .venv/bin/python -m racevision.m3a \
-  --scene run \
-  --video path/to/video.mp4 \
-  --observations debug/run.jsonl \
-  --summaries debug/run.tracks.jsonl \
+  --scene lauf \
+  --video pfad/zum/video.mp4 \
+  --observations debug/lauf.jsonl \
+  --summaries debug/lauf.tracks.jsonl \
   --out debug/m3a-candidates
 ```
 
-The review application is useful for inspecting videos, tracks, and review
-labels during development:
+Review-Anwendung lokal starten und unter `http://127.0.0.1:8770` öffnen:
 
 ```bash
-.venv/bin/python review/server.py --host 127.0.0.1
+python3 review/server.py --host 127.0.0.1
 ```
 
-See [review/README.md](review/README.md) for its options and workflow.
+Umgebung, Tests und Datenablage: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-## Limitations
+## Weiterführende Dokumentation
 
-The current role score is an assessment signal, not a calibrated probability,
-and `unknown` is a valid result. M3 eligibility is a candidate-selection
-signal, not a recognized BIB and not a guarantee that a number is visible.
-The offline command still processes its normal run through track completion;
-there is no live scheduling, reconnect, overload handling, or event publisher.
+[docs/INDEX.md](docs/INDEX.md) nennt für jedes Thema das zuständige Dokument.
+Die wichtigsten:
 
-The repository contains regression fixtures and evaluation data for the
-development baseline. They document and test behavior, but do not turn manual
-labels into a complete truth set for every person in a video.
-
-## Further documentation
-
-- [Pipeline contracts and data flow](docs/PIPELINE.md)
-- [Track lifecycle](docs/TRACK_LIFECYCLE.md)
-- [M3 BIB candidates](docs/BIB_CANDIDATES.md)
-- [Ground truth and review](docs/GROUND_TRUTH_REVIEW.md)
-- [Historical baseline measurements](docs/BASELINE_MEASUREMENTS.md)
-- [Third-party models and licenses](THIRD_PARTY.md)
-
-The detailed documents contain implementation notes, evaluation semantics, and
-historical measurements that are intentionally kept out of this product
-entrypoint.
+- [Pipeline-Verträge und Datenfluss](docs/PIPELINE.md)
+- [Track Lifecycle](docs/TRACK_LIFECYCLE.md)
+- [BIB-Kandidaten (M3)](docs/BIB_CANDIDATES.md)
+- [BIB-Box-Annotation und Datensatz](docs/BIB_DATASET.md)
+- [BIB Localization](docs/BIB_LOCALIZATION.md)
+- [Holdout v1: Befunde und Review](docs/HOLDOUT_V1.md)
+- [Review-Anwendung](review/README.md)
+- [Modelle und Lizenzen](THIRD_PARTY.md)

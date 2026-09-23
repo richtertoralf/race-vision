@@ -1,396 +1,432 @@
-# Pipeline contracts
+# Pipeline-Verträge
 
-This document distinguishes the implemented offline M1–M3 path from the target
-observation contract. The limited architecture check below covers that
-contract only, not a general architecture review. Algorithm baseline: `7963fef`;
-source/result metadata added for the narrowed issue #2 on 2026-09-21.
-Localization, OCR, a live worker and a public API are not implemented.
+Dieses Dokument trennt den implementierten Offline-Pfad M1–M3 vom geplanten
+Beobachtungsvertrag. Die begrenzte Architekturprüfung weiter unten betrifft nur
+diesen Vertrag, keine allgemeine Architekturbewertung. Algorithmische Basis:
+`7963fef`; Quell- und Ergebnis-Metadaten wurden am 2026-09-21 für das
+eingegrenzte Issue #2 ergänzt.
 
-## Responsibility of the output
+**Stand:** implementiert sind Personendetektion, Tracking, Lifecycle,
+Rolleneinschätzung und M3-Kandidatenauswahl mit Original-Crop-Export. Ein
+erster BIB-Localizer existiert als Offline-Werkzeug außerhalb der Pipeline
+([BIB_LOCALIZATION.md](BIB_LOCALIZATION.md)). Nicht implementiert sind
+Localization und Recognition/OCR als Pipeline-Stufen, ein Live-Worker und eine
+öffentliche API.
 
-Race Vision describes image observations with their media time, position and
-numerical values. Consumers decide whether a result is sufficient for their
-use, including start-list matching, finish/ranking interpretation, graphics,
-display duration and production timing. In the planned BIB stages, Race Vision
-may aggregate recognition evidence and rank candidates; it does not declare a
-BIB confirmed, reliable, strong/weak or usable for a particular consumer.
+## Verantwortung der Ausgabe
 
-The existing `provisional` / `confirmed` lifecycle describes technical track
-evidence. It remains valid, as do internal role and candidate-selection
-filters that allocate computation. None of them constitutes BIB confirmation
-or a mandatory external acceptance rule. The target public contract selects
-consumer-relevant observations; it is not an export of all internal debug
-state. Review artifacts and telemetry remain separate.
+Race Vision beschreibt Bildbeobachtungen mit Medienzeit, Position und
+numerischen Werten. Consumer entscheiden, ob ein Ergebnis für ihren Zweck
+ausreicht – einschließlich Startlistenabgleich, Deutung von Zieleinlauf oder
+Platzierung, Grafik, Anzeigedauer und Produktionstiming. In den geplanten
+BIB-Stufen darf Race Vision Erkennungsevidenz aggregieren und Kandidaten
+ordnen; es erklärt eine BIB aber nicht für bestätigt, zuverlässig, stark/schwach
+oder für einen bestimmten Consumer verwendbar.
 
-## Data flow
+Der bestehende Lifecycle `provisional` / `confirmed` beschreibt technische
+Tracking-Evidenz. Er bleibt gültig, ebenso interne Rollen- und
+Kandidatenfilter, die Rechenaufwand verteilen. Keiner davon ist eine
+BIB-Bestätigung oder eine verbindliche externe Annahmeregel. Der geplante
+öffentliche Vertrag wählt consumer-relevante Beobachtungen aus; er ist kein
+Export aller internen Debugzustände. Review-Artefakte und Telemetrie bleiben
+getrennt.
 
-`racevision` reads video frames and their source timestamps. Detection produces
-person boxes, tracking associates detections with a track, and the lifecycle
-keeps provisional or confirmed track state. The pipeline records native
-`Observation` values containing the track id, media seconds, bounding box,
-person detection score and a shared `FrameContext`. Role assessment consumes track evidence and may return `athlete`,
-`spectator`, `official`, or `unknown`.
+## Datenfluss
 
-`TrackingPipeline.run()` yields `(Frame, list[Observation])` during processing,
-including observations whose lifecycle is still `provisional`. It builds a
-`TrackSummary` when a recorded track finishes or the input ends. The CLI
-writes observations during the run, but `ObservationWriter` does not flush
-each record. The CLI writes all summaries only after the run finishes.
-Neither file path is a live BIB publisher.
+`racevision` liest Videobilder mit ihren Quellzeitstempeln. Die Detektion
+erzeugt Personenboxen, das Tracking ordnet Detektionen einem Track zu, und der
+Lifecycle führt den Zustand `provisional` oder `confirmed`. Die Pipeline
+erzeugt native `Observation`-Werte mit Track-ID, Medienzeit in Sekunden,
+Bounding Box, Personen-Detektionsscore und einem gemeinsamen `FrameContext`.
+Die Rolleneinschätzung nutzt Track-Evidenz und kann `athlete`, `spectator`,
+`official` oder `unknown` liefern.
 
-The M3 command reads those observation and summary files. Its reusable
-functions do not require a summary or a `finalize()` call:
+`TrackingPipeline.run()` liefert während der Verarbeitung
+`(Frame, list[Observation])`, auch für Beobachtungen im Zustand `provisional`.
+Eine `TrackSummary` entsteht, wenn ein aufgezeichneter Track endet oder die
+Eingabe zu Ende ist. Die CLI schreibt Beobachtungen während des Laufs, aber
+`ObservationWriter` leert den Puffer nicht nach jedem Datensatz; alle
+Zusammenfassungen schreibt die CLI erst nach dem Lauf. Keiner dieser Wege ist
+ein Live-Publisher für BIBs.
+
+Das M3-Kommando liest diese Beobachtungs- und Zusammenfassungsdateien. Seine
+wiederverwendbaren Funktionen brauchen weder eine Zusammenfassung noch einen
+`finalize()`-Aufruf:
 
 ```text
-Observation sequence + explicit state/role
+Beobachtungsfolge + expliziter Zustand/Rolle
     → profile_observations()
-    → candidate shortlist and scores
+    → Kandidaten-Vorauswahl und Scores
     → collect_candidate_crops()
     → reduce_available_candidates()
-    → future localization / recognition
+    → künftige Localization / Recognition
 ```
 
-`profile_observations()` is a calculation over one chronological track run. It
-does not close a track, mutate the input observations, read a video, or write a
-file. Its default selection is the production policy in `BibConfig`. Evaluation
-code can provide a separate selection decision without putting labels into the
-production policy.
+`profile_observations()` ist eine Berechnung über einen chronologischen
+Track-Verlauf. Sie schließt keinen Track, verändert die Eingabebeobachtungen
+nicht, liest kein Video und schreibt keine Datei. Ihre Standardauswahl ist die
+Produktions-Policy in `BibConfig`. Evaluationscode kann eine eigene
+Auswahlentscheidung übergeben, ohne Labels in die Produktions-Policy zu
+bringen.
 
-`assess_record()` evaluates the evidence currently in a pipeline record and
-returns its assessment. It does not remove the record, clear crops, or claim
-that the track is final. `TrackingPipeline.finalize()` retains the existing
-offline release and cleanup behavior and calls that calculation as part of
-building the same summary as before.
+`assess_record()` bewertet die aktuell in einem Pipeline-Record vorhandene
+Evidenz und gibt die Einschätzung zurück. Es entfernt den Record nicht, leert
+keine Crops und behauptet nicht, der Track sei abgeschlossen.
+`TrackingPipeline.finalize()` behält das bisherige Freigabe- und
+Aufräumverhalten und ruft diese Berechnung beim Aufbau derselben
+Zusammenfassung auf.
 
-## Candidate stages and ownership
+## Kandidatenstufen und Zuständigkeiten
 
-Candidate selection has deliberately separate responsibilities:
+Die Kandidatenauswahl hat bewusst getrennte Zuständigkeiten:
 
-1. Track selection applies lifecycle and role policy. The result is exposed as
-   `TrackProfile.track_selected`.
-2. Frame preselection scores geometry, size, detection confidence and image
-   edges; pixel processing later adds sharpness. Role assessment uses motion
-   evidence separately.
-3. Pixel access matches requested source PTS values to original frames. It
-   retains the crop origin as `FrameCandidate.crop_bbox` in memory and JSON.
-4. Candidate reduction chooses the existing bounded set using the scores and
-   temporal selection rules, after sharpness has been measured.
-5. File writing is an adapter in `racevision.m3a.CropWriter`; it does not
-   participate in candidate calculation.
+1. Die Track-Auswahl wendet Lifecycle- und Rollen-Policy an; das Ergebnis steht
+   in `TrackProfile.track_selected`.
+2. Die Bildvorauswahl bewertet Geometrie, Größe, Detektions-Konfidenz und
+   Bildrand; die Pixelverarbeitung ergänzt später die Schärfe. Die
+   Rolleneinschätzung nutzt Bewegungsevidenz getrennt davon.
+3. Der Pixelzugriff ordnet angefragte Quell-PTS den Originalbildern zu und
+   behält den Crop-Ursprung als `FrameCandidate.crop_bbox` im Speicher und im
+   JSON.
+4. Die Kandidatenreduktion wählt die begrenzte Menge anhand der Scores und
+   zeitlicher Auswahlregeln, nachdem die Schärfe gemessen ist.
+5. Das Schreiben der Dateien ist ein Adapter in `racevision.m3a.CropWriter`;
+   er ist nicht Teil der Kandidatenberechnung.
 
-`racevision.bib` owns selection/scoring and reduction rules;
-`racevision.bib_pixels` owns pixel collection and reduction of the available
-batch. The caller owns the frame iterator and its lifetime. The
-`m3a.harvest_crops` command adapter owns the FFmpeg reader and preserves the
-existing offline window and output file roles. No component assumes that a track has
-ended merely because a currently requested candidate batch is ready.
+`racevision.bib` besitzt Auswahl-, Bewertungs- und Reduktionsregeln;
+`racevision.bib_pixels` die Pixelbeschaffung und die Reduktion der verfügbaren
+Menge. Der Aufrufer besitzt den Bild-Iterator und dessen Lebensdauer. Der
+Kommandoadapter `m3a.harvest_crops` besitzt den FFmpeg-Leser und behält das
+bestehende Offline-Fenster und die Rollen der Ausgabedateien bei. Keine
+Komponente nimmt an, ein Track sei beendet, nur weil eine angefragte
+Kandidatenmenge verfügbar ist.
 
-The pixel helper reports missing source frames explicitly and copies crop
-arrays before advancing the source iterator. Callers own further retention;
-the helper does not provide a live frame buffer or schedule future requests.
+Der Pixel-Helfer meldet fehlende Quellbilder ausdrücklich und kopiert
+Crop-Arrays, bevor der Quell-Iterator weiterläuft. Weitere Aufbewahrung ist
+Sache des Aufrufers; der Helfer bietet keinen Live-Bildpuffer und plant keine
+künftigen Anfragen.
 
-## Core and evaluation data
+## Kern- und Evaluationsdaten
 
-The core `TrackProfile` contains production fields and `track_selected`. The
-offline adapter in `racevision.bib_offline` adds
-`human_role`, `production_selected`, and `selection_source` for evaluation
-JSON. Review labels stay outside core production calculations. There is one
-serialization path with the current metadata fields, no legacy-output mode.
+Das Kern-`TrackProfile` enthält Produktionsfelder und `track_selected`. Der
+Offline-Adapter `racevision.bib_offline` ergänzt `human_role`,
+`production_selected` und `selection_source` für Evaluations-JSON.
+Review-Labels bleiben außerhalb der Produktionsberechnung. Es gibt einen
+Serialisierungsweg mit den aktuellen Metadatenfeldern und keinen
+Legacy-Ausgabemodus.
 
-Ground truth may select the cohort that an evaluation run measures. That is an
-evaluation input, not a production dependency. The production profile is
-calculated independently and can be compared with a label-selected cohort.
-The review and evaluation tools remain outside the production runner.
+Ground Truth darf festlegen, welche Kohorte ein Evaluationslauf misst. Das ist
+eine Eingabe der Evaluation, keine Produktionsabhängigkeit. Das
+Produktionsprofil wird unabhängig berechnet und kann mit einer über Labels
+gewählten Kohorte verglichen werden. Review- und Evaluationswerkzeuge bleiben
+außerhalb des Produktionsläufers.
 
-## Time and identity
+## Zeit und Identität
 
-### Implemented media time
+### Implementierte Medienzeit
 
-[`video.py`](../racevision/video.py) uses FFmpeg `-copyts`, `showinfo` and
-`-fps_mode passthrough`. It parses `pts_time` into `Frame.timestamp`: a float
-in source-media **seconds**, not integer PTS ticks, UTC, or `frame / fps`.
-Detection cadence selects decoded frames using that time; `Frame.dt` is the
-gap between selected frames. If a parsed timestamp is nonfinite, the existing
-fallback estimates it from configured start and average FPS.
-`timestamp_origin` marks this as `estimated`, versus `source_pts` for parsed
-source time; caller-created frames default to `unspecified`. Nonfinite times
-are rejected at the frame-reference boundary. Estimated timing cannot promise
-exact source alignment. Source time retains the precision of FFmpeg
-`showinfo` output, not arbitrary precision of underlying PTS ticks.
+[`video.py`](../racevision/video.py) nutzt FFmpeg mit `-copyts`, `showinfo`
+und `-fps_mode passthrough`. Es liest `pts_time` in `Frame.timestamp`: eine
+Gleitkommazahl in **Sekunden** der Quellmedienzeit, keine ganzzahligen
+PTS-Ticks, keine UTC und nicht `frame / fps`. Dekodiert wird jedes Quellbild;
+die Detection Cadence (Standard 10 Hz) wählt anhand dieser Zeit aus, welche
+Bilder ausgewertet werden, die übrigen werden verworfen. `Frame.dt` ist der
+Abstand zwischen ausgewählten Bildern. Ist ein gelesener Zeitstempel nicht
+endlich, schätzt der vorhandene Rückfall ihn aus konfiguriertem Start und
+mittlerer Bildrate. `timestamp_origin` kennzeichnet das als `estimated`,
+gelesene Quellzeit als `source_pts`; vom Aufrufer erzeugte Bilder stehen
+standardmäßig auf `unspecified`. Nicht endliche Zeiten werden an der Grenze zur
+Bildreferenz abgewiesen. Geschätzte Zeit verspricht keine exakte
+Quellzuordnung. Die Quellzeit hat die Genauigkeit der `showinfo`-Ausgabe, nicht
+beliebige Genauigkeit der zugrunde liegenden PTS-Ticks.
 
-| Existing field | Meaning / preservation |
+Die Cadence ist eine konfigurierte Abtastrate, kein gemessener Durchsatz;
+gemessene Verarbeitungsgeschwindigkeiten stehen in
+[BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md).
+
+| Vorhandenes Feld | Bedeutung / Erhalt |
 | --- | --- |
-| `Frame.index` → `Observation.frame` → `FrameCandidate.frame` | Selected analysis-frame index, starting at zero in this reader run. Also used to align the debug video; not a global source-frame number. |
-| `Frame.source_index` | Decoded-frame counter local to this read/seek, including frames skipped by cadence. Preserved in `frame_context.source_index`; caller-created frames may leave it unknown (`null`). |
-| `timestamp` in observations and M3 candidates | Source media seconds; the existing top-level JSON value remains rounded to 3 decimals. `frame_context.timestamp` separately retains the unrounded parsed observation time. Raw integer PTS and time base are not retained. |
-| `FrameContext` | `source` (`source_id`, `run_id`), `timestamp`, `timestamp_origin`, `frame`, `source_index`, `width`, `height`. One immutable reference per analysis frame, shared by its observations and copied through M3/file boundaries. |
-| `tracking_first_seen` | Earliest media time assigned by the tracker, propagated to records, summaries and M3 profiles; separate from observation span. |
-| `TrackSummary.first_seen`, `last_seen`, `duration` | Times/span of the recorded person observations; see the three beginnings below. |
-| `confirmed_at` | Media time at which the technical lifecycle rule was met. Neither BIB time nor emission time. |
-| `PipelineStats` runtime values | Aggregate processing measurements; no per-observation emission timestamp or end-to-end latency. |
+| `Frame.index` → `Observation.frame` → `FrameCandidate.frame` | Index des ausgewerteten Bildes, beginnend bei null in diesem Leselauf. Dient auch der Zuordnung zum Debugvideo; keine globale Quellbildnummer. |
+| `Frame.source_index` | Zähler der dekodierten Bilder dieses Lese-/Seek-Laufs, einschließlich der durch die Cadence übersprungenen. Erhalten in `frame_context.source_index`; bei vom Aufrufer erzeugten Bildern ggf. unbekannt (`null`). |
+| `timestamp` in Beobachtungen und M3-Kandidaten | Quellmedienzeit in Sekunden; der bisherige JSON-Wert auf oberster Ebene bleibt auf 3 Nachkommastellen gerundet. `frame_context.timestamp` behält getrennt die ungerundete gelesene Zeit. Ganzzahlige PTS und Zeitbasis werden nicht behalten. |
+| `FrameContext` | `source` (`source_id`, `run_id`), `timestamp`, `timestamp_origin`, `frame`, `source_index`, `width`, `height`. Eine unveränderliche Referenz je ausgewertetem Bild, geteilt von dessen Beobachtungen und über M3- und Dateigrenzen kopiert. |
+| `tracking_first_seen` | Früheste vom Tracker vergebene Medienzeit, weitergegeben an Records, Zusammenfassungen und M3-Profile; getrennt von der Beobachtungsspanne. |
+| `TrackSummary.first_seen`, `last_seen`, `duration` | Zeiten bzw. Spanne der aufgezeichneten Personenbeobachtungen; siehe die drei Anfänge unten. |
+| `confirmed_at` | Medienzeit, zu der die technische Lifecycle-Regel erfüllt wurde. Weder BIB-Zeit noch Ausgabezeit. |
+| `PipelineStats` | aggregierte Laufzeitmessungen; kein Ausgabezeitstempel je Beobachtung, keine End-to-End-Latenz. |
 
-[`bib_pixels.py`](../racevision/bib_pixels.py) re-associates requested times
-with source frames using a 2 ms tolerance. This supports the existing offline
-replay but is not an exact, globally unique frame identity guarantee.
-`crop_timestamp` and `crop_timestamp_origin` retain the actual matched frame
-time and its provenance; the candidate retains its original observation
-reference. The offline reader may restart local frame counters after seeking.
-The debug video's constant-rate playback clock is a separate time axis; see
-[ground-truth review](GROUND_TRUTH_REVIEW.md#zwei-zeitachsen).
+[`bib_pixels.py`](../racevision/bib_pixels.py) ordnet angefragte Zeiten den
+Quellbildern mit 2 ms Toleranz zu. Das trägt das bestehende Offline-Replay,
+garantiert aber keine exakte, global eindeutige Bildidentität.
+`crop_timestamp` und `crop_timestamp_origin` behalten die tatsächlich
+zugeordnete Bildzeit und ihre Herkunft; der Kandidat behält seine
+ursprüngliche Beobachtungsreferenz. Der Offline-Leser kann lokale Bildzähler
+nach einem Seek neu beginnen. Die gleichmäßige Abspieluhr des Debugvideos ist
+eine eigene Zeitachse; siehe
+[Ground-Truth-Review](GROUND_TRUTH_REVIEW.md#zwei-zeitachsen).
 
-Each `TrackingPipeline` owns one source/run: tracker IDs, records, timeline,
-summaries and crop retention are instance-local. `SourceContext` lives at the
-reader/pipeline boundary and inside result frame references, not inside each
-detector/Kalman/lifecycle object. A supplied context must remain consistent;
-the pipeline rejects conflicting source/run or frame dimensions before
-processing a batch. It can bind identity from incoming frames or accept
-caller-created frames with an explicit pipeline context. An unidentified run
-cannot be rebound after processing has begun. Direct calculation callers may
-omit identity; `null` means unknown, never a generated global identity.
+Jede `TrackingPipeline` gehört zu genau einer Quelle und einem Lauf:
+Tracker-IDs, Records, Zeitachse, Zusammenfassungen und Crop-Aufbewahrung sind
+instanzlokal. `SourceContext` lebt an der Grenze zwischen Leser und Pipeline
+und in den Bildreferenzen der Ergebnisse, nicht in jedem Detektor-, Kalman-
+oder Lifecycle-Objekt. Ein übergebener Kontext muss konsistent bleiben; die
+Pipeline weist widersprüchliche Quelle/Lauf oder Bildmaße vor der Verarbeitung
+eines Batches ab. Sie kann die Identität aus eingehenden Bildern übernehmen
+oder vom Aufrufer erzeugte Bilder mit explizitem Pipeline-Kontext annehmen.
+Ein Lauf ohne Identität kann nach Beginn der Verarbeitung nicht neu gebunden
+werden. Direkte Aufrufer von Berechnungen dürfen die Identität weglassen;
+`null` heißt unbekannt, nie eine erzeugte globale Identität.
 
-The CLI supplies source ID (default absolute input path) and run ID (default
-fresh UUID); both can be set explicitly. Callers managing IDs own their
-uniqueness. M3 profiles carry `source_context`; file loaders reject mixed
-source/run inputs and duplicate summary track IDs before grouping by local
-track ID. Pixel batches reject mixed profiles and explicitly conflicting
-frame identities. For a replay iterator without identity, the caller must
-supply the correct original video; neither path labels nor matching timestamps
-verify file contents. M3's `--video` remains such a caller-supplied replay.
-Dimensions are checked against candidate references before crop extraction.
+Die CLI setzt Quell-ID (Standard: absoluter Eingabepfad) und Lauf-ID
+(Standard: neue UUID); beide lassen sich explizit setzen. Wer IDs selbst
+vergibt, verantwortet ihre Eindeutigkeit. M3-Profile tragen `source_context`;
+Dateileser weisen gemischte Quellen/Läufe und doppelte Track-IDs in
+Zusammenfassungen ab, bevor nach lokaler Track-ID gruppiert wird.
+Pixel-Batches weisen gemischte Profile und ausdrücklich widersprüchliche
+Bildidentitäten ab. Bei einem Replay-Iterator ohne Identität muss der Aufrufer
+das richtige Originalvideo liefern; weder Pfadnamen noch passende Zeitstempel
+prüfen den Dateiinhalt. M3s `--video` ist ein solches vom Aufrufer gewähltes
+Replay. Bildmaße werden vor dem Ausschneiden gegen die Kandidatenreferenzen
+geprüft.
 
-Interleaved-source tests verify independent results with the same local track
-IDs and different media-time origins. The shared Kalman helper holds fixed
-matrices, not source history; model thread settings are process resources,
-not track state. This does not implement multi-worker/model concurrency.
+Tests mit verschränkten Quellen prüfen unabhängige Ergebnisse bei gleichen
+lokalen Track-IDs und verschiedenen Medienzeit-Ursprüngen. Der gemeinsame
+Kalman-Helfer hält feste Matrizen, keine Quellhistorie; Thread-Einstellungen
+der Modelle sind Prozessressourcen, kein Track-Zustand. Nebenläufigkeit
+mehrerer Worker oder Modelle ist damit nicht implementiert.
 
-M3 file metadata additionally supplies scene and video path. No current field
-records emission wall-clock time or maps source PTS to UTC. Subtracting media
-seconds from a future UTC emission time would not yield latency: a clock
-mapping is needed for source-to-output latency, or an ingest/processing clock
-for processing duration. A consumer's Time Machine must use the same media
-time domain and source/run context.
+M3-Dateimetadaten liefern zusätzlich Szene und Videopfad. Kein Feld hält die
+Ausgabe-Uhrzeit fest oder bildet Quell-PTS auf UTC ab. Medienzeit von einer
+künftigen UTC-Ausgabezeit abzuziehen ergäbe keine Latenz: Dafür braucht es
+eine Uhrenzuordnung für die Latenz von Quelle bis Ausgabe oder eine
+Ingest-/Verarbeitungsuhr für die Verarbeitungsdauer. Die Time Machine eines
+Consumers muss dieselbe Medienzeit-Domäne und denselben Quell-/Laufkontext
+verwenden.
 
-### Three different beginnings
+### Drei verschiedene Anfänge
 
-1. **Recorded track start:** [`Track.activate()`](../racevision/tracking/bytetrack.py)
-   sets `Track.first_seen` from the first detection assigned to that track.
-   Reactivation keeps it. This is the earliest presence recorded by tracking,
-   not proof of the first physical appearance in unsampled/undetected video.
-2. **First emitted person observation:** the tracker returns only activated
-   tracks, subject also to the configured minimum box area. New tracks after
-   the first update initially have `is_activated=False`; their first detection
-   can precede their first output. [`TrackingPipeline._record()`](../racevision/pipeline.py)
-   starts a `TrackRecord` only for an output observation.
-   [`motion_features()`](../racevision/summary.py) uses `record.times[0]` for
-   summary `first_seen`, rather than `Track.first_seen`. M3 profiles similarly
-   start at the first supplied observation. Emission wall-clock time itself
-   is not recorded.
-3. **First BIB observation:** not implemented. The first eligible frame,
-   first selected crop and lifecycle `confirmed_at` are not BIB observations.
+1. **Aufgezeichneter Trackbeginn:** [`Track.activate()`](../racevision/tracking/bytetrack.py)
+   setzt `Track.first_seen` aus der ersten diesem Track zugeordneten Detektion.
+   Reaktivierung behält ihn bei. Das ist die früheste vom Tracking
+   aufgezeichnete Anwesenheit, kein Nachweis des ersten physischen Erscheinens
+   in nicht abgetastetem oder nicht erkanntem Video.
+2. **Erste ausgegebene Personenbeobachtung:** Der Tracker gibt nur aktivierte
+   Tracks aus, zusätzlich gefiltert nach Mindestboxfläche. Neue Tracks nach
+   dem ersten Update haben zunächst `is_activated=False`; ihre erste Detektion
+   kann vor ihrer ersten Ausgabe liegen.
+   [`TrackingPipeline._record()`](../racevision/pipeline.py) beginnt einen
+   `TrackRecord` erst mit einer ausgegebenen Beobachtung.
+   [`motion_features()`](../racevision/summary.py) nutzt `record.times[0]` für
+   `first_seen` der Zusammenfassung, nicht `Track.first_seen`. M3-Profile
+   beginnen ebenso mit der ersten übergebenen Beobachtung. Die Ausgabe-Uhrzeit
+   selbst wird nicht aufgezeichnet.
+3. **Erste BIB-Beobachtung:** nicht implementiert. Das erste geeignete Bild,
+   der erste ausgewählte Crop und `confirmed_at` sind keine BIB-Beobachtungen.
 
-The pipeline now carries `Track.first_seen` as `tracking_first_seen` through
-`TrackRecord`, `TrackSummary` and M3 profiles without resetting it on
-reactivation. Existing `first_seen` and `duration` still describe emitted person
-observations. Records/summaries also retain `first_frame_context` and
-`last_frame_context` for those observations, not the earlier activation frame.
-Tracks never returned by the tracker still have no observation record. Tests
-cover a track born after the first frame and temporarily lost/reacquired; no
-tracking rule or public presence-summary schema is changed.
+Die Pipeline führt `Track.first_seen` als `tracking_first_seen` durch
+`TrackRecord`, `TrackSummary` und M3-Profile, ohne es bei Reaktivierung
+zurückzusetzen. `first_seen` und `duration` beschreiben weiterhin die
+ausgegebenen Personenbeobachtungen. Records und Zusammenfassungen behalten
+`first_frame_context` und `last_frame_context` dieser Beobachtungen, nicht das
+frühere Aktivierungsbild. Tracks, die der Tracker nie ausgegeben hat, haben
+weiterhin keinen Beobachtungsrecord. Tests decken einen nach dem ersten Bild
+entstandenen und einen vorübergehend verlorenen und wiedergefundenen Track ab;
+keine Tracking-Regel und kein öffentliches Schema wurden dafür geändert.
 
-`last_seen` currently means the last recorded detection-backed observation,
-not the later timeout/finalization time. A summary may close because the input
-section ended; that does not establish that the person left the image.
+`last_seen` ist derzeit die letzte durch eine Detektion gestützte
+Beobachtung, nicht der spätere Timeout- oder Abschlusszeitpunkt. Eine
+Zusammenfassung kann schließen, weil der Eingabeabschnitt endet; daraus folgt
+nicht, dass die Person das Bild verlassen hat.
 
-## Spatial and numerical data: implemented fields
+## Räumliche und numerische Daten: implementierte Felder
 
-[`Detection.bbox`](../racevision/detection.py) is in original-image pixels,
-`(x1, y1, x2, y2)`. The pipeline emits the track's Kalman-filtered `tlbr` in
-the same coordinate system, not a separate raw detector box. Person
-observations and M3 candidate JSON round boxes to 0.1 px. Summary
-`bbox_start`/`bbox_end` retain endpoints; `motion.image_position` is an
-aggregated normalized center, not a current person bbox.
+[`Detection.bbox`](../racevision/detection.py) liegt in Pixeln des
+Originalbildes, `(x1, y1, x2, y2)`. Die Pipeline gibt das Kalman-gefilterte
+`tlbr` des Tracks im selben Koordinatensystem aus, keine separate rohe
+Detektorbox. Personenbeobachtungen und M3-Kandidaten-JSON runden Boxen auf
+0,1 px. `bbox_start`/`bbox_end` der Zusammenfassung behalten die Endpunkte;
+`motion.image_position` ist ein aggregierter normierter Mittelpunkt, keine
+aktuelle Personenbox.
 
-`FrameCandidate.crop_bbox` records the actual clipped crop including context,
-so a later localizer can translate crop-relative coordinates back to the
-source image. Candidate JSON now includes `crop_bbox`, `crop_size`, the
-original `frame_context` and the actual crop media time. Before pixel
-collection, crop bounds/time are `null`. There are no BIB boxes or polygons
-yet. `frame_context.width`/`height` retain original image dimensions in
-individual observations and candidates; no resize/normalization is introduced.
+`FrameCandidate.crop_bbox` hält den tatsächlich zugeschnittenen Crop samt
+Kontext fest, sodass ein späterer Localizer Crop-relative Koordinaten ins
+Quellbild zurückrechnen kann. Kandidaten-JSON enthält `crop_bbox`,
+`crop_size`, den ursprünglichen `frame_context` und die tatsächliche
+Crop-Medienzeit. Vor der Pixelbeschaffung sind Crop-Grenzen und -Zeit `null`.
+In der Pipeline gibt es noch keine BIB-Boxen oder -Polygone.
+`frame_context.width`/`height` behalten die Originalbildmaße in einzelnen
+Beobachtungen und Kandidaten; es wird nicht skaliert oder normiert.
 
-| Existing numerical value | Actual meaning |
+| Vorhandener Zahlenwert | Tatsächliche Bedeutung |
 | --- | --- |
-| `Detection.confidence`, `Observation.confidence`, candidate `confidence` | Person detection score, retained via the latest matched `Track.score`; not athlete-role or BIB confidence. |
-| Summary `confidence` | Maximum person detection score over recorded observations; not a recognition aggregate. |
-| `confirmation_evidence` | Technical tracking counts, continuity, duration, mean/max detection scores. Its history can begin before emitted observations. |
-| `role_score`, `role_candidates`, numerical `reliability`, motion/visual evidence | Role assessment values, including separate visual raw scores; not calibrated participant identity or race membership. |
-| Candidate `geometry_score`, `quality_score`, `sharpness`, `score`, `sharp_quality` | Frame-selection measurements. JSON includes these separate score components as well as `confidence` and geometry. The final M3 score combines size, quality and relative sharpness. |
+| `Detection.confidence`, `Observation.confidence`, Kandidaten-`confidence` | Personen-Detektionsscore, übernommen über den zuletzt zugeordneten `Track.score`; keine Athleten- oder BIB-Konfidenz. |
+| `confidence` der Zusammenfassung | höchster Personen-Detektionsscore über die aufgezeichneten Beobachtungen; kein Erkennungsaggregat. |
+| `confirmation_evidence` | technische Tracking-Zähler, Kontinuität, Dauer, mittlere/maximale Detektionsscores. Die Historie kann vor den ausgegebenen Beobachtungen beginnen. |
+| `role_score`, `role_candidates`, numerische `reliability`, Bewegungs-/Bildevidenz | Werte der Rolleneinschätzung einschließlich getrennter visueller Rohscores; keine kalibrierte Teilnehmeridentität oder Rennzugehörigkeit. |
+| Kandidaten-`geometry_score`, `quality_score`, `sharpness`, `score`, `sharp_quality` | Messwerte der Bildauswahl. Das JSON enthält diese Teilwerte sowie `confidence` und Geometrie. Der M3-Score kombiniert Größe, Qualität und relative Schärfe. |
 
-No `bib_detection_score`, `bib_recognition_score` or `bib_aggregate_score`
-exists yet. Existing numeric scores retain their meanings and field names in
-the offline artifacts. The future public boundary must name their meaning unambiguously
-and keep distinct model scores distinct; an unavailable value must not be
-invented or replaced with an unrelated M3 score. Internal diagnostic
-components need not all become public fields.
+`bib_detection_score`, `bib_recognition_score` oder `bib_aggregate_score` gibt
+es in der Pipeline noch nicht. Vorhandene Zahlenwerte behalten Bedeutung und
+Feldnamen in den Offline-Artefakten. Die künftige öffentliche Grenze muss ihre
+Bedeutung eindeutig benennen und verschiedene Modellscores getrennt halten;
+ein nicht verfügbarer Wert darf nicht erfunden oder durch einen fremden
+M3-Score ersetzt werden. Interne Diagnosewerte müssen nicht alle öffentliche
+Felder werden.
 
-## Role assessment and internal selection
+## Rolleneinschätzung und interne Auswahl
 
-Role assessment is evidence about a track, not an irreversible BIB gate. A
-track can be assessed before it has a useful BIB frame. In the existing runner
-that assessment runs at finalization; `assess_record()` also accepts a partial
-record. `BibConfig` defaults to `confirmed_only=True` and `roles=(athlete,)`.
-Thus a default M3 profile excludes an unknown-role track even if its geometry
-is suitable. Existing configuration (`roles=()`, `confirmed_only=False`) or
-an explicit selection decision can widen this processing policy. No heuristic
-change is required to keep those responsibilities separate.
+Die Rolleneinschätzung ist Evidenz über einen Track, kein unumkehrbares
+BIB-Gate. Ein Track kann eingeschätzt werden, bevor er ein brauchbares
+BIB-Bild hat. Im bestehenden Läufer läuft die Einschätzung beim Abschluss;
+`assess_record()` akzeptiert auch einen unvollständigen Record. `BibConfig`
+steht standardmäßig auf `confirmed_only=True` und `roles=(athlete,)`. Ein
+Standard-M3-Profil schließt deshalb einen Track mit Rolle `unknown` aus, auch
+wenn seine Geometrie passt; in der Standardkonfiguration wirkt die Rolle für M3
+also faktisch als Filter. Wie viele relevante Tracks das im Holdout kostet,
+steht in [HOLDOUT_V1.md](HOLDOUT_V1.md). Vorhandene Konfiguration
+(`roles=()`, `confirmed_only=False`) oder eine explizite Auswahlentscheidung
+kann diese Policy erweitern; dafür ist keine Änderung der Heuristik nötig.
 
-The current code does not schedule repeated assessments or recognition attempts
-for an active track. It only exposes calculations that no longer require track
-completion; deciding when to run them incrementally is a later live/product
-step.
+Der aktuelle Code plant keine wiederholten Einschätzungen oder
+Erkennungsversuche für einen aktiven Track. Er stellt nur Berechnungen bereit,
+die keinen Trackabschluss mehr voraussetzen; wann sie inkrementell laufen,
+ist ein späterer Live-/Produktschritt.
 
-## Target views from one observation history — planned
+## Zielansichten aus einer Beobachtungshistorie – geplant
 
-These are semantic requirements, not implemented models, endpoint names or a
-frozen JSON schema. Extend the existing observation/record/summary boundaries
-rather than building independent recognition pipelines.
+Das sind fachliche Anforderungen, keine implementierten Modelle, Endpunktnamen
+oder ein eingefrorenes JSON-Schema. Die vorhandenen Grenzen von Beobachtung,
+Record und Zusammenfassung erweitern, statt unabhängige Erkennungspipelines
+zu bauen.
 
-| View | Required semantics | Existing starting point |
+| Ansicht | Geforderte Semantik | Vorhandener Ansatzpunkt |
 | --- | --- | --- |
-| Live observations | Source/run, track and frame/media reference; current person position; available BIB region, recognized text and separate numeric model scores. Publish available recognition results before track end, without waiting for an aggregate threshold. | `Observation` and the pipeline iterator currently carry person observations only. |
-| Current track state | Recorded presence start, latest observed position and its time, current ranked BIB candidates and aggregates, observation counts and the history cutoff used. Available while the track is active. | `TrackRecord`, `assess_record()` and `profile_observations()` allow calculations on partial history. No public snapshot/BIB state exists. |
-| Closed track / presence summary | Recorded first/last presence and duration, aggregation over the same BIB observations, their count, first/last BIB media times and best observation including its original spatial/numerical data. Closure must be distinguishable from last visibility. | `TrackSummary` summarizes person/motion/role history only. No BIB history or aggregation exists. |
+| Live-Beobachtungen | Quelle/Lauf, Track und Bild-/Medienzeitreferenz; aktuelle Personenposition; verfügbare BIB-Region, erkannter Text und getrennte numerische Modellscores. Verfügbare Erkennungsergebnisse vor Trackende ausgeben, ohne auf eine Aggregatschwelle zu warten. | `Observation` und der Pipeline-Iterator tragen derzeit nur Personenbeobachtungen. |
+| Aktueller Track-Zustand | aufgezeichneter Anwesenheitsbeginn, letzte beobachtete Position und ihre Zeit, aktuelle geordnete BIB-Kandidaten und Aggregate, Beobachtungszahlen und der verwendete Historienstand. Verfügbar, solange der Track aktiv ist. | `TrackRecord`, `assess_record()` und `profile_observations()` rechnen auf unvollständiger Historie. Es gibt keinen öffentlichen Snapshot und keinen BIB-Zustand. |
+| Abgeschlossener Track / Anwesenheitszusammenfassung | erste/letzte Anwesenheit und Dauer, Aggregation über dieselben BIB-Beobachtungen, deren Anzahl, erste/letzte BIB-Medienzeit und beste Beobachtung mit ihren ursprünglichen räumlichen und numerischen Daten. Abschluss muss von letzter Sichtbarkeit unterscheidbar sein. | `TrackSummary` fasst nur Personen-, Bewegungs- und Rollenhistorie zusammen. Es gibt keine BIB-Historie oder -Aggregation. |
 
-A track without a BIB result still has presence. Missing recognition must not
-be interpreted as proof that no BIB is worn. Live observations support
-consumers with zero or small Time Machine delay; closed summaries additionally
-serve consumers with 60, 120 seconds or longer delay. Summary availability
-must never be a prerequisite for live output.
+Ein Track ohne BIB-Ergebnis hat trotzdem Anwesenheit. Fehlende Erkennung darf
+nicht als Beweis gelten, dass keine BIB getragen wird. Live-Beobachtungen
+bedienen Consumer ohne oder mit kurzer Time-Machine-Verzögerung;
+abgeschlossene Zusammenfassungen bedienen zusätzlich Consumer mit 60, 120
+Sekunden oder mehr Verzögerung. Die Verfügbarkeit einer Zusammenfassung darf
+nie Voraussetzung für Live-Ausgabe sein.
 
-When recognition supplies alternative texts, preserve the alternatives and
-their scores. Current `TrackProfile.candidates` are **frame candidates** and
-`role_candidates` are **roles**, neither is a list of OCR hypotheses. The
-future contract must distinguish them. Numeric aggregation may rank number
-candidates and identify a best observation, with a documented method; it does
-not settle start-list identity, declare a number safe, or impose consumer
-acceptance thresholds. No aggregation formula or calibrated probability is
-claimed before recognition output exists.
+Liefert die Recognition alternative Texte, bleiben die Alternativen und ihre
+Scores erhalten. `TrackProfile.candidates` sind heute **Bildkandidaten** und
+`role_candidates` **Rollen**; keines davon ist eine Liste von
+OCR-Hypothesen. Der künftige Vertrag muss sie unterscheiden. Numerische
+Aggregation darf Nummernkandidaten ordnen und eine beste Beobachtung mit
+dokumentierter Methode bestimmen; sie klärt keine Startlistenidentität,
+erklärt keine Nummer für sicher und legt keine Annahmeschwellen für Consumer
+fest. Vor vorhandener Recognition-Ausgabe wird keine Aggregationsformel und
+keine kalibrierte Wahrscheinlichkeit behauptet. Messfragen zur Zahl und Wahl
+der Bilder je Track: Issue [#5](https://github.com/richtertoralf/race-vision/issues/5).
 
-Keep original-pixel coordinates internally. For an independent consumer a
-boundary projection can supply normalized `x, y, w, h`, using frame width
-`W` and height `H`: `(x1/W, y1/H, (x2-x1)/W, (y2-y1)/H)`. The chosen public
-representation, origin and frame dimensions must be explicit. Translate BIB
-crop coordinates to the full image first. Include polygons only if actually
-produced by localization; a person crop is not a detected BIB region.
+Intern bleiben Originalpixel-Koordinaten. Für einen unabhängigen Consumer kann
+eine Projektion an der Grenze normierte `x, y, w, h` liefern, mit Bildbreite
+`W` und -höhe `H`: `(x1/W, y1/H, (x2-x1)/W, (y2-y1)/H)`. Die gewählte
+öffentliche Darstellung, ihr Ursprung und die Bildmaße müssen explizit sein.
+BIB-Koordinaten aus dem Crop zuerst ins Gesamtbild umrechnen. Polygone nur
+aufnehmen, wenn die Localization sie tatsächlich liefert; ein Person-Crop ist
+keine erkannte BIB-Region.
 
-Source/run identity and the media-seconds unit now exist at native/file
-boundaries. The future public output boundary still needs emission timing. Retaining integer PTS plus time base is an option
-if the later ingest needs it, not an existing feature or a reason to replace
-the current seconds-based tracker. Precision, timestamp validity and frame
-identity must be specified before promising exact Time Machine alignment.
+Quell-/Laufidentität und die Einheit Mediensekunden gibt es an den nativen und
+Dateigrenzen bereits. Die künftige öffentliche Ausgabe braucht zusätzlich eine
+Ausgabezeit. Ganzzahlige PTS samt Zeitbasis zu behalten ist eine Option, falls
+der spätere Ingest sie braucht – keine vorhandene Funktion und kein Grund, den
+sekundenbasierten Tracker zu ersetzen. Genauigkeit, Gültigkeit der
+Zeitstempel und Bildidentität müssen festgelegt sein, bevor eine exakte
+Time-Machine-Zuordnung versprochen wird.
 
-## Telemetry boundary
+## Grenze zur Telemetrie
 
-Domain results (for example, a BIB observation or a track-ended result) should
-remain separate from operational telemetry (candidate selected, processing lag,
-overload, or worker state). The current refactoring keeps both as ordinary
-return values/counters and does not introduce an event bus. Future publishers
-can adapt domain results without making the core depend on REST, SSE, Redis, or
-another transport.
+Fachliche Ergebnisse (etwa eine BIB-Beobachtung oder ein beendeter Track)
+sollen von Betriebstelemetrie (Kandidat gewählt, Verarbeitungsrückstand,
+Überlast, Worker-Zustand) getrennt bleiben. Beide sind derzeit gewöhnliche
+Rückgabewerte bzw. Zähler; es gibt keinen Event-Bus. Künftige Publisher
+können fachliche Ergebnisse adaptieren, ohne dass der Kern von REST, SSE,
+Redis oder einem anderen Transport abhängt.
 
-## Limited architecture check
+## Begrenzte Architekturprüfung
 
-Status describes support for the requested contract at this baseline; an
-extension point is not counted as an implemented BIB feature.
+Der Status beschreibt die Unterstützung des geforderten Vertrags auf dieser
+Basis; ein Erweiterungspunkt zählt nicht als implementierte BIB-Funktion.
 
-| # | Requirement | Status | Evidence / remaining boundary |
+| # | Anforderung | Status | Beleg / verbleibende Grenze |
 | --- | --- | --- | --- |
-| 1 | Separate athlete tracking and BIB recognition | Teilweise unterstützt | Person tracking and role assessment are separate from M3; recognition does not exist. [`pipeline.py`](../racevision/pipeline.py), [`roles.py`](../racevision/roles.py), [`bib.py`](../racevision/bib.py). |
-| 2 | Track starts before first BIB recognition | Bereits unterstützt | Tracking has no BIB dependency. Presence exists without a number; `tracking_first_seen` preserves internal start separately from observation start. [`tracking/bytetrack.py`](../racevision/tracking/bytetrack.py), [`summary.py`](../racevision/summary.py). |
-| 3 | Publish live BIB observations before track end | Teilweise unterstützt | Person iterator and active-track candidate calculations provide the path; BIB recognition, incremental scheduling and publication are absent. [`pipeline.py`](../racevision/pipeline.py), [`bib_pixels.py`](../racevision/bib_pixels.py), [`cli.py`](../racevision/cli.py). |
-| 4 | Preserve person and BIB positions | Teilweise unterstützt | Person boxes, exported crop origin and original-image dimensions exist; BIB geometry and public output projection do not. [`observation.py`](../racevision/observation.py), [`bib.py`](../racevision/bib.py). |
-| 5 | Aggregate several BIB observations of a track | Aktuell nicht unterstützt | `TrackRecord` aggregates person history; there is no BIB observation collection or recognition aggregation. [`summary.py`](../racevision/summary.py). |
-| 6 | Live observation and closed summary share data | Teilweise unterstützt | Person observations feed the same `TrackRecord` used by summaries. BIB history, current BIB state and closed BIB summary are missing. [`pipeline.py`](../racevision/pipeline.py), [`summary.py`](../racevision/summary.py). |
-| 7 | No unnecessary consumer/production/GFX/race logic | Bereits unterstützt | Core performs image processing and technical selection, without start lists, result classes or graphics scheduling. Debug rendering and review/evaluation are separate uses. [`pipeline.py`](../racevision/pipeline.py), [`bib_offline.py`](../racevision/bib_offline.py), [`draw.py`](../racevision/draw.py). Lifecycle/output docstrings now explicitly separate technical filtering from consumer acceptance. |
-| 8 | Preserve numeric scores without qualitative substitution | Teilweise unterstützt | Detection, role and M3 values remain numeric and distinct. Technical lifecycle/role labels coexist legitimately; explicit BIB model/aggregate scores do not yet exist. [`observation.py`](../racevision/observation.py), [`roles.py`](../racevision/roles.py), [`bib.py`](../racevision/bib.py). |
-| 9 | Unambiguous media/frame association | Teilweise unterstützt | Source/run, unrounded parsed media seconds, analysis/decoder indices, dimensions and timestamp provenance are retained. Raw PTS/time base, emission time and exact replay matching remain outside the implementation. [`video.py`](../racevision/video.py), [`observation.py`](../racevision/observation.py), [`bib_pixels.py`](../racevision/bib_pixels.py). |
-| 10 | Architecture permits API/event output later | Bereits unterstützt | Core returns data without depending on a transport; file writers and review HTTP are adapters. The public BIB contract and publisher still need implementation. [`pipeline.py`](../racevision/pipeline.py), [`observation.py`](../racevision/observation.py), [`summary.py`](../racevision/summary.py). |
+| 1 | Athleten-Tracking und BIB-Erkennung getrennt | Teilweise unterstützt | Personentracking und Rolleneinschätzung sind von M3 getrennt; Recognition gibt es nicht. [`pipeline.py`](../racevision/pipeline.py), [`roles.py`](../racevision/roles.py), [`bib.py`](../racevision/bib.py). |
+| 2 | Track beginnt vor der ersten BIB-Erkennung | Bereits unterstützt | Tracking hat keine BIB-Abhängigkeit. Anwesenheit besteht ohne Nummer; `tracking_first_seen` hält den internen Beginn getrennt vom Beobachtungsbeginn fest. [`tracking/bytetrack.py`](../racevision/tracking/bytetrack.py), [`summary.py`](../racevision/summary.py). |
+| 3 | Live-BIB-Beobachtungen vor Trackende ausgeben | Teilweise unterstützt | Personen-Iterator und Kandidatenberechnung für aktive Tracks bilden den Weg; BIB-Erkennung, inkrementelle Planung und Ausgabe fehlen. [`pipeline.py`](../racevision/pipeline.py), [`bib_pixels.py`](../racevision/bib_pixels.py), [`cli.py`](../racevision/cli.py). |
+| 4 | Personen- und BIB-Positionen erhalten | Teilweise unterstützt | Personenboxen, Crop-Ursprung und Originalbildmaße sind vorhanden; BIB-Geometrie und öffentliche Projektion nicht. [`observation.py`](../racevision/observation.py), [`bib.py`](../racevision/bib.py). |
+| 5 | Mehrere BIB-Beobachtungen eines Tracks aggregieren | Aktuell nicht unterstützt | `TrackRecord` aggregiert Personenhistorie; es gibt keine Sammlung von BIB-Beobachtungen und keine Erkennungsaggregation. [`summary.py`](../racevision/summary.py). |
+| 6 | Live-Beobachtung und abgeschlossene Zusammenfassung teilen Daten | Teilweise unterstützt | Personenbeobachtungen speisen denselben `TrackRecord` wie die Zusammenfassung. BIB-Historie, aktueller BIB-Zustand und abgeschlossene BIB-Zusammenfassung fehlen. [`pipeline.py`](../racevision/pipeline.py), [`summary.py`](../racevision/summary.py). |
+| 7 | Keine unnötige Consumer-, Produktions-, GFX- oder Rennlogik | Bereits unterstützt | Der Kern verarbeitet Bilder und trifft technische Auswahl, ohne Startlisten, Ergebnisklassen oder Grafikplanung. Debugdarstellung und Review/Evaluation sind getrennte Nutzungen. [`pipeline.py`](../racevision/pipeline.py), [`bib_offline.py`](../racevision/bib_offline.py), [`draw.py`](../racevision/draw.py). |
+| 8 | Zahlenwerte ohne qualitative Ersetzung erhalten | Teilweise unterstützt | Detektions-, Rollen- und M3-Werte bleiben numerisch und getrennt. Technische Lifecycle- und Rollenlabels bestehen daneben; explizite BIB-Modell- und Aggregatscores gibt es in der Pipeline noch nicht. [`observation.py`](../racevision/observation.py), [`roles.py`](../racevision/roles.py), [`bib.py`](../racevision/bib.py). |
+| 9 | Eindeutige Zuordnung zu Medienzeit und Bild | Teilweise unterstützt | Quelle/Lauf, ungerundete Mediensekunden, Analyse-/Decoder-Indizes, Bildmaße und Zeitherkunft bleiben erhalten. Rohe PTS/Zeitbasis, Ausgabezeit und exakte Replay-Zuordnung liegen außerhalb der Implementierung. [`video.py`](../racevision/video.py), [`observation.py`](../racevision/observation.py), [`bib_pixels.py`](../racevision/bib_pixels.py). |
+| 10 | Architektur erlaubt spätere API-/Event-Ausgabe | Bereits unterstützt | Der Kern liefert Daten ohne Transportabhängigkeit; Dateischreiber und Review-HTTP sind Adapter. Öffentlicher BIB-Vertrag und Publisher fehlen noch. [`pipeline.py`](../racevision/pipeline.py), [`observation.py`](../racevision/observation.py), [`summary.py`](../racevision/summary.py). |
 
-## Concrete gaps and smallest next changes
+## Konkrete Lücken und kleinste nächste Schritte
 
-The existing module boundaries can support the target. No new framework,
-directory reorganization or replacement of tracking/M3 is indicated by this
-limited check.
+Die vorhandenen Modulgrenzen tragen das Zielbild. Diese begrenzte Prüfung
+ergibt keinen Bedarf für ein neues Framework, eine Neuordnung der
+Verzeichnisse oder den Ersatz von Tracking oder M3.
 
-| Priority | Gap / conflict | Smallest next task and affected modules |
+| Priorität | Lücke | Kleinste nächste Aufgabe und betroffene Module |
 | --- | --- | --- |
-| Next BIB-stage task | No localization/recognition result types yet. | Add minimal result types with the actual localizer/recognizer: full-frame geometry, frame/source reference, separate model scores and absent results. Crop origin and frame context are already available. Do not invent OCR alternatives or a model-specific score formula before the model supplies them. |
-| Next implementation | No BIB localizer or recognizer. | Implement localization first, then recognition as separate steps over existing crops. Return full-frame geometry and model scores; no start-list or production decisions. |
-| Next implementation, begin alongside BIB stages | Offline completion/replay path cannot supply live BIB results. | Add an incremental caller of `assess_record`, candidate/pixel functions and BIB stages with bounded frame retention and prompt output. Current `timeline`, `summaries` and record histories grow with a run; do not reuse that retention unchanged for an endless worker. |
-| Next implementation | No common BIB history for live, current and closed views. | Collect emitted BIB observations per track and compute current/final numeric aggregates from them, preserving first/last/best evidence and counts. Extend record/summary boundaries rather than running recognition again for summaries. |
-| Later | No public API/event transport, emission timing or operational live ingest. | Once the contract and incremental path are tested, add a consumer adapter and live-source handling; define emission/clock mapping there. Multi-worker orchestration and moving cameras remain separate work. |
+| nächste BIB-Aufgabe | Keine Ergebnistypen für Localization/Recognition. | Minimale Ergebnistypen zusammen mit dem tatsächlichen Localizer/Recognizer: Geometrie im Gesamtbild, Bild-/Quellreferenz, getrennte Modellscores, fehlende Ergebnisse. Crop-Ursprung und Bildkontext sind vorhanden. Keine OCR-Alternativen oder modellspezifische Scoreformel erfinden, bevor das Modell sie liefert. |
+| nächste Implementierung | Kein Localizer oder Recognizer in der Pipeline; ein offline trainierter Machbarkeits-Localizer existiert ([BIB_LOCALIZATION.md](BIB_LOCALIZATION.md)). | Erst Localization, dann Recognition als getrennte Schritte über vorhandene Crops einbinden. Geometrie im Gesamtbild und Modellscores zurückgeben; keine Startlisten- oder Produktionsentscheidungen. |
+| nächste Implementierung, parallel zu den BIB-Stufen beginnen | Der Offline-Pfad mit Abschluss/Replay kann keine Live-BIB-Ergebnisse liefern. | Einen inkrementellen Aufrufer von `assess_record`, Kandidaten-/Pixelfunktionen und BIB-Stufen mit begrenzter Bildaufbewahrung und zeitnaher Ausgabe ergänzen. `timeline`, `summaries` und Record-Historien wachsen heute mit dem Lauf; diese Aufbewahrung nicht unverändert für einen Dauer-Worker übernehmen. |
+| nächste Implementierung | Keine gemeinsame BIB-Historie für Live-, aktuelle und abgeschlossene Ansicht. | Ausgegebene BIB-Beobachtungen je Track sammeln und aktuelle/finale numerische Aggregate daraus berechnen, mit erster/letzter/bester Evidenz und Anzahl. Record- und Summary-Grenzen erweitern, statt die Erkennung für Zusammenfassungen erneut laufen zu lassen. |
+| später | Keine öffentliche API, kein Event-Transport, keine Ausgabezeit, kein Live-Ingest. | Wenn Vertrag und inkrementeller Pfad getestet sind, einen Consumer-Adapter und Live-Quellen ergänzen; dort Ausgabezeit und Uhrenzuordnung festlegen. Mehrere Worker und bewegte Kameras (Issue [#1](https://github.com/richtertoralf/race-vision/issues/1)) bleiben eigene Arbeit. |
 
-## Relationship to GitHub issue #2
+## Verhältnis zu GitHub-Issue #2
 
-The narrowed [#2 — Architecture Baseline / Pipeline Contracts](https://github.com/richtertoralf/race-vision/issues/2)
-is implemented by the current working-tree changes. Its older broader wording
-is not the implementation specification. The accepted scope is:
+Das eingegrenzte [#2 – Architecture Baseline / Pipeline Contracts](https://github.com/richtertoralf/race-vision/issues/2)
+ist umgesetzt und geschlossen. Seine ältere, breitere Formulierung war nicht
+die Umsetzungsvorgabe. Der akzeptierte Umfang:
 
-- Reuse the existing calculation boundaries (`assess_record`,
-  `profile_observations`, pixel helpers) and keep evaluation separate.
-- Carry minimal source/run/frame references through observations, records,
-  summaries, M3 adapters and crops. Preserve existing time/score meanings.
-- Preserve recorded tracking start independently from first person output;
-  keep future BIB observation time separate.
-- Clarify technical lifecycle and compute-selection semantics in source docs,
-  without changing detection, tracking, role or M3 policies.
-- Verify source isolation, active calculations, frame/time/crop provenance and
-  unchanged algorithm behavior with focused contracts and regression fixtures.
+- vorhandene Berechnungsgrenzen (`assess_record`, `profile_observations`,
+  Pixel-Helfer) wiederverwenden und Evaluation getrennt halten,
+- minimale Quell-/Lauf-/Bildreferenzen durch Beobachtungen, Records,
+  Zusammenfassungen, M3-Adapter und Crops führen, bestehende Zeit- und
+  Score-Bedeutungen erhalten,
+- den aufgezeichneten Trackingbeginn unabhängig von der ersten
+  Personenausgabe erhalten und die künftige BIB-Beobachtungszeit getrennt
+  halten,
+- technische Lifecycle- und Auswahlsemantik in den Quelltexten klarstellen,
+  ohne Detektion, Tracking, Rollen oder M3-Policy zu ändern,
+- Quellisolation, aktive Berechnungen, Bild-/Zeit-/Crop-Herkunft und
+  unverändertes Algorithmusverhalten mit gezielten Verträgen und
+  Regressionsfixtures prüfen.
 
-Those baseline tasks have no known remaining implementation gap. No legacy
-serializer, migration layer, new framework or global track-ID system was
-introduced. Localization/OCR result types belong with their actual stages;
-BIB aggregation/current state, prompt live scheduling, public API/publishers,
-emission timing and live ingest remain later issues. They are not required
-to close the narrowed #2.
+Localization-/OCR-Ergebnistypen gehören zu ihren tatsächlichen Stufen;
+BIB-Aggregation und -Zustand, zeitnahe Live-Planung, öffentliche API und
+Publisher, Ausgabezeit und Live-Ingest bleiben spätere Aufgaben.
 
-The tests below establish functional regressions and decoder semantics, not a
-new inference-speed or accuracy benchmark. Existing model/configuration and
-historical measurement procedures remain the reproducibility reference.
-Neither closing the GitHub issue nor committing changes is automatic.
-[#1 — Moving cameras](https://github.com/richtertoralf/race-vision/issues/1)
-remains independent; no GitHub milestone order is changed.
+## Bestehende Algorithmusreferenzen
 
-## Existing algorithm references
-
-M3's thresholds, score formula, ordering, crop geometry, and source-PTS
-matching remain the baseline. The implementation and [M3 documentation](BIB_CANDIDATES.md)
-are authoritative; this file names the boundaries without restating every
-heuristic. Role feature and lifecycle details are in
+M3-Schwellen, Scoreformel, Reihenfolge, Crop-Geometrie und Zuordnung über
+Quell-PTS bleiben die Basis. Maßgeblich sind Implementierung und
+[M3-Dokumentation](BIB_CANDIDATES.md); dieses Dokument benennt die Grenzen,
+ohne jede Heuristik zu wiederholen. Rollenmerkmale und Lifecycle stehen in
 [TRACK_LIFECYCLE.md](TRACK_LIFECYCLE.md).
 
-## Verification
+## Verifikation
 
-The regression fixture in `racevision/fixtures/contracts.json` freezes the
-baseline M3 calculation values, candidate order, pixel hashes, and pipeline
-observations. Tests compare those values after excluding the newly added
-metadata fields; that projection exists only in tests, not in serialization.
-`racevision.test_contracts` also checks that active observations can be profiled
-and that assessment does not consume an active record. Existing suites cover
-tracking, variable time steps/cadence, lifecycle, roles, M3 geometry/pixels and
-evaluation separation. These are not OCR accuracy or live-latency tests.
-`racevision.test_context` adds interleaved source/run isolation, pre-batch
-validation, actual tracking start versus first output, CLI identity assignment,
-active profiles, file/M3/crop round trips, a real FFmpeg cadence/seek sample,
-and explicit timestamp fallback tests. Run the core suites with:
+Die Regressionsfixture `racevision/fixtures/contracts.json` friert
+M3-Berechnungswerte, Kandidatenreihenfolge, Pixel-Hashes und
+Pipeline-Beobachtungen ein. Die Tests vergleichen diese Werte ohne die
+nachträglich ergänzten Metadatenfelder; diese Projektion gibt es nur in den
+Tests, nicht in der Serialisierung. `racevision.test_contracts` prüft
+zusätzlich, dass aktive Beobachtungen profiliert werden können und die
+Einschätzung einen aktiven Record nicht verbraucht. Die übrigen Suiten decken
+Tracking, variable Zeitschritte/Cadence, Lifecycle, Rollen, M3-Geometrie und
+-Pixel sowie die Trennung der Evaluation ab. `racevision.test_context` ergänzt
+verschränkte Quellen/Läufe, Prüfung vor dem Batch, tatsächlichen
+Trackingbeginn gegenüber erster Ausgabe, Identitätsvergabe der CLI, aktive
+Profile, Rundreisen über Datei/M3/Crop, eine echte FFmpeg-Cadence-/Seek-Probe
+und explizite Tests des Zeitstempel-Rückfalls.
 
-```bash
-.venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context
-```
-
-Review/server tests use a local HTTP socket; they are part of the repository's
-full test suite and do not make review data a production input. See
-[review test commands](../review/README.md#tests) and the
-[historical measurements](BASELINE_MEASUREMENTS.md). Validation on 2026-09-21:
-194 core/contract tests and 149 review/server tests passed. These changes do
-not establish new model benchmark results or live readiness.
+Es sind funktionale Regressionstests, keine Genauigkeits- oder
+Latenzmessungen. Befehle: [DEVELOPMENT.md](DEVELOPMENT.md#tests).

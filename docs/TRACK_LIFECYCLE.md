@@ -215,7 +215,7 @@ Diese drei Zeitpunkte dürfen nicht gleichgesetzt werden:
 |---|---|
 | Beginn des Tracks im Tracking | `Track.activate()` setzt `Track.first_seen` auf die erste diesem Track zugeordnete Detection. Das ist die erste erfasste Sichtbarkeit dieser Spur, nicht zwingend das physische Erscheinen der Person im Video. |
 | Erste ausgegebene Personenbeobachtung | `ByteTracker.update()` gibt nur aktivierte Tracks aus, zusätzlich gefiltert nach Mindestboxfläche. Ein später im Lauf neuer Track wird zunächst noch nicht ausgegeben. `TrackRecord` beginnt erst mit der ersten ausgegebenen Observation; daraus entstehen das heutige Summary-`first_seen` und die M3-Zeitspanne. |
-| Erste BIB-Beobachtung | Noch nicht vorhanden, weil Localization und Recognition fehlen. Weder `confirmed_at` noch die erste M3-Eignung ersetzt diesen Zeitpunkt. |
+| Erste BIB-Beobachtung | Noch nicht vorhanden, weil Localization und Recognition in der Pipeline fehlen. Weder `confirmed_at` noch die erste M3-Eignung ersetzt diesen Zeitpunkt. |
 
 ByteTracks `is_activated` ist dabei nicht dasselbe wie Lifecycle `confirmed`:
 eine ausgegebene Spur kann weiterhin `provisional` sein. Der tatsächliche

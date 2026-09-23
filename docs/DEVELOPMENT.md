@@ -1,0 +1,87 @@
+# Entwicklung
+
+Entwicklungsumgebung, Datenablage und Prüfwege. Was die Stufen fachlich tun,
+steht in den Fachdokumenten ([Übersicht](INDEX.md)).
+
+## Umgebung
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+`requirements.txt` beschreibt, wie `torch` als CPU-Build installiert wird.
+Zusätzlich nötig: FFmpeg mit `ffprobe` für Videoeingang und Crop-Harvest, und
+Git LFS für Videos, Modellgewichte und Datenarchive (`git lfs pull`). Modelle
+von Hugging Face werden beim ersten Lauf in den lokalen Cache geladen; Lizenzen
+stehen in [THIRD_PARTY.md](../THIRD_PARTY.md).
+
+Die Review-Anwendung und die meisten Review-Werkzeuge brauchen nur die
+Python-Standardbibliothek. Skripte, die Modelle, Videos oder `racevision`
+verwenden, laufen mit `.venv/bin/python`.
+
+## Daten im Repository
+
+| Ort | Inhalt | Versioniert |
+|---|---|---|
+| `crosslauf/`, `rollski/` | Aufnahmen der Entwicklungsquellen | Git LFS |
+| `youtube/` | weitere Quellen; nur das Sayda-Video des BIB-Datensatzes ist in Git LFS | teilweise |
+| `holdout-videos/` | Quellen der Holdout-Tests | nein; Identität und Prüfsummen in `artifacts/holdout-v1-sources.json` |
+| `debug/` | Ausgaben von Läufen (Debugvideos, Beobachtungen, M3a) | nein |
+| `artifacts/` | unveränderliche Archive mit Prüfsummen-Manifest (BIB-Datensatz, Holdout-Laufdaten, Review-Bilder) | Git LFS |
+| `review/bib_runs/` | Trainingskonfiguration, Verlauf, Metriken und Checkpoint des BIB-Localizers | Checkpoint in Git LFS |
+| `review/*.json` | menschliche Urteile und Arbeitslisten | ja |
+
+`*.jsonl` ist grundsätzlich von Git ausgeschlossen. Laufdaten, auf denen eine
+Auswertung beruht, werden deshalb als Archiv unter `artifacts/` gesichert
+(`review/archive_artifacts.py`, siehe [HOLDOUT_V1.md](HOLDOUT_V1.md)).
+
+## Tests
+
+Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
+
+```bash
+.venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 \
+  racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context
+```
+
+Review-Anwendung und Review-Werkzeuge:
+
+```bash
+python3 review/test_server.py
+python3 review/test_ground_truth.py
+python3 review/test_bib_candidates.py
+python3 review/test_localization_review.py
+python3 review/test_holdout_review.py
+.venv/bin/python review/test_annotation.py    # braucht NumPy
+```
+
+Die Server-Tests starten einen echten Server auf einem freien lokalen Port
+und brauchen weder Netzwerk noch die realen Videos. Die Regression-Fixture
+`racevision/fixtures/contracts.json` friert Kandidatenwerte, Reihenfolge,
+Pixel-Hashes und Pipeline-Beobachtungen ein; was sie absichert, steht in
+[PIPELINE.md](PIPELINE.md#verifikation).
+
+Die Tests sind funktionale Regressionstests, keine Genauigkeits- oder
+Geschwindigkeitsmessungen. Messungen stehen in
+[BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) und werden mit
+`review/benchmark_stages.py` erzeugt.
+
+## Review-Server in der Entwicklung
+
+```bash
+python3 review/server.py --host 127.0.0.1    # nur diese Maschine
+python3 review/server.py                     # lauscht auf 0.0.0.0:8770
+```
+
+Ohne `--host` ist der Server im lokalen Netz erreichbar und hat keine
+Authentifizierung. Adressen eines bestimmten Entwicklungsrechners sind
+Beispiele, keine Produkteigenschaft. Einzelheiten:
+[review/README.md](../review/README.md).
+
+## Vor dem Abschluss einer Änderung
+
+- passende Tests aus der Liste oben ausführen,
+- `git diff --check` und `git status` prüfen,
+- geändertes Verhalten an der zuständigen Dokumentationsstelle nachführen
+  ([INDEX.md](INDEX.md)).

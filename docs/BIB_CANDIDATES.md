@@ -8,7 +8,9 @@ werden soll. Das ist keine Aussage über die Verwendbarkeit einer BIB für
 einen Consumer.
 
 Es wird **keine Startnummer gelesen und keine lokalisiert.** Localization und
-Recognition/OCR sind nachgelagerte Stufen und noch nicht implementiert.
+Recognition/OCR sind nachgelagerte Stufen und in der Pipeline noch nicht
+implementiert; zum Stand der Lokalisierung siehe
+[BIB_LOCALIZATION.md](BIB_LOCALIZATION.md).
 
 Umgesetzt in [`racevision/bib.py`](../racevision/bib.py), aufgerufen über
 [`racevision/m3a.py`](../racevision/m3a.py).
@@ -196,9 +198,12 @@ nur den Lebenszyklus ergänzt. Dieselbe Szene liefert deshalb dieselben
 Erkennungen, Zahl für Zahl — nur die Track-Kennungen können anders vergeben
 sein. Genau dafür speichert M2.2 den Anker.
 
+`$RV` steht in den Beispielen für den Checkout, in dem Läufe, Videos und die
+Track-Ground-Truth liegen (ein lokaler Pfad, kein fester Ort).
+
 ```bash
 python3 -m racevision.migrate \
-  --ground-truth /home/tori/race-vision/review/track_ground_truth.json \
+  --ground-truth $RV/review/track_ground_truth.json \
   --target-run   debug/m2.1-A-crosslauf-sport.mp4 \
   --observations $RV/debug/m2.1-A-crosslauf-sport.jsonl \
   --summaries    $RV/debug/m2.1-A-crosslauf-sport.tracks.jsonl \
@@ -298,7 +303,7 @@ passen sollen, wird sie deshalb einmal kopiert und danach nur noch die Kopie
 benutzt:
 
 ```bash
-cp /home/tori/race-vision/review/track_ground_truth.json \
+cp $RV/review/track_ground_truth.json \
    debug/m3a-groundtruth-snapshot.json
 # ab hier: --ground-truth debug/m3a-groundtruth-snapshot.json
 ```
@@ -313,15 +318,16 @@ Ergebnis, wenn sich die Datei zwischendurch geändert hat.
 
 ## Wo die Ground Truth liegt
 
-Gesichtet wird im Review-Player des **Original-Checkouts**:
+Gesichtet wird im Review-Player des Checkouts, in dem die Läufe liegen
+(`$RV` in den Beispielen):
 
 ```text
-/home/tori/race-vision/review/track_ground_truth.json
+$RV/review/track_ground_truth.json
 ```
 
-Dort liegt die Wahrheit. M3a liest sie ausschließlich und schreibt seine
-Ergebnisse nur in den eigenen Arbeitsbaum. Eine Datei unter
-`race-vision-m3a/review/` gibt es nicht und wäre nicht aktuell.
+Dort liegt die Wahrheit. Läuft M3a in einem getrennten Arbeitsbaum, liest es
+die Datei ausschließlich und schreibt seine Ergebnisse nur in den eigenen
+Arbeitsbaum. Eine Kopie im M3a-Arbeitsbaum wäre nicht aktuell.
 
 ---
 
@@ -500,7 +506,7 @@ damit ein Unterschied im Ergebnis auch wirklich M3a zuzuschreiben ist.
 Der Produktionspfad, ohne jede Ground Truth:
 
 ```bash
-RV=/home/tori/race-vision      # Original-Checkout: Läufe, Videos, Ground Truth
+RV=/pfad/zum/checkout          # Beispiel: Checkout mit Läufen, Videos, Ground Truth
 
 .venv/bin/python -m racevision.m3a \
   --scene        m2.1-F-sayda-dicht \
@@ -696,7 +702,10 @@ prüfen das ausdrücklich nach.
   sechs Szenen erreichen 75 mehr als die halbe Bildhöhe. Für die untere Grenze
   der Lesbarkeit trägt die Referenz deshalb wenig bei — die Größenleiter hilft,
   weil sie *dieselben* Athleten in ihren frühen, kleinen Momenten zeigt.
-* **Alles Material ist 720p.** Das Verhältnis `person_height_ratio` steht schon
-  in den Daten, lässt sich aber erst an anderem Material prüfen.
+* **Das Entwicklungsmaterial ist 720p.** Erste 1080p-Quellen liegen im
+  Holdout vor; dort bedeuten 18 % rund 194 statt 130 Pixel. Auswertung in
+  [HOLDOUT_V1.md](HOLDOUT_V1.md).
 * **Die Schwellen sind nicht gemessen.** `18 %` und `120 px` sind Startwerte
-  und Argumente der Kommandozeile, keine Konstanten.
+  und Argumente der Kommandozeile, keine Konstanten. Was die Rolle, die Größe
+  und die Auswahl von vier Bildern je Track im Holdout kosten, steht in
+  [HOLDOUT_V1.md](HOLDOUT_V1.md).

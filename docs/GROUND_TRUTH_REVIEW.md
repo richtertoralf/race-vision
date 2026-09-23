@@ -9,6 +9,11 @@ gespeichert und ausgewertet werden.
 Umgesetzt in [`review/groundtruth.py`](../review/groundtruth.py), bedient über
 den vorhandenen Sichtungsplayer unter [`review/`](../review/).
 
+Andere menschliche Urteile haben eigene primäre Orte: BIB-Boxen auf Crops in
+[BIB_DATASET.md](BIB_DATASET.md), Urteile zum Localization-Smoke-Test in
+[BIB_LOCALIZATION.md](BIB_LOCALIZATION.md), der verblindete Holdout-Review in
+[HOLDOUT_V1.md](HOLDOUT_V1.md).
+
 ---
 
 ## Zweck
@@ -378,8 +383,11 @@ Stufe.
    wird, ist jede Quote eine Aussage über die gesichteten Tracks, nicht über
    den Lauf.
 
-4. **Track-IDs ändern sich.** Zeitstempel und Box sind mitgespeichert, aber
-   eine automatische Rückzuordnung auf neue Kennungen gibt es noch nicht.
+4. **Track-IDs ändern sich.** Zeitstempel und Box sind mitgespeichert. Eine
+   Rückzuordnung auf die Kennungen eines neuen Laufs gibt es nur als eigenes
+   Werkzeug mit strenger Eindeutigkeitsprüfung (`racevision.migrate`, siehe
+   [BIB_CANDIDATES.md](BIB_CANDIDATES.md#migration-m2-urteile-auf-m21-heben));
+   der Review selbst ordnet nicht automatisch um.
 
 5. **`Athlete fehlt` ist nicht vollständig.** Es zählt nur, was jemand gesehen
    und vermerkt hat — nie alles, was das System übersehen hat.

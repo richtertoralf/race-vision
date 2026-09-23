@@ -94,8 +94,9 @@ Seitenverhältnis).
 * **Die Trainingsdaten stammen nur aus Tracks, die das Gate passiert haben.**
 * **`qualitative/`** ist nicht repräsentativ (erste 24 Pfade, ein Segment);
   **`summary.json`** mischt Boxen und Crops.
-* **Doku:** `docs/PIPELINE.md` sagt „Localization … not implemented“;
-  `feasibility_v1` ist sonst nicht dokumentiert.
+* **Doku (inzwischen behoben):** `docs/PIPELINE.md` sagte „Localization …
+  not implemented“, `feasibility_v1` war nicht dokumentiert. Beides steht
+  jetzt in [PIPELINE.md](PIPELINE.md) und [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md).
 
 ## `holdout_v1_review`
 

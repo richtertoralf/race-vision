@@ -1,11 +1,18 @@
-# review – Sichtungswerkzeug für Testvideos
+# review – Sichtungs- und Annotationswerkzeug
 
-Kleine lokale Webanwendung, um die aufgezeichneten Testvideos zu sichten und als
-Testmaterial für `race-vision` zu bewerten.
+Kleine lokale Webanwendung für die Entwicklung von Race Vision: Testvideos
+sichten, Ergebnisse von Läufen ansehen und menschliche Urteile erfassen.
 
-Das Werkzeug gehört bewusst **nicht** zum Erkennungskern. Es enthält keine
-Startnummernerkennung, keine Sportlererkennung und keine Videoanalyse. Es hilft
-ausschließlich dabei, geeignetes reales Ausgangsmaterial zu finden.
+Das Werkzeug gehört bewusst **nicht** zum Erkennungskern. Es führt selbst keine
+Erkennung aus, sondern liest vorhandene Laufergebnisse und speichert
+menschliche Urteile getrennt davon. Diese Urteile sind Entwicklungs- und
+Evaluationsmaterial, keine Eingabe der Pipeline.
+
+| Seite | Zweck | Primärer Ort der Details |
+|---|---|---|
+| `/` Videosichtung | Videos bewerten und markieren; bei vorhandenen Laufdaten zusätzlich Track Review, M3a-Kandidaten und Localization-Smoke-Ansicht | dieses Dokument, [GROUND_TRUTH_REVIEW.md](../docs/GROUND_TRUTH_REVIEW.md), [BIB_CANDIDATES.md](../docs/BIB_CANDIDATES.md), [BIB_LOCALIZATION.md](../docs/BIB_LOCALIZATION.md) |
+| `/annotate` | BIB-Boxen auf M3-Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
+| `/holdout-review` | verblindeter Review einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
 
 ---
 
@@ -18,13 +25,15 @@ python3 review/server.py
 Danach im Browser öffnen:
 
 ```text
-http://10.77.0.108:8770     aus dem internen Netz
-http://127.0.0.1:8770       auf dieser Maschine
+http://127.0.0.1:8770            auf dieser Maschine
+http://<adresse-des-rechners>:8770   aus dem internen Netz
 ```
 
 Der Server lauscht standardmäßig auf `0.0.0.0` und ist damit ohne weitere
 Schalter auch von anderen Rechnern im internen Netz erreichbar. Beim Start gibt
-er beide Adressen aus, die Netzadresse wird dabei automatisch ermittelt.
+er beide Adressen aus, die Netzadresse wird dabei automatisch ermittelt. Eine
+bestimmte Rechneradresse ist ein Merkmal der jeweiligen Entwicklungsumgebung,
+nicht der Anwendung.
 
 Beenden mit `Strg+C`.
 
@@ -55,6 +64,11 @@ python3 review/server.py --host 127.0.0.1
 | `--reviews` | Datei für die Bewertungen | `review/reviews.json` |
 | `--ground-truth` | Datei für die menschliche Track-Bewertung | `review/track_ground_truth.json` |
 | `--m3a` | Verzeichnis mit der M3a-Ausgabe | `debug/m3a-candidates` |
+| `--holdout-review` | Verzeichnis einer Holdout-Stichprobe mit `manifest.json` | `review/holdout_reviews/holdout_v1_review` |
+
+Die Dateien für BIB-Box-Annotation (`review/annotation_worklist.json`,
+`review/bib_box_ground_truth.json`) und Localization-Urteile
+(`review/localization_ground_truth.json`) liegen fest neben `--reviews`.
 
 ---
 
@@ -160,7 +174,7 @@ vier unten genannten.
 Liegt zu einem Lauf eine M3a-Ausgabe vor, zeigt die Oberfläche zusätzlich an,
 welche Tracks race-vision für einen späteren Leseversuch ausgewählt hat.
 
-**Was das nicht ist.** BIB Localization und BIB Recognition gibt es noch nicht.
+**Was das nicht ist.** BIB Localization und BIB Recognition gibt es in der Pipeline noch nicht.
 Es gibt keine erkannte Startnummer, keine Erkennungssicherheit und nichts, was
 sich in eine umrechnen ließe. Was hier steht, ist die *Eignung*: war die Person
 groß und vollständig genug im Bild, und wie brauchbar ist der gewählte
@@ -185,7 +199,7 @@ insbesondere nicht in Nachbarverzeichnissen. Liegt der M3a-Lauf in einem
 anderen Checkout:
 
 ```bash
-python3 review/server.py --m3a /home/tori/race-vision-m3a/debug/m3a-candidates
+python3 review/server.py --m3a /pfad/zum/anderen/checkout/debug/m3a-candidates
 ```
 
 Fehlt das Verzeichnis, fehlt der ganze Bereich. Das ist kein Fehler, sondern
@@ -244,27 +258,40 @@ implementierte OCR-Schnittstelle und kein festgelegtes öffentliches Schema.
 Eine spätere Anzeige echter BIB-Ergebnisse braucht einen eigenen Adapter für
 deren fachlichen Datenvertrag.
 
-**Geplante Verantwortung des Kerns:** BIB-Beobachtungen mit Medienzeit,
-Personen-/BIB-Position und getrennten numerischen Erkennungswerten; später
-numerische Aggregation derselben Beobachtungen für laufende und abgeschlossene
-Tracks. Vorhandene alternative Nummernkandidaten sollen erhalten bleiben.
-
-**Verantwortung der Consumer:** ob eine Nummer für ihren Zweck ausreichend
-sicher oder verwendbar ist, Startlistenabgleich sowie Renn-, GFX- und
-Produktionsentscheidungen. Dafür legt Race Vision keine verbindlichen
-Evidenzschwellen oder endgültige Bestätigung fest. Der interne Lifecycle
-`confirmed` und die M3-Auswahl steuern technische Verarbeitung, keine
-Consumer-Freigabe.
-
+Welche Ergebnisse der Kern künftig liefert und was Consumer entscheiden,
+steht in [`../docs/PIPELINE.md`](../docs/PIPELINE.md#verantwortung-der-ausgabe).
 Review bleibt Abnehmer von Entwicklungsartefakten und ist keine öffentliche
-Live-API. Debugzustände und menschliche Labels müssen nicht in den geplanten
-Beobachtungsvertrag gelangen. Details:
-[`../docs/PIPELINE.md`](../docs/PIPELINE.md). Auch die Docstrings in
-`bibresults.py` beschreiben künftige BIB-Ergebnisse ohne Consumer-Freigabe;
-dadurch entsteht noch keine implementierte Localization oder Recognition.
+Live-API; Debugzustände und menschliche Labels gehören nicht in den geplanten
+Beobachtungsvertrag.
 
 Damit eine gelesene Nummer nicht versehentlich als Eignung erscheint, wird eine
 Zeile mit solchen Feldern beim Einlesen übergangen statt umgedeutet.
+
+---
+
+## Localization-Smoke-Ansicht
+
+Liegt neben einem M3a-Lauf eine `localization_smoke.jsonl` (geschrieben von
+`review/localize_smoke.py`), zeigt die Videosichtung im Feld **BIB
+Localization** die gefundenen Regionen und nimmt ein menschliches Urteil
+(`found`, `not_found`, `not_visible`, `unclear`) je Track auf. Die Urteile
+landen getrennt in `review/localization_ground_truth.json` (angelegt beim
+ersten Urteil). Hintergrund:
+[BIB_LOCALIZATION.md](../docs/BIB_LOCALIZATION.md).
+
+---
+
+## BIB-Box-Annotation
+
+Eigene Seite unter `/annotate`. Sie zeigt die Bilder aus
+`review/annotation_worklist.json` nacheinander; Boxen werden direkt im Bild
+gezogen, verschoben und in der Größe verändert. Der Zustand eines Bildes ist
+`boxes`, `no_bib_visible` oder `unclear`; gespeichert wird in
+`review/bib_box_ground_truth.json`. Automatische Detektorregionen werden
+bewusst nicht angezeigt. Direktlink: `/annotate?key=<szene>/<crop>`.
+
+Annotationsregeln, Arbeitsliste und die Aufbereitung zum Datensatz:
+[BIB_DATASET.md](../docs/BIB_DATASET.md).
 
 ---
 
@@ -314,7 +341,7 @@ widersprechen, stehen getrennt in
 
 ## Tastaturkürzel
 
-Bewusst nur vier:
+Die Videosichtung hat bewusst nur vier:
 
 | Taste | Wirkung |
 |---|---|
@@ -336,6 +363,11 @@ Am unteren Rand der Oberfläche steht der Hinweis dauerhaft als kleine Zeile:
 ```text
 Leertaste: Play/Pause · ←/→: ±5 s · M: Zeitmarke
 ```
+
+Die eigenständigen Seiten haben nur Navigation und das Nötigste, jeweils
+unten auf der Seite angegeben: `/annotate` ←/→ (Bild zurück/vor) und `Entf`
+(ausgewählte Box löschen), `/holdout-review` ←/→ (Track zurück/vor). Alles
+andere läuft über sichtbare Bedienelemente.
 
 Beim Sichten einer Stunde Material ist die **Sichtungsgeschwindigkeit** das
 nützlichste Werkzeug. Die Schaltflächen `1×`, `2×`, `4×` und `8×` stehen direkt
@@ -376,38 +408,17 @@ bisher ist es nicht nötig.
 
 ## Tests
 
-```bash
-python3 review/test_server.py
-python3 review/test_ground_truth.py
-python3 review/test_bib_candidates.py
-python3 review/test_holdout_review.py
-```
+Befehle für alle Testsuiten stehen in
+[DEVELOPMENT.md](../docs/DEVELOPMENT.md#tests); bis auf `test_annotation.py`
+(braucht `.venv` wegen NumPy) laufen sie mit dem System-Python. Die
+Server-Tests starten einen echten Server auf einem freien Port und brauchen
+weder Netzwerkzugang noch die realen Videos.
 
-Die 20 Tests in `test_server.py` decken die Videosuche, die Bewertungen samt Persistenz über einen
-Neustart, die Zeitmarken sowie die Auslieferung der Videos inklusive Range
-Requests und Schutz gegen Pfadausbrüche ab. Sie laufen gegen einen echten Server
-auf einem freien Port und brauchen weder Netzwerkzugang noch die realen Videos.
-
-Die 77 Tests in `test_ground_truth.py` decken die Ablage der menschlichen
-Urteile, das Wiederfinden nach einem Neustart, das Ändern einer Bewertung, die
-Zuordnung aktiver Tracks zum Videozeitpunkt und vor allem die Auswertung ab —
-einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete
-Zeitbereiche in keine Quote eingehen. Dazu die Invariante, dass jeder im
-Debugbild gezeichnete Track für genau dieses Bild auch abrufbar ist —
-unabhängig davon, ob er bestätigt wurde oder wie kurz er lebte.
-
-Die 48 Tests in `test_bib_candidates.py` decken die Anzeige der M3a-Eignung ab.
-Drei Regeln stehen im Mittelpunkt, weil sie am leichtesten verlorengehen: dass
-kein Feld eine Startnummer oder eine Erkennungssicherheit behauptet, dass zu
-einem Videozeitpunkt nur zu sehen ist, was bis dahin feststand, und dass eine
-fehlende M3a-Ausgabe der Normalfall ist und kein Fehler. Dieselbe Serverprüfung
-läuft zweimal — einmal mit und einmal ohne M3a-Ausgabe —, und beide Male wird
-nachgeprüft, dass die vorhandenen Antworten von `/api/tracks` und
-`/api/tracks/frame` unverändert bleiben und sich weiterhin bewerten lässt.
-
-Die 18 Tests in `test_holdout_review.py` decken die Schichtzuordnung, die
-reproduzierbare Stichprobe, Bild- und Leiterauswahl, die Validierung und Ablage
-der Urteile (einschließlich abhängiger Fragen), die Auswertung (nur
-vollständige Urteile, Wilson-Intervalle, Vollerhebung), die Prüfung gegen das
-Manifest sowie die Serverrouten ab — mit Verblindung und Schutz gegen
-Pfadausbrüche.
+| Datei | deckt ab |
+|---|---|
+| `test_server.py` | Videosuche, Bewertungen und Zeitmarken samt Persistenz, Auslieferung der Videos mit Range Requests, Schutz gegen Pfadausbrüche |
+| `test_ground_truth.py` | Ablage und Auswertung der Track-Urteile – einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete Zeitbereiche in keine Quote eingehen, und der Invariante, dass jeder im Debugbild gezeichnete Track für dieses Bild abrufbar ist |
+| `test_bib_candidates.py` | Anzeige der M3a-Eignung: kein Feld behauptet eine Startnummer, zu einem Zeitpunkt ist nur Feststehendes sichtbar, fehlende M3a-Ausgabe ist kein Fehler |
+| `test_localization_review.py` | Population der effektiven Athleten, Ablage und Auswertung der Localization-Urteile |
+| `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung) sowie Ablage und Validierung der BIB-Boxen |
+| `test_holdout_review.py` | Schichtzuordnung, reproduzierbare Stichprobe, Bild- und Leiterauswahl, Validierung und Ablage der Urteile, Auswertung (nur auswertbare Urteile, Wilson-Intervalle), Prüfung gegen das Manifest, Serverrouten mit Verblindung |

@@ -106,6 +106,7 @@ async function load() {
   ann.schema = data.schema || {};
   ann.imagePrefix = data.image_prefix || "/media-m3a/";
   renderSets(data.sets || []);
+  el("ann-guide").hidden = !(ann.schema.require_owner || ann.schema.require_readability);
   if (SET) {
     // The hard cases refer to the original list only.
     el("ann-special-cases").closest(".field").hidden = true;
@@ -167,6 +168,22 @@ function renderContext() {
     ? `Bild ${ann.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`
     : `${image.scene} · Track ${image.track_id} · t=${image.timestamp.toFixed(3)} s` +
       (image.forced_hard_case ? " · bekannter Schwierigkeitsfall" : "");
+  renderMissing();
+}
+
+function renderMissing() {
+  // Name every attribute the set's schema still needs, right under the image.
+  const box = el("ann-missing");
+  if (!box) return;
+  const missing = [];
+  ann.boxes.forEach((b, i) => {
+    if (ann.schema.require_owner && b.target_track == null) missing.push(`Box ${i + 1}: Zielperson oder andere Person?`);
+    if (ann.schema.require_readability && b.target_track === true && b.readable == null) {
+      missing.push(`Box ${i + 1}: lesbar oder nicht lesbar?`);
+    }
+  });
+  box.textContent = missing.length ? "Noch offen – " + missing.join(" · ") : "";
+  box.hidden = !missing.length;
 }
 
 /* ------------------------------------------------------------ Zustand */
@@ -440,6 +457,7 @@ function deleteBox(index) {
 }
 
 function renderBoxList() {
+  renderMissing();
   el("ann-box-count").textContent = ann.boxes.length ? `(${ann.boxes.length})` : "";
   const list = el("ann-box-list");
   list.textContent = "";

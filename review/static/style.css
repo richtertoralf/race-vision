@@ -1128,3 +1128,21 @@ textarea:focus, input[type="text"]:focus {
 
 .ann-box.ann-target { border-color: var(--ok); }
 .ann-box.ann-other { border-color: var(--accent); }
+
+.ann-missing {
+  margin-top: 6px;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.ann-guide ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.ann-guide li + li {
+  margin-top: 4px;
+}

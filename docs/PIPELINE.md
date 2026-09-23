@@ -11,7 +11,10 @@ Rolleneinschätzung und M3-Kandidatenauswahl mit Original-Crop-Export. Ein
 erster BIB-Localizer existiert als Offline-Werkzeug außerhalb der Pipeline
 ([BIB_LOCALIZATION.md](BIB_LOCALIZATION.md)). Nicht implementiert sind
 Localization und Recognition/OCR als Pipeline-Stufen, ein Live-Worker und eine
-öffentliche API.
+öffentliche API. Architektur und Ergebnistypen der BIB-Verarbeitung
+(Abfrageplanung, Extraktion, Zuordnung, Track-Evidenz) stehen in
+[BIB_EVIDENCE.md](BIB_EVIDENCE.md); die Ergebnistypen der Extraktion und ein
+erster Adapter sind implementiert, ein Aufrufer in der Pipeline nicht.
 
 ## Verantwortung der Ausgabe
 
@@ -374,8 +377,8 @@ Verzeichnisse oder den Ersatz von Tracking oder M3.
 
 | Priorität | Lücke | Kleinste nächste Aufgabe und betroffene Module |
 | --- | --- | --- |
-| nächste BIB-Aufgabe | Keine Ergebnistypen für Localization/Recognition. | Minimale Ergebnistypen zusammen mit dem tatsächlichen Localizer/Recognizer: Geometrie im Gesamtbild, Bild-/Quellreferenz, getrennte Modellscores, fehlende Ergebnisse. Crop-Ursprung und Bildkontext sind vorhanden. Keine OCR-Alternativen oder modellspezifische Scoreformel erfinden, bevor das Modell sie liefert. |
-| nächste Implementierung | Kein Localizer oder Recognizer in der Pipeline; ein offline trainierter Machbarkeits-Localizer existiert ([BIB_LOCALIZATION.md](BIB_LOCALIZATION.md)). | Erst Localization, dann Recognition als getrennte Schritte über vorhandene Crops einbinden. Geometrie im Gesamtbild und Modellscores zurückgeben; keine Startlisten- oder Produktionsentscheidungen. |
+| erledigt (2026-09-23) | Keine Ergebnistypen für Localization/Recognition. | `racevision/bib_evidence.py` (`BibQuery`, `BibAttempt`, `BibEvidence`, `Producer`) mit Geometrie im Gesamtbild, Bildreferenz, getrennten Verfahrensscores und leerem Ergebnis als technischem Ausgang; Adapter `racevision/bib_localizer.py`. Zuordnung und Track-Evidenz folgen ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)). |
+| nächste Implementierung | Kein Extraktor in der Pipeline; `feasibility_v1` und docTR existieren als Adapter bzw. Experiment ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)). | Einen `BibExtractor` über vorhandene Kandidaten-Pixel aufrufen (`collect_candidate_crops()` → `BibQuery`). Lokalisieren und Lesen sind keine Pflichtschritte in fester Reihenfolge: Ein Extraktor kann beides liefern. Keine Startlisten- oder Produktionsentscheidungen. |
 | nächste Implementierung, parallel zu den BIB-Stufen beginnen | Der Offline-Pfad mit Abschluss/Replay kann keine Live-BIB-Ergebnisse liefern. | Einen inkrementellen Aufrufer von `assess_record`, Kandidaten-/Pixelfunktionen und BIB-Stufen mit begrenzter Bildaufbewahrung und zeitnaher Ausgabe ergänzen. `timeline`, `summaries` und Record-Historien wachsen heute mit dem Lauf; diese Aufbewahrung nicht unverändert für einen Dauer-Worker übernehmen. |
 | nächste Implementierung | Keine gemeinsame BIB-Historie für Live-, aktuelle und abgeschlossene Ansicht. | Ausgegebene BIB-Beobachtungen je Track sammeln und aktuelle/finale numerische Aggregate daraus berechnen, mit erster/letzter/bester Evidenz und Anzahl. Record- und Summary-Grenzen erweitern, statt die Erkennung für Zusammenfassungen erneut laufen zu lassen. |
 | später | Keine öffentliche API, kein Event-Transport, keine Ausgabezeit, kein Live-Ingest. | Wenn Vertrag und inkrementeller Pfad getestet sind, einen Consumer-Adapter und Live-Quellen ergänzen; dort Ausgabezeit und Uhrenzuordnung festlegen. Mehrere Worker und bewegte Kameras (Issue [#1](https://github.com/richtertoralf/race-vision/issues/1)) bleiben eigene Arbeit. |

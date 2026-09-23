@@ -960,8 +960,13 @@ textarea:focus, input[type="text"]:focus {
 
 #ann-image {
   display: block;
+  /* Scale small crops up to the available height: a 20 px BIB cannot be
+     boxed precisely at native size. Coordinates are converted from the
+     rendered size, so the stored boxes stay in crop pixels. */
+  height: 74vh;
+  width: auto;
   max-width: 100%;
-  max-height: 74vh;
+  object-fit: contain;
   user-select: none;
 }
 

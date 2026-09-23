@@ -1188,3 +1188,9 @@ textarea:focus, input[type="text"]:focus {
   color: #fff;
   font-weight: 600;
 }
+
+/* Each box carries its tick fields; an inner scroll area hid the last box. */
+#ann-box-list {
+  max-height: none;
+  overflow: visible;
+}

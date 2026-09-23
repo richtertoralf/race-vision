@@ -57,7 +57,7 @@ class TestContracts(unittest.TestCase):
         with self.assertRaises(ValueError):
             BibEvidence((10, 10, 10, 20), 0.5)
         with self.assertRaises(ValueError):
-            BibEvidence(None, None, kind="number")
+            BibEvidence(None, None, claim="number")
         with self.assertRaises(ValueError):
             BibQuery(FRAME, 1, (0, 0, 1, 1), (0, 0, 10, 10), np.zeros((5, 10, 3), np.uint8))
         with self.assertRaises(ValueError):
@@ -85,7 +85,7 @@ class TestRtDetrLocalizer(unittest.TestCase):
             self.assertEqual(a.region_score, b.region_score)
             for got, want in zip(b.region, crop_to_frame(a.region, (100, 50, 180, 250))):
                 self.assertAlmostEqual(got, want, places=3)
-            self.assertEqual((b.kind, b.hypotheses), ("bib", ()))
+            self.assertEqual((b.claim, b.hypotheses), ("bib", ()))
         scores = [e.region_score for e in shifted.evidence]
         self.assertEqual(scores, sorted(scores, reverse=True))
         self.assertEqual(len(shifted.producer.weights_sha256), 64)

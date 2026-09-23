@@ -1,6 +1,6 @@
 """RT-DETRv2 BIB localizer (e.g. feasibility_v1) as a ``BibExtractor``.
 
-Finds start number regions and returns them as ``BibEvidence`` of kind
+Finds start number regions and returns them as ``BibEvidence`` claiming
 ``bib`` without readings. Training lives in review/bib_train.py, evaluation in
 review/holdout_bib_eval.py; both treat this module as the runtime path.
 """

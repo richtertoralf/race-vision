@@ -17,3 +17,4 @@ youtube/
 review/holdout_runs/holdout_v1/
 review/holdout_runs_holdout_v1.log
 review/holdout_reviews/*/frames/
+review/temporal_runs/*/crops/

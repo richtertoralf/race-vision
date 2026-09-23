@@ -421,4 +421,5 @@ weder Netzwerkzugang noch die realen Videos.
 | `test_bib_candidates.py` | Anzeige der M3a-Eignung: kein Feld behauptet eine Startnummer, zu einem Zeitpunkt ist nur Feststehendes sichtbar, fehlende M3a-Ausgabe ist kein Fehler |
 | `test_localization_review.py` | Population der effektiven Athleten, Ablage und Auswertung der Localization-Urteile |
 | `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung) sowie Ablage und Validierung der BIB-Boxen |
+| `test_temporal_bib.py` | Auswertung der temporalen BIB-Studie: Trefferdefinition, Strategien, Treffer-Folgen |
 | `test_holdout_review.py` | Schichtzuordnung, reproduzierbare Stichprobe, Bild- und Leiterauswahl, Validierung und Ablage der Urteile, Auswertung (nur auswertbare Urteile, Wilson-Intervalle), Prüfung gegen das Manifest, Serverrouten mit Verblindung |

@@ -53,6 +53,7 @@ python3 review/test_ground_truth.py
 python3 review/test_bib_candidates.py
 python3 review/test_localization_review.py
 python3 review/test_holdout_review.py
+python3 review/test_temporal_bib.py
 .venv/bin/python review/test_annotation.py    # braucht NumPy
 ```
 

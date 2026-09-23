@@ -1,0 +1,962 @@
+{
+  "tracks": 233,
+  "static_words": 655,
+  "variants": {
+    "F0/S1": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "correct": 29,
+            "open": 10,
+            "wrong": 3
+          },
+          "unreadable_target": {
+            "open": 50
+          },
+          "no_target_bib": {
+            "open": 120,
+            "number": 21
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "correct": 12,
+            "open": 3,
+            "wrong": 2
+          },
+          "unreadable_target": {
+            "open": 24
+          },
+          "no_target_bib": {
+            "open": 69,
+            "number": 20
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "correct": 17,
+            "open": 7,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 51,
+            "number": 1
+          }
+        }
+      },
+      "wrong": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 367,
+          "source": "erdmannsdorf",
+          "kind": "checkable",
+          "truth": [
+            "413"
+          ],
+          "decision": "13",
+          "outcome": "wrong"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 115,
+          "source": "erdmannsdorf",
+          "kind": "checkable",
+          "truth": [
+            "126"
+          ],
+          "decision": "1",
+          "outcome": "wrong"
+        },
+        {
+          "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+          "track_id": 81,
+          "source": "rollski_oederan_kontrollpunkt",
+          "kind": "checkable",
+          "truth": [
+            "79"
+          ],
+          "decision": "9",
+          "outcome": "wrong"
+        }
+      ],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 22,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "423",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 70,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "507",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 72,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "547",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 106,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 110,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 121,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 125,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "55",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 129,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "8",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 156,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "8",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 158,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "5",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 249,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "2",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 253,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "2",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 287,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "560",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 313,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "4",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 318,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "74",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 19,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "3",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 32,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 44,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "4",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 76,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "2",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 79,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+          "track_id": 94,
+          "source": "rollski_oederan_kontrollpunkt",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F0/S2": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "open": 35,
+            "correct": 7
+          },
+          "unreadable_target": {
+            "open": 50
+          },
+          "no_target_bib": {
+            "open": 137,
+            "number": 4
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "open": 16,
+            "correct": 1
+          },
+          "unreadable_target": {
+            "open": 24
+          },
+          "no_target_bib": {
+            "open": 85,
+            "number": 4
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "open": 19,
+            "correct": 6
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 70,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "507",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 106,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 158,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "5",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 19,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "3",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F1/S1": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "correct": 29,
+            "open": 11,
+            "wrong": 2
+          },
+          "unreadable_target": {
+            "open": 48,
+            "number": 2
+          },
+          "no_target_bib": {
+            "open": 127,
+            "number": 14
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "correct": 12,
+            "open": 4,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 22,
+            "number": 2
+          },
+          "no_target_bib": {
+            "open": 75,
+            "number": 14
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "correct": 17,
+            "open": 7,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 367,
+          "source": "erdmannsdorf",
+          "kind": "checkable",
+          "truth": [
+            "413"
+          ],
+          "decision": "13",
+          "outcome": "wrong"
+        },
+        {
+          "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+          "track_id": 81,
+          "source": "rollski_oederan_kontrollpunkt",
+          "kind": "checkable",
+          "truth": [
+            "79"
+          ],
+          "decision": "9",
+          "outcome": "wrong"
+        }
+      ],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 23,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "592",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 54,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "547",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 70,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "507",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 106,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 121,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 123,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 253,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "588",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 258,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "501",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 19,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "3",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 30,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "108",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 32,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 44,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "4",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 76,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "3",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 79,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F1/S2": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "open": 35,
+            "correct": 7
+          },
+          "unreadable_target": {
+            "open": 50
+          },
+          "no_target_bib": {
+            "open": 137,
+            "number": 4
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "open": 16,
+            "correct": 1
+          },
+          "unreadable_target": {
+            "open": 24
+          },
+          "no_target_bib": {
+            "open": 85,
+            "number": 4
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "open": 19,
+            "correct": 6
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 70,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "507",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 106,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 123,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "562",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 19,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "3",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F2/S1": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "correct": 30,
+            "open": 10,
+            "wrong": 2
+          },
+          "unreadable_target": {
+            "open": 49,
+            "number": 1
+          },
+          "no_target_bib": {
+            "open": 137,
+            "number": 4
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "correct": 13,
+            "open": 3,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 23,
+            "number": 1
+          },
+          "no_target_bib": {
+            "open": 85,
+            "number": 4
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "correct": 17,
+            "open": 7,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 367,
+          "source": "erdmannsdorf",
+          "kind": "checkable",
+          "truth": [
+            "413"
+          ],
+          "decision": "13",
+          "outcome": "wrong"
+        },
+        {
+          "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+          "track_id": 81,
+          "source": "rollski_oederan_kontrollpunkt",
+          "kind": "checkable",
+          "truth": [
+            "79"
+          ],
+          "decision": "9",
+          "outcome": "wrong"
+        }
+      ],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 23,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 32,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 79,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 128,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "163",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F2/S2": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "open": 35,
+            "correct": 7
+          },
+          "unreadable_target": {
+            "open": 50
+          },
+          "no_target_bib": {
+            "open": 141
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "open": 16,
+            "correct": 1
+          },
+          "unreadable_target": {
+            "open": 24
+          },
+          "no_target_bib": {
+            "open": 89
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "open": 19,
+            "correct": 6
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [],
+      "no_target_numbers": []
+    },
+    "F3/S1": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "correct": 29,
+            "open": 11,
+            "wrong": 2
+          },
+          "unreadable_target": {
+            "open": 49,
+            "number": 1
+          },
+          "no_target_bib": {
+            "open": 136,
+            "number": 5
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "correct": 13,
+            "open": 3,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 23,
+            "number": 1
+          },
+          "no_target_bib": {
+            "open": 84,
+            "number": 5
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "correct": 16,
+            "open": 8,
+            "wrong": 1
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 367,
+          "source": "erdmannsdorf",
+          "kind": "checkable",
+          "truth": [
+            "413"
+          ],
+          "decision": "13",
+          "outcome": "wrong"
+        },
+        {
+          "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+          "track_id": 81,
+          "source": "rollski_oederan_kontrollpunkt",
+          "kind": "checkable",
+          "truth": [
+            "79"
+          ],
+          "decision": "9",
+          "outcome": "wrong"
+        }
+      ],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active2",
+          "track_id": 23,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 32,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "1",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 54,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "176",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 79,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "0",
+          "outcome": "number"
+        },
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 128,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "163",
+          "outcome": "number"
+        }
+      ]
+    },
+    "F3/S2": {
+      "summary": {
+        "all": {
+          "checkable": {
+            "open": 37,
+            "correct": 5
+          },
+          "unreadable_target": {
+            "open": 50
+          },
+          "no_target_bib": {
+            "open": 140,
+            "number": 1
+          }
+        },
+        "erdmannsdorf": {
+          "checkable": {
+            "open": 16,
+            "correct": 1
+          },
+          "unreadable_target": {
+            "open": 24
+          },
+          "no_target_bib": {
+            "open": 88,
+            "number": 1
+          }
+        },
+        "rollski_oederan_kontrollpunkt": {
+          "checkable": {
+            "open": 21,
+            "correct": 4
+          },
+          "unreadable_target": {
+            "open": 26
+          },
+          "no_target_bib": {
+            "open": 52
+          }
+        }
+      },
+      "wrong": [],
+      "no_target_numbers": [
+        {
+          "scene": "holdout-erdmannsdorf-active3",
+          "track_id": 54,
+          "source": "erdmannsdorf",
+          "kind": "no_target_bib",
+          "truth": [],
+          "decision": "176",
+          "outcome": "number"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "note": "AV1-End-to-End-Smoke-Test: winziger Ausschnitt, nur um die Kette Detektion+Tracking -> M3a-Crop-Harvest -> BIB-Inferenz technisch zu pruefen. Kein Teil des eigentlichen Holdout-Tests.",
+  "checkpoint": "review/bib_runs/feasibility_v1/best",
+  "score_threshold": 0.10,
+  "videos": [
+    {
+      "id": "erdmannsdorf",
+      "path": "holdout-videos/D6R9bwe3xZ0-41. Zschopautallauf Erdmannsdorf 2026 ｜ Zieleinläufe & Ergebnisse.mp4",
+      "segments": [
+        {"name": "smoke1", "kind": "active", "start": 0, "duration": 20, "label": "0:00-0:20 (smoke)"}
+      ]
+    }
+  ]
+}

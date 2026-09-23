@@ -204,8 +204,53 @@ Folgen:
   Das betrifft den Localizer-Recall pro Track unmittelbar.
 * **Für den Live-Betrieb** heißt das: viele Versuche je Track in dichter
   zeitlicher Folge und Aggregation über den Track, statt weniger
-  ausgewählter Bilder. Wie dicht, ist eine Messfrage (Detektion läuft mit
-  10 Bildern je Sekunde).
+  ausgewählter Bilder. Wie dicht, ist eine Messfrage (die Detektion tastet
+  mit konfigurierten 10 Hz ab; der tatsächliche Durchsatz auf der
+  Entwicklungs-VM liegt weit darunter, siehe `docs/BASELINE_MEASUREMENTS.md`).
+
+### Beobachtungsgelegenheiten der relevanten Tracks
+
+Erzeugt mit `review/holdout_opportunities.py` aus den unveränderten
+Rohbeobachtungen, nur für die in der Sichtung als relevant beurteilten
+Tracks (Athlet mit mindestens sichtbarer BIB). „M3-tauglich“ heißt: Das Bild
+besteht die unveränderte M3-Bildregel (≥ 18 % und ≥ 120 px, kein Seitenrand,
+Seitenverhältnis, Detection ≥ 0.35), ohne Rollen- und Lifecycle-Filter.
+
+| Median (Q1–Q3) | Erdmannsdorf, Crosslauf (19 Tracks) | Rollski, Skating (20 Tracks) |
+|---|---|---|
+| Trackdauer | 15,0 s (9,5–23,7) | 9,4 s (4,9–16,5) |
+| Beobachtungen (10 Hz) | 150 (84–236) | 92 (46–162) |
+| davon M3-tauglich | 65 (52–81) | 11 (7–16) |
+| taugliches Zeitfenster | 6,8 s (5,4–9,2) | 1,3 s (0,7–3,0) |
+| Quellbilder im Fenster (30 fps) | 204 (162–276) | 39 (22–90) |
+| von M3 gewählte Crops | 4 | 4, bzw. 0 bei den 8 an der Rolle blockierten |
+
+* **M3 nutzt einen kleinen Teil.** In Erdmannsdorf 4 von typischerweise 65
+  tauglichen Beobachtungen, bei Rollski 4 von 11 – ohne Rücksicht darauf, ob
+  die BIB im gewählten Moment frei ist.
+* **Crosslauf und Rollski unterscheiden sich stark.** Die Rollski-Athleten
+  sind zwar im Mittel 9 s im Bild, aber nur kurz groß genug. Das taugliche
+  Fenster ist vor allem durch die 18-%-Grenze begrenzt.
+* **Eine feste Mindesttrackdauer von 3 s wird durch die Daten nicht
+  gestützt.** Bei Rollski wäre das taugliche Fenster in 15 von 20 relevanten
+  Tracks kürzer, in 7 sogar unter 1 s; 3 relevante Tracks sind insgesamt
+  kürzer als 3 s. In Erdmannsdorf wären es 3 von 19 Fenstern.
+
+Grenzen dieser Aussagen: „Zeitfenster“ reicht von der ersten bis zur letzten
+tauglichen Beobachtung und kann Lücken enthalten. Beobachtungen gibt es nur im
+10-Hz-Takt der Detektion; die Zahl der Quellbilder ist eine Obergrenze, keine
+Zahl verfügbarer Boxen. Es sind 39 Tracks aus zwei Quellen, Tracks sind keine
+Personen, und ob die BIB in einer tauglichen Beobachtung tatsächlich frei ist,
+ist nicht gemessen. Genau das untersucht die temporale BIB-Studie
+([#5](https://github.com/richtertoralf/race-vision/issues/5)). Laufzeiten
+der Stufen: `docs/BASELINE_MEASUREMENTS.md`.
+
+**Arbeitshypothese, nicht beschlossen:** Ein Track sollte vermutlich nicht
+wegen einer Mindestdauer verworfen werden. Entscheidend könnte die Zahl
+brauchbarer Beobachtungsgelegenheiten sein. Ein 1,2-s-Track mit drei guten
+BIB-Sichtfenstern kann wertvoller sein als ein 10-s-Track, in dem die
+Startnummer nie frei ist. Ziel von Race Vision sind zuverlässige,
+zeitgestempelte BIB-Beobachtungen, nicht möglichst lange Personen-Tracks.
 
 Abweichung vom Protokoll, offen dokumentiert: Das eingefrorene Instrument
 verlangte die BIB-Frage auch bei Nicht-Athleten und behandelte Tracks mit
@@ -259,11 +304,11 @@ Lauf, Seed und Code erzeugt dieselben 124 Tracks, dieselben Bildzeitpunkte und
    den vorhandenen Rohdaten mit `--roles alle --include-provisional`). Das zeigt, ob der Localizer
    selbst Athleten von Nicht-Athleten trennt – die eigentliche Frage hinter dem
    Rollen-Gate.
-4. **Zeitliche Dichte messen, ohne neue Annotation:** den bestehenden
-   Localizer auf *allen* Detektionsbildern der als relevant beurteilten Tracks
-   laufen lassen (statt auf vier M3-Crops). Gemessen wird je Track, auf wie
-   vielen Bildern und in welchen Abständen eine BIB-Box in der Torsozone
-   erscheint, und ob „irgendein Bild“ deutlich mehr Tracks findet als die
-   M3-Auswahl.
+4. **Temporale BIB-Studie**
+   ([#5](https://github.com/richtertoralf/race-vision/issues/5)): wie viele und
+   welche Beobachtungsgelegenheiten ein Track braucht, gemessen mit den
+   vorhandenen Review-Urteilen und 10-Hz-Beobachtungen, ohne neue Detektion.
+   Der Aufbau ist eine Hypothese und wird nach Abschluss dieses Reviews
+   nachgeschärft.
 5. Erst danach Architektur (Rolle als Evidenz/Priorität statt Gate),
    Größenkriterium und ein kontrolliertes Trainingsexperiment.

@@ -286,6 +286,12 @@ python3 review/holdout_review.py report
 python3 review/holdout_review.py verify
 ```
 
+Zwei reine Messwerkzeuge gehören dazu: `review/holdout_opportunities.py`
+zählt die Beobachtungsgelegenheiten der als relevant beurteilten Tracks
+(Ergebnis in `docs/HOLDOUT_V1.md`), `review/benchmark_stages.py` misst die
+Kosten der Pipeline-Stufen auf der aktuellen Maschine (Ergebnis in
+`docs/BASELINE_MEASUREMENTS.md`). Beide brauchen `.venv`.
+
 * Jeder Track fällt in genau eine Schicht; die M3-Bildregel wird dafür rollen-
   und lifecycle-unabhängig neu angewandt. Je Quelle und Schicht wird eine
   reproduzierbare Zufallsstichprobe gezogen (`--seed`, `--size`).

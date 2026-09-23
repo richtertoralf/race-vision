@@ -181,6 +181,13 @@ für den Vergleich künftiger Modelle nicht zugunsten oder zulasten von
 - **Ablage:** `worklist.json` (Stichprobe, Populationsgrößen, Herkunft mit
   Prüfsummen, Code-Stand, Seed), Crops als Archiv
   `artifacts/holdout-v1-bibs-crops.tar.zst`, Urteile in `ground_truth.json`.
+- **Ablauf der Annotation:** Im ersten Durchgang (2026-09-23) zeigte der
+  Knopf „kein BIB sichtbar“ keine sichtbare Rückmeldung. Bilder ohne BIB
+  blieben deshalb leer; bei der Annotation wurde danach bestätigt:
+  leer = kein BIB sichtbar. Diese 258 Bilder wurden als `no_bib_visible`
+  nachgetragen; jeder Eintrag trägt einen Vermerk in `note`. Zuordnung und
+  Lesbarkeit der Boxen fehlten im ersten Durchgang und werden in einem
+  zweiten Durchgang ergänzt.
 
 ## Archiv und Reproduzierbarkeit
 

@@ -140,12 +140,12 @@
       "complete": true,
       "created_at": "2026-09-23T14:04:21+02:00",
       "frame": null,
-      "note": "BIB 35",
+      "note": "",
       "scene": "holdout-erdmannsdorf-active1",
       "state": "boxes",
       "timestamp": 101.9,
       "track_id": 73,
-      "updated_at": "2026-09-23T14:42:09+02:00"
+      "updated_at": "2026-09-23T15:10:18+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0120/t000122.200.jpg": {
       "boxes": [],
@@ -3430,14 +3430,14 @@
           "y2": 79.5
         },
         {
-          "target_track": true,
+          "target_track": false,
           "x1": 0.5,
           "x2": 29.0,
           "y1": 44.2,
           "y2": 61.8
         }
       ],
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T14:06:40+02:00",
       "frame": null,
       "note": "",
@@ -3445,7 +3445,7 @@
       "state": "boxes",
       "timestamp": 1397.7,
       "track_id": 4,
-      "updated_at": "2026-09-23T14:48:09+02:00"
+      "updated_at": "2026-09-23T15:12:44+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0005/t001388.200.jpg": {
       "boxes": [],
@@ -4415,22 +4415,22 @@
           "y2": 110.4
         },
         {
-          "target_track": null,
+          "target_track": false,
           "x1": 22.7,
           "x2": 35.4,
           "y1": 72.9,
           "y2": 93.8
         }
       ],
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T14:07:35+02:00",
       "frame": null,
-      "note": "insgesamt drei Personen im Bild. Zielperson hat BIB 85, zweite Person hat 87 , bei der dritten Person ist nur die 8 sichtbar. Das ist mit zu erfassen. da es oft verdeckungen gibt. Über den Track insgesamt , kanndann die Nummer trotzdem zusammengesetzt werden.",
+      "note": "",
       "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
       "state": "boxes",
       "timestamp": 7325.03,
       "track_id": 4,
-      "updated_at": "2026-09-23T14:51:28+02:00"
+      "updated_at": "2026-09-23T15:13:21+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0004/t007327.230.jpg": {
       "boxes": [
@@ -4499,14 +4499,14 @@
           "y2": 86.0
         },
         {
-          "target_track": null,
+          "target_track": false,
           "x1": 0.0,
           "x2": 11.5,
           "y1": 45.6,
           "y2": 67.7
         }
       ],
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T14:08:22+02:00",
       "frame": null,
       "note": "",
@@ -4514,7 +4514,7 @@
       "state": "boxes",
       "timestamp": 7336.63,
       "track_id": 30,
-      "updated_at": "2026-09-23T14:52:14+02:00"
+      "updated_at": "2026-09-23T15:13:37+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036/t007412.930.jpg": {
       "boxes": [],
@@ -5151,14 +5151,14 @@
           "y2": 61.1
         },
         {
-          "target_track": null,
+          "target_track": false,
           "x1": 19.6,
           "x2": 34.2,
           "y1": 57.4,
           "y2": 70.8
         }
       ],
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T14:15:59+02:00",
       "frame": null,
       "note": "",
@@ -5166,7 +5166,7 @@
       "state": "boxes",
       "timestamp": 8173.13,
       "track_id": 20,
-      "updated_at": "2026-09-23T14:59:45+02:00"
+      "updated_at": "2026-09-23T15:13:55+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0039/t008191.930.jpg": {
       "boxes": [

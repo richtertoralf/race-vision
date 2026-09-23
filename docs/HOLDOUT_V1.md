@@ -13,7 +13,7 @@ Crops, keine realen Personen, und sind keine Precision-/Recall-Werte.
 
 | | |
 |---|---|
-| Quellen | Erdmannsdorf (Crosslauf-Zieleinlauf, YouTube, 1280×720), Rollski Oederan Kontrollpunkt (YouTube 2022, 1920×1080, AV1) |
+| Quellen | Erdmannsdorf (Crosslauf-Zieleinlauf, YouTube, 1280×720, AV1), Rollski Oederan Kontrollpunkt (YouTube 2022, 1920×1080, H.264); Identität und Prüfsummen in `artifacts/holdout-v1-sources.json` |
 | Segmente | 13, vor der Inferenz rein visuell gewählt (`review/holdout_intervals_v1.json`) |
 | Personen/Tracking | `python -m racevision`, Standardparameter, also **`--roles motion`** (Rollen nur aus Bewegung) |
 | Kandidaten | `racevision.m3a` Standard: `confirmed` + Rolle `athlete` + Einzelbild ≥ 18 % und ≥ 120 px, kein Seitenrand, plausibles Seitenverhältnis, Detection ≥ 0.35 |

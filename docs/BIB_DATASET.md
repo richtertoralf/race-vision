@@ -1,0 +1,133 @@
+# BIB-Box-Annotation und Datensatz
+
+Primärer Ort für die menschliche BIB-Box-Annotation und den daraus erzeugten
+Trainings- und Evaluationsdatensatz: Arbeitsliste, Annotationsregeln,
+Validierung, Deduplizierung, Split, COCO-Export und Archiv. Training und
+Evaluation des Localizers stehen in [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md).
+
+**Stand:** implementiert und abgeschlossen für `bib-dataset-v1`. Die Pipeline
+selbst liest diesen Datensatz nicht; er ist Entwicklungs- und
+Evaluationsmaterial.
+
+## Ablauf
+
+```text
+M3a-Crops vorhandener Läufe
+  → review/annotation_worklist.py      Arbeitsliste (review/annotation_worklist.json)
+  → /annotate im Review-Server         menschliche Boxen (review/bib_box_ground_truth.json)
+  → review/bib_dataset.py              Validierung, Deduplizierung, Split, COCO
+  → review/bib_coco/{train,val,test}.json und review/annotation_split_v1.json
+  → artifacts/bib-dataset-v1.tar.zst   Bilder als Archiv mit Prüfsummen-Manifest
+```
+
+Arbeitsliste und Annotationsdatei sind das unveränderte Protokoll der
+manuellen Arbeit. `bib_dataset.py` liest beide nur und erzeugt ausschließlich
+abgeleitete Dateien.
+
+## Arbeitsliste
+
+`review/annotation_worklist.py` wählt aus bereits vorhandenen M3a-Läufen
+(`--m3a`, Seed `20260921`, Zielgröße 250, höchstens 2 Bilder je Track) und
+erkennt oder dekodiert nichts neu. Zwei Pools:
+
+- `m3a_candidate`: reguläre M3-Kandidaten `bib_eligible`er Tracks,
+- `localization_smoke`: zusätzliche Bilder desselben Tracks aus dem
+  Localization-Smoke-Test ([BIB_LOCALIZATION.md](BIB_LOCALIZATION.md)),
+  nur für mehr zeitliche Vielfalt innerhalb weniger Tracks.
+
+Die vorhandenen M3a-Läufe stammen aus der Zeit vor `SourceContext`; deshalb
+bleiben `source_id`/`run_id` in der Arbeitsliste `null`, statt sie zu
+erfinden. `crop_bbox` wird über `racevision.bib.crop_box` aus der
+Rohbeobachtung neu berechnet. Jeder Eintrag trägt das reale Quellvideo, weil
+mehrere Szenen aus demselben Video stammen.
+
+## Annotation (`/annotate`)
+
+Die Seite `/annotate` des Review-Servers zeigt die Arbeitsliste Bild für Bild
+(Bedienung: [review/README.md](../review/README.md)). Direktlink:
+`/annotate?key=<szene>/<crop>`.
+
+Klasse `bib`: die sichtbare, nummerntragende Startnummernfläche – keine
+einzelnen Ziffern, kein Sponsorentext, nicht pauschal das ganze Trikot. Boxen
+sind achsenparallel, in unskalierten Crop-Pixelkoordinaten, dieselbe
+Konvention wie `crop_bbox`.
+
+| Zustand | Bedeutung |
+|---|---|
+| `boxes` | mindestens eine Box gesetzt |
+| `no_bib_visible` | keine BIB sichtbar; keine Boxen erlaubt |
+| `unclear` | nicht sicher zu entscheiden; keine Boxen erlaubt |
+| kein Eintrag | noch nicht annotiert – nicht dasselbe wie `no_bib_visible` |
+
+Annotiert wird **jede** sichtbare BIB im Crop, auch die einer Nachbarperson.
+Das optionale Feld `target_track` an einer Box ist nicht systematisch gesetzt
+(2 von 238 Boxen); der Datensatz enthält also keine verlässliche Zuordnung
+BIB → Person. Automatische Detektorregionen werden auf der Seite bewusst nicht
+angezeigt, damit sie die Annotation nicht beeinflussen.
+
+## Validierung
+
+`bib_dataset.py` meldet alle gefundenen Fehler und bricht ab, sobald einer
+davon vorliegt:
+
+- Bild der Arbeitsliste nicht annotiert, oder Annotation ohne
+  Arbeitslisteneintrag,
+- unbekannter Zustand; `boxes` ohne Box oder Box bei anderem Zustand,
+- Bilddatei fehlt; Box ohne Fläche oder außerhalb der **tatsächlichen**
+  Bildmaße (aus der Datei gelesen, nicht aus Metadaten).
+
+## Deduplizierung und Track-Gruppen
+
+Benannte Szenen und der zugehörige Volllauf („full“) desselben Videos erzeugen
+unabhängige Track-Kennungen für denselben realen Moment. Deshalb:
+
+- **SHA-256 je Bild**: bytegleiche Crops werden zu einer Gruppe.
+- **Kanonische Auflösung**: Die benannte Szene bleibt, die „full“-Seite fällt
+  weg und wird als `merged_duplicates` vermerkt (dieselbe Regel wie in der
+  Arbeitsliste).
+- **Track-Gruppen**: Steuert die weggefallene Seite weitere, nicht duplizierte
+  Bilder bei, bleiben diese im Datensatz, ihr Track wird für den Split aber mit
+  dem Track der behaltenen Seite verschmolzen.
+
+## Split
+
+Ganze Track-Gruppen werden reproduzierbar (Seed `20260921`) auf train/val/test
+verteilt; jeder Split enthält positive und `no_bib_visible`-Bilder. Geprüft
+wird, dass kein Hash-Duplikat und kein Track über mehrere Splits verteilt ist.
+
+**Grenze:** Gruppiert wird nach Track, nicht nach Quellvideo oder
+Veranstaltung. Alle drei Quellen kommen in train, val und test vor. Der
+Testsatz misst Generalisierung innerhalb dieser Quellen, nicht auf neuen
+Quellen; dafür gibt es Holdout-Tests ([HOLDOUT_V1.md](HOLDOUT_V1.md)).
+Zeitlich benachbarte, aber nicht bytegleiche Bilder derselben Person aus
+verschiedenen Szenen desselben Videos werden nur erkannt, soweit sie über
+bytegleiche Duplikate verbunden sind.
+
+## COCO-Export
+
+`review/bib_coco/{train,val,test}.json`, eine Kategorie `bib` (`id` 1; das
+Training bildet sie auf Label 0 ab). `bbox` im COCO-Format `[x, y, w, h]` in
+Crop-Pixeln, `file_name` = `<szene>/<crop>` relativ zum M3a-Verzeichnis.
+Provenienz je Bild: `scene`, `track_id`, `timestamp`, `frame`, `video`,
+`sport`, `crop_pool`, gegebenenfalls `merged_duplicates`.
+
+## Aktuelle Zahlen (`bib-dataset-v1`)
+
+| | Bilder | davon ohne BIB | Boxen |
+|---|---:|---:|---:|
+| train | 168 | 21 | 161 |
+| val | 36 | 5 | 35 |
+| test | 36 | 4 | 36 |
+| gesamt | 240 | 30 | 232 |
+
+Annotiert wurden 243 Bilder (213 `boxes`, 30 `no_bib_visible`, 0 `unclear`);
+drei bytegleiche Paare wurden kanonisch aufgelöst. Quellen: Crosslauf
+Bräunsdorf, Rollski Oederan (Live-Aufnahmen), Herbstcross Sayda (YouTube),
+alle 1280×720.
+
+## Archiv und Reproduzierbarkeit
+
+`artifacts/bib-dataset-v1.tar.zst` (Git LFS) enthält genau die 240 Bilder;
+`artifacts/bib-dataset-v1.manifest.json` nennt SHA-256 und Split je Bild.
+Damit bleibt der Datensatz auch ohne die ursprünglichen M3a-Arbeitsbäume
+prüfbar. Die Quellvideos des Datensatzes liegen in Git LFS.

@@ -1,0 +1,47 @@
+# Race Vision – Dokumentationsübersicht
+
+Jedes Thema hat genau einen primären Ort. Dort steht die vollständige
+Information; andere Dokumente ordnen kurz ein und verlinken hierher bzw.
+dorthin. Maßgeblich für implementiertes Verhalten sind Code, Tests und
+Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
+
+## Einstieg
+
+| Thema | Primärer Ort |
+|---|---|
+| Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
+| Arbeitsregeln für Coding-Agenten | [AGENTS.md](../AGENTS.md) (`CLAUDE.md` verweist nur darauf) |
+
+## Verarbeitung und Verträge
+
+| Thema | Primärer Ort |
+|---|---|
+| Datenfluss, Stufen und Zuständigkeiten, Medienzeit, Quelle/Lauf, Felder und Zahlenwerte, geplanter Beobachtungsvertrag, Architekturprüfung und Lücken | [PIPELINE.md](PIPELINE.md) |
+| Track Lifecycle: Zustände, Bestätigungsregel, zeitliche Semantik, Track-Zusammenfassung und Beobachtungsdateien | [TRACK_LIFECYCLE.md](TRACK_LIFECYCLE.md) |
+| M3 BIB-Kandidaten: Auswahl, Bewertung, Crop-Herkunft, Größenleiter, M3-Ausgabe, M3-Evaluation mit Labels | [BIB_CANDIDATES.md](BIB_CANDIDATES.md) |
+| BIB Localization: Smoke-Test, Training und Evaluation von `feasibility_v1`, Stand der Einbindung | [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md) |
+
+## Ground Truth, Datensätze und Evaluation
+
+| Thema | Primärer Ort |
+|---|---|
+| Menschliche Track-Urteile (Track Review): Labels, Datenformat, Auswertung | [GROUND_TRUTH_REVIEW.md](GROUND_TRUTH_REVIEW.md) |
+| BIB-Box-Annotation (`/annotate`), Validierung, Deduplizierung, Split, COCO-Export, Datensatzzahlen, Archiv | [BIB_DATASET.md](BIB_DATASET.md) |
+| Holdout-Test `holdout_v1`, Holdout-Review, Befunde, Beobachtungsgelegenheiten je Track, eingefrorener Stand | [HOLDOUT_V1.md](HOLDOUT_V1.md) |
+| Messwerte: Stufenkosten, Durchsatz gegenüber konfigurierter Rate, historische Baseline | [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) |
+
+## Werkzeuge und Entwicklung
+
+| Thema | Primärer Ort |
+|---|---|
+| Review-Anwendung: Start, Optionen, Seiten, Tastatur, Ablage der Urteile | [review/README.md](../review/README.md) |
+| Entwicklungsumgebung, Datenablage, Git LFS, Tests | [DEVELOPMENT.md](DEVELOPMENT.md) |
+| Drittmodelle, Abhängigkeiten und Lizenzen | [THIRD_PARTY.md](../THIRD_PARTY.md) |
+
+## Offene Themen außerhalb der Dokumentation
+
+Geplante Arbeiten und Studien werden als GitHub-Issues geführt, etwa bewegte
+Kameras ([#1](https://github.com/richtertoralf/race-vision/issues/1)),
+Holdout v2 ([#4](https://github.com/richtertoralf/race-vision/issues/4)) und
+die temporale BIB-Studie ([#5](https://github.com/richtertoralf/race-vision/issues/5)).
+Ein Issue beschreibt eine Aufgabe, keinen implementierten Stand.

@@ -1309,6 +1309,7 @@
     "holdout-erdmannsdorf-active2/track-0226/t001168.500.jpg": {
       "boxes": [
         {
+          "number": "414",
           "readable": true,
           "target_track": true,
           "x1": 37.0,
@@ -1317,7 +1318,7 @@
           "y2": 152.9
         }
       ],
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T22:06:32+02:00",
       "frame": null,
       "note": "",
@@ -1325,7 +1326,7 @@
       "state": "boxes",
       "timestamp": 1168.5,
       "track_id": 226,
-      "updated_at": "2026-09-23T22:06:39+02:00"
+      "updated_at": "2026-09-23T22:33:02+02:00"
     },
     "holdout-erdmannsdorf-active2/track-0231/t001152.700.jpg": {
       "boxes": [],

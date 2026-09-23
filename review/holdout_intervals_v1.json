@@ -1,0 +1,32 @@
+{
+  "note": "Zeitintervalle fuer den ersten BIB-Localization-Holdout-Test (feasibility_v1). Ausschliesslich anhand des sichtbaren Videoinhalts ausgewaehlt, vor jeder Inferenz -- nicht nach BIB-Lesbarkeit oder Modellresultaten. 'kind: active' = Athleten im Bild sichtbar; 'kind: negative' = echte Kamerabilder ohne sichtbare Athleten (keine Broadcast-Grafiken, keine Titel-/Ergebnisbilder).",
+  "checkpoint": "review/bib_runs/feasibility_v1/best",
+  "score_threshold": 0.10,
+  "videos": [
+    {
+      "id": "erdmannsdorf",
+      "path": "holdout-videos/D6R9bwe3xZ0-41. Zschopautallauf Erdmannsdorf 2026 ｜ Zieleinläufe & Ergebnisse.mp4",
+      "segments": [
+        {"name": "active1", "kind": "active", "start": 0, "duration": 360, "label": "0:00-6:00"},
+        {"name": "active2", "kind": "active", "start": 960, "duration": 300, "label": "16:00-21:00"},
+        {"name": "active3", "kind": "active", "start": 2160, "duration": 240, "label": "36:00-40:00"},
+        {"name": "active4", "kind": "active", "start": 2700, "duration": 180, "label": "45:00-48:00"},
+        {"name": "active5", "kind": "active", "start": 3060, "duration": 90, "label": "51:00-52:30"},
+        {"name": "negative1", "kind": "negative", "start": 3150, "duration": 80, "label": "52:30-53:50"},
+        {"name": "negative2", "kind": "negative", "start": 3400, "duration": 70, "label": "56:40-57:50"},
+        {"name": "negative3", "kind": "negative", "start": 3560, "duration": 80, "label": "59:20-60:40"}
+      ]
+    },
+    {
+      "id": "rollski_oederan_kontrollpunkt",
+      "path": "holdout-videos/RMz9so-d4mM-Deutschlandpokal Skilanglauf - Zentrale Leistungskontrolle Rollski FT (U16 & U18).mp4",
+      "segments": [
+        {"name": "frauenstart", "kind": "active", "start": 464, "duration": 360, "label": "0:07:44-0:13:44"},
+        {"name": "frauenziel", "kind": "active", "start": 1380, "duration": 420, "label": "0:23:00-0:30:00"},
+        {"name": "maenner_a", "kind": "active", "start": 7320, "duration": 240, "label": "2:02:00-2:06:00"},
+        {"name": "maenner_b", "kind": "active", "start": 8160, "duration": 180, "label": "2:16:00-2:19:00"},
+        {"name": "negative1", "kind": "negative", "start": 3540, "duration": 300, "label": "0:59:00-1:04:00"}
+      ]
+    }
+  ]
+}

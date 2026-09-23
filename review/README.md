@@ -268,6 +268,50 @@ Zeile mit solchen Feldern beim Einlesen übergangen statt umgedeutet.
 
 ---
 
+## Holdout-Review
+
+Eigene Seite unter `/holdout-review`, unabhängig von der Videosichtung. Sie
+dient der Verlustrechnung eines Holdout-Laufs: Wie viele geometrisch geeignete
+Tracks, die an der Rolle oder am Lifecycle scheitern, sind Athleten mit
+sichtbarer Startnummer – und ab welcher Größe ist die Startnummer derselben
+Person noch zu sehen? Befunde, Methode und Urteilsregeln:
+[`docs/HOLDOUT_V1.md`](../docs/HOLDOUT_V1.md).
+
+```bash
+# einmalig: geschichtete Stichprobe ziehen (liest holdout_v1 nur)
+.venv/bin/python review/holdout_review_sample.py
+# nach der Sichtung: Auswertung schreiben
+python3 review/holdout_review.py report
+# jederzeit: Bilder, Laufdaten (und mit --videos Quellvideos) gegen das Manifest prüfen
+python3 review/holdout_review.py verify
+```
+
+Zwei reine Messwerkzeuge gehören dazu: `review/holdout_opportunities.py`
+zählt die Beobachtungsgelegenheiten der als relevant beurteilten Tracks
+(Ergebnis in `docs/HOLDOUT_V1.md`), `review/benchmark_stages.py` misst die
+Kosten der Pipeline-Stufen auf der aktuellen Maschine (Ergebnis in
+`docs/BASELINE_MEASUREMENTS.md`). Beide brauchen `.venv`.
+
+* Jeder Track fällt in genau eine Schicht; die M3-Bildregel wird dafür rollen-
+  und lifecycle-unabhängig neu angewandt. Je Quelle und Schicht wird eine
+  reproduzierbare Zufallsstichprobe gezogen (`--seed`, `--size`).
+* Beurteilt wird je Track: Person und Startnummer anhand von bis zu fünf
+  unskalierten Originalausschnitten, bei sichtbarer BIB zusätzlich eine
+  Größenleiter derselben Person. Schicht, automatische Rolle, Segment und
+  Track-ID werden **nicht** angezeigt. Für unklare Fälle gibt es einen Link
+  zur Videostelle.
+* Ablage in `review/holdout_reviews/<review>/`: `manifest.json` (Stichprobe,
+  Schichtgrößen, Prüfsummen von Lauf und Videos, Code-Stand),
+  `judgements.json` (Urteile), `report.json`/`report.md` (Auswertung),
+  `frames/` (aus Manifest und Video reproduzierbar). Der Lauf selbst wird nie
+  verändert. Liegen Urteile vor, verweigert das Stichprobenskript ein erneutes
+  Ziehen.
+* Tastatur: nur ←/→ (Track zurück/vor), alles andere per Klick.
+
+Beobachtete Segmenteigenschaften, die der ursprünglichen Config
+widersprechen, stehen getrennt in
+`review/holdout_reviews/holdout_v1_segment_notes.json`.
+
 ## Tastaturkürzel
 
 Bewusst nur vier:
@@ -336,6 +380,7 @@ bisher ist es nicht nötig.
 python3 review/test_server.py
 python3 review/test_ground_truth.py
 python3 review/test_bib_candidates.py
+python3 review/test_holdout_review.py
 ```
 
 Die 20 Tests in `test_server.py` decken die Videosuche, die Bewertungen samt Persistenz über einen
@@ -359,3 +404,10 @@ fehlende M3a-Ausgabe der Normalfall ist und kein Fehler. Dieselbe Serverprüfung
 läuft zweimal — einmal mit und einmal ohne M3a-Ausgabe —, und beide Male wird
 nachgeprüft, dass die vorhandenen Antworten von `/api/tracks` und
 `/api/tracks/frame` unverändert bleiben und sich weiterhin bewerten lässt.
+
+Die 18 Tests in `test_holdout_review.py` decken die Schichtzuordnung, die
+reproduzierbare Stichprobe, Bild- und Leiterauswahl, die Validierung und Ablage
+der Urteile (einschließlich abhängiger Fragen), die Auswertung (nur
+vollständige Urteile, Wilson-Intervalle, Vollerhebung), die Prüfung gegen das
+Manifest sowie die Serverrouten ab — mit Verblindung und Schutz gegen
+Pfadausbrüche.

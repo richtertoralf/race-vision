@@ -1,0 +1,1208 @@
+{
+  "items": {
+    "holdout-erdmannsdorf-active1/track-0048": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:23+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:23+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0063": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:01+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:01+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0088": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:02+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:02+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0177": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:16+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:16+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0187": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:05+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:06+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0234": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:39:29+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:30+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0244": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:30+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:30+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0256": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:33+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:33+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0273": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:50:24+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:50:24+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0274": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:36:42+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:36:42+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0312": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:46:02+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:10+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0318": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:46:19+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:23+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0329": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:46:50+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:50+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0341": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:39:18+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:18+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0351": {
+      "answers": {
+        "bib": "readable",
+        "ladder": {
+          "t000207.400": "readable",
+          "t000210.000": "readable",
+          "t000211.800": "readable"
+        },
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:36:32+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:57:10+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0388": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:04+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:12+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0389": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:45+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:45+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0399": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:58+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:58+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0426": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:05+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0436": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:30+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:30+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0458": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:16+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:17+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0492": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:56+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:56+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0496": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:24+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:24+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0545": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:50:16+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:50:16+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0547": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:28+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:28+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0582": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:27+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:27+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0606": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:36:53+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:37:05+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0627": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:39:48+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:49+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0635": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:35+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:36+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0681": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:33:23+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:55:17+02:00"
+    },
+    "holdout-erdmannsdorf-active1/track-0694": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:30+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:34+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0002": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:48:59+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:00+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0067": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:41+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:41+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0144": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:19+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:20+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0159": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:52+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:52+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0182": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:10+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:10+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0187": {
+      "answers": {
+        "bib": "not_visible",
+        "person": "box_error"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:35:28+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:56:21+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0228": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:25+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0261": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:17+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:17+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0268": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:02+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:02+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0269": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:46:58+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:58+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0314": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:10+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:10+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0319": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:46:13+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:13+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0320": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:31+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:31+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0321": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:49+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:49+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0328": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:49:48+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:51+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0342": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:44+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:44+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0001": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:47:25+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:26+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0030": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:54+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:54+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0085": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:56+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:57+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0090": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:08+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:09+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0094": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:35+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:36+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0103": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:38:38+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:38+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0105": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:42+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:43+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0111": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:44+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:44+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0132": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:59+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:59+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0029": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:20+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:20+02:00"
+    },
+    "holdout-erdmannsdorf-active4/track-0081": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:42:15+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:21+02:00"
+    },
+    "holdout-erdmannsdorf-negative1/track-0009": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:50:19+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:50:19+02:00"
+    },
+    "holdout-erdmannsdorf-negative1/track-0010": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:50+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:50+02:00"
+    },
+    "holdout-erdmannsdorf-negative1/track-0012": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:05+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:06+02:00"
+    },
+    "holdout-erdmannsdorf-negative3/track-0008": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:38:14+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:14+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0011": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:35+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:35+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0017": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:18+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:18+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0085": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "view",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:46:27+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:34+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0100": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:21+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0117": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:00+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:00+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0180": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:44:57+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0183": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:33+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:33+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0221": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:38:08+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:08+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0229": {
+      "answers": {
+        "bib": "not_visible",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:38:59+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0231": {
+      "answers": {
+        "bib": "not_visible",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:38:43+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:11+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0237": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:31+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:31+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0248": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:36+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0286": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:38:19+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0295": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:31+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:31+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0337": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:50+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:51+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0369": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "view",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:45:43+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:55+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428": {
+      "answers": {
+        "bib": "visible",
+        "ladder": {
+          "t000741.133": "visible",
+          "t000743.733": "readable",
+          "t000743.833": "visible"
+        },
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:37:13+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:57:30+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:40+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:40+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0019": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:44:22+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:23+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0037": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:44:38+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:44:44+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0131": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:26+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0152": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:50:12+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:50:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0172": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:53+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:53+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0202": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:15+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:15+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0346": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:15+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:16+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0383": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:37+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:38+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0434": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:15+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:16+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490": {
+      "answers": {
+        "bib": "visible",
+        "ladder": {
+          "t001714.800": "visible",
+          "t001716.600": "readable",
+          "t001719.700": "not_visible"
+        },
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:35:07+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:56:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0492": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:35:52+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:35:53+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0499": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:47:42+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:42+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564": {
+      "answers": {
+        "bib": "readable",
+        "ladder": {
+          "t001777.600": "visible",
+          "t001777.700": "visible",
+          "t001779.300": "visible"
+        },
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:36:05+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:56:44+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:36:22+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:36:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0598": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:10+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0036": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:29+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0097": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:21+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "view",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:46:38+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:46:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:47:49+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:52+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0347": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:45+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:49+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:39:22+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "none_worn",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:47:55+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:00+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:19+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:19+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:47+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:47+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0084": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:27+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:27+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0111": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:38:33+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:33+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:34+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:35+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0132": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:00+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:00+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180": {
+      "answers": {
+        "person": "box_error"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:05+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:45+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:54+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0049": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:39+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0116": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:04+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0151": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:49:24+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:49:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0195": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:56+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:56+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0213": {
+      "answers": {
+        "bib": "visible",
+        "person": "athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:48:20+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:48:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0228": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:40:30+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:40:30+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0233": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:41:26+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:41:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0253": {
+      "answers": {
+        "bib": "not_visible",
+        "not_visible_reason": "occluded",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:37:48+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:38:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0343": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:39:39+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:39:39+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0345": {
+      "answers": {
+        "bib": "readable",
+        "person": "athlete"
+      },
+      "complete": true,
+      "created_at": "2026-09-23T09:47:04+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:47:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0353": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:32+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:32+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0372": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:43:18+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:43:18+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0396": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:42:47+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:42:47+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-negative1/track-0398": {
+      "answers": {
+        "person": "not_athlete"
+      },
+      "complete": false,
+      "created_at": "2026-09-23T09:45:27+02:00",
+      "note": "",
+      "updated_at": "2026-09-23T09:45:27+02:00"
+    }
+  },
+  "review_id": "holdout_v1_review",
+  "version": 2
+}

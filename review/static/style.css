@@ -1015,3 +1015,101 @@ textarea:focus, input[type="text"]:focus {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ------------------------------------------------------- Holdout-Review */
+
+.loc-state.hr-on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(77, 159, 255, .12);
+}
+
+#hr-context {
+  margin-bottom: 8px;
+}
+
+#hr-frames, #hr-ladder-frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.hr-figure {
+  margin: 0;
+  cursor: pointer;
+}
+
+.hr-img-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  background: #000;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hr-figure.is-active .hr-img-wrap {
+  border-color: var(--accent);
+}
+
+.hr-figure .hr-img-wrap img {
+  display: block;
+  height: 220px;
+  width: auto;
+  user-select: none;
+}
+
+.hr-figure.hr-large {
+  cursor: default;
+  margin-top: 14px;
+}
+
+.hr-figure.hr-large .hr-img-wrap img {
+  height: auto;
+  max-width: none;
+}
+
+#hr-questions .field {
+  margin-bottom: 14px;
+}
+
+.hr-figure.hr-ladder-fig {
+  cursor: default;
+}
+
+.hr-figure.hr-ladder-fig .hr-img-wrap img {
+  height: 300px;
+}
+
+.hr-figure.hr-ladder-fig .loc-states {
+  margin-top: 6px;
+}
+
+.hr-figure figcaption {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.hr-person {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(62, 201, 138, .8);
+}
+
+.hr-h2 {
+  margin: 22px 0 8px;
+  font-size: 14px;
+}
+
+#hr-context a {
+  color: var(--accent);
+}
+
+.hr-ladder-open {
+  color: var(--warn);
+}

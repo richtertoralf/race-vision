@@ -30,6 +30,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 import annotation
 import bibresults
 import groundtruth
+import holdout_review
 import localization_review
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
@@ -366,6 +367,8 @@ class Handler(BaseHTTPRequestHandler):
     loc_store: localization_review.LocalizationStore
     worklist: annotation.Worklist
     box_store: annotation.BibBoxStore
+    holdout: holdout_review.ReviewSet
+    holdout_store: holdout_review.JudgementStore | None
 
     # -- Hilfsfunktionen ---------------------------------------------------
 
@@ -403,6 +406,12 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_static("index.html")
         elif path == "/annotate":
             self.serve_static("annotate.html")
+        elif path == "/holdout-review":
+            self.serve_static("holdout_review.html")
+        elif path == "/api/holdout-review":
+            self.api_holdout_review()
+        elif path.startswith("/media-holdout-review/"):
+            self.serve_holdout_review_file(unquote(path[len("/media-holdout-review/") :]))
         elif path.startswith("/static/"):
             self.serve_static(path[len("/static/") :])
         elif path == "/api/annotation/worklist":
@@ -446,6 +455,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/annotation/clear":
             self.api_annotation_clear(payload)
+            return
+        # Ebenso der Holdout-Review: gebunden an einen Track der Stichprobe.
+        if path == "/api/holdout-review/judge":
+            self.api_holdout_review_judge(payload)
+            return
+        if path == "/api/holdout-review/clear":
+            self.api_holdout_review_clear(payload)
             return
 
         rel = (payload.get("path") or "").strip()
@@ -822,6 +838,96 @@ class Handler(BaseHTTPRequestHandler):
         self.box_store.clear(key)
         self.send_json({"key": key, "entry": None})
 
+    # -- Holdout-Review ------------------------------------------------------
+
+    def _holdout_ready(self) -> bool:
+        if self.holdout_store is None or not self.holdout.available():
+            self.send_error_json(HTTPStatus.NOT_FOUND, "keine Holdout-Stichprobe vorhanden")
+            return False
+        return True
+
+    def api_holdout_review(self) -> None:
+        """Stichprobe plus vorhandene Urteile -- verblindet.
+
+        Schicht, automatische Rolle und Lifecycle-Zustand bleiben im Manifest
+        und werden erst in der Auswertung verwendet, nicht angezeigt.
+        """
+        if self.holdout_store is None or not self.holdout.available():
+            self.send_json({"available": False, "directory": str(self.holdout.directory)})
+            return
+        snapshot = self.holdout_store.snapshot()
+        items = []
+        for item in self.holdout.items:
+            judgement = snapshot.get(item["item_id"])
+            if judgement is not None:
+                # Vollstaendigkeit nach der aktuellen Regel, nicht nach dem
+                # beim Speichern abgelegten Flag.
+                judgement["complete"] = holdout_review.is_complete(
+                    judgement["answers"], holdout_review.ladder_ids(item))
+            items.append({**holdout_review.blinded(item), "judgement": judgement})
+        self.send_json({
+            "available": True,
+            "review_id": self.holdout.data.get("review_id"),
+            "questions": holdout_review.QUESTIONS,
+            "ladder_options": holdout_review.LADDER_OPTIONS,
+            "usable_bib": holdout_review.USABLE_BIB,
+            "items": items,
+            "progress": holdout_review.progress(self.holdout, self.holdout_store),
+        })
+
+    def api_holdout_review_judge(self, payload: dict) -> None:
+        if not self._holdout_ready():
+            return
+        item = self.holdout.item(str(payload.get("item_id") or ""))
+        if item is None:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Track nicht in der Stichprobe")
+            return
+        try:
+            entry = self.holdout_store.save(
+                item["item_id"], payload.get("answers") or {}, holdout_review.ladder_ids(item),
+                note=str(payload.get("note") or ""),
+            )
+        except (TypeError, ValueError) as exc:
+            self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
+            return
+        self.send_json({
+            "item_id": item["item_id"], "judgement": entry,
+            "progress": holdout_review.progress(self.holdout, self.holdout_store),
+        })
+
+    def api_holdout_review_clear(self, payload: dict) -> None:
+        if not self._holdout_ready():
+            return
+        item = self.holdout.item(str(payload.get("item_id") or ""))
+        if item is None:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Track nicht in der Stichprobe")
+            return
+        self.holdout_store.clear(item["item_id"])
+        self.send_json({
+            "item_id": item["item_id"], "judgement": None,
+            "progress": holdout_review.progress(self.holdout, self.holdout_store),
+        })
+
+    def serve_holdout_review_file(self, rel: str) -> None:
+        """Bildausschnitte der Stichprobe, eng auf deren Verzeichnis begrenzt."""
+        root = self.holdout.directory.resolve()
+        target = (root / rel).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError:
+            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
+            return
+        if target.suffix.lower() not in (".jpg", ".jpeg", ".png") or not target.is_file():
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
+            return
+        body = target.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "image/jpeg")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
     def api_report(self) -> None:
         """Auswertung ueber alle Sitzungen, je Video getrennt.
 
@@ -1081,6 +1187,7 @@ def build_server(
     port: int,
     ground_truth: Path | None = None,
     m3a: Path | None = None,
+    holdout: Path | None = None,
 ) -> ThreadingHTTPServer:
     library = Library(root, cache_path=reviews.parent / ".durations.json")
     store = Store(reviews)
@@ -1094,6 +1201,17 @@ def build_server(
     )
     worklist = annotation.Worklist(reviews.parent / "annotation_worklist.json")
     box_store = annotation.BibBoxStore(reviews.parent / "bib_box_ground_truth.json")
+    holdout_set = holdout_review.ReviewSet(
+        holdout or reviews.parent / "holdout_reviews" / "holdout_v1_review"
+    )
+    # Ohne Manifest keine Urteilsdatei anlegen -- die Seite meldet dann nur,
+    # dass es noch keine Stichprobe gibt.
+    holdout_store = (
+        holdout_review.JudgementStore(
+            holdout_set.directory / "judgements.json", holdout_set.data.get("review_id")
+        )
+        if holdout_set.available() else None
+    )
 
     handler = type(
         "BoundHandler",
@@ -1102,6 +1220,7 @@ def build_server(
             "library": library, "store": store, "ground_truth": truth, "bib": bib,
             "loc_smoke": loc_smoke, "loc_store": loc_store,
             "worklist": worklist, "box_store": box_store,
+            "holdout": holdout_set, "holdout_store": holdout_store,
         },
     )
     httpd = ThreadingHTTPServer((host, port), handler)
@@ -1144,6 +1263,13 @@ def main() -> None:
         "(Standard: debug/m3a-candidates). Liegt der M3a-Lauf in einem anderen "
         "Checkout, wird der Pfad hier angegeben; gesucht wird nirgendwo sonst.",
     )
+    parser.add_argument(
+        "--holdout-review",
+        type=Path,
+        default=HERE / "holdout_reviews" / "holdout_v1_review",
+        help="Verzeichnis einer Holdout-Stichprobe mit manifest.json "
+        "(Standard: review/holdout_reviews/holdout_v1_review)",
+    )
     parser.add_argument("--port", type=int, default=8770, help="Standard: 8770")
     args = parser.parse_args()
 
@@ -1156,6 +1282,7 @@ def main() -> None:
         root, args.reviews.resolve(), args.host, args.port,
         ground_truth=args.ground_truth.resolve(),
         m3a=m3a,
+        holdout=args.holdout_review.resolve(),
     )
 
     print("race-vision review")
@@ -1171,6 +1298,7 @@ def main() -> None:
     print(f"  Videos aus  : {root}")
     print(f"  Bewertungen : {args.reviews.resolve()}")
     print(f"  Ground Truth: {args.ground_truth.resolve()}")
+    print(f"  Holdout     : {args.holdout_review.resolve()} (/holdout-review)")
     if m3a and m3a.is_dir():
         print(f"  M3a-Eignung : {m3a}")
     else:

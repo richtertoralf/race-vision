@@ -1,0 +1,590 @@
+{
+  "review_id": "holdout_v1_review",
+  "run_dir": "review/holdout_runs/holdout_v1",
+  "unit": "Tracks (keine Personen; Fragmentierung nicht korrigiert)",
+  "status": {
+    "entries": 124,
+    "gate_evaluable": 124,
+    "not_evaluable": [],
+    "ladder_expected_tracks": 35,
+    "ladder_answered_tracks": 4,
+    "ladder_expected_frames": 97,
+    "ladder_answered_frames": 12
+  },
+  "strata": [
+    {
+      "source": "erdmannsdorf",
+      "stratum": "reference",
+      "population": 287,
+      "sampled": 25,
+      "judged": 25,
+      "census": false,
+      "athlete": {
+        "k": 20,
+        "n": 25,
+        "p": 0.8,
+        "ci95": [
+          0.6086866446346177,
+          0.9113954589934752
+        ]
+      },
+      "bib_visible": {
+        "k": 17,
+        "n": 25,
+        "p": 0.68,
+        "ci95": [
+          0.48409913734576715,
+          0.8279501248310887
+        ]
+      },
+      "bib_readable": {
+        "k": 16,
+        "n": 25,
+        "p": 0.64,
+        "ci95": [
+          0.44518154601046633,
+          0.7975234356826436
+        ]
+      },
+      "relevant": {
+        "k": 17,
+        "n": 25,
+        "p": 0.68,
+        "ci95": [
+          0.48409913734576715,
+          0.8279501248310887
+        ]
+      },
+      "not_visible_reasons": {
+        "none_worn": 3
+      },
+      "relevant_tracks_est": {
+        "est": 195.16000000000003,
+        "ci95": [
+          138.93645241823518,
+          237.62168582652245
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "role_blocked",
+      "population": 223,
+      "sampled": 25,
+      "judged": 25,
+      "census": false,
+      "athlete": {
+        "k": 3,
+        "n": 25,
+        "p": 0.12,
+        "ci95": [
+          0.04166741357068093,
+          0.2995619218337349
+        ]
+      },
+      "bib_visible": {
+        "k": 2,
+        "n": 25,
+        "p": 0.08,
+        "ci95": [
+          0.02221993369109193,
+          0.24966512122957818
+        ]
+      },
+      "bib_readable": {
+        "k": 2,
+        "n": 25,
+        "p": 0.08,
+        "ci95": [
+          0.02221993369109193,
+          0.24966512122957818
+        ]
+      },
+      "relevant": {
+        "k": 2,
+        "n": 25,
+        "p": 0.08,
+        "ci95": [
+          0.02221993369109193,
+          0.24966512122957818
+        ]
+      },
+      "not_visible_reasons": {
+        "none_worn": 1
+      },
+      "relevant_tracks_est": {
+        "est": 17.84,
+        "ci95": [
+          4.9550452131135,
+          55.675322034195936
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "lifecycle_blocked",
+      "population": 53,
+      "sampled": 12,
+      "judged": 12,
+      "census": false,
+      "athlete": {
+        "k": 1,
+        "n": 12,
+        "p": 0.08333333333333333,
+        "ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ]
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "relevant": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "not_visible_reasons": {
+        "none_worn": 1
+      },
+      "relevant_tracks_est": {
+        "est": 0.0,
+        "ci95": [
+          0.0,
+          12.852540147459852
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "geometry_blocked",
+      "population": 302,
+      "sampled": 0,
+      "judged": 0,
+      "census": false,
+      "athlete": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "relevant": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "not_visible_reasons": {}
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "provisional_other",
+      "population": 125,
+      "sampled": 0,
+      "judged": 0,
+      "census": false,
+      "athlete": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "relevant": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "not_visible_reasons": {}
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "reference",
+      "population": 62,
+      "sampled": 25,
+      "judged": 25,
+      "census": false,
+      "athlete": {
+        "k": 17,
+        "n": 25,
+        "p": 0.68,
+        "ci95": [
+          0.48409913734576715,
+          0.8279501248310887
+        ]
+      },
+      "bib_visible": {
+        "k": 12,
+        "n": 25,
+        "p": 0.48,
+        "ci95": [
+          0.30031003928960015,
+          0.6650178204685269
+        ]
+      },
+      "bib_readable": {
+        "k": 7,
+        "n": 25,
+        "p": 0.28,
+        "ci95": [
+          0.1428367383738157,
+          0.47576971896558296
+        ]
+      },
+      "relevant": {
+        "k": 12,
+        "n": 25,
+        "p": 0.48,
+        "ci95": [
+          0.30031003928960015,
+          0.6650178204685269
+        ]
+      },
+      "not_visible_reasons": {
+        "view": 1,
+        "none_worn": 1,
+        "occluded": 1
+      },
+      "relevant_tracks_est": {
+        "est": 29.759999999999998,
+        "ci95": [
+          18.61922243595521,
+          41.231104869048664
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "role_blocked",
+      "population": 250,
+      "sampled": 25,
+      "judged": 25,
+      "census": false,
+      "athlete": {
+        "k": 12,
+        "n": 25,
+        "p": 0.48,
+        "ci95": [
+          0.30031003928960015,
+          0.6650178204685269
+        ]
+      },
+      "bib_visible": {
+        "k": 8,
+        "n": 25,
+        "p": 0.32,
+        "ci95": [
+          0.17204987516891143,
+          0.5159008626542329
+        ]
+      },
+      "bib_readable": {
+        "k": 6,
+        "n": 25,
+        "p": 0.24,
+        "ci95": [
+          0.11496157730326725,
+          0.43430059955238565
+        ]
+      },
+      "relevant": {
+        "k": 8,
+        "n": 25,
+        "p": 0.32,
+        "ci95": [
+          0.17204987516891143,
+          0.5159008626542329
+        ]
+      },
+      "not_visible_reasons": {
+        "view": 2,
+        "none_worn": 2
+      },
+      "relevant_tracks_est": {
+        "est": 80.0,
+        "ci95": [
+          43.01246879222786,
+          128.9752156635582
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "lifecycle_blocked",
+      "population": 27,
+      "sampled": 12,
+      "judged": 12,
+      "census": false,
+      "athlete": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "relevant": {
+        "k": 0,
+        "n": 12,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "not_visible_reasons": {},
+      "relevant_tracks_est": {
+        "est": 0.0,
+        "ci95": [
+          0.0,
+          6.547520452479548
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "geometry_blocked",
+      "population": 832,
+      "sampled": 0,
+      "judged": 0,
+      "census": false,
+      "athlete": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "relevant": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "not_visible_reasons": {}
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "provisional_other",
+      "population": 492,
+      "sampled": 0,
+      "judged": 0,
+      "census": false,
+      "athlete": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_visible": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "bib_readable": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "relevant": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "ci95": null
+      },
+      "not_visible_reasons": {}
+    }
+  ],
+  "ladder_by_px": [
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "<100 px",
+      "tracks": 1,
+      "readable": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ]
+      },
+      "visible": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "100-130 px",
+      "tracks": 1,
+      "readable": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "visible": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "100-130 px",
+      "tracks": 3,
+      "readable": {
+        "k": 0,
+        "n": 4,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      },
+      "visible": {
+        "k": 4,
+        "n": 4,
+        "p": 1.0,
+        "ci95": [
+          0.5100999795960008,
+          1.0
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "130-160 px",
+      "tracks": 2,
+      "readable": {
+        "k": 1,
+        "n": 2,
+        "p": 0.5,
+        "ci95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      },
+      "visible": {
+        "k": 1,
+        "n": 2,
+        "p": 0.5,
+        "ci95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "160-200 px",
+      "tracks": 3,
+      "readable": {
+        "k": 1,
+        "n": 3,
+        "p": 0.3333333333333333,
+        "ci95": [
+          0.0614903152761605,
+          0.7923450448735121
+        ]
+      },
+      "visible": {
+        "k": 3,
+        "n": 3,
+        "p": 1.0,
+        "ci95": [
+          0.43849391955098227,
+          1.0
+        ]
+      }
+    }
+  ]
+}

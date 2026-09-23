@@ -47,6 +47,7 @@ auf dem Datensatz `bib-dataset-v1` (eine Klasse `bib`).
 | Checkpoint-Wahl | niedrigster Validation-Loss (Epoche 33) |
 | Ablage | `review/bib_runs/feasibility_v1/`: `config.json`, `history.json`, `best/` (Gewichte in Git LFS) |
 | Evaluation | `review/bib_eval.py --checkpoint … --coco-json review/bib_coco/<split>.json` |
+| Laufzeit-Adapter | `racevision.bib_localizer.RtDetrBibLocalizer`: liefert `BibEvidence` im Gesamtbild mit Herkunft ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)); Holdout-Evaluation (`review/holdout_bib_eval.py`) nutzt ihn |
 
 Evaluation bei Score-Schwelle 0.10, IoU ≥ 0.5, eindeutiges Greedy-Matching:
 

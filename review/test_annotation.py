@@ -207,6 +207,21 @@ class TestOwnerSchema(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._save(store, [{"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": False, "readable": True}])
 
+    def test_readable_target_needs_number_when_required(self):
+        store = self._store()
+        schema = {**self.SCHEMA, "require_number": True}
+        box = {"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": True, "readable": True}
+        save = lambda b: store.save("s/c.jpg", "s", 1, 1.0, None, "boxes", [b], schema=schema)
+        self.assertFalse(save(box)["complete"])
+        self.assertTrue(save({**box, "number": "81/87"})["complete"])
+        self.assertEqual(save({**box, "number": " 507 "})["boxes"][0]["number"], "507")
+        self.assertTrue(save({**box, "readable": False})["complete"])  # unreadable needs no number
+        for bad in ("8a", "", "81//87"):
+            with self.assertRaises(ValueError):
+                save({**box, "number": bad})
+        with self.assertRaises(ValueError):
+            save({**box, "readable": False, "number": "12"})
+
     def test_no_bib_visible_is_complete_and_box_error_is_kept(self):
         entry = self._save(self._store(), [], state="no_bib_visible", box_error=True)
         self.assertTrue(entry["complete"])
@@ -228,7 +243,7 @@ class TestOwnerSchema(unittest.TestCase):
         store.save("s/c.jpg", "s", 1, 1.0, None, "boxes",
                    [{"x1": 0, "y1": 0, "x2": 5, "y2": 5}], schema=worklist.schema)
         self.assertEqual(ann.progress(worklist, store)["incomplete"], 1)
-        self.assertEqual(worklist.schema, self.SCHEMA)
+        self.assertEqual(worklist.schema, {**self.SCHEMA, "require_number": False})
 
 
 if __name__ == "__main__":

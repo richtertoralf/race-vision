@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,7 +33,9 @@ STATES = ("boxes", "no_bib_visible", "unclear")
 # its behaviour is unchanged. Newer sets can require that every box states
 # whether it belongs to the target person (``target_track``) and whether a
 # target BIB is readable (``readable``).
-SCHEMA_KEYS = ("require_owner", "require_readability")
+SCHEMA_KEYS = ("require_owner", "require_readability", "require_number")
+# A read start number; alternatives for an ambiguous digit are separated by "/".
+NUMBER_PATTERN = re.compile(r"^\d{1,5}(/\d{1,5})*$")
 
 
 def now_iso() -> str:
@@ -178,6 +181,13 @@ class BibBoxStore:
                 raise ValueError("readable must be true, false or null")
             if readable is not None and target is not True:
                 raise ValueError("readable is only defined for a target-person BIB")
+            number = box.get("number")
+            if number is not None:
+                number = str(number).strip()
+                if not NUMBER_PATTERN.match(number):
+                    raise ValueError("number must be digits, alternatives separated by '/'")
+                if readable is not True:
+                    raise ValueError("number is only defined for a readable target-person BIB")
             item = {
                 "x1": round(x1, 1), "y1": round(y1, 1),
                 "x2": round(x2, 1), "y2": round(y2, 1),
@@ -185,6 +195,8 @@ class BibBoxStore:
             }
             if readable is not None:
                 item["readable"] = readable
+            if number is not None:
+                item["number"] = number
             cleaned.append(item)
 
         with self._lock:
@@ -229,6 +241,8 @@ def is_complete(entry: dict, schema: dict) -> bool:
             return False
         if schema.get("require_readability") and box.get("target_track") is True \
                 and box.get("readable") is None:
+            return False
+        if schema.get("require_number") and box.get("readable") is True and not box.get("number"):
             return False
     return True
 

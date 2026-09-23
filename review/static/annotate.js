@@ -184,6 +184,7 @@ function renderMissing() {
     if (ann.schema.require_readability && b.target_track === true && b.readable == null) {
       missing.push(`Box ${i + 1}: lesbar oder nicht lesbar?`);
     }
+    if (ann.schema.require_number && b.readable === true && !b.number) missing.push(`Box ${i + 1}: Nummer eintragen`);
   });
   box.textContent = missing.length ? "Noch offen – " + missing.join(" · ") : "";
   box.hidden = !missing.length;
@@ -499,8 +500,44 @@ function renderBoxList() {
         [["ja, alle Ziffern sicher", true], ["nein", false]],
         box.readable, (value) => setReadable(index, value), box.target_track !== true));
     }
+    if (ann.schema.require_number && box.readable === true) {
+      li.appendChild(numberField(index, box.number || ""));
+    }
     list.appendChild(li);
   });
+}
+
+// Typed digits are data entry, not a shortcut; Enter or leaving the field saves.
+function numberField(index, value) {
+  const wrap = document.createElement("label");
+  wrap.className = "ann-number" + (value ? "" : " is-open");
+  wrap.append("Nummer: ");
+  const input = document.createElement("input");
+  input.type = "text";
+  input.inputMode = "numeric";
+  input.value = value;
+  input.placeholder = "z. B. 507 – unsicher: 81/87";
+  const hint = document.createElement("span");
+  hint.className = "ann-number-hint";
+  input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
+  input.addEventListener("change", () => {
+    const text = input.value.trim();
+    if (text && !/^\d{1,5}(\/\d{1,5})*$/.test(text)) {
+      // Shown inline and not saved; the typed text stays for correction.
+      hint.textContent = "Nur Ziffern; unsicher: Alternativen mit / trennen, z. B. 81/87";
+      return;
+    }
+    setNumber(index, text);
+  });
+  wrap.append(input, hint);
+  return wrap;
+}
+
+function setNumber(index, value) {
+  const box = ann.boxes[index];
+  if (value) box.number = value; else delete box.number;
+  renderBoxList();
+  saveBoxes();
 }
 
 // Real radio buttons so the choice is ticked, never typed. Focus is dropped
@@ -528,7 +565,7 @@ function radioGroup(name, title, choices, current, onPick, disabled) {
 function setOwner(index, value) {
   const box = ann.boxes[index];
   box.target_track = box.target_track === value ? null : value;
-  if (box.target_track !== true) delete box.readable;
+  if (box.target_track !== true) { delete box.readable; delete box.number; }
   renderBoxes();
   renderBoxList();
   saveBoxes();
@@ -537,6 +574,7 @@ function setOwner(index, value) {
 function setReadable(index, value) {
   const box = ann.boxes[index];
   if (box.readable === value) delete box.readable; else box.readable = value;
+  if (box.readable !== true) delete box.number;
   renderBoxList();
   saveBoxes();
 }

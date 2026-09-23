@@ -1194,3 +1194,28 @@ textarea:focus, input[type="text"]:focus {
   max-height: none;
   overflow: visible;
 }
+
+.ann-number {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.ann-number.is-open {
+  border-color: var(--warn);
+}
+
+.ann-number input {
+  width: 9em;
+  font: inherit;
+  font-size: 16px;
+}
+
+.ann-number-hint {
+  display: block;
+  color: var(--warn);
+  font-size: 12px;
+}

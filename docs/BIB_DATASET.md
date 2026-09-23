@@ -60,10 +60,39 @@ Konvention wie `crop_bbox`.
 | kein Eintrag | noch nicht annotiert – nicht dasselbe wie `no_bib_visible` |
 
 Annotiert wird **jede** sichtbare BIB im Crop, auch die einer Nachbarperson.
-Das optionale Feld `target_track` an einer Box ist nicht systematisch gesetzt
-(2 von 238 Boxen); der Datensatz enthält also keine verlässliche Zuordnung
+Das Feld `target_track` an einer Box existierte im Datenmodell, die Oberfläche
+bot es für `bib-dataset-v1` aber nicht an; es ist nur bei 2 von 238 Boxen
+gesetzt. Dieser Datensatz enthält also keine verlässliche Zuordnung
 BIB → Person. Automatische Detektorregionen werden auf der Seite bewusst nicht
 angezeigt, damit sie die Annotation nicht beeinflussen.
+
+## Annotationssätze und Schema
+
+Neben der ursprünglichen Arbeitsliste kann es weitere **Annotationssätze**
+geben: `review/annotation_sets/<name>/worklist.json`, die Urteile daneben in
+`ground_truth.json`, geöffnet über `/annotate?set=<name>`. Eine Arbeitsliste
+kann ein Schema verlangen:
+
+| Schemafeld | Wirkung |
+|---|---|
+| `require_owner` | jede Box braucht `target_track`: `true` = BIB der Zielperson, `false` = BIB einer anderen Person |
+| `require_readability` | jede Box der Zielperson braucht `readable`: alle Ziffern sicher lesbar (`true`) oder nicht (`false`) |
+
+**Zielperson** ist die Person in der Tracker-Box, um die der Crop geschnitten
+ist; die Oberfläche blendet diese Box gestrichelt ein. Zusätzlich kann ein
+Bild als `box_error` markiert werden, wenn die Tracker-Box nicht im
+Wesentlichen eine Person umfasst. Ein Bild ist erst **vollständig**, wenn
+alle vom Schema verlangten Angaben gesetzt sind; die Fortschrittsanzeige zählt
+unvollständige Bilder getrennt. Ohne Schema verhält sich die ursprüngliche
+Liste unverändert.
+
+Regeln für Sätze mit Schema:
+
+- jede BIB einzeichnen, deren Nummernfläche wenigstens teilweise im Crop zu
+  sehen ist; die Box umfasst den sichtbaren Teil,
+- `kein BIB sichtbar` nur, wenn im ganzen Crop keine BIB zu sehen ist –
+  auch keine einer anderen Person,
+- `unclear`, wenn nicht zu entscheiden ist, ob eine Fläche eine BIB ist.
 
 ## Validierung
 
@@ -124,6 +153,34 @@ Annotiert wurden 243 Bilder (213 `boxes`, 30 `no_bib_visible`, 0 `unclear`);
 drei bytegleiche Paare wurden kanonisch aufgelöst. Quellen: Crosslauf
 Bräunsdorf, Rollski Oederan (Live-Aufnahmen), Herbstcross Sayda (YouTube),
 alle 1280×720.
+
+## `holdout-v1-bibs`
+
+Annotationssatz für die Bewertung auf den Holdout-Quellen
+([BIB_EVALUATION.md](BIB_EVALUATION.md)); gezogen mit
+`review/holdout_bib_gt_sample.py`, **ohne jede Modellausgabe**, damit er
+für den Vergleich künftiger Modelle nicht zugunsten oder zulasten von
+`feasibility_v1` verzerrt ist.
+
+- **Population:** alle Tracks von `holdout_v1`, die mindestens ein Bild nach
+  der unveränderten M3-Bildregel haben (Schichten `reference`,
+  `role_blocked`, `lifecycle_blocked`), oder mindestens ein Bild mit
+  10–18 % Personenhöhe unter derselben Regel ohne Größenuntergrenze
+  (`small_only`).
+- **Schichtung:** Quelle × dev/test (Segmentgruppen) × Pipeline-Schicht;
+  einfache Zufallsstichprobe je Zelle, Seed im Manifest. Je Zelle test:
+  24/24/6/16 Tracks, dev: 12/12/4/10 (`reference`/`role_blocked`/
+  `lifecycle_blocked`/`small_only`), soweit vorhanden.
+- **Bilder je Track:** zufällig, zwei je Track – bei geometrisch geeigneten
+  Tracks eines ≥ 18 % und, falls vorhanden, eines mit 10–18 % (sonst ein
+  zweites ≥ 18 % mit mindestens 0,5 s Abstand); bei `small_only` zwei mit
+  10–18 %. So gibt es Größenvergleiche innerhalb derselben Person.
+- **Crops:** Geometrie wie M3 (`racevision.bib.crop_box`), unskaliert.
+- **Verblindung:** Die Oberfläche zeigt weder Quelle, Segment, Split, Schicht
+  noch Rolle; die Reihenfolge ist über alles gemischt.
+- **Ablage:** `worklist.json` (Stichprobe, Populationsgrößen, Herkunft mit
+  Prüfsummen, Code-Stand, Seed), Crops als Archiv
+  `artifacts/holdout-v1-bibs-crops.tar.zst`, Urteile in `ground_truth.json`.
 
 ## Archiv und Reproduzierbarkeit
 

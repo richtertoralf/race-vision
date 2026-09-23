@@ -1113,3 +1113,13 @@ textarea:focus, input[type="text"]:focus {
 .hr-ladder-open {
   color: var(--warn);
 }
+
+/* Annotation sets: tracked person and box ownership */
+.ann-person {
+  position: absolute;
+  border: 2px dashed rgba(62, 201, 138, .85);
+  pointer-events: none;
+}
+
+.ann-box.ann-target { border-color: var(--ok); }
+.ann-box.ann-other { border-color: var(--accent); }

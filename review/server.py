@@ -367,6 +367,9 @@ class Handler(BaseHTTPRequestHandler):
     loc_store: localization_review.LocalizationStore
     worklist: annotation.Worklist
     box_store: annotation.BibBoxStore
+    # Additional annotation sets: name -> (worklist, store). The original
+    # worklist above stays the default set without a name.
+    annotation_sets: dict
     holdout: holdout_review.ReviewSet
     holdout_store: holdout_review.JudgementStore | None
 
@@ -415,7 +418,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path.startswith("/static/"):
             self.serve_static(path[len("/static/") :])
         elif path == "/api/annotation/worklist":
-            self.api_annotation_worklist()
+            self.api_annotation_worklist(urlparse(self.path).query)
+        elif path.startswith("/media-annotation/"):
+            self.serve_annotation_file(unquote(path[len("/media-annotation/") :]))
         elif path == "/api/videos":
             self.api_videos()
         elif path == "/api/state":
@@ -788,34 +793,62 @@ class Handler(BaseHTTPRequestHandler):
 
     # -- BIB-Box-Annotation --------------------------------------------------
 
-    def api_annotation_worklist(self) -> None:
+    def _annotation_set(self, name: str | None):
+        """(worklist, store) of an annotation set; empty name is the original list."""
+        if not name:
+            return self.worklist, self.box_store
+        found = self.annotation_sets.get(name)
+        if found is None:
+            raise KeyError(name)
+        return found
+
+    def api_annotation_worklist(self, query: str = "") -> None:
         """Die vorbereitete Bildliste plus vorhandene menschliche Boxen.
 
         Automatische docTR-Regionen aus dem Localization-Smoke-Test werden
         hier bewusst **nicht** mitgeschickt -- die menschliche Annotation darf
         von der nachweislich schwachen Baseline nicht beeinflusst werden.
         """
-        if not self.worklist.available():
+        name = (parse_qs(query).get("set") or [""])[0]
+        try:
+            worklist, store = self._annotation_set(name)
+        except KeyError:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Annotationssatz")
+            return
+        if not worklist.available():
             self.send_json({"available": False})
             return
-        snapshot = self.box_store.snapshot()
+        snapshot = store.snapshot()
         images = []
-        for image in self.worklist.images:
+        for image in worklist.images:
             key = annotation.image_key(image["scene"], image["crop"])
             images.append({**image, "key": key, "annotation": snapshot.get(key)})
         self.send_json({
             "available": True,
-            "meta": self.worklist.meta,
+            "set": name,
+            "sets": sorted(self.annotation_sets),
+            "meta": worklist.meta,
+            "schema": worklist.schema,
+            # The original list serves its crops from the M3a directory.
+            "image_prefix": f"/media-annotation/{name}/" if name else "/media-m3a/",
             "images": images,
-            "progress": annotation.progress(self.worklist, self.box_store),
+            "progress": annotation.progress(worklist, store),
         })
 
     def api_annotation_box(self, payload: dict) -> None:
         try:
+            worklist, store = self._annotation_set(str(payload.get("set") or ""))
+        except KeyError:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Annotationssatz")
+            return
+        try:
             key = str(payload.get("key") or "")
             if not key:
                 raise ValueError("key fehlt")
-            entry = self.box_store.save(
+            box_error = payload.get("box_error")
+            if box_error is not None and not isinstance(box_error, bool):
+                raise ValueError("box_error must be true, false or null")
+            entry = store.save(
                 key,
                 scene=str(payload.get("scene") or ""),
                 track_id=int(payload.get("track_id")),
@@ -824,6 +857,8 @@ class Handler(BaseHTTPRequestHandler):
                 state=str(payload.get("state") or ""),
                 boxes=payload.get("boxes") or [],
                 note=str(payload.get("note") or ""),
+                box_error=box_error,
+                schema=worklist.schema,
             )
         except (TypeError, ValueError) as exc:
             self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
@@ -831,12 +866,43 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json({"key": key, "entry": entry})
 
     def api_annotation_clear(self, payload: dict) -> None:
+        try:
+            _, store = self._annotation_set(str(payload.get("set") or ""))
+        except KeyError:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Annotationssatz")
+            return
         key = str(payload.get("key") or "")
         if not key:
             self.send_error_json(HTTPStatus.BAD_REQUEST, "key fehlt")
             return
-        self.box_store.clear(key)
+        store.clear(key)
         self.send_json({"key": key, "entry": None})
+
+    def serve_annotation_file(self, rel: str) -> None:
+        """Crop of an annotation set, restricted to the set's image root."""
+        name, _, sub = rel.partition("/")
+        found = self.annotation_sets.get(name)
+        root = found[0].image_root if found else None
+        if not root or not sub:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
+            return
+        base = (HERE.parent / root).resolve()
+        target = (base / sub).resolve()
+        try:
+            target.relative_to(base)
+        except ValueError:
+            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
+            return
+        if target.suffix.lower() not in (".jpg", ".jpeg", ".png") or not target.is_file():
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
+            return
+        body = target.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "image/jpeg")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
 
     # -- Holdout-Review ------------------------------------------------------
 
@@ -1201,6 +1267,14 @@ def build_server(
     )
     worklist = annotation.Worklist(reviews.parent / "annotation_worklist.json")
     box_store = annotation.BibBoxStore(reviews.parent / "bib_box_ground_truth.json")
+    # Further annotation sets: review/annotation_sets/<name>/worklist.json with
+    # the human boxes next to it in ground_truth.json.
+    annotation_sets = {}
+    for worklist_path in sorted((reviews.parent / "annotation_sets").glob("*/worklist.json")):
+        annotation_sets[worklist_path.parent.name] = (
+            annotation.Worklist(worklist_path),
+            annotation.BibBoxStore(worklist_path.parent / "ground_truth.json"),
+        )
     holdout_set = holdout_review.ReviewSet(
         holdout or reviews.parent / "holdout_reviews" / "holdout_v1_review"
     )
@@ -1220,6 +1294,7 @@ def build_server(
             "library": library, "store": store, "ground_truth": truth, "bib": bib,
             "loc_smoke": loc_smoke, "loc_store": loc_store,
             "worklist": worklist, "box_store": box_store,
+            "annotation_sets": annotation_sets,
             "holdout": holdout_set, "holdout_store": holdout_store,
         },
     )

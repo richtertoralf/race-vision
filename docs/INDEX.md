@@ -28,6 +28,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Menschliche Track-Urteile (Track Review): Labels, Datenformat, Auswertung | [GROUND_TRUTH_REVIEW.md](GROUND_TRUTH_REVIEW.md) |
 | BIB-Box-Annotation (`/annotate`), Validierung, Deduplizierung, Split, COCO-Export, Datensatzzahlen, Archiv | [BIB_DATASET.md](BIB_DATASET.md) |
 | Holdout-Test `holdout_v1`, Holdout-Review, Befunde, Beobachtungsgelegenheiten je Track, eingefrorener Stand | [HOLDOUT_V1.md](HOLDOUT_V1.md) |
+| Temporale BIB-Studie v1: Design, vorab festgelegte Kennzahlen, Ergebnisse | [TEMPORAL_BIB_V1.md](TEMPORAL_BIB_V1.md) |
 | Messwerte: Stufenkosten, Durchsatz gegenüber konfigurierter Rate, historische Baseline | [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) |
 
 ## Werkzeuge und Entwicklung

@@ -1,0 +1,972 @@
+{
+  "strategies": [
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "spread4",
+      "tracks_with_hit": {
+        "k": 18,
+        "n": 19,
+        "p": 0.9473684210526315,
+        "ci95": [
+          0.7536078466345479,
+          0.99064824750947
+        ]
+      },
+      "mean_attempts": 4,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "rate_1hz",
+      "tracks_with_hit": {
+        "k": 19,
+        "n": 19,
+        "p": 1.0,
+        "ci95": [
+          0.8318156346315496,
+          1.0
+        ]
+      },
+      "mean_attempts": 7.842105263157895,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "rate_2hz",
+      "tracks_with_hit": {
+        "k": 19,
+        "n": 19,
+        "p": 1.0,
+        "ci95": [
+          0.8318156346315496,
+          1.0
+        ]
+      },
+      "mean_attempts": 15.052631578947368,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "rate_5hz",
+      "tracks_with_hit": {
+        "k": 19,
+        "n": 19,
+        "p": 1.0,
+        "ci95": [
+          0.8318156346315496,
+          1.0
+        ]
+      },
+      "mean_attempts": 36.1578947368421,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "all_10hz",
+      "tracks_with_hit": {
+        "k": 19,
+        "n": 19,
+        "p": 1.0,
+        "ci95": [
+          0.8318156346315496,
+          1.0
+        ]
+      },
+      "mean_attempts": 69.73684210526316,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "quality4",
+      "tracks_with_hit": {
+        "k": 17,
+        "n": 19,
+        "p": 0.8947368421052632,
+        "ci95": [
+          0.686054495051583,
+          0.9706420586049034
+        ]
+      },
+      "mean_attempts": 4,
+      "median_seconds_to_first_hit": 5.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "quality8",
+      "tracks_with_hit": {
+        "k": 18,
+        "n": 19,
+        "p": 0.9473684210526315,
+        "ci95": [
+          0.7536078466345479,
+          0.99064824750947
+        ]
+      },
+      "mean_attempts": 8,
+      "median_seconds_to_first_hit": 4.849999999999994
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": true,
+      "strategy": "m3_actual",
+      "tracks_with_hit": {
+        "k": 17,
+        "n": 17,
+        "p": 1.0,
+        "ci95": [
+          0.8156763396284354,
+          1.0
+        ]
+      },
+      "mean_attempts": 4,
+      "median_seconds_to_first_hit": null
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "spread4",
+      "tracks_with_hit": {
+        "k": 12,
+        "n": 43,
+        "p": 0.27906976744186046,
+        "ci95": [
+          0.16746451821827157,
+          0.42691312900129397
+        ]
+      },
+      "mean_attempts": 3.4651162790697674,
+      "median_seconds_to_first_hit": 0.04999999999999716
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "rate_1hz",
+      "tracks_with_hit": {
+        "k": 10,
+        "n": 43,
+        "p": 0.23255813953488372,
+        "ci95": [
+          0.1315353846924483,
+          0.37744808299439414
+        ]
+      },
+      "mean_attempts": 3.7209302325581395,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "rate_2hz",
+      "tracks_with_hit": {
+        "k": 12,
+        "n": 43,
+        "p": 0.27906976744186046,
+        "ci95": [
+          0.16746451821827157,
+          0.42691312900129397
+        ]
+      },
+      "mean_attempts": 6.72093023255814,
+      "median_seconds_to_first_hit": 0.25
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "rate_5hz",
+      "tracks_with_hit": {
+        "k": 16,
+        "n": 43,
+        "p": 0.37209302325581395,
+        "ci95": [
+          0.2437613889377433,
+          0.5214046173472684
+        ]
+      },
+      "mean_attempts": 15.255813953488373,
+      "median_seconds_to_first_hit": 0.4000000000000199
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "all_10hz",
+      "tracks_with_hit": {
+        "k": 18,
+        "n": 43,
+        "p": 0.4186046511627907,
+        "ci95": [
+          0.2838433433748524,
+          0.5667168424428823
+        ]
+      },
+      "mean_attempts": 29.302325581395348,
+      "median_seconds_to_first_hit": 0.29999999999999716
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "quality4",
+      "tracks_with_hit": {
+        "k": 13,
+        "n": 43,
+        "p": 0.3023255813953488,
+        "ci95": [
+          0.18601827946182872,
+          0.4510564575240983
+        ]
+      },
+      "mean_attempts": 3.4651162790697674,
+      "median_seconds_to_first_hit": 0.4000000000000341
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "quality8",
+      "tracks_with_hit": {
+        "k": 14,
+        "n": 43,
+        "p": 0.32558139534883723,
+        "ci95": [
+          0.2049311518177982,
+          0.47484067493449045
+        ]
+      },
+      "mean_attempts": 5.651162790697675,
+      "median_seconds_to_first_hit": 0.30000000000001137
+    },
+    {
+      "source": "erdmannsdorf",
+      "relevant": false,
+      "strategy": "m3_actual",
+      "tracks_with_hit": {
+        "k": 3,
+        "n": 8,
+        "p": 0.375,
+        "ci95": [
+          0.13684175946152105,
+          0.6942621454161981
+        ]
+      },
+      "mean_attempts": 4,
+      "median_seconds_to_first_hit": null
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "spread4",
+      "tracks_with_hit": {
+        "k": 15,
+        "n": 20,
+        "p": 0.75,
+        "ci95": [
+          0.5312949900419365,
+          0.888139947210597
+        ]
+      },
+      "mean_attempts": 3.9,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "rate_1hz",
+      "tracks_with_hit": {
+        "k": 13,
+        "n": 20,
+        "p": 0.65,
+        "ci95": [
+          0.43285051021946463,
+          0.8188104521320554
+        ]
+      },
+      "mean_attempts": 3.3,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "rate_2hz",
+      "tracks_with_hit": {
+        "k": 14,
+        "n": 20,
+        "p": 0.7,
+        "ci95": [
+          0.4810232237710206,
+          0.854524726031006
+        ]
+      },
+      "mean_attempts": 5.8,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "rate_5hz",
+      "tracks_with_hit": {
+        "k": 15,
+        "n": 20,
+        "p": 0.75,
+        "ci95": [
+          0.5312949900419365,
+          0.888139947210597
+        ]
+      },
+      "mean_attempts": 12.45,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "all_10hz",
+      "tracks_with_hit": {
+        "k": 15,
+        "n": 20,
+        "p": 0.75,
+        "ci95": [
+          0.5312949900419365,
+          0.888139947210597
+        ]
+      },
+      "mean_attempts": 23,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "quality4",
+      "tracks_with_hit": {
+        "k": 12,
+        "n": 20,
+        "p": 0.6,
+        "ci95": [
+          0.3865779423152061,
+          0.7811960325858074
+        ]
+      },
+      "mean_attempts": 3.9,
+      "median_seconds_to_first_hit": 0.849999999999909
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "quality8",
+      "tracks_with_hit": {
+        "k": 15,
+        "n": 20,
+        "p": 0.75,
+        "ci95": [
+          0.5312949900419365,
+          0.888139947210597
+        ]
+      },
+      "mean_attempts": 7.15,
+      "median_seconds_to_first_hit": 0.2999999999999545
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": true,
+      "strategy": "m3_actual",
+      "tracks_with_hit": {
+        "k": 10,
+        "n": 12,
+        "p": 0.8333333333333334,
+        "ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ]
+      },
+      "mean_attempts": 3.9166666666666665,
+      "median_seconds_to_first_hit": null
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "spread4",
+      "tracks_with_hit": {
+        "k": 11,
+        "n": 42,
+        "p": 0.2619047619047619,
+        "ci95": [
+          0.15302485372603591,
+          0.41069019984975563
+        ]
+      },
+      "mean_attempts": 3.5476190476190474,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "rate_1hz",
+      "tracks_with_hit": {
+        "k": 10,
+        "n": 42,
+        "p": 0.23809523809523808,
+        "ci95": [
+          0.13480820811018188,
+          0.38527835082318873
+        ]
+      },
+      "mean_attempts": 7.976190476190476,
+      "median_seconds_to_first_hit": 0.0
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "rate_2hz",
+      "tracks_with_hit": {
+        "k": 14,
+        "n": 42,
+        "p": 0.3333333333333333,
+        "ci95": [
+          0.2101228076197232,
+          0.4844777298833308
+        ]
+      },
+      "mean_attempts": 14.547619047619047,
+      "median_seconds_to_first_hit": 0.25
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "rate_5hz",
+      "tracks_with_hit": {
+        "k": 15,
+        "n": 42,
+        "p": 0.35714285714285715,
+        "ci95": [
+          0.22988992501626865,
+          0.5083391071292063
+        ]
+      },
+      "mean_attempts": 33.857142857142854,
+      "median_seconds_to_first_hit": 0.20000000000004547
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "all_10hz",
+      "tracks_with_hit": {
+        "k": 19,
+        "n": 42,
+        "p": 0.4523809523809524,
+        "ci95": [
+          0.3122316381863852,
+          0.6005113725287732
+        ]
+      },
+      "mean_attempts": 65.33333333333333,
+      "median_seconds_to_first_hit": 0.5
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "quality4",
+      "tracks_with_hit": {
+        "k": 7,
+        "n": 42,
+        "p": 0.16666666666666666,
+        "ci95": [
+          0.08315811295836502,
+          0.30604296204774295
+        ]
+      },
+      "mean_attempts": 3.5476190476190474,
+      "median_seconds_to_first_hit": 0.6999999999999318
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "quality8",
+      "tracks_with_hit": {
+        "k": 11,
+        "n": 42,
+        "p": 0.2619047619047619,
+        "ci95": [
+          0.15302485372603591,
+          0.41069019984975563
+        ]
+      },
+      "mean_attempts": 6,
+      "median_seconds_to_first_hit": 0.5
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "relevant": false,
+      "strategy": "m3_actual",
+      "tracks_with_hit": {
+        "k": 1,
+        "n": 13,
+        "p": 0.07692307692307693,
+        "ci95": [
+          0.013710066379696323,
+          0.3331453392824736
+        ]
+      },
+      "mean_attempts": 3.923076923076923,
+      "median_seconds_to_first_hit": null
+    }
+  ],
+  "gate": [
+    {
+      "source": "erdmannsdorf",
+      "stratum": "reference",
+      "relevant": true,
+      "tracks_with_hit": {
+        "k": 17,
+        "n": 17,
+        "p": 1.0,
+        "ci95": [
+          0.8156763396284354,
+          1.0
+        ]
+      },
+      "frames_with_hit": {
+        "k": 855,
+        "n": 1245,
+        "p": 0.6867469879518072,
+        "ci95": [
+          0.6604415299847519,
+          0.7119035296288931
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "reference",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 5,
+        "n": 8,
+        "p": 0.625,
+        "ci95": [
+          0.30573785458380187,
+          0.863158240538479
+        ]
+      },
+      "frames_with_hit": {
+        "k": 54,
+        "n": 345,
+        "p": 0.1565217391304348,
+        "ci95": [
+          0.12198717063547491,
+          0.19862138063822637
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "role_blocked",
+      "relevant": true,
+      "tracks_with_hit": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ]
+      },
+      "frames_with_hit": {
+        "k": 68,
+        "n": 80,
+        "p": 0.85,
+        "ci95": [
+          0.7558657249889396,
+          0.9120604596258579
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "role_blocked",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 11,
+        "n": 23,
+        "p": 0.4782608695652174,
+        "ci95": [
+          0.2923686953994572,
+          0.6703757013578151
+        ]
+      },
+      "frames_with_hit": {
+        "k": 69,
+        "n": 879,
+        "p": 0.07849829351535836,
+        "ci95": [
+          0.06249626076348902,
+          0.09816857424202044
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "stratum": "lifecycle_blocked",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 2,
+        "n": 12,
+        "p": 0.16666666666666666,
+        "ci95": [
+          0.04696414761482223,
+          0.44803635738467273
+        ]
+      },
+      "frames_with_hit": {
+        "k": 4,
+        "n": 36,
+        "p": 0.1111111111111111,
+        "ci95": [
+          0.04406568908741834,
+          0.2531512901503632
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "reference",
+      "relevant": true,
+      "tracks_with_hit": {
+        "k": 10,
+        "n": 12,
+        "p": 0.8333333333333334,
+        "ci95": [
+          0.5519636426153274,
+          0.9530358523851776
+        ]
+      },
+      "frames_with_hit": {
+        "k": 70,
+        "n": 141,
+        "p": 0.49645390070921985,
+        "ci95": [
+          0.41512088716989126,
+          0.5779750189786187
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "reference",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 10,
+        "n": 13,
+        "p": 0.7692307692307693,
+        "ci95": [
+          0.49743126004873084,
+          0.918206209075343
+        ]
+      },
+      "frames_with_hit": {
+        "k": 36,
+        "n": 643,
+        "p": 0.05598755832037325,
+        "ci95": [
+          0.04071232150994065,
+          0.076536785535741
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "role_blocked",
+      "relevant": true,
+      "tracks_with_hit": {
+        "k": 5,
+        "n": 8,
+        "p": 0.625,
+        "ci95": [
+          0.30573785458380187,
+          0.863158240538479
+        ]
+      },
+      "frames_with_hit": {
+        "k": 194,
+        "n": 319,
+        "p": 0.6081504702194357,
+        "ci95": [
+          0.5535971570875362,
+          0.6601299462349599
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "role_blocked",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 7,
+        "n": 17,
+        "p": 0.4117647058823529,
+        "ci95": [
+          0.21610786039131383,
+          0.6399492561448447
+        ]
+      },
+      "frames_with_hit": {
+        "k": 124,
+        "n": 2059,
+        "p": 0.06022340942204954,
+        "ci95": [
+          0.05074338549235169,
+          0.07134141248728959
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "stratum": "lifecycle_blocked",
+      "relevant": false,
+      "tracks_with_hit": {
+        "k": 2,
+        "n": 12,
+        "p": 0.16666666666666666,
+        "ci95": [
+          0.04696414761482223,
+          0.44803635738467273
+        ]
+      },
+      "frames_with_hit": {
+        "k": 3,
+        "n": 42,
+        "p": 0.07142857142857142,
+        "ci95": [
+          0.024589963551172864,
+          0.19009713288525165
+        ]
+      }
+    }
+  ],
+  "visibility": [
+    {
+      "source": "erdmannsdorf",
+      "tracks": 19,
+      "hit_runs": 153,
+      "median_frame_hit_fraction": 0.7692307692307693,
+      "median_run_frames": 2,
+      "share_runs_single_frame": 0.42483660130718953,
+      "max_run_frames": 60
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "tracks": 20,
+      "hit_runs": 65,
+      "median_frame_hit_fraction": 0.4660633484162896,
+      "median_run_frames": 2,
+      "share_runs_single_frame": 0.36923076923076925,
+      "max_run_frames": 32
+    }
+  ],
+  "size": [
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "<100 px",
+      "tracks_with_hit_in_band": {
+        "k": 2,
+        "n": 9,
+        "p": 0.2222222222222222,
+        "ci95": [
+          0.06322376231222723,
+          0.5474166563271946
+        ]
+      },
+      "frames_with_hit": {
+        "k": 2,
+        "n": 47,
+        "p": 0.0425531914893617,
+        "ci95": [
+          0.01174802937056972,
+          0.1424878719385944
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "100-130 px",
+      "tracks_with_hit_in_band": {
+        "k": 13,
+        "n": 17,
+        "p": 0.7647058823529411,
+        "ci95": [
+          0.5273775411082839,
+          0.9044511092832406
+        ]
+      },
+      "frames_with_hit": {
+        "k": 68,
+        "n": 184,
+        "p": 0.3695652173913043,
+        "ci95": [
+          0.3031531682663445,
+          0.4413123814308471
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "130-160 px",
+      "tracks_with_hit_in_band": {
+        "k": 14,
+        "n": 15,
+        "p": 0.9333333333333333,
+        "ci95": [
+          0.7018292244757601,
+          0.9881334113938051
+        ]
+      },
+      "frames_with_hit": {
+        "k": 107,
+        "n": 174,
+        "p": 0.6149425287356322,
+        "ci95": [
+          0.5408978698570779,
+          0.6840213841307405
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": "160-200 px",
+      "tracks_with_hit_in_band": {
+        "k": 14,
+        "n": 17,
+        "p": 0.8235294117647058,
+        "ci95": [
+          0.5897007098262422,
+          0.9380898628745101
+        ]
+      },
+      "frames_with_hit": {
+        "k": 104,
+        "n": 162,
+        "p": 0.6419753086419753,
+        "ci95": [
+          0.5656457294141239,
+          0.7117273784188927
+        ]
+      }
+    },
+    {
+      "source": "erdmannsdorf",
+      "px_bin": ">=200 px",
+      "tracks_with_hit_in_band": {
+        "k": 18,
+        "n": 18,
+        "p": 1.0,
+        "ci95": [
+          0.8241154494176252,
+          1.0
+        ]
+      },
+      "frames_with_hit": {
+        "k": 710,
+        "n": 985,
+        "p": 0.7208121827411168,
+        "ci95": [
+          0.6919802273987136,
+          0.7479284495825139
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "100-130 px",
+      "tracks_with_hit_in_band": {
+        "k": 9,
+        "n": 13,
+        "p": 0.6923076923076923,
+        "ci95": [
+          0.4236888781333764,
+          0.8731950283838191
+        ]
+      },
+      "frames_with_hit": {
+        "k": 16,
+        "n": 104,
+        "p": 0.15384615384615385,
+        "ci95": [
+          0.09697218287895283,
+          0.23538193649613065
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "130-160 px",
+      "tracks_with_hit_in_band": {
+        "k": 10,
+        "n": 15,
+        "p": 0.6666666666666666,
+        "ci95": [
+          0.41713125151212976,
+          0.8482389930530876
+        ]
+      },
+      "frames_with_hit": {
+        "k": 30,
+        "n": 143,
+        "p": 0.2097902097902098,
+        "ci95": [
+          0.1510903397928195,
+          0.2836747404024385
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": "160-200 px",
+      "tracks_with_hit_in_band": {
+        "k": 14,
+        "n": 18,
+        "p": 0.7777777777777778,
+        "ci95": [
+          0.5478497354769452,
+          0.90999218086618
+        ]
+      },
+      "frames_with_hit": {
+        "k": 156,
+        "n": 336,
+        "p": 0.4642857142857143,
+        "ci95": [
+          0.41166333460228194,
+          0.5177155289623904
+        ]
+      }
+    },
+    {
+      "source": "rollski_oederan_kontrollpunkt",
+      "px_bin": ">=200 px",
+      "tracks_with_hit_in_band": {
+        "k": 15,
+        "n": 17,
+        "p": 0.8823529411764706,
+        "ci95": [
+          0.6566315750229009,
+          0.967120919987079
+        ]
+      },
+      "frames_with_hit": {
+        "k": 194,
+        "n": 330,
+        "p": 0.5878787878787879,
+        "ci95": [
+          0.5340568523224737,
+          0.6396782364142207
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "hit": "box score >= 0.1 with centre in torso zone x(0.2, 0.8) y(0.15, 0.7) of the crop",
+    "unit": "tracks of the holdout_v1_review sample; relevant = athlete with at least visible BIB"
+  }
+}

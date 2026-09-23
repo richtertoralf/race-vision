@@ -1,0 +1,37 @@
+{
+  "archive_name": "temporal-bib-v1-run.tar.zst",
+  "archive_sha256": "1d31b898e01d7bbcbb87ee8ea7435cc38b4c78ff967cb371a233ae33d056e9ad",
+  "archive_size_bytes": 532678,
+  "uncompressed_size_bytes": 4350733,
+  "num_files": 5,
+  "created_at": "2026-09-23T12:44:50+02:00",
+  "description": "Messergebnis der temporalen BIB-Studie v1 (docs/TEMPORAL_BIB_V1.md): frames.jsonl (7025 Crops der 124 Tracks aus holdout_v1_review mit feasibility_v1-Predictions, Crop-SHA-256 je Bild), manifest.json (Herkunft, Pruefsummen, Code-Stand aae187c), Auswertung report.md/report.json und Handpruefungsseite check.html. Die Crops selbst (144 MB) sind nicht enthalten; sie sind aus artifacts/holdout-v1-run.tar.zst und den Quellvideos reproduzierbar.",
+  "restore": "git lfs pull --include artifacts/temporal-bib-v1-run.tar.zst && zstd -dc artifacts/temporal-bib-v1-run.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/temporal_runs/temporal_v1/check.html",
+      "size_bytes": 26946,
+      "sha256": "359dab3d64025cd740d7832502fda4ea230414c6294490205878368be8cd2a87"
+    },
+    {
+      "path": "review/temporal_runs/temporal_v1/frames.jsonl",
+      "size_bytes": 4290118,
+      "sha256": "ea6804039dd5556e5fb606ce64188e363e08f5fa3e4b9159a3b906b372d3da79"
+    },
+    {
+      "path": "review/temporal_runs/temporal_v1/manifest.json",
+      "size_bytes": 6236,
+      "sha256": "e3bf1a51a5fda52ff962a6ae9214154de13abe0d567eb4320a34bad4f63babf5"
+    },
+    {
+      "path": "review/temporal_runs/temporal_v1/report.json",
+      "size_bytes": 21765,
+      "sha256": "4c1241832b3f7696d8c960afe68eebb1f5c925a66bdf34d63ed9fc329997d0b8"
+    },
+    {
+      "path": "review/temporal_runs/temporal_v1/report.md",
+      "size_bytes": 5668,
+      "sha256": "9c2a594d74a2cf4f122c2265fb92e4ba3ba34eb42d79eb1c5c1983577a9238a2"
+    }
+  ]
+}

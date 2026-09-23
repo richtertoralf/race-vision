@@ -127,7 +127,10 @@ async function load() {
 }
 
 function jumpToKey(key) {
-  const index = ann.images.findIndex((img) => img.key === key);
+  // A plain number is the image number shown in the header ("Bild N", 1-based).
+  const index = /^\d+$/.test(key)
+    ? (Number(key) >= 1 && Number(key) <= ann.images.length ? Number(key) - 1 : -1)
+    : ann.images.findIndex((img) => img.key === key);
   if (index < 0) {
     alert("Bild nicht in der Arbeitsliste gefunden: " + key);
     return;
@@ -135,7 +138,7 @@ function jumpToKey(key) {
   ann.index = index;
   showCurrent();
   history.replaceState(null, "", "/annotate?" + (SET ? "set=" + encodeURIComponent(SET) + "&" : "") +
-    "key=" + encodeURIComponent(key));
+    "key=" + encodeURIComponent(ann.images[index].key));
 }
 
 function showCurrent() {

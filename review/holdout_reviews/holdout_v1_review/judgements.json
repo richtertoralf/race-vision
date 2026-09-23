@@ -135,12 +135,17 @@
     "holdout-erdmannsdorf-active1/track-0351": {
       "answers": {
         "bib": "readable",
+        "ladder": {
+          "t000207.400": "readable",
+          "t000210.000": "readable",
+          "t000211.800": "readable"
+        },
         "person": "athlete"
       },
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T09:36:32+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:36:36+02:00"
+      "updated_at": "2026-09-23T09:57:10+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0388": {
       "answers": {
@@ -276,12 +281,12 @@
     },
     "holdout-erdmannsdorf-active1/track-0681": {
       "answers": {
-        "person": "not_athlete"
+        "person": "box_error"
       },
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T09:33:23+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:34:26+02:00"
+      "updated_at": "2026-09-23T09:55:17+02:00"
     },
     "holdout-erdmannsdorf-active1/track-0694": {
       "answers": {
@@ -348,7 +353,7 @@
       "complete": true,
       "created_at": "2026-09-23T09:35:28+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:35:41+02:00"
+      "updated_at": "2026-09-23T09:56:21+02:00"
     },
     "holdout-erdmannsdorf-active2/track-0228": {
       "answers": {
@@ -745,12 +750,17 @@
     "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0428": {
       "answers": {
         "bib": "visible",
+        "ladder": {
+          "t000741.133": "visible",
+          "t000743.733": "readable",
+          "t000743.833": "visible"
+        },
         "person": "athlete"
       },
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T09:37:13+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:37:20+02:00"
+      "updated_at": "2026-09-23T09:57:30+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenstart/track-0465": {
       "answers": {
@@ -850,12 +860,18 @@
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0490": {
       "answers": {
-        "bib": "unclear"
+        "bib": "visible",
+        "ladder": {
+          "t001714.800": "visible",
+          "t001716.600": "readable",
+          "t001719.700": "not_visible"
+        },
+        "person": "athlete"
       },
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T09:35:07+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:35:17+02:00"
+      "updated_at": "2026-09-23T09:56:06+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0492": {
       "answers": {
@@ -879,12 +895,17 @@
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0564": {
       "answers": {
         "bib": "readable",
+        "ladder": {
+          "t001777.600": "visible",
+          "t001777.700": "visible",
+          "t001779.300": "visible"
+        },
         "person": "athlete"
       },
-      "complete": false,
+      "complete": true,
       "created_at": "2026-09-23T09:36:05+02:00",
       "note": "",
-      "updated_at": "2026-09-23T09:36:08+02:00"
+      "updated_at": "2026-09-23T09:56:44+02:00"
     },
     "holdout-rollski_oederan_kontrollpunkt-frauenziel/track-0566": {
       "answers": {

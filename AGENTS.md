@@ -1,0 +1,100 @@
+# Arbeitsregeln für Coding-Agenten
+
+Diese Datei ist die einzige allgemeine Arbeitsanweisung für Coding-Agenten in
+diesem Repository. Sie beschreibt, wie hier gearbeitet wird – nicht, wie
+Race Vision technisch funktioniert. Fachliche und technische Regeln stehen an
+ihrem primären Ort und werden hier nicht wiederholt.
+
+## Projekt und Navigation
+
+Race Vision analysiert Sportvideos: Personen, Tracks, Rollen und
+BIB-Kandidaten, als Grundlage für spätere zeitgestempelte
+Startnummernbeobachtungen. Einstieg und aktueller Stand stehen in
+[README.md](README.md).
+
+[docs/INDEX.md](docs/INDEX.md) nennt für jedes Thema den primären Ort. Für eine
+Änderung zählen die Dokumente des betroffenen Bereichs, nicht alle. Häufige
+Einstiege:
+
+| Bereich | Dokument |
+|---|---|
+| Verarbeitungsstufen, Datenverträge, Zeit und Identität | [docs/PIPELINE.md](docs/PIPELINE.md) |
+| Track Lifecycle | [docs/TRACK_LIFECYCLE.md](docs/TRACK_LIFECYCLE.md) |
+| M3 BIB-Kandidaten | [docs/BIB_CANDIDATES.md](docs/BIB_CANDIDATES.md) |
+| BIB-Box-Annotation, Datensatz, Split, COCO | [docs/BIB_DATASET.md](docs/BIB_DATASET.md) |
+| BIB-Localizer: Training und Evaluation | [docs/BIB_LOCALIZATION.md](docs/BIB_LOCALIZATION.md) |
+| Entwicklungsumgebung, Tests, Daten, Git LFS | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| Review-Anwendung | [review/README.md](review/README.md) |
+| Modelle und Lizenzen | [THIRD_PARTY.md](THIRD_PARTY.md) |
+
+Maßgeblich für tatsächlich implementiertes Verhalten sind Code, Tests und
+Konfiguration. Widerspricht ein Dokument dem Code, das melden und das
+zuständige Dokument korrigieren.
+
+## Arbeitsweise
+
+- Die kleinste robuste Lösung bevorzugen, die den konkreten Bedarf erfüllt.
+- Neue Komponenten, Dienste, Frameworks, Abstraktionsschichten oder
+  Abhängigkeiten nur einführen, wenn ein konkreter Nutzen sie rechtfertigt.
+- Betriebs-, Wartungs- und Fehlersuchaufwand gehören zu den technischen Kosten.
+  Das Projekt muss für ein kleines beziehungsweise Einmann-Team nachvollziehbar
+  und wartbar bleiben.
+- Nicht vorsorglich für hypothetische Anforderungen oder Skalierung bauen.
+- Vor einer Änderung den betroffenen Code, die zuständige Dokumentation und die
+  vorhandenen Tests lesen.
+- Den tatsächlichen Stand prüfen, statt ihn aus älteren Dokumenten oder
+  Annahmen abzuleiten.
+- Bestehende Konzepte und Begriffe weiterverwenden.
+- Änderungen klein, zusammenhängend und einzeln prüfbar halten.
+- Keine unbeauftragten Refactorings, keine Nebenbaustellen mit umbauen.
+- Erkannte Folgeaufgaben benennen, statt sie nebenbei umzusetzen.
+- Klaren Code vor cleverer oder unnötig abstrakter Lösung.
+- Messergebnisse und Rohdaten eines Laufs nicht nachträglich verändern;
+  menschliche Urteile und abgeleitete Auswertungen getrennt ablegen.
+
+## Auftragsgrenze
+
+Ohne ausdrücklichen Auftrag nicht:
+
+- Branch wechseln, committen, pushen, mergen, releasen oder deployen,
+- externe Systeme ändern (etwa GitHub-Issues, Releases),
+- Systemdienste verändern oder `sudo` verwenden,
+- Dateien außerhalb des Repositorys verändern,
+- zusätzliche Abhängigkeiten installieren.
+
+Ausdrücklich beauftragte Aufgaben dürfen diese Schritte enthalten. Bestehende
+Benutzeränderungen und nicht zum Auftrag gehörende Dateien im Arbeitsbaum
+nicht überschreiben oder mit einchecken.
+
+## Dokumentationsregel
+
+- Projektdokumentation ist deutsch: README.md, AGENTS.md, `docs/*.md`,
+  `review/README.md`. Etablierte Fachbegriffe (BIB, Track, Ground Truth, COCO,
+  RT-DETRv2, ByteTrack, JSONL …) bleiben unverändert.
+- Source Code ist englisch: Namen, Kommentare, Docstrings, Log- und
+  Fehlermeldungen, Testnamen und -beschreibungen in neu geschriebenen oder
+  ohnehin geänderten Codebereichen. Bestehender Code wird nicht allein zur
+  Sprachbereinigung umgeschrieben. Sichtbare UI-Texte sind Produkttexte und
+  davon getrennt zu betrachten.
+- Jedes Thema hat einen primären Ort nach [docs/INDEX.md](docs/INDEX.md).
+  Andere Dokumente ordnen kurz ein und verlinken dorthin, statt Inhalte zu
+  wiederholen.
+- Ist-Stand und Zielbild klar trennen: „implementiert“, „vorbereitet“,
+  „Zielbild“, „bewusst nicht Bestandteil“. Nicht Implementiertes nicht wie
+  vorhandene Funktion beschreiben.
+- Verhaltensänderungen an der zuständigen Dokumentationsstelle nachführen.
+- Lokale Entwicklungsdetails (Rechneradressen, persönliche Pfade) nur als
+  gekennzeichnete Beispiele, nie als Produkteigenschaft.
+- AGENTS.md enthält keine Kopie der Architektur und keine Komponenten-,
+  Port-, API- oder Datenfeldlisten, die fachlich dokumentiert sind.
+- `CLAUDE.md` verweist ausschließlich auf diese Datei. Keine weiteren
+  agentenspezifischen Regelwerke, Skill- oder Instruktionsverzeichnisse.
+
+## Verifikation und Abschluss
+
+- Die zur Änderung passenden Tests ausführen; die vorhandenen Wege stehen in
+  [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+- Diff und Repository-Status vor Abschluss prüfen (`git diff --check`).
+- Wahrheitsgemäß berichten: tatsächlich ausgeführte und nicht ausgeführte
+  Prüfungen, relevante Fehlermeldungen, ausgelassene Schritte mit Begründung
+  und verbleibende Risiken.

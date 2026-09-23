@@ -478,37 +478,48 @@ function renderBoxList() {
     label.textContent = `Box ${index + 1} · ${Math.round(box.x2 - box.x1)}×${Math.round(box.y2 - box.y1)} px`;
     row.appendChild(label);
 
-    if (ann.schema.require_owner) {
-      const choices = [["Zielperson", true], ["andere Person", false]];
-      for (const [text, value] of choices) {
-        row.appendChild(choiceButton(text, box.target_track === value, () => setOwner(index, value)));
-      }
-    }
-    if (ann.schema.require_readability && box.target_track === true) {
-      for (const [text, value] of [["lesbar", true], ["nicht lesbar", false]]) {
-        row.appendChild(choiceButton(text, box.readable === value, () => setReadable(index, value)));
-      }
-    }
-
     const del = document.createElement("button");
     del.type = "button";
     del.className = "gt-ghost";
     del.textContent = "löschen";
     del.addEventListener("click", () => deleteBox(index));
     row.appendChild(del);
-
     li.appendChild(row);
+
+    if (ann.schema.require_owner) {
+      li.appendChild(radioGroup(`owner-${index}`, "Startnummer gehört zu:",
+        [["Zielperson (gestrichelte Box)", true], ["andere Person", false]],
+        box.target_track, (value) => setOwner(index, value), false));
+    }
+    if (ann.schema.require_readability) {
+      li.appendChild(radioGroup(`readable-${index}`, "Nummer lesbar?",
+        [["ja, alle Ziffern sicher", true], ["nein", false]],
+        box.readable, (value) => setReadable(index, value), box.target_track !== true));
+    }
     list.appendChild(li);
   });
 }
 
-function choiceButton(text, active, onClick) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "loc-state" + (active ? " is-active hr-on" : "");
-  btn.textContent = text;
-  btn.addEventListener("click", onClick);
-  return btn;
+// Real radio buttons so the choice is ticked, never typed. Focus is dropped
+// after a pick: a focused radio would swallow the ←/→ image navigation.
+function radioGroup(name, title, choices, current, onPick, disabled) {
+  const group = document.createElement("fieldset");
+  group.className = "ann-radio" + (!disabled && current == null ? " is-open" : "");
+  group.disabled = disabled;
+  const legend = document.createElement("legend");
+  legend.textContent = disabled ? `${title} (nur bei Zielperson)` : title;
+  group.appendChild(legend);
+  for (const [text, value] of choices) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.checked = current === value;
+    input.addEventListener("change", () => { input.blur(); onPick(value); });
+    label.append(input, " ", text);
+    group.appendChild(label);
+  }
+  return group;
 }
 
 function setOwner(index, value) {
@@ -599,7 +610,7 @@ el("ann-note").addEventListener("change", () => {
     key: image.key, scene: image.scene, track_id: image.track_id,
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
-    note: el("ann-note").value,
+    note: el("ann-note").value, box_error: currentBoxError(),
   }).then((res) => { image.annotation = res.entry; });
 });
 

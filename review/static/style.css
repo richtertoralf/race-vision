@@ -1146,3 +1146,36 @@ textarea:focus, input[type="text"]:focus {
 .ann-guide li + li {
   margin-top: 4px;
 }
+
+.ann-radio {
+  margin: 6px 0 0;
+  padding: 4px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.ann-radio.is-open {
+  border-color: var(--warn);
+}
+
+.ann-radio[disabled] {
+  opacity: 0.45;
+}
+
+.ann-radio legend {
+  padding: 0 4px;
+  font-size: 13px;
+}
+
+.ann-radio label {
+  display: block;
+  padding: 3px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ann-radio input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}

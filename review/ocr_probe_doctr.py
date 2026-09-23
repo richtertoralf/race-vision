@@ -35,7 +35,7 @@ sys.path.insert(0, str(HERE))
 SET_DIR = HERE / "annotation_sets" / "holdout_v1_bibs"
 OUT = HERE / "holdout_bib_eval" / "doctr_probe" / "dev"
 V1_PREDICTIONS = HERE / "holdout_bib_eval" / "feasibility_v1" / "dev" / "predictions.json"
-TRANSCRIPTIONS = SET_DIR / "transcriptions_dev_provisional.json"
+TRANSCRIPTIONS = SET_DIR / "transcriptions_dev.json"
 DETECTORS = ("fast_base", "db_resnet50")
 RECOGNIZER = "parseq"
 MARGIN = 0.15
@@ -158,7 +158,7 @@ def report(_: argparse.Namespace) -> int:
     metrics: dict = {"doctr": raw["doctr"], "seconds": raw["seconds"], "transcriptions_confirmed": truth["confirmed"],
                      "n_images": len(items)}
 
-    # Reading of the readable target BIBs (with a provisional transcription).
+    # Reading of the readable target BIBs (with a confirmed transcription).
     reading: dict = {}
     for condition in ["oracle", "v1top", *[f"e2e_{d}" for d in DETECTORS]]:
         rows = []
@@ -175,7 +175,7 @@ def report(_: argparse.Namespace) -> int:
                 inside = [w for w in record[condition] if centre_in(w["box"], box)]
                 text = " ".join(w["text"] for w in sorted(inside, key=lambda w: w["box"][0]))
             rows.append({"image": label["image"], "truth": label["number"], "uncertain": label["uncertain"],
-                         "read": text, "correct": digits(text) == label["number"]})
+                         "read": text, "correct": digits(text) in label["number"].split("/")})
         reading[condition] = {"correct": sum(r["correct"] for r in rows), "n": len(rows),
                               "correct_certain": sum(r["correct"] for r in rows if not r["uncertain"]),
                               "n_certain": sum(not r["uncertain"] for r in rows), "rows": rows}

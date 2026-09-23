@@ -5,14 +5,14 @@
     "e2e_db_resnet50": 270.1,
     "recognition_oracle_and_v1top": 14.6
   },
-  "transcriptions_confirmed": false,
+  "transcriptions_confirmed": true,
   "n_images": 144,
   "reading_readable_targets": {
     "oracle": {
       "correct": 12,
       "n": 18,
-      "correct_certain": 11,
-      "n_certain": 14,
+      "correct_certain": 12,
+      "n_certain": 17,
       "rows": [
         {
           "image": 43,
@@ -24,7 +24,7 @@
         {
           "image": 48,
           "truth": "80",
-          "uncertain": true,
+          "uncertain": false,
           "read": "BUS",
           "correct": false
         },
@@ -37,8 +37,8 @@
         },
         {
           "image": 92,
-          "truth": "31",
-          "uncertain": false,
+          "truth": "81/87",
+          "uncertain": true,
           "read": "37",
           "correct": false
         },
@@ -66,7 +66,7 @@
         {
           "image": 157,
           "truth": "88",
-          "uncertain": true,
+          "uncertain": false,
           "read": "Baur",
           "correct": false
         },
@@ -80,7 +80,7 @@
         {
           "image": 179,
           "truth": "86",
-          "uncertain": true,
+          "uncertain": false,
           "read": "86",
           "correct": true
         },
@@ -128,8 +128,8 @@
         },
         {
           "image": 325,
-          "truth": "88",
-          "uncertain": true,
+          "truth": "80",
+          "uncertain": false,
           "read": "Bet",
           "correct": false
         },
@@ -146,7 +146,7 @@
       "correct": 7,
       "n": 18,
       "correct_certain": 7,
-      "n_certain": 14,
+      "n_certain": 17,
       "rows": [
         {
           "image": 43,
@@ -158,7 +158,7 @@
         {
           "image": 48,
           "truth": "80",
-          "uncertain": true,
+          "uncertain": false,
           "read": "BUS",
           "correct": false
         },
@@ -171,8 +171,8 @@
         },
         {
           "image": 92,
-          "truth": "31",
-          "uncertain": false,
+          "truth": "81/87",
+          "uncertain": true,
           "read": "",
           "correct": false
         },
@@ -200,7 +200,7 @@
         {
           "image": 157,
           "truth": "88",
-          "uncertain": true,
+          "uncertain": false,
           "read": "888",
           "correct": false
         },
@@ -214,7 +214,7 @@
         {
           "image": 179,
           "truth": "86",
-          "uncertain": true,
+          "uncertain": false,
           "read": "85",
           "correct": false
         },
@@ -262,8 +262,8 @@
         },
         {
           "image": 325,
-          "truth": "88",
-          "uncertain": true,
+          "truth": "80",
+          "uncertain": false,
           "read": "180",
           "correct": false
         },
@@ -280,7 +280,7 @@
       "correct": 7,
       "n": 18,
       "correct_certain": 7,
-      "n_certain": 14,
+      "n_certain": 17,
       "rows": [
         {
           "image": 43,
@@ -292,7 +292,7 @@
         {
           "image": 48,
           "truth": "80",
-          "uncertain": true,
+          "uncertain": false,
           "read": "84",
           "correct": false
         },
@@ -305,8 +305,8 @@
         },
         {
           "image": 92,
-          "truth": "31",
-          "uncertain": false,
+          "truth": "81/87",
+          "uncertain": true,
           "read": "<",
           "correct": false
         },
@@ -334,7 +334,7 @@
         {
           "image": 157,
           "truth": "88",
-          "uncertain": true,
+          "uncertain": false,
           "read": "",
           "correct": false
         },
@@ -348,7 +348,7 @@
         {
           "image": 179,
           "truth": "86",
-          "uncertain": true,
+          "uncertain": false,
           "read": "",
           "correct": false
         },
@@ -396,8 +396,8 @@
         },
         {
           "image": 325,
-          "truth": "88",
-          "uncertain": true,
+          "truth": "80",
+          "uncertain": false,
           "read": "",
           "correct": false
         },
@@ -413,8 +413,8 @@
     "e2e_db_resnet50": {
       "correct": 11,
       "n": 18,
-      "correct_certain": 10,
-      "n_certain": 14,
+      "correct_certain": 11,
+      "n_certain": 17,
       "rows": [
         {
           "image": 43,
@@ -426,7 +426,7 @@
         {
           "image": 48,
           "truth": "80",
-          "uncertain": true,
+          "uncertain": false,
           "read": "",
           "correct": false
         },
@@ -439,8 +439,8 @@
         },
         {
           "image": 92,
-          "truth": "31",
-          "uncertain": false,
+          "truth": "81/87",
+          "uncertain": true,
           "read": "21",
           "correct": false
         },
@@ -468,7 +468,7 @@
         {
           "image": 157,
           "truth": "88",
-          "uncertain": true,
+          "uncertain": false,
           "read": "",
           "correct": false
         },
@@ -482,7 +482,7 @@
         {
           "image": 179,
           "truth": "86",
-          "uncertain": true,
+          "uncertain": false,
           "read": "86",
           "correct": true
         },
@@ -530,8 +530,8 @@
         },
         {
           "image": 325,
-          "truth": "88",
-          "uncertain": true,
+          "truth": "80",
+          "uncertain": false,
           "read": "",
           "correct": false
         },

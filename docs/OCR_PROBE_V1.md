@@ -30,10 +30,12 @@ Ziffern beschränkt), Standardeinstellungen, keine Anpassung an unsere Daten.
 
 **Wahrheit für das Lesen:** Die 18 lesbaren Ziel-BIBs auf dev wurden
 **vor** jeder OCR-Ausgabe von Claude aus vergrößerten Ausschnitten abgelesen
-(`review/annotation_sets/holdout_v1_bibs/transcriptions_dev_provisional.json`,
-eingecheckt vor dem Lauf, Commit `c3dc005`); 4 davon als unsicher markiert.
-Eine Bestätigung durch die annotierende Person steht aus. Für Bild 65 stimmt
-die Lesung mit deren Kommentar überein (85).
+(eingecheckt vor dem Lauf, Commit `c3dc005`) und danach von der annotierenden
+Person bestätigt bzw. korrigiert
+(`review/annotation_sets/holdout_v1_bibs/transcriptions_dev.json`, Feld
+`claude_reading` = ursprüngliche Lesung). Korrigiert wurden Bild 325 (88 → 80)
+und Bild 92 (31 → „81 oder 87“); Bild 92 gilt als unsicher, eine der beiden
+Lesungen zählt als richtig.
 
 Ein Wort gilt als auf einer BIB, wenn sein Mittelpunkt in der menschlichen
 BIB-Box liegt (10 % Toleranz). Richtig gelesen heißt: Die Ziffern des Gelesenen
@@ -45,10 +47,10 @@ sind genau die Nummer.
 
 | Bedingung | richtig | davon sicher transkribiert |
 |---|---:|---:|
-| `oracle` (perfekte Box) | 12/18 | 11/14 |
-| `e2e_db_resnet50` | 11/18 | 10/14 |
-| `e2e_fast_base` | 7/18 | 7/14 |
-| `v1top` | 7/18 | 7/14 |
+| `oracle` (perfekte Box) | 12/18 | 12/17 |
+| `e2e_db_resnet50` | 11/18 | 11/17 |
+| `e2e_fast_base` | 7/18 | 7/17 |
+| `v1top` | 7/18 | 7/17 |
 
 **docTR-Detektion als Localizer** (irgendein Wort auf der BIB):
 
@@ -67,7 +69,7 @@ mit Konfidenz 1,00. Aufdrucke auf Kleidung erzeugen überwiegend Wörter, kaum
 Zahlen. Bei Rollski kommt fast keine fremde Zahl vor.
 
 **Fehler beim Lesen** (`oracle`): Buchstaben statt Ziffern bei unscharfen
-Nummern (`BUS`, `Baur`, `Ra`, `Bet`), Ziffernverwechslungen (31 → 37,
+Nummern (`BUS`, `Baur`, `Ra`, `Bet`), Ziffernverwechslungen (81/87 → 37,
 507 → 501).
 
 **`v1top`:** Die beste `feasibility_v1`-Box in der Torsozone liegt bei 13 von
@@ -149,7 +151,7 @@ erzeugt.
 
 ## Grenzen
 
-- 18 lesbare Ziel-BIBs, die Transkription ist vorläufig. Unterschiede von ein
+- 18 lesbare Ziel-BIBs. Unterschiede von ein
   bis drei BIBs zwischen den Bedingungen sind nicht belastbar; belastbar sind
   nur die groben Verhältnisse.
 - docTR mit Standardeinstellungen und allgemeinem Alphabet, nicht angepasst.

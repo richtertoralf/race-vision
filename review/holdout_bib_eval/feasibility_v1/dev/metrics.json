@@ -1,0 +1,1323 @@
+{
+  "name": "feasibility_v1",
+  "split": "dev",
+  "checkpoint": "review/bib_runs/feasibility_v1/best",
+  "checkpoint_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+  "ground_truth_sha256": "c3f8685c9a2fff526e256e1806ab5db7126631f74ea7716616cf3c083a182305",
+  "code": "49a71fb3efbe0b3d921495705e1fc9ae86de49cc",
+  "iou_main": 0.5,
+  "iou_loose": 0.3,
+  "fp_budget_per_image": 0.1,
+  "operational_threshold": 0.1,
+  "torso_zone": {
+    "x": [
+      0.2,
+      0.8
+    ],
+    "y": [
+      0.15,
+      0.7
+    ]
+  },
+  "all": {
+    "n_images": 144,
+    "n_tracks": 76,
+    "ground_truth": {
+      "images_with_target_bib": 45,
+      "target_boxes": 45,
+      "target_readable": 18,
+      "other_boxes": 8,
+      "images_without_bib": 98,
+      "box_error_images": 0
+    },
+    "ap_all_iou0.5": 0.22,
+    "ap_target_iou0.5": 0.215,
+    "ap_all_iou0.3": 0.261,
+    "ap_target_iou0.3": 0.254,
+    "primary_iou0.5": {
+      "threshold": 0.1434,
+      "target_recall": {
+        "k": 10,
+        "n": 45,
+        "p": 0.222,
+        "ci95_wilson": [
+          0.125,
+          0.363
+        ]
+      },
+      "ci95_track_bootstrap": [
+        0.093,
+        0.36
+      ]
+    },
+    "primary_iou0.3": {
+      "threshold": 0.1408,
+      "target_recall": {
+        "k": 12,
+        "n": 45,
+        "p": 0.267,
+        "ci95_wilson": [
+          0.16,
+          0.41
+        ]
+      },
+      "ci95_track_bootstrap": [
+        0.139,
+        0.404
+      ]
+    },
+    "at_threshold_0.10": {
+      "iou0.5": {
+        "target_recall": {
+          "all": {
+            "k": 19,
+            "n": 45,
+            "p": 0.422,
+            "ci95_wilson": [
+              0.29,
+              0.567
+            ]
+          },
+          "readable": {
+            "k": 12,
+            "n": 18,
+            "p": 0.667,
+            "ci95_wilson": [
+              0.437,
+              0.837
+            ]
+          },
+          "not_readable": {
+            "k": 7,
+            "n": 27,
+            "p": 0.259,
+            "ci95_wilson": [
+              0.132,
+              0.447
+            ]
+          },
+          "source=erdmannsdorf": {
+            "k": 7,
+            "n": 12,
+            "p": 0.583,
+            "ci95_wilson": [
+              0.32,
+              0.807
+            ]
+          },
+          "source=rollski_oederan_kontrollpunkt": {
+            "k": 12,
+            "n": 33,
+            "p": 0.364,
+            "ci95_wilson": [
+              0.222,
+              0.534
+            ]
+          },
+          "layer=A": {
+            "k": 13,
+            "n": 18,
+            "p": 0.722,
+            "ci95_wilson": [
+              0.491,
+              0.875
+            ]
+          },
+          "layer=B": {
+            "k": 6,
+            "n": 27,
+            "p": 0.222,
+            "ci95_wilson": [
+              0.106,
+              0.408
+            ]
+          },
+          "bib_height <12 px": {
+            "k": 1,
+            "n": 1,
+            "p": 1.0,
+            "ci95_wilson": [
+              0.207,
+              1.0
+            ]
+          },
+          "bib_height 12-16 px": {
+            "k": 1,
+            "n": 11,
+            "p": 0.091,
+            "ci95_wilson": [
+              0.016,
+              0.377
+            ]
+          },
+          "bib_height 16-22 px": {
+            "k": 5,
+            "n": 16,
+            "p": 0.312,
+            "ci95_wilson": [
+              0.142,
+              0.556
+            ]
+          },
+          "bib_height >=22 px": {
+            "k": 12,
+            "n": 17,
+            "p": 0.706,
+            "ci95_wilson": [
+              0.469,
+              0.867
+            ]
+          },
+          "erdmannsdorf/A/readable=True": {
+            "k": 4,
+            "n": 4,
+            "p": 1.0,
+            "ci95_wilson": [
+              0.51,
+              1.0
+            ]
+          },
+          "erdmannsdorf/A/readable=False": {
+            "k": 2,
+            "n": 4,
+            "p": 0.5,
+            "ci95_wilson": [
+              0.15,
+              0.85
+            ]
+          },
+          "erdmannsdorf/B/readable=True": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ci95_wilson": null
+          },
+          "erdmannsdorf/B/readable=False": {
+            "k": 1,
+            "n": 4,
+            "p": 0.25,
+            "ci95_wilson": [
+              0.046,
+              0.699
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/A/readable=True": {
+            "k": 6,
+            "n": 8,
+            "p": 0.75,
+            "ci95_wilson": [
+              0.409,
+              0.929
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/A/readable=False": {
+            "k": 1,
+            "n": 2,
+            "p": 0.5,
+            "ci95_wilson": [
+              0.095,
+              0.905
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/B/readable=True": {
+            "k": 2,
+            "n": 6,
+            "p": 0.333,
+            "ci95_wilson": [
+              0.097,
+              0.7
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/B/readable=False": {
+            "k": 3,
+            "n": 17,
+            "p": 0.176,
+            "ci95_wilson": [
+              0.062,
+              0.41
+            ]
+          }
+        },
+        "other_boxes_found": {
+          "k": 2,
+          "n": 8,
+          "p": 0.25,
+          "ci95_wilson": [
+            0.071,
+            0.591
+          ]
+        },
+        "fp_per_image": 0.424,
+        "fp_per_image_without_bib": 0.459,
+        "images_without_bib_with_fp": {
+          "k": 23,
+          "n": 98,
+          "p": 0.235,
+          "ci95_wilson": [
+            0.162,
+            0.328
+          ]
+        }
+      },
+      "iou0.3": {
+        "target_recall": {
+          "all": {
+            "k": 21,
+            "n": 45,
+            "p": 0.467,
+            "ci95_wilson": [
+              0.329,
+              0.609
+            ]
+          },
+          "readable": {
+            "k": 12,
+            "n": 18,
+            "p": 0.667,
+            "ci95_wilson": [
+              0.437,
+              0.837
+            ]
+          },
+          "not_readable": {
+            "k": 9,
+            "n": 27,
+            "p": 0.333,
+            "ci95_wilson": [
+              0.186,
+              0.522
+            ]
+          },
+          "source=erdmannsdorf": {
+            "k": 8,
+            "n": 12,
+            "p": 0.667,
+            "ci95_wilson": [
+              0.391,
+              0.862
+            ]
+          },
+          "source=rollski_oederan_kontrollpunkt": {
+            "k": 13,
+            "n": 33,
+            "p": 0.394,
+            "ci95_wilson": [
+              0.247,
+              0.563
+            ]
+          },
+          "layer=A": {
+            "k": 14,
+            "n": 18,
+            "p": 0.778,
+            "ci95_wilson": [
+              0.548,
+              0.91
+            ]
+          },
+          "layer=B": {
+            "k": 7,
+            "n": 27,
+            "p": 0.259,
+            "ci95_wilson": [
+              0.132,
+              0.447
+            ]
+          },
+          "bib_height <12 px": {
+            "k": 1,
+            "n": 1,
+            "p": 1.0,
+            "ci95_wilson": [
+              0.207,
+              1.0
+            ]
+          },
+          "bib_height 12-16 px": {
+            "k": 2,
+            "n": 11,
+            "p": 0.182,
+            "ci95_wilson": [
+              0.051,
+              0.477
+            ]
+          },
+          "bib_height 16-22 px": {
+            "k": 6,
+            "n": 16,
+            "p": 0.375,
+            "ci95_wilson": [
+              0.185,
+              0.614
+            ]
+          },
+          "bib_height >=22 px": {
+            "k": 12,
+            "n": 17,
+            "p": 0.706,
+            "ci95_wilson": [
+              0.469,
+              0.867
+            ]
+          },
+          "erdmannsdorf/A/readable=True": {
+            "k": 4,
+            "n": 4,
+            "p": 1.0,
+            "ci95_wilson": [
+              0.51,
+              1.0
+            ]
+          },
+          "erdmannsdorf/A/readable=False": {
+            "k": 3,
+            "n": 4,
+            "p": 0.75,
+            "ci95_wilson": [
+              0.301,
+              0.954
+            ]
+          },
+          "erdmannsdorf/B/readable=True": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ci95_wilson": null
+          },
+          "erdmannsdorf/B/readable=False": {
+            "k": 1,
+            "n": 4,
+            "p": 0.25,
+            "ci95_wilson": [
+              0.046,
+              0.699
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/A/readable=True": {
+            "k": 6,
+            "n": 8,
+            "p": 0.75,
+            "ci95_wilson": [
+              0.409,
+              0.929
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/A/readable=False": {
+            "k": 1,
+            "n": 2,
+            "p": 0.5,
+            "ci95_wilson": [
+              0.095,
+              0.905
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/B/readable=True": {
+            "k": 2,
+            "n": 6,
+            "p": 0.333,
+            "ci95_wilson": [
+              0.097,
+              0.7
+            ]
+          },
+          "rollski_oederan_kontrollpunkt/B/readable=False": {
+            "k": 4,
+            "n": 17,
+            "p": 0.235,
+            "ci95_wilson": [
+              0.096,
+              0.473
+            ]
+          }
+        },
+        "other_boxes_found": {
+          "k": 2,
+          "n": 8,
+          "p": 0.25,
+          "ci95_wilson": [
+            0.071,
+            0.591
+          ]
+        },
+        "fp_per_image": 0.41,
+        "fp_per_image_without_bib": 0.459,
+        "images_without_bib_with_fp": {
+          "k": 23,
+          "n": 98,
+          "p": 0.235,
+          "ci95_wilson": [
+            0.162,
+            0.328
+          ]
+        }
+      }
+    },
+    "operational_hit": {
+      "image_confusion": {
+        "target_visible=False/operational_hit=False": 85,
+        "target_visible=False/operational_hit=True": 14,
+        "target_visible=True/operational_hit=False": 22,
+        "target_visible=True/operational_hit=True": 23
+      },
+      "best_torso_box_is": {
+        "fp": 18,
+        "target": 19
+      },
+      "note": "box kind by IoU >= 0.3 against any ground-truth BIB"
+    },
+    "zone_check": {
+      "other_boxes_centre_in_torso": {
+        "k": 5,
+        "n": 8,
+        "p": 0.625,
+        "ci95_wilson": [
+          0.306,
+          0.863
+        ]
+      },
+      "target_boxes_centre_in_torso": {
+        "k": 41,
+        "n": 45,
+        "p": 0.911,
+        "ci95_wilson": [
+          0.793,
+          0.965
+        ]
+      }
+    },
+    "tracks_with_visible_target_found": {
+      "erdmannsdorf": {
+        "k": 5,
+        "n": 6,
+        "p": 0.833,
+        "ci95_wilson": [
+          0.436,
+          0.97
+        ]
+      },
+      "rollski_oederan_kontrollpunkt": {
+        "k": 10,
+        "n": 17,
+        "p": 0.588,
+        "ci95_wilson": [
+          0.36,
+          0.784
+        ]
+      }
+    },
+    "score_distribution": {
+      "matched_target": {
+        "n": 44,
+        "0.5": 0.089,
+        "0.9": 0.166
+      },
+      "false_positive": {
+        "n": 36853,
+        "0.5": 0.017,
+        "0.9": 0.031
+      }
+    }
+  },
+  "by_source": {
+    "erdmannsdorf": {
+      "n_images": 68,
+      "n_tracks": 38,
+      "ground_truth": {
+        "images_with_target_bib": 12,
+        "target_boxes": 12,
+        "target_readable": 4,
+        "other_boxes": 2,
+        "images_without_bib": 55,
+        "box_error_images": 0
+      },
+      "ap_all_iou0.5": 0.268,
+      "ap_target_iou0.5": 0.23,
+      "ap_all_iou0.3": 0.293,
+      "ap_target_iou0.3": 0.256,
+      "primary_iou0.5": {
+        "threshold": 0.1564,
+        "target_recall": {
+          "k": 3,
+          "n": 12,
+          "p": 0.25,
+          "ci95_wilson": [
+            0.089,
+            0.532
+          ]
+        },
+        "ci95_track_bootstrap": [
+          0.0,
+          0.5
+        ]
+      },
+      "primary_iou0.3": {
+        "threshold": 0.1564,
+        "target_recall": {
+          "k": 3,
+          "n": 12,
+          "p": 0.25,
+          "ci95_wilson": [
+            0.089,
+            0.532
+          ]
+        },
+        "ci95_track_bootstrap": [
+          0.0,
+          0.5
+        ]
+      },
+      "at_threshold_0.10": {
+        "iou0.5": {
+          "target_recall": {
+            "all": {
+              "k": 7,
+              "n": 12,
+              "p": 0.583,
+              "ci95_wilson": [
+                0.32,
+                0.807
+              ]
+            },
+            "readable": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "not_readable": {
+              "k": 3,
+              "n": 8,
+              "p": 0.375,
+              "ci95_wilson": [
+                0.137,
+                0.694
+              ]
+            },
+            "source=erdmannsdorf": {
+              "k": 7,
+              "n": 12,
+              "p": 0.583,
+              "ci95_wilson": [
+                0.32,
+                0.807
+              ]
+            },
+            "layer=A": {
+              "k": 6,
+              "n": 8,
+              "p": 0.75,
+              "ci95_wilson": [
+                0.409,
+                0.929
+              ]
+            },
+            "layer=B": {
+              "k": 1,
+              "n": 4,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.046,
+                0.699
+              ]
+            },
+            "bib_height <12 px": {
+              "k": 1,
+              "n": 1,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.207,
+                1.0
+              ]
+            },
+            "bib_height 12-16 px": {
+              "k": 0,
+              "n": 3,
+              "p": 0.0,
+              "ci95_wilson": [
+                0.0,
+                0.562
+              ]
+            },
+            "bib_height 16-22 px": {
+              "k": 2,
+              "n": 4,
+              "p": 0.5,
+              "ci95_wilson": [
+                0.15,
+                0.85
+              ]
+            },
+            "bib_height >=22 px": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "erdmannsdorf/A/readable=True": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "erdmannsdorf/A/readable=False": {
+              "k": 2,
+              "n": 4,
+              "p": 0.5,
+              "ci95_wilson": [
+                0.15,
+                0.85
+              ]
+            },
+            "erdmannsdorf/B/readable=True": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ci95_wilson": null
+            },
+            "erdmannsdorf/B/readable=False": {
+              "k": 1,
+              "n": 4,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.046,
+                0.699
+              ]
+            }
+          },
+          "other_boxes_found": {
+            "k": 1,
+            "n": 2,
+            "p": 0.5,
+            "ci95_wilson": [
+              0.095,
+              0.905
+            ]
+          },
+          "fp_per_image": 0.5,
+          "fp_per_image_without_bib": 0.564,
+          "images_without_bib_with_fp": {
+            "k": 14,
+            "n": 55,
+            "p": 0.255,
+            "ci95_wilson": [
+              0.158,
+              0.383
+            ]
+          }
+        },
+        "iou0.3": {
+          "target_recall": {
+            "all": {
+              "k": 8,
+              "n": 12,
+              "p": 0.667,
+              "ci95_wilson": [
+                0.391,
+                0.862
+              ]
+            },
+            "readable": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "not_readable": {
+              "k": 4,
+              "n": 8,
+              "p": 0.5,
+              "ci95_wilson": [
+                0.215,
+                0.785
+              ]
+            },
+            "source=erdmannsdorf": {
+              "k": 8,
+              "n": 12,
+              "p": 0.667,
+              "ci95_wilson": [
+                0.391,
+                0.862
+              ]
+            },
+            "layer=A": {
+              "k": 7,
+              "n": 8,
+              "p": 0.875,
+              "ci95_wilson": [
+                0.529,
+                0.978
+              ]
+            },
+            "layer=B": {
+              "k": 1,
+              "n": 4,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.046,
+                0.699
+              ]
+            },
+            "bib_height <12 px": {
+              "k": 1,
+              "n": 1,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.207,
+                1.0
+              ]
+            },
+            "bib_height 12-16 px": {
+              "k": 0,
+              "n": 3,
+              "p": 0.0,
+              "ci95_wilson": [
+                0.0,
+                0.562
+              ]
+            },
+            "bib_height 16-22 px": {
+              "k": 3,
+              "n": 4,
+              "p": 0.75,
+              "ci95_wilson": [
+                0.301,
+                0.954
+              ]
+            },
+            "bib_height >=22 px": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "erdmannsdorf/A/readable=True": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ci95_wilson": [
+                0.51,
+                1.0
+              ]
+            },
+            "erdmannsdorf/A/readable=False": {
+              "k": 3,
+              "n": 4,
+              "p": 0.75,
+              "ci95_wilson": [
+                0.301,
+                0.954
+              ]
+            },
+            "erdmannsdorf/B/readable=True": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ci95_wilson": null
+            },
+            "erdmannsdorf/B/readable=False": {
+              "k": 1,
+              "n": 4,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.046,
+                0.699
+              ]
+            }
+          },
+          "other_boxes_found": {
+            "k": 1,
+            "n": 2,
+            "p": 0.5,
+            "ci95_wilson": [
+              0.095,
+              0.905
+            ]
+          },
+          "fp_per_image": 0.485,
+          "fp_per_image_without_bib": 0.564,
+          "images_without_bib_with_fp": {
+            "k": 14,
+            "n": 55,
+            "p": 0.255,
+            "ci95_wilson": [
+              0.158,
+              0.383
+            ]
+          }
+        }
+      },
+      "operational_hit": {
+        "image_confusion": {
+          "target_visible=False/operational_hit=False": 45,
+          "target_visible=False/operational_hit=True": 11,
+          "target_visible=True/operational_hit=False": 6,
+          "target_visible=True/operational_hit=True": 6
+        },
+        "best_torso_box_is": {
+          "fp": 11,
+          "target": 6
+        },
+        "note": "box kind by IoU >= 0.3 against any ground-truth BIB"
+      },
+      "zone_check": {
+        "other_boxes_centre_in_torso": {
+          "k": 0,
+          "n": 2,
+          "p": 0.0,
+          "ci95_wilson": [
+            0.0,
+            0.658
+          ]
+        },
+        "target_boxes_centre_in_torso": {
+          "k": 10,
+          "n": 12,
+          "p": 0.833,
+          "ci95_wilson": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "tracks_with_visible_target_found": {
+        "erdmannsdorf": {
+          "k": 5,
+          "n": 6,
+          "p": 0.833,
+          "ci95_wilson": [
+            0.436,
+            0.97
+          ]
+        }
+      },
+      "score_distribution": {
+        "matched_target": {
+          "n": 12,
+          "0.5": 0.138,
+          "0.9": 0.166
+        },
+        "false_positive": {
+          "n": 17727,
+          "0.5": 0.017,
+          "0.9": 0.032
+        }
+      }
+    },
+    "rollski_oederan_kontrollpunkt": {
+      "n_images": 76,
+      "n_tracks": 38,
+      "ground_truth": {
+        "images_with_target_bib": 33,
+        "target_boxes": 33,
+        "target_readable": 14,
+        "other_boxes": 6,
+        "images_without_bib": 43,
+        "box_error_images": 0
+      },
+      "ap_all_iou0.5": 0.236,
+      "ap_target_iou0.5": 0.244,
+      "ap_all_iou0.3": 0.307,
+      "ap_target_iou0.3": 0.316,
+      "primary_iou0.5": {
+        "threshold": 0.1377,
+        "target_recall": {
+          "k": 7,
+          "n": 33,
+          "p": 0.212,
+          "ci95_wilson": [
+            0.107,
+            0.378
+          ]
+        },
+        "ci95_track_bootstrap": [
+          0.077,
+          0.375
+        ]
+      },
+      "primary_iou0.3": {
+        "threshold": 0.1297,
+        "target_recall": {
+          "k": 10,
+          "n": 33,
+          "p": 0.303,
+          "ci95_wilson": [
+            0.174,
+            0.473
+          ]
+        },
+        "ci95_track_bootstrap": [
+          0.143,
+          0.478
+        ]
+      },
+      "at_threshold_0.10": {
+        "iou0.5": {
+          "target_recall": {
+            "all": {
+              "k": 12,
+              "n": 33,
+              "p": 0.364,
+              "ci95_wilson": [
+                0.222,
+                0.534
+              ]
+            },
+            "readable": {
+              "k": 8,
+              "n": 14,
+              "p": 0.571,
+              "ci95_wilson": [
+                0.326,
+                0.786
+              ]
+            },
+            "not_readable": {
+              "k": 4,
+              "n": 19,
+              "p": 0.211,
+              "ci95_wilson": [
+                0.085,
+                0.433
+              ]
+            },
+            "source=rollski_oederan_kontrollpunkt": {
+              "k": 12,
+              "n": 33,
+              "p": 0.364,
+              "ci95_wilson": [
+                0.222,
+                0.534
+              ]
+            },
+            "layer=A": {
+              "k": 7,
+              "n": 10,
+              "p": 0.7,
+              "ci95_wilson": [
+                0.397,
+                0.892
+              ]
+            },
+            "layer=B": {
+              "k": 5,
+              "n": 23,
+              "p": 0.217,
+              "ci95_wilson": [
+                0.097,
+                0.419
+              ]
+            },
+            "bib_height <12 px": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ci95_wilson": null
+            },
+            "bib_height 12-16 px": {
+              "k": 1,
+              "n": 8,
+              "p": 0.125,
+              "ci95_wilson": [
+                0.022,
+                0.471
+              ]
+            },
+            "bib_height 16-22 px": {
+              "k": 3,
+              "n": 12,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.089,
+                0.532
+              ]
+            },
+            "bib_height >=22 px": {
+              "k": 8,
+              "n": 13,
+              "p": 0.615,
+              "ci95_wilson": [
+                0.355,
+                0.823
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/A/readable=True": {
+              "k": 6,
+              "n": 8,
+              "p": 0.75,
+              "ci95_wilson": [
+                0.409,
+                0.929
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/A/readable=False": {
+              "k": 1,
+              "n": 2,
+              "p": 0.5,
+              "ci95_wilson": [
+                0.095,
+                0.905
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/B/readable=True": {
+              "k": 2,
+              "n": 6,
+              "p": 0.333,
+              "ci95_wilson": [
+                0.097,
+                0.7
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/B/readable=False": {
+              "k": 3,
+              "n": 17,
+              "p": 0.176,
+              "ci95_wilson": [
+                0.062,
+                0.41
+              ]
+            }
+          },
+          "other_boxes_found": {
+            "k": 1,
+            "n": 6,
+            "p": 0.167,
+            "ci95_wilson": [
+              0.03,
+              0.564
+            ]
+          },
+          "fp_per_image": 0.355,
+          "fp_per_image_without_bib": 0.326,
+          "images_without_bib_with_fp": {
+            "k": 9,
+            "n": 43,
+            "p": 0.209,
+            "ci95_wilson": [
+              0.114,
+              0.352
+            ]
+          }
+        },
+        "iou0.3": {
+          "target_recall": {
+            "all": {
+              "k": 13,
+              "n": 33,
+              "p": 0.394,
+              "ci95_wilson": [
+                0.247,
+                0.563
+              ]
+            },
+            "readable": {
+              "k": 8,
+              "n": 14,
+              "p": 0.571,
+              "ci95_wilson": [
+                0.326,
+                0.786
+              ]
+            },
+            "not_readable": {
+              "k": 5,
+              "n": 19,
+              "p": 0.263,
+              "ci95_wilson": [
+                0.118,
+                0.488
+              ]
+            },
+            "source=rollski_oederan_kontrollpunkt": {
+              "k": 13,
+              "n": 33,
+              "p": 0.394,
+              "ci95_wilson": [
+                0.247,
+                0.563
+              ]
+            },
+            "layer=A": {
+              "k": 7,
+              "n": 10,
+              "p": 0.7,
+              "ci95_wilson": [
+                0.397,
+                0.892
+              ]
+            },
+            "layer=B": {
+              "k": 6,
+              "n": 23,
+              "p": 0.261,
+              "ci95_wilson": [
+                0.125,
+                0.465
+              ]
+            },
+            "bib_height <12 px": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ci95_wilson": null
+            },
+            "bib_height 12-16 px": {
+              "k": 2,
+              "n": 8,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.071,
+                0.591
+              ]
+            },
+            "bib_height 16-22 px": {
+              "k": 3,
+              "n": 12,
+              "p": 0.25,
+              "ci95_wilson": [
+                0.089,
+                0.532
+              ]
+            },
+            "bib_height >=22 px": {
+              "k": 8,
+              "n": 13,
+              "p": 0.615,
+              "ci95_wilson": [
+                0.355,
+                0.823
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/A/readable=True": {
+              "k": 6,
+              "n": 8,
+              "p": 0.75,
+              "ci95_wilson": [
+                0.409,
+                0.929
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/A/readable=False": {
+              "k": 1,
+              "n": 2,
+              "p": 0.5,
+              "ci95_wilson": [
+                0.095,
+                0.905
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/B/readable=True": {
+              "k": 2,
+              "n": 6,
+              "p": 0.333,
+              "ci95_wilson": [
+                0.097,
+                0.7
+              ]
+            },
+            "rollski_oederan_kontrollpunkt/B/readable=False": {
+              "k": 4,
+              "n": 17,
+              "p": 0.235,
+              "ci95_wilson": [
+                0.096,
+                0.473
+              ]
+            }
+          },
+          "other_boxes_found": {
+            "k": 1,
+            "n": 6,
+            "p": 0.167,
+            "ci95_wilson": [
+              0.03,
+              0.564
+            ]
+          },
+          "fp_per_image": 0.342,
+          "fp_per_image_without_bib": 0.326,
+          "images_without_bib_with_fp": {
+            "k": 9,
+            "n": 43,
+            "p": 0.209,
+            "ci95_wilson": [
+              0.114,
+              0.352
+            ]
+          }
+        }
+      },
+      "operational_hit": {
+        "image_confusion": {
+          "target_visible=False/operational_hit=False": 40,
+          "target_visible=False/operational_hit=True": 3,
+          "target_visible=True/operational_hit=False": 16,
+          "target_visible=True/operational_hit=True": 17
+        },
+        "best_torso_box_is": {
+          "fp": 7,
+          "target": 13
+        },
+        "note": "box kind by IoU >= 0.3 against any ground-truth BIB"
+      },
+      "zone_check": {
+        "other_boxes_centre_in_torso": {
+          "k": 5,
+          "n": 6,
+          "p": 0.833,
+          "ci95_wilson": [
+            0.436,
+            0.97
+          ]
+        },
+        "target_boxes_centre_in_torso": {
+          "k": 31,
+          "n": 33,
+          "p": 0.939,
+          "ci95_wilson": [
+            0.804,
+            0.983
+          ]
+        }
+      },
+      "tracks_with_visible_target_found": {
+        "rollski_oederan_kontrollpunkt": {
+          "k": 10,
+          "n": 17,
+          "p": 0.588,
+          "ci95_wilson": [
+            0.36,
+            0.784
+          ]
+        }
+      },
+      "score_distribution": {
+        "matched_target": {
+          "n": 32,
+          "0.5": 0.066,
+          "0.9": 0.164
+        },
+        "false_positive": {
+          "n": 19126,
+          "0.5": 0.017,
+          "0.9": 0.03
+        }
+      }
+    }
+  }
+}

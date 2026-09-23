@@ -319,5 +319,77 @@ class TestQuellenvorschlag(unittest.TestCase):
         lauf = self._video("debug/m2-B-rollski-sport.mp4", ".tracks.jsonl")
         self.assertEqual(self._library().guess_source(lauf), echt)
 
+class TestAnnotationSets(unittest.TestCase):
+    """Named annotation sets next to the original BIB dataset list."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.reviews = root / "review" / "reviews.json"
+        set_dir = self.reviews.parent / "annotation_sets" / "demo"
+        (set_dir / "crops" / "s" / "track-0001").mkdir(parents=True)
+        (set_dir / "crops" / "s" / "track-0001" / "t1.jpg").write_bytes(b"\xff\xd8bild")
+        (root / "geheim.jpg").write_bytes(b"x")
+        self.set_dir = set_dir
+        (set_dir / "worklist.json").write_text(json.dumps({
+            "name": "demo", "schema": {"require_owner": True, "require_readability": True},
+            "image_root": str(set_dir / "crops"),
+            "images": [{"scene": "s", "crop": "track-0001/t1.jpg", "track_id": 1, "timestamp": 1.0,
+                        "person_in_crop": [0, 0, 5, 5]}]}))
+        self.httpd = server.build_server(root, self.reviews, "127.0.0.1", 0)
+        self.httpd.RequestHandlerClass.library._ffprobe = None
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self.thread.join(timeout=5)
+        self.tmp.cleanup()
+
+    def request(self, path: str, payload: dict | None = None):
+        data = json.dumps(payload).encode() if payload is not None else None
+        req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data=data,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as res:
+                return res.status, res.read()
+        except urllib.error.HTTPError as err:
+            return err.code, err.read()
+
+    def test_set_is_listed_and_served(self):
+        status, body = self.request("/api/annotation/worklist?set=demo")
+        data = json.loads(body)
+        self.assertEqual(status, 200)
+        self.assertTrue(data["schema"]["require_owner"])
+        self.assertEqual(data["image_prefix"], "/media-annotation/demo/")
+        self.assertEqual(data["progress"]["incomplete"], 0)
+        status, body = self.request("/media-annotation/demo/s/track-0001/t1.jpg")
+        self.assertEqual((status, body), (200, b"\xff\xd8bild"))
+        status, _ = self.request("/media-annotation/demo/../../../geheim.jpg")
+        self.assertIn(status, (403, 404))
+
+    def test_owner_is_validated_and_stored_in_the_set(self):
+        status, body = self.request("/api/annotation/box", {
+            "set": "demo", "key": "s/track-0001/t1.jpg", "scene": "s", "track_id": 1, "timestamp": 1.0,
+            "state": "boxes", "boxes": [{"x1": 0, "y1": 0, "x2": 3, "y2": 3, "target_track": True}]})
+        self.assertEqual(status, 200)
+        self.assertFalse(json.loads(body)["entry"]["complete"])
+        self.assertTrue((self.set_dir / "ground_truth.json").is_file())
+        self.assertFalse((self.reviews.parent / "bib_box_ground_truth.json").exists())
+        status, _ = self.request("/api/annotation/box", {
+            "set": "demo", "key": "s/track-0001/t1.jpg", "scene": "s", "track_id": 1, "timestamp": 1.0,
+            "state": "boxes", "boxes": [{"x1": 0, "y1": 0, "x2": 3, "y2": 3, "target_track": "ja"}]})
+        self.assertEqual(status, 400)
+
+    def test_unknown_set_and_default_list(self):
+        status, _ = self.request("/api/annotation/worklist?set=gibtsnicht")
+        self.assertEqual(status, 404)
+        status, body = self.request("/api/annotation/worklist")
+        self.assertEqual(status, 200)
+        self.assertFalse(json.loads(body)["available"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

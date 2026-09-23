@@ -1,0 +1,1592 @@
+{
+  "archive_name": "holdout-v1-bibs-dev2-crops.tar.zst",
+  "archive_sha256": "128171982838b8b4aebe0d4f7b123a0e83d487d95ee2cb4a22191850cb477ce6",
+  "archive_size_bytes": 7178510,
+  "uncompressed_size_bytes": 7404634,
+  "num_files": 316,
+  "created_at": "2026-09-23T21:51:38+02:00",
+  "description": "Crops of the holdout-v1-bibs-dev2 annotation set (review/holdout_bib_gt_dev2_sample.py, seed 20260925), drawn before any judgement.",
+  "restore": "git lfs pull --include artifacts/holdout-v1-bibs-dev2-crops.tar.zst && zstd -dc artifacts/holdout-v1-bibs-dev2-crops.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0004/t000960.100.jpg",
+      "size_bytes": 3867,
+      "sha256": "d98c856cac866050c248880daad0f0ab9d9e2253ad01ea0dd80377e91fb7ad2a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0004/t000962.733.jpg",
+      "size_bytes": 7366,
+      "sha256": "d5c626b8919ff03371bd54fcb2b1de5eedacc15ef8500ce69f8391faf4ef8ca4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0006/t000985.733.jpg",
+      "size_bytes": 49195,
+      "sha256": "54e437b77a2c06bbc4928690babd92ad18df017c221a0ac91d5b2d518dcd61e6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0006/t000994.633.jpg",
+      "size_bytes": 47177,
+      "sha256": "9797b9aa10482b66f06571e51e2d43718be2fa2d4ab52588096c7d26038191ff"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0008/t000963.533.jpg",
+      "size_bytes": 5829,
+      "sha256": "e9be4531e907eb88b229df92df6ea1214836618fb204247bc1ec6e3c57b922ad"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0008/t000973.933.jpg",
+      "size_bytes": 87083,
+      "sha256": "0bfae6b28909dfcd437f5f8e0db727f920f34555a71b66120ee04b1adf11ff7c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0021/t000975.233.jpg",
+      "size_bytes": 5120,
+      "sha256": "e2716c62e196179100367b2b0206ae7cac89b5a213866f360b7782a40b244628"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0021/t000976.233.jpg",
+      "size_bytes": 6435,
+      "sha256": "7a99e2c5a9226238060d7a84bfa51c84dc491049e89f4b10215d9bc90b6875e1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0022/t000968.633.jpg",
+      "size_bytes": 25228,
+      "sha256": "29aace6e0937a5115996d02a23bb9c10aa877cf441917a6510efaa7f4ae43ae8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0022/t000969.233.jpg",
+      "size_bytes": 11394,
+      "sha256": "3d03cc07faa88c7dd7842ff2044c998bb1272f5d7544ea32506ca3a7fb2e3b5b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0023/t000970.933.jpg",
+      "size_bytes": 48424,
+      "sha256": "c4be5b25347c0658fbb4f6e22d4328da48bd91e35f1ed6b51fa7d7df38431f9b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0023/t000971.833.jpg",
+      "size_bytes": 9271,
+      "sha256": "f0a1f012fc724039c00dc0de4399614c1c12b592c57768bfe30527fc44fae81c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0026/t000977.933.jpg",
+      "size_bytes": 90572,
+      "sha256": "3f7fc59aaea18bc9b322b1c644a8cda91667b9a95fbd45e631ee6d7a4cc3b293"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0026/t000978.433.jpg",
+      "size_bytes": 98814,
+      "sha256": "4a6ab3ea527e6ac5d6d7ea34ea9014064c0772cc10968c0e801c6916bf8049ef"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0032/t000974.733.jpg",
+      "size_bytes": 32549,
+      "sha256": "96f24ee7b5d68a866035a61c7a7251c341e0359a43f3f3dcf2a191bd5db7207c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0045/t000997.833.jpg",
+      "size_bytes": 4066,
+      "sha256": "f8fa5b6204ddc6f250f6bd82224950133028b8f2a6c6682702f62c7237304a0f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0045/t001000.330.jpg",
+      "size_bytes": 8672,
+      "sha256": "6885d8699905a662857951aee6a35e11eeac8d5447f3500725f3319cadf96a53"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0051/t000998.833.jpg",
+      "size_bytes": 27656,
+      "sha256": "85bba3dd33c1666458f38fd5f827c973c8327458eea3b0da2fde2598931898a0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0072/t001013.430.jpg",
+      "size_bytes": 69391,
+      "sha256": "24829368c215b4093b7055d5610c342d429d113c885dd93ef339c8241aa8c169"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0072/t001014.530.jpg",
+      "size_bytes": 44018,
+      "sha256": "826c552c4d4cdd188ef481db3ce2f80e74b02ce1d4256e645f7aeca6db1fa292"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0080/t001014.230.jpg",
+      "size_bytes": 44230,
+      "sha256": "7e803c31e84f0f0fe23ec772757a56eee13758e4f15f235d9b6fe98f6fcd1094"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0080/t001015.530.jpg",
+      "size_bytes": 29158,
+      "sha256": "4731956e572eb034e91c1f45b849f19063da3defb857433c2011d9d1b63ad281"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0090/t001020.030.jpg",
+      "size_bytes": 6194,
+      "sha256": "1600e1fd44e3b1f883bf0026cc76049c9c0bba85c6863424d8a51c0be9720ee3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0093/t001036.130.jpg",
+      "size_bytes": 5410,
+      "sha256": "486b94490cd710a86bbddf70b4cc6892b5a68a47367294fac84810756dd3e55b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0093/t001043.800.jpg",
+      "size_bytes": 26031,
+      "sha256": "5057f2f10bb0b2c6e90fec7ce53b4aa5b30456aff1b18c0600842c653cde15fb"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0102/t001057.900.jpg",
+      "size_bytes": 5846,
+      "sha256": "55ba78fa0e327a08fe52ef914d54b52ca7b87c54bd1c8a0db42d9fd659a0292b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0102/t001058.500.jpg",
+      "size_bytes": 7502,
+      "sha256": "d2e19f26eb9174e6517c1b86a1d830904eaceaface03c775205dcff999b74163"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0106/t001053.000.jpg",
+      "size_bytes": 34100,
+      "sha256": "50145bf260064e78c8ef7c460a3c4e2019ef6ea35c664d9deb0d7e88f58e03b0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0106/t001053.600.jpg",
+      "size_bytes": 36813,
+      "sha256": "a84759a276ac52f49e198511a3ddab31c645090cd08fe432dfaf5bf0c22dd0be"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0110/t001053.100.jpg",
+      "size_bytes": 47572,
+      "sha256": "5cd41c40a783213e437dfc5e6dcc12c983bdf601df6f8cd0a6c3a01377c8fce6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0110/t001053.800.jpg",
+      "size_bytes": 45421,
+      "sha256": "07d6bb05f7e79e1c2ff10945e6ce1db1309ab8a6ecea5b4d2059adfb4ac0f757"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0113/t001056.600.jpg",
+      "size_bytes": 5363,
+      "sha256": "c8afc4c218111c0bf4da0c963c435034b46bc174bccb9819a48849c1943d5a10"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0114/t001057.200.jpg",
+      "size_bytes": 2601,
+      "sha256": "39e20bdd93aab2b78148706189eb0977d4ad9f8dade984dcfd481b5f75784915"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0114/t001068.900.jpg",
+      "size_bytes": 2883,
+      "sha256": "43a444f7e0ec3755363a6617838b496eddd70c307110c54e24310afa0919cf24"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0119/t001060.400.jpg",
+      "size_bytes": 16442,
+      "sha256": "78d9822b4053d8c24fd9f6309ab7963a055cc55bbad5d82061d0a59eedf31c63"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0119/t001063.000.jpg",
+      "size_bytes": 40357,
+      "sha256": "d9e74786f0781b2126014d56148ef9624e9ff922473f23d603800b7d2d8efc1b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0120/t001061.800.jpg",
+      "size_bytes": 49562,
+      "sha256": "9ea0130cd4568bc0014c85d03458307d4dd97c9bc788f03e58c5d228822444ad"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0120/t001062.300.jpg",
+      "size_bytes": 58251,
+      "sha256": "0cdd97027adaede922ebeda404e94466d81bf7f14894f4f4614542576fc00d80"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0121/t001064.400.jpg",
+      "size_bytes": 52595,
+      "sha256": "6ee6c5c0a66c6cd0ea1184e17810f15f672209212c9c60f21b6af61a8b0ed1c8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0121/t001068.900.jpg",
+      "size_bytes": 41373,
+      "sha256": "67d816f850a1c6e2c3afc66e98be03b38debe0c6dd8e72efc32f5367961dc7ef"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0123/t001064.300.jpg",
+      "size_bytes": 77575,
+      "sha256": "4694e20f8f0997c5985c7a18dfacaf4897057ee0aca9040fbefab787c23d3eae"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0123/t001064.800.jpg",
+      "size_bytes": 71537,
+      "sha256": "0196e1729de7878a8c92b2248a37806309e4c25f6471333954e3f4afac40ed8a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0124/t001064.500.jpg",
+      "size_bytes": 86615,
+      "sha256": "6d7fb79104dfa2dbadc006fba390775281c54dee949023ee6e3b638bca26713b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0124/t001065.300.jpg",
+      "size_bytes": 66536,
+      "sha256": "eae65bf45e7103d5f395df50342f8d265a6e292e18ff38e656eaf9c9e081ab2d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0125/t001069.800.jpg",
+      "size_bytes": 38450,
+      "sha256": "60243fcae058ea764ac1fbdf20a1f36d95b54415304d01d47e56e5c4df415411"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0125/t001070.300.jpg",
+      "size_bytes": 40406,
+      "sha256": "ca321730dc0234e0635791c50c3ace1d2d567d4ea1b0627ecf28346183f5b308"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0129/t001069.200.jpg",
+      "size_bytes": 70782,
+      "sha256": "0b9bbad598e9dec183c9adc2c3cfbb6975a9ee87d54d255cbb66b164515638a1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0129/t001073.600.jpg",
+      "size_bytes": 63270,
+      "sha256": "2a6565b1d0a058f8bac77b0f9262a351843e413cd2b08a24d596edab000a20e0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0137/t001073.700.jpg",
+      "size_bytes": 6373,
+      "sha256": "639ed07139a3960b4a1cb768537e3597d51394a44fabbb692a9de98ad31b9015"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0137/t001074.200.jpg",
+      "size_bytes": 8224,
+      "sha256": "d081ff98931a4540ea69375c5daba42888dae3088c3ac162e3a1a059e5868b0a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0140/t001128.400.jpg",
+      "size_bytes": 88644,
+      "sha256": "ce7f9242064588578caa1fbfb8ce1767f8f0a8e60b5cc8e0a7a8b5dc0d9ea9db"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0140/t001189.400.jpg",
+      "size_bytes": 120510,
+      "sha256": "6a65e7f31ce922b616c28784191c117d5c2cdbb06a9a26eea4725d4d0542a5ab"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0147/t001076.200.jpg",
+      "size_bytes": 5844,
+      "sha256": "82fc15f9f04e9dd7007cd06a1036584ebc5e86623b3f3c2c1667adb9bd23d010"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0148/t001086.700.jpg",
+      "size_bytes": 4440,
+      "sha256": "17c22be91f5b7f2902cf85cd1b7107155d001342c2b7139304c35c506a149aab"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0148/t001097.500.jpg",
+      "size_bytes": 59567,
+      "sha256": "68dc05e72a4e4f41cc0b22c890359005142de896572214d2cf2f76911ec7ccd8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0158/t001081.800.jpg",
+      "size_bytes": 82692,
+      "sha256": "e03f4672022847e727bfa77ee3e73cc3c6c48695c1c1d039bbc3ba37f496e5ea"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0158/t001082.800.jpg",
+      "size_bytes": 75460,
+      "sha256": "d911a8220eef43000bb54617fe659d678655f36cb978892054024a48181bf1b1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0159/t001081.800.jpg",
+      "size_bytes": 80107,
+      "sha256": "c4fedd256293353d036bfc780ca239b87aead30044e1c013b9b649efca2ec917"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0163/t001096.400.jpg",
+      "size_bytes": 5653,
+      "sha256": "b5ccc95113697f34aa5718ae1e27abc931d98a59e7c2466988f3ec0e5befa649"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0163/t001098.000.jpg",
+      "size_bytes": 7284,
+      "sha256": "653f18f82d947f98bc3900b0b1dab583f0fb21a99929f2514bd6a3118cb71ae3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0164/t001088.700.jpg",
+      "size_bytes": 6271,
+      "sha256": "4c197a74964bc3220d1148ec01d4caa6f1edea74aa8475121fece6b274f0b9af"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0164/t001091.100.jpg",
+      "size_bytes": 6150,
+      "sha256": "62e333eb99e75f9e6a29e9f51e9ae58c4e4ac1b77bf519616c174132ef97a0b4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0168/t001099.000.jpg",
+      "size_bytes": 6508,
+      "sha256": "37ae9104fb841ec2fbea47ad5954ca78b4441f954d941634fa6810e4790bb9d9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0168/t001102.800.jpg",
+      "size_bytes": 6575,
+      "sha256": "4fbbbfcff529f6a17df036443bd428c159d940d3e3ac3a9090a1daef6d18d924"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0169/t001086.000.jpg",
+      "size_bytes": 49535,
+      "sha256": "e0cc8fe98ac12d9141596fb3c785e8006fd9c68fdfe374641b0d3da0805bed65"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0169/t001087.000.jpg",
+      "size_bytes": 64677,
+      "sha256": "94a84df712bd59d0e9a37caa91c56d71fa27656ff311ae5d039775605d99f81f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0173/t001093.400.jpg",
+      "size_bytes": 6821,
+      "sha256": "79d076bdb71b52c0606c8270385a30507904873baf115f10ddc8bec786706978"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0173/t001095.800.jpg",
+      "size_bytes": 9049,
+      "sha256": "76155b10f13811bb3a515f069851fba0323006caabbb0831f4a7e99de4c95275"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0175/t001094.000.jpg",
+      "size_bytes": 7410,
+      "sha256": "61f69afb5b8c2a53a1d26a0b761a51ecde530b1814406e583e6bf82ed0b55968"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0175/t001095.800.jpg",
+      "size_bytes": 8541,
+      "sha256": "ec325d959cdb0bf8026d4ab73238db2753102be16bcde987188bc1607354c68e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0182/t001097.800.jpg",
+      "size_bytes": 8121,
+      "sha256": "22100effca8f9fe64b4e5388138b82e6f594564596fdaca27297d9d9d60ceb9f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0182/t001099.900.jpg",
+      "size_bytes": 43468,
+      "sha256": "5b4b183116dba08cf9c577b363626e4d5545a387cf9d00a3545755822a74794b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0183/t001111.600.jpg",
+      "size_bytes": 5262,
+      "sha256": "69c82bb484789c7f8822a882b50baa42d51a1fb2b92c089d9af33a3c2054afa9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0183/t001112.500.jpg",
+      "size_bytes": 5300,
+      "sha256": "cd53d2c6135fabf26d3880dc9337903759fbede29f7d07b6451a68f35af44d5f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0190/t001102.900.jpg",
+      "size_bytes": 42115,
+      "sha256": "8b527be93973a728b0a737ebeea145c91e4b32aef56e8c924cfcc882ea4a3efa"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0190/t001104.400.jpg",
+      "size_bytes": 39228,
+      "sha256": "f48633e7f44a9ec42bc3267176c603c2f28e0bfdc60ecd7361852a31466dbfb7"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0191/t001103.400.jpg",
+      "size_bytes": 41699,
+      "sha256": "8722720a244177abb77bd3b6136378936b567d84f495f3a5c17a33dd6fd4bb35"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0191/t001104.200.jpg",
+      "size_bytes": 98464,
+      "sha256": "7e1789fbc279795913e37c9a5015ace02ef4dc6e6daefdf1d79977b1c6ddf999"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0199/t001110.700.jpg",
+      "size_bytes": 38195,
+      "sha256": "6086c2a1bf018fc9cdf54f0640bedfadc9cb77a8f63e55b4e0d1428fef380680"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0199/t001113.400.jpg",
+      "size_bytes": 41771,
+      "sha256": "949a9053fb4717517a8c74190e3d6aec3c2024540170795596a9399401169ab5"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0207/t001130.500.jpg",
+      "size_bytes": 5249,
+      "sha256": "2220d504b3c6b4b9b0c9672ab485f5a9401c963e2ed90e7d962d29a740a4e894"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0207/t001131.100.jpg",
+      "size_bytes": 4824,
+      "sha256": "75ce2437b3fe5056c086d9611d641d99e4cab400893bc4b85e519b7d140fe019"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0217/t001135.100.jpg",
+      "size_bytes": 6329,
+      "sha256": "b776d22b83492e8581be73b76e0c935434bdd370b8b894b76f0d537f2b0d3d36"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0217/t001138.100.jpg",
+      "size_bytes": 83310,
+      "sha256": "61404e33f7f0642067671d8612f8253186e9c9f32ab032c0f4c1e15af7ff1c28"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0226/t001162.300.jpg",
+      "size_bytes": 5276,
+      "sha256": "5fe2648837ae32143a91dcd0cdd3349f5cc49c66652fad345751164b5be8e1ad"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0226/t001168.500.jpg",
+      "size_bytes": 19072,
+      "sha256": "08edf88ea2acd3c7af06ef28c3a6aed1ceb39c8e67acab09c127091092e6a526"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0231/t001152.700.jpg",
+      "size_bytes": 65021,
+      "sha256": "d79cb842c1895ac24351bae47d2a07f34f34f15ec29a73267eb5c0cfaf5dc1f2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0240/t001162.300.jpg",
+      "size_bytes": 85954,
+      "sha256": "940383203233c078d8aab70bbdbf67adbefb03a5e68db15d19a054be380e264d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0240/t001162.800.jpg",
+      "size_bytes": 67705,
+      "sha256": "95bd779bd2c323dda1c33342acbd05b700d2a97fe0e8db9e68645145e8ac3664"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0248/t001167.300.jpg",
+      "size_bytes": 50639,
+      "sha256": "b917ea1e51586bb224b607334198a97b3aefd053babb034fdc5fbc12702d667c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0248/t001168.400.jpg",
+      "size_bytes": 6660,
+      "sha256": "a052f304bbce8bda40b989edf810cb27df09f2bb4815db672e262f83bd0bbcac"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0249/t001170.000.jpg",
+      "size_bytes": 76564,
+      "sha256": "db2b51aaa9164689a8bffe6f3dffd11dee0c3b7051dfcc8b46fe0132c06a672b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0249/t001172.500.jpg",
+      "size_bytes": 70378,
+      "sha256": "67b916b22d60cb4bb9de5b8a105c93681570e2074a418da26af44304c35df982"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0255/t001172.900.jpg",
+      "size_bytes": 45145,
+      "sha256": "27f97e6db56329fcb9f87be084649307c6a2276cff905a7ba24273e3fd3c4198"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0255/t001174.100.jpg",
+      "size_bytes": 31677,
+      "sha256": "5199135e2137ff6e0528f3548bc36540f58578a896e8459d39f1018809a09a8f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0256/t001171.100.jpg",
+      "size_bytes": 13883,
+      "sha256": "18ab43b18071437883febb31ac726d307cb894481873fe2796a232ad4a76d9d6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0256/t001171.700.jpg",
+      "size_bytes": 19466,
+      "sha256": "7ff8e3b1755bf644f8c2bce95bb8424e6295e42f605592cfd8badad91cc2a27e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0262/t001175.500.jpg",
+      "size_bytes": 68077,
+      "sha256": "0db1a3bdade1eecd6bb824035579d1cca8e298d340f1820d0ae1e0e2e84add99"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0262/t001177.700.jpg",
+      "size_bytes": 64136,
+      "sha256": "cd7ede23f7d76e6517aca37f9771b204113ea3a32d23c0a48e63d1e97653acdc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0266/t001177.300.jpg",
+      "size_bytes": 4771,
+      "sha256": "040cd3133a8d43e20d92a3017ab7e835e8f7cbfdf42a07cc371d9e943a67b741"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0266/t001180.000.jpg",
+      "size_bytes": 7719,
+      "sha256": "59481efb521c933b6a79ede8b4362087a27665bf95f9c247aa23547f0b161aa2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0276/t001177.100.jpg",
+      "size_bytes": 32436,
+      "sha256": "161028a75b050158e7cfaebc1ad29e9c7d8c20914729278d51c4f4005f7862c9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0276/t001177.700.jpg",
+      "size_bytes": 14085,
+      "sha256": "7b359e856491728042034fffd71995247ca5b61127d3407b3f4c619ae361bee3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0280/t001177.700.jpg",
+      "size_bytes": 5693,
+      "sha256": "61171a8fa73b013528a762078fa0cce5e9225cbef6ab0afdc8589669298e1a04"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0280/t001178.800.jpg",
+      "size_bytes": 7782,
+      "sha256": "9613192448aa3668b248293aefa12ea28bf575c0c572b9678b79c0eaa7f9b3e1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0287/t001183.900.jpg",
+      "size_bytes": 36598,
+      "sha256": "79b2bc45b820ae0677b348abedd4c2e00cc11f9fb7476fb23b29e62764b1dab2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0287/t001187.400.jpg",
+      "size_bytes": 31176,
+      "sha256": "2e525143f4c71274fdbab9ef5afef46766e03394872d1ac3fd38e28ec2ec8912"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0292/t001181.200.jpg",
+      "size_bytes": 40344,
+      "sha256": "ee2645311e0a3854e5390ec7efd118df8ffc6809fffa794b0df7f0cb8a5d5716"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0292/t001185.200.jpg",
+      "size_bytes": 59353,
+      "sha256": "0420a56c8a6011157afa60722833af8f651710210420b989b7208989fae4849f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0294/t001182.000.jpg",
+      "size_bytes": 9895,
+      "sha256": "c3275edaabf337c40bab5aced6394262dc929281a2038132d98b88860674e5a1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0300/t001183.700.jpg",
+      "size_bytes": 5329,
+      "sha256": "acfa8a7c2fa04fc3175df12788ab4516fa9d92dd6eaed8bc7b6caf9f8e62527f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0305/t001187.400.jpg",
+      "size_bytes": 74308,
+      "sha256": "51b3eef67f0fc6ec65d570a6c083466cc09bdc3ef9c3d1178126a325c990e24c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0305/t001188.200.jpg",
+      "size_bytes": 78614,
+      "sha256": "01da1a62301d5a85e0788210940013e08d478530c5507d422c38fbb934b37f15"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0308/t001187.400.jpg",
+      "size_bytes": 8362,
+      "sha256": "bbd1c2edf3e4eeae731ab697701e489d18de98b3c385acb994abba98817cf1ff"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0308/t001188.000.jpg",
+      "size_bytes": 16375,
+      "sha256": "1e4387cc577c3e638532c3016b179c0fa5e50e2087d2143fe15d9c3fd0395b15"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0313/t001188.300.jpg",
+      "size_bytes": 100204,
+      "sha256": "cf21c7212e7e984df3531e630536e0e3c016ecd8cb75d4e6db2e0f65d8e7b1d8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0313/t001190.400.jpg",
+      "size_bytes": 65529,
+      "sha256": "739d5abe1531d5ea114a4b0de7e54ee63026c058d80f69375f6d9d0b6a39070f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0318/t001190.500.jpg",
+      "size_bytes": 13751,
+      "sha256": "c5adf9666061f1eed34ae8220b20f3781b778844dbee620ccfc1ff6476b53c9d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0318/t001191.200.jpg",
+      "size_bytes": 30299,
+      "sha256": "c87c8f4e3bd64871ce7e81653decac31957e8aeb94ce10811c48636fec0c3822"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0320/t001192.500.jpg",
+      "size_bytes": 52565,
+      "sha256": "d67d83aa8b449f4ff9117352d901538f3c31e85f5a502911f55f6a2c0048ef35"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0328/t001199.200.jpg",
+      "size_bytes": 13263,
+      "sha256": "064618cf8e3a07db1c0e93123db72be8be2024e038cbc01d0292d58056f7f8f4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0328/t001200.000.jpg",
+      "size_bytes": 16523,
+      "sha256": "895fa1c696dbd94700bc1e89b477c751160e87b2d2f54ca1c7836bac85007712"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0338/t001205.700.jpg",
+      "size_bytes": 21629,
+      "sha256": "cb0eabf922dab835bc2a78b115c254e8609ea8b9a8093578ed4477bfd4b490f5"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0338/t001207.800.jpg",
+      "size_bytes": 35489,
+      "sha256": "f214304ea30ad2f4d87dc7998b64750a843b9045e4b2edeb1638c2ec2ff2d036"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0353/t001225.900.jpg",
+      "size_bytes": 6967,
+      "sha256": "763a52f325ffacefe6df5c22d9c9b342e745cdee2f7bf37e36d2181c874b63b6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0353/t001234.900.jpg",
+      "size_bytes": 66724,
+      "sha256": "b8415b6f63823854ecdfe25c4262f8d7ea6f7d6643bbeb584211ba537062281e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0367/t001234.800.jpg",
+      "size_bytes": 39639,
+      "sha256": "73e2bc79263e8dce76c470a29f9d8e0a5cfb8cdf399765d83d6c0e352a3ead1e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active2/track-0367/t001235.500.jpg",
+      "size_bytes": 66877,
+      "sha256": "ea536d7f12f928c9e4a9d4de0400932bc8e21458f43c31d5abfb6107dab21f96"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0019/t002206.800.jpg",
+      "size_bytes": 39970,
+      "sha256": "96d337e14bcdebaed8ea9afc67f63c08cdc0752adc7dd7bfeff8cc47ac4f25b1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0019/t002209.600.jpg",
+      "size_bytes": 34085,
+      "sha256": "6477768c339feb643c7aadc73f14c198257ded9cf5167178c951497b935e88d4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0033/t002225.200.jpg",
+      "size_bytes": 11741,
+      "sha256": "24dba435e7c177df45afb5845e152f06e4f3d753d64f69418462d44fc6270e58"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0033/t002227.500.jpg",
+      "size_bytes": 12642,
+      "sha256": "88ef89808b9d7caea2930b80b5ef6a17aab4cb3688843b0a0c078802c0e88fd2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0036/t002228.600.jpg",
+      "size_bytes": 5700,
+      "sha256": "f61d08be9ec3d8528179163e7a141215c0c184d76c0410098c68f212fb1d0234"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0036/t002230.000.jpg",
+      "size_bytes": 4658,
+      "sha256": "e23d146c8e7003c13830370028bcdfd00dc324dd099853a480e06963c3b1c767"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0038/t002232.200.jpg",
+      "size_bytes": 10356,
+      "sha256": "d7e2af4d6fe08111b58452616c34fce505812112994a361bf502a8aba43cbeba"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0038/t002236.400.jpg",
+      "size_bytes": 10257,
+      "sha256": "1a32ecc7055df639cf90d852382b143d18008edae77e5213c2281407bc792bd6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0044/t002246.200.jpg",
+      "size_bytes": 52790,
+      "sha256": "ca46da00f7abadd1f3e8c72ff9296590465ea2e01ae75daf28b1e6411450452b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0044/t002246.900.jpg",
+      "size_bytes": 86728,
+      "sha256": "45c40f0f3e5633933d48429b4beb773d59d03eb8a8c11c73d7923a40187f561c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0048/t002271.300.jpg",
+      "size_bytes": 5356,
+      "sha256": "51dca76a92f42ab56bf4f1394a74645943b96d0e4bee73656ca5d7679c49c7d8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0048/t002278.600.jpg",
+      "size_bytes": 72218,
+      "sha256": "a91464dfca5b5be0965a835b81fdbb695c2b23c0d58e996c0fc469866411c34a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0050/t002266.400.jpg",
+      "size_bytes": 34700,
+      "sha256": "105b242041a0a08425d049c7fa7a31ca7c2fba10c83c60073b1568ffe74eef20"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0050/t002269.000.jpg",
+      "size_bytes": 48570,
+      "sha256": "117c77cfc86253d65a5b4e5f6b34e04ded9f636ea366dfc3e51c54200ad8256f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0057/t002307.500.jpg",
+      "size_bytes": 51855,
+      "sha256": "0dbe8fd049c1b0b0e32c04e9fc7c67d111faa1309bc6ac4e85c2d7bec8c3e003"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0057/t002309.900.jpg",
+      "size_bytes": 45904,
+      "sha256": "ac861ec085091b38bf0972d94539116ce903276378dc24654f8095f6acb54e7a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0060/t002307.800.jpg",
+      "size_bytes": 3451,
+      "sha256": "315a6994776f21d85050202fcbd9e064a02c44a878c946d16083de6391ca94c7"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0060/t002311.400.jpg",
+      "size_bytes": 7813,
+      "sha256": "352ad30bf1187f50190150d972b7efaba819ba48b2ba962493b08a660b92a051"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0072/t002327.800.jpg",
+      "size_bytes": 5017,
+      "sha256": "3da458cccec2f90123e23f4c63462c076b3713f9ec5baa53f1a8f475fe118989"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0072/t002333.000.jpg",
+      "size_bytes": 19234,
+      "sha256": "7063aea615c25d6dab166461a1b865bf52376aa874748fe8581a718a85ac6647"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0074/t002321.300.jpg",
+      "size_bytes": 24587,
+      "sha256": "d795805e0f6c60b45ec2cfa2b6d98030e47cffced0f11b5e3e1589c631d4551e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0081/t002323.400.jpg",
+      "size_bytes": 22401,
+      "sha256": "33edcf8093fef5d1a9123fcf25fcacc81ece40bc76c27c45753fec4c5239ac04"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0081/t002324.100.jpg",
+      "size_bytes": 34188,
+      "sha256": "441412af18cbf352180f1cebea9fcadfef8d5dd949c7fb6ce78583aa48380462"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0082/t002324.100.jpg",
+      "size_bytes": 3087,
+      "sha256": "f7b94b6095a82e0c46600ec6fc5bc5ae38d0de781bc031e5e26e1ef74df1d0a4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0089/t002344.300.jpg",
+      "size_bytes": 6394,
+      "sha256": "cbe82d836798bf24444f5e3af28f5568c390d6807c2566d7b25689d9e83bcd46"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0089/t002347.800.jpg",
+      "size_bytes": 18515,
+      "sha256": "79542260b826d3e520b06dc213fad28bc459911c321fed0aa37091cb75b3eb6b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0094/t002354.400.jpg",
+      "size_bytes": 5207,
+      "sha256": "f80a3c843afa70466b9192c9add9ae356f9ca71a9947fcf418a7cc3f4ab44dc1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0094/t002358.500.jpg",
+      "size_bytes": 15686,
+      "sha256": "8b20e8959dc0f2e35593451b3666500eef42bb34dbc9bc2b511b01d7c50cc978"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0096/t002361.400.jpg",
+      "size_bytes": 4596,
+      "sha256": "c0c12c356baa3a289ab51bbe2d47bee1d741a919d2a8002bfc2d5803f91ddc34"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0096/t002371.500.jpg",
+      "size_bytes": 61709,
+      "sha256": "e203a7f1143e34af4b678a129b2b28f86f416d6fcfab689976411bc8f116e1ce"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0103/t002362.600.jpg",
+      "size_bytes": 12515,
+      "sha256": "3683cdb313edfe35a74911c040727817835fff28dcb8f24215cf9cef1ea83513"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0105/t002378.400.jpg",
+      "size_bytes": 6262,
+      "sha256": "a08400b1989361b09b8a025ec19836b68dc2c2ec3903d01c45d6dad9d5ede180"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0105/t002386.700.jpg",
+      "size_bytes": 74604,
+      "sha256": "b4811efd4259521b4c1f759f79f32ef0c24b7f90daec52aaa3319d31c1b96f3b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0111/t002379.800.jpg",
+      "size_bytes": 4996,
+      "sha256": "050a8c5c29b7a4c1629c1ee9ac2129364df67a1ea4e07faa41c50bee6ef2da7e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0111/t002388.300.jpg",
+      "size_bytes": 7262,
+      "sha256": "1ab77790a01810e9b99ef65e749f078ee8b3515e2ff3af2f38039b455ac51a0a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0112/t002378.700.jpg",
+      "size_bytes": 9118,
+      "sha256": "914b0d960e50ffc508f2e6b48fe08fcaa8c888a7ee4b70eceb7f36b5450f0489"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0112/t002379.200.jpg",
+      "size_bytes": 7554,
+      "sha256": "127c1d21330346e7333a271f464a570a2c0a81d1fda43ba047df7b30546c2bbc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0115/t002391.900.jpg",
+      "size_bytes": 6104,
+      "sha256": "595453726783776076b53ba700993ddbac068fc2d26b89087ed9163ef03ffe15"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0115/t002396.000.jpg",
+      "size_bytes": 101604,
+      "sha256": "becf6372a644384f5347b371ad81445ab1ce597bea86e200d547d50e19e08812"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0118/t002384.700.jpg",
+      "size_bytes": 6061,
+      "sha256": "ecc261874c5328c6d5e02e2865f868b0bfe44268f98a25b018e5cd12f6d69c0f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0118/t002392.300.jpg",
+      "size_bytes": 79745,
+      "sha256": "a292ed5fad997ad47c73896d18fa3ca2f853a525de2635e0b0f8f3f6e13dfd7d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-erdmannsdorf-active3/track-0128/t002393.300.jpg",
+      "size_bytes": 100401,
+      "sha256": "19f2e4283cf73f68562e3a1f4c31c8ddd23fc9af69af2c808f1746ec4ad84bf1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0001/t007455.030.jpg",
+      "size_bytes": 10630,
+      "sha256": "b24fa437a0ee7b87ab6e6cf0ffb9da4dcc0713a40d4f3243e06b0b5535f24a4b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0001/t007471.430.jpg",
+      "size_bytes": 7091,
+      "sha256": "f61a539b095cc22736b60719d5b1ae0601285aff7c1ef7d7d21c7ad9e55fd849"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0022/t007331.130.jpg",
+      "size_bytes": 5550,
+      "sha256": "80cccc4864114efc0c2503444fd72087c950f80a6cf1ac6093d0caa1eec57d7d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0022/t007339.030.jpg",
+      "size_bytes": 19855,
+      "sha256": "73f940577a7c2096ffdc0560b3795c95c7484b19ab9cfaacf0424119b12f8cc0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0028/t007335.330.jpg",
+      "size_bytes": 6756,
+      "sha256": "5f8aa112d79ee9372e16bf8a868f7f0d459f947b68e2b1e9aaeffa8f01584e39"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0028/t007375.630.jpg",
+      "size_bytes": 8750,
+      "sha256": "50bd360809863627b6f99891231f5da2f31542287739de4dfe81745d5e839d2e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0031/t007335.530.jpg",
+      "size_bytes": 4688,
+      "sha256": "8a2d2013dce3ff269bcba18eecc9abe05a9c674389a1631881960dac1669c8ca"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0031/t007336.030.jpg",
+      "size_bytes": 4916,
+      "sha256": "424bea15d1ba3746a8995e9007d05f3d7d1c75ae2cc2f94796f2c7efab10db15"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0033/t007356.330.jpg",
+      "size_bytes": 12085,
+      "sha256": "7aea6ec0afd026b1ca7f5c79d189a2c0a2b42aa1f0d792bde7335465c1e7ffae"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0033/t007364.630.jpg",
+      "size_bytes": 10603,
+      "sha256": "8793ce30d1da85a1d68ffcd0c055de14a6f6af73e18c859987fa53f75880f67f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0043/t007346.630.jpg",
+      "size_bytes": 8768,
+      "sha256": "0362c46edb68822963ca1b3b2ba747e7043a4b2db512751a9f48c224394a5e87"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0043/t007348.430.jpg",
+      "size_bytes": 5221,
+      "sha256": "4e0fabe745f5f59058a8efaa74e96ce3ab83f07031724cf7aa2489a28c86c929"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007353.930.jpg",
+      "size_bytes": 21015,
+      "sha256": "5b028f38b2da644db2f56d180633a341fecdf666e3d37d5e36809cf3a2addbe5"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007355.430.jpg",
+      "size_bytes": 38216,
+      "sha256": "d94d62356626cc5ceef562f34316c1e1dc447f2127e36eca3d7e03f8c10738c0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007371.830.jpg",
+      "size_bytes": 36587,
+      "sha256": "ce9a6d80239e55bb0f6411731371be07da645ac4e422c77181eb2cc2a08dafcb"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007373.830.jpg",
+      "size_bytes": 21849,
+      "sha256": "f5c7ea17732cb0246340d8258c228dbeb2f96c2deae2b0950e2105bcaf2ff7a1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0132/t007393.030.jpg",
+      "size_bytes": 6505,
+      "sha256": "b424e985f078d77d7772934a860c100b2f0335231fb31669de6df2a10a4e045c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0132/t007393.530.jpg",
+      "size_bytes": 6228,
+      "sha256": "213cf22f5382d9c99eef77deeba9294a14e33fcbbdbcbd5a1ad3c8de01323bdc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0137/t007407.030.jpg",
+      "size_bytes": 11003,
+      "sha256": "2cf6519968627784ae4e76db213169e9237c6eb6c4f0fbb442927d68dbbf3345"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0137/t007425.430.jpg",
+      "size_bytes": 8965,
+      "sha256": "3213ab034dd5bc86523ba9fdb1ba2047b1cdd8c11fc5d915bc4c757de2d8be0e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007404.730.jpg",
+      "size_bytes": 10834,
+      "sha256": "1341c5bbd3c61c25d054e94699a8c80df3775c11e9affb94891915d04c29da4c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007411.230.jpg",
+      "size_bytes": 11633,
+      "sha256": "a5e00eb3eeb01d3d28bd39b18cef7ba9b6054d1b6150513806f24063122f32d9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0155/t007411.130.jpg",
+      "size_bytes": 9572,
+      "sha256": "1cbd8c4c6e1a3f352be9281c173f098fd9550d9ec5123b5c6a8ddcada6f04538"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0155/t007411.630.jpg",
+      "size_bytes": 11708,
+      "sha256": "59b6908cace5455a4be047605d183b95404139161116bc84bd8033b91c0ea32e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0166/t007416.830.jpg",
+      "size_bytes": 3677,
+      "sha256": "c3590abc2be8162dc4b2cb5f6e179a0392426a4f9295039539d0c3b17ea1ccaa"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0176/t007427.430.jpg",
+      "size_bytes": 8359,
+      "sha256": "c0857651f4bf1a9ac498df89b94bbcaab374a9fcac9486de57546691cdc0d6c3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0176/t007429.530.jpg",
+      "size_bytes": 10665,
+      "sha256": "5e9b196956d71f8029a8cf99ee0d47d395e6db20945b8c840276f24d133b362c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0181/t007456.230.jpg",
+      "size_bytes": 12093,
+      "sha256": "643e38e3a3f734e3128f3c8ca8309e6b397aaa8d4f7b827c8dee017899e633ba"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0181/t007482.030.jpg",
+      "size_bytes": 5813,
+      "sha256": "1b94679456b33e80f66170abf2ab949eab6ae582577b26ae5bf82cfaa497a6b3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0185/t007439.630.jpg",
+      "size_bytes": 7974,
+      "sha256": "b48efc2605023f2c2c15851edcdbe2d8c500bfef476a9e64c6e12dcbec492fc8"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0185/t007444.130.jpg",
+      "size_bytes": 7157,
+      "sha256": "34f8fb84c5cc42829dcc8b84499fa59eff98eb905ce750cc539eaa0e284dfbc0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0197/t007436.730.jpg",
+      "size_bytes": 10385,
+      "sha256": "6fd699e38c8a8b845e38a73cd0438ae01dbf62512af49a6509b327f81c52002c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0197/t007437.430.jpg",
+      "size_bytes": 8502,
+      "sha256": "f9d0ef768c34e483f08d589cca296572a7f81fbf8fb637b7884212eeb34b6145"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0201/t007442.530.jpg",
+      "size_bytes": 4414,
+      "sha256": "161c1c92aa4a49f1e85e735074fe0043392cf9f2e1acc5c46fbc4306f2a057dc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007449.230.jpg",
+      "size_bytes": 7425,
+      "sha256": "3c5bc574c925cec9b51a2a830806df0f1b419fbdc2325ed464dd339fc2952154"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007451.830.jpg",
+      "size_bytes": 8634,
+      "sha256": "0cd1efed6c72b3b14f25e18661272ab6754055ff1799500b87867f6adb3ac2aa"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0211/t007451.230.jpg",
+      "size_bytes": 6865,
+      "sha256": "356d207d436ed7573496551ab2a272259a60a9b5f59399aa41d91ce467cde7a9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0211/t007452.430.jpg",
+      "size_bytes": 7417,
+      "sha256": "24c9079fb58e32f901fa9cc18458732d128bb261ad0d004a2ea05c677717f3ce"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007456.630.jpg",
+      "size_bytes": 7634,
+      "sha256": "21530f999c99dc517d221c2886fc8305c8a88938ec2cd1660233423e71cf0c55"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007459.730.jpg",
+      "size_bytes": 10654,
+      "sha256": "7cb38e11a9a0e934b13e5b1cf0ca4c0964a06e76ae7b67f27b94eb4196b9790a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0219/t007459.130.jpg",
+      "size_bytes": 11003,
+      "sha256": "82154044e3c09e7510846a80254c65becddedca24ec5f9d9098a3495d71932df"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0219/t007461.430.jpg",
+      "size_bytes": 8498,
+      "sha256": "c34d9633bcd541574b7fe96c80eaafc631e59f32932e9570d57134b585a422d4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0226/t007467.930.jpg",
+      "size_bytes": 8661,
+      "sha256": "e3d6a8adcb213badd166ecf48970b59b612ba2c0fa657a899ad151a4e3fdaeb7"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0226/t007472.030.jpg",
+      "size_bytes": 10056,
+      "sha256": "f71780047f1737c0d8366029e833c6e50292cbc48585501927665f184a859522"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0228/t007463.030.jpg",
+      "size_bytes": 7386,
+      "sha256": "2b810f009388c39eca5582780df23b71c2523508517a8a9f4b41f1fdf20aae58"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0228/t007463.730.jpg",
+      "size_bytes": 5242,
+      "sha256": "4b539aa23a389a1a0c0d9ee36125c88cf93334eb255a34763f34f2d03ab5452b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007480.930.jpg",
+      "size_bytes": 7164,
+      "sha256": "ec0befa46d035a35cd8764cdd34ca43d7ef4b8b656eaa40f53c9c4fdafe3faa1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007482.730.jpg",
+      "size_bytes": 3552,
+      "sha256": "53113c76030cac884dffaff4f4e8dcb73392b08bcb9648f7a5e991a9175ddcbc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0280/t007488.230.jpg",
+      "size_bytes": 6708,
+      "sha256": "888f1b8b74c7d12bfe9f84155998d6d15c53ad2201a37b82c1d747246985983a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0280/t007508.430.jpg",
+      "size_bytes": 8626,
+      "sha256": "62d736e551f953285bf5c6373a486b22ca6565c88b679f1a9ed5e6ae2ee3b79b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0291/t007499.630.jpg",
+      "size_bytes": 8376,
+      "sha256": "3ea8c72838a1fa6bf4bdc9ba9116f7df885b50c2da77ddf80101ce2d55da79d9"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0291/t007499.730.jpg",
+      "size_bytes": 8555,
+      "sha256": "60bc42ca39494a7560959c112bc12fac17b8c7b0842c0b17c82cd1ba639ab18e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0305/t007511.230.jpg",
+      "size_bytes": 9891,
+      "sha256": "55dbbdebd69fc872d6efcf88215942158b2adcaea9abaa8bf70b5bfd577b97c2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0305/t007514.530.jpg",
+      "size_bytes": 9783,
+      "sha256": "7c29f3af915212912ce81861de2b83bda0a64f252ce4854eb03a04f27fb8d1c1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0315/t007512.830.jpg",
+      "size_bytes": 14419,
+      "sha256": "f63696a163cf7f18bb37d6b04d03f5c5c7b788fe61fe1e9f5f8fbd8797bd92bf"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0315/t007517.830.jpg",
+      "size_bytes": 18048,
+      "sha256": "2f89a61c17e6ee940d2e1bd46eb37bfbc8914b3a0dd4abc66458fad26be6b7e6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0328/t007521.830.jpg",
+      "size_bytes": 9941,
+      "sha256": "457c2ff478901673d1dc93573aacba24e2c1ef9b9a474a8e97cd1e3a30689183"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0328/t007532.530.jpg",
+      "size_bytes": 10457,
+      "sha256": "1682806d543ef58832525af301c037d444649e13e4d3852eb5e4714dc01c87cc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0337/t007534.630.jpg",
+      "size_bytes": 4956,
+      "sha256": "1cfa6576a164df2ccbacaf428145638c7fdb254daa4a4e5d14da98a466f70d93"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0337/t007547.130.jpg",
+      "size_bytes": 8106,
+      "sha256": "5c735de86a973eec939aabfa63106db107ef4b473bbe078a54790ceee0fc393d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0338/t007542.130.jpg",
+      "size_bytes": 4447,
+      "sha256": "09d632f102b5067639701ed87e87a7200cae286726be17d591fe59ee1ad3eeb2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0338/t007547.130.jpg",
+      "size_bytes": 4706,
+      "sha256": "fba20e99b6d1fd7f8ef6987660316f93a0b40b8843886723aa571492687d2399"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0354/t007535.130.jpg",
+      "size_bytes": 4198,
+      "sha256": "a89d0ffc878e8d7c5b1489cd27a87448856e783888dfa4afb8525003ddd3252e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007549.830.jpg",
+      "size_bytes": 13719,
+      "sha256": "8e9b3235f02828a668e691a993975dec18dc8e810d7c55ff036d7b60e4aa4976"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007553.930.jpg",
+      "size_bytes": 12010,
+      "sha256": "64512946460224a15ebfbea705673862c52e05ab8c27cb4c07f38e6e29381c88"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0372/t007550.330.jpg",
+      "size_bytes": 7505,
+      "sha256": "ef92f37c75de451cd0b166c71f6f4a1025ca4549cb07548898bb180b4ed7d17c"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0372/t007551.230.jpg",
+      "size_bytes": 9471,
+      "sha256": "b914fce313c31307919ddcfae898b90b80ec17f3bc7101ec10ba2c2170028725"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007552.630.jpg",
+      "size_bytes": 20111,
+      "sha256": "bb5bee8838380c60b780e42f2c9fdc20dcf67435a690bca29f200371e0025041"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007553.430.jpg",
+      "size_bytes": 28478,
+      "sha256": "599a9a0be9df13c0c3e9b1ae67b7ac6a4299a801af0d0d0a2e9fed1d5253a2b2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0388/t007555.130.jpg",
+      "size_bytes": 5689,
+      "sha256": "25ce06dd7ffee78b804a4ccb66307276a32a500375558cf9efdbf05d948dad4a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0388/t007559.830.jpg",
+      "size_bytes": 6236,
+      "sha256": "8977991d5c163dc9f9982d325696e11f1ad7462be175edeb50dc2a2f5e55ec03"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0001/t008160.230.jpg",
+      "size_bytes": 57333,
+      "sha256": "d5fc24d66e3ad8c4f81513747a1a37e06331d1b6b7a5206af3f8a499fc92ebaf"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0001/t008161.430.jpg",
+      "size_bytes": 59545,
+      "sha256": "388385048a12abddf8cea13afbebe6986daed1def41c90a671504879677344dc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0002/t008182.530.jpg",
+      "size_bytes": 12423,
+      "sha256": "1b98e910381f40ed1c34717e390f352a4ce08e6a21dac8fe7d68094de25b1bed"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0002/t008204.630.jpg",
+      "size_bytes": 11442,
+      "sha256": "f2fa6af98d94c581469f611777d33afd3daf99b3f682165432e2c2de3a1be5a5"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0004/t008161.130.jpg",
+      "size_bytes": 8467,
+      "sha256": "bde17646e10239223d976435c9837ed39df21b61bad0e42fe0ecf0a480e3bc0a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0004/t008163.930.jpg",
+      "size_bytes": 8125,
+      "sha256": "f841cb3152494e6e030e5f7496a92b0b1e50e1e7a270ff68c55afa1ba7a864d3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0009/t008193.430.jpg",
+      "size_bytes": 9186,
+      "sha256": "638693931a68c5aa077fd42d88474baaf6c8611f31f3cdc1763ab2ad16c5464a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0009/t008221.030.jpg",
+      "size_bytes": 7207,
+      "sha256": "f438f8f1c78c11c2a095ad2dbe176f5b9d107ae90fc077b79f6c8ffb67a2d4bb"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0014/t008171.030.jpg",
+      "size_bytes": 25447,
+      "sha256": "984fa43d1c1a9460152ce54545e65773302e76e51a23fc1f65c3b82a59c2cdce"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0014/t008183.830.jpg",
+      "size_bytes": 11378,
+      "sha256": "1d6507e1023e0d2801b769f392911fd9dc264041c5afed4faf5c09bc16cc4c67"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0015/t008167.030.jpg",
+      "size_bytes": 7679,
+      "sha256": "9f5d4d222a38c60deaa5bbe5a347d0cc39d2ca2136ca63fcb3af568ffd5802b5"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0015/t008168.830.jpg",
+      "size_bytes": 5855,
+      "sha256": "c4a6a3064a525f5fe6bb8ab45da1aaf8cc5246b09a890ec4c9fc35fdefb4d0e6"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0023/t008177.930.jpg",
+      "size_bytes": 6598,
+      "sha256": "11a15fe04b951bbb4ab1e0e20fc79f384fea4b25194275791c73bdf170e7a93a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0023/t008178.730.jpg",
+      "size_bytes": 6487,
+      "sha256": "27b3b6b86430c746ee22ac1db656808868bff8d61c2d6e6db5cca68fd1aee49b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0026/t008184.230.jpg",
+      "size_bytes": 9298,
+      "sha256": "5cd3c0578474480acdd27f63fd8abcdd3e9272c122a3bc213808ff70dca9a4e0"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0026/t008218.930.jpg",
+      "size_bytes": 13099,
+      "sha256": "c3a6263524dbbff60fdb6825c2d9412f8e882aa6b8fcfbec5b8560ac15ba408f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0028/t008182.930.jpg",
+      "size_bytes": 5855,
+      "sha256": "33fa3d4b850d1ebf3f2c947208afe0614baad36b49eef4ac78952371ebdf4c79"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008199.130.jpg",
+      "size_bytes": 10974,
+      "sha256": "251c46ba7a0df8c2a2cd94593ed51c224d361bd30985120dbb9dca68588518a3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008239.930.jpg",
+      "size_bytes": 11006,
+      "sha256": "062c54c4c6bb916aad63005a954ef6832f248caacd0ef4a280b1650e1e6a003d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008201.130.jpg",
+      "size_bytes": 12183,
+      "sha256": "35afb65f54f2aac33e639e981a0b2da98d08ec3aaa50cc9da91ff1304df8ee2f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008206.830.jpg",
+      "size_bytes": 13374,
+      "sha256": "799c30df7fc2e9249c6787f5436e7566f030e25be6a2b3348067b1a2caa55aec"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0050/t008200.630.jpg",
+      "size_bytes": 4936,
+      "sha256": "9e7bbf83b2fc69d9ac3922b9c3b2f0567bd6a7b286da655188236fad4bf4591b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0058/t008206.430.jpg",
+      "size_bytes": 4930,
+      "sha256": "8de4cc869230ac33b66ca312231ae8f327ed1223bc2ff3c7cec69cac9b210d66"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0058/t008207.430.jpg",
+      "size_bytes": 7462,
+      "sha256": "fadebcb6c6384a8200e28c5112a83fd038e377c1a68add1a900c3ce938ccf09b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0060/t008207.530.jpg",
+      "size_bytes": 7364,
+      "sha256": "e6a1048df6187a551f4c55e2c75abd91ac14a66303539dd12cb0785661cee0da"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0060/t008208.530.jpg",
+      "size_bytes": 10490,
+      "sha256": "a744b7d968acafa0ff2a674c500b9e0e8445056109767b8d30d8a98facf60d36"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0063/t008208.930.jpg",
+      "size_bytes": 12933,
+      "sha256": "eda3403d8c04647d43cb135386e659029a8a74ad52e23079e198b76a10fc8174"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0063/t008209.530.jpg",
+      "size_bytes": 15678,
+      "sha256": "fb07741ea0ca07140972fa22b3f40cabce7db15827da262f30801690667ebaff"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008223.530.jpg",
+      "size_bytes": 10716,
+      "sha256": "005afd288a95ac96863c031aea40698ffe575a723edc66008f8159a884e591a2"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008225.030.jpg",
+      "size_bytes": 13219,
+      "sha256": "826c1583cbb19f51ee05f831f4f9d967fea7e4d6ed622e7b0ab65d50646a0f71"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0090/t008227.430.jpg",
+      "size_bytes": 8527,
+      "sha256": "8d2aea5c51623b61d033ed604827bd908989520d5fa69cf4f60e461a61210541"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0090/t008227.830.jpg",
+      "size_bytes": 9917,
+      "sha256": "15ffc44809d91fc23f3e3d98c5b180b2eae26ed2a0ea63367b61e372c060beac"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0097/t008236.230.jpg",
+      "size_bytes": 8301,
+      "sha256": "f9015d52e0e6255b347431c1642ef4a09c1a6410cc6a088280381a5a09b87e11"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0097/t008238.930.jpg",
+      "size_bytes": 7245,
+      "sha256": "425825944af5cb4c186d358fde003786d229ce533fa7232e48771880b4049c70"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0101/t008240.630.jpg",
+      "size_bytes": 10886,
+      "sha256": "be6f93d8086fe41b95ed2e653c36afa2c0927135583424c16ae30513c2e1ac2f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0101/t008246.330.jpg",
+      "size_bytes": 10762,
+      "sha256": "633c410f2b43f041e622ec6af631907d8fd98f46e9119381ef4db9bc4313be62"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0102/t008241.530.jpg",
+      "size_bytes": 13677,
+      "sha256": "a6e723aadd5126fef03da4c43313e0ec2669468fb83c638d312f9003d7c9ed93"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0102/t008242.630.jpg",
+      "size_bytes": 13992,
+      "sha256": "38f489a6233e887ae4750b7df8083f6069950768d3ddd52b9f6acbe548cbd768"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0105/t008259.130.jpg",
+      "size_bytes": 11051,
+      "sha256": "7cce4402c60c5362c3459777327ef5450e976b7d7ecda8cd9b77071e40d4941f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0105/t008267.030.jpg",
+      "size_bytes": 9928,
+      "sha256": "b78d1635a85a6fd35170664809068bc2ebd55833d018bfec29191f9cd3ae4354"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0109/t008265.530.jpg",
+      "size_bytes": 8252,
+      "sha256": "64f30a2ace10a8a395a9265b102451fcafda07449de77f4e199af593ea7d32e3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0109/t008296.830.jpg",
+      "size_bytes": 7094,
+      "sha256": "345a8953320e7214e2efa5732770e7bbf58472245bdca0d8fdb501f06f19fef4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0113/t008252.430.jpg",
+      "size_bytes": 7276,
+      "sha256": "cfbf05743f0e139886b5f616ba0bfdaa8026bc45ed69587f54764fcf4ef29fbc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0113/t008258.830.jpg",
+      "size_bytes": 6091,
+      "sha256": "03ef2f07c475667da94fbbff84c942237c8f48b19a179c74d4a863cc3bed5e48"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0115/t008252.930.jpg",
+      "size_bytes": 12579,
+      "sha256": "f14be97679ed01213c05a63971ff7d15dd4dc3b91f8a4a2a70dcc1f45e2114cc"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0115/t008260.330.jpg",
+      "size_bytes": 15963,
+      "sha256": "45dd5d7ea3f5356066ab76a6e1a4030606fee03751373e90ee19a0c8782b867f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008260.430.jpg",
+      "size_bytes": 14157,
+      "sha256": "379bf7d8470274990de6037eac004d2efb13935837e6387740284579f52ea91d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008261.730.jpg",
+      "size_bytes": 11977,
+      "sha256": "aef42136c460da3e623164e7f2dc21ed10e4b4942e287d4181cafeace5be014b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008267.030.jpg",
+      "size_bytes": 9567,
+      "sha256": "08b4baf4e56cec1a4513e4e86ef401f8faa6efb0f96492a1deb44f15bdd6e631"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008267.730.jpg",
+      "size_bytes": 12295,
+      "sha256": "bef2d2e9c7f0cb3870585223ca023ed83e447944acbb7b1dee878c81408daac1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008281.330.jpg",
+      "size_bytes": 11094,
+      "sha256": "ac65fb0c6f1c5b0bc0826f0b9e0aac65ccb348d59d8044dc98129abd9dc9512a"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008338.630.jpg",
+      "size_bytes": 6927,
+      "sha256": "2612bb07cd4aa51b1f969b9de501a9929c462d64d85295c4889029f76506f50e"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0127/t008284.730.jpg",
+      "size_bytes": 8414,
+      "sha256": "d4364443c896344c419d8189ce44e4e4d0beefcbad0646ae06d8ad88361831c4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0127/t008307.630.jpg",
+      "size_bytes": 10123,
+      "sha256": "ccf50c268b4eef0b5dd21127bb6b719aff5fe6e9ebc66aba819686e95a746c11"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0128/t008270.530.jpg",
+      "size_bytes": 12319,
+      "sha256": "1ce9407a800126ad685cdaa6699bb3ce503599100f45fe95d3724c21b99e46db"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0128/t008278.530.jpg",
+      "size_bytes": 12400,
+      "sha256": "7f5d3a204ca8ff55e8e2e84a09d5ea7e93bef9420c4f6260a2358d720ce81540"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0131/t008301.930.jpg",
+      "size_bytes": 9218,
+      "sha256": "3ad6b1c181176a75716d06b35dcbb104cb26a3b6c6d29ae7c256f483caffaece"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0131/t008324.930.jpg",
+      "size_bytes": 9011,
+      "sha256": "854b10d93139f83dda31373dc47d4c6f4ce0c53be39a2bf813171ed17434f362"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0148/t008293.030.jpg",
+      "size_bytes": 5219,
+      "sha256": "e7a683cccf3ff88f166c92672efecfeae5c4523e6ffb40744aa4b66803bb2865"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0159/t008296.530.jpg",
+      "size_bytes": 22535,
+      "sha256": "baab3c8aaec71f443e298677359d5345b7add66e06aa0acc9812dd00ce11ce74"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0159/t008297.130.jpg",
+      "size_bytes": 13676,
+      "sha256": "63487182cab5e004b2738ff259d9730cfe21c6fca2c7627153dc893d7b4e8386"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0160/t008298.530.jpg",
+      "size_bytes": 6871,
+      "sha256": "59578d2d9f88566ac7cf9e3056b96ad91ee2b77b249a28b93cd6b6cbc22f0ca4"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0160/t008299.130.jpg",
+      "size_bytes": 9935,
+      "sha256": "811fd5aadad2a26e34c0b151e722f3650e613b05327e972e5a8638faef4a8bab"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008306.130.jpg",
+      "size_bytes": 8841,
+      "sha256": "79417e6ec8ca122ea26ed3d4b231914d8c0b19279018847d1cba23ca8149d2e3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008312.830.jpg",
+      "size_bytes": 5385,
+      "sha256": "ced9bc34a71f0e067f1cff73c9fdb1f24bf79352167c99a5b2a257558bb26dfa"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0190/t008334.830.jpg",
+      "size_bytes": 9913,
+      "sha256": "e037ab4c96c3427e864189121991bd546a9cd6efd4840ecb34badee3669f59c1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0190/t008339.130.jpg",
+      "size_bytes": 10089,
+      "sha256": "d8a3c954f5050338f6a65beea988247c373bcf6a5f61fb00d8e490fe072d219d"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0193/t008325.230.jpg",
+      "size_bytes": 8436,
+      "sha256": "c072a1ce6f6c34292946308f845ba740f42c125a9fcc81779909f1e1cc6a402b"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0193/t008328.630.jpg",
+      "size_bytes": 15101,
+      "sha256": "9b4a78f1adf9a788e6a29d518456ebca7c9dc0492e3ce0fda6f7ac927ec84c8f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0201/t008327.430.jpg",
+      "size_bytes": 24127,
+      "sha256": "92ccc93e38c6b6c95c51c680822a20c7a7352226dc283c22fb698d63cbd1f913"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0201/t008328.130.jpg",
+      "size_bytes": 24895,
+      "sha256": "4ccf33a7f574b3fbc90d4c171abcc0bd24403242fe3a7e8e82b55b50f053fd8f"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0203/t008328.630.jpg",
+      "size_bytes": 3459,
+      "sha256": "8efbb56194f28b1323f034f661c048b442a58a4c09a7775eadeff157e7b2e4c1"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008332.730.jpg",
+      "size_bytes": 19631,
+      "sha256": "e26b016305d8bf9c8ff4870e98620e2ea04b4d1ebdab64d9083edf2fd47847cf"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008333.230.jpg",
+      "size_bytes": 28338,
+      "sha256": "ad30f84894ff82c88e7f3f2f39ddd4092a42ff8f59248fc10e147743ec6c72a3"
+    },
+    {
+      "path": "review/annotation_sets/holdout_v1_bibs_dev2/crops/holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0224/t008339.930.jpg",
+      "size_bytes": 13492,
+      "sha256": "e0d6070243bbe3c5e762ff876b09136f8054d12cafc62d1461862bc643d00160"
+    }
+  ]
+}

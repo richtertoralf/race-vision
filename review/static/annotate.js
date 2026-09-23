@@ -20,7 +20,12 @@ const STATE_LABEL = {
   unclear: "unklar",
 };
 
+// Annotation set from the URL; empty means the original BIB dataset list.
+const SET = new URLSearchParams(location.search).get("set") || "";
+
 const ann = {
+  schema: {},
+  imagePrefix: "/media-m3a/",
   images: [],
   index: 0,
   progress: {},
@@ -37,7 +42,7 @@ async function api(path, payload) {
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, set: SET }),
   });
   if (!res.ok) {
     const info = await res.json().catch(() => ({}));
@@ -88,15 +93,27 @@ function renderSpecialCases() {
 /* ------------------------------------------------------------ Laden */
 
 async function load() {
-  const res = await fetch("/api/annotation/worklist");
+  const res = await fetch("/api/annotation/worklist?set=" + encodeURIComponent(SET));
   const data = await res.json();
   if (!data.available) {
-    el("ann-body").textContent = "Keine Arbeitsliste gefunden (review/annotation_worklist.json).";
+    el("ann-body").textContent = SET
+      ? "Keine Arbeitsliste für diesen Annotationssatz gefunden."
+      : "Keine Arbeitsliste gefunden (review/annotation_worklist.json).";
     return;
   }
   ann.images = data.images;
   ann.progress = data.progress;
-  renderSpecialCases();
+  ann.schema = data.schema || {};
+  ann.imagePrefix = data.image_prefix || "/media-m3a/";
+  renderSets(data.sets || []);
+  el("ann-guide").hidden = !(ann.schema.require_owner || ann.schema.require_readability);
+  if (SET) {
+    // The hard cases refer to the original list only.
+    el("ann-special-cases").closest(".field").hidden = true;
+    if (data.meta && data.meta.description) el("ann-subtitle").textContent = data.meta.description;
+  } else {
+    renderSpecialCases();
+  }
 
   const wantedKey = new URLSearchParams(location.search).get("key");
   const jumpIndex = wantedKey ? ann.images.findIndex((img) => img.key === wantedKey) : -1;
@@ -110,14 +127,18 @@ async function load() {
 }
 
 function jumpToKey(key) {
-  const index = ann.images.findIndex((img) => img.key === key);
+  // A plain number is the image number shown in the header ("Bild N", 1-based).
+  const index = /^\d+$/.test(key)
+    ? (Number(key) >= 1 && Number(key) <= ann.images.length ? Number(key) - 1 : -1)
+    : ann.images.findIndex((img) => img.key === key);
   if (index < 0) {
     alert("Bild nicht in der Arbeitsliste gefunden: " + key);
     return;
   }
   ann.index = index;
   showCurrent();
-  history.replaceState(null, "", "/annotate?key=" + encodeURIComponent(key));
+  history.replaceState(null, "", "/annotate?" + (SET ? "set=" + encodeURIComponent(SET) + "&" : "") +
+    "key=" + encodeURIComponent(ann.images[index].key));
 }
 
 function showCurrent() {
@@ -138,15 +159,35 @@ function renderProgress() {
   const n = image ? ann.index + 1 : 0;
   el("ann-progress").textContent =
     `Bild ${n}/${ann.images.length} · ${p.boxes || 0} mit Box · ` +
-    `${p.no_bib_visible || 0} kein BIB · ${p.unclear || 0} unklar · ${p.open || 0} offen`;
+    `${p.no_bib_visible || 0} kein BIB · ${p.unclear || 0} unklar · ${p.open || 0} offen` +
+    ("incomplete" in p ? ` · ${p.incomplete} unvollständig` : "");
 }
 
 function renderContext() {
   const image = current();
   if (!image) return;
-  el("ann-context").textContent =
-    `${image.scene} · Track ${image.track_id} · t=${image.timestamp.toFixed(3)} s` +
-    (image.forced_hard_case ? " · bekannter Schwierigkeitsfall" : "");
+  el("ann-context").textContent = SET
+    // Sets are blinded: no scene, source, split or stratum on screen.
+    ? `Bild ${ann.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`
+    : `${image.scene} · Track ${image.track_id} · t=${image.timestamp.toFixed(3)} s` +
+      (image.forced_hard_case ? " · bekannter Schwierigkeitsfall" : "");
+  renderMissing();
+}
+
+function renderMissing() {
+  // Name every attribute the set's schema still needs, right under the image.
+  const box = el("ann-missing");
+  if (!box) return;
+  const missing = [];
+  ann.boxes.forEach((b, i) => {
+    if (ann.schema.require_owner && b.target_track == null) missing.push(`Box ${i + 1}: Zielperson oder andere Person?`);
+    if (ann.schema.require_readability && b.target_track === true && b.readable == null) {
+      missing.push(`Box ${i + 1}: lesbar oder nicht lesbar?`);
+    }
+    if (ann.schema.require_number && b.readable === true && !b.number) missing.push(`Box ${i + 1}: Nummer eintragen`);
+  });
+  box.textContent = missing.length ? "Noch offen – " + missing.join(" · ") : "";
+  box.hidden = !missing.length;
 }
 
 /* ------------------------------------------------------------ Zustand */
@@ -169,6 +210,36 @@ function renderStates() {
   hint.className = "hint";
   hint.textContent = activeState === "boxes" ? " (Boxen gesetzt)" : "";
   wrap.appendChild(hint);
+  if (image && image.person_in_crop) {
+    const flag = document.createElement("button");
+    flag.type = "button";
+    const flagged = Boolean(image.annotation && image.annotation.box_error);
+    flag.className = "loc-state" + (flagged ? " is-active" : "");
+    flag.dataset.state = "unclear";
+    flag.textContent = "Personenbox fehlerhaft";
+    flag.title = "Die gestrichelte Box umfasst nicht im Wesentlichen eine Person";
+    flag.disabled = !(image.annotation);
+    flag.addEventListener("click", () => toggleBoxError());
+    wrap.appendChild(flag);
+  }
+}
+
+async function toggleBoxError() {
+  const image = current();
+  if (!image || !image.annotation) return;
+  const res = await api("/api/annotation/box", {
+    key: image.key, scene: image.scene, track_id: image.track_id,
+    timestamp: image.timestamp, frame: image.frame, state: image.annotation.state,
+    boxes: image.annotation.boxes, note: image.annotation.note || "",
+    box_error: !image.annotation.box_error,
+  });
+  image.annotation = res.entry;
+  renderStates();
+}
+
+function currentBoxError() {
+  const image = current();
+  return image && image.annotation && image.annotation.box_error ? true : null;
 }
 
 async function setImageState(state) {
@@ -180,6 +251,7 @@ async function setImageState(state) {
   const entry = await api("/api/annotation/box", {
     key: image.key, scene: image.scene, track_id: image.track_id,
     timestamp: image.timestamp, frame: image.frame, state, boxes: [],
+    box_error: currentBoxError(),
   });
   image.annotation = entry.entry;
   ann.progress = await refreshProgress();
@@ -196,14 +268,14 @@ async function saveBoxes() {
     // werden.
     await fetch("/api/annotation/clear", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: image.key }),
+      body: JSON.stringify({ key: image.key, set: SET }),
     });
     image.annotation = null;
   } else {
     const entry = await api("/api/annotation/box", {
       key: image.key, scene: image.scene, track_id: image.track_id,
       timestamp: image.timestamp, frame: image.frame, state: "boxes",
-      boxes: ann.boxes,
+      boxes: ann.boxes, box_error: currentBoxError(),
     });
     image.annotation = entry.entry;
   }
@@ -214,7 +286,7 @@ async function saveBoxes() {
 }
 
 async function refreshProgress() {
-  const res = await fetch("/api/annotation/worklist");
+  const res = await fetch("/api/annotation/worklist?set=" + encodeURIComponent(SET));
   const data = await res.json();
   return data.progress;
 }
@@ -228,7 +300,7 @@ function loadImage() {
     img.removeAttribute("src");
     return;
   }
-  img.src = "/media-m3a/" + image.scene + "/" + image.crop;
+  img.src = ann.imagePrefix + image.scene + "/" + image.crop;
   img.onload = () => renderBoxes();
 }
 
@@ -237,6 +309,18 @@ function renderBoxes() {
   overlay.textContent = "";
   const img = el("ann-image");
   if (!img.naturalWidth) return;
+  const image = current();
+  if (image && image.person_in_crop) {
+    // The tracked person whose BIB counts as "Zielperson"; not editable.
+    const [x1, y1, x2, y2] = image.person_in_crop;
+    const person = document.createElement("div");
+    person.className = "ann-person";
+    person.style.left = pct(x1, img.naturalWidth);
+    person.style.top = pct(y1, img.naturalHeight);
+    person.style.width = pct(x2 - x1, img.naturalWidth);
+    person.style.height = pct(y2 - y1, img.naturalHeight);
+    overlay.appendChild(person);
+  }
   ann.boxes.forEach((box, index) => overlay.appendChild(boxElement(box, index)));
 }
 
@@ -248,7 +332,8 @@ function boxElement(box, index) {
   const img = el("ann-image");
   const w = img.naturalWidth, h = img.naturalHeight;
   const div = document.createElement("div");
-  div.className = "loc-region ann-box" + (ann.selected === index ? " is-hit" : "");
+  const owner = box.target_track === true ? " ann-target" : box.target_track === false ? " ann-other" : "";
+  div.className = "loc-region ann-box" + owner + (ann.selected === index ? " is-hit" : "");
   div.style.left = pct(box.x1, w);
   div.style.top = pct(box.y1, h);
   div.style.width = pct(box.x2 - box.x1, w);
@@ -329,17 +414,19 @@ function onDragMove(event) {
     let { x1, y1, x2, y2 } = startBox;
     if (corner.includes("n")) y1 = point.y; else y2 = point.y;
     if (corner.includes("w")) x1 = point.x; else x2 = point.x;
-    ann.boxes[index] = normaliseBox(x1, y1, x2, y2, startBox.target_track);
+    ann.boxes[index] = normaliseBox(x1, y1, x2, y2, startBox.target_track, startBox.readable);
   }
   renderBoxes();
 }
 
-function normaliseBox(x1, y1, x2, y2, targetTrack) {
-  return {
+function normaliseBox(x1, y1, x2, y2, targetTrack, readable) {
+  const box = {
     x1: Math.min(x1, x2), y1: Math.min(y1, y2),
     x2: Math.max(x1, x2), y2: Math.max(y1, y2),
     target_track: targetTrack ?? null,
   };
+  if (readable !== undefined && readable !== null) box.readable = readable;
+  return box;
 }
 
 function onDragEnd() {
@@ -374,6 +461,7 @@ function deleteBox(index) {
 }
 
 function renderBoxList() {
+  renderMissing();
   el("ann-box-count").textContent = ann.boxes.length ? `(${ann.boxes.length})` : "";
   const list = el("ann-box-list");
   list.textContent = "";
@@ -400,10 +488,116 @@ function renderBoxList() {
     del.textContent = "löschen";
     del.addEventListener("click", () => deleteBox(index));
     row.appendChild(del);
-
     li.appendChild(row);
+
+    if (ann.schema.require_owner) {
+      li.appendChild(radioGroup(`owner-${index}`, "Startnummer gehört zu:",
+        [["Zielperson (gestrichelte Box)", true], ["andere Person", false]],
+        box.target_track, (value) => setOwner(index, value), false));
+    }
+    if (ann.schema.require_readability) {
+      li.appendChild(radioGroup(`readable-${index}`, "Nummer lesbar?",
+        [["ja, alle Ziffern sicher", true], ["nein", false]],
+        box.readable, (value) => setReadable(index, value), box.target_track !== true));
+    }
+    if (ann.schema.require_number && box.readable === true) {
+      li.appendChild(numberField(index, box.number || ""));
+    }
     list.appendChild(li);
   });
+}
+
+// Typed digits are data entry, not a shortcut; Enter or leaving the field saves.
+function numberField(index, value) {
+  const wrap = document.createElement("label");
+  wrap.className = "ann-number" + (value ? "" : " is-open");
+  wrap.append("Nummer: ");
+  const input = document.createElement("input");
+  input.type = "text";
+  input.inputMode = "numeric";
+  input.value = value;
+  input.placeholder = "z. B. 507 – unsicher: 81/87";
+  const hint = document.createElement("span");
+  hint.className = "ann-number-hint";
+  input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
+  input.addEventListener("change", () => {
+    const text = input.value.trim();
+    if (text && !/^\d{1,5}(\/\d{1,5})*$/.test(text)) {
+      // Shown inline and not saved; the typed text stays for correction.
+      hint.textContent = "Nur Ziffern; unsicher: Alternativen mit / trennen, z. B. 81/87";
+      return;
+    }
+    setNumber(index, text);
+  });
+  wrap.append(input, hint);
+  return wrap;
+}
+
+function setNumber(index, value) {
+  const box = ann.boxes[index];
+  if (value) box.number = value; else delete box.number;
+  renderBoxList();
+  saveBoxes();
+}
+
+// Real radio buttons so the choice is ticked, never typed. Focus is dropped
+// after a pick: a focused radio would swallow the ←/→ image navigation.
+function radioGroup(name, title, choices, current, onPick, disabled) {
+  const group = document.createElement("fieldset");
+  group.className = "ann-radio" + (!disabled && current == null ? " is-open" : "");
+  group.disabled = disabled;
+  const legend = document.createElement("legend");
+  legend.textContent = disabled ? `${title} (nur bei Zielperson)` : title;
+  group.appendChild(legend);
+  for (const [text, value] of choices) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.checked = current === value;
+    input.addEventListener("change", () => { input.blur(); onPick(value); });
+    label.append(input, " ", text);
+    group.appendChild(label);
+  }
+  return group;
+}
+
+function setOwner(index, value) {
+  const box = ann.boxes[index];
+  box.target_track = box.target_track === value ? null : value;
+  if (box.target_track !== true) { delete box.readable; delete box.number; }
+  renderBoxes();
+  renderBoxList();
+  saveBoxes();
+}
+
+function setReadable(index, value) {
+  const box = ann.boxes[index];
+  if (box.readable === value) delete box.readable; else box.readable = value;
+  if (box.readable !== true) delete box.number;
+  renderBoxList();
+  saveBoxes();
+}
+
+function renderSets(sets) {
+  const field = el("ann-sets");
+  if (!field) return;
+  field.textContent = "";
+  const all = [["", "BIB-Datensatz (Standard)"], ...sets.map((name) => [name, name])];
+  for (const [name, text] of all) {
+    const link = document.createElement("a");
+    link.href = "/annotate" + (name ? "?set=" + encodeURIComponent(name) : "");
+    link.textContent = text;
+    link.className = "loc-state" + (name === SET ? " is-active hr-on" : "");
+    field.appendChild(link);
+  }
+}
+
+function isOpen(image) {
+  const a = image.annotation;
+  if (!a) return true;
+  if (a.complete === false) return true;
+  return false;
 }
 
 /* ------------------------------------------------------------ Navigation */
@@ -424,6 +618,14 @@ el("ann-overlay").addEventListener("mousedown", (event) => {
 });
 
 el("ann-prev").addEventListener("click", () => goTo(-1));
+el("ann-next-open").addEventListener("click", () => {
+  const n = ann.images.length;
+  for (let step = 1; step <= n; step++) {
+    const i = (ann.index + step) % n;
+    if (isOpen(ann.images[i])) { ann.index = i; showCurrent(); return; }
+  }
+  alert("Alle Bilder sind vollständig annotiert.");
+});
 el("ann-next").addEventListener("click", () => goTo(1));
 el("ann-jump-go").addEventListener("click", () => jumpToKey(el("ann-jump-key").value.trim()));
 el("ann-jump-key").addEventListener("keydown", (event) => {
@@ -449,7 +651,7 @@ el("ann-note").addEventListener("change", () => {
     key: image.key, scene: image.scene, track_id: image.track_id,
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
-    note: el("ann-note").value,
+    note: el("ann-note").value, box_error: currentBoxError(),
   }).then((res) => { image.annotation = res.entry; });
 });
 

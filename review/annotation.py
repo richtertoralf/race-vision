@@ -22,11 +22,20 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
 STATES = ("boxes", "no_bib_visible", "unclear")
+
+# Optional per-worklist annotation schema. The original worklist has none, so
+# its behaviour is unchanged. Newer sets can require that every box states
+# whether it belongs to the target person (``target_track``) and whether a
+# target BIB is readable (``readable``).
+SCHEMA_KEYS = ("require_owner", "require_readability", "require_number")
+# A read start number; alternatives for an ambiguous digit are separated by "/".
+NUMBER_PATTERN = re.compile(r"^\d{1,5}(/\d{1,5})*$")
 
 
 def now_iso() -> str:
@@ -66,7 +75,21 @@ class Worklist:
             "target_size": data.get("target_size"),
             "max_per_track": data.get("max_per_track"),
             "pool_size": data.get("pool_size"),
+            "name": data.get("name"),
+            "description": data.get("description"),
         }
+
+    @property
+    def schema(self) -> dict:
+        self.load()
+        raw = (self._data or {}).get("schema") or {}
+        return {key: bool(raw.get(key)) for key in SCHEMA_KEYS}
+
+    @property
+    def image_root(self) -> str | None:
+        """Repo-relative image directory of a set; None means the legacy M3a root."""
+        self.load()
+        return (self._data or {}).get("image_root")
 
 
 class BibBoxStore:
@@ -135,6 +158,8 @@ class BibBoxStore:
         state: str,
         boxes: list[dict],
         note: str = "",
+        box_error: bool | None = None,
+        schema: dict | None = None,
     ) -> dict:
         if state not in STATES:
             raise ValueError(f"unbekannter Annotationszustand: {state}")
@@ -148,11 +173,31 @@ class BibBoxStore:
             x1, y1, x2, y2 = (float(box[k]) for k in ("x1", "y1", "x2", "y2"))
             if x2 <= x1 or y2 <= y1:
                 raise ValueError("Box hat keine positive Flaeche")
-            cleaned.append({
+            target = box.get("target_track")
+            readable = box.get("readable")
+            if target is not None and not isinstance(target, bool):
+                raise ValueError("target_track must be true, false or null")
+            if readable is not None and not isinstance(readable, bool):
+                raise ValueError("readable must be true, false or null")
+            if readable is not None and target is not True:
+                raise ValueError("readable is only defined for a target-person BIB")
+            number = box.get("number")
+            if number is not None:
+                number = str(number).strip()
+                if not NUMBER_PATTERN.match(number):
+                    raise ValueError("number must be digits, alternatives separated by '/'")
+                if readable is not True:
+                    raise ValueError("number is only defined for a readable target-person BIB")
+            item = {
                 "x1": round(x1, 1), "y1": round(y1, 1),
                 "x2": round(x2, 1), "y2": round(y2, 1),
-                "target_track": box.get("target_track"),
-            })
+                "target_track": target,
+            }
+            if readable is not None:
+                item["readable"] = readable
+            if number is not None:
+                item["number"] = number
+            cleaned.append(item)
 
         with self._lock:
             existing = self._data["images"].get(key)
@@ -168,6 +213,10 @@ class BibBoxStore:
                 "created_at": created,
                 "updated_at": now_iso(),
             }
+            if box_error is not None:
+                entry["box_error"] = bool(box_error)
+            if schema and any(schema.values()):
+                entry["complete"] = is_complete(entry, schema)
             self._data["images"][key] = entry
             self._save_locked()
             return json.loads(json.dumps(entry))
@@ -180,10 +229,31 @@ class BibBoxStore:
             self._save_locked()
 
 
+def is_complete(entry: dict, schema: dict) -> bool:
+    """Whether an annotated image carries every attribute its schema requires.
+
+    Without a schema every annotated image is complete (original behaviour).
+    """
+    if entry.get("state") != "boxes":
+        return True
+    for box in entry.get("boxes", []):
+        if schema.get("require_owner") and box.get("target_track") is None:
+            return False
+        if schema.get("require_readability") and box.get("target_track") is True \
+                and box.get("readable") is None:
+            return False
+        if schema.get("require_number") and box.get("readable") is True and not box.get("number"):
+            return False
+    return True
+
+
 def progress(worklist: Worklist, store: BibBoxStore) -> dict:
     images = worklist.images
     snapshot = store.snapshot()
+    schema = worklist.schema
     counts = {"total": len(images), "open": 0, "boxes": 0, "no_bib_visible": 0, "unclear": 0}
+    if any(schema.values()):
+        counts["incomplete"] = 0
     for image in images:
         key = image_key(image["scene"], image["crop"])
         entry = snapshot.get(key)
@@ -191,4 +261,6 @@ def progress(worklist: Worklist, store: BibBoxStore) -> dict:
             counts["open"] += 1
         else:
             counts[entry["state"]] = counts.get(entry["state"], 0) + 1
+            if "incomplete" in counts and not is_complete(entry, schema):
+                counts["incomplete"] += 1
     return counts

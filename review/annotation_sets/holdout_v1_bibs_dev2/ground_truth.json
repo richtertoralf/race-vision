@@ -1,0 +1,5158 @@
+{
+  "images": {
+    "holdout-erdmannsdorf-active2/track-0004/t000960.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 960.1,
+      "track_id": 4,
+      "updated_at": "2026-09-23T22:09:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0004/t000962.733.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 13.4,
+          "x2": 36.6,
+          "y1": 83.1,
+          "y2": 106.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 962.733,
+      "track_id": 4,
+      "updated_at": "2026-09-23T22:13:15+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0006/t000985.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 985.733,
+      "track_id": 6,
+      "updated_at": "2026-09-23T22:01:19+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0006/t000994.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 994.633,
+      "track_id": 6,
+      "updated_at": "2026-09-23T22:10:12+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0008/t000963.533.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 19.6,
+          "x2": 40.3,
+          "y1": 66.0,
+          "y2": 79.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:53+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 963.533,
+      "track_id": 8,
+      "updated_at": "2026-09-23T22:03:55+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0008/t000973.933.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 2.3,
+          "x2": 87.2,
+          "y1": 349.1,
+          "y2": 414.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 973.933,
+      "track_id": 8,
+      "updated_at": "2026-09-23T22:02:02+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0021/t000975.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:18+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 975.233,
+      "track_id": 21,
+      "updated_at": "2026-09-23T22:10:18+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0021/t000976.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:54+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 976.233,
+      "track_id": 21,
+      "updated_at": "2026-09-23T22:14:54+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0022/t000968.633.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 968.633,
+      "track_id": 22,
+      "updated_at": "2026-09-23T22:19:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0022/t000969.233.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 969.233,
+      "track_id": 22,
+      "updated_at": "2026-09-23T21:59:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0023/t000970.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:55+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 970.933,
+      "track_id": 23,
+      "updated_at": "2026-09-23T21:56:55+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0023/t000971.833.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:53+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 971.833,
+      "track_id": 23,
+      "updated_at": "2026-09-23T21:56:53+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0026/t000977.933.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 977.933,
+      "track_id": 26,
+      "updated_at": "2026-09-23T22:19:39+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0026/t000978.433.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 978.433,
+      "track_id": 26,
+      "updated_at": "2026-09-23T21:59:21+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0032/t000974.733.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:26+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 974.733,
+      "track_id": 32,
+      "updated_at": "2026-09-23T22:05:26+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0045/t000997.833.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 14.9,
+          "x2": 29.4,
+          "y1": 71.4,
+          "y2": 80.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 997.833,
+      "track_id": 45,
+      "updated_at": "2026-09-23T21:59:19+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0045/t001000.330.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 14.5,
+          "x2": 41.2,
+          "y1": 100.7,
+          "y2": 115.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:02+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1000.33,
+      "track_id": 45,
+      "updated_at": "2026-09-23T22:21:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0051/t000998.833.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 998.833,
+      "track_id": 51,
+      "updated_at": "2026-09-23T22:19:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0072/t001013.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1013.43,
+      "track_id": 72,
+      "updated_at": "2026-09-23T22:17:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0072/t001014.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1014.53,
+      "track_id": 72,
+      "updated_at": "2026-09-23T22:14:16+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0080/t001014.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1014.23,
+      "track_id": 80,
+      "updated_at": "2026-09-23T22:02:39+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0080/t001015.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1015.53,
+      "track_id": 80,
+      "updated_at": "2026-09-23T22:13:45+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0090/t001020.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:42+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1020.03,
+      "track_id": 90,
+      "updated_at": "2026-09-23T22:24:42+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0093/t001036.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 13.4,
+          "x2": 33.6,
+          "y1": 67.5,
+          "y2": 80.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:22+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1036.13,
+      "track_id": 93,
+      "updated_at": "2026-09-23T22:12:28+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0093/t001043.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1043.8,
+      "track_id": 93,
+      "updated_at": "2026-09-23T22:07:20+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0102/t001057.900.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 24.9,
+          "x2": 46.2,
+          "y1": 70.6,
+          "y2": 86.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:22+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1057.9,
+      "track_id": 102,
+      "updated_at": "2026-09-23T22:22:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0102/t001058.500.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 29.6,
+          "x2": 52.0,
+          "y1": 76.1,
+          "y2": 92.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:01+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1058.5,
+      "track_id": 102,
+      "updated_at": "2026-09-23T22:19:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0106/t001053.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1053.0,
+      "track_id": 106,
+      "updated_at": "2026-09-23T22:03:19+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0106/t001053.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:01+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1053.6,
+      "track_id": 106,
+      "updated_at": "2026-09-23T22:23:01+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0110/t001053.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:01+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1053.1,
+      "track_id": 110,
+      "updated_at": "2026-09-23T22:14:01+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0110/t001053.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1053.8,
+      "track_id": 110,
+      "updated_at": "2026-09-23T21:59:08+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0113/t001056.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1056.6,
+      "track_id": 113,
+      "updated_at": "2026-09-23T22:26:39+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0114/t001057.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1057.2,
+      "track_id": 114,
+      "updated_at": "2026-09-23T22:18:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0114/t001068.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1068.9,
+      "track_id": 114,
+      "updated_at": "2026-09-23T22:17:52+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0119/t001060.400.jpg": {
+      "boxes": [
+        {
+          "number": "542",
+          "readable": true,
+          "target_track": true,
+          "x1": 49.6,
+          "x2": 81.0,
+          "y1": 103.8,
+          "y2": 127.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:08:24+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1060.4,
+      "track_id": 119,
+      "updated_at": "2026-09-23T22:08:47+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0119/t001063.000.jpg": {
+      "boxes": [
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 81.5,
+          "x2": 146.3,
+          "y1": 181.7,
+          "y2": 221.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1063.0,
+      "track_id": 119,
+      "updated_at": "2026-09-23T22:25:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0120/t001061.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1061.8,
+      "track_id": 120,
+      "updated_at": "2026-09-23T22:11:35+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0120/t001062.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1062.3,
+      "track_id": 120,
+      "updated_at": "2026-09-23T22:05:47+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0121/t001064.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:51+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1064.4,
+      "track_id": 121,
+      "updated_at": "2026-09-23T22:20:51+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0121/t001068.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1068.9,
+      "track_id": 121,
+      "updated_at": "2026-09-23T22:21:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0123/t001064.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:41+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1064.3,
+      "track_id": 123,
+      "updated_at": "2026-09-23T22:01:41+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0123/t001064.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:49+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1064.8,
+      "track_id": 123,
+      "updated_at": "2026-09-23T22:05:49+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0124/t001064.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1064.5,
+      "track_id": 124,
+      "updated_at": "2026-09-23T22:26:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0124/t001065.300.jpg": {
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 184.4,
+          "x2": 219.0,
+          "y1": 292.7,
+          "y2": 350.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1065.3,
+      "track_id": 124,
+      "updated_at": "2026-09-23T22:01:47+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0125/t001069.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:38+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1069.8,
+      "track_id": 125,
+      "updated_at": "2026-09-23T22:01:38+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0125/t001070.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1070.3,
+      "track_id": 125,
+      "updated_at": "2026-09-23T22:21:59+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0129/t001069.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1069.2,
+      "track_id": 129,
+      "updated_at": "2026-09-23T21:55:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0129/t001073.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:56+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1073.6,
+      "track_id": 129,
+      "updated_at": "2026-09-23T22:23:56+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0137/t001073.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 11.0,
+          "x2": 28.1,
+          "y1": 66.8,
+          "y2": 76.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:38+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1073.7,
+      "track_id": 137,
+      "updated_at": "2026-09-23T22:20:40+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0137/t001074.200.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 10.9,
+          "x2": 28.1,
+          "y1": 74.0,
+          "y2": 89.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1074.2,
+      "track_id": 137,
+      "updated_at": "2026-09-23T22:24:38+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0140/t001128.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:00+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1128.4,
+      "track_id": 140,
+      "updated_at": "2026-09-23T22:20:00+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0140/t001189.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1189.4,
+      "track_id": 140,
+      "updated_at": "2026-09-23T21:57:57+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0147/t001076.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1076.2,
+      "track_id": 147,
+      "updated_at": "2026-09-23T22:13:31+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0148/t001086.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 23.0,
+          "x2": 38.6,
+          "y1": 47.8,
+          "y2": 57.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1086.7,
+      "track_id": 148,
+      "updated_at": "2026-09-23T21:58:15+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0148/t001097.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1097.5,
+      "track_id": 148,
+      "updated_at": "2026-09-23T21:57:43+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0158/t001081.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1081.8,
+      "track_id": 158,
+      "updated_at": "2026-09-23T22:26:27+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0158/t001082.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:06:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1082.8,
+      "track_id": 158,
+      "updated_at": "2026-09-23T22:06:12+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0159/t001081.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:03+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1081.8,
+      "track_id": 159,
+      "updated_at": "2026-09-23T22:01:03+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0163/t001096.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 13.8,
+          "x2": 32.6,
+          "y1": 58.0,
+          "y2": 70.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1096.4,
+      "track_id": 163,
+      "updated_at": "2026-09-23T22:22:59+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0163/t001098.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 6.7,
+          "x2": 23.4,
+          "y1": 67.1,
+          "y2": 86.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1098.0,
+      "track_id": 163,
+      "updated_at": "2026-09-23T22:09:32+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0164/t001088.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1088.7,
+      "track_id": 164,
+      "updated_at": "2026-09-23T22:18:27+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0164/t001091.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1091.1,
+      "track_id": 164,
+      "updated_at": "2026-09-23T22:25:27+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0168/t001099.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 13.0,
+          "x2": 34.6,
+          "y1": 67.4,
+          "y2": 82.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1099.0,
+      "track_id": 168,
+      "updated_at": "2026-09-23T22:09:23+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0168/t001102.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1102.8,
+      "track_id": 168,
+      "updated_at": "2026-09-23T22:09:12+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0169/t001086.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.9,
+          "x2": 62.9,
+          "y1": 263.4,
+          "y2": 317.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1086.0,
+      "track_id": 169,
+      "updated_at": "2026-09-23T22:22:34+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0169/t001087.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 8.0,
+          "x2": 69.1,
+          "y1": 304.5,
+          "y2": 380.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:46+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1087.0,
+      "track_id": 169,
+      "updated_at": "2026-09-23T22:19:52+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0173/t001093.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1093.4,
+      "track_id": 173,
+      "updated_at": "2026-09-23T22:20:34+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0173/t001095.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1095.8,
+      "track_id": 173,
+      "updated_at": "2026-09-23T22:13:19+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0175/t001094.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1094.0,
+      "track_id": 175,
+      "updated_at": "2026-09-23T22:12:05+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0175/t001095.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:40+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1095.8,
+      "track_id": 175,
+      "updated_at": "2026-09-23T21:58:40+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0182/t001097.800.jpg": {
+      "boxes": [
+        {
+          "number": "585",
+          "readable": true,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 28.6,
+          "y1": 100.4,
+          "y2": 122.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1097.8,
+      "track_id": 182,
+      "updated_at": "2026-09-23T22:24:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0182/t001099.900.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 70.8,
+          "x2": 113.8,
+          "y1": 167.4,
+          "y2": 206.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1099.9,
+      "track_id": 182,
+      "updated_at": "2026-09-23T22:23:46+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0183/t001111.600.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 21.4,
+          "x2": 36.5,
+          "y1": 61.6,
+          "y2": 72.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1111.6,
+      "track_id": 183,
+      "updated_at": "2026-09-23T21:58:47+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0183/t001112.500.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.5,
+          "x2": 37.1,
+          "y1": 66.8,
+          "y2": 81.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1112.5,
+      "track_id": 183,
+      "updated_at": "2026-09-23T22:11:42+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0190/t001102.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1102.9,
+      "track_id": 190,
+      "updated_at": "2026-09-23T22:18:45+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0190/t001104.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1104.4,
+      "track_id": 190,
+      "updated_at": "2026-09-23T22:01:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0191/t001103.400.jpg": {
+      "boxes": [
+        {
+          "number": "520",
+          "readable": true,
+          "target_track": true,
+          "x1": 100.7,
+          "x2": 142.3,
+          "y1": 164.5,
+          "y2": 195.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1103.4,
+      "track_id": 191,
+      "updated_at": "2026-09-23T21:56:43+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0191/t001104.200.jpg": {
+      "boxes": [
+        {
+          "number": "520",
+          "readable": true,
+          "target_track": true,
+          "x1": 123.8,
+          "x2": 174.2,
+          "y1": 205.9,
+          "y2": 247.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:17+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1104.2,
+      "track_id": 191,
+      "updated_at": "2026-09-23T22:18:26+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0199/t001110.700.jpg": {
+      "boxes": [
+        {
+          "number": "585",
+          "readable": true,
+          "target_track": true,
+          "x1": 35.5,
+          "x2": 92.9,
+          "y1": 196.3,
+          "y2": 238.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:02+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1110.7,
+      "track_id": 199,
+      "updated_at": "2026-09-23T22:17:11+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0199/t001113.400.jpg": {
+      "boxes": [
+        {
+          "number": "585",
+          "readable": true,
+          "target_track": true,
+          "x1": 28.1,
+          "x2": 81.4,
+          "y1": 203.6,
+          "y2": 252.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:55+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1113.4,
+      "track_id": 199,
+      "updated_at": "2026-09-23T22:00:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0207/t001130.500.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 12.2,
+          "x2": 26.4,
+          "y1": 53.8,
+          "y2": 64.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1130.5,
+      "track_id": 207,
+      "updated_at": "2026-09-23T22:05:32+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0207/t001131.100.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 13.6,
+          "x2": 31.3,
+          "y1": 56.3,
+          "y2": 69.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1131.1,
+      "track_id": 207,
+      "updated_at": "2026-09-23T22:26:17+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0217/t001135.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1135.1,
+      "track_id": 217,
+      "updated_at": "2026-09-23T22:07:44+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0217/t001138.100.jpg": {
+      "boxes": [
+        {
+          "number": "552",
+          "readable": true,
+          "target_track": true,
+          "x1": 102.7,
+          "x2": 191.4,
+          "y1": 357.5,
+          "y2": 408.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:40+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1138.1,
+      "track_id": 217,
+      "updated_at": "2026-09-23T22:25:48+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0226/t001162.300.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.7,
+          "x2": 32.5,
+          "y1": 57.2,
+          "y2": 70.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:24+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1162.3,
+      "track_id": 226,
+      "updated_at": "2026-09-23T22:24:26+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0226/t001168.500.jpg": {
+      "boxes": [
+        {
+          "number": "414",
+          "readable": true,
+          "target_track": true,
+          "x1": 37.0,
+          "x2": 70.9,
+          "y1": 127.2,
+          "y2": 152.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:06:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1168.5,
+      "track_id": 226,
+      "updated_at": "2026-09-23T22:33:02+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0231/t001152.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1152.7,
+      "track_id": 231,
+      "updated_at": "2026-09-23T22:09:52+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0240/t001162.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:55+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1162.3,
+      "track_id": 240,
+      "updated_at": "2026-09-23T22:04:55+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0240/t001162.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1162.8,
+      "track_id": 240,
+      "updated_at": "2026-09-23T22:09:10+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0248/t001167.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:33+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1167.3,
+      "track_id": 248,
+      "updated_at": "2026-09-23T22:21:33+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0248/t001168.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1168.4,
+      "track_id": 248,
+      "updated_at": "2026-09-23T22:25:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0249/t001170.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1170.0,
+      "track_id": 249,
+      "updated_at": "2026-09-23T22:05:35+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0249/t001172.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:51+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1172.5,
+      "track_id": 249,
+      "updated_at": "2026-09-23T21:56:51+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0255/t001172.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:23+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1172.9,
+      "track_id": 255,
+      "updated_at": "2026-09-23T22:05:23+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0255/t001174.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:26+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1174.1,
+      "track_id": 255,
+      "updated_at": "2026-09-23T22:09:26+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0256/t001171.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:46+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1171.1,
+      "track_id": 256,
+      "updated_at": "2026-09-23T22:07:46+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0256/t001171.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1171.7,
+      "track_id": 256,
+      "updated_at": "2026-09-23T21:55:14+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0262/t001175.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:17+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1175.5,
+      "track_id": 262,
+      "updated_at": "2026-09-23T22:03:17+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0262/t001177.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1177.7,
+      "track_id": 262,
+      "updated_at": "2026-09-23T22:03:06+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0266/t001177.300.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 24.0,
+          "x2": 38.7,
+          "y1": 63.5,
+          "y2": 71.9
+        },
+        {
+          "target_track": false,
+          "x1": 45.3,
+          "x2": 52.0,
+          "y1": 60.8,
+          "y2": 72.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:23+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1177.3,
+      "track_id": 266,
+      "updated_at": "2026-09-23T22:07:29+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0266/t001180.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 33.9,
+          "x2": 52.2,
+          "y1": 81.8,
+          "y2": 95.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1180.0,
+      "track_id": 266,
+      "updated_at": "2026-09-23T22:00:18+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0276/t001177.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1177.1,
+      "track_id": 276,
+      "updated_at": "2026-09-23T22:24:08+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0276/t001177.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:49+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1177.7,
+      "track_id": 276,
+      "updated_at": "2026-09-23T22:03:49+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0280/t001177.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 18.9,
+          "x2": 31.2,
+          "y1": 61.4,
+          "y2": 72.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1177.7,
+      "track_id": 280,
+      "updated_at": "2026-09-23T22:20:18+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0280/t001178.800.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.2,
+          "x2": 28.8,
+          "y1": 72.3,
+          "y2": 86.8
+        },
+        {
+          "target_track": false,
+          "x1": 56.9,
+          "x2": 75.6,
+          "y1": 71.1,
+          "y2": 83.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:06:17+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1178.8,
+      "track_id": 280,
+      "updated_at": "2026-09-23T22:06:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0287/t001183.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:48+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1183.9,
+      "track_id": 287,
+      "updated_at": "2026-09-23T22:23:48+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0287/t001187.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:07+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1187.4,
+      "track_id": 287,
+      "updated_at": "2026-09-23T22:09:07+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0292/t001181.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:06:28+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1181.2,
+      "track_id": 292,
+      "updated_at": "2026-09-23T22:06:28+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0292/t001185.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1185.2,
+      "track_id": 292,
+      "updated_at": "2026-09-23T22:14:59+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0294/t001182.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 37.8,
+          "x2": 63.5,
+          "y1": 109.2,
+          "y2": 126.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1182.0,
+      "track_id": 294,
+      "updated_at": "2026-09-23T22:23:33+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0300/t001183.700.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1183.7,
+      "track_id": 300,
+      "updated_at": "2026-09-23T22:03:13+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0305/t001187.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 127.0,
+          "x2": 200.0,
+          "y1": 288.2,
+          "y2": 329.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1187.4,
+      "track_id": 305,
+      "updated_at": "2026-09-23T22:01:16+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0305/t001188.200.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 107.3,
+          "x2": 182.1,
+          "y1": 295.0,
+          "y2": 366.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1188.2,
+      "track_id": 305,
+      "updated_at": "2026-09-23T22:22:19+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0308/t001187.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1187.4,
+      "track_id": 308,
+      "updated_at": "2026-09-23T22:19:27+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0308/t001188.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:16:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1188.0,
+      "track_id": 308,
+      "updated_at": "2026-09-23T22:16:47+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0313/t001188.300.jpg": {
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 36.5,
+          "x2": 114.4,
+          "y1": 303.8,
+          "y2": 368.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1188.3,
+      "track_id": 313,
+      "updated_at": "2026-09-23T22:26:01+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0313/t001190.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1190.4,
+      "track_id": 313,
+      "updated_at": "2026-09-23T22:11:25+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0318/t001190.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:40+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1190.5,
+      "track_id": 318,
+      "updated_at": "2026-09-23T22:23:40+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0318/t001191.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1191.2,
+      "track_id": 318,
+      "updated_at": "2026-09-23T21:55:27+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0320/t001192.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1192.5,
+      "track_id": 320,
+      "updated_at": "2026-09-23T22:23:50+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0328/t001199.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "no_bib_visible",
+      "timestamp": 1199.2,
+      "track_id": 328,
+      "updated_at": "2026-09-23T22:26:32+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0328/t001200.000.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 39.8,
+          "x2": 80.1,
+          "y1": 135.9,
+          "y2": 157.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:07+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1200.0,
+      "track_id": 328,
+      "updated_at": "2026-09-23T22:23:09+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0338/t001205.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 59.0,
+          "x2": 92.3,
+          "y1": 109.4,
+          "y2": 132.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:01+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1205.7,
+      "track_id": 338,
+      "updated_at": "2026-09-23T22:18:04+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0338/t001207.800.jpg": {
+      "boxes": [
+        {
+          "number": "554",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.2,
+          "x2": 94.2,
+          "y1": 184.9,
+          "y2": 214.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1207.8,
+      "track_id": 338,
+      "updated_at": "2026-09-23T22:08:02+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0353/t001225.900.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 11.8,
+          "x2": 27.3,
+          "y1": 63.7,
+          "y2": 77.5
+        },
+        {
+          "target_track": false,
+          "x1": 41.4,
+          "x2": 54.2,
+          "y1": 65.0,
+          "y2": 76.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1225.9,
+      "track_id": 353,
+      "updated_at": "2026-09-23T22:20:28+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0353/t001234.900.jpg": {
+      "boxes": [
+        {
+          "number": "567",
+          "readable": true,
+          "target_track": true,
+          "x1": 50.4,
+          "x2": 112.8,
+          "y1": 271.4,
+          "y2": 319.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:04+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1234.9,
+      "track_id": 353,
+      "updated_at": "2026-09-23T22:11:12+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0367/t001234.800.jpg": {
+      "boxes": [
+        {
+          "number": "413",
+          "readable": true,
+          "target_track": true,
+          "x1": 39.1,
+          "x2": 91.3,
+          "y1": 236.8,
+          "y2": 289.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1234.8,
+      "track_id": 367,
+      "updated_at": "2026-09-23T22:10:34+02:00"
+    },
+    "holdout-erdmannsdorf-active2/track-0367/t001235.500.jpg": {
+      "boxes": [
+        {
+          "number": "413",
+          "readable": true,
+          "target_track": true,
+          "x1": 48.0,
+          "x2": 104.6,
+          "y1": 281.6,
+          "y2": 344.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:02+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active2",
+      "state": "boxes",
+      "timestamp": 1235.5,
+      "track_id": 367,
+      "updated_at": "2026-09-23T22:22:12+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0019/t002206.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2206.8,
+      "track_id": 19,
+      "updated_at": "2026-09-23T22:03:08+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0019/t002209.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:42+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2209.6,
+      "track_id": 19,
+      "updated_at": "2026-09-23T22:14:42+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0033/t002225.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2225.2,
+      "track_id": 33,
+      "updated_at": "2026-09-23T22:12:32+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0033/t002227.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2227.5,
+      "track_id": 33,
+      "updated_at": "2026-09-23T22:13:59+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0036/t002228.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:24+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2228.6,
+      "track_id": 36,
+      "updated_at": "2026-09-23T22:14:24+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0036/t002230.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2230.0,
+      "track_id": 36,
+      "updated_at": "2026-09-23T21:57:39+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0038/t002232.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:03+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2232.2,
+      "track_id": 38,
+      "updated_at": "2026-09-23T22:12:03+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0038/t002236.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2236.4,
+      "track_id": 38,
+      "updated_at": "2026-09-23T22:24:32+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0044/t002246.200.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2246.2,
+      "track_id": 44,
+      "updated_at": "2026-09-23T21:59:25+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0044/t002246.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:41+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2246.9,
+      "track_id": 44,
+      "updated_at": "2026-09-23T22:19:41+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0048/t002271.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2271.3,
+      "track_id": 48,
+      "updated_at": "2026-09-23T22:10:14+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0048/t002278.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2278.6,
+      "track_id": 48,
+      "updated_at": "2026-09-23T22:14:12+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0050/t002266.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2266.4,
+      "track_id": 50,
+      "updated_at": "2026-09-23T22:21:43+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0050/t002269.000.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2269.0,
+      "track_id": 50,
+      "updated_at": "2026-09-23T22:03:45+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0057/t002307.500.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:28+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2307.5,
+      "track_id": 57,
+      "updated_at": "2026-09-23T22:24:28+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0057/t002309.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:18+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2309.9,
+      "track_id": 57,
+      "updated_at": "2026-09-23T21:58:18+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0060/t002307.800.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 14.1,
+          "x2": 28.6,
+          "y1": 64.0,
+          "y2": 72.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:53+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2307.8,
+      "track_id": 60,
+      "updated_at": "2026-09-23T22:13:57+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0060/t002311.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.2,
+          "x2": 36.5,
+          "y1": 78.1,
+          "y2": 93.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2311.4,
+      "track_id": 60,
+      "updated_at": "2026-09-23T22:00:53+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0072/t002327.800.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 14.7,
+          "x2": 30.7,
+          "y1": 61.6,
+          "y2": 73.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2327.8,
+      "track_id": 72,
+      "updated_at": "2026-09-23T22:19:37+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0072/t002333.000.jpg": {
+      "boxes": [
+        {
+          "number": "125",
+          "readable": true,
+          "target_track": true,
+          "x1": 32.2,
+          "x2": 66.2,
+          "y1": 139.1,
+          "y2": 167.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2333.0,
+      "track_id": 72,
+      "updated_at": "2026-09-23T22:18:43+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0074/t002321.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:09+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2321.3,
+      "track_id": 74,
+      "updated_at": "2026-09-23T22:10:09+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0081/t002323.400.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2323.4,
+      "track_id": 81,
+      "updated_at": "2026-09-23T22:17:13+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0081/t002324.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2324.1,
+      "track_id": 81,
+      "updated_at": "2026-09-23T22:19:31+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0082/t002324.100.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2324.1,
+      "track_id": 82,
+      "updated_at": "2026-09-23T22:24:21+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0089/t002344.300.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 7.3,
+          "x2": 23.2,
+          "y1": 74.4,
+          "y2": 86.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2344.3,
+      "track_id": 89,
+      "updated_at": "2026-09-23T22:11:48+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0089/t002347.800.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 20.3,
+          "x2": 49.4,
+          "y1": 133.4,
+          "y2": 159.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:37+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2347.8,
+      "track_id": 89,
+      "updated_at": "2026-09-23T22:21:41+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0094/t002354.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 4.5,
+          "x2": 20.5,
+          "y1": 65.8,
+          "y2": 81.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2354.4,
+      "track_id": 94,
+      "updated_at": "2026-09-23T22:14:37+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0094/t002358.500.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 11.2,
+          "x2": 31.6,
+          "y1": 121.3,
+          "y2": 143.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2358.5,
+      "track_id": 94,
+      "updated_at": "2026-09-23T22:11:55+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0096/t002361.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 11.3,
+          "x2": 27.5,
+          "y1": 67.8,
+          "y2": 79.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:51+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2361.4,
+      "track_id": 96,
+      "updated_at": "2026-09-23T22:25:54+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0096/t002371.500.jpg": {
+      "boxes": [
+        {
+          "number": "100",
+          "readable": true,
+          "target_track": true,
+          "x1": 49.9,
+          "x2": 108.6,
+          "y1": 294.6,
+          "y2": 347.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:56+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2371.5,
+      "track_id": 96,
+      "updated_at": "2026-09-23T21:59:04+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0103/t002362.600.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:08:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2362.6,
+      "track_id": 103,
+      "updated_at": "2026-09-23T22:08:16+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0105/t002378.400.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 12.1,
+          "x2": 30.3,
+          "y1": 67.4,
+          "y2": 78.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:22+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2378.4,
+      "track_id": 105,
+      "updated_at": "2026-09-23T22:00:25+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0105/t002386.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 66.4,
+          "x2": 141.9,
+          "y1": 307.7,
+          "y2": 360.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2386.7,
+      "track_id": 105,
+      "updated_at": "2026-09-23T22:21:10+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0111/t002379.800.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2379.8,
+      "track_id": 111,
+      "updated_at": "2026-09-23T22:12:06+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0111/t002388.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:18+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2388.3,
+      "track_id": 111,
+      "updated_at": "2026-09-23T22:14:18+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0112/t002378.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 8.5,
+          "x2": 24.5,
+          "y1": 50.7,
+          "y2": 59.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:09+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2378.7,
+      "track_id": 112,
+      "updated_at": "2026-09-23T22:18:13+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0112/t002379.200.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 8.3,
+          "x2": 20.5,
+          "y1": 48.2,
+          "y2": 58.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2379.2,
+      "track_id": 112,
+      "updated_at": "2026-09-23T22:14:52+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0115/t002391.900.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2391.9,
+      "track_id": 115,
+      "updated_at": "2026-09-23T22:14:31+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0115/t002396.000.jpg": {
+      "boxes": [
+        {
+          "number": "126",
+          "readable": true,
+          "target_track": true,
+          "x1": 101.2,
+          "x2": 189.9,
+          "y1": 303.1,
+          "y2": 366.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:08:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2396.0,
+      "track_id": 115,
+      "updated_at": "2026-09-23T22:08:14+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0118/t002384.700.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 5.3,
+          "x2": 26.4,
+          "y1": 85.6,
+          "y2": 99.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2384.7,
+      "track_id": 118,
+      "updated_at": "2026-09-23T22:14:29+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0118/t002392.300.jpg": {
+      "boxes": [
+        {
+          "number": "163",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.0,
+          "x2": 132.4,
+          "y1": 342.6,
+          "y2": 403.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:08:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "boxes",
+      "timestamp": 2392.3,
+      "track_id": 118,
+      "updated_at": "2026-09-23T22:08:59+02:00"
+    },
+    "holdout-erdmannsdorf-active3/track-0128/t002393.300.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-erdmannsdorf-active3",
+      "state": "no_bib_visible",
+      "timestamp": 2393.3,
+      "track_id": 128,
+      "updated_at": "2026-09-23T21:58:50+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0001/t007455.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7455.03,
+      "track_id": 1,
+      "updated_at": "2026-09-23T22:24:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0001/t007471.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7471.43,
+      "track_id": 1,
+      "updated_at": "2026-09-23T22:13:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0022/t007331.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7331.13,
+      "track_id": 22,
+      "updated_at": "2026-09-23T22:03:15+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0022/t007339.030.jpg": {
+      "boxes": [
+        {
+          "number": "86",
+          "readable": true,
+          "target_track": true,
+          "x1": 55.9,
+          "x2": 90.1,
+          "y1": 93.3,
+          "y2": 117.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7339.03,
+      "track_id": 22,
+      "updated_at": "2026-09-23T22:19:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0028/t007335.330.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 28.7,
+          "x2": 48.8,
+          "y1": 58.0,
+          "y2": 73.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7335.33,
+      "track_id": 28,
+      "updated_at": "2026-09-23T22:13:09+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0028/t007375.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 32.1,
+          "x2": 58.0,
+          "y1": 49.2,
+          "y2": 76.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:07:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7375.63,
+      "track_id": 28,
+      "updated_at": "2026-09-23T22:07:40+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0031/t007335.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 25.5,
+          "x2": 38.9,
+          "y1": 27.6,
+          "y2": 39.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:33+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7335.53,
+      "track_id": 31,
+      "updated_at": "2026-09-23T21:57:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0031/t007336.030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 32.2,
+          "x2": 43.4,
+          "y1": 49.1,
+          "y2": 59.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:04+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7336.03,
+      "track_id": 31,
+      "updated_at": "2026-09-23T22:05:07+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0033/t007356.330.jpg": {
+      "boxes": [
+        {
+          "number": "87",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.3,
+          "x2": 60.5,
+          "y1": 82.1,
+          "y2": 100.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:56+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7356.33,
+      "track_id": 33,
+      "updated_at": "2026-09-23T21:56:04+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0033/t007364.630.jpg": {
+      "boxes": [
+        {
+          "number": "87",
+          "readable": true,
+          "target_track": true,
+          "x1": 34.5,
+          "x2": 59.3,
+          "y1": 76.2,
+          "y2": 92.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7364.63,
+      "track_id": 33,
+      "updated_at": "2026-09-23T22:03:41+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0043/t007346.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 11.5,
+          "x2": 35.6,
+          "y1": 52.3,
+          "y2": 77.9
+        },
+        {
+          "target_track": false,
+          "x1": 0.0,
+          "x2": 19.1,
+          "y1": 84.4,
+          "y2": 112.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:41+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7346.63,
+      "track_id": 43,
+      "updated_at": "2026-09-23T22:09:48+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0043/t007348.430.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 10.2,
+          "x2": 36.7,
+          "y1": 34.5,
+          "y2": 55.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7348.43,
+      "track_id": 43,
+      "updated_at": "2026-09-23T22:00:33+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007353.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7353.93,
+      "track_id": 58,
+      "updated_at": "2026-09-23T22:04:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0058/t007355.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:46+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7355.43,
+      "track_id": 58,
+      "updated_at": "2026-09-23T22:14:46+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007371.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7371.83,
+      "track_id": 94,
+      "updated_at": "2026-09-23T22:24:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0094/t007373.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:08:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7373.83,
+      "track_id": 94,
+      "updated_at": "2026-09-23T22:08:20+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0132/t007393.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:28+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7393.03,
+      "track_id": 132,
+      "updated_at": "2026-09-23T22:22:28+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0132/t007393.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7393.53,
+      "track_id": 132,
+      "updated_at": "2026-09-23T22:21:31+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0137/t007407.030.jpg": {
+      "boxes": [
+        {
+          "number": "89",
+          "readable": true,
+          "target_track": true,
+          "x1": 32.5,
+          "x2": 55.9,
+          "y1": 64.1,
+          "y2": 80.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:24+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7407.03,
+      "track_id": 137,
+      "updated_at": "2026-09-23T21:58:34+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0137/t007425.430.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 20.0,
+          "x2": 36.2,
+          "y1": 65.6,
+          "y2": 89.3
+        },
+        {
+          "target_track": false,
+          "x1": 0.0,
+          "x2": 14.5,
+          "y1": 72.2,
+          "y2": 96.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7425.43,
+      "track_id": 137,
+      "updated_at": "2026-09-23T22:26:49+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007404.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7404.73,
+      "track_id": 149,
+      "updated_at": "2026-09-23T22:05:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0149/t007411.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7411.23,
+      "track_id": 149,
+      "updated_at": "2026-09-23T22:23:52+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0155/t007411.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7411.13,
+      "track_id": 155,
+      "updated_at": "2026-09-23T21:59:39+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0155/t007411.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7411.63,
+      "track_id": 155,
+      "updated_at": "2026-09-23T22:14:39+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0166/t007416.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7416.83,
+      "track_id": 166,
+      "updated_at": "2026-09-23T22:01:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0176/t007427.430.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 20.8,
+          "x2": 49.8,
+          "y1": 69.1,
+          "y2": 89.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7427.43,
+      "track_id": 176,
+      "updated_at": "2026-09-23T22:12:14+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0176/t007429.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 80.6,
+          "x2": 113.3,
+          "y1": 75.8,
+          "y2": 103.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7429.53,
+      "track_id": 176,
+      "updated_at": "2026-09-23T22:02:47+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0181/t007456.230.jpg": {
+      "boxes": [
+        {
+          "number": "90",
+          "readable": true,
+          "target_track": true,
+          "x1": 26.5,
+          "x2": 59.7,
+          "y1": 69.0,
+          "y2": 91.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:30+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7456.23,
+      "track_id": 181,
+      "updated_at": "2026-09-23T22:25:38+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0181/t007482.030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.3,
+          "x2": 38.8,
+          "y1": 52.4,
+          "y2": 66.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:55+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7482.03,
+      "track_id": 181,
+      "updated_at": "2026-09-23T22:17:57+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0185/t007439.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 34.3,
+          "x2": 58.7,
+          "y1": 68.2,
+          "y2": 93.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:16:42+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7439.63,
+      "track_id": 185,
+      "updated_at": "2026-09-23T22:16:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0185/t007444.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 28.6,
+          "x2": 51.0,
+          "y1": 58.0,
+          "y2": 76.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7444.13,
+      "track_id": 185,
+      "updated_at": "2026-09-23T22:22:46+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0197/t007436.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7436.73,
+      "track_id": 197,
+      "updated_at": "2026-09-23T22:09:14+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0197/t007437.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:51+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7437.43,
+      "track_id": 197,
+      "updated_at": "2026-09-23T21:55:51+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0201/t007442.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7442.53,
+      "track_id": 201,
+      "updated_at": "2026-09-23T22:12:19+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007449.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7449.23,
+      "track_id": 209,
+      "updated_at": "2026-09-23T22:25:05+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0209/t007451.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7451.83,
+      "track_id": 209,
+      "updated_at": "2026-09-23T22:04:34+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0211/t007451.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7451.23,
+      "track_id": 211,
+      "updated_at": "2026-09-23T21:58:20+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0211/t007452.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:17+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7452.43,
+      "track_id": 211,
+      "updated_at": "2026-09-23T22:24:17+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007456.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7456.63,
+      "track_id": 217,
+      "updated_at": "2026-09-23T22:24:19+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0217/t007459.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7459.73,
+      "track_id": 217,
+      "updated_at": "2026-09-23T22:02:52+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0219/t007459.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:36+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7459.13,
+      "track_id": 219,
+      "updated_at": "2026-09-23T21:58:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0219/t007461.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:22+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7461.43,
+      "track_id": 219,
+      "updated_at": "2026-09-23T22:14:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0226/t007467.930.jpg": {
+      "boxes": [
+        {
+          "number": "91",
+          "readable": true,
+          "target_track": true,
+          "x1": 37.6,
+          "x2": 65.4,
+          "y1": 48.1,
+          "y2": 69.3
+        },
+        {
+          "target_track": false,
+          "x1": 8.7,
+          "x2": 30.7,
+          "y1": 48.1,
+          "y2": 67.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:25:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7467.93,
+      "track_id": 226,
+      "updated_at": "2026-09-23T22:25:22+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0226/t007472.030.jpg": {
+      "boxes": [
+        {
+          "number": "91",
+          "readable": true,
+          "target_track": true,
+          "x1": 27.8,
+          "x2": 60.5,
+          "y1": 64.4,
+          "y2": 85.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:55+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7472.03,
+      "track_id": 226,
+      "updated_at": "2026-09-23T22:03:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0228/t007463.030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 26.9,
+          "x2": 47.5,
+          "y1": 45.1,
+          "y2": 59.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:33+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7463.03,
+      "track_id": 228,
+      "updated_at": "2026-09-23T22:01:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0228/t007463.730.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 21.5,
+          "x2": 39.7,
+          "y1": 45.4,
+          "y2": 58.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7463.73,
+      "track_id": 228,
+      "updated_at": "2026-09-23T22:26:37+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007480.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:50+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7480.93,
+      "track_id": 272,
+      "updated_at": "2026-09-23T22:01:50+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0272/t007482.730.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7482.73,
+      "track_id": 272,
+      "updated_at": "2026-09-23T22:14:44+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0280/t007488.230.jpg": {
+      "boxes": [
+        {
+          "number": "92",
+          "readable": true,
+          "target_track": true,
+          "x1": 13.9,
+          "x2": 39.0,
+          "y1": 62.0,
+          "y2": 86.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7488.23,
+      "track_id": 280,
+      "updated_at": "2026-09-23T22:21:20+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0280/t007508.430.jpg": {
+      "boxes": [
+        {
+          "number": "92",
+          "readable": true,
+          "target_track": true,
+          "x1": 38.0,
+          "x2": 62.8,
+          "y1": 87.9,
+          "y2": 105.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:18+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7508.43,
+      "track_id": 280,
+      "updated_at": "2026-09-23T22:17:27+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0291/t007499.630.jpg": {
+      "boxes": [
+        {
+          "number": "92",
+          "readable": true,
+          "target_track": true,
+          "x1": 23.0,
+          "x2": 44.4,
+          "y1": 74.7,
+          "y2": 94.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7499.63,
+      "track_id": 291,
+      "updated_at": "2026-09-23T22:20:50+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0291/t007499.730.jpg": {
+      "boxes": [
+        {
+          "number": "92",
+          "readable": true,
+          "target_track": true,
+          "x1": 22.2,
+          "x2": 46.7,
+          "y1": 77.7,
+          "y2": 98.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:48+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7499.73,
+      "track_id": 291,
+      "updated_at": "2026-09-23T22:18:55+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0305/t007511.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:27+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7511.23,
+      "track_id": 305,
+      "updated_at": "2026-09-23T22:23:27+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0305/t007514.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7514.53,
+      "track_id": 305,
+      "updated_at": "2026-09-23T22:04:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0315/t007512.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7512.83,
+      "track_id": 315,
+      "updated_at": "2026-09-23T22:09:16+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0315/t007517.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:22:36+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7517.83,
+      "track_id": 315,
+      "updated_at": "2026-09-23T22:22:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0328/t007521.830.jpg": {
+      "boxes": [
+        {
+          "number": "93",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.8,
+          "x2": 64.5,
+          "y1": 65.8,
+          "y2": 86.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7521.83,
+      "track_id": 328,
+      "updated_at": "2026-09-23T22:26:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0328/t007532.530.jpg": {
+      "boxes": [
+        {
+          "number": "93",
+          "readable": true,
+          "target_track": true,
+          "x1": 26.1,
+          "x2": 53.1,
+          "y1": 71.0,
+          "y2": 87.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7532.53,
+      "track_id": 328,
+      "updated_at": "2026-09-23T22:20:13+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0337/t007534.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 6.8,
+          "x2": 27.7,
+          "y1": 30.8,
+          "y2": 51.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:56+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7534.63,
+      "track_id": 337,
+      "updated_at": "2026-09-23T22:19:58+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0337/t007547.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 18.8,
+          "x2": 41.7,
+          "y1": 54.0,
+          "y2": 75.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:56+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "boxes",
+      "timestamp": 7547.13,
+      "track_id": 337,
+      "updated_at": "2026-09-23T22:20:58+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0338/t007542.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:15:23+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7542.13,
+      "track_id": 338,
+      "updated_at": "2026-09-23T22:15:23+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0338/t007547.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:37+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7547.13,
+      "track_id": 338,
+      "updated_at": "2026-09-23T22:23:37+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0354/t007535.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:54+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7535.13,
+      "track_id": 354,
+      "updated_at": "2026-09-23T22:23:54+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007549.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7549.83,
+      "track_id": 364,
+      "updated_at": "2026-09-23T22:18:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0364/t007553.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7553.93,
+      "track_id": 364,
+      "updated_at": "2026-09-23T21:57:44+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0372/t007550.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:49+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7550.33,
+      "track_id": 372,
+      "updated_at": "2026-09-23T22:02:49+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0372/t007551.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7551.23,
+      "track_id": 372,
+      "updated_at": "2026-09-23T22:14:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007552.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:36+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7552.63,
+      "track_id": 374,
+      "updated_at": "2026-09-23T22:23:36+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0374/t007553.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7553.43,
+      "track_id": 374,
+      "updated_at": "2026-09-23T22:21:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0388/t007555.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7555.13,
+      "track_id": 388,
+      "updated_at": "2026-09-23T22:03:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0388/t007559.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_a",
+      "state": "no_bib_visible",
+      "timestamp": 7559.83,
+      "track_id": 388,
+      "updated_at": "2026-09-23T22:05:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0001/t008160.230.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:40+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8160.23,
+      "track_id": 1,
+      "updated_at": "2026-09-23T22:24:40+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0001/t008161.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:23+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8161.43,
+      "track_id": 1,
+      "updated_at": "2026-09-23T22:19:23+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0002/t008182.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8182.53,
+      "track_id": 2,
+      "updated_at": "2026-09-23T22:13:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0002/t008204.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:03+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8204.63,
+      "track_id": 2,
+      "updated_at": "2026-09-23T22:23:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0004/t008161.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8161.13,
+      "track_id": 4,
+      "updated_at": "2026-09-23T22:18:57+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0004/t008163.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8163.93,
+      "track_id": 4,
+      "updated_at": "2026-09-23T22:14:14+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0009/t008193.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8193.43,
+      "track_id": 9,
+      "updated_at": "2026-09-23T22:14:57+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0009/t008221.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:18:31+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8221.03,
+      "track_id": 9,
+      "updated_at": "2026-09-23T22:18:31+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0014/t008171.030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8171.03,
+      "track_id": 14,
+      "updated_at": "2026-09-23T22:24:15+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0014/t008183.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:58:38+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8183.83,
+      "track_id": 14,
+      "updated_at": "2026-09-23T21:58:38+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0015/t008167.030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 15.3,
+          "x2": 41.3,
+          "y1": 67.8,
+          "y2": 91.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8167.03,
+      "track_id": 15,
+      "updated_at": "2026-09-23T22:02:08+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0015/t008168.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:30+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8168.83,
+      "track_id": 15,
+      "updated_at": "2026-09-23T22:24:30+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0023/t008177.930.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 29.9,
+          "x2": 46.7,
+          "y1": 51.2,
+          "y2": 68.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:36+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8177.93,
+      "track_id": 23,
+      "updated_at": "2026-09-23T22:12:40+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0023/t008178.730.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 20.9,
+          "x2": 42.1,
+          "y1": 53.3,
+          "y2": 67.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:48+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8178.73,
+      "track_id": 23,
+      "updated_at": "2026-09-23T22:13:51+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0026/t008184.230.jpg": {
+      "boxes": [
+        {
+          "number": "112",
+          "readable": true,
+          "target_track": true,
+          "x1": 26.6,
+          "x2": 54.5,
+          "y1": 81.1,
+          "y2": 100.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:37+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8184.23,
+      "track_id": 26,
+      "updated_at": "2026-09-23T22:00:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0026/t008218.930.jpg": {
+      "boxes": [
+        {
+          "number": "113",
+          "readable": true,
+          "target_track": true,
+          "x1": 32.7,
+          "x2": 58.8,
+          "y1": 67.3,
+          "y2": 91.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:19+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8218.93,
+      "track_id": 26,
+      "updated_at": "2026-09-23T22:23:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0028/t008182.930.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 5.0,
+          "x2": 27.3,
+          "y1": 42.9,
+          "y2": 60.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8182.93,
+      "track_id": 28,
+      "updated_at": "2026-09-23T22:13:02+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008199.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8199.13,
+      "track_id": 30,
+      "updated_at": "2026-09-23T22:03:47+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0030/t008239.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8239.93,
+      "track_id": 30,
+      "updated_at": "2026-09-23T22:01:08+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008201.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8201.13,
+      "track_id": 34,
+      "updated_at": "2026-09-23T22:12:16+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0034/t008206.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8206.83,
+      "track_id": 34,
+      "updated_at": "2026-09-23T22:04:47+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0050/t008200.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 26.9,
+          "x2": 43.5,
+          "y1": 50.5,
+          "y2": 63.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:25+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8200.63,
+      "track_id": 50,
+      "updated_at": "2026-09-23T21:56:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0058/t008206.430.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 18.4,
+          "x2": 30.9,
+          "y1": 34.7,
+          "y2": 46.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:07+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8206.43,
+      "track_id": 58,
+      "updated_at": "2026-09-23T22:04:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0058/t008207.430.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 16.1,
+          "x2": 41.6,
+          "y1": 50.1,
+          "y2": 65.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:01:23+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8207.43,
+      "track_id": 58,
+      "updated_at": "2026-09-23T22:01:26+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0060/t008207.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 21.6,
+          "x2": 41.4,
+          "y1": 56.8,
+          "y2": 69.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:21+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8207.53,
+      "track_id": 60,
+      "updated_at": "2026-09-23T21:57:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0060/t008208.530.jpg": {
+      "boxes": [
+        {
+          "number": "115",
+          "readable": true,
+          "target_track": true,
+          "x1": 25.5,
+          "x2": 48.4,
+          "y1": 55.7,
+          "y2": 71.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:37+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8208.53,
+      "track_id": 60,
+      "updated_at": "2026-09-23T22:10:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0063/t008208.930.jpg": {
+      "boxes": [
+        {
+          "number": "112",
+          "readable": true,
+          "target_track": true,
+          "x1": 51.3,
+          "x2": 79.0,
+          "y1": 72.3,
+          "y2": 92.9
+        },
+        {
+          "target_track": false,
+          "x1": 14.9,
+          "x2": 38.4,
+          "y1": 13.9,
+          "y2": 34.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:47+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8208.93,
+      "track_id": 63,
+      "updated_at": "2026-09-23T22:10:59+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0063/t008209.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 49.1,
+          "x2": 77.5,
+          "y1": 79.4,
+          "y2": 101.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:52+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8209.53,
+      "track_id": 63,
+      "updated_at": "2026-09-23T22:21:55+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008223.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 43.1,
+          "x2": 72.4,
+          "y1": 64.4,
+          "y2": 82.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:59+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8223.53,
+      "track_id": 81,
+      "updated_at": "2026-09-23T22:04:03+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008225.030.jpg": {
+      "boxes": [
+        {
+          "number": "79",
+          "readable": true,
+          "target_track": true,
+          "x1": 16.5,
+          "x2": 61.9,
+          "y1": 113.4,
+          "y2": 142.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8225.03,
+      "track_id": 81,
+      "updated_at": "2026-09-23T22:11:23+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0090/t008227.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8227.43,
+      "track_id": 90,
+      "updated_at": "2026-09-23T21:59:10+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0090/t008227.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:24:14+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8227.83,
+      "track_id": 90,
+      "updated_at": "2026-09-23T22:24:14+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0097/t008236.230.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 15.8,
+          "x2": 37.6,
+          "y1": 51.2,
+          "y2": 70.7
+        },
+        {
+          "target_track": false,
+          "x1": 43.9,
+          "x2": 59.0,
+          "y1": 74.5,
+          "y2": 96.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:18+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8236.23,
+      "track_id": 97,
+      "updated_at": "2026-09-23T22:02:33+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0097/t008238.930.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 27.4,
+          "x2": 48.6,
+          "y1": 47.9,
+          "y2": 67.1
+        },
+        {
+          "target_track": false,
+          "x1": 7.2,
+          "x2": 27.9,
+          "y1": 63.1,
+          "y2": 80.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8238.93,
+      "track_id": 97,
+      "updated_at": "2026-09-23T22:10:06+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0101/t008240.630.jpg": {
+      "boxes": [
+        {
+          "number": "114",
+          "readable": true,
+          "target_track": true,
+          "x1": 22.3,
+          "x2": 51.6,
+          "y1": 75.8,
+          "y2": 96.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:55:36+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8240.63,
+      "track_id": 101,
+      "updated_at": "2026-09-23T21:55:48+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0101/t008246.330.jpg": {
+      "boxes": [
+        {
+          "number": "116",
+          "readable": true,
+          "target_track": true,
+          "x1": 20.7,
+          "x2": 49.0,
+          "y1": 72.3,
+          "y2": 87.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:34+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8246.33,
+      "track_id": 101,
+      "updated_at": "2026-09-23T22:13:41+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0102/t008241.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:57+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8241.53,
+      "track_id": 102,
+      "updated_at": "2026-09-23T22:21:57+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0102/t008242.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:11+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8242.63,
+      "track_id": 102,
+      "updated_at": "2026-09-23T22:03:11+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0105/t008259.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 23.2,
+          "x2": 58.4,
+          "y1": 88.2,
+          "y2": 104.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:15:17+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8259.13,
+      "track_id": 105,
+      "updated_at": "2026-09-23T22:15:21+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0105/t008267.030.jpg": {
+      "boxes": [
+        {
+          "number": "114",
+          "readable": true,
+          "target_track": true,
+          "x1": 28.4,
+          "x2": 52.6,
+          "y1": 72.4,
+          "y2": 87.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:30+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8267.03,
+      "track_id": 105,
+      "updated_at": "2026-09-23T21:59:38+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0109/t008265.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 21.7,
+          "x2": 41.2,
+          "y1": 54.4,
+          "y2": 72.9
+        },
+        {
+          "target_track": false,
+          "x1": 47.3,
+          "x2": 71.4,
+          "y1": 53.7,
+          "y2": 70.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:15:02+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8265.53,
+      "track_id": 109,
+      "updated_at": "2026-09-23T22:15:13+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0109/t008296.830.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 26.2,
+          "x2": 53.6,
+          "y1": 62.7,
+          "y2": 79.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:05+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8296.83,
+      "track_id": 109,
+      "updated_at": "2026-09-23T21:57:16+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0113/t008252.430.jpg": {
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 39.5,
+          "x2": 58.0,
+          "y1": 87.6,
+          "y2": 104.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:42+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8252.43,
+      "track_id": 113,
+      "updated_at": "2026-09-23T22:05:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0113/t008258.830.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8258.83,
+      "track_id": 113,
+      "updated_at": "2026-09-23T22:21:29+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0115/t008252.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:45+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8252.93,
+      "track_id": 115,
+      "updated_at": "2026-09-23T21:56:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0115/t008260.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8260.33,
+      "track_id": 115,
+      "updated_at": "2026-09-23T22:12:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008260.430.jpg": {
+      "boxes": [
+        {
+          "number": "82",
+          "readable": true,
+          "target_track": true,
+          "x1": 43.2,
+          "x2": 76.2,
+          "y1": 81.3,
+          "y2": 101.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:03:22+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8260.43,
+      "track_id": 116,
+      "updated_at": "2026-09-23T22:03:30+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008261.730.jpg": {
+      "boxes": [
+        {
+          "number": "82",
+          "readable": true,
+          "target_track": true,
+          "x1": 31.9,
+          "x2": 77.0,
+          "y1": 117.4,
+          "y2": 146.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:13+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8261.73,
+      "track_id": 116,
+      "updated_at": "2026-09-23T22:05:20+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008267.030.jpg": {
+      "boxes": [
+        {
+          "number": "81",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.6,
+          "x2": 66.4,
+          "y1": 51.1,
+          "y2": 68.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:35+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8267.03,
+      "track_id": 119,
+      "updated_at": "2026-09-23T22:17:45+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008267.730.jpg": {
+      "boxes": [
+        {
+          "number": "81",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.7,
+          "x2": 62.2,
+          "y1": 72.4,
+          "y2": 91.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:57:48+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8267.73,
+      "track_id": 119,
+      "updated_at": "2026-09-23T21:57:55+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008281.330.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:02:11+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8281.33,
+      "track_id": 122,
+      "updated_at": "2026-09-23T22:02:11+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0122/t008338.630.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:48+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8338.63,
+      "track_id": 122,
+      "updated_at": "2026-09-23T21:56:48+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0127/t008284.730.jpg": {
+      "boxes": [
+        {
+          "number": "115",
+          "readable": true,
+          "target_track": true,
+          "x1": 20.2,
+          "x2": 45.8,
+          "y1": 64.4,
+          "y2": 87.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:26:06+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8284.73,
+      "track_id": 127,
+      "updated_at": "2026-09-23T22:26:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0127/t008307.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 35.2,
+          "x2": 61.6,
+          "y1": 79.6,
+          "y2": 100.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:21:46+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8307.63,
+      "track_id": 127,
+      "updated_at": "2026-09-23T22:21:49+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0128/t008270.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:02+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8270.53,
+      "track_id": 128,
+      "updated_at": "2026-09-23T22:20:02+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0128/t008278.530.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:15+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8278.53,
+      "track_id": 128,
+      "updated_at": "2026-09-23T22:04:15+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0131/t008301.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:43+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8301.93,
+      "track_id": 131,
+      "updated_at": "2026-09-23T22:13:43+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0131/t008324.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:17:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8324.93,
+      "track_id": 131,
+      "updated_at": "2026-09-23T22:17:32+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0148/t008293.030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 19.2,
+          "x2": 38.2,
+          "y1": 38.8,
+          "y2": 54.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:13:24+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8293.03,
+      "track_id": 148,
+      "updated_at": "2026-09-23T22:13:27+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0159/t008296.530.jpg": {
+      "boxes": [
+        {
+          "number": "86",
+          "readable": true,
+          "target_track": true,
+          "x1": 43.8,
+          "x2": 83.6,
+          "y1": 100.8,
+          "y2": 129.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:16:51+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8296.53,
+      "track_id": 159,
+      "updated_at": "2026-09-23T22:16:59+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0159/t008297.130.jpg": {
+      "boxes": [
+        {
+          "number": "86",
+          "readable": true,
+          "target_track": true,
+          "x1": 25.0,
+          "x2": 77.1,
+          "y1": 122.7,
+          "y2": 155.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:14:04+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8297.13,
+      "track_id": 159,
+      "updated_at": "2026-09-23T22:14:11+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0160/t008298.530.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 18.2,
+          "x2": 44.1,
+          "y1": 73.4,
+          "y2": 90.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:58+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8298.53,
+      "track_id": 160,
+      "updated_at": "2026-09-23T22:12:00+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0160/t008299.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 48.6,
+          "x2": 91.5,
+          "y1": 79.2,
+          "y2": 107.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:39+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8299.13,
+      "track_id": 160,
+      "updated_at": "2026-09-23T22:04:42+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008306.130.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 12.1,
+          "x2": 40.8,
+          "y1": 61.2,
+          "y2": 89.0
+        },
+        {
+          "target_track": false,
+          "x1": 0.3,
+          "x2": 10.4,
+          "y1": 72.8,
+          "y2": 94.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:04:20+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8306.13,
+      "track_id": 180,
+      "updated_at": "2026-09-23T22:04:30+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0180/t008312.830.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 28.1,
+          "x2": 45.9,
+          "y1": 47.2,
+          "y2": 59.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:59:44+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8312.83,
+      "track_id": 180,
+      "updated_at": "2026-09-23T21:59:51+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0190/t008334.830.jpg": {
+      "boxes": [
+        {
+          "number": "117",
+          "readable": true,
+          "target_track": true,
+          "x1": 39.1,
+          "x2": 70.4,
+          "y1": 71.0,
+          "y2": 92.1
+        },
+        {
+          "target_track": false,
+          "x1": 21.0,
+          "x2": 37.9,
+          "y1": 64.9,
+          "y2": 83.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:05:54+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8334.83,
+      "track_id": 190,
+      "updated_at": "2026-09-23T22:06:08+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0190/t008339.130.jpg": {
+      "boxes": [
+        {
+          "number": "117",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.0,
+          "x2": 68.1,
+          "y1": 67.9,
+          "y2": 90.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:12:46+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8339.13,
+      "track_id": 190,
+      "updated_at": "2026-09-23T22:12:54+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0193/t008325.230.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 28.0,
+          "x2": 50.5,
+          "y1": 69.5,
+          "y2": 85.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:23:12+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8325.23,
+      "track_id": 193,
+      "updated_at": "2026-09-23T22:23:15+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0193/t008328.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 57.5,
+          "x2": 87.4,
+          "y1": 80.1,
+          "y2": 99.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:19:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8328.63,
+      "track_id": 193,
+      "updated_at": "2026-09-23T22:19:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0201/t008327.430.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:09:01+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8327.43,
+      "track_id": 201,
+      "updated_at": "2026-09-23T22:09:01+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0201/t008328.130.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:20:32+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8328.13,
+      "track_id": 201,
+      "updated_at": "2026-09-23T22:20:32+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0203/t008328.630.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 14.1,
+          "x2": 26.8,
+          "y1": 40.1,
+          "y2": 51.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:00:08+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8328.63,
+      "track_id": 203,
+      "updated_at": "2026-09-23T22:00:12+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008332.730.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 48.6,
+          "x2": 93.2,
+          "y1": 104.3,
+          "y2": 130.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T21:56:10+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8332.73,
+      "track_id": 205,
+      "updated_at": "2026-09-23T21:56:18+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008333.230.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 61.6,
+          "x2": 110.9,
+          "y1": 118.3,
+          "y2": 155.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-23T22:11:29+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "boxes",
+      "timestamp": 8333.23,
+      "track_id": 205,
+      "updated_at": "2026-09-23T22:11:31+02:00"
+    },
+    "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0224/t008339.930.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-23T22:10:16+02:00",
+      "frame": null,
+      "note": "",
+      "scene": "holdout-rollski_oederan_kontrollpunkt-maenner_b",
+      "state": "no_bib_visible",
+      "timestamp": 8339.93,
+      "track_id": 224,
+      "updated_at": "2026-09-23T22:10:16+02:00"
+    }
+  },
+  "version": 1
+}

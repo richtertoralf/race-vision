@@ -177,5 +177,74 @@ class TestProgress(unittest.TestCase):
         self.assertEqual(result, {"total": 3, "open": 1, "boxes": 1, "no_bib_visible": 1, "unclear": 0})
 
 
+class TestOwnerSchema(unittest.TestCase):
+    """Annotation sets whose schema requires box owner and target readability."""
+
+    SCHEMA = {"require_owner": True, "require_readability": True}
+
+    def _store(self) -> ann.BibBoxStore:
+        return ann.BibBoxStore(Path(tempfile.mkdtemp()) / "ground_truth.json")
+
+    def _save(self, store, boxes, state="boxes", **kw):
+        return store.save("s/c.jpg", "s", 1, 1.0, None, state, boxes, schema=self.SCHEMA, **kw)
+
+    def test_open_owner_makes_image_incomplete(self):
+        entry = self._save(self._store(), [{"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": None}])
+        self.assertFalse(entry["complete"])
+
+    def test_target_box_needs_readability(self):
+        store = self._store()
+        box = {"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": True}
+        self.assertFalse(self._save(store, [box])["complete"])
+        self.assertTrue(self._save(store, [{**box, "readable": False}])["complete"])
+        other = {"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": False}
+        self.assertTrue(self._save(store, [other])["complete"])
+
+    def test_invalid_values_are_rejected(self):
+        store = self._store()
+        with self.assertRaises(ValueError):
+            self._save(store, [{"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": "ja"}])
+        with self.assertRaises(ValueError):
+            self._save(store, [{"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": False, "readable": True}])
+
+    def test_readable_target_needs_number_when_required(self):
+        store = self._store()
+        schema = {**self.SCHEMA, "require_number": True}
+        box = {"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": True, "readable": True}
+        save = lambda b: store.save("s/c.jpg", "s", 1, 1.0, None, "boxes", [b], schema=schema)
+        self.assertFalse(save(box)["complete"])
+        self.assertTrue(save({**box, "number": "81/87"})["complete"])
+        self.assertEqual(save({**box, "number": " 507 "})["boxes"][0]["number"], "507")
+        self.assertTrue(save({**box, "readable": False})["complete"])  # unreadable needs no number
+        for bad in ("8a", "", "81//87"):
+            with self.assertRaises(ValueError):
+                save({**box, "number": bad})
+        with self.assertRaises(ValueError):
+            save({**box, "readable": False, "number": "12"})
+
+    def test_no_bib_visible_is_complete_and_box_error_is_kept(self):
+        entry = self._save(self._store(), [], state="no_bib_visible", box_error=True)
+        self.assertTrue(entry["complete"])
+        self.assertTrue(entry["box_error"])
+
+    def test_legacy_store_without_schema_is_unchanged(self):
+        store = self._store()
+        entry = store.save("s/c.jpg", "s", 1, 1.0, None, "boxes",
+                           [{"x1": 0, "y1": 0, "x2": 5, "y2": 5}])
+        self.assertNotIn("complete", entry)
+        self.assertIsNone(entry["boxes"][0]["target_track"])
+
+    def test_progress_counts_incomplete_only_with_schema(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "worklist.json").write_text(json.dumps({
+            "schema": self.SCHEMA, "images": [{"scene": "s", "crop": "c.jpg"}, {"scene": "s", "crop": "d.jpg"}]}))
+        worklist = ann.Worklist(tmp / "worklist.json")
+        store = ann.BibBoxStore(tmp / "ground_truth.json")
+        store.save("s/c.jpg", "s", 1, 1.0, None, "boxes",
+                   [{"x1": 0, "y1": 0, "x2": 5, "y2": 5}], schema=worklist.schema)
+        self.assertEqual(ann.progress(worklist, store)["incomplete"], 1)
+        self.assertEqual(worklist.schema, {**self.SCHEMA, "require_number": False})
+
+
 if __name__ == "__main__":
     unittest.main()

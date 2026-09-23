@@ -1,0 +1,100 @@
+"""Attribution and track evidence (docs/BIB_EVIDENCE.md); no models, no video."""
+
+import unittest
+
+from .bib_attribution import AMBIGUOUS, NO_PERSON, OTHER_PERSON, QUERY_PERSON, STATIC_TEXT, PersonBox, TorsoAttributor
+from .bib_evidence import BibAttempt, BibEvidence, Producer, TextHypothesis
+from .bib_track import NO_ATTEMPT, NO_READING, PLAUSIBLE, UNRESOLVED, Aggregation, NumberReading, Presence, lookup
+from .context import FrameContext
+
+PRODUCER = Producer("fake", "1")
+
+
+def attempt(track, t, *regions, text="81"):
+    evidence = tuple(BibEvidence(r, None, "text", (TextHypothesis(text, 0.9),)) for r in regions)
+    return BibAttempt(FrameContext(None, t, 0, None, 1280, 720), track, (0, 0, 1, 1), (0, 0, 8, 8), PRODUCER,
+                      evidence, known_at=t + 2.0)
+
+
+# Person 1 in front (lower edge 600), person 2 behind (lower edge 400), overlapping in x.
+FRONT = PersonBox(1, (100, 200, 200, 600))
+BEHIND = PersonBox(2, (120, 100, 200, 400))
+ON_FRONT_TORSO = (140, 330, 160, 350)     # centre y 340: torso of 1 (15-70 % of 200-600), not of 2 (up to 310)
+ON_BOTH_TORSOS = (140, 250, 160, 270)     # centre y 260: torso of both
+
+
+class TestAttribution(unittest.TestCase):
+    def test_query_and_other_person(self):
+        attributor = TorsoAttributor()
+        own, = attributor.assign(attempt(1, 10.0, ON_FRONT_TORSO), [FRONT, BEHIND])
+        self.assertEqual((own.track_id, own.reason), (1, QUERY_PERSON))
+        other, = attributor.assign(attempt(2, 11.0, ON_FRONT_TORSO), [FRONT, BEHIND])
+        self.assertEqual((other.track_id, other.reason), (1, OTHER_PERSON))
+
+    def test_front_person_wins_unless_too_close(self):
+        a, = TorsoAttributor().assign(attempt(2, 10.0, ON_BOTH_TORSOS), [FRONT, BEHIND])
+        self.assertEqual((a.track_id, a.candidates), (1, (1, 2)))
+        side_by_side = PersonBox(2, (120, 190, 220, 595))
+        b, = TorsoAttributor().assign(attempt(2, 10.0, ON_BOTH_TORSOS), [FRONT, side_by_side])
+        self.assertEqual((b.track_id, b.reason), (None, AMBIGUOUS))
+
+    def test_no_person(self):
+        a, = TorsoAttributor().assign(attempt(1, 10.0, (500, 500, 520, 520)), [FRONT])
+        self.assertEqual((a.track_id, a.reason), (None, NO_PERSON))
+
+    def test_static_text_is_causal(self):
+        attributor = TorsoAttributor(static_tracks=3)
+        sign = (140, 330, 160, 350)
+        reasons = [attributor.assign(attempt(track, float(track), sign), [FRONT])[0].reason for track in (5, 6, 7, 8)]
+        self.assertEqual(reasons, [OTHER_PERSON] * 3 + [STATIC_TEXT])
+
+
+def reading(number, t, score=0.9, track=1):
+    return NumberReading(track, number, score, t, t + 2.0, track, 0, QUERY_PERSON, "fake")
+
+
+class TestTrackEvidence(unittest.TestCase):
+    def test_states_before_and_after_late_evidence(self):
+        agg = Aggregation()
+        attempts = [(t + 2.0, t >= 20) for t in range(0, 24)]
+        readings = [reading("81", 20.0), reading("81", 21.0), reading("8", 22.0)]
+        early = agg.state(1, readings, attempts, as_of=15.0)
+        self.assertEqual((early.status, early.leader, early.attempts), (NO_READING, None, 14))
+        late = agg.state(1, readings, attempts, as_of=30.0)
+        self.assertEqual((late.status, late.leader), (PLAUSIBLE, "81"))
+        partial = next(c for c in late.candidates if c.number == "8")
+        self.assertEqual(partial.partial_of, ["81"])
+        self.assertAlmostEqual(next(c for c in late.candidates if c.number == "81").support, 2.7)
+        self.assertEqual(agg.state(2, [], [], 30.0).status, NO_ATTEMPT)
+
+    def test_conflict_keeps_both_and_blocks_plausibility(self):
+        agg = Aggregation()
+        readings = [reading("112", 10.0), reading("112", 11.0), reading("113", 40.0), reading("113", 41.0)]
+        state = agg.state(1, readings, [(12.0, True)], 50.0)
+        self.assertEqual(state.status, UNRESOLVED)
+        self.assertEqual({c.number for c in state.candidates}, {"112", "113"})
+
+    def test_low_scores_are_ignored(self):
+        state = Aggregation(min_score=0.5).state(1, [reading("81", 1.0, score=0.3)], [(3.0, True)], 10.0)
+        self.assertEqual(state.status, NO_READING)
+
+    def test_timeline_records_changes_in_knowledge_time(self):
+        agg = Aggregation()
+        readings = [reading("81", 20.0), reading("81", 21.0)]
+        changes = agg.timeline(1, readings, [(22.0, True), (23.0, True)])
+        self.assertEqual([(c["known_at"], c["status"]) for c in changes], [(22.0, UNRESOLVED), (23.0, PLAUSIBLE)])
+
+    def test_time_machine_projects_late_knowledge_to_earlier_media_time(self):
+        agg = Aggregation()
+        readings = {1: [reading("81", 20.0), reading("81", 21.0)]}
+        attempts = {1: [(22.0, True), (23.0, True)]}
+        presences = [Presence(1, 0.0, 22.0), Presence(2, 30.0, 40.0)]
+        before, = lookup(5.0, 10.0, presences, agg, readings, attempts)
+        self.assertEqual((before["leader"], before["status"]), (None, NO_ATTEMPT))
+        after, = lookup(5.0, 25.0, presences, agg, readings, attempts)
+        self.assertEqual((after["track_id"], after["leader"], after["status"], after["projected"]), (1, "81", PLAUSIBLE, True))
+        self.assertEqual(lookup(35.0, 25.0, presences, agg, readings, attempts)[0]["leader"], None)
+
+
+if __name__ == "__main__":
+    unittest.main()

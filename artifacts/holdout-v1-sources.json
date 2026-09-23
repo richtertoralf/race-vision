@@ -1,0 +1,45 @@
+{
+  "note": "Quellvideos von holdout_v1. Nicht versioniert (zusammen gut 3 GB, extern von YouTube); massgeblich ist der SHA-256 der lokal verwendeten Datei. Ein erneuter Download ist nicht zwingend bytegleich. Die vollstaendigen yt-dlp-Metadaten liegen in artifacts/holdout-v1-run.tar.zst.",
+  "videos": [
+    {
+      "id": "erdmannsdorf",
+      "path": "holdout-videos/D6R9bwe3xZ0-41. Zschopautallauf Erdmannsdorf 2026 ｜ Zieleinläufe & Ergebnisse.mp4",
+      "sha256": "12ed2b1acadb337591c916fd525d4988f7927889689f99b6c9f835be1f94857c",
+      "size_bytes": 463624970,
+      "youtube_id": "D6R9bwe3xZ0",
+      "title": "41. Zschopautallauf Erdmannsdorf 2026 | Zieleinläufe & Ergebnisse",
+      "channel": "LAUFSPORTLIVE",
+      "upload_date": "20260903",
+      "webpage_url": "https://www.youtube.com/watch?v=D6R9bwe3xZ0",
+      "format_id": "398+251",
+      "duration_s": 3751.881,
+      "video_codec": "av1",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "info_json": "holdout-videos/D6R9bwe3xZ0-41. Zschopautallauf Erdmannsdorf 2026 ｜ Zieleinläufe & Ergebnisse.info.json",
+      "info_json_sha256": "47839b1b12d17080a38b3f0aaf1c0b2dd3c117e1645799c1b75170b48d6f7b52",
+      "used_by": "review/holdout_runs/holdout_v1 (Segmente siehe review/holdout_intervals_v1.json)"
+    },
+    {
+      "id": "rollski_oederan_kontrollpunkt",
+      "path": "holdout-videos/RMz9so-d4mM-Deutschlandpokal Skilanglauf - Zentrale Leistungskontrolle Rollski FT (U16 & U18).mp4",
+      "sha256": "576d44543dc291495ae0dbce82f776f9d7383060faa7ada83e35e78dd5564259",
+      "size_bytes": 2648033650,
+      "youtube_id": "RMz9so-d4mM",
+      "title": "Deutschlandpokal Skilanglauf - Zentrale Leistungskontrolle Rollski FT (U16 & U18)",
+      "channel": "SNOWGAMES. LIVE",
+      "upload_date": "20220925",
+      "webpage_url": "https://www.youtube.com/watch?v=RMz9so-d4mM",
+      "format_id": "137+251",
+      "duration_s": 10359.121,
+      "video_codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "info_json": "holdout-videos/RMz9so-d4mM-Deutschlandpokal Skilanglauf - Zentrale Leistungskontrolle Rollski FT (U16 & U18).info.json",
+      "info_json_sha256": "d025fec0b97aa400382b910f4047004d39e7c3d4df9e2e5fec6fc79e89de8aee",
+      "used_by": "review/holdout_runs/holdout_v1 (Segmente siehe review/holdout_intervals_v1.json)"
+    }
+  ]
+}

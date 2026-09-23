@@ -1,0 +1,133 @@
+{
+  "description": "Provisional transcriptions of the readable target BIBs of holdout-v1-bibs dev. Read by Claude from enlarged crops BEFORE any OCR output was seen; not yet confirmed by the human annotator. 'uncertain' marks readings Claude was not sure about.",
+  "created_at": "2026-09-23T15:34:37+0200",
+  "confirmed": false,
+  "boxes": [
+    {
+      "image": 43,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0367/t007559.930.jpg",
+      "box_index": 0,
+      "number": "94",
+      "uncertain": false
+    },
+    {
+      "image": 48,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0205/t008332.030.jpg",
+      "box_index": 0,
+      "number": "80",
+      "uncertain": true
+    },
+    {
+      "image": 65,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0004/t007325.030.jpg",
+      "box_index": 0,
+      "number": "85",
+      "uncertain": false
+    },
+    {
+      "image": 92,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008269.130.jpg",
+      "box_index": 0,
+      "number": "31",
+      "uncertain": false
+    },
+    {
+      "image": 116,
+      "key": "holdout-erdmannsdorf-active2/track-0342/t001236.200.jpg",
+      "box_index": 0,
+      "number": "579",
+      "uncertain": false
+    },
+    {
+      "image": 118,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0119/t008268.230.jpg",
+      "box_index": 0,
+      "number": "81",
+      "uncertain": false
+    },
+    {
+      "image": 133,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0367/t007553.030.jpg",
+      "box_index": 0,
+      "number": "94",
+      "uncertain": false
+    },
+    {
+      "image": 157,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0090/t007376.230.jpg",
+      "box_index": 0,
+      "number": "88",
+      "uncertain": true
+    },
+    {
+      "image": 178,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0030/t007334.530.jpg",
+      "box_index": 0,
+      "number": "86",
+      "uncertain": false
+    },
+    {
+      "image": 179,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0004/t007327.230.jpg",
+      "box_index": 0,
+      "number": "86",
+      "uncertain": true
+    },
+    {
+      "image": 241,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0116/t008261.130.jpg",
+      "box_index": 0,
+      "number": "82",
+      "uncertain": false
+    },
+    {
+      "image": 245,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008224.430.jpg",
+      "box_index": 0,
+      "number": "79",
+      "uncertain": false
+    },
+    {
+      "image": 250,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0003/t008224.830.jpg",
+      "box_index": 0,
+      "number": "79",
+      "uncertain": false
+    },
+    {
+      "image": 282,
+      "key": "holdout-erdmannsdorf-active2/track-0079/t001022.530.jpg",
+      "box_index": 0,
+      "number": "507",
+      "uncertain": false
+    },
+    {
+      "image": 298,
+      "key": "holdout-erdmannsdorf-active2/track-0181/t001098.700.jpg",
+      "box_index": 0,
+      "number": "572",
+      "uncertain": false
+    },
+    {
+      "image": 315,
+      "key": "holdout-erdmannsdorf-active3/track-0001/t002165.300.jpg",
+      "box_index": 0,
+      "number": "174",
+      "uncertain": false
+    },
+    {
+      "image": 325,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_a/track-0090/t007379.030.jpg",
+      "box_index": 0,
+      "number": "88",
+      "uncertain": true
+    },
+    {
+      "image": 381,
+      "key": "holdout-rollski_oederan_kontrollpunkt-maenner_b/track-0081/t008225.530.jpg",
+      "box_index": 0,
+      "number": "79",
+      "uncertain": false
+    }
+  ]
+}

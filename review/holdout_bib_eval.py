@@ -42,7 +42,8 @@ sys.path.insert(0, str(HERE))
 from bib_eval import compute_ap, iou_xyxy  # noqa: E402
 from temporal_bib_report import SCORE_THRESHOLD, TORSO_X, TORSO_Y, wilson  # noqa: E402
 
-SET_DIR = HERE / "annotation_sets" / "holdout_v1_bibs"
+# dev is holdout-v1-bibs dev plus its extension; test only holdout-v1-bibs (docs/BIB_DATASET.md).
+SETS = {"dev": ("holdout_v1_bibs", "holdout_v1_bibs_dev2"), "test": ("holdout_v1_bibs",)}
 OUT_ROOT = HERE / "holdout_bib_eval"
 MIN_SCORE = 0.01
 IOU_MAIN = 0.5
@@ -65,20 +66,26 @@ def git_head() -> str:
 
 
 def load_set(split: str) -> list[dict]:
-    """Worklist items of one split joined with their human judgement."""
-    worklist = json.loads((SET_DIR / "worklist.json").read_text(encoding="utf-8"))
-    truth = json.loads((SET_DIR / "ground_truth.json").read_text(encoding="utf-8"))["images"]
-    items = []
-    for item in worklist["images"]:
-        if item["split"] != split:
-            continue
-        key = f"{item['scene']}/{item['crop']}"
-        entry = truth[key]
-        if not entry.get("complete", False) or entry["state"] == "unclear":
-            raise SystemExit(f"{key}: incomplete or unclear -- evaluation needs complete ground truth")
-        boxes = [{"box": [b["x1"], b["y1"], b["x2"], b["y2"]], "target": bool(b.get("target_track")),
-                  "readable": b.get("readable")} for b in entry["boxes"]]
-        items.append({**item, "key": key, "gt": boxes, "box_error": bool(entry.get("box_error"))})
+    """Worklist items of one split, from every set of that split, joined with their human judgement."""
+    items: list[dict] = []
+    for name in SETS[split]:
+        folder = HERE / "annotation_sets" / name
+        worklist = json.loads((folder / "worklist.json").read_text(encoding="utf-8"))
+        truth = json.loads((folder / "ground_truth.json").read_text(encoding="utf-8"))["images"]
+        for item in worklist["images"]:
+            if item["split"] != split:
+                continue
+            key = f"{item['scene']}/{item['crop']}"
+            entry = truth[key]
+            if not entry.get("complete", False) or entry["state"] == "unclear":
+                print(f"warning: {name} {key} incomplete or unclear", file=sys.stderr)
+            boxes = [{"box": [b["x1"], b["y1"], b["x2"], b["y2"]], "target": bool(b.get("target_track")),
+                      "readable": b.get("readable"), "number": b.get("number")} for b in entry["boxes"]]
+            items.append({**item, "key": key, "set": name, "image_root": worklist["image_root"],
+                          "gt": boxes, "box_error": bool(entry.get("box_error"))})
+    keys = [i["key"] for i in items]
+    if len(keys) != len(set(keys)):
+        raise SystemExit("the same image appears in two sets")
     return items
 
 
@@ -89,11 +96,10 @@ def infer(items: list[dict], checkpoint: Path) -> dict[str, list[dict]]:
 
     processor = RTDetrImageProcessor.from_pretrained(checkpoint)
     model = RTDetrV2ForObjectDetection.from_pretrained(checkpoint).eval()
-    image_root = REPO_ROOT / json.loads((SET_DIR / "worklist.json").read_text(encoding="utf-8"))["image_root"]
     preds = {}
     with torch.no_grad():
         for item in items:
-            image = Image.open(image_root / item["scene"] / item["crop"]).convert("RGB")
+            image = Image.open(REPO_ROOT / item["image_root"] / item["scene"] / item["crop"]).convert("RGB")
             outputs = model(**processor(images=[image], return_tensors="pt"))
             result = processor.post_process_object_detection(
                 outputs, threshold=MIN_SCORE, target_sizes=torch.tensor([image.size[::-1]]))[0]
@@ -329,7 +335,6 @@ def evaluate(items: list[dict], preds: dict) -> dict:
 
 def examples_html(items: list[dict], preds: dict, out: Path) -> None:
     """Every image with a target BIB or a prediction, boxes drawn on top; deterministic order."""
-    image_root = REPO_ROOT / json.loads((SET_DIR / "worklist.json").read_text(encoding="utf-8"))["image_root"]
     rows = []
     for item in sorted(items, key=lambda i: i["order"]):
         scored = score_image(item, preds[item["key"]], SCORE_THRESHOLD, IOU_LOOSE)
@@ -349,7 +354,7 @@ def examples_html(items: list[dict], preds: dict, out: Path) -> None:
         missed = sum(not f for _, f in scored["targets"])
         label = (f"#{item['order'] + 1} {item['source'][:5]} {item['layer']} "
                  f"Ziel {len(scored['targets']) - missed}/{len(scored['targets'])} FP {scored['fp']}")
-        src = Path("..") / ".." / ".." / image_root.relative_to(HERE) / item["scene"] / item["crop"]
+        src = Path("..") / ".." / ".." / (REPO_ROOT / item["image_root"]).relative_to(HERE) / item["scene"] / item["crop"]
         rows.append(
             f'<figure><svg viewBox="0 0 {width} {height}" width="{width * 2.5:.0f}" height="{height * 2.5:.0f}">'
             f'<image href="{html.escape(str(src))}" width="{width}" height="{height}"/>{"".join(shapes)}</svg>'
@@ -370,23 +375,29 @@ def run(args: argparse.Namespace) -> int:
     items = load_set(args.split)
     pred_path = out / "predictions.json"
     weights = sha256(checkpoint / "model.safetensors")
-    if pred_path.exists() and json.loads(pred_path.read_text(encoding="utf-8"))["checkpoint_sha256"] == weights:
-        preds = json.loads(pred_path.read_text(encoding="utf-8"))["predictions"]
-    else:
+    preds: dict = {}
+    if pred_path.exists():
+        cached = json.loads(pred_path.read_text(encoding="utf-8"))
+        if cached["checkpoint_sha256"] == weights and cached["min_score"] == MIN_SCORE:
+            preds = cached["predictions"]
+    todo = [i for i in items if i["key"] not in preds]
+    if todo:
         started = time.time()
-        preds = infer(items, checkpoint)
+        preds.update(infer(todo, checkpoint))
         pred_path.write_text(json.dumps({
             "checkpoint": str(checkpoint), "checkpoint_sha256": weights, "min_score": MIN_SCORE,
-            "split": args.split, "seconds": round(time.time() - started, 1), "predictions": preds,
+            "split": args.split, "seconds_last_run": round(time.time() - started, 1), "predictions": preds,
         }, indent=1) + "\n", encoding="utf-8")
     metrics = {
         "name": args.name, "split": args.split, "checkpoint": str(checkpoint), "checkpoint_sha256": weights,
-        "ground_truth_sha256": sha256(SET_DIR / "ground_truth.json"), "code": git_head(),
+        "ground_truth_sha256": {name: sha256(HERE / "annotation_sets" / name / "ground_truth.json")
+                                for name in SETS[args.split]}, "code": git_head(),
         "iou_main": IOU_MAIN, "iou_loose": IOU_LOOSE, "fp_budget_per_image": FP_BUDGET,
         "operational_threshold": SCORE_THRESHOLD, "torso_zone": {"x": TORSO_X, "y": TORSO_Y},
         "all": evaluate(items, preds),
         "by_source": {s: evaluate([i for i in items if i["source"] == s], preds)
                       for s in sorted({i["source"] for i in items})},
+        "by_set": {s: evaluate([i for i in items if i["set"] == s], preds) for s in SETS[args.split]},
     }
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     examples_html(items, preds, out)

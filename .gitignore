@@ -10,3 +10,10 @@ __pycache__/
 debug/
 *.jsonl
 youtube/
+
+# Holdout-Experimente: grosse Laufdaten und Review-Bildausschnitte liegen
+# kanonisch als Archiv mit Pruefsummen-Manifest unter artifacts/ (Git LFS),
+# siehe docs/HOLDOUT_V1.md. Die entpackten Arbeitskopien hier nicht versionieren.
+review/holdout_runs/holdout_v1/
+review/holdout_runs_holdout_v1.log
+review/holdout_reviews/*/frames/

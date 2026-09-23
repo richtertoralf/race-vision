@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdout-Review – race-vision review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="ann-app">
+  <header id="ann-header">
+    <div>
+      <h1>Holdout-Review</h1>
+      <div class="hint">
+        Beurteilt wird ein <strong>Track</strong> anhand der gezeigten Bilder, nicht eine
+        reale Person. Automatische Rolle, Pipeline-Entscheidung und Segment werden bewusst
+        nicht angezeigt. Die grüne Box ist die Personenbox des Trackers; im Zweifel hilft
+        der Link zur Videostelle.
+      </div>
+    </div>
+    <a href="/" class="loc-jump">zurück zur Videosichtung</a>
+  </header>
+
+  <div id="ann-progress" class="hint"></div>
+
+  <div id="ann-body">
+    <div id="ann-stage">
+      <div id="hr-context" class="hint"></div>
+      <div id="hr-frames"></div>
+      <div id="hr-large-wrap"></div>
+      <section id="hr-ladder" hidden>
+        <h2 class="hr-h2">Größenleiter – dieselbe Person, kleiner im Bild</h2>
+        <div class="hint">
+          Je Bild: Ist die Startnummer <em>dieser</em> Person hier noch lesbar oder
+          wenigstens als BIB zu sehen? Erscheint nur, wenn sie im besten Bild
+          mindestens sichtbar war.
+        </div>
+        <div id="hr-ladder-frames"></div>
+      </section>
+    </div>
+
+    <div id="ann-side">
+      <div id="hr-questions"></div>
+
+      <div class="field">
+        <label>Bemerkung</label>
+        <input id="hr-note" type="text" placeholder="optional">
+      </div>
+
+      <div class="field">
+        <div class="gt-row">
+          <button id="hr-prev" class="status" type="button">← zurück</button>
+          <button id="hr-next" class="status" type="button">weiter →</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="gt-row">
+          <button id="hr-next-open" class="status" type="button">nächster offener Track</button>
+          <button id="hr-clear" class="status" type="button">Urteil zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Direkt zu Nummer</label>
+        <div class="gt-row">
+          <input id="hr-jump" type="text" inputmode="numeric" placeholder="1 … n">
+          <button id="hr-jump-go" class="status" type="button">los</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="shortcut-hint">
+    ←/→: Track zurück/vor · alles andere per Klick
+  </footer>
+</main>
+
+<script src="/static/holdout_review.js"></script>
+</body>
+</html>

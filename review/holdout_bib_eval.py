@@ -38,6 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO_ROOT))
 
 from bib_eval import compute_ap, iou_xyxy  # noqa: E402
 from temporal_bib_report import SCORE_THRESHOLD, TORSO_X, TORSO_Y, wilson  # noqa: E402
@@ -89,23 +90,21 @@ def load_set(split: str) -> list[dict]:
     return items
 
 
-def infer(items: list[dict], checkpoint: Path) -> dict[str, list[dict]]:
-    import torch
+def infer(items: list[dict], localizer) -> dict[str, list[dict]]:
+    """Predictions through the runtime adapter, as crop-relative boxes (the ground truth is crop-relative)."""
+    import numpy as np
     from PIL import Image
-    from transformers import RTDetrImageProcessor, RTDetrV2ForObjectDetection
 
-    processor = RTDetrImageProcessor.from_pretrained(checkpoint)
-    model = RTDetrV2ForObjectDetection.from_pretrained(checkpoint).eval()
+    from racevision.bib_evidence import BibQuery, frame_to_crop
+
     preds = {}
-    with torch.no_grad():
-        for item in items:
-            image = Image.open(REPO_ROOT / item["image_root"] / item["scene"] / item["crop"]).convert("RGB")
-            outputs = model(**processor(images=[image], return_tensors="pt"))
-            result = processor.post_process_object_detection(
-                outputs, threshold=MIN_SCORE, target_sizes=torch.tensor([image.size[::-1]]))[0]
-            preds[item["key"]] = sorted(
-                ({"box": [round(v, 1) for v in b.tolist()], "score": round(float(s), 4)}
-                 for b, s in zip(result["boxes"], result["scores"])), key=lambda p: -p["score"])
+    for item in items:
+        pixels = np.array(Image.open(REPO_ROOT / item["image_root"] / item["scene"] / item["crop"]).convert("RGB"))
+        query = BibQuery(frame=None, track_id=item["track_id"], person_bbox=tuple(item["bbox"]),
+                         crop_bbox=tuple(item["crop_bbox"]), pixels=pixels)
+        attempt, = localizer.extract([query])
+        preds[item["key"]] = [{"box": [round(v, 1) for v in frame_to_crop(e.region, attempt.crop_bbox)],
+                               "score": round(float(e.region_score), 4)} for e in attempt.evidence]
     return preds
 
 
@@ -374,22 +373,27 @@ def run(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     items = load_set(args.split)
     pred_path = out / "predictions.json"
-    weights = sha256(checkpoint / "model.safetensors")
+    from racevision.bib_localizer import RtDetrBibLocalizer
+
+    localizer = RtDetrBibLocalizer(checkpoint, min_score=MIN_SCORE)
+    weights = localizer.producer.weights_sha256
+    producer = localizer.producer.to_dict()
     preds: dict = {}
     if pred_path.exists():
         cached = json.loads(pred_path.read_text(encoding="utf-8"))
-        if cached["checkpoint_sha256"] == weights and cached["min_score"] == MIN_SCORE:
+        if cached.get("producer") == producer:
             preds = cached["predictions"]
     todo = [i for i in items if i["key"] not in preds]
     if todo:
         started = time.time()
-        preds.update(infer(todo, checkpoint))
+        preds.update(infer(todo, localizer))
         pred_path.write_text(json.dumps({
-            "checkpoint": str(checkpoint), "checkpoint_sha256": weights, "min_score": MIN_SCORE,
+            "producer": producer, "checkpoint": str(checkpoint), "checkpoint_sha256": weights, "min_score": MIN_SCORE,
             "split": args.split, "seconds_last_run": round(time.time() - started, 1), "predictions": preds,
         }, indent=1) + "\n", encoding="utf-8")
     metrics = {
-        "name": args.name, "split": args.split, "checkpoint": str(checkpoint), "checkpoint_sha256": weights,
+        "name": args.name, "split": args.split, "producer": producer,
+        "checkpoint": str(checkpoint), "checkpoint_sha256": weights,
         "ground_truth_sha256": {name: sha256(HERE / "annotation_sets" / name / "ground_truth.json")
                                 for name in SETS[args.split]}, "code": git_head(),
         "iou_main": IOU_MAIN, "iou_loose": IOU_LOOSE, "fp_budget_per_image": FP_BUDGET,

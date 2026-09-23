@@ -77,6 +77,7 @@ kann ein Schema verlangen:
 |---|---|
 | `require_owner` | jede Box braucht `target_track`: `true` = BIB der Zielperson, `false` = BIB einer anderen Person |
 | `require_readability` | jede Box der Zielperson braucht `readable`: alle Ziffern sicher lesbar (`true`) oder nicht (`false`) |
+| `require_number` | jede lesbare Box der Zielperson braucht `number`: die Startnummer als Ziffern; ist eine Ziffer unsicher, Alternativen mit `/` (z. B. `81/87`) |
 
 **Zielperson** ist die Person in der Tracker-Box, um die der Crop geschnitten
 ist; die Oberfläche blendet diese Box gestrichelt ein. Zusätzlich kann ein
@@ -188,6 +189,30 @@ für den Vergleich künftiger Modelle nicht zugunsten oder zulasten von
   nachgetragen; jeder Eintrag trägt einen Vermerk in `note`. Zuordnung und
   Lesbarkeit der Boxen fehlten im ersten Durchgang und werden in einem
   zweiten Durchgang ergänzt.
+
+## `holdout-v1-bibs-dev2`
+
+Erweiterung des dev-Teils von `holdout-v1-bibs`, gezogen mit
+`review/holdout_bib_gt_dev2_sample.py`, Design eingefroren vor dem Ziehen und
+vor jedem Urteil.
+
+- **Warum:** dev enthielt 45 Ziel-BIBs, davon 18 lesbar – zu wenig für eine
+  Modellwahl, die Unterschiede unter etwa 20 Prozentpunkten erkennen soll
+  ([BIB_BASELINE_V1.md](BIB_BASELINE_V1.md)). Zusätzlich wird die Nummer
+  erfasst, damit auch das Lesen messbar ist ([OCR_PROBE_V1.md](OCR_PROBE_V1.md)).
+- **Population und Regeln:** wie `holdout-v1-bibs`, nur dev-Segmente, ohne
+  Modellausgabe, gleiche Bildregel, Crop-Geometrie und Verblindung.
+- **Neue Tracks:** einfache Zufallsstichprobe je Zelle ohne die bereits in
+  `holdout-v1-bibs` enthaltenen Tracks; je Quelle bis zu 40 `reference`,
+  45 `role_blocked`, 20 `small_only` Tracks (soweit vorhanden), zwei Bilder
+  je Track wie bisher. `lifecycle_blocked` wird nicht erweitert.
+- **Rollski `reference`:** auf dev bereits vollständig gezogen (12 von 12);
+  stattdessen zwei weitere zufällige Bilder je Track, mindestens 0,5 s von
+  jedem bereits verwendeten Bild desselben Tracks entfernt (`extra_frame`).
+- **Auswertung:** dev-Kennzahlen werden über `holdout-v1-bibs` dev und
+  `holdout-v1-bibs-dev2` gemeinsam berichtet, Bootstrap über Tracks (ein Track
+  kann in beiden Sätzen vorkommen). test bleibt unverändert.
+- **Schema:** Zielperson/andere Person, Lesbarkeit und Nummer.
 
 ## Archiv und Reproduzierbarkeit
 

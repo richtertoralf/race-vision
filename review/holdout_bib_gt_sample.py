@@ -108,7 +108,14 @@ def run(args: argparse.Namespace) -> int:
         raise SystemExit(f"{out / 'worklist.json'} exists (--force to replace, only before annotation).")
     run_dir = REPO_ROOT / args.run
     config = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
+    population, scenes, provenance = build_population(run_dir, config)
+    items, sample_sizes = sample(population, scenes, args.seed)
+    return write_set(args, out, run_dir, population, scenes, provenance, items, sample_sizes,
+                     SET_NAME, DESCRIPTION, TRACKS_PER_CELL, {"require_owner": True, "require_readability": True})
 
+
+def build_population(run_dir: Path, config: dict) -> tuple[dict, dict, dict]:
+    """Every track with an M3-rule frame (A) or only 10-18 % frames (B), keyed by source/split/stratum."""
     population: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     scenes: dict[str, tuple] = {}
     provenance = {"config.json": sha256(run_dir / "config.json")}
@@ -136,35 +143,52 @@ def run(args: argparse.Namespace) -> int:
                     "stratum": stratum, "track_id": track_id, "layer_a": layer_a, "layer_b": layer_b,
                     "role": track.get("role"), "state": track.get("state"),
                 })
+    return population, scenes, provenance
 
+
+def item_for(row: dict, layer: str, obs: dict, meta: dict) -> dict:
+    x1, y1, x2, y2 = obs["bbox"]
+    crop = f"track-{row['track_id']:04d}/t{obs['timestamp']:010.3f}.jpg"
+    return {
+        "scene": row["scene"], "crop": crop, "track_id": row["track_id"],
+        "timestamp": round(obs["timestamp"], 3), "frame": None,
+        "source": row["source"], "segment": row["segment"], "split": row["split"], "stratum": row["stratum"],
+        "role": row["role"], "state": row["state"], "layer": layer,
+        "bbox": [round(v, 1) for v in obs["bbox"]],
+        "height_px": round(y2 - y1, 1), "height_ratio": round((y2 - y1) / meta["height"], 4),
+        "detection_confidence": round(obs["confidence"], 4),
+    }
+
+
+def sample(population: dict, scenes: dict, seed: int, per_cell: dict = TRACKS_PER_CELL,
+           exclude: set[tuple[str, int]] = frozenset()) -> tuple[list[dict], dict[str, int]]:
+    """Simple random sample of tracks per cell, then two random frames per track."""
     items: list[dict] = []
-    wanted: dict[str, dict[float, list[dict]]] = defaultdict(lambda: defaultdict(list))
     sample_sizes: dict[str, int] = {}
     for key in sorted(population):
         source, split, stratum = key
-        rows = population[key]
-        n = min(TRACKS_PER_CELL[split][stratum], len(rows))
-        chosen = sorted(random.Random(f"{args.seed}:{source}:{split}:{stratum}").sample(rows, n),
+        rows = [r for r in population[key] if (r["scene"], r["track_id"]) not in exclude]
+        n = min(per_cell.get(split, {}).get(stratum, 0), len(rows))
+        chosen = sorted(random.Random(f"{seed}:{source}:{split}:{stratum}").sample(rows, n),
                         key=lambda r: (r["scene"], r["track_id"]))
         sample_sizes["/".join(key)] = n
         for row in chosen:
-            rng = random.Random(f"{args.seed}:{row['scene']}:{row['track_id']}")
+            rng = random.Random(f"{seed}:{row['scene']}:{row['track_id']}")
             meta, _ = scenes[row["scene"]]
             for layer, obs in pick_frames(row["layer_a"], row["layer_b"], stratum, rng):
-                x1, y1, x2, y2 = obs["bbox"]
-                crop = f"track-{row['track_id']:04d}/t{obs['timestamp']:010.3f}.jpg"
-                entry = {
-                    "scene": row["scene"], "crop": crop, "track_id": row["track_id"],
-                    "timestamp": round(obs["timestamp"], 3), "frame": None,
-                    "source": source, "segment": row["segment"], "split": split, "stratum": stratum,
-                    "role": row["role"], "state": row["state"], "layer": layer,
-                    "bbox": [round(v, 1) for v in obs["bbox"]],
-                    "height_px": round(y2 - y1, 1), "height_ratio": round((y2 - y1) / meta["height"], 4),
-                    "detection_confidence": round(obs["confidence"], 4),
-                }
-                items.append(entry)
-                wanted[row["scene"]][obs["timestamp"]].append(
-                    {"bbox": obs["bbox"], "crop": f"{row['scene']}/{crop}", "_item": entry})
+                items.append({**item_for(row, layer, obs, meta), "_obs": obs})
+    return items, sample_sizes
+
+
+def write_set(args, out: Path, run_dir: Path, population: dict, scenes: dict, provenance: dict,
+              items: list[dict], sample_sizes: dict, name: str, description: str, per_cell: dict,
+              schema: dict, extra: dict | None = None) -> int:
+    """Cut the crops, blind the order and write worklist.json of an annotation set."""
+    wanted: dict[str, dict[float, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for entry in items:
+        obs = entry.pop("_obs")
+        wanted[entry["scene"]][obs["timestamp"]].append(
+            {"bbox": obs["bbox"], "crop": f"{entry['scene']}/{entry['crop']}", "_item": entry})
 
     crops_dir = out / "crops"
     for scene, per_time in sorted(wanted.items()):
@@ -195,9 +219,9 @@ def run(args: argparse.Namespace) -> int:
         counts[f"{item['source']}/{item['split']}/{item['stratum']}/{item['layer']}"] += 1
     worklist = {
         "version": 2,
-        "name": SET_NAME,
-        "description": DESCRIPTION,
-        "schema": {"require_owner": True, "require_readability": True},
+        "name": name,
+        "description": description,
+        "schema": schema,
         "image_root": rel(crops_dir),
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "seed": args.seed,
@@ -206,11 +230,12 @@ def run(args: argparse.Namespace) -> int:
         "code": code_state(),
         "tools": tool_versions(),
         "split_dev_segments": {k: sorted(v) for k, v in SPLIT_DEV.items()},
-        "tracks_per_cell": TRACKS_PER_CELL,
+        "tracks_per_cell": per_cell,
         "population_tracks": {"/".join(k): len(v) for k, v in sorted(population.items())},
         "sampled_tracks": sample_sizes,
         "image_counts": dict(sorted(counts.items())),
         "missing_crops": len(missing),
+        **(extra or {}),
         "images": items,
     }
     (out / "worklist.json").write_text(json.dumps(worklist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

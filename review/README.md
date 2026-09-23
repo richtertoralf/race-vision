@@ -294,9 +294,11 @@ Weitere Annotationssätze unter `review/annotation_sets/<name>/` öffnet
 `/annotate?set=<name>`; die Seite listet alle vorhandenen Sätze. Verlangt ein
 Satz ein Schema, blendet die Seite die Zielperson gestrichelt ein und fragt je
 Box „Zielperson“ oder „andere Person“ sowie bei der Zielperson „lesbar“ oder
-„nicht lesbar“; „nächstes offenes Bild“ springt zu unannotierten oder
-unvollständigen Bildern. In Sätzen werden Szene, Quelle und Track nicht
-angezeigt (Verblindung).
+„nicht lesbar“ (Ankreuzfelder unter jeder Box), bei lesbarer Ziel-BIB auf
+Wunsch des Satzes auch die Nummer (Eingabefeld, Enter speichert). „nächstes
+offenes Bild“ springt zu unannotierten oder unvollständigen Bildern, „Direkt
+zu einem Bild“ nimmt auch die Bildnummer. In Sätzen werden Szene, Quelle und
+Track nicht angezeigt (Verblindung).
 
 Annotationsregeln, Arbeitsliste und die Aufbereitung zum Datensatz:
 [BIB_DATASET.md](../docs/BIB_DATASET.md).
@@ -428,8 +430,8 @@ weder Netzwerkzugang noch die realen Videos.
 | `test_ground_truth.py` | Ablage und Auswertung der Track-Urteile – einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete Zeitbereiche in keine Quote eingehen, und der Invariante, dass jeder im Debugbild gezeichnete Track für dieses Bild abrufbar ist |
 | `test_bib_candidates.py` | Anzeige der M3a-Eignung: kein Feld behauptet eine Startnummer, zu einem Zeitpunkt ist nur Feststehendes sichtbar, fehlende M3a-Ausgabe ist kein Fehler |
 | `test_localization_review.py` | Population der effektiven Athleten, Ablage und Auswertung der Localization-Urteile |
-| `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung), Ablage und Validierung der BIB-Boxen, Schema mit Zielperson und Lesbarkeit |
-| `test_holdout_bib_gt.py` | Dev/Test-Zuordnung und zufällige Bildwahl für `holdout-v1-bibs` |
+| `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung), Ablage und Validierung der BIB-Boxen, Schema mit Zielperson, Lesbarkeit und Nummer |
+| `test_holdout_bib_gt.py` | Dev/Test-Zuordnung und zufällige Bildwahl für `holdout-v1-bibs` und die dev-Erweiterung `holdout-v1-bibs-dev2` |
 | `test_holdout_bib_eval.py` | Evaluation gegen `holdout-v1-bibs`: Zuordnung Zielperson/andere Person/Fehltreffer, Arbeitspunkt bei festem Fehltreffer-Budget, Torsozone |
 | `test_temporal_bib.py` | Auswertung der temporalen BIB-Studie: Trefferdefinition, Strategien, Treffer-Folgen |
 | `test_holdout_review.py` | Schichtzuordnung, reproduzierbare Stichprobe, Bild- und Leiterauswahl, Validierung und Ablage der Urteile, Auswertung (nur auswertbare Urteile, Wilson-Intervalle), Prüfung gegen das Manifest, Serverrouten mit Verblindung |

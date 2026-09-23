@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import holdout_bib_gt_dev2_sample as dev2  # noqa: E402
 import holdout_bib_gt_sample as gt  # noqa: E402
 
 
@@ -48,6 +49,35 @@ class TestPickFrames(unittest.TestCase):
         first = gt.pick_frames(pool, pool, "reference", random.Random("s:1"))
         again = gt.pick_frames(pool, pool, "reference", random.Random("s:1"))
         self.assertEqual(first, again)
+
+
+class TestDev2(unittest.TestCase):
+    ROW = {"scene": "s", "track_id": 7, "source": "rollski_oederan_kontrollpunkt", "segment": "maenner_a",
+           "split": "dev", "stratum": "reference", "role": "athlete", "state": "confirmed"}
+    SCENES = {"s": ({"height": 1080}, None)}
+
+    def test_sample_skips_excluded_tracks(self):
+        rows = [{**self.ROW, "track_id": i, "layer_a": [obs(0.0)], "layer_b": []} for i in range(5)]
+        population = {("rollski_oederan_kontrollpunkt", "dev", "reference"): rows}
+        items, sizes = gt.sample(population, self.SCENES, 1, {"dev": {"reference": 5}},
+                                 exclude={("s", 0), ("s", 1)})
+        self.assertEqual(sorted({i["track_id"] for i in items}), [2, 3, 4])
+        self.assertEqual(sizes["rollski_oederan_kontrollpunkt/dev/reference"], 3)
+
+    def test_extra_frames_keep_distance_from_used_frames(self):
+        row = {**self.ROW, "layer_a": [obs(t / 10) for t in range(40)], "layer_b": []}
+        population = {("rollski_oederan_kontrollpunkt", "dev", "reference"): [row]}
+        items = dev2.extra_frames(population, self.SCENES, {("s", 7): [1.0, 2.0]}, 1)
+        times = [i["timestamp"] for i in items]
+        self.assertEqual(len(times), 2)
+        for t in times:
+            self.assertTrue(all(abs(t - u) >= gt.MIN_GAP for u in [1.0, 2.0]))
+        self.assertGreaterEqual(abs(times[0] - times[1]), gt.MIN_GAP)
+
+    def test_unsampled_tracks_get_no_extra_frames(self):
+        row = {**self.ROW, "layer_a": [obs(0.0)], "layer_b": []}
+        population = {("rollski_oederan_kontrollpunkt", "dev", "reference"): [row]}
+        self.assertEqual(dev2.extra_frames(population, self.SCENES, {}, 1), [])
 
 
 if __name__ == "__main__":

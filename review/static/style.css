@@ -1179,3 +1179,12 @@ textarea:focus, input[type="text"]:focus {
   height: 16px;
   vertical-align: -2px;
 }
+
+/* /annotate: a chosen image state must be unmistakable (was invisible for
+   "kein BIB sichtbar"). */
+#ann-states .loc-state.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}

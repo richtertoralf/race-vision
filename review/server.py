@@ -29,6 +29,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import annotation
 import bibresults
+import e2e_view
 import groundtruth
 import holdout_review
 import localization_review
@@ -372,6 +373,7 @@ class Handler(BaseHTTPRequestHandler):
     annotation_sets: dict
     holdout: holdout_review.ReviewSet
     holdout_store: holdout_review.JudgementStore | None
+    e2e: e2e_view.E2ELibrary
 
     # -- Hilfsfunktionen ---------------------------------------------------
 
@@ -411,6 +413,10 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_static("annotate.html")
         elif path == "/holdout-review":
             self.serve_static("holdout_review.html")
+        elif path == "/e2e":
+            self.serve_static("e2e.html")
+        elif path.startswith("/api/e2e/"):
+            self.api_e2e(path[len("/api/e2e/"):], urlparse(self.path).query)
         elif path == "/api/holdout-review":
             self.api_holdout_review()
         elif path.startswith("/media-holdout-review/"):
@@ -912,6 +918,32 @@ class Handler(BaseHTTPRequestHandler):
             return False
         return True
 
+    def api_e2e(self, action: str, query: str) -> None:
+        """Read-only view of stored end-to-end BIB runs (review/e2e_view.py)."""
+        params = {k: v[0] for k, v in parse_qs(query).items()}
+        if action == "runs":
+            self.send_json({"runs": self.e2e.runs()})
+            return
+        try:
+            run = self.e2e.get(params.get("name", ""), params.get("extractor", "doctr"))
+            missing = run.missing()
+            if missing:
+                self.send_error_json(HTTPStatus.NOT_FOUND, "Laufdaten fehlen: " + ", ".join(missing))
+                return
+            known_at = float(params["known_at"]) if params.get("known_at") else None
+            if action == "run":
+                self.send_json(run.summary())
+            elif action == "frame":
+                self.send_json(run.frame(float(params["t"]), known_at))
+            elif action == "track":
+                self.send_json(run.track(int(params["id"]), known_at))
+            else:
+                self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Pfad")
+        except KeyError:
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Lauf oder Track nicht gefunden")
+        except ValueError:
+            self.send_error_json(HTTPStatus.BAD_REQUEST, "ungültiger Parameter")
+
     def api_holdout_review(self) -> None:
         """Stichprobe plus vorhandene Urteile -- verblindet.
 
@@ -1296,6 +1328,7 @@ def build_server(
             "worklist": worklist, "box_store": box_store,
             "annotation_sets": annotation_sets,
             "holdout": holdout_set, "holdout_store": holdout_store,
+            "e2e": e2e_view.E2ELibrary(HERE / "e2e_runs"),
         },
     )
     httpd = ThreadingHTTPServer((host, port), handler)

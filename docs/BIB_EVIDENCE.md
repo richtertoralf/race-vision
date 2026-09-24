@@ -228,10 +228,14 @@ Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.
 
 ## Momente sichern, Inferenz einteilen
 
-**Stand:** Architekturentscheidung und Bestandsaufnahme vom 2026-09-24,
-gestützt auf den Dichte-Versuch ([DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md)).
-**Nicht implementiert.** Kennzeichnung unten: *gemessen* (durch Versuch
-gestützt), *Hypothese*, *Richtung* (spätere Skalierung, bewusst nicht jetzt).
+**Stand:** Architekturentscheidung vom 2026-09-24, gestützt auf den
+Dichte-Versuch ([DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md)). **Implementiert
+als Offline-Code-Pfad** (siehe [Umsetzung](#umsetzung-offline-code-pfad)):
+`racevision/moments.py`, `racevision/scheduler.py`, Lauf über die
+aufgezeichnete Szene mit `review/sched_run.py`. Nicht implementiert: eine
+Live-Queue, verteilte Worker, eine Ressourcenverwaltung. Kennzeichnung
+unten: *gemessen* (durch Versuch gestützt), *Hypothese*, *Richtung*
+(spätere Skalierung, bewusst nicht jetzt).
 
 ### Grundsatz
 
@@ -343,6 +347,63 @@ nach Spitzen, geschätzte Abbauzeit.
 Die Verträge verhindern das nicht: Momente und Versuche tragen Quelle und
 Lauf; Extraktoren sind zustandslos; der Track-Zustand ist eine reine
 Funktion der Evidenz.
+
+### Umsetzung (Offline-Code-Pfad)
+
+Umgesetzt am 2026-09-24 (`review/sched_run.py`, Ergebnisse unter
+`review/e2e_runs/sched_*/summary.json`): Die Bilder der aufgezeichneten
+Szene kommen in Medienzeit an, gesichert und eingeteilt wird mit den echten
+Komponenten; ein simulierter Worker mit einstellbarer Bearbeitungszeit ruft
+einen `ReplayExtractor` auf, der die gespeicherten docTR-Ergebnisse des
+Dichte-Versuchs liefert – keine neue Inferenz. `known_at` ist dabei die
+simulierte Fertigstellung, nicht mehr die angenommene Latenz.
+
+**Datenstrukturen und Regeln** (aus dem Dichte-Versuch abgeleitet):
+
+| Teil | Regel |
+|---|---|
+| `TrackMoment` | Bildausschnitt eines Tracks mit Medienzeit, Sicherungszeit, Personenbox, allen Personenboxen des Bildes, Qualitätswerten; Zweck `base` oder `reserve` |
+| `CapturePolicy` | `base` = bisherige Planung (höchstens alle 0,5 s, unveränderte Ansicht erst nach 10 s); `reserve` = jedes weitere Analysebild im Nahbereich (≥ 150 px, Zone `zielkanal`) – **keine feste höhere OCR-Frequenz**: Reserve wird gesichert, nicht ausgewertet |
+| `MomentStore` | Reserve je Track als Ringpuffer (40, aus dem Median von 39 Nahbereichsbildern je Zieleinlauf), Freigabe nach 120 s Medienzeit; verdrängte und freigegebene Momente werden gezählt |
+| `Scheduler` | zwei Klassen, **Basis immer vor Nachfassen** (die Basis verhungert nicht), innerhalb der Klasse älteste Medienzeit zuerst; `skipped` nach 300 s, `dropped` über 2 000 wartenden Aufträgen (Nachfassen zuerst) |
+| Nachfassen | eine Zahlenlesung holt die Reserve des Tracks im Abstand ±1 s in Nachfass-Aufträge und öffnet ein Fenster bis +1 s: später gesicherte Reserve-Momente werden sofort Aufträge |
+| genug Evidenz | „plausibel“ **storniert die wartende Nachfass-Arbeit** des Tracks; die Basisplanung läuft weiter |
+
+**Befund, den erst der reale Code-Pfad zeigte:** Storniert „plausibel“ auch
+die Basisarbeit, friert eine frühe Fehllesung ein – dichte, aufeinander
+folgende Nachfass-Bilder machen eine wiederholte Fehl- oder Teillesung
+schnell „plausibel“ (661 → „5251“, 645 → „13“), und die späteren richtigen
+Basis-Lesungen kommen nie. Deshalb entwertet genug Evidenz nur Zusatzarbeit.
+
+| Lauf (111 Zieleinläufe) | Auswertungen | plausibel richtig / falsch | 7 Einzel-Lesungen |
+|---|---:|---:|---:|
+| Basis allein (Dichte-Versuch, B) | 4 708 | 65 / 0 | 0 |
+| Code-Pfad, unbegrenzt, „plausibel“ storniert alles | 4 744 | 68 / 9 | 7 |
+| **Code-Pfad, unbegrenzt, storniert nur Nachfassen** | 5 228 | **71 / 4** | **7** |
+| dasselbe mit `min_separation` 0,5 s | 5 519 | 69 / 1 | 3 |
+| *Simulation NR (Dichte-Versuch)* | – | *72 / 3* | *7* |
+| **Code-Pfad, Worker 4×** (0,485 s je Auftrag, angenommen) | 4 835 | **73 / 2** | **7** |
+| Code-Pfad, Worker 1× (1,94 s, gemessen auf der Entwicklungs-VM) | 1 914 | 26 / 0 | 0 |
+
+Telemetrie der Läufe (je Mediensekunde in `telemetry.jsonl`):
+
+| | 4× | 1× |
+|---|---|---|
+| größter Rückstand der Basis | 39 s | 302 s (Grenze `stale_after`) |
+| Sekunden mit negativer Fristreserve, D = 15 s / 60 s | 455 / **0** von 3 446 | 3 404 / 3 324 |
+| Ausgänge Basis | 796 Evidenz, 3 912 kein Treffer, 2 übersprungen | 271 Evidenz, 1 643 kein Treffer, **2 796 übersprungen (stale)** |
+| Ausgänge Nachfassen | 59 Evidenz, 68 kein Treffer, 60 übersprungen, **1 072 storniert** | 25 storniert, 23 übersprungen |
+
+Damit reproduziert der Code-Pfad die gemessenen Eigenschaften: keine feste
+höhere Frequenz, gezieltes rückwirkendes Nachfassen löst die
+Einzel-Lesungs-Fälle, die Basis verhungert nicht, genug Evidenz spart
+Arbeit (bei 4× wurden 1 072 Nachfass-Aufträge storniert, weil die Basis
+schneller war), und Überlast ist sichtbar statt still (1×: `skipped: stale`,
+negative Fristreserve). Grenzen: Reserve-Momente von Nicht-Zieleinläufen
+haben keinen gespeicherten Lauf (104 Aufträge `skipped: not_in_replay`); ein
+Worker; die 4-fache Leistung ist angenommen. *Hypothese:* Bei Dauerüberlast
+wäre „neueste zuerst“ für Live-Consumer besser als „älteste zuerst“; nicht
+geprüft.
 
 ### Wo Overengineering droht
 

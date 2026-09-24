@@ -67,8 +67,10 @@ und so benannt.
 - Zuordnungsgründe aller Zahlenlesungen (`query_person`, `other_person`,
   `static_text`, `no_person`, `ambiguous`).
 - **Fragment-Kandidaten:** Ein Track beginnt höchstens 1,5 s nach dem Ende
-  eines anderen, nicht weiter als eine Personenhöhe entfernt. **Nummer
-  doppelt:** dieselbe führende Nummer bei mehreren Tracks.
+  eines anderen, seine Startbox ist höchstens doppelt so groß bzw. halb so
+  groß wie dessen Endbox und nicht weiter als die kleinere Personenhöhe
+  entfernt (präzisiert vor der Auswertung, nach einem Fehler im Pilot).
+- **Nummer doppelt:** dieselbe führende Nummer bei mehreren Tracks.
 
 **Manuelle Kontrolle (Sichtung durch Claude, keine menschliche Wahrheit):**
 Zufallsstichprobe (Seed 20260924) von Läufer-Tracks, geschichtet nach

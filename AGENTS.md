@@ -23,6 +23,7 @@ Einstiege:
 | M3 BIB-Kandidaten | [docs/BIB_CANDIDATES.md](docs/BIB_CANDIDATES.md) |
 | BIB-Box-Annotation, Datensatz, Split, COCO | [docs/BIB_DATASET.md](docs/BIB_DATASET.md) |
 | BIB-Localizer: Training und Evaluation | [docs/BIB_LOCALIZATION.md](docs/BIB_LOCALIZATION.md) |
+| BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Momente, Scheduler | [docs/BIB_EVIDENCE.md](docs/BIB_EVIDENCE.md) |
 | Entwicklungsumgebung, Tests, Daten, Git LFS | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
 | Review-Anwendung | [review/README.md](review/README.md) |
 | Modelle und Lizenzen | [THIRD_PARTY.md](THIRD_PARTY.md) |

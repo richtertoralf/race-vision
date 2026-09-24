@@ -83,9 +83,11 @@ Verhalten auf neuen Quellen, Fehlerklassen und Laufzeiten stehen in
 
 ## Nächste Schritte
 
-Zielbild und offene Messfragen stehen an ihrem primären Ort:
-
-- Einbindung in die Pipeline und Ergebnistypen: [PIPELINE.md](PIPELINE.md#konkrete-lücken-und-kleinste-nächste-schritte)
-- wie viele und welche Bilder je Track untersucht werden sollten: GitHub-Issue
-  [#5](https://github.com/richtertoralf/race-vision/issues/5)
-- empfohlene Reihenfolge nach dem Holdout: [HOLDOUT_V1.md](HOLDOUT_V1.md#empfohlene-reihenfolge)
+Die Rolle des Localizers hat sich durch die späteren Versuche verschoben:
+Ein allgemeiner Texterkenner findet lesbare Startnummern ohne BIB-Training
+ähnlich gut; ein eigener Localizer bleibt sinnvoll, um Startnummern von
+anderem Text zu unterscheiden und auch unlesbare BIBs zu melden
+([OCR_PROBE_V1.md](OCR_PROBE_V1.md)). `feasibility_v1` ist ein austauschbarer
+Extraktor unter mehreren ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)). Messungen auf
+neuen Quellen: [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md); Einbindung in die
+Pipeline: [PIPELINE.md](PIPELINE.md#konkrete-lücken-und-kleinste-nächste-schritte).

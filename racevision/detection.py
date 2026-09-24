@@ -22,6 +22,9 @@ import torch
 PERSON_CLASS = "person"
 
 DEFAULT_MODEL = "PekingU/rtdetr_v2_r18vd"
+# The Hugging Face revision all measurements and tests used (THIRD_PARTY.md). Pinned so that a
+# new installation loads the same weights instead of whatever "main" points to at install time.
+DEFAULT_REVISION = "5650961749fa93567c0d46fc7f43ea4f9e914107"
 
 
 @dataclass(frozen=True)
@@ -65,7 +68,10 @@ class PersonDetector:
         self.device = torch.device(device)
         self.input_size = int(input_size)
 
-        self.model = RTDetrV2ForObjectDetection.from_pretrained(model_id)
+        # Only the default model has a known, tested revision; another model id loads its "main".
+        revision = DEFAULT_REVISION if model_id == DEFAULT_MODEL else None
+        self.model = RTDetrV2ForObjectDetection.from_pretrained(model_id, revision=revision)
+        self.revision = revision
         self.model.eval()
         self.model.to(self.device)
 

@@ -174,11 +174,16 @@ rv_verify_runtime() {
     PYTHONPATH="$target" "$target/.venv/bin/python" - "$CONFIG_FILE" <<'PY' || \
       rv_fail "Die vorhandene $CONFIG_FILE passt nicht zur neuen Version (siehe Meldung). Sie wurde nicht verändert; bitte anpassen (Vorlage: $target/config/race-vision.yml) und erneut starten."
 import sys
+from racevision.live_check import device_problem
 from racevision.live_config import ConfigError, load
 try:
-    load(sys.argv[1])
+    config = load(sys.argv[1])
 except ConfigError as exc:
     print(f"Konfigurationsfehler: {exc}", file=sys.stderr)
+    raise SystemExit(1)
+problem = device_problem(config.analysis.device)
+if problem:
+    print(f"Konfigurationsfehler: analysis.device: {problem}", file=sys.stderr)
     raise SystemExit(1)
 PY
   fi

@@ -1,0 +1,47 @@
+{
+ "description": "Nummern, die Claude für den Dichte-Versuch an den Bildern geprüft hat (keine menschliche Wahrheit). 'number': richtige Nummer; 'no_number': Track hat keine eigene lesbare Startnummer (jede Nummer ist falsch); 'wrong_values': als falsch erkannte Werte bei unbekannter richtiger Nummer. Die 65 im Basislauf plausiblen Zieleinläufe gelten als richtig (Stichprobe 15/15 und 5 weitere geprüft).",
+ "created_at": "2026-09-24T15:46:30+0200",
+ "number": {
+  "22": "219",
+  "48": "227",
+  "135": "229",
+  "152": "230",
+  "167": "203",
+  "190": "223",
+  "203": "505",
+  "684": "544",
+  "753": "526",
+  "828": "560",
+  "853": "127",
+  "645": "513",
+  "890": "104",
+  "12": "208"
+ },
+ "no_number": [
+  1229,
+  1075,
+  1023,
+  1179
+ ],
+ "wrong_values": {
+  "637": [
+   "13",
+   "1"
+  ],
+  "668": [
+   "50"
+  ],
+  "151": [
+   "30"
+  ],
+  "85": []
+ },
+ "notes": {
+  "684": "Basislauf las einmal 344; die Bilder zeigen 544",
+  "152": "230 in den dichten Bildern lesbar (vorher als zu klein gesichtet)",
+  "853": "127 auf der Hose in einem dichten Bild lesbar (vorher als nicht sichtbar gesichtet)",
+  "1023": "108 gehört dem Mann daneben, nicht dem Kind",
+  "151": "BIB vermutlich verkehrt herum getragen (Glyphen wie 'ZZZ')",
+  "12": "'08' ist ein Teil von 208"
+ }
+}

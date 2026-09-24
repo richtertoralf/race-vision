@@ -1,0 +1,630 @@
+{
+ "separations": {
+  "0.0": {
+   "non_finisher_near_calls_if_fixed": {
+    "F10": 4526,
+    "F5": 2300
+   },
+   "strategies": {
+    "B": {
+     "calls_total": 4708,
+     "calls_near_finishers": 839,
+     "finisher_status": {
+      "plausible": 65,
+      "no_reading": 31,
+      "unresolved": 15
+     },
+     "plausible": 65,
+     "correctness": {
+      "right": 65,
+      "wrong": 0,
+      "unverified": 0,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 23,
+     "median_plausible_after_finish_s": 4.02
+    },
+    "F5": {
+     "calls_total": 6501,
+     "calls_near_finishers": 2632,
+     "finisher_status": {
+      "plausible": 75,
+      "no_reading": 21,
+      "unresolved": 15
+     },
+     "plausible": 75,
+     "correctness": {
+      "right": 71,
+      "wrong": 3,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:31",
+       "637:13"
+      ]
+     },
+     "single_reading_solved": 5,
+     "tracks_with_conflicts": 40,
+     "median_plausible_after_finish_s": 3.56
+    },
+    "F10": {
+     "calls_total": 9116,
+     "calls_near_finishers": 5247,
+     "finisher_status": {
+      "plausible": 81,
+      "no_reading": 18,
+      "unresolved": 12
+     },
+     "plausible": 81,
+     "correctness": {
+      "right": 75,
+      "wrong": 6,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:1",
+       "12:08",
+       "637:13",
+       "668:50",
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 7,
+     "tracks_with_conflicts": 62,
+     "median_plausible_after_finish_s": 3.32
+    },
+    "G": {
+     "calls_total": 6750,
+     "calls_near_finishers": 2881,
+     "finisher_status": {
+      "plausible": 76,
+      "no_reading": 23,
+      "unresolved": 12
+     },
+     "plausible": 76,
+     "correctness": {
+      "right": 70,
+      "wrong": 4,
+      "unverified": 2,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:1",
+       "1229:92",
+       "637:13"
+      ]
+     },
+     "single_reading_solved": 4,
+     "tracks_with_conflicts": 39,
+     "median_plausible_after_finish_s": 3.72
+    },
+    "F5-S": {
+     "calls_total": 5809,
+     "calls_near_finishers": 1940,
+     "finisher_status": {
+      "plausible": 74,
+      "no_reading": 21,
+      "unresolved": 16
+     },
+     "plausible": 74,
+     "correctness": {
+      "right": 71,
+      "wrong": 3,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:31",
+       "637:13"
+      ]
+     },
+     "single_reading_solved": 5,
+     "tracks_with_conflicts": 35,
+     "median_plausible_after_finish_s": 3.56
+    },
+    "F10-S": {
+     "calls_total": 7717,
+     "calls_near_finishers": 3848,
+     "finisher_status": {
+      "plausible": 83,
+      "no_reading": 18,
+      "unresolved": 10
+     },
+     "plausible": 83,
+     "correctness": {
+      "right": 75,
+      "wrong": 8,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:1",
+       "1229:92",
+       "12:08",
+       "151:30",
+       "637:13",
+       "668:50",
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 7,
+     "tracks_with_conflicts": 55,
+     "median_plausible_after_finish_s": 3.32
+    },
+    "G-S": {
+     "calls_total": 5732,
+     "calls_near_finishers": 1863,
+     "finisher_status": {
+      "plausible": 75,
+      "no_reading": 23,
+      "unresolved": 13
+     },
+     "plausible": 75,
+     "correctness": {
+      "right": 70,
+      "wrong": 4,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1023:108",
+       "1075:1",
+       "1229:92",
+       "637:13"
+      ]
+     },
+     "single_reading_solved": 4,
+     "tracks_with_conflicts": 30,
+     "median_plausible_after_finish_s": 3.71
+    },
+    "N": {
+     "calls_total": 4896,
+     "calls_near_finishers": 1027,
+     "finisher_status": {
+      "plausible": 69,
+      "no_reading": 30,
+      "unresolved": 12
+     },
+     "plausible": 69,
+     "correctness": {
+      "right": 68,
+      "wrong": 1,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1023:108"
+      ]
+     },
+     "single_reading_solved": 1,
+     "tracks_with_conflicts": 24,
+     "median_plausible_after_finish_s": 4.03
+    },
+    "NR": {
+     "calls_total": 5839,
+     "calls_near_finishers": 1970,
+     "finisher_status": {
+      "plausible": 75,
+      "no_reading": 31,
+      "unresolved": 5
+     },
+     "plausible": 75,
+     "correctness": {
+      "right": 72,
+      "wrong": 3,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1229:92",
+       "668:50",
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 7,
+     "tracks_with_conflicts": 54,
+     "median_plausible_after_finish_s": 3.32
+    }
+   },
+   "f10_near_attempts_until_plausible": {
+    "n": 86,
+    "median": 10,
+    "p90": 36
+   }
+  },
+  "0.5": {
+   "non_finisher_near_calls_if_fixed": {
+    "F10": 4526,
+    "F5": 2300
+   },
+   "strategies": {
+    "B": {
+     "calls_total": 4708,
+     "calls_near_finishers": 839,
+     "finisher_status": {
+      "plausible": 64,
+      "no_reading": 31,
+      "unresolved": 16
+     },
+     "plausible": 64,
+     "correctness": {
+      "right": 64,
+      "wrong": 0,
+      "unverified": 0,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 23,
+     "median_plausible_after_finish_s": 3.99
+    },
+    "F5": {
+     "calls_total": 6501,
+     "calls_near_finishers": 2632,
+     "finisher_status": {
+      "plausible": 70,
+      "no_reading": 21,
+      "unresolved": 20
+     },
+     "plausible": 70,
+     "correctness": {
+      "right": 68,
+      "wrong": 1,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:31"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 40,
+     "median_plausible_after_finish_s": 3.89
+    },
+    "F10": {
+     "calls_total": 9116,
+     "calls_near_finishers": 5247,
+     "finisher_status": {
+      "plausible": 72,
+      "no_reading": 18,
+      "unresolved": 21
+     },
+     "plausible": 72,
+     "correctness": {
+      "right": 70,
+      "wrong": 2,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1075:1",
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 3,
+     "tracks_with_conflicts": 62,
+     "median_plausible_after_finish_s": 3.76
+    },
+    "G": {
+     "calls_total": 6750,
+     "calls_near_finishers": 2881,
+     "finisher_status": {
+      "plausible": 68,
+      "no_reading": 23,
+      "unresolved": 20
+     },
+     "plausible": 68,
+     "correctness": {
+      "right": 65,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1",
+       "1229:92"
+      ]
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 39,
+     "median_plausible_after_finish_s": 3.92
+    },
+    "F5-S": {
+     "calls_total": 5981,
+     "calls_near_finishers": 2112,
+     "finisher_status": {
+      "plausible": 70,
+      "no_reading": 21,
+      "unresolved": 20
+     },
+     "plausible": 70,
+     "correctness": {
+      "right": 68,
+      "wrong": 1,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:31"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 36,
+     "median_plausible_after_finish_s": 3.89
+    },
+    "F10-S": {
+     "calls_total": 8069,
+     "calls_near_finishers": 4200,
+     "finisher_status": {
+      "plausible": 72,
+      "no_reading": 18,
+      "unresolved": 21
+     },
+     "plausible": 72,
+     "correctness": {
+      "right": 70,
+      "wrong": 2,
+      "unverified": 0,
+      "wrong_tracks": [
+       "1075:1",
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 3,
+     "tracks_with_conflicts": 57,
+     "median_plausible_after_finish_s": 3.76
+    },
+    "G-S": {
+     "calls_total": 5971,
+     "calls_near_finishers": 2102,
+     "finisher_status": {
+      "plausible": 67,
+      "no_reading": 23,
+      "unresolved": 21
+     },
+     "plausible": 67,
+     "correctness": {
+      "right": 64,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1",
+       "1229:92"
+      ]
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 32,
+     "median_plausible_after_finish_s": 3.92
+    },
+    "N": {
+     "calls_total": 5191,
+     "calls_near_finishers": 1322,
+     "finisher_status": {
+      "plausible": 65,
+      "no_reading": 28,
+      "unresolved": 18
+     },
+     "plausible": 65,
+     "correctness": {
+      "right": 65,
+      "wrong": 0,
+      "unverified": 0,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 27,
+     "median_plausible_after_finish_s": 4.02
+    },
+    "NR": {
+     "calls_total": 5839,
+     "calls_near_finishers": 1970,
+     "finisher_status": {
+      "plausible": 69,
+      "no_reading": 31,
+      "unresolved": 11
+     },
+     "plausible": 69,
+     "correctness": {
+      "right": 68,
+      "wrong": 1,
+      "unverified": 0,
+      "wrong_tracks": [
+       "890:1104"
+      ]
+     },
+     "single_reading_solved": 3,
+     "tracks_with_conflicts": 54,
+     "median_plausible_after_finish_s": 3.76
+    }
+   },
+   "f10_near_attempts_until_plausible": {
+    "n": 75,
+    "median": 14,
+    "p90": 36
+   }
+  },
+  "1.0": {
+   "non_finisher_near_calls_if_fixed": {
+    "F10": 4526,
+    "F5": 2300
+   },
+   "strategies": {
+    "B": {
+     "calls_total": 4708,
+     "calls_near_finishers": 839,
+     "finisher_status": {
+      "plausible": 57,
+      "no_reading": 31,
+      "unresolved": 23
+     },
+     "plausible": 57,
+     "correctness": {
+      "right": 57,
+      "wrong": 0,
+      "unverified": 0,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 23,
+     "median_plausible_after_finish_s": 4.47
+    },
+    "F5": {
+     "calls_total": 6501,
+     "calls_near_finishers": 2632,
+     "finisher_status": {
+      "plausible": 67,
+      "no_reading": 21,
+      "unresolved": 23
+     },
+     "plausible": 67,
+     "correctness": {
+      "right": 64,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:31",
+       "96:2011"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 39,
+     "median_plausible_after_finish_s": 4.26
+    },
+    "F10": {
+     "calls_total": 9116,
+     "calls_near_finishers": 5247,
+     "finisher_status": {
+      "plausible": 69,
+      "no_reading": 18,
+      "unresolved": 24
+     },
+     "plausible": 69,
+     "correctness": {
+      "right": 67,
+      "wrong": 1,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 62,
+     "median_plausible_after_finish_s": 4.09
+    },
+    "G": {
+     "calls_total": 6750,
+     "calls_near_finishers": 2881,
+     "finisher_status": {
+      "plausible": 66,
+      "no_reading": 23,
+      "unresolved": 22
+     },
+     "plausible": 66,
+     "correctness": {
+      "right": 63,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1",
+       "1229:92"
+      ]
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 39,
+     "median_plausible_after_finish_s": 4.32
+    },
+    "F5-S": {
+     "calls_total": 6139,
+     "calls_near_finishers": 2270,
+     "finisher_status": {
+      "plausible": 67,
+      "no_reading": 21,
+      "unresolved": 23
+     },
+     "plausible": 67,
+     "correctness": {
+      "right": 64,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:31",
+       "96:2011"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 38,
+     "median_plausible_after_finish_s": 4.26
+    },
+    "F10-S": {
+     "calls_total": 8389,
+     "calls_near_finishers": 4520,
+     "finisher_status": {
+      "plausible": 69,
+      "no_reading": 18,
+      "unresolved": 24
+     },
+     "plausible": 69,
+     "correctness": {
+      "right": 67,
+      "wrong": 1,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1"
+      ]
+     },
+     "single_reading_solved": 2,
+     "tracks_with_conflicts": 59,
+     "median_plausible_after_finish_s": 4.09
+    },
+    "G-S": {
+     "calls_total": 6233,
+     "calls_near_finishers": 2364,
+     "finisher_status": {
+      "plausible": 66,
+      "no_reading": 23,
+      "unresolved": 22
+     },
+     "plausible": 66,
+     "correctness": {
+      "right": 63,
+      "wrong": 2,
+      "unverified": 1,
+      "wrong_tracks": [
+       "1075:1",
+       "1229:92"
+      ]
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 35,
+     "median_plausible_after_finish_s": 4.32
+    },
+    "N": {
+     "calls_total": 5473,
+     "calls_near_finishers": 1604,
+     "finisher_status": {
+      "plausible": 59,
+      "no_reading": 28,
+      "unresolved": 24
+     },
+     "plausible": 59,
+     "correctness": {
+      "right": 58,
+      "wrong": 0,
+      "unverified": 1,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 0,
+     "tracks_with_conflicts": 28,
+     "median_plausible_after_finish_s": 4.5
+    },
+    "NR": {
+     "calls_total": 5839,
+     "calls_near_finishers": 1970,
+     "finisher_status": {
+      "plausible": 65,
+      "no_reading": 31,
+      "unresolved": 15
+     },
+     "plausible": 65,
+     "correctness": {
+      "right": 65,
+      "wrong": 0,
+      "unverified": 0,
+      "wrong_tracks": []
+     },
+     "single_reading_solved": 1,
+     "tracks_with_conflicts": 54,
+     "median_plausible_after_finish_s": 4.25
+    }
+   },
+   "f10_near_attempts_until_plausible": {
+    "n": 72,
+    "median": 18,
+    "p90": 47
+   }
+  }
+ }
+}

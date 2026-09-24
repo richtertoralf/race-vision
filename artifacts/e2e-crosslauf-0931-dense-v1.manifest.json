@@ -1,0 +1,37 @@
+{
+  "archive_name": "e2e-crosslauf-0931-dense-v1.tar.zst",
+  "archive_sha256": "a1809c1abc486eecdfcb5447dfaa5fe361692acb202377ac45ad1f0a18b3ac37",
+  "archive_size_bytes": 717570,
+  "uncompressed_size_bytes": 20104978,
+  "num_files": 5,
+  "created_at": "2026-09-24T15:53:11+02:00",
+  "description": "Dense near-range docTR attempts for the crosslauf run (docs/DENSE_QUERIES_V1.md): queries, 9116 attempts, events and track view; raw tracking is in e2e-crosslauf-0931-v1.",
+  "restore": "git lfs pull --include artifacts/e2e-crosslauf-0931-dense-v1.tar.zst && zstd -dc artifacts/e2e-crosslauf-0931-dense-v1.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/e2e_runs/crosslauf_0931_dense/attempts.doctr.jsonl",
+      "size_bytes": 6356227,
+      "sha256": "38412b5a3a5cfdc70c8cbb1cd453ff0d6cea8bfe54ed5235747ba924a69b081d"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_dense/bib_tracks.doctr.json",
+      "size_bytes": 2603923,
+      "sha256": "c401a8aea30bb81d837f9ab3c78fcc230385bf5f234f9f90cac0fb330885653f"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_dense/config.json",
+      "size_bytes": 342,
+      "sha256": "9f063ad7ba89290d469fd99f68a3a8d656b8d57a70aa0a0b31cb856255c1fd21"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_dense/events.doctr.jsonl",
+      "size_bytes": 7918205,
+      "sha256": "83244439d2336773e7c0537cfc16cbcc76b467085792b6ef5d3fbfda3a2f70f7"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_dense/queries.json",
+      "size_bytes": 3226281,
+      "sha256": "25d4602800b0172645a8ed12d0fce4565cd7f642ef557452a9097e3d699c254e"
+    }
+  ]
+}

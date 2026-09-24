@@ -1,0 +1,259 @@
+{
+ "service_s": 1.942,
+ "capacity_per_s": 0.515,
+ "span_s": 3434.0,
+ "strategies": {
+  "B": {
+   "arrival_rate_per_s": 1.371,
+   "load_factor": 2.66,
+   "workers1_D15": {
+    "attempts": 4708,
+    "missed_deadline": 4693,
+    "median_latency_s": 3129.1,
+    "max_latency_s": 5731.3,
+    "peak_waiting": 2951,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 4708,
+    "missed_deadline": 4652,
+    "median_latency_s": 3129.1,
+    "max_latency_s": 5731.3,
+    "peak_waiting": 2951,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 4708,
+    "missed_deadline": 1004,
+    "median_latency_s": 3.4,
+    "max_latency_s": 40.3,
+    "peak_waiting": 82,
+    "recoveries": 177,
+    "max_recovery_s": 382.3
+   },
+   "workers4_D60": {
+    "attempts": 4708,
+    "missed_deadline": 0,
+    "median_latency_s": 3.4,
+    "max_latency_s": 40.3,
+    "peak_waiting": 82,
+    "recoveries": 177,
+    "max_recovery_s": 382.3
+   },
+   "busiest_minute_attempts": 158,
+   "busiest_minute_load_factor_1worker": 5.11
+  },
+  "N": {
+   "arrival_rate_per_s": 1.426,
+   "load_factor": 2.77,
+   "workers1_D15": {
+    "attempts": 4896,
+    "missed_deadline": 4881,
+    "median_latency_s": 3348.5,
+    "max_latency_s": 6096.4,
+    "peak_waiting": 3139,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 4896,
+    "missed_deadline": 4840,
+    "median_latency_s": 3348.5,
+    "max_latency_s": 6096.4,
+    "peak_waiting": 3139,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 4896,
+    "missed_deadline": 1609,
+    "median_latency_s": 5.2,
+    "max_latency_s": 63.6,
+    "peak_waiting": 130,
+    "recoveries": 158,
+    "max_recovery_s": 432.8
+   },
+   "workers4_D60": {
+    "attempts": 4896,
+    "missed_deadline": 40,
+    "median_latency_s": 5.2,
+    "max_latency_s": 63.6,
+    "peak_waiting": 130,
+    "recoveries": 158,
+    "max_recovery_s": 432.8
+   },
+   "busiest_minute_attempts": 173,
+   "busiest_minute_load_factor_1worker": 5.6
+  },
+  "NR": {
+   "arrival_rate_per_s": 1.7,
+   "load_factor": 3.3,
+   "workers1_D15": {
+    "attempts": 5839,
+    "missed_deadline": 5824,
+    "median_latency_s": 4407.9,
+    "max_latency_s": 7927.6,
+    "peak_waiting": 4082,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 5839,
+    "missed_deadline": 5783,
+    "median_latency_s": 4407.9,
+    "max_latency_s": 7927.6,
+    "peak_waiting": 4082,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 5839,
+    "missed_deadline": 4245,
+    "median_latency_s": 66.2,
+    "max_latency_s": 266.5,
+    "peak_waiting": 548,
+    "recoveries": 74,
+    "max_recovery_s": 1698.9
+   },
+   "workers4_D60": {
+    "attempts": 5839,
+    "missed_deadline": 3170,
+    "median_latency_s": 66.2,
+    "max_latency_s": 266.5,
+    "peak_waiting": 548,
+    "recoveries": 74,
+    "max_recovery_s": 1698.9
+   },
+   "busiest_minute_attempts": 237,
+   "busiest_minute_load_factor_1worker": 7.67
+  },
+  "G-S": {
+   "arrival_rate_per_s": 1.669,
+   "load_factor": 3.24,
+   "workers1_D15": {
+    "attempts": 5732,
+    "missed_deadline": 5717,
+    "median_latency_s": 4294.4,
+    "max_latency_s": 7719.8,
+    "peak_waiting": 3975,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 5732,
+    "missed_deadline": 5676,
+    "median_latency_s": 4294.4,
+    "max_latency_s": 7719.8,
+    "peak_waiting": 3975,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 5732,
+    "missed_deadline": 3866,
+    "median_latency_s": 54.8,
+    "max_latency_s": 291.8,
+    "peak_waiting": 600,
+    "recoveries": 91,
+    "max_recovery_s": 1567.8
+   },
+   "workers4_D60": {
+    "attempts": 5732,
+    "missed_deadline": 2735,
+    "median_latency_s": 54.8,
+    "max_latency_s": 291.8,
+    "peak_waiting": 600,
+    "recoveries": 91,
+    "max_recovery_s": 1567.8
+   },
+   "busiest_minute_attempts": 341,
+   "busiest_minute_load_factor_1worker": 11.04
+  },
+  "F5-S": {
+   "arrival_rate_per_s": 1.692,
+   "load_factor": 3.28,
+   "workers1_D15": {
+    "attempts": 5809,
+    "missed_deadline": 5794,
+    "median_latency_s": 4366.0,
+    "max_latency_s": 7869.3,
+    "peak_waiting": 4052,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 5809,
+    "missed_deadline": 5753,
+    "median_latency_s": 4366.0,
+    "max_latency_s": 7869.3,
+    "peak_waiting": 4052,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 5809,
+    "missed_deadline": 3986,
+    "median_latency_s": 52.3,
+    "max_latency_s": 249.5,
+    "peak_waiting": 513,
+    "recoveries": 81,
+    "max_recovery_s": 1532.1
+   },
+   "workers4_D60": {
+    "attempts": 5809,
+    "missed_deadline": 2754,
+    "median_latency_s": 52.3,
+    "max_latency_s": 249.5,
+    "peak_waiting": 513,
+    "recoveries": 81,
+    "max_recovery_s": 1532.1
+   },
+   "busiest_minute_attempts": 297,
+   "busiest_minute_load_factor_1worker": 9.61
+  },
+  "F10-S": {
+   "arrival_rate_per_s": 2.247,
+   "load_factor": 4.36,
+   "workers1_D15": {
+    "attempts": 7717,
+    "missed_deadline": 7702,
+    "median_latency_s": 6361.9,
+    "max_latency_s": 11574.5,
+    "peak_waiting": 5960,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers1_D60": {
+    "attempts": 7717,
+    "missed_deadline": 7662,
+    "median_latency_s": 6361.9,
+    "max_latency_s": 11574.5,
+    "peak_waiting": 5960,
+    "recoveries": 0,
+    "max_recovery_s": 0.0
+   },
+   "workers4_D15": {
+    "attempts": 7717,
+    "missed_deadline": 7561,
+    "median_latency_s": 654.9,
+    "max_latency_s": 857.6,
+    "peak_waiting": 1766,
+    "recoveries": 8,
+    "max_recovery_s": 18.6
+   },
+   "workers4_D60": {
+    "attempts": 7717,
+    "missed_deadline": 7413,
+    "median_latency_s": 654.9,
+    "max_latency_s": 857.6,
+    "peak_waiting": 1766,
+    "recoveries": 8,
+    "max_recovery_s": 18.6
+   },
+   "busiest_minute_attempts": 493,
+   "busiest_minute_load_factor_1worker": 15.96
+  }
+ }
+}

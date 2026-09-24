@@ -98,7 +98,34 @@ Athleten. Bewegte Produktionskameras, PTZ und Kamerabewegungskompensation
 sind ein eigenes, späteres Thema (Issue
 [#1](https://github.com/richtertoralf/race-vision/issues/1)).
 
-## Quickstart
+## Race Vision als Dienst betreiben
+
+Normaler Weg auf einem eigenen Race-Vision-Rechner (Ubuntu 24.04; Details,
+Pfade und Konfiguration: [docs/INSTALLATION.md](docs/INSTALLATION.md)):
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/richtertoralf/race-vision.git
+cd race-vision
+sudo ./install.sh
+
+sudo editor /etc/race-vision/race-vision.yml   # Quelle, Monitoring-Ziel eintragen
+sudo race-vision check                         # Konfiguration prüfen (wie nginx -t)
+sudo systemctl enable --now race-vision        # einmal aktivieren: startet ab jetzt auch beim Booten
+systemctl status race-vision
+journalctl -u race-vision -f
+
+curl http://127.0.0.1:8780/api/v1/status
+```
+
+Also: installieren → Konfiguration anpassen → prüfen → Dienst einmal
+aktivieren. Nach jeder späteren Änderung an der Konfiguration:
+`sudo race-vision check`, dann `sudo systemctl restart race-vision`. Race
+Vision liest die Datei nur beim Start; es gibt keine Dateiwache.
+
+## Entwicklung im Checkout (Quickstart)
+
+Die folgenden Wege sind Entwicklungs- und Versuchsbetrieb aus dem Checkout,
+kein Produktionsbetrieb.
 
 Umgebung anlegen (FFmpeg muss installiert sein):
 
@@ -131,9 +158,9 @@ BIB-Kandidaten aus diesem Lauf auswählen und ausschneiden:
   --out debug/m3a-candidates
 ```
 
-Livedienst aus dem Checkout gegen einen RTSP-Stream starten (Konfiguration:
-Kopie von `config/race-vision.yml` anpassen; als Dienst installieren:
-[docs/INSTALLATION.md](docs/INSTALLATION.md)):
+Livedienst zum Entwickeln direkt aus dem Checkout gegen einen RTSP-Stream
+starten (Konfiguration: Kopie von `config/race-vision.yml` anpassen; für den
+Betrieb den Dienst oben verwenden):
 
 ```bash
 .venv/bin/pip install -r requirements-ocr.txt   # Leser (optional)

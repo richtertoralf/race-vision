@@ -31,7 +31,7 @@ Zielsystem ausgeführt (siehe [Geprüft](#geprüft)).
 | `/etc/race-vision/race-vision.yml` | Betreiberkonfiguration | `root:racevision`, Verzeichnis 0750, Datei 0640 | **nie verändert** | bleibt; `--purge` entfernt |
 | `/etc/race-vision/.managed-by-race-vision` | Marker: das Verzeichnis gehört Race Vision | `root:racevision`, 0640 | bleibt | wie oben |
 | `/var/lib/race-vision` | `runs/<run_id>/` (Laufdaten), `cache/huggingface`, `cache/doctr` (Modelle) | `racevision:racevision`, 0750 | bleibt | bleibt; `--purge` entfernt |
-| `/etc/systemd/system/race-vision.service` | Dienst, läuft als `racevision`, `WorkingDirectory=/opt/race-vision`, `HF_HOME`/`DOCTR_CACHE_DIR` auf `/var/lib/race-vision/cache`, `Restart=on-failure` | `root:root`, 0644 | ersetzt | entfernt |
+| `/etc/systemd/system/race-vision.service` | Dienst, läuft als `racevision`, `WorkingDirectory=/opt/race-vision`, `HF_HOME`/`DOCTR_CACHE_DIR` auf `/var/lib/race-vision/cache`, `Restart=on-failure`, aber nicht bei Exit-Code 2 (ungültige Konfiguration) | `root:root`, 0644 | ersetzt | entfernt |
 | `/usr/local/bin/race-vision` | symbolischer Verweis auf `/opt/race-vision/race-vision` | – | bleibt | entfernt |
 | Dienstkonto `racevision` | Systemkonto ohne Anmeldung, Heimat `/var/lib/race-vision` | – | bleibt | bleibt; `--purge` entfernt |
 | Logs | Journal: `journalctl -u race-vision` (alle 30 s eine Telemetrie-Kurzzeile) | – | – | – |
@@ -39,17 +39,41 @@ Zielsystem ausgeführt (siehe [Geprüft](#geprüft)).
 Weil `/etc/race-vision` nur für `root` und `racevision` lesbar ist, braucht
 `race-vision check` mit der installierten Konfiguration `sudo`.
 
-## Installieren
+## Installieren und in Betrieb nehmen
+
+Der normale Weg auf einem eigenen Race-Vision-Rechner:
 
 ```bash
-git clone https://github.com/richtertoralf/race-vision.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/richtertoralf/race-vision.git
 cd race-vision
 sudo ./install.sh
-sudo nano /etc/race-vision/race-vision.yml     # Quelle, Monitoring-Ziel
-sudo race-vision check
-sudo systemctl enable --now race-vision
-curl -s http://127.0.0.1:8780/api/v1/status
+
+sudo editor /etc/race-vision/race-vision.yml   # 1. Quelle, Monitoring-Ziel eintragen
+sudo race-vision check                         # 2. prüfen (wie nginx -t)
+sudo systemctl enable --now race-vision        # 3. einmal aktivieren und starten
+systemctl status race-vision                   # läuft der Dienst?
+journalctl -u race-vision -f                   # Protokoll mitlesen
+
+curl http://127.0.0.1:8780/api/v1/status       # antwortet die API?
 ```
+
+Installieren → Konfiguration anpassen → prüfen → Dienst **einmal**
+aktivieren. `enable --now` startet ihn sofort und von da an bei jedem
+Systemstart. Nach jeder späteren Änderung an `race-vision.yml`:
+
+```bash
+sudo race-vision check && sudo systemctl restart race-vision
+```
+
+Race Vision liest die Datei nur beim Start; eine Dateiwache oder einen
+automatischen Neustart beim Speichern gibt es bewusst nicht.
+`GIT_LFS_SKIP_SMUDGE=1` spart rund 3,6 GB Versuchsdaten aus Git LFS, die der
+Dienst nicht braucht. Das Repository ist privat: `git clone` braucht
+GitHub-Zugangsdaten.
+
+Der Weg über die Entwicklungsumgebung (`.venv`, `./race-vision run --config …`
+im Checkout) ist Entwicklungs- und Versuchsbetrieb, siehe
+[DEVELOPMENT.md](DEVELOPMENT.md) und [LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 
 `install.sh` bricht ab, wenn schon eine Installation da ist („Ziel existiert
 bereits“) – dafür gibt es das Upgrade. Eine vorhandene
@@ -104,13 +128,104 @@ MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
 |---|---|
 | `race-vision --version` | installierte Version und Herkunft, z. B. `race-vision 0.1.0 (commit 3273425, branch main, install.sh 2026-…)`; im Checkout `(checkout, commit …)` |
 | `race-vision --upgrade [--source PFAD]` | Upgrade wie oben |
-| `race-vision check [--config PFAD]` | Konfiguration, ffmpeg/ffprobe, Quelle (ffprobe, 10 s), MediaMTX-Version, Monitoring-Ziel (TCP-Verbindung), Leser importierbar, Szene und Nahzone, Laufdatenverzeichnis schreibbar, läuft der Dienst schon (Abfrage der eigenen API an der gebundenen Adresse); Rückgabe 1 nur bei `FAIL` |
-| `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf) |
+| `race-vision check [--config PFAD] [--config-only]` | Konfigurationstest, siehe [unten](#konfiguration-prüfen) |
+| `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf); ungültige Konfiguration → Exit-Code 2 |
 
-`check` meldet `WARN`, nicht `FAIL`, wenn die Quelle gerade nicht sendet –
-vor einer Veranstaltung ist das normal; der Dienst wartet und verbindet sich
-selbst. `FAIL` entsteht bei fehlendem ffmpeg, zu alter MediaMTX-Version,
-fehlendem Leser (`bib.extractor: doctr` ohne docTR) und falscher Szene.
+## Konfiguration prüfen
+
+`sudo race-vision check` ist der Konfigurationstest für Betreiber, ähnlich
+`nginx -t`. Er zeigt die **effektive Konfiguration** (Datei plus
+Standardwerte, Passwörter in URLs als `***`) und prüft sie. Er ändert,
+startet oder stoppt den Dienst nie.
+
+```text
+Race Vision configuration check
+
+Configuration:
+  /etc/race-vision/race-vision.yml
+
+Effective configuration (defaults applied, secrets masked):
+
+  source:
+    id: finish01
+    url: rtsp://10.77.0.20:8554/finish-live
+    rtsp_transport: tcp
+    mediamtx_api: http://10.77.0.20:9997
+  analysis:
+    device: cpu
+    threads: 0
+    max_rate_hz: 10
+  …
+
+Checks:
+  Configuration syntax     OK
+  Configuration schema     OK
+  Model/device             OK    cpu, torch 2.8.0+cpu
+  Extractor                OK    doctr v1.1.0
+  Scene                    OK    none (no line crossings, no near zone)
+  Configuration file       OK    readable by racevision
+  Storage permissions      OK    /var/lib/race-vision writable by racevision
+  ffmpeg                   OK    /usr/bin/ffmpeg
+  RTSP source              OK    rtsp://10.77.0.20:8554/finish-live: 1280x720, 25.00 fps
+  MediaMTX (source)        OK    v1.21.0 via http://10.77.0.20:9997 (minimum 1.21.0)
+  Monitoring target        OK    rtsp://racevision:***@10.77.0.20:8554/racevision-finish01: RTSP server answers (200)
+  MediaMTX (monitoring)    INFO  version not checked: set monitoring.mediamtx_api to check it (minimum 1.21.0)
+  API                      INFO  http://127.0.0.1:8780/api/v1/status: service running
+
+Configuration is valid.
+
+To apply:
+  sudo systemctl restart race-vision
+```
+
+(Adressen im Beispiel sind erfunden.) Bei einem Fehler:
+
+```text
+Configuration check FAILED
+
+ERROR analysis.device:
+  cuda requested, but CUDA is not available: the installed torch 2.8.0+cpu is a CPU build (the installer installs CPU torch). Use analysis.device: cpu.
+
+Service was not changed.
+```
+
+| Prüfung | OK | WARN | FAIL |
+|---|---|---|---|
+| Syntax, Schema | YAML lesbar, alle Schlüssel bekannt und gültig | – | Zeile/Spalte bzw. der Schlüssel (`ERROR analysis.device:` …) |
+| Model/device | `cpu`, oder `cuda` mit nutzbarem CUDA | – | `cuda` ohne CUDA – die Installation ist CPU-only |
+| Extractor | docTR importierbar oder `none` | – | `doctr` ohne docTR |
+| Scene | lesbar, Nahzone vorhanden, für `racevision` lesbar | – | sonst |
+| Configuration file, Storage | für das Dienstkonto `racevision` lesbar bzw. schreibbar (im Checkout ohne Konto: für den Aufrufer) | Laufdatenverzeichnis fehlt | nicht lesbar/schreibbar |
+| ffmpeg | vorhanden | – | fehlt |
+| RTSP source | ffprobe liest den Stream | RTSP-Server antwortet, Stream (noch) nicht da – vor einer Veranstaltung normal | kein RTSP-Server erreichbar |
+| Monitoring target | RTSP-Server antwortet auf `OPTIONS` (auch 401: Zugangsdaten aus der URL gelten beim Publizieren) | – | nicht erreichbar, oder Port offen ohne RTSP-Antwort |
+| MediaMTX | Version ≥ 1.21.0 über `*.mediamtx_api` oder lokales Programm | API nicht erreichbar oder verweigert | Version zu alt |
+| API | – | – | nur Auskunft, ob der Dienst läuft |
+
+Die Ziele werden mit einer RTSP-`OPTIONS`-Anfrage geprüft, nicht nur mit
+einer TCP-Verbindung: Manche Netze nehmen jede TCP-Verbindung an. Es
+werden keine Medien gelesen oder publiziert (die Quelle liest ffprobe kurz an).
+
+`--config-only` prüft nur Datei, Schema, Standardwerte, lokale Dateien und
+Rechte, Gerät, Leser und ffmpeg, **ohne** Netzwerk – etwa wenn der
+MediaMTX-Server vor der Veranstaltung noch nicht läuft.
+
+Rückgabe: 0 = gültig (Warnungen erlaubt), 1 = mindestens ein `FAIL`.
+
+**Dienst und ungültige Konfiguration.** Findet `race-vision run` eine
+ungültige Konfiguration oder ein unbrauchbares `analysis.device`, endet es
+mit Exit-Code 2. Die Unit startet dann **nicht** neu
+(`RestartPreventExitStatus=2`): `systemctl status race-vision` zeigt
+`failed`, das Journal die Meldung. Nach der Korrektur:
+`sudo race-vision check && sudo systemctl restart race-vision`.
+Laufzeitfehler (Modell nicht ladbar, Absturz) enden anders und werden nach
+5 s neu gestartet; eine fehlende Quelle beendet den Dienst gar nicht, er
+verbindet sich selbst neu.
+
+**Nur CPU.** Der Installer installiert torch als CPU-Build; der vorgesehene
+Betrieb ist `analysis.device: cpu`. `cuda` besteht die Prüfung nur, wenn
+tatsächlich ein CUDA-fähiges torch und eine GPU vorhanden sind – das richtet
+der Installer nicht ein.
 
 ## Verhalten der Skripte und was davon geprüft ist
 
@@ -120,7 +235,7 @@ fehlendem Leser (`bib.extractor: doctr` ohne docTR) und falscher Szene.
 | `race-vision --version` | Version aus `VERSION`, Herkunft aus `BUILD` (installiert) bzw. Git (Checkout); braucht keine venv | real (Checkout), Staging (installiert) |
 | `sudo race-vision --upgrade [--source PFAD]` | siehe [Upgrade](#upgrade) | Staging: Upgrade, gleiche Version, Fehler nach Austausch mit Rollback, unlesbare Konfiguration |
 | `sudo /opt/race-vision/uninstall.sh [--purge]` | Dienst stoppen und deaktivieren, Unit, Kommando, `/opt/race-vision` entfernen; mit `--purge` auch Konfiguration (nur mit Marker), Laufdaten, Konto | Staging |
-| `race-vision check` | siehe oben | real gegen MediaMTX 1.21.0 |
+| `race-vision check` | siehe [Konfiguration prüfen](#konfiguration-prüfen) | real gegen MediaMTX 1.21.0 (OK, fehlender Stream, nicht-RTSP-Port, geschlossener Port, Netz, das jede TCP-Verbindung annimmt), Fehlerfälle als Tests |
 | `race-vision run` | Dienst im Vordergrund; Beenden mit SIGTERM/SIGINT | real (Livetests) |
 
 Nicht geprüft: die Teile, die root oder systemd brauchen – apt,
@@ -235,7 +350,11 @@ Aufnahme.
   `source.mediamtx_api` bzw. `monitoring.mediamtx_api` (`/v3/info`) – das
   funktioniert auch für entfernte Instanzen –, sonst bei einer lokalen Quelle
   das Programm `/usr/local/bin/mediamtx`. Bei einer entfernten Quelle ohne
-  API-Angabe bleibt die Version ungeprüft (Meldung `INFO`).
+  API-Angabe bleibt die Version ungeprüft (Meldung `INFO`). Erlaubt die
+  MediaMTX-Instanz ihre API nur lokalen Clients (`authInternalUsers`, Aktion
+  `api` nur für `127.0.0.1`), meldet `check` für einen entfernten
+  Race-Vision-Rechner `WARN … refused` – kein Fehler, nur keine
+  Versionsprüfung.
 - **Kein Schreiben in die `mediamtx.yml`.** LPE fügt eigene Pfade über einen
   markierten, verwalteten Block ein, weil es Hooks (`runOnAvailable`)
   braucht. Race Vision braucht keine: Der Monitoring-Stream wird auf einen

@@ -51,13 +51,16 @@ Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
 .venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 \
   racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context \
   racevision.test_bib_evidence racevision.test_bib_track racevision.test_scene \
-  racevision.test_moments racevision.test_live racevision.test_install
+  racevision.test_moments racevision.test_live racevision.test_live_check racevision.test_install
 ```
 
 `test_live` prüft Konfiguration, Ereignis-Cursor, Zustand, Late Binding,
 `BibFlow`, Bildübergabe, Monitoring, API und einen ganzen Lauf des
 Livedienstes mit Attrappen für Quelle, Detektor und Leser (ohne ffmpeg und
-Modelle). `test_install` führt `install.sh`, `upgrade.sh` und
+Modelle). `test_live_check` prüft `race-vision check` (effektive
+Konfiguration, maskierte Passwörter, Fehlermeldungen je Schlüssel), den
+RTSP-`OPTIONS`-Test gegen lokale Attrappen, die CUDA-Sperre, die Exit-Codes
+beim Start und die feste Detektor-Revision. `test_install` führt `install.sh`, `upgrade.sh` und
 `uninstall.sh` in einem Staging-Präfix aus (ohne root, systemd und pip).
 Den realen Livebetrieb gegen MediaMTX beschreibt
 [LIVE_TEST_V1.md](LIVE_TEST_V1.md).

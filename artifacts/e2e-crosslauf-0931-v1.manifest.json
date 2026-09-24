@@ -1,0 +1,67 @@
+{
+  "archive_name": "e2e-crosslauf-0931-v1.tar.zst",
+  "archive_sha256": "ed8a7e0f1299e3a9c862bb744c86a1493847047471d93cc3f1cbae8a0440c931",
+  "archive_size_bytes": 2169843,
+  "uncompressed_size_bytes": 58780442,
+  "num_files": 11,
+  "created_at": "2026-09-24T08:30:18+02:00",
+  "description": "End-to-end BIB run over crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4 (docs/E2E_CROSSLAUF_V1.md): tracking output, queries, docTR attempts, events and track views (v1 and v2 rules).",
+  "restore": "git lfs pull --include artifacts/e2e-crosslauf-0931-v1.tar.zst && zstd -dc artifacts/e2e-crosslauf-0931-v1.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/attempts.doctr.jsonl",
+      "size_bytes": 2994465,
+      "sha256": "24de2b61075cf0fa6f393660b8e4c6fd26d5ab9e6b453323b1e497eac160762e"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/bib_tracks.doctr.json",
+      "size_bytes": 811010,
+      "sha256": "0098ae06c068d68fe969df1650c3e3558a92a3e4120b3ac914a009d3114b1710"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/bib_tracks.doctr.v1.json",
+      "size_bytes": 779587,
+      "sha256": "374e43084a56171eafe5fe695f0252a1b564b8f5fb5bfb0d7827f69ffbfd2e69"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/config.json",
+      "size_bytes": 187,
+      "sha256": "7c19edba536262aba15c0f6ca70f56b67cb21afe62e1f25aa4ba6312b0c4aadd"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/events.doctr.jsonl",
+      "size_bytes": 3443505,
+      "sha256": "d890c8c8b94a878bf867582882cf078e9b6e797ef25fdd8117ad99a31d2a3739"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/events.doctr.v1.jsonl",
+      "size_bytes": 3442638,
+      "sha256": "a7bedfbcdab494f4d185abe926373a916b7ec58dfbce774355a5a583998bd8c6"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/queries.json",
+      "size_bytes": 1632654,
+      "sha256": "56d2b7ce10ec2cd03c64c1297968b994f86deffe3a8643edbe5ec0c100416f38"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/raw/observations.jsonl",
+      "size_bytes": 43619707,
+      "sha256": "54bc5ddbdf93583e3aa44ad28bb91004c6d9cac0496095fec89de96d9b96e061"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/raw/tracks.jsonl",
+      "size_bytes": 2026479,
+      "sha256": "b4bbc19513746e7a3454c08a9eb7ce15d9db3ea29469875dace52f78136f90fd"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/report.doctr.json",
+      "size_bytes": 15150,
+      "sha256": "0e38ef55d5df278053ce75f0b70b1532bdef6f49a20e675414699b58405bae92"
+    },
+    {
+      "path": "review/e2e_runs/crosslauf_0931_v1/report.doctr.v1.json",
+      "size_bytes": 15060,
+      "sha256": "e11f946debe121f6ac59162dbd5a1178f105763382465a9ca9e3edad7be5b881"
+    }
+  ]
+}

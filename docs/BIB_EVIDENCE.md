@@ -6,13 +6,15 @@ ihnen fließen, wie Modelle austauschbar bleiben und wie Herkunft, Training und
 Evaluation getrennt werden. Personenerkennung, Tracking, Zeit und Identität
 stehen in [PIPELINE.md](PIPELINE.md).
 
-**Stand (2026-09-23):**
-- **implementiert:** die Datenobjekte der Extraktion (`racevision/bib_evidence.py`),
-  der `feasibility_v1`-Adapter (`racevision/bib_localizer.py`) und ein docTR-Adapter
-  als Experiment (`review/doctr_extractor.py`).
-- **nur beschrieben:** Zuordnung und Track-Evidenz. Sie folgen mit ihrer ersten
-  echten Implementierung.
-- **nicht implementiert:** ein Laufzeit-Aufrufer in der Pipeline.
+**Stand (2026-09-24):**
+- **implementiert:** Datenobjekte der Extraktion (`racevision/bib_evidence.py`),
+  der `feasibility_v1`-Adapter (`racevision/bib_localizer.py`), Zuordnung
+  (`racevision/bib_attribution.py`) und Track-Evidenz mit Time-Machine-Abfrage
+  (`racevision/bib_track.py`); ein docTR-Adapter als Experiment
+  (`review/doctr_extractor.py`). Zuordnung und Track-Evidenz sind aus dem
+  End-to-End-Lauf [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) entstanden.
+- **nicht implementiert:** ein Laufzeit-Aufrufer in der Pipeline; der
+  End-to-End-Lauf ist ein Offline-Aufrufer in `review/`.
 
 ## Fachliches Ziel und Grundsatz
 
@@ -43,8 +45,8 @@ Fünf Fähigkeiten mit je einem stabilen Ausgabevertrag:
 |---|---|---|---|
 | **Abfrageplanung** | Welche Bilder welcher Tracks werden wo angesehen? | `BibQuery` | M3-Auswahl (`racevision/bib.py`), Strategien der temporalen Studie (`spread4`, alle Bilder), Stichproben der Holdout-GT |
 | **Extraktion** | Was steht in diesem Ausschnitt, und wo? | `BibAttempt` mit `BibEvidence` | `feasibility_v1` (nur Regionen), docTR (Region + Text), später Localizer + Leser oder ein Spotter |
-| **Zuordnung** | Zu welcher Person gehört ein Beweisstück – oder zu keiner? | `BibAssignment` *(geplant)* | Torsozone (implizit in Auswertungen), Filter für festen Bildtext (Track-Entscheidung v1) |
-| **Track-Evidenz** | Welche Nummern sprechen über die Zeit für einen Track? | `TrackBibState` *(geplant)* | Zusammenführung der Track-Entscheidung v1 |
+| **Zuordnung** | Zu welcher Person gehört ein Beweisstück – oder zu keiner? | `BibAssignment` | Torsozone (implizit in Auswertungen), Filter für festen Bildtext (Track-Entscheidung v1) |
+| **Track-Evidenz** | Welche Nummern sprechen über die Zeit für einen Track? | `TrackBibState` | Zusammenführung der Track-Entscheidung v1 |
 | **Abgleich** (optional, außerhalb des Kerns) | Welche Kandidaten passen zur Startliste? | Anmerkung an Kandidaten, ändert keine Evidenz | noch keiner |
 
 ### Wo die Grenzen liegen – und wo nicht
@@ -54,7 +56,7 @@ Fünf Fähigkeiten mit je einem stabilen Ausgabevertrag:
   aus Localizer und Leser beides nacheinander. Eine feste Stufe dazwischen
   würde Spotter in künstliche Teile zwingen. Deshalb gibt es **eine**
   Extraktionsstufe mit **einem** Ergebnistyp: Regionen tragen optional
-  Lesungen (`hypotheses`), und `kind` sagt, was das Verfahren behauptet
+  Lesungen (`hypotheses`), und `claim` sagt, was das Verfahren behauptet
   (`bib` = Startnummernfläche, `text` = irgendein Text). Eine Kombination aus
   Localizer und Leser ist ein Extraktor, der intern zwei Modelle nutzt.
 - **Zuordnung ist eine eigene Grenze.** Sie braucht Wissen, das ein Extraktor
@@ -81,8 +83,8 @@ Implementiert in `racevision/bib_evidence.py`:
 | Objekt | Inhalt |
 |---|---|
 | `BibQuery` | `FrameContext` (Quelle, Lauf, Medienzeit, Bild), `track_id` als Vorannahme, Personenbox und Ausschnitt `crop_bbox` in Bildpixeln, Pixel (nicht serialisiert) |
-| `BibAttempt` | Kopf der Anfrage, `Producer`, Liste `BibEvidence` (darf leer sein), `status` `ok`/`error` |
-| `BibEvidence` | `region` im **Gesamtbild** (oder `None`), `region_score` des Verfahrens (oder `None`), `kind` `bib`/`text`, `hypotheses` = Liste `(text, score)` mit Alternativen |
+| `BibAttempt` | Kopf der Anfrage, `Producer`, Liste `BibEvidence` (darf leer sein), `status` `ok`/`error`, `known_at` (Wissenszeit, siehe [Zeitachsen](#zeitachsen)) |
+| `BibEvidence` | `region` im **Gesamtbild** (oder `None`), `region_score` des Verfahrens (oder `None`), `claim` `bib`/`text` (Behauptung des Verfahrens, keine geprüfte Eigenschaft), `hypotheses` = Liste `(text, score)` mit Alternativen |
 | `Producer` | `name`, `version` des Adapters, `model`, `weights_sha256`, `settings` (Schwellen, Eingangsgröße …) |
 | `BibExtractor` | Protokoll: `producer` und `extract(queries) -> list[BibAttempt]` |
 
@@ -90,12 +92,19 @@ Scores bleiben die Scores des jeweiligen Verfahrens, unkalibriert und nicht
 zwischen Verfahren vergleichbar. Deshalb steht bei jedem Ergebnis sein
 `Producer`.
 
-Geplant, mit der ersten echten Implementierung:
+Implementiert in `racevision/bib_attribution.py` und `racevision/bib_track.py`:
 
 | Objekt | Inhalt |
 |---|---|
-| `BibAssignment` | Verweis auf Versuch und Beweisstück, `track_id` oder keiner, Grund (`query_person`, `other_person`, `static_screen_text`, `unassigned`), Score, `Producer` der Zuordnung |
-| `TrackBibState` | je Track und **Wissensstand**: Nummernkandidaten mit Unterstützung (Zahl der Bilder, summierte Scores) und ihrer **Medienzeit-Stütze** (erste/letzte/beste Evidenz), Zahl der Versuche mit und ohne Ergebnis, `known_at` (wann dieser Stand entstand) und der bis dahin verarbeitete Medienzeitpunkt. Anwesenheit (erste/letzte Sichtung, Ende) steht nicht darin, sondern bleibt in Record und Zusammenfassung des Tracks |
+| `BibAssignment` | Verweis auf das Beweisstück (Anfrage-Track, Medienzeit, Index), `track_id` oder keiner, Grund (`query_person`, `other_person`, `static_text`, `no_person`, `ambiguous`), alle Tracks, deren Torso es enthält, `Producer` der Zuordnung |
+| `TorsoAttributor` | Zuordnung v2: Körperbereich (unterhalb des Kopfes bis zur Boxunterkante) gegen **alle** Personen des Bildes, vorderste Person gewinnt, zu dicht beieinander → `ambiguous`; fester Bildtext = gleicher Text an gleicher Stelle bei mehreren anderen Tracks, kausal aus früherer Evidenz |
+| `NumberReading` | eine einem Track zugeordnete Zahlenlesung: Nummer, Score, Medienzeit, `known_at`, Anfrage-Track, Grund, Verfahren, Region |
+| `TrackBibState` | Stand eines Tracks **zu einer Wissenszeit** `as_of`: Versuche mit und ohne Evidenz, Nummernkandidaten mit Stütze (Bilder, Scoresumme, erste/letzte/beste Medienzeit, erste Wissenszeit, Teilnummer-Beziehung), führende Nummer, Status `no_attempt` / `no_reading` / `unresolved` / `plausible` |
+| `Aggregation` | Regel v2, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); Teilnummern stützen eine längere Nummer nur, wenn diese mindestens so oft gelesen wurde; `timeline` liefert jeden Wechsel von Führung oder Status |
+| `Presence`, `lookup` | Anwesenheit eines Tracks (erste/letzte Sichtung, aus dem Tracking) und die Time-Machine-Abfrage „welche Tracks zu Medienzeit *m*, Wissensstand *k*“ |
+
+Anwesenheit steht **nicht** im `TrackBibState`: Sie gehört dem Tracking und
+wird nur bei der Abfrage verbunden.
 
 ## Wissen über einen Track wächst mit der Zeit
 
@@ -144,10 +153,77 @@ Sonderlösung.
 
 Heutiger Stand: Tracking und Anwesenheit sind bereits BIB-unabhängig, und
 `tracking_first_seen`, `first_seen`/`last_seen` und Frame-Kontexte sind
-vorhanden ([PIPELINE.md](PIPELINE.md#zeit-und-identität)). Es fehlen die
-Wissenszeit, fortlaufende Planung und Rolleneinschätzung sowie eine
-Aufbewahrungsgrenze für einen Dauerbetrieb. Ob das Trackende ein Verlassen
+vorhanden ([PIPELINE.md](PIPELINE.md#zeit-und-identität)). Die Wissenszeit
+steht seit dem End-to-End-Lauf an jedem Versuch. Es fehlen fortlaufende
+Planung und Rolleneinschätzung sowie eine Aufbewahrungsgrenze für einen
+Dauerbetrieb. Ob das Trackende ein Verlassen
 des Bildes oder ein Verlust ist, wird noch nicht unterschieden.
+
+## Zeitachsen
+
+- **Medienzeit** (`frame.timestamp`, `media_time`): wann etwas im Video zu
+  sehen ist, in Sekunden der Quelle ([PIPELINE.md](PIPELINE.md#zeit-und-identität)).
+- **Wissenszeit** (`known_at`): die Position der Live-Kante, in Medienzeit
+  derselben Quelle, zu der ein Ergebnis vorlag. Live ist das die Medienzeit
+  des Bildes plus die tatsächliche Verarbeitungsverzögerung. In einer
+  **Offline-Wiedergabe** wird sie modelliert (Medienzeit + angenommene
+  Latenz) und das Modell im Ergebnis genannt; die tatsächliche Rechenzeit
+  offline ist dafür bedeutungslos.
+- Weil beide in Medienzeit derselben Quelle stehen, beantwortet ein
+  verzögerter Consumer seine Frage mit einer Bedingung: Wissen ist nutzbar,
+  wenn `known_at ≤ m + D` (Wiedergabezeit *m*, Verzögerung *D*).
+- **Zeitliche Stütze:** Eine einzelne Lesung stützt nur ihren eigenen
+  Zeitpunkt. Dass eine Nummer für den ganzen Track gilt, ist ein Schluss über
+  die **Track-Identität**, keine Beobachtung. `lookup` kennzeichnet ihn mit
+  `projected`, sobald die abgefragte Medienzeit außerhalb der eigenen
+  Lesungen der Nummer liegt. Ob ein Consumer diesen Schluss zieht, entscheidet
+  er.
+- **Widersprüche** bleiben erhalten: Jede Nummer eines Tracks bleibt Kandidat
+  mit eigener Medienzeit-Stütze; eine spätere Führung überschreibt nichts.
+  Frühere Stände entstehen neu aus den Rohdaten, gefiltert nach `known_at`.
+
+## Wo der Core endet
+
+Race Vision liefert Anwesenheit, Evidenz, Zuordnung mit Grund, Kandidaten
+mit Stütze, eine führende Nummer und einen benannten Plausibilitätsstatus
+samt Regel. **Beim Consumer** liegen: ob eine Nummer für einen Zweck genügt,
+ob sie auf frühere Zeitpunkte übertragen wird, Startlistenabgleich, Deutung
+von Platzierung und Anzeige ([PIPELINE.md](PIPELINE.md#verantwortung-der-ausgabe)).
+Ein Startlisten-Resolver ist ein weiterer Leser derselben Ausgabe; er
+ändert keine Evidenz.
+
+## Ausgabe eines Laufs
+
+Zwei Dateien, erzeugt vom Offline-Aufrufer `review/e2e_bib_run.py`:
+
+- **Ereignisse** (`events.<extractor>.jsonl`): je Versuch eine Zeile mit dem
+  vollständigen `BibAttempt` (einschließlich `known_at`, `Producer` und aller
+  Rohlesungen) und seinen `BibAssignment`s. Nur anhängen, nie ändern. Aus
+  diesen Zeilen lässt sich jeder frühere Wissensstand neu berechnen.
+- **Track-Ansicht** (`bib_tracks.<extractor>.json`, Schema
+  `racevision.bib_tracks/1`): eine abgeleitete Momentaufnahme zum Ende des
+  Laufs. Kopf mit Quelle, Uhren-Definition, allen `Producer`n (Extraktion,
+  Zuordnung, Aggregation) und der Planung; je Track – **auch ohne jede
+  Evidenz** – Anwesenheit (`first_seen`, `last_seen`, `duration`,
+  Lifecycle, Rolle), Versuche (Anzahl, mit Evidenz, erste/letzte
+  Medienzeit, an andere Tracks abgegebene Evidenz), Status, führende Nummer
+  mit Medienzeit-Stütze, erste Lesung und erstes `plausible` (je mit
+  Medienzeit bzw. Wissenszeit), alle Kandidaten, Konflikte und alle
+  zugeordneten Lesungen mit Medien- und Wissenszeit. Dazu der **Verlauf der
+  Versuche** (`attempts.history`: Medienzeit, Wissenszeit, Zahl der
+  Beweisstücke) und die **Zeitleiste** mit einer vollständigen Momentaufnahme
+  (Führung, Status, Kandidaten mit Stütze, Zahl der Lesungen) bei jeder
+  Änderung.
+
+Der Wissensstand eines Tracks zu einer beliebigen Wissenszeit *k* folgt
+damit **aus der Track-Ansicht allein**: letzte Momentaufnahme mit
+`known_at ≤ k`, Versuche mit `known_at ≤ k`. Ein Consumer braucht dafür
+keinen Code von Race Vision. Die Ansicht `/e2e` des Review-Servers liest den
+Zustand genau so ([review/README.md](../review/README.md)); sie hat die
+beiden Lücken aufgedeckt, die damit geschlossen sind.
+
+Das Schema kennt kein bestimmtes Verfahren: Jeder `BibExtractor`, dessen
+Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.
 
 ## Herkunft
 
@@ -165,7 +241,7 @@ Ein Verfahren wird ausgetauscht, indem man einen anderen `BibExtractor`
 übergibt. Nachgelagerte Stufen lesen nur `BibEvidence` und entscheiden
 anhand der Felder, nicht anhand des Verfahrens:
 
-| Verfahren | `kind` | `region` | `hypotheses` |
+| Verfahren | `claim` | `region` | `hypotheses` |
 |---|---|---|---|
 | `feasibility_v1` (`RtDetrBibLocalizer`) | `bib` | ja | leer |
 | docTR (`review/doctr_extractor.py`) | `text` | ja | eine Lesung je Wort |
@@ -240,14 +316,16 @@ verbessern damit gezielt eine Fähigkeit:
 
 ## Bewusst noch nicht umgesetzt
 
-- `BibAssignment` und `TrackBibState` als Code: Ihre Form hängt an der
-  ersten echten Zuordnungs- und Aggregationslogik und entsteht mit ihr.
 - Auswahltabelle für Adapter und Konfigurationsdatei: entsteht mit dem
   ersten Laufzeit-Aufrufer.
 - Laufzeit-Aufrufer in `TrackingPipeline`, Umbau von `BibConfig`,
   Batch-Inferenz im Adapter.
-- Wissenszeit (`known_at`) als Feld: Sie entsteht erst an einer echten
-  Laufzeit- oder Ausgabegrenze; in Offline-Auswertungen hätte sie keine
-  Bedeutung.
+- Verknüpfung von Track-Fragmenten (Re-Identifikation) als eigene
+  Fähigkeit; im End-to-End-Lauf war sie selten nötig (ein Fragment mit
+  derselben Nummer an beiden Stücken).
+- Regionen ohne Lesung (etwa von `feasibility_v1`) gehen in den
+  Track-Zustand nur als „Versuch mit Evidenz“ ein. Ein Signal „BIB sichtbar,
+  aber noch nicht gelesen“ für die Planung ist naheliegend, aber noch nicht
+  gebaut.
 - Ein Leser-Adapter in `racevision/`: Die Wahl des Lesers ist noch offen
   ([OCR_PROBE_V1.md](OCR_PROBE_V1.md)).

@@ -3,8 +3,9 @@
 docs/BIB_EVIDENCE.md is the primary description. In short:
 
 * ``BibQuery`` asks one extractor to look at one image region of one track.
-* ``BibAttempt`` is the answer: which extractor looked (``Producer``) and the
-  ``BibEvidence`` it returned. Geometry is always in pixels of the full frame.
+* ``BibAttempt`` is the answer: which extractor looked (``Producer``), the
+  ``BibEvidence`` it returned and when that answer became known
+  (``known_at``). Geometry is always in pixels of the full frame.
 * An extractor may only find regions (``hypotheses`` empty), only read text,
   or both; the types are the same, so callers need no special cases.
 * An attempt without evidence is a technical outcome of that extractor on
@@ -28,7 +29,7 @@ from .context import FrameContext
 
 Box = tuple[float, float, float, float]  # x1, y1, x2, y2 in pixels of the full frame
 
-EVIDENCE_KINDS = ("bib", "text")
+CLAIMS = ("bib", "text")
 
 
 @dataclass(frozen=True)
@@ -66,19 +67,20 @@ class TextHypothesis:
 class BibEvidence:
     """One region found in a query image, optionally with readings.
 
-    ``kind`` is what the producer claims the region is: ``bib`` (a start
-    number area) or ``text`` (any text, e.g. from a general OCR model).
-    ``region`` is ``None`` when the producer reads without giving geometry.
+    ``claim`` is what the producer asserts the region is -- ``bib`` (a start
+    number area) or ``text`` (any text, e.g. from a general OCR model) -- not
+    a verified property; later stages may overrule it. ``region`` is ``None``
+    when the producer reads without giving geometry.
     """
 
     region: Box | None
     region_score: float | None
-    kind: str = "bib"
+    claim: str = "bib"
     hypotheses: tuple[TextHypothesis, ...] = ()
 
     def __post_init__(self):
-        if self.kind not in EVIDENCE_KINDS:
-            raise ValueError(f"unknown evidence kind: {self.kind}")
+        if self.claim not in CLAIMS:
+            raise ValueError(f"unknown evidence claim: {self.claim}")
         if self.region is not None and (self.region[2] <= self.region[0] or self.region[3] <= self.region[1]):
             raise ValueError("region must have a positive area")
 
@@ -86,7 +88,7 @@ class BibEvidence:
         return {
             "region": None if self.region is None else [round(float(v), 1) for v in self.region],
             "region_score": None if self.region_score is None else round(float(self.region_score), 4),
-            "kind": self.kind,
+            "claim": self.claim,
             "hypotheses": [{"text": h.text, "score": round(float(h.score), 4)} for h in self.hypotheses],
         }
 
@@ -96,7 +98,7 @@ class BibEvidence:
         return cls(
             region=None if region is None else tuple(region),
             region_score=row.get("region_score"),
-            kind=row.get("kind", "bib"),
+            claim=row.get("claim", "bib"),
             hypotheses=tuple(TextHypothesis(**h) for h in row.get("hypotheses", ())),
         )
 
@@ -129,6 +131,13 @@ class BibAttempt:
 
     ``status`` is ``ok`` or ``error``; with ``ok`` and no evidence the
     extractor simply returned nothing for this region (see module docstring).
+
+    ``known_at`` is the knowledge time: the position of the live edge, in
+    media seconds of the same source/run, at which this result was
+    available. Live, that is the frame's media time plus the real processing
+    delay; in an offline replay it is modelled (see docs/BIB_EVIDENCE.md).
+    ``None`` means not recorded. The media time of what was seen is
+    ``frame.timestamp``.
     """
 
     frame: FrameContext | None
@@ -138,6 +147,7 @@ class BibAttempt:
     producer: Producer
     evidence: tuple[BibEvidence, ...] = ()
     status: str = "ok"
+    known_at: float | None = None
 
     def __post_init__(self):
         if self.status not in ("ok", "error"):
@@ -152,6 +162,7 @@ class BibAttempt:
             "producer": self.producer.to_dict(),
             "evidence": [e.to_dict() for e in self.evidence],
             "status": self.status,
+            "known_at": None if self.known_at is None else round(float(self.known_at), 3),
         }
 
     @classmethod
@@ -164,6 +175,7 @@ class BibAttempt:
             producer=Producer.from_dict(row["producer"]),
             evidence=tuple(BibEvidence.from_dict(e) for e in row.get("evidence", ())),
             status=row.get("status", "ok"),
+            known_at=row.get("known_at"),
         )
 
 

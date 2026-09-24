@@ -1,0 +1,7 @@
+{
+  "video": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+  "start": 0.0,
+  "duration": 3450.0,
+  "command": "python -m racevision (defaults)",
+  "tracking_seconds": 20817.1
+}

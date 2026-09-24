@@ -2,7 +2,7 @@
 
 Needs an environment with python-doctr (docs/OCR_PROBE_V1.md); docTR is not a
 Race-Vision dependency. Returns every word docTR reads in the query region as
-``BibEvidence`` of kind ``text`` with one hypothesis: docTR claims text, not a
+``BibEvidence`` claiming ``text`` with one hypothesis: docTR claims text, not a
 start number. Filtering and attribution are later stages.
 """
 
@@ -42,7 +42,7 @@ class DoctrSpotter:
                         if box[2] <= box[0] or box[3] <= box[1]:
                             continue
                         evidence.append(BibEvidence(
-                            region=crop_to_frame(box, query.crop_bbox), region_score=None, kind="text",
+                            region=crop_to_frame(box, query.crop_bbox), region_score=None, claim="text",
                             hypotheses=(TextHypothesis(word.value, float(word.confidence)),)))
             attempts.append(BibAttempt(query.frame, query.track_id, query.person_bbox, query.crop_bbox,
                                        self.producer, tuple(evidence)))

@@ -1,0 +1,10 @@
+{
+  "name": "crosslauf-finish-live",
+  "description": "Bräunsdorf, Kamera am Ende des Zielkanals, Blick gegen die Laufrichtung. Bildkoordinaten 1280x720. Zielkanal: Bahn zwischen linkem Bordstein und rechter Absperrung, ab kurz vor dem Zielbogen bis zur Kamera. Ziellinie: auf Höhe der Mastfüße des Zielbogens bzw. der Querlatte. Abgelesen am Bild bei 1500 s, nicht vermessen.",
+  "zones": [
+    {"name": "zielkanal", "polygon": [[565, 295], [665, 295], [1100, 720], [370, 720]]}
+  ],
+  "lines": [
+    {"name": "ziellinie", "a": [518, 405], "b": [770, 405]}
+  ]
+}

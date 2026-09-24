@@ -73,10 +73,12 @@ class E2ERun:
         self._load()
         rows = []
         for t in self.tracks.values():
+            crossings = [e for e in t.get("scene_events", []) if e["kind"] == "cross" and e["direction"] == 1]
             rows.append({"track_id": t["track_id"], "first_seen": t["presence"]["first_seen"],
                          "last_seen": t["presence"]["last_seen"], "duration": t["presence"]["duration"],
                          "status": t["status"], "leader": t["leader"], "attempts": t["attempts"]["count"],
-                         "first_reading": t["first_reading"], "first_plausible": t["first_plausible"]})
+                         "first_reading": t["first_reading"], "first_plausible": t["first_plausible"],
+                         "crossed": min((e["media_time"] for e in crossings), default=None)})
         rows.sort(key=lambda r: r["first_seen"])
         return {"name": self.name, "extractor": self.extractor, "header": self.header, "tracks": rows}
 

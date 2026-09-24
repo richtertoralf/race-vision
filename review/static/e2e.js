@@ -181,6 +181,26 @@ function draw() {
   ctx.font = `${Math.round(12 * (window.devicePixelRatio || 1))}px sans-serif`;
   ctx.textBaseline = "bottom";
 
+  const scene = view.summary && view.summary.header.scene;
+  if (scene && el("e2e-l-scene").checked) {
+    ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1);
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = "rgba(255,255,255,0.55)";
+    for (const zone of scene.zones || []) {
+      ctx.beginPath();
+      zone.polygon.forEach(([px, py], i) => (i ? ctx.lineTo(px * s, py * s) : ctx.moveTo(px * s, py * s)));
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3 * (window.devicePixelRatio || 1);
+    for (const line of scene.lines || []) {
+      ctx.beginPath(); ctx.moveTo(line.a[0] * s, line.a[1] * s); ctx.lineTo(line.b[0] * s, line.b[1] * s); ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(line.name, line.b[0] * s + 4, line.b[1] * s);
+    }
+  }
   if (el("e2e-l-persons").checked) {
     for (const p of f.persons) {
       const colour = STATUS_COLOUR[p.status] || "#5b6270";
@@ -236,6 +256,7 @@ function renderTrackList() {
   list.textContent = "";
   const rows = view.summary.tracks.filter((t) => {
     if (filter === "read" && !(t.status === "plausible" || t.status === "unresolved")) return false;
+    if (filter === "crossed" && t.crossed === null) return false;
     if (["plausible", "unresolved", "no_reading"].includes(filter) && t.status !== filter) return false;
     if (query && !(String(t.track_id) === query || (t.leader || "").includes(query))) return false;
     return true;
@@ -264,6 +285,12 @@ async function selectTrack(id, jump) {
   draw();
 }
 
+/* First crossing of any scene line in running direction (scene event direction +1). */
+function crossedAt(track) {
+  const times = (track.scene_events || []).filter((e) => e.kind === "cross" && e.direction === 1).map((e) => e.media_time);
+  return times.length ? Math.min(...times) : null;
+}
+
 function plausibleMediaTime(track) {
   if (!track.first_plausible) return null;
   const r = track.readings.find((x) => x.known_at === track.first_plausible.known_at);
@@ -281,6 +308,7 @@ function renderTrackPanel() {
     `<div>Endstand: <strong>${t.leader ?? "keine Nummer"}</strong> ${STATUS_TEXT[t.status]} · ${t.attempts.count} Versuche, ${t.attempts.with_evidence} mit Evidenz</div>` +
     `<div>erste Lesung: ${t.first_reading ? `${t.first_reading.number} bei Medienzeit ${fmt(t.first_reading.media_time)}, bekannt ${fmt(t.first_reading.known_at)}` : "–"}</div>` +
     `<div>plausibel: ${t.first_plausible ? `${t.first_plausible.leader} ab Wissenszeit ${fmt(t.first_plausible.known_at)}` : "–"}</div>` +
+    `<div>Linie gequert: ${crossedAt(t) === null ? "nein" : fmt(crossedAt(t))}</div>` +
     `<div>Alternativen: ${others.length ? others.join(", ") : "keine"}${t.conflicts.length ? " · Konflikt: " + t.conflicts.join(", ") : ""}</div>` +
     `<div id="e2e-state-at-k"></div>`;
   const changes = el("e2e-changes");
@@ -331,6 +359,7 @@ function renderTimeline() {
   const parts = [`<rect x="${x(p.first_seen)}" y="22" width="${x(p.last_seen) - x(p.first_seen)}" height="12" fill="#2e3542"/>`];
   for (const [m, , n] of t.attempts.history) parts.push(`<line x1="${x(m)}" x2="${x(m)}" y1="18" y2="38" stroke="${n ? "#98a1b0" : "#4a505c"}" stroke-width="1"/>`);
   for (const r of t.readings) parts.push(`<circle cx="${x(r.media_time)}" cy="28" r="3" fill="${r.number === t.leader ? "#3ec98a" : "#d9a441"}"/>`);
+  if (crossedAt(t) !== null) parts.push(`<line x1="${x(crossedAt(t))}" x2="${x(crossedAt(t))}" y1="14" y2="42" stroke="#ffffff" stroke-width="2"/>`);
   if (t.first_plausible) parts.push(`<line x1="${x(t.first_plausible.known_at)}" x2="${x(t.first_plausible.known_at)}" y1="8" y2="48" stroke="#3ec98a" stroke-width="2"/>`);
   const k = effectiveK();
   if (k >= t0 && k <= t1) parts.push(`<line x1="${x(k)}" x2="${x(k)}" y1="4" y2="60" stroke="#e8d14a" stroke-width="1.5"/>`);
@@ -348,7 +377,7 @@ function jump(kind) {
   if (!t) return;
   const target = { first_seen: t.presence.first_seen, last_seen: t.presence.last_seen,
                    first_reading: t.first_reading && t.first_reading.media_time,
-                   first_plausible: plausibleMediaTime(t) }[kind];
+                   first_plausible: plausibleMediaTime(t), crossed: crossedAt(t) }[kind];
   if (target !== null && target !== undefined) seek(target);
 }
 
@@ -387,7 +416,7 @@ el("e2e-k-now").addEventListener("click", () => {
 for (const input of document.querySelectorAll("input[name=e2e-mode]")) input.addEventListener("change", onKnowledgeChange);
 el("e2e-k").addEventListener("change", onKnowledgeChange);
 el("e2e-delay").addEventListener("change", onKnowledgeChange);
-for (const id of ["e2e-l-persons", "e2e-l-state", "e2e-l-own", "e2e-l-raw"]) el(id).addEventListener("change", draw);
+for (const id of ["e2e-l-persons", "e2e-l-state", "e2e-l-own", "e2e-l-raw", "e2e-l-scene"]) el(id).addEventListener("change", draw);
 for (const btn of document.querySelectorAll("[data-jump]")) btn.addEventListener("click", () => jump(btn.dataset.jump));
 
 // A focused button would also react to Space; keys belong to the video.

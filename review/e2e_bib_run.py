@@ -38,6 +38,7 @@ from racevision.bib_attribution import PersonBox, TorsoAttributor  # noqa: E402
 from racevision.bib_evidence import BibAttempt, BibQuery  # noqa: E402
 from racevision.bib_track import Aggregation, NumberReading, Presence, number_of  # noqa: E402
 from racevision.context import FrameContext  # noqa: E402
+from racevision.scene import Scene, zone_events  # noqa: E402
 
 RUNS = HERE / "e2e_runs"
 SCHEMA = "racevision.bib_tracks/1"
@@ -192,6 +193,10 @@ def step_attribute(args) -> int:
     for row in read_jsonl(out / "raw" / "observations.jsonl"):
         persons[round(row["frame_context"]["timestamp"], 4)].append(PersonBox(row["track_id"], tuple(row["bbox"])))
     summaries = {row["track_id"]: row for row in read_jsonl(out / "raw" / "tracks.jsonl")}
+    scene = Scene.load(REPO_ROOT / config["scene"]) if config.get("scene") else None
+    paths: dict[int, list] = defaultdict(list)
+    for row in read_jsonl(out / "raw" / "observations.jsonl"):
+        paths[row["track_id"]].append((row["frame_context"]["timestamp"], row["bbox"]))
 
     attributor, aggregation = TorsoAttributor(), Aggregation()
     readings: dict[int, list[NumberReading]] = defaultdict(list)
@@ -249,6 +254,10 @@ def step_attribute(args) -> int:
             "first_plausible": plausible,
             "candidates": [c.to_dict() for c in state.candidates],
             "conflicts": [c.number for c in state.candidates if c.number != state.leader and not c.partial_of],
+            # Scene events (zones entered/left, lines crossed) from the person track; known when
+            # tracking saw the frame, so known_at equals media_time.
+            "scene_events": [] if scene is None else [{**e, "known_at": e["media_time"]}
+                                                      for e in zone_events(scene, paths[track_id])],
             "timeline": timeline,
             "readings": [r.to_dict() for r in sorted(readings[track_id], key=lambda r: r.media_time)],
         })
@@ -264,6 +273,7 @@ def step_attribute(args) -> int:
                       "aggregation": aggregation.producer.to_dict()},
         "planning": {k: v for k, v in json.loads((out / "queries.json").read_text(encoding="utf-8")).items()
                      if k != "queries"},
+        "scene": None if scene is None else json.loads((REPO_ROOT / config["scene"]).read_text(encoding="utf-8")),
         "as_of": round(end_of_run, 3),
         "numeric_evidence_by_reason": dict(sorted(reasons.items())),
         "tracks": tracks,

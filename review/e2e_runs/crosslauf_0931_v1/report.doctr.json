@@ -15,13 +15,13 @@
   "status": {
    "no_reading": 389,
    "no_attempt": 463,
-   "unresolved": 27,
-   "plausible": 68
+   "unresolved": 26,
+   "plausible": 69
   },
   "with_attempts": 484,
   "with_evidence": 154,
   "with_number_reading": 95,
-  "ever_plausible": 68,
+  "ever_plausible": 70,
   "first_seen_to_first_reading_s": {
    "n": 95,
    "median": 8.78,
@@ -30,9 +30,9 @@
    "max": 46.35
   },
   "first_seen_to_first_plausible_known_s": {
-   "n": 68,
+   "n": 70,
    "median": 11.46,
-   "p10": 6.26,
+   "p10": 6.38,
    "p90": 18.04,
    "max": 46.58
   },
@@ -57,13 +57,13 @@
   },
   "status": {
    "no_reading": 49,
-   "unresolved": 19,
-   "plausible": 67
+   "unresolved": 18,
+   "plausible": 68
   },
   "with_attempts": 135,
   "with_evidence": 118,
   "with_number_reading": 86,
-  "ever_plausible": 67,
+  "ever_plausible": 69,
   "first_seen_to_first_reading_s": {
    "n": 86,
    "median": 9.01,
@@ -72,7 +72,7 @@
    "max": 43.98
   },
   "first_seen_to_first_plausible_known_s": {
-   "n": 67,
+   "n": 69,
    "median": 11.53,
    "p10": 6.38,
    "p90": 18.04,
@@ -1028,16 +1028,16 @@
   "plausible": [
    44,
    119,
-   359,
    364,
    383,
    390,
    392,
    464,
    560,
+   565,
    639,
-   772,
-   854,
+   710,
+   814,
    879,
    897,
    908
@@ -1045,14 +1045,14 @@
   "unresolved": [
    22,
    48,
+   135,
    167,
    190,
-   203,
    435,
    562,
-   645,
-   741,
-   988
+   668,
+   988,
+   1229
   ],
   "no_reading": [
    64,
@@ -1064,12 +1064,12 @@
    783,
    796,
    804,
-   811,
    823,
    825,
    946,
    1016,
-   1060
+   1060,
+   1179
   ]
  }
 }

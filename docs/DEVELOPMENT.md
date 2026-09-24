@@ -60,7 +60,7 @@ Livedienstes mit Attrappen für Quelle, Detektor und Leser (ohne ffmpeg und
 Modelle). `test_install` führt `install.sh`, `upgrade.sh` und
 `uninstall.sh` in einem Staging-Präfix aus (ohne root, systemd und pip).
 Den realen Livebetrieb gegen MediaMTX beschreibt
-[LIVE.md](LIVE.md#erster-livebetrieb-2026-09-24).
+[LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 
 Review-Anwendung und Review-Werkzeuge:
 

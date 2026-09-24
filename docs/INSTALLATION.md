@@ -25,14 +25,19 @@ Zielsystem ausgeführt (siehe [Geprüft](#geprüft)).
 
 ## Pfade
 
-| Pfad | Inhalt | beim Upgrade | bei Deinstallation |
-|---|---|---|---|
-| `/opt/race-vision` | Programm, `VERSION`, `BUILD` (Herkunft), `.venv`, Vorlagen | ersetzt (mit Rollback) | entfernt |
-| `/etc/race-vision/race-vision.yml` | Betreiberkonfiguration, Marker `.managed-by-race-vision` | **nie verändert** | bleibt; `--purge` entfernt |
-| `/var/lib/race-vision` | `runs/<run_id>/` (Laufdaten), `cache/` (Modelle) | bleibt | bleibt; `--purge` entfernt |
-| `/etc/systemd/system/race-vision.service` | Dienst (Benutzer `racevision`) | ersetzt | entfernt |
-| `/usr/local/bin/race-vision` | Verweis auf `/opt/race-vision/race-vision` | bleibt | entfernt |
-| Journal | `journalctl -u race-vision` | – | – |
+| Pfad | Inhalt | Eigentümer, Rechte | beim Upgrade | bei Deinstallation |
+|---|---|---|---|---|
+| `/opt/race-vision` | Programm (`racevision/` ohne Tests), `race-vision`, `upgrade.sh`, `uninstall.sh`, `tools/install-lib.sh`, `VERSION`, `BUILD` (Commit, Branch, Quelle, Zeit), `.venv`, Vorlagen `config/`, `systemd/` | `root:root`, 0755 | ersetzt (mit Rollback) | entfernt |
+| `/etc/race-vision/race-vision.yml` | Betreiberkonfiguration | `root:racevision`, Verzeichnis 0750, Datei 0640 | **nie verändert** | bleibt; `--purge` entfernt |
+| `/etc/race-vision/.managed-by-race-vision` | Marker: das Verzeichnis gehört Race Vision | `root:racevision`, 0640 | bleibt | wie oben |
+| `/var/lib/race-vision` | `runs/<run_id>/` (Laufdaten), `cache/huggingface`, `cache/doctr` (Modelle) | `racevision:racevision`, 0750 | bleibt | bleibt; `--purge` entfernt |
+| `/etc/systemd/system/race-vision.service` | Dienst, läuft als `racevision`, `WorkingDirectory=/opt/race-vision`, `HF_HOME`/`DOCTR_CACHE_DIR` auf `/var/lib/race-vision/cache`, `Restart=on-failure` | `root:root`, 0644 | ersetzt | entfernt |
+| `/usr/local/bin/race-vision` | symbolischer Verweis auf `/opt/race-vision/race-vision` | – | bleibt | entfernt |
+| Dienstkonto `racevision` | Systemkonto ohne Anmeldung, Heimat `/var/lib/race-vision` | – | bleibt | bleibt; `--purge` entfernt |
+| Logs | Journal: `journalctl -u race-vision` (alle 30 s eine Telemetrie-Kurzzeile) | – | – | – |
+
+Weil `/etc/race-vision` nur für `root` und `racevision` lesbar ist, braucht
+`race-vision check` mit der installierten Konfiguration `sudo`.
 
 ## Installieren
 
@@ -76,8 +81,9 @@ Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
    still umgeschrieben. Die neue Vorlage liegt zum Vergleich unter
    `/opt/race-vision/config/race-vision.yml`.
 4. Dienstzustand merken, Dienst stoppen, Verzeichnisse tauschen, Unit
-   aktualisieren, Zustand wiederherstellen. Lief der Dienst, muss die API
-   binnen 90 s antworten.
+   aktualisieren, Zustand wiederherstellen. Lief der Dienst, muss seine API
+   binnen 90 s antworten (abgefragt an `api.listen`, bei `0.0.0.0` an
+   `127.0.0.1`; ist die API aus, genügt ein aktiver Dienst).
 5. Scheitert Schritt 4, wird die alte Laufzeit samt Unit zurückgestellt.
 
 Die Upgrade-Logik der **neuen** Version kopiert ihre eigenen Dateien
@@ -98,12 +104,29 @@ MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
 |---|---|
 | `race-vision --version` | installierte Version und Herkunft, z. B. `race-vision 0.1.0 (commit 3273425, branch main, install.sh 2026-…)`; im Checkout `(checkout, commit …)` |
 | `race-vision --upgrade [--source PFAD]` | Upgrade wie oben |
-| `race-vision check [--config PFAD]` | Konfiguration, ffmpeg, Quelle (ffprobe), MediaMTX-Version, Monitoring-Ziel, Leser, Szene, Laufdatenverzeichnis, API-Port; Rückgabe 1 bei `FAIL` |
+| `race-vision check [--config PFAD]` | Konfiguration, ffmpeg/ffprobe, Quelle (ffprobe, 10 s), MediaMTX-Version, Monitoring-Ziel (TCP-Verbindung), Leser importierbar, Szene und Nahzone, Laufdatenverzeichnis schreibbar, läuft der Dienst schon (Abfrage der eigenen API an der gebundenen Adresse); Rückgabe 1 nur bei `FAIL` |
 | `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf) |
 
 `check` meldet `WARN`, nicht `FAIL`, wenn die Quelle gerade nicht sendet –
 vor einer Veranstaltung ist das normal; der Dienst wartet und verbindet sich
-selbst.
+selbst. `FAIL` entsteht bei fehlendem ffmpeg, zu alter MediaMTX-Version,
+fehlendem Leser (`bib.extractor: doctr` ohne docTR) und falscher Szene.
+
+## Verhalten der Skripte und was davon geprüft ist
+
+| Aufruf | Verhalten | Geprüft |
+|---|---|---|
+| `sudo ./install.sh` | nur als root, nur aus einem Git-Checkout (auch Worktree), nur Ubuntu (andere Version: Warnung); bricht ab, wenn `/opt/race-vision`, das Kommando oder die Unit schon existieren oder `/etc/race-vision` ohne Marker existiert; apt-Pakete; Dienstkonto; Konfiguration nur anlegen, wenn sie fehlt; Programm kopieren, venv bauen, Import und Konfiguration prüfen; Modelle vorab laden (Fehler nur Warnung); Kommando und Unit, `daemon-reload`, **kein** Start; bei Abbruch werden die in diesem Lauf angelegten Pfade entfernt | Staging (Test); venv-Bau real ohne root |
+| `race-vision --version` | Version aus `VERSION`, Herkunft aus `BUILD` (installiert) bzw. Git (Checkout); braucht keine venv | real (Checkout), Staging (installiert) |
+| `sudo race-vision --upgrade [--source PFAD]` | siehe [Upgrade](#upgrade) | Staging: Upgrade, gleiche Version, Fehler nach Austausch mit Rollback, unlesbare Konfiguration |
+| `sudo /opt/race-vision/uninstall.sh [--purge]` | Dienst stoppen und deaktivieren, Unit, Kommando, `/opt/race-vision` entfernen; mit `--purge` auch Konfiguration (nur mit Marker), Laufdaten, Konto | Staging |
+| `race-vision check` | siehe oben | real gegen MediaMTX 1.21.0 |
+| `race-vision run` | Dienst im Vordergrund; Beenden mit SIGTERM/SIGINT | real (Livetests) |
+
+Nicht geprüft: die Teile, die root oder systemd brauchen – apt,
+Dienstkonto, `chown`, `daemon-reload`, `systemctl enable/start/stop`,
+Modell-Vorabladen als `racevision`, die API-Prüfung nach einem Upgrade eines
+laufenden Dienstes. Der Staging-Test ersetzt sie durch Protokollzeilen.
 
 ## race-vision.yml
 
@@ -173,6 +196,24 @@ api:
   listen: 0.0.0.0        # LPE holt Daten über http://<race-vision>:8780/api/v1/…
 ```
 
+**C – Monitoring auf einen entfernten MediaMTX** (Quelle lokal, Monitoring
+für die Regie auf dem Cloud-MediaMTX):
+
+```yaml
+source:
+  id: finish01
+  url: rtsp://127.0.0.1:8554/finish-live
+  mediamtx_api: http://127.0.0.1:9997
+monitoring:
+  enabled: true
+  publish_url: rtsp://racevision:GEHEIM@mediamtx.example.org:8554/racevision-finish01
+  mediamtx_api: https://mediamtx.example.org:9997
+```
+
+Benutzer und Passwort für das Publizieren stehen in der URL (MediaMTX
+`authInternalUsers` des Ziels); API und Logs zeigen sie als `***`. RTSPS
+(`rtsps://`) ist erlaubt, aber nicht getestet.
+
 Race Vision liest `finish-live` nur als weiterer Leser; LPE-Hooks und
 -Aufnahme an diesem Pfad bleiben unberührt. Einen Teststream nie auf einen
 Produktionspfad wie `finish-live` publizieren – dort hängen LPE-Hooks und
@@ -183,6 +224,13 @@ Aufnahme.
 - **Nur prüfen, nie verwalten.** MediaMTX und mediamtx-monitor sind
   gemeinsame Infrastruktur (ADR-001 in `richter-production-architecture`).
   Race Vision installiert, aktualisiert, startet und konfiguriert sie nicht.
+- **Warum 1.21.0.** Race Vision selbst nutzt von MediaMTX nur Lesen und
+  Publizieren per RTSP und für die Prüfung `/v3/info`; dafür wäre technisch
+  auch eine ältere Version denkbar – geprüft ist nur 1.21.0. Die Mindestversion
+  ist eine **Verbund-Konvention**: LPE (braucht `runOnAvailable` und
+  `forward`) und mediamtx-monitor verlangen 1.21.0, und Race Vision soll auf
+  derselben Instanz laufen können, ohne eine abweichende Anforderung
+  einzuführen.
 - **Version.** Mindestens 1.21.0. `race-vision check` prüft über
   `source.mediamtx_api` bzw. `monitoring.mediamtx_api` (`/v3/info`) – das
   funktioniert auch für entfernte Instanzen –, sonst bei einer lokalen Quelle

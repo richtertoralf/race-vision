@@ -22,7 +22,8 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | BIB Localization: Smoke-Test, Training und Evaluation von `feasibility_v1`, Stand der Einbindung | [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md) |
 | BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Szenen, gesicherte Momente und Scheduler; Ergebnistypen, Zeitachsen, Ausgänge, Herkunft, austauschbare Adapter, Ausgabe `bib_tracks` | [BIB_EVIDENCE.md](BIB_EVIDENCE.md) |
 | Live Pipeline v1: Livedienst, Threads, Zeitmodell live, Überlast und Wiederanlauf, Telemetrie, Monitoring-Stream, Laufdaten, erster Livebetrieb | [LIVE.md](LIVE.md) |
-| REST-API v1: Endpunkte, Ereignisse, Cursor, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
+| Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
+| REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
 | Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 
 ## Ground Truth, Datensätze und Evaluation

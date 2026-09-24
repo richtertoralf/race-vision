@@ -129,6 +129,49 @@ zuletzt bei 36,9 s gesehen; die Nummer war erst bei 56,4 s plausibel):
  "recorded_at": "2026-09-24T17:45:51.386Z"}
 ```
 
+## Abholen durch einen Consumer (etwa LPE)
+
+Ein Polling-Consumer bekommt jede Änderung genau einmal und in
+Wissensreihenfolge, wenn er so vorgeht:
+
+1. **Einstieg.** `GET /api/v1/status` → Cursor `C = "<events.epoch>:<events.latest_sequence>"`
+   merken, **dann** `GET /api/v1/tracks` (und bei Bedarf `/runs`) als
+   Ausgangszustand laden. Der Zustand kann schon Änderungen nach `C`
+   enthalten; die folgenden Ereignisse werden deshalb idempotent angewendet
+   (Schritt 3).
+2. **Schleife.** `GET /api/v1/events?since=C&limit=1000`, Ereignisse in
+   `sequence`-Reihenfolge verarbeiten, `C = next`. Ist `more` wahr, sofort
+   wieder abfragen, sonst nach dem Poll-Takt (etwa 1–2 s, wie
+   `LPE_POLL_INTERVAL`).
+3. **Idempotent anwenden.** Zustand je `(run_id, track_id)` führen;
+   `bib_candidates_changed`/`bib_plausible` ersetzen den BIB-Stand des Tracks,
+   wenn ihr `known_at` nicht älter ist als der gespeicherte. `bib_reading`
+   kann über `(run_id, track_id, media_time, number, query_track_id)`
+   dedupliziert werden. Innerhalb einer Epoche wiederholt sich keine
+   `sequence`.
+4. **`reset` oder `gap`.** Die Race-Vision-Instanz wurde neu gestartet bzw.
+   Ereignisse sind aus dem Speicher gefallen: abgeleiteten Zustand verwerfen
+   und mit Schritt 1 neu beginnen. Vollständig bleiben die Ereignisse in
+   `runs/<run_id>/events.jsonl` auf dem Race-Vision-Rechner.
+5. **Neuer Lauf.** `run_started` mit neuer `run_id` heißt: neue Zeitachse,
+   Track-IDs beginnen neu. Tracks des alten Laufs bekommen keine weiteren
+   Ereignisse (wartende Arbeit des alten Laufs wird `skipped: run_ended`).
+
+**Late Binding im Consumer.** Ein Track ist von `track_started`
+(`media_time` = erste Beobachtung) bis `track_ended` (`media_time` = letzte
+Beobachtung) anwesend. Eine Nummer gilt für diese ganze Anwesenheit, auch
+wenn sie erst später bekannt wird: `bib_plausible` mit `known_at` nach dem
+`track_ended` ist der Normalfall (im ersten Livetest alle 10 Fälle,
+[LIVE_TEST_V1.md](LIVE_TEST_V1.md)). Ein Consumer mit Verzögerung D zeigt zur
+Medienzeit m, was bis `known_at ≤ m + D` bekannt war – entweder aus den
+gesammelten Ereignissen oder mit `GET /api/v1/lookup?media_time=m&known_at=m+D`
+(nur für den aktuellen und noch gehaltenen Lauf). Die Zuordnung der
+Medienzeit zur Uhr des Consumers ist in v1 nur über den Empfangsanker
+`clock_anchor` der Läufe möglich (enthält Netz- und Dekodierlatenz).
+
+**Menge.** Im ersten Livetest 566 Ereignisse in 523 s (etwa 1,1 je Sekunde)
+bei einem dichten Zieleinlauf-Abschnitt.
+
 ## Aktueller Zustand
 
 `GET /api/v1/tracks/42` (gekürzt):
@@ -155,6 +198,24 @@ zuletzt bei 36,9 s gesehen; die Nummer war erst bei 56,4 s plausibel):
                       "known_at": 34.259}],
   "attempt_history": [[43.221, false], [45.354, false], [50.403, true], [56.439, true], [58.771, true]]
 }
+```
+
+`GET /api/v1/tracks?state=active` liefert je Track dieselben Grundfelder
+(`run_id`, `track_id`, `active`, `first_seen`, `last_seen`,
+`started_known_at`, `ended_known_at`, `lifecycle`, `role`, `bbox`, `bib` mit
+`leader`/`status`/`known_at`/höchstens drei `candidates`, `attempts`,
+`readings`, `line_crossings`), ohne Lesungen und Zeitleiste. Gehalten werden
+aktive Tracks und beendete bis 15 Minuten nach ihrem Ende.
+
+`GET /api/v1/runs` (echtes Beispiel):
+
+```json
+{"current_run": "20260924T194532-5a8ff6",
+ "runs": [{"run_id": "20260924T194532-5a8ff6", "source_id": "finish01",
+           "started_at": "2026-09-24T17:45:32.082Z", "ended_at": null, "end_reason": null,
+           "width": 1280, "height": 720, "source_fps": 30.0, "live_edge": 134.105,
+           "clock_anchor": {"media_time": 1.957, "received_at": "2026-09-24T17:45:34.671Z",
+                            "origin": "receipt"}}]}
 ```
 
 `bib_timeline` enthält jeden Wissensstand: Der Stand zu einem Wissenszeitpunkt
@@ -195,6 +256,24 @@ Leaders liegt – die Nummer gilt dann nur über die Track-Identität.
                          "deadline_margin_s": {"15": -34.5, "60": 10.5},
                          "outcomes": {"no_hit": 37, "executed": 10}, "load": 0.5, "…": "…"}}
 }
+```
+
+`GET /api/v1/telemetry?seconds=1` (echte Zeile aus dem dritten Livelauf;
+`follow_up`-Rückstand 130,9 s: ein Nachfass-Auftrag wartet hinter der Basis):
+
+```json
+{"rows": [{"time": "2026-09-24T17:47:47.134Z", "run_id": "20260924T194532-5a8ff6", "live_edge": 134.405,
+  "source": {"connected": true, "frames_received": 2965, "fps_received": 17.98, "frames_replaced": 2833},
+  "analysis": {"frames": 130, "fps": 1.0, "lag_s": 1.566, "rate_skipped": 0},
+  "tracks": {"active": 0, "confirmed": 0, "plausible": 0, "unresolved": 0, "retained": 61},
+  "moments": {"base": 78, "reserve": 3, "reserve_held": 1, "reserve_taken": 1,
+              "reserve_evicted": 0, "reserve_released": 1},
+  "jobs": {"pending": {"base": 27, "follow_up": 1}, "backlog_s": {"base": 54.311, "follow_up": 130.915},
+           "oldest_pending_s": 130.915, "deadline_margin_s": {"15": -39.311, "60": 5.689, "120": 65.689},
+           "outcomes": {"no_hit": 36, "executed": 14}, "done_per_s": 0.4, "submitted_per_s": 0.1,
+           "service_s": 2.641, "load": 0.264},
+  "monitoring": {"state": "publishing", "offered": 130, "dropped": 0, "rendered": 130,
+                 "written": 1324, "restarts": 0}}]}
 ```
 
 `source.state`: `starting`, `connected`, `disconnected` (Lauf beendet,

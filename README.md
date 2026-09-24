@@ -80,11 +80,13 @@ Felder für Zeit, Quelle und Position stehen in
   MediaMTX, Installation als Dienst (`install.sh`, `race-vision --upgrade`).
   Erster Livebetrieb mit einem eingespielten Crosslauf-Stream: funktioniert
   Ende-zu-Ende, auf der Entwicklungs-CPU aber nur rund 1 analysiertes Bild/s
-  und ein Leserückstand bis 160 s – 8 statt offline 27 Zieleinläufe mit
-  plausibler Nummer im selben Abschnitt ([docs/LIVE.md](docs/LIVE.md#erster-livebetrieb-2026-09-24)).
-- **Nächste Schritte:** Messung auf Zielhardware (GPU), Dauerlauf mit einer
-  echten Kamera, Installation mit `sudo` auf einem Zielsystem, LPE als erster
-  Consumer der API; ein schnellerer oder startnummernspezifischer Leser.
+  (Detektion und docTR teilen sich die Kerne) und ein Leserückstand bis
+  160 s; live 21 statt offline 41 erkannte Zieleinläufe im selben Abschnitt,
+  bei gleichmäßigen 2 Hz wären es 37 ([docs/LIVE_TEST_V1.md](docs/LIVE_TEST_V1.md)).
+- **Nächste Schritte:** Installation mit `sudo` auf einem Zielsystem,
+  Messung auf Zielhardware (gleichmäßig ≥ 2 Hz Analyse neben dem Lesen),
+  Dauerlauf mit einer echten Kamera, LPE als erster Consumer der API; ein
+  schnellerer oder startnummernspezifischer Leser.
 
 Nicht implementiert: mehrere Quellen oder Worker, Push-Transport,
 Startlistenabgleich, Integration in Produktionssysteme.

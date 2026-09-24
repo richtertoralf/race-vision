@@ -67,6 +67,7 @@
           <label><input type="checkbox" id="e2e-l-state" checked> Trackzustand</label>
           <label><input type="checkbox" id="e2e-l-own" checked> zugeordnete Evidenz</label>
           <label><input type="checkbox" id="e2e-l-raw"> verworfene Roh-OCR</label>
+          <label><input type="checkbox" id="e2e-l-scene" checked> Szene (Zonen, Linien)</label>
         </div>
       </div>
 
@@ -77,11 +78,12 @@
           <button class="status" type="button" data-jump="first_seen">Anfang</button>
           <button class="status" type="button" data-jump="first_reading">erste Lesung</button>
           <button class="status" type="button" data-jump="first_plausible">plausibel</button>
+          <button class="status" type="button" data-jump="crossed">Linie</button>
           <button class="status" type="button" data-jump="last_seen">Ende</button>
         </div>
         <svg id="e2e-timeline" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
         <div class="hint">Balken: Sichtbarkeit (Medienzeit) · Striche: Versuche · Punkte: Lesungen ·
-          grüne Linie: plausibel bekannt (Wissenszeit) · blau: jetzt · gelb: k. Klick springt.</div>
+          grüne Linie: plausibel bekannt (Wissenszeit) · weiß: Linie gequert · blau: jetzt · gelb: k. Klick springt.</div>
         <label>Wissensstand-Wechsel <span class="hint">(Klick setzt k)</span></label>
         <ul id="e2e-changes" class="gt-list"></ul>
         <label>Lesungen <span class="hint">(Klick springt zur Medienzeit)</span></label>
@@ -94,6 +96,7 @@
           <input id="e2e-search" type="text" placeholder="Track-ID oder Nummer">
           <select id="e2e-filter">
             <option value="read">mit Nummer (plausibel + ungeklärt)</option>
+            <option value="crossed">Zieleinläufe (Linie in Laufrichtung gequert)</option>
             <option value="plausible">plausibel</option>
             <option value="unresolved">ungeklärt</option>
             <option value="no_reading">ohne Lesung</option>

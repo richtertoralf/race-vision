@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass, field
 from .bib_evidence import Producer
 
 NAME = "track_evidence"
-VERSION = "2"
+VERSION = "3"
 NUMBER = re.compile(r"^\d{1,5}$")
 
 NO_ATTEMPT = "no_attempt"          # nothing was ever asked for this track
@@ -57,7 +57,7 @@ def number_of(text: str) -> str | None:
 @dataclass
 class NumberCandidate:
     number: str
-    frames: int                      # distinct media times with this reading
+    frames: int                      # distinct media times with this reading, or with a partial reading of it
     score_sum: float
     best_score: float
     best_media_time: float
@@ -97,13 +97,15 @@ class TrackBibState:
 
 @dataclass(frozen=True)
 class Aggregation:
-    """Rule v2: readings below ``min_score`` are ignored; scores are summed per
+    """Rule v3: readings below ``min_score`` are ignored; scores are summed per
     number; a shorter number counts as a partial reading of a longer one only
     if the longer one was read in at least as many frames (v1 let a single
     reading with an extra digit swallow a well-supported number); a partial
-    reading of exactly one longer candidate supports it; the leader needs
-    ``min_frames`` distinct frames of its own and ``margin`` times the support
-    of the best competitor."""
+    reading of exactly one longer candidate supports it with its score and --
+    since v3 -- with its frames, because it is another view of the same start
+    number (e.g. 513 read once, '13' once: two frames); the leader needs
+    ``min_frames`` distinct frames and ``margin`` times the support of the
+    best competitor."""
 
     min_score: float = 0.5
     min_frames: int = 2
@@ -134,9 +136,11 @@ class Aggregation:
             candidate.partial_of = sorted(c.number for c in candidates
                                           if len(c.number) > len(candidate.number) and candidate.number in c.number
                                           and c.frames >= candidate.frames)
+        own_times = {number: {r.media_time for r in rows} for number, rows in by_number.items()}
         for candidate in candidates:
-            candidate.support = candidate.score_sum + sum(
-                c.score_sum for c in candidates if c.partial_of == [candidate.number])
+            partials = [c for c in candidates if c.partial_of == [candidate.number]]
+            candidate.support = candidate.score_sum + sum(c.score_sum for c in partials)
+            candidate.frames = len(own_times[candidate.number].union(*(own_times[c.number] for c in partials)))
         candidates.sort(key=lambda c: (-c.support, c.number))
         full = [c for c in candidates if not c.partial_of] or candidates
         leader = full[0] if full else None

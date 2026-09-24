@@ -100,7 +100,8 @@ Implementiert in `racevision/bib_attribution.py` und `racevision/bib_track.py`:
 | `TorsoAttributor` | Zuordnung v2: Körperbereich (unterhalb des Kopfes bis zur Boxunterkante) gegen **alle** Personen des Bildes, vorderste Person gewinnt, zu dicht beieinander → `ambiguous`; fester Bildtext = gleicher Text an gleicher Stelle bei mehreren anderen Tracks, kausal aus früherer Evidenz |
 | `NumberReading` | eine einem Track zugeordnete Zahlenlesung: Nummer, Score, Medienzeit, `known_at`, Anfrage-Track, Grund, Verfahren, Region |
 | `TrackBibState` | Stand eines Tracks **zu einer Wissenszeit** `as_of`: Versuche mit und ohne Evidenz, Nummernkandidaten mit Stütze (Bilder, Scoresumme, erste/letzte/beste Medienzeit, erste Wissenszeit, Teilnummer-Beziehung), führende Nummer, Status `no_attempt` / `no_reading` / `unresolved` / `plausible` |
-| `Aggregation` | Regel v2, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); Teilnummern stützen eine längere Nummer nur, wenn diese mindestens so oft gelesen wurde; `timeline` liefert jeden Wechsel von Führung oder Status |
+| `Aggregation` | Regel v3, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); Teilnummern stützen eine längere Nummer nur, wenn diese mindestens so oft gelesen wurde, und zählen dann als weiteres Bild dieser Nummer; `timeline` liefert jeden Wechsel von Führung oder Status |
+| `Scene`, `zone_events` (`racevision/scene.py`) | Szenenwissen eines Kamerastandorts: Zonen (Polygon) und Linien in Bildkoordinaten; je Track Ereignisse „Zone betreten/verlassen“ und „Linie gequert“ (mit Richtung) aus dem Fußpunkt der Personenbox. Werden wie Evidenz an den Track gehängt; kein Track wird dadurch gefiltert |
 | `Presence`, `lookup` | Anwesenheit eines Tracks (erste/letzte Sichtung, aus dem Tracking) und die Time-Machine-Abfrage „welche Tracks zu Medienzeit *m*, Wissensstand *k*“ |
 
 Anwesenheit steht **nicht** im `TrackBibState`: Sie gehört dem Tracking und
@@ -224,6 +225,20 @@ beiden Lücken aufgedeckt, die damit geschlossen sind.
 
 Das Schema kennt kein bestimmtes Verfahren: Jeder `BibExtractor`, dessen
 Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.
+
+## Teilziffern und Zeichenlage
+
+Eine Startnummer kann über mehrere Bilder nur teilweise sichtbar sein
+(„5??“, „?4?“, „??8“). Der Vertrag trägt das schon heute teilweise: Jede
+Lesung hat ihre Region im Gesamtbild und ihre Alternativen; eine
+zusammenhängende Teillesung („13“ von 513) stützt die vollständige Nummer
+(Aggregation v3). **Nicht** enthalten ist die Lage einzelner Zeichen. Liefert
+ein künftiger Leser sie, gehört sie optional an die Lesung
+(`TextHypothesis` mit Zeichenboxen oder Zeichenposition), und eine andere
+`Aggregation` kann Zeichen über die Zeit ausrichten – eine neue
+Implementierung, keine Architekturänderung. Im Crosslauf-Lauf erklärte dieses
+Muster nur wenige Fehlschläge ([E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md)),
+daher ist es nicht gebaut.
 
 ## Herkunft
 

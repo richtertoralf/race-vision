@@ -1,0 +1,98 @@
+{
+ "description": "Sichtung durch Claude (keine menschliche Wahrheit): alle 47 Tracks, die die Ziellinie in Laufrichtung queren und am Ende keine plausible Nummer haben (Regeln v2). Je Track die letzten 10 angefragten Bilder mit eingezeichneter Evidenz angesehen.",
+ "created_at": "2026-09-24T11:56:09+0200",
+ "classes": {
+  "bib_not_visible": {
+   "note": "keine BIB vorne sichtbar: nicht vorne getragen, von Kleidung/Händen verdeckt, verkehrt herum (899), verdeckt (967)",
+   "tracks": [
+    49,
+    64,
+    174,
+    235,
+    263,
+    279,
+    294,
+    448,
+    562,
+    853,
+    899,
+    967,
+    1100
+   ]
+  },
+  "bib_side_small": {
+   "note": "BIB seitlich/klein/nur kurz sichtbar, in keinem angefragten Bild vollständig lesbar",
+   "tracks": [
+    12,
+    53,
+    152,
+    325,
+    435,
+    522,
+    539,
+    637,
+    811,
+    1102
+   ]
+  },
+  "partial_over_time": {
+   "note": "nur Teilziffern in einzelnen Bildern sichtbar; ob die ganze Nummer zusammensetzbar ist, bleibt unsicher",
+   "tracks": [
+    668,
+    804
+   ]
+  },
+  "single_full_reading": {
+   "note": "BIB lesbar, OCR liefert genau eine vollständige Lesung; Regel verlangt zwei Bilder",
+   "tracks": [
+    48,
+    135,
+    167,
+    190,
+    684,
+    753,
+    828
+   ]
+  },
+  "partial_plus_full": {
+   "note": "eine vollständige Lesung plus eine passende Teillesung (513+'13', 505+'05'; bei 505 zusätzlich Fehllesung 605)",
+   "tracks": [
+    203,
+    645
+   ]
+  },
+  "ocr_misread": {
+   "note": "BIB lesbar, OCR liest falsch oder nichts (219->218/210, 102->'RO2', 104->'1104'); 72, 85, 151 mit geringerer Sicherheit",
+   "tracks": [
+    22,
+    72,
+    77,
+    85,
+    151,
+    890
+   ]
+  },
+  "not_participant": {
+   "note": "Person im Zielkanal ohne Startnummer, vermutlich kein Teilnehmer (Kinder, Begleitung, Helferin)",
+   "tracks": [
+    1016,
+    1023,
+    1075,
+    1179
+   ]
+  },
+  "shirt_print": {
+   "note": "Trikotaufdruck 'NEW YORK 92' gelesen, keine BIB sichtbar",
+   "tracks": [
+    1229
+   ]
+  },
+  "fragment": {
+   "note": "kurzer Track, endet vor der Kamera durch Verdeckung; Fortsetzung in anderem Track",
+   "tracks": [
+    94,
+    241
+   ]
+  }
+ }
+}

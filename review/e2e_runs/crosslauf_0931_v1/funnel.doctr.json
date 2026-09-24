@@ -1,0 +1,76 @@
+{
+ "run": "crosslauf_0931_v1",
+ "extractor": "doctr",
+ "sighting": "Sichtung durch Claude (keine menschliche Wahrheit): alle 47 Tracks, die die Ziellinie in Laufrichtung queren und am Ende keine plausible Nummer haben (Regeln v2). Je Track die letzten 10 angefragten Bilder mit eingezeichneter Evidenz angesehen.",
+ "funnel": [
+  {
+   "stage": "Person-Tracks",
+   "tracks": 947
+  },
+  {
+   "stage": "im Zielkanal (zielkanal)",
+   "tracks": 265
+  },
+  {
+   "stage": "Ziellinie in Laufrichtung gequert (ziellinie)",
+   "tracks": 111
+  },
+  {
+   "stage": "davon Teilnehmer (ohne gesichtete Nicht-Teilnehmer)",
+   "tracks": 107
+  },
+  {
+   "stage": "BIB in mindestens einem Bild vollständig lesbar sichtbar (Sichtung)",
+   "tracks": 79
+  },
+  {
+   "stage": "mit Zahlenlesung",
+   "tracks": 75
+  },
+  {
+   "stage": "richtige vollständige Nummer mindestens einmal gelesen",
+   "tracks": 74
+  },
+  {
+   "stage": "plausible Track-Nummer",
+   "tracks": 65
+  }
+ ],
+ "causes_without_plausible_number": {
+  "bib_side_small": 10,
+  "ocr_misread": 6,
+  "single_full_reading": 7,
+  "bib_not_visible": 13,
+  "fragment": 2,
+  "partial_plus_full": 1,
+  "partial_over_time": 2,
+  "not_participant": 4,
+  "shirt_print": 1
+ },
+ "unsighted_finishers_without_plausible": [],
+ "finish_to_first_reading_known_s": {
+  "n": 65,
+  "median": 3.26,
+  "p10": 2.47,
+  "p90": 4.51,
+  "min": 1.64,
+  "max": 41.32
+ },
+ "finish_to_plausible_known_s": {
+  "n": 65,
+  "median": 4.02,
+  "p10": 3.03,
+  "p90": 6.24,
+  "min": 2.24,
+  "max": 41.92
+ },
+ "plausible_known_within_delay_after_finish": {
+  "0s": 0,
+  "5s": 49,
+  "10s": 63,
+  "20s": 63,
+  "30s": 64,
+  "60s": 65
+ },
+ "plausible_finishers": 65
+}

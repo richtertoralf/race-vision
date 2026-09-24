@@ -370,6 +370,8 @@ die Seite das; die Rohdaten liegen dann im Archiv unter `artifacts/`.
   noch unbekannt war, ist gestrichelt; der Trackzustand wird „so bekannt bei
   *k*“ gezeigt. So erscheint etwa ein Track am Anfang ohne Nummer und mit
   späterem *k* rückwirkend mit seiner Nummer.
+- **Szene** (falls der Lauf eine hat): Zonen und Linien eingezeichnet, etwa
+  Zielkanal und Ziellinie; Filter „Zieleinläufe“ und Sprung zur Linienquerung.
 - **Trackliste** mit Filter (plausibel, ungeklärt, ohne Lesung) und Suche nach
   Track-ID oder Nummer; **Trackdetails** mit Sprüngen zu Anfang, erster
   Lesung, erster plausibler Nummer und Ende, einer Zeitleiste (Sichtbarkeit,

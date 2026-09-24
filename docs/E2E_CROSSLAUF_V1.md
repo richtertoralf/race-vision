@@ -202,6 +202,9 @@ Nach der v1-Auswertung, am selben Lauf entwickelt (kein unabhängiger Test):
 
 Wirkung auf die 135 Läufer-Tracks: `plausible` 60 → 67, `no_reading` 55 → 49,
 `unresolved` 20 → 19; neu sind kurze Hintergrundzahlen als `unresolved`.
+Aggregation v3 (siehe [Zieleinläufe](#zieleinläufe-fachliche-population-und-ursachen-2026-09-24))
+macht einen weiteren Track plausibel (68). Die Tabellen oben zeigen den
+Stand v2.
 
 ### Kontrolle am Video
 
@@ -222,6 +225,80 @@ Zuordnung, Track-Evidenz und Ausgabe laufen unverändert, dasselbe Schema, der
 `Producer` wechselt. Da `feasibility_v1` nur Regionen liefert, erhält kein
 Track eine Nummer – die Stufen verlangen Lesungen, nicht ein bestimmtes
 Verfahren.
+
+## Zieleinläufe: fachliche Population und Ursachen (2026-09-24)
+
+Nach Sichtung im Viewer (`/e2e`) durch den Nutzer: Viele Tracks liegen
+außerhalb des Zielkanals, und bei echten Zieleinläufen scheitert die Nummer
+meist aus nachvollziehbaren Gründen. Beides wurde am vorhandenen Lauf
+geprüft, ohne neue Inferenz.
+
+**Szene statt Filter.** `review/scenes/crosslauf-finish-live.json` beschreibt
+den Kamerastandort: Zone `zielkanal` (Bahn zwischen Bordstein und Absperrung)
+und Linie `ziellinie` (Höhe der Mastfüße des Zielbogens), abgelesen am Bild,
+nicht vermessen. `racevision/scene.py` leitet daraus je Track
+Zonenereignisse ab (Zone betreten/verlassen, Linie gequert mit Richtung,
+Medienzeit interpoliert). Sie werden wie BIB-Evidenz an den Track gehängt
+(`scene_events` in `bib_tracks.json`); kein Track wird verworfen, und er
+behält seine ganze Historie. Die Population eines Consumers ist dann eine
+Abfrage, keine Vorverarbeitung.
+
+**Funnel** (`review/e2e_funnel.py`, `funnel.doctr.json`; Stufe 4 und 5 aus der
+Sichtung aller Zieleinläufe ohne plausible Nummer in
+`sighting_finishers.json`, Sichtung durch Claude):
+
+| Stufe | Tracks |
+|---|---:|
+| Person-Tracks | 947 |
+| im Zielkanal | 265 |
+| **Ziellinie in Laufrichtung gequert** | **111** |
+| davon Teilnehmer | 107 |
+| BIB in mindestens einem Bild vollständig lesbar | 79 |
+| mit Zahlenlesung | 75 |
+| richtige vollständige Nummer mindestens einmal gelesen | 74 (94 % von 79) |
+| plausible Track-Nummer | **65** (82 % von 79, 61 % von 107) |
+
+Die 110 der 111 Querer erfüllen auch die frühere Läufer-Definition; die
+Unterscheidung ändert die Zahlen also weniger als erwartet (58 % statt 50 %
+plausibel), macht aber die Ursachen sichtbar.
+
+**Ursachen bei den 46 Zieleinläufen ohne plausible Nummer** (Sichtung aller,
+Regeln v3):
+
+| Ursache | Tracks |
+|---|---:|
+| keine BIB vorne sichtbar (nicht vorne getragen, verdeckt, verkehrt herum) | 13 |
+| BIB seitlich, klein oder nur kurz sichtbar, nie vollständig lesbar | 10 |
+| lesbar, genau **eine** vollständige Lesung (Regel verlangt zwei Bilder) | 7 |
+| lesbar, OCR liest falsch (219 → 218/210, 102 → „RO2“, 104 → „1104“ …) | 6 |
+| kein Teilnehmer (Kinder, Begleitung, Helferin im Kanal) | 4 |
+| nur Teilziffern in einzelnen Bildern, ganze Nummer unsicher | 2 |
+| Fragment (Track endet vor der Kamera) | 2 |
+| vollständige Lesung plus Teillesung, die auch zu einer Fehllesung passt (505 + „05“, 605) | 1 |
+| Trikotaufdruck („NEW YORK 92“) | 1 |
+
+**Teilziffern über die Zeit** (Beobachtung des Nutzers, geprüft): Das Muster
+existiert, erklärt aber nur **3 bis 5** der 46 Fälle (2 × nur Teilziffern,
+2 × vollständig plus Teil, dazu einzelne unsichere). Die Zeichenlage innerhalb
+der Startnummer liefert docTR nicht; seine Teillesungen sind zusammenhängende
+Teilstücke (513 → „13“, 505 → „05“). Den häufigeren Fall – eine vollständige
+Lesung plus eine passende Teillesung – deckt jetzt **Aggregation v3** ab:
+Eine Teillesung, die zu genau einer vollständigen Nummer passt, zählt als
+weiteres Bild dieser Nummer. Wirkung: Track 645 (513) wird plausibel; Track
+203 bleibt zu Recht ungeklärt, weil „05“ auch zur Fehllesung 605 passt.
+Keine weitere Statusänderung im ganzen Lauf.
+
+**Der größere Hebel ist die Zahl der Beweise.** Bei 7 lesbaren BIBs gab es
+genau eine Lesung, weil die Nummer nur 1–1,5 s groß genug war und die
+Planung höchstens alle 0,5 s fragt. Dichtere Anfragen im Nahbereich des
+Zielkanals würden hier mehr bringen als eine räumliche Zeichen-
+Zusammensetzung (*Hypothese*, braucht neue Inferenz).
+
+**Zeit relativ zur Ziellinie** (65 plausible Zieleinläufe, Wissenszeit mit
+2 s angenommener Latenz): erste Lesung im Median 3,3 s nach der Zielquerung,
+plausible Nummer 4,0 s danach (10–90 %: 3,0–6,2 s). Bekannt innerhalb von
+5 s nach der Zielquerung: 49, von 10 s: 63, von 60 s: alle 65 (ein Läufer
+ging nach dem Ziel 40 s langsam zur Kamera).
 
 ## Deutung
 

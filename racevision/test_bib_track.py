@@ -85,6 +85,13 @@ class TestTrackEvidence(unittest.TestCase):
         self.assertEqual((state.leader, state.status), ("211", PLAUSIBLE))
         self.assertEqual(next(c for c in state.candidates if c.number == "211").partial_of, [])
 
+    def test_a_matching_partial_reading_is_a_second_view(self):
+        state = Aggregation().state(1, [reading("513", 10.0), reading("13", 9.5)], [(12.0, True)], 20.0)
+        self.assertEqual((state.leader, state.status), ("513", PLAUSIBLE))
+        self.assertEqual(next(c for c in state.candidates if c.number == "513").frames, 2)
+        alone = Aggregation().state(1, [reading("513", 10.0)], [(12.0, True)], 20.0)
+        self.assertEqual(alone.status, UNRESOLVED)
+
     def test_conflict_keeps_both_and_blocks_plausibility(self):
         agg = Aggregation()
         readings = [reading("112", 10.0), reading("112", 11.0), reading("113", 40.0), reading("113", 41.0)]

@@ -37,7 +37,7 @@ trap cleanup EXIT
 
 rv_require_root ./install.sh
 [ "$#" -eq 0 ] || rv_fail "install.sh akzeptiert keine Argumente."
-[ -d "$SOURCE_DIR/.git" ] || rv_fail "install.sh muss aus einem Git-Checkout von Race Vision gestartet werden."
+[ -e "$SOURCE_DIR/.git" ] || rv_fail "install.sh muss aus einem Git-Checkout von Race Vision gestartet werden."
 rv_check_source "$SOURCE_DIR"
 
 # --- Zielsystem ------------------------------------------------------------------

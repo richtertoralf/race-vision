@@ -1,0 +1,30 @@
+{
+  "video": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4",
+  "start": 0.0,
+  "duration": 3450.0,
+  "command": "python -m racevision (defaults)",
+  "tracking_seconds": 20817.1,
+  "scene": "review/scenes/crosslauf-finish-live.json",
+  "scheduler": {
+    "service_s": 1.94,
+    "reserve_per_track": 40,
+    "retention_s": 120.0,
+    "max_pending": 2000,
+    "stale_after_s": 300.0,
+    "follow_up_window_s": 1.0,
+    "min_separation_s": 0.0,
+    "cancel_on_plausible": "follow_up",
+    "capture": {
+      "interval": 0.5,
+      "min_height": 90.0,
+      "change": 0.1,
+      "keepalive": 10.0,
+      "near_height": 150.0,
+      "near_zone": "zielkanal"
+    },
+    "replay": "/home/tori/race-vision/review/e2e_runs/crosslauf_0931_dense/attempts.doctr.jsonl"
+  },
+  "aggregation": {
+    "min_separation": 0.0
+  }
+}

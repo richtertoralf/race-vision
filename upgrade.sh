@@ -133,11 +133,11 @@ restore_service_state
 
 # Ein vorher laufender Dienst muss wieder antworten (Modelle laden dauert).
 if [ "$WAS_ACTIVE" = active ]; then
-  port=$(rv_api_port)
+  status_url=$(rv_api_url)
   healthy=false
   for _ in $(seq 1 90); do
-    if [ -n "$port" ]; then
-      curl -fsS "http://127.0.0.1:$port/api/v1/status" >/dev/null 2>&1 && healthy=true && break
+    if [ -n "$status_url" ]; then
+      curl -fsS "$status_url" >/dev/null 2>&1 && healthy=true && break
     else
       systemctl is-active --quiet "$UNIT" && healthy=true && break
     fi

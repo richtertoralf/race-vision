@@ -39,7 +39,7 @@ from urllib.parse import urlsplit
 
 from .bib_flow import BibFlow
 from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
-from .live_config import ConfigError, LiveConfig, load, redact
+from .live_config import ConfigError, LiveConfig, api_status_url, load, redact
 from .live_state import EventLog, LiveState, utc_now
 from .moments import CapturePolicy, MomentStore
 from .scene import Scene
@@ -579,14 +579,16 @@ def check(config: LiveConfig) -> int:
     probe = storage if storage.exists() else storage.parent
     report("OK" if os.access(probe, os.W_OK) else "WARN", "storage",
            f"{storage} {'writable' if os.access(probe, os.W_OK) else 'not writable for this user'}")
-    try:
-        with socket.socket() as sock:
-            sock.settimeout(1)
-            in_use = sock.connect_ex(("127.0.0.1", config.api.port)) == 0
-        report("INFO", "api", f"{config.api.listen}:{config.api.port} "
-                              f"{'in use (service running?)' if in_use else 'free'}")
-    except OSError:
-        pass
+    if config.api.enabled:
+        url = api_status_url(config)
+        try:
+            with urllib.request.urlopen(url, timeout=2) as response:
+                running = json.loads(response.read().decode("utf-8")).get("service") == "race-vision"
+            report("INFO", "api", f"{url}: {'answers (service running)' if running else 'answers, not Race Vision'}")
+        except OSError:
+            report("INFO", "api", f"{url}: no answer (service not running, or port used by something else)")
+    else:
+        report("INFO", "api", "disabled")
     return 1 if any(level == "FAIL" for level, _, _ in results) else 0
 
 

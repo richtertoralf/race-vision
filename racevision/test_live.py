@@ -19,7 +19,7 @@ from .bib_track import Aggregation
 from .context import FrameContext, SourceContext
 from .detection import Detection
 from .live_api import ApiError, LiveApi
-from .live_config import ConfigError, load, parse, redact
+from .live_config import ConfigError, api_status_url, load, parse, redact
 from .live_state import EventLog, LiveState
 from .moments import CapturePolicy, MomentStore
 from .monitor import TrackLabel, label_text, render
@@ -69,6 +69,13 @@ class TestConfig(unittest.TestCase):
                 ({**base, "scene": {"near_zone": "z"}}, "scene.file")):
             with self.subTest(message=message), self.assertRaisesRegex(ConfigError, message):
                 parse(broken)
+
+    def test_local_api_check_uses_the_bound_address(self):
+        base = {"source": {"id": "cam", "url": "rtsp://10.0.0.2:8554/cam"}}
+        self.assertEqual(api_status_url(parse(base)), "http://127.0.0.1:8780/api/v1/status")
+        self.assertEqual(api_status_url(parse({**base, "api": {"listen": "10.77.0.108", "port": 9000}})),
+                         "http://10.77.0.108:9000/api/v1/status")
+        self.assertEqual(api_status_url(parse({**base, "api": {"enabled": False}})), "")
 
     def test_passwords_are_redacted(self):
         self.assertEqual(redact("rtsp://cam:secret@10.0.0.2:8554/x"), "rtsp://cam:***@10.0.0.2:8554/x")

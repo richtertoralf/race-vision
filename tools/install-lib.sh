@@ -184,12 +184,13 @@ PY
   fi
 }
 
-# API-Port aus der Betreiberkonfiguration (für die Prüfung nach dem Start).
-rv_api_port() {
+# Status-URL der API aus der Betreiberkonfiguration (für die Prüfung nach dem
+# Start); leer, wenn die API aus ist. Gebunden an eine bestimmte Adresse, wird
+# genau diese gefragt, sonst die lokale.
+rv_api_url() {
   PYTHONPATH="$INSTALL_DIR" "$INSTALL_DIR/.venv/bin/python" - "$CONFIG_FILE" <<'PY' 2>/dev/null || true
 import sys
-from racevision.live_config import load
-config = load(sys.argv[1])
-print(config.api.port if config.api.enabled else "")
+from racevision.live_config import api_status_url, load
+print(api_status_url(load(sys.argv[1])))
 PY
 }

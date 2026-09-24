@@ -119,6 +119,18 @@ def redact(url: str) -> str:
     return urlunsplit((parts.scheme, f"{parts.username}:***@{host}", parts.path, parts.query, parts.fragment))
 
 
+def api_status_url(config: "LiveConfig") -> str:
+    """Where a local check reaches the API: the bound address, or loopback when bound to all."""
+    if not config.api.enabled:
+        return ""
+    host = config.api.listen
+    if host in ("", "0.0.0.0", "::"):
+        host = "127.0.0.1"
+    if ":" in host:
+        host = f"[{host}]"
+    return f"http://{host}:{config.api.port}/api/v1/status"
+
+
 def _section(name: str, cls, raw) -> object:
     if raw is None:
         raw = {}

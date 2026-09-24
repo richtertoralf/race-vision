@@ -97,10 +97,10 @@ Implementiert in `racevision/bib_attribution.py` und `racevision/bib_track.py`:
 | Objekt | Inhalt |
 |---|---|
 | `BibAssignment` | Verweis auf das Beweisstück (Anfrage-Track, Medienzeit, Index), `track_id` oder keiner, Grund (`query_person`, `other_person`, `static_text`, `no_person`, `ambiguous`), alle Tracks, deren Torso es enthält, `Producer` der Zuordnung |
-| `TorsoAttributor` | erste Zuordnung: Torsobereich gegen **alle** Personen des Bildes, vorderste Person gewinnt, zu dicht beieinander → `ambiguous`; fester Bildtext kausal aus früherer Evidenz |
+| `TorsoAttributor` | Zuordnung v2: Körperbereich (unterhalb des Kopfes bis zur Boxunterkante) gegen **alle** Personen des Bildes, vorderste Person gewinnt, zu dicht beieinander → `ambiguous`; fester Bildtext = gleicher Text an gleicher Stelle bei mehreren anderen Tracks, kausal aus früherer Evidenz |
 | `NumberReading` | eine einem Track zugeordnete Zahlenlesung: Nummer, Score, Medienzeit, `known_at`, Anfrage-Track, Grund, Verfahren, Region |
 | `TrackBibState` | Stand eines Tracks **zu einer Wissenszeit** `as_of`: Versuche mit und ohne Evidenz, Nummernkandidaten mit Stütze (Bilder, Scoresumme, erste/letzte/beste Medienzeit, erste Wissenszeit, Teilnummer-Beziehung), führende Nummer, Status `no_attempt` / `no_reading` / `unresolved` / `plausible` |
-| `Aggregation` | Regel v1, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); `timeline` liefert jeden Wechsel von Führung oder Status |
+| `Aggregation` | Regel v2, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); Teilnummern stützen eine längere Nummer nur, wenn diese mindestens so oft gelesen wurde; `timeline` liefert jeden Wechsel von Führung oder Status |
 | `Presence`, `lookup` | Anwesenheit eines Tracks (erste/letzte Sichtung, aus dem Tracking) und die Time-Machine-Abfrage „welche Tracks zu Medienzeit *m*, Wissensstand *k*“ |
 
 Anwesenheit steht **nicht** im `TrackBibState`: Sie gehört dem Tracking und
@@ -310,6 +310,11 @@ verbessern damit gezielt eine Fähigkeit:
 - Laufzeit-Aufrufer in `TrackingPipeline`, Umbau von `BibConfig`,
   Batch-Inferenz im Adapter.
 - Verknüpfung von Track-Fragmenten (Re-Identifikation) als eigene
-  Fähigkeit; der End-to-End-Lauf misst, wie oft sie nötig wäre.
+  Fähigkeit; im End-to-End-Lauf war sie selten nötig (ein Fragment mit
+  derselben Nummer an beiden Stücken).
+- Regionen ohne Lesung (etwa von `feasibility_v1`) gehen in den
+  Track-Zustand nur als „Versuch mit Evidenz“ ein. Ein Signal „BIB sichtbar,
+  aber noch nicht gelesen“ für die Planung ist naheliegend, aber noch nicht
+  gebaut.
 - Ein Leser-Adapter in `racevision/`: Die Wahl des Lesers ist noch offen
   ([OCR_PROBE_V1.md](OCR_PROBE_V1.md)).

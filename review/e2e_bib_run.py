@@ -196,12 +196,15 @@ def step_attribute(args) -> int:
     attributor, aggregation = TorsoAttributor(), Aggregation()
     readings: dict[int, list[NumberReading]] = defaultdict(list)
     asked: dict[int, list[tuple[float, bool]]] = defaultdict(list)
+    history: dict[int, list[list]] = defaultdict(list)
     given_away: dict[int, int] = defaultdict(int)
     reasons: dict[str, int] = defaultdict(int)
     with (out / f"events.{args.extractor}.jsonl").open("w", encoding="utf-8") as events:
         for attempt in attempts:
             assignments = attributor.assign(attempt, persons.get(round(attempt.frame.timestamp, 4), []))
             asked[attempt.track_id].append((attempt.known_at, bool(attempt.evidence)))
+            history[attempt.track_id].append([round(attempt.frame.timestamp, 3), round(attempt.known_at, 3),
+                                              len(attempt.evidence)])
             for assignment, evidence in zip(assignments, attempt.evidence):
                 numbers = [(number_of(h.text), h.score) for h in evidence.hypotheses]
                 numbers = [(n, s) for n, s in numbers if n is not None]
@@ -235,7 +238,10 @@ def step_attribute(args) -> int:
             "attempts": {"count": state.attempts, "with_evidence": state.attempts_with_evidence,
                          "first_media_time": min((a[0] - LATENCY_MODEL for a in asked[track_id]), default=None),
                          "last_media_time": max((a[0] - LATENCY_MODEL for a in asked[track_id]), default=None),
-                         "evidence_given_to_other_tracks": given_away[track_id]},
+                         "evidence_given_to_other_tracks": given_away[track_id],
+                         # [media_time, known_at, evidence count] of every attempt: enough to rebuild
+                         # the state at any knowledge time from this file alone.
+                         "history": sorted(history[track_id])},
             "status": state.status,
             "leader": state.leader,
             "leader_evidence_span": None if leader is None else [leader.first_media_time, leader.last_media_time],

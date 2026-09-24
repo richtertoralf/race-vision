@@ -101,6 +101,8 @@ class TestTrackEvidence(unittest.TestCase):
         readings = [reading("81", 20.0), reading("81", 21.0)]
         changes = agg.timeline(1, readings, [(22.0, True), (23.0, True)])
         self.assertEqual([(c["known_at"], c["status"]) for c in changes], [(22.0, UNRESOLVED), (23.0, PLAUSIBLE)])
+        self.assertEqual(changes[-1]["candidates"], [["81", 2, 1.8]])
+        self.assertEqual(changes[-1]["readings"], 2)
 
     def test_time_machine_projects_late_knowledge_to_earlier_media_time(self):
         agg = Aggregation()

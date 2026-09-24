@@ -161,13 +161,21 @@ class Aggregation:
 
     def timeline(self, track_id: int, readings: list[NumberReading],
                  attempts: list[tuple[float, bool]]) -> list[dict]:
-        """Every change of leader or status, in knowledge-time order."""
+        """A snapshot at every change of leader, status or candidates, in knowledge-time order.
+
+        The state as known at any time k is the last snapshot with
+        ``known_at <= k`` -- a consumer needs no aggregation code for that.
+        Attempt counts are not repeated here; they follow from the attempt
+        history.
+        """
         changes, previous = [], None
         for moment in sorted({r.known_at for r in readings} | {a[0] for a in attempts}):
             state = self.state(track_id, readings, attempts, moment)
-            key = (state.leader, state.status)
+            candidates = [[c.number, c.frames, round(c.support, 3)] for c in state.candidates]
+            key = (state.leader, state.status, str(candidates))
             if key != previous:
-                changes.append({"known_at": round(moment, 3), "leader": state.leader, "status": state.status})
+                changes.append({"known_at": round(moment, 3), "leader": state.leader, "status": state.status,
+                                "readings": state.readings, "candidates": candidates})
                 previous = key
         return changes
 

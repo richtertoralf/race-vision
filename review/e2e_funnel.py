@@ -62,7 +62,7 @@ def main() -> int:
     # right number is among the candidates
     right_read = [t for t in usable if t["status"] == "plausible"
                   or cause.get(t["track_id"]) in ("single_full_reading", "partial_plus_full")
-                  or (cause.get(t["track_id"]) == "ocr_misread" and t["track_id"] == 22)]
+                  or (cause.get(t["track_id"]) == "ocr_misread" and t["track_id"] == 22)]   # 219 read once among misreads
     funnel = [
         ("Person-Tracks", len(tracks)),
         (f"im Zielkanal ({args.zone})", len(in_zone)),

@@ -226,6 +226,135 @@ beiden Lücken aufgedeckt, die damit geschlossen sind.
 Das Schema kennt kein bestimmtes Verfahren: Jeder `BibExtractor`, dessen
 Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.
 
+## Momente sichern, Inferenz einteilen
+
+**Stand:** Architekturentscheidung und Bestandsaufnahme vom 2026-09-24,
+gestützt auf den Dichte-Versuch ([DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md)).
+**Nicht implementiert.** Kennzeichnung unten: *gemessen* (durch Versuch
+gestützt), *Hypothese*, *Richtung* (spätere Skalierung, bewusst nicht jetzt).
+
+### Grundsatz
+
+Einen aussichtsreichen Moment zu **sichern** ist eine andere Aufgabe als ihn
+mit einem Modell **auszuwerten**:
+
+- Das Sichern läuft in Echtzeit mit dem Tracking, ist billig (ein kleiner
+  Bildausschnitt, keine Inferenz) und wird **nie** von der Geschwindigkeit
+  eines Extraktors blockiert.
+- Das Auswerten läuft so schnell, wie die Hardware es erlaubt, und wählt aus
+  einem **begrenzten Vorrat**.
+
+Die Hardware bestimmt, **wann** ein Moment ausgewertet wird, möglichst nicht,
+**ob** ein kurzer wertvoller Moment überhaupt erhalten bleibt.
+
+```text
+Tracking ─► Momente sichern ─► begrenzter Vorrat ─► Scheduler ─► Extraktor-Worker ─► BibEvidence
+             (Echtzeit)          (je Track)         (Priorität,     (austauschbar)       │
+                                                     Frist, Abbruch)                       ▼
+                                  ◄──────── Track-Zustand (plausibel?) ◄──── Zuordnung, Track-Evidenz
+```
+
+### Bestandsaufnahme (heute)
+
+| Frage | Stand |
+|---|---|
+| Auftragstyp | `BibQuery` hat Bild- und Trackbezug, Personenbox und Ausschnitt, aber die Pixel liegen nur im Speicher. Sie ist ein Auftrag zum **Ausführen**, nicht zum **Aufbewahren**. |
+| Trennung Erzeugung / Ausführung | Nur im Offline-Aufrufer (`review/e2e_bib_run.py`: `plan` → `extract`); `plan` sieht die ganze Beobachtungsdatei, ist also nicht kausal. In der Pipeline gibt es keinen BIB-Aufrufer. |
+| Persistente Aufträge | Offline als Metadaten (`queries.json`); die Pixel holt `extract` durch erneutes Dekodieren der Videodatei. Live wäre das Bild dann weg. |
+| Zeit | Medienzeit und Bildidentität (`FrameContext`), Wissenszeit `known_at` (offline modelliert). **Es fehlt** die Sicherungszeit. |
+| Überlast | Offline dauert es länger; live gibt es keine Grenze, keine Rückmeldung, kein protokolliertes Verwerfen. Versuchsstatus nur `ok` / `error`. |
+| Priorität, Deduplizierung, Abbruch | Verstreut: Planungsregel „nur bei veränderter Ansicht“ (gegen nahezu gleiche Bilder), M3-Qualitätswerte (Größe, Schärfe), Abbruch nach „plausibel“ nur in der Simulation. |
+| Worker-Pool | Von den Verträgen her möglich: `BibExtractor` ist zustandslos, jeder Versuch trägt seinen `Producer`. Die Zuordnung braucht aber die Personenboxen des ganzen Bildes, heute aus dem aufbewahrten Beobachtungsstrom. |
+| Vorhandene Vorläufer | Die visuelle Rollenschätzung sammelt **schon live** je Track begrenzt die besten Ausschnitte (`racevision/visual.py`); M3 wählt je Track nach Qualität und Abstand (`racevision/bib.py`, `bib_pixels.py`). |
+
+### Entscheidung: Der gesicherte Moment ist eine Track-Fähigkeit
+
+Ein gesicherter Moment ist ein Bildausschnitt **eines Tracks** zu einer
+Medienzeit mit Bildkontext – fachlich nicht BIB-spezifisch: Rollenschätzung
+und BIB-Extraktion brauchen dasselbe, und die Rollenschätzung hält einen
+solchen Vorrat bereits. Deshalb:
+
+- **ein** neutraler Datensatz (etwa `TrackMoment`) und **ein** Vorrat je Track
+  in `racevision/`, nicht unter `bib_*`;
+- **kein** allgemeines Framework: Wie wertvoll ein Moment ist und wann er
+  ausgewertet wird, entscheidet der jeweilige Nutzer (für BIBs der
+  BIB-Scheduler). Gebaut wird nur, was die BIB-Kette braucht; die
+  Rollenschätzung wird nicht umgebaut, solange es keinen Anlass gibt.
+
+Inhalt eines gesicherten Moments: Ereignis/Lauf, Quelle/Kamera, Track,
+Medienzeit, **Sicherungszeit**, Bildausschnitt als Datei mit Prüfsumme und
+seine Lage im Bild, Personenbox, **alle Personenboxen des Bildes** (für die
+Zuordnung, ohne den Beobachtungsstrom aufbewahren zu müssen),
+Qualitätswerte (Größe, Schärfe, Ansichtsänderung, Lage in einer Szenenzone)
+und Herkunft der Sicherungsregel. Eine `BibQuery` entsteht daraus erst beim
+Ausführen.
+
+### Vier Zeitpunkte, fünf Ausgänge
+
+| Zeit | Bedeutung |
+|---|---|
+| `media_time` | was im Bild war – die Evidenz gehört immer hierher |
+| `captured_at` | wann der Moment gesichert wurde |
+| `processed_at` | wann der Extraktor fertig war |
+| `known_at` | ab wann das Ergebnis für Consumer nutzbar war (Live-Kante in Medienzeit) |
+
+Ausgänge eines gesicherten Moments, nie miteinander zu verwechseln:
+**ausgeführt mit Evidenz**, **ausgeführt ohne Treffer**, **übersprungen**
+(`skipped`, etwa weil der Track schon plausibel war), **storniert**
+(`cancelled`, wartende Arbeit durch neues Wissen entwertet), **verworfen**
+(`dropped`, bei Überlast verdrängt). Jeder Ausgang trägt einen Grund; kein
+Moment verschwindet still.
+
+### Was der Dichte-Versuch stützt – und was nicht
+
+| Annahme | Befund |
+|---|---|
+| Wertvolle Momente sind kurz und entscheiden über die Nummer | *gemessen:* 7 lesbare BIBs mit nur einer Lesung; lesbar oft nur 1–1,5 s |
+| Wert eines Moments hängt vom Track-Zustand ab | *gemessen:* nach „plausibel“ bringen weitere Versuche nichts; Abbruch spart 26 % |
+| Gesicherte Momente ermöglichen rückwirkendes Nachfassen | *gemessen:* NR löst 7/7 Einzel-Lesungs-Fälle bei 72 / 3 richtig/falsch; live mit 2 s Latenz (N) nur 1/7 |
+| Feste höhere Frequenz ist die falsche Antwort | *gemessen:* 10 Hz kostet das 4,6-Fache im Nahbereich plus Tausende Aufrufe für stehende Personen und liefert mehr falsche Nummern |
+| Priorität statt FIFO schützt die wichtige Arbeit | *simuliert:* mit Priorität verpasst die Basis bei D = 60 s nichts, das Nachfassen füllt Lastpausen |
+| Ein Puffer fängt Spitzen auf | *simuliert, mit Einschränkung:* nur wenn die mittlere Last unter der Kapazität liegt. Auf dieser CPU ist schon die Basis 2,7-fach überlastet – kein Puffer hilft |
+| Rückstand wird bis zum nächsten Pulk abgebaut | *Hypothese:* im Zieleinlauf-Lauf gibt es keinen Pulk-Zyklus; Skilanglauf-Material fehlt |
+| Begrenzter Vorrat je Track reicht | *Hypothese mit Anhalt:* im Median 10 Versuche bis „plausibel“ (90 %: 36) bei 10 Hz – ein Vorrat von einigen Dutzend Momenten je Track im Nahbereich wäre ausreichend |
+| Doppelte Evidenz aus überlappenden Ausschnitten | *gemessen:* dieselbe BIB im selben Bild aus zwei Track-Ausschnitten doppelt gezählt – Sicherung und Deduplizierung gehören **ins Bild**, nicht in den Track-Ausschnitt |
+
+### Telemetrie
+
+Schon bei der nächsten Implementierung, weil sie die Ausgänge oben ohnehin
+zählt: gesicherte Momente je Sekunde, ausgeführte je Sekunde, wartende
+Momente, ältester wartender Moment (in Medienzeit), Rückstand in Sekunden,
+**Fristreserve** (Consumer-Verzögerung minus Rückstand), übersprungen /
+storniert / verworfen mit Grund, Anzahl ungeklärter aktiver Tracks.
+
+Später, aus diesen Größen abgeleitet: Zeit im grünen/gelben/roten Bereich
+nach Fristreserve (nicht nach CPU-Last), größter Rückstand, Erholungszeit
+nach Spitzen, geschätzte Abbauzeit.
+
+### Richtung – bewusst nicht jetzt
+
+- **Ereignisweiter Scheduler über mehrere Kameras** mit gemeinsamem
+  Worker-Pool, weil die Last mit dem Feld von Kamera zu Kamera wandert.
+- **Ressourcenverwaltung über Veranstaltungen.**
+- Trennung **Planer** (was ist wertvoll, ohne Hardware-Wissen) –
+  **Scheduler** (was wird als Nächstes gerechnet) – **Ressourcenverwaltung**
+  (wie viel Rechenleistung steht bereit).
+
+Die Verträge verhindern das nicht: Momente und Versuche tragen Quelle und
+Lauf; Extraktoren sind zustandslos; der Track-Zustand ist eine reine
+Funktion der Evidenz.
+
+### Wo Overengineering droht
+
+- Eine verteilte Queue, ein Message-Broker oder ein Plugin-System, bevor
+  ein einzelner Prozess mit Vorrat und Scheduler gemessen ist.
+- Ein allgemeines Moment-Framework für hypothetische Nutzer; die
+  Rollenschätzung jetzt umzubauen.
+- Vorhersage des nächsten Pulks, bevor Skilanglauf-Material zeigt, dass
+  eine einfache Fristreserve nicht reicht.
+- Feinsteuerung der Priorität, bevor ein zweiter, schnellerer Extraktor
+  oder echte Hardware zeigt, wo die Grenze liegt.
+
 ## Teilziffern und Zeichenlage
 
 Eine Startnummer kann über mehrere Bilder nur teilweise sichtbar sein

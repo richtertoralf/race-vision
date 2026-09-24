@@ -14,7 +14,6 @@
     294,
     448,
     562,
-    853,
     899,
     967,
     1100
@@ -25,7 +24,6 @@
    "tracks": [
     12,
     53,
-    152,
     325,
     435,
     522,
@@ -49,7 +47,6 @@
     135,
     167,
     190,
-    684,
     753,
     828
    ]
@@ -69,6 +66,7 @@
     77,
     85,
     151,
+    684,
     890
    ]
   },
@@ -93,6 +91,24 @@
     94,
     241
    ]
+  },
+  "bib_visible_not_sampled": {
+   "note": "BIB in den dichten Bildern des Nahbereichs lesbar, von der Basisplanung aber nicht getroffen (152: 230, 853: 127)",
+   "tracks": [
+    152,
+    853
+   ]
   }
- }
+ },
+ "corrections": [
+  {
+   "at": "2026-09-24T15:50:32+0200",
+   "source": "Dichte-Versuch (docs/DENSE_QUERIES_V1.md), Bilder geprüft",
+   "changes": [
+    "152: bib_side_small -> bib_visible_not_sampled",
+    "853: bib_not_visible -> bib_visible_not_sampled",
+    "684: single_full_reading -> ocr_misread (einzige Lesung 344, Bilder zeigen 544)"
+   ]
+  }
+ ]
 }

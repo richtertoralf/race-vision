@@ -253,10 +253,17 @@ Sichtung aller Zieleinläufe ohne plausible Nummer in
 | im Zielkanal | 265 |
 | **Ziellinie in Laufrichtung gequert** | **111** |
 | davon Teilnehmer | 107 |
-| BIB in mindestens einem Bild vollständig lesbar | 79 |
+| BIB in mindestens einem Bild vollständig lesbar | 81 |
 | mit Zahlenlesung | 75 |
-| richtige vollständige Nummer mindestens einmal gelesen | 74 (94 % von 79) |
-| plausible Track-Nummer | **65** (82 % von 79, 61 % von 107) |
+| richtige vollständige Nummer mindestens einmal gelesen | 73 (90 % von 81) |
+| plausible Track-Nummer | **65** (80 % von 81, 61 % von 107) |
+
+*Korrigiert nach dem Dichte-Versuch* ([DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md)):
+Die erste Sichtung hatte drei Tracks falsch eingeordnet – 152 (230) und 853
+(127) waren in Bildern lesbar, die die Basisplanung nicht angefragt hatte;
+bei 684 war die einzige Lesung (344) falsch, die Bilder zeigen 544. Vorher:
+79 / 74 statt 81 / 73. Die Änderungen stehen in
+`sighting_finishers.json` unter `corrections`.
 
 Die 110 der 111 Querer erfüllen auch die frühere Läufer-Definition; die
 Unterscheidung ändert die Zahlen also weniger als erwartet (58 % statt 50 %
@@ -267,10 +274,11 @@ Regeln v3):
 
 | Ursache | Tracks |
 |---|---:|
-| keine BIB vorne sichtbar (nicht vorne getragen, verdeckt, verkehrt herum) | 13 |
-| BIB seitlich, klein oder nur kurz sichtbar, nie vollständig lesbar | 10 |
-| lesbar, genau **eine** vollständige Lesung (Regel verlangt zwei Bilder) | 7 |
-| lesbar, OCR liest falsch (219 → 218/210, 102 → „RO2“, 104 → „1104“ …) | 6 |
+| keine BIB vorne sichtbar (nicht vorne getragen, verdeckt, verkehrt herum) | 12 |
+| BIB seitlich, klein oder nur kurz sichtbar, nie vollständig lesbar | 9 |
+| lesbar, genau **eine** richtige vollständige Lesung (Regel verlangt zwei Bilder) | 6 |
+| lesbar, OCR liest falsch (219 → 218/210, 102 → „RO2“, 104 → „1104“, 544 → „344“ …) | 7 |
+| lesbar, aber von der Planung nicht in einem lesbaren Bild angefragt | 2 |
 | kein Teilnehmer (Kinder, Begleitung, Helferin im Kanal) | 4 |
 | nur Teilziffern in einzelnen Bildern, ganze Nummer unsicher | 2 |
 | Fragment (Track endet vor der Kamera) | 2 |

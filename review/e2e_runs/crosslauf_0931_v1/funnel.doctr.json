@@ -21,7 +21,7 @@
   },
   {
    "stage": "BIB in mindestens einem Bild vollständig lesbar sichtbar (Sichtung)",
-   "tracks": 79
+   "tracks": 81
   },
   {
    "stage": "mit Zahlenlesung",
@@ -29,7 +29,7 @@
   },
   {
    "stage": "richtige vollständige Nummer mindestens einmal gelesen",
-   "tracks": 74
+   "tracks": 73
   },
   {
    "stage": "plausible Track-Nummer",
@@ -37,11 +37,12 @@
   }
  ],
  "causes_without_plausible_number": {
-  "bib_side_small": 10,
-  "ocr_misread": 6,
-  "single_full_reading": 7,
-  "bib_not_visible": 13,
+  "bib_side_small": 9,
+  "ocr_misread": 7,
+  "single_full_reading": 6,
+  "bib_not_visible": 12,
   "fragment": 2,
+  "bib_visible_not_sampled": 2,
   "partial_plus_full": 1,
   "partial_over_time": 2,
   "not_participant": 4,

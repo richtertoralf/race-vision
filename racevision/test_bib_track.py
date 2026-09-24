@@ -92,6 +92,12 @@ class TestTrackEvidence(unittest.TestCase):
         alone = Aggregation().state(1, [reading("513", 10.0)], [(12.0, True)], 20.0)
         self.assertEqual(alone.status, UNRESOLVED)
 
+    def test_close_frames_count_once_with_min_separation(self):
+        readings = [reading("81", 10.0), reading("81", 10.1)]
+        self.assertEqual(Aggregation().state(1, readings, [(12.0, True)], 20.0).status, PLAUSIBLE)
+        strict = Aggregation(min_separation=0.5).state(1, readings, [(12.0, True)], 20.0)
+        self.assertEqual((strict.status, strict.candidates[0].frames), (UNRESOLVED, 1))
+
     def test_conflict_keeps_both_and_blocks_plausibility(self):
         agg = Aggregation()
         readings = [reading("112", 10.0), reading("112", 11.0), reading("113", 40.0), reading("113", 41.0)]

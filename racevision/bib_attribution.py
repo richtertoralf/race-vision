@@ -90,7 +90,7 @@ class TorsoAttributor:
     front_margin: float = 0.05
     static_iou: float = 0.5
     static_tracks: int = 3
-    _seen: list[tuple[Box, int | None, str | None]] = field(default_factory=list, repr=False)
+    _seen: dict[str | None, list[tuple[Box, int | None]]] = field(default_factory=dict, repr=False)
 
     @property
     def producer(self) -> Producer:
@@ -104,8 +104,8 @@ class TorsoAttributor:
         return self.torso_x[0] <= rx <= self.torso_x[1] and self.torso_y[0] <= ry <= self.torso_y[1]
 
     def _static(self, region: Box, query_track: int | None, text: str | None) -> bool:
-        others = {track for box, track, seen_text in self._seen
-                  if track != query_track and seen_text == text and _iou(region, box) >= self.static_iou}
+        others = {track for box, track in self._seen.get(text, ())
+                  if track != query_track and _iou(region, box) >= self.static_iou}
         return len(others) >= self.static_tracks
 
     def assign(self, attempt: BibAttempt, persons: list[PersonBox]) -> list[BibAssignment]:
@@ -124,7 +124,7 @@ class TorsoAttributor:
             region = evidence.region
             text = evidence.hypotheses[0].text.strip().lower() if evidence.hypotheses else None
             static = self._static(region, attempt.track_id, text)
-            self._seen.append((region, attempt.track_id, text))
+            self._seen.setdefault(text, []).append((region, attempt.track_id))
             if static:
                 out.append(result(None, STATIC_TEXT))
                 continue

@@ -283,6 +283,12 @@ def step_sheet(args) -> int:
     config = json.loads((out / "config.json").read_text(encoding="utf-8"))
     wanted = {int(t) for t in args.tracks.split(",")}
     events = [e for e in read_jsonl(out / f"events.{args.extractor}.jsonl") if e["attempt"]["track_id"] in wanted]
+    if args.last:
+        per_track: dict[int, list[dict]] = defaultdict(list)
+        for event in events:
+            per_track[event["attempt"]["track_id"]].append(event)
+        events = [e for rows in per_track.values()
+                  for e in sorted(rows, key=lambda e: e["attempt"]["frame"]["timestamp"])[-args.last:]]
     by_time: dict[float, list[dict]] = defaultdict(list)
     for event in events:
         by_time[event["attempt"]["frame"]["timestamp"]].append(event)
@@ -328,6 +334,7 @@ def main() -> int:
     parser.add_argument("step", choices=("track", "plan", "extract", "attribute", "sheet"))
     parser.add_argument("--tracks", help="sheet: comma-separated track ids")
     parser.add_argument("--out", help="sheet: output image")
+    parser.add_argument("--last", type=int, default=0, help="sheet: only the last N attempts per track")
     parser.add_argument("--name", required=True)
     parser.add_argument("--video")
     parser.add_argument("--start", type=float, default=0.0)

@@ -198,7 +198,7 @@ def step_attribute(args) -> int:
     for row in read_jsonl(out / "raw" / "observations.jsonl"):
         paths[row["track_id"]].append((row["frame_context"]["timestamp"], row["bbox"]))
 
-    attributor, aggregation = TorsoAttributor(), Aggregation()
+    attributor, aggregation = TorsoAttributor(), Aggregation(**config.get("aggregation", {}))
     readings: dict[int, list[NumberReading]] = defaultdict(list)
     asked: dict[int, list[tuple[float, bool]]] = defaultdict(list)
     history: dict[int, list[list]] = defaultdict(list)

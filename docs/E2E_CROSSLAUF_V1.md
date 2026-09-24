@@ -106,7 +106,10 @@ plausiblen Nummer) und das Ergebnis gezeigt.
 Laufdaten: `artifacts/e2e-crosslauf-0931-v1.tar.zst` (Git LFS, mit Manifest;
 Tracking-Rohdaten, Anfragen, alle Versuche, Ereignisse, Track-Ansichten v1 und
 v2). Direkt lesbar: `review/e2e_runs/crosslauf_0931_v1/bib_tracks.doctr.json`
-(v2) und `bib_tracks.doctr.v1.json`, Auswertungen `report.doctr*.json`.
+(v2) und `bib_tracks.doctr.v1.json`, Auswertungen `report.doctr*.json`. Die
+Track-Ansicht im Archiv hat noch das ältere Format ohne Versuchsverlauf und
+Momentaufnahmen (siehe [Kontrolle am Video](#kontrolle-am-video)); maßgeblich
+ist die Datei im Repository, die Rohdaten im Archiv sind unverändert.
 Rechenzeit auf der Entwicklungs-VM (CPU): Tracking 5,8 h, docTR 2,4 h für
 4 708 Anfragen.
 
@@ -199,6 +202,18 @@ Nach der v1-Auswertung, am selben Lauf entwickelt (kein unabhängiger Test):
 
 Wirkung auf die 135 Läufer-Tracks: `plausible` 60 → 67, `no_reading` 55 → 49,
 `unresolved` 20 → 19; neu sind kurze Hintergrundzahlen als `unresolved`.
+
+### Kontrolle am Video
+
+`/e2e` im Review-Server zeigt den Lauf über dem Originalvideo, mit
+Wissensstand als Endstand, zu festem *k* oder für einen verzögerten Consumer
+([review/README.md](../review/README.md)). Die Ansicht deckte zwei Lücken im
+Ausgabevertrag auf, die im Vertrag geschlossen wurden, nicht in der
+Oberfläche: Die Track-Ansicht enthielt nur die **Anzahl** der Versuche, nicht
+ihren Verlauf, und ihre Zeitleiste nur Führung und Status – für „was war bei
+*k* bekannt“ brauchte man den Aggregationscode. Jetzt stehen Versuchsverlauf
+und vollständige Momentaufnahmen in `bib_tracks.json`; die Ergebnisse sind
+unverändert.
 
 ### Austauschbarkeit (geprüft)
 

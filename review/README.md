@@ -349,6 +349,37 @@ Beobachtete Segmenteigenschaften, die der ursprünglichen Config
 widersprechen, stehen getrennt in
 `review/holdout_reviews/holdout_v1_segment_notes.json`.
 
+## BIB-Lauf kontrollieren (`/e2e`)
+
+`/e2e` spielt das Originalvideo eines gespeicherten End-to-End-Laufs
+([E2E_CROSSLAUF_V1.md](../docs/E2E_CROSSLAUF_V1.md)) ab und zeigt darüber, was
+der Lauf zu diesem Bild weiß. Es läuft **keine Inferenz**; Grundlage sind nur
+die Dateien unter `review/e2e_runs/<lauf>/` (`raw/observations.jsonl`,
+`events.<extractor>.jsonl`, `bib_tracks.<extractor>.json`). Fehlen sie, meldet
+die Seite das; die Rohdaten liegen dann im Archiv unter `artifacts/`.
+
+- **Personenboxen** in der Farbe des Trackstatus (plausibel, ungeklärt, ohne
+  Lesung, nie gefragt) mit Track-ID und Nummer; Klick auf eine Person wählt
+  den Track.
+- **Evidenz** der Versuche nahe der aktuellen Medienzeit: zugeordnete
+  Lesungen (grün, an eine andere Person blau mit Ziel-Track) und, zuschaltbar,
+  verworfene Roh-OCR mit Grund (fester Bildtext, auf keiner Person,
+  mehrdeutig).
+- **Wissensstand:** Endstand nach dem Lauf, ein fester Zeitpunkt *k* oder ein
+  verzögerter Consumer (*k* = Medienzeit + Verzögerung). Evidenz, die zu *k*
+  noch unbekannt war, ist gestrichelt; der Trackzustand wird „so bekannt bei
+  *k*“ gezeigt. So erscheint etwa ein Track am Anfang ohne Nummer und mit
+  späterem *k* rückwirkend mit seiner Nummer.
+- **Trackliste** mit Filter (plausibel, ungeklärt, ohne Lesung) und Suche nach
+  Track-ID oder Nummer; **Trackdetails** mit Sprüngen zu Anfang, erster
+  Lesung, erster plausibler Nummer und Ende, einer Zeitleiste (Sichtbarkeit,
+  Versuche, Lesungen, plausibel ab, jetzt, *k*), den Wechseln des
+  Wissensstands (Klick setzt *k*) und allen Lesungen (Klick springt).
+
+Die Überlagerung folgt der Präsentationszeit des angezeigten Bildes
+(`requestVideoFrameCallback`), also derselben Medienzeit wie der Lauf.
+Direktlink: `/e2e?run=<lauf>&extractor=doctr&track=<id>&t=<sekunden>`.
+
 ## Tastaturkürzel
 
 Die Videosichtung hat bewusst nur vier:
@@ -376,8 +407,9 @@ Leertaste: Play/Pause · ←/→: ±5 s · M: Zeitmarke
 
 Die eigenständigen Seiten haben nur Navigation und das Nötigste, jeweils
 unten auf der Seite angegeben: `/annotate` ←/→ (Bild zurück/vor) und `Entf`
-(ausgewählte Box löschen), `/holdout-review` ←/→ (Track zurück/vor). Alles
-andere läuft über sichtbare Bedienelemente.
+(ausgewählte Box löschen), `/holdout-review` ←/→ (Track zurück/vor), `/e2e`
+Leertaste (Wiedergabe) und ←/→ (ein Bild zurück/vor). Alles andere läuft über
+sichtbare Bedienelemente.
 
 Beim Sichten einer Stunde Material ist die **Sichtungsgeschwindigkeit** das
 nützlichste Werkzeug. Die Schaltflächen `1×`, `2×`, `4×` und `8×` stehen direkt
@@ -431,6 +463,7 @@ weder Netzwerkzugang noch die realen Videos.
 | `test_bib_candidates.py` | Anzeige der M3a-Eignung: kein Feld behauptet eine Startnummer, zu einem Zeitpunkt ist nur Feststehendes sichtbar, fehlende M3a-Ausgabe ist kein Fehler |
 | `test_localization_review.py` | Population der effektiven Athleten, Ablage und Auswertung der Localization-Urteile |
 | `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung), Ablage und Validierung der BIB-Boxen, Schema mit Zielperson, Lesbarkeit und Nummer |
+| `test_e2e_view.py` | Ansicht eines End-to-End-Laufs: Wissensstand zu einer Wissenszeit allein aus der Track-Ansicht, Evidenz mit Zuordnung je Bild, Schutz gegen Pfadausbrüche |
 | `test_holdout_bib_gt.py` | Dev/Test-Zuordnung und zufällige Bildwahl für `holdout-v1-bibs` und die dev-Erweiterung `holdout-v1-bibs-dev2` |
 | `test_holdout_bib_eval.py` | Evaluation gegen `holdout-v1-bibs`: Zuordnung Zielperson/andere Person/Fehltreffer, Arbeitspunkt bei festem Fehltreffer-Budget, Torsozone |
 | `test_track_decision.py` | Track-Entscheidung aus OCR-Lesungen: Kandidatenfilter (Torso der Personenbox, fester Bildtext, Localizer-Stützung), Zusammenführung, Konflikte |

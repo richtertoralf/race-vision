@@ -208,8 +208,19 @@ Zwei Dateien, erzeugt vom Offline-Aufrufer `review/e2e_bib_run.py`:
   Lifecycle, Rolle), Versuche (Anzahl, mit Evidenz, erste/letzte
   Medienzeit, an andere Tracks abgegebene Evidenz), Status, führende Nummer
   mit Medienzeit-Stütze, erste Lesung und erstes `plausible` (je mit
-  Medienzeit bzw. Wissenszeit), alle Kandidaten, Konflikte, Zeitleiste der
-  Wechsel und alle zugeordneten Lesungen mit Medien- und Wissenszeit.
+  Medienzeit bzw. Wissenszeit), alle Kandidaten, Konflikte und alle
+  zugeordneten Lesungen mit Medien- und Wissenszeit. Dazu der **Verlauf der
+  Versuche** (`attempts.history`: Medienzeit, Wissenszeit, Zahl der
+  Beweisstücke) und die **Zeitleiste** mit einer vollständigen Momentaufnahme
+  (Führung, Status, Kandidaten mit Stütze, Zahl der Lesungen) bei jeder
+  Änderung.
+
+Der Wissensstand eines Tracks zu einer beliebigen Wissenszeit *k* folgt
+damit **aus der Track-Ansicht allein**: letzte Momentaufnahme mit
+`known_at ≤ k`, Versuche mit `known_at ≤ k`. Ein Consumer braucht dafür
+keinen Code von Race Vision. Die Ansicht `/e2e` des Review-Servers liest den
+Zustand genau so ([review/README.md](../review/README.md)); sie hat die
+beiden Lücken aufgedeckt, die damit geschlossen sind.
 
 Das Schema kennt kein bestimmtes Verfahren: Jeder `BibExtractor`, dessen
 Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.

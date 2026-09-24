@@ -74,6 +74,23 @@ def foot_point(bbox) -> Point:
     return ((bbox[0] + bbox[2]) / 2, bbox[3])
 
 
+def line_crossing(line: Line, before: tuple[float, tuple], after: tuple[float, tuple]) -> dict | None:
+    """The crossing of ``line`` between two consecutive observations (media_time, bbox) of a track.
+
+    The time is interpolated between the two observations; ``direction`` is
+    +1 when the foot point moves to the right of a -> b.
+    """
+    (t1, b1), (t2, b2) = before, after
+    p, q = foot_point(b1), foot_point(b2)
+    s = line.crossing(p, q)
+    if s is None:
+        return None
+    (x1, y1), (x2, y2) = line.a, line.b
+    side = (x2 - x1) * (q[1] - y1) - (y2 - y1) * (q[0] - x1)
+    return {"kind": "cross", "name": line.name, "media_time": round(t1 + s * (t2 - t1), 3),
+            "direction": 1 if side > 0 else -1}
+
+
 def zone_events(scene: Scene, observations: list[tuple[float, tuple]]) -> list[dict]:
     """Enter/leave events per zone and crossings per line, in media time.
 
@@ -91,13 +108,8 @@ def zone_events(scene: Scene, observations: list[tuple[float, tuple]]) -> list[d
                 events.append({"kind": "enter" if now else "leave", "name": zone.name, "media_time": round(t, 3)})
                 inside = now
     for line in scene.lines:
-        for (t1, b1), (t2, b2) in zip(rows, rows[1:]):
-            p, q = foot_point(b1), foot_point(b2)
-            s = line.crossing(p, q)
-            if s is None:
-                continue
-            (x1, y1), (x2, y2) = line.a, line.b
-            side = (x2 - x1) * (q[1] - y1) - (y2 - y1) * (q[0] - x1)
-            events.append({"kind": "cross", "name": line.name, "media_time": round(t1 + s * (t2 - t1), 3),
-                           "direction": 1 if side > 0 else -1})
+        for before, after in zip(rows, rows[1:]):
+            event = line_crossing(line, before, after)
+            if event is not None:
+                events.append(event)
     return sorted(events, key=lambda e: e["media_time"])

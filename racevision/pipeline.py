@@ -122,6 +122,7 @@ class TrackingPipeline:
         classifier=None,
         crop_config=None,
         context: SourceContext | None = None,
+        retain_history: bool = True,
     ) -> None:
         self.detector = detector
         self.tracker = tracker
@@ -132,6 +133,10 @@ class TrackingPipeline:
         self.classifier = classifier
         self.crop_config = crop_config
         self.context = context
+        # Offline runs keep the whole timeline for the debug video. A continuous (live) run must
+        # not: with retain_history=False neither timeline nor dedup decisions grow, and the caller
+        # takes finished summaries out of ``summaries`` itself.
+        self.retain_history = retain_history
         self._frame_dimensions: tuple[int, int] | None = None
 
         self.stats = PipelineStats()
@@ -248,7 +253,8 @@ class TrackingPipeline:
                 )
                 self.stats.dedup_seconds += time.perf_counter() - t1
                 self.stats.suppressed += len(decisions)
-                self.decisions.extend(decisions)
+                if self.retain_history:
+                    self.decisions.extend(decisions)
 
                 t2 = time.perf_counter()
                 boxes = np.array([d.bbox for d in kept], dtype=np.float32).reshape(-1, 4)
@@ -277,7 +283,8 @@ class TrackingPipeline:
 
                 self.stats.frames += 1
                 self.stats.observations += len(observations)
-                self.timeline.append(observations)
+                if self.retain_history:
+                    self.timeline.append(observations)
 
                 yield frame, observations
 

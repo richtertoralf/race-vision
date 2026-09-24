@@ -119,17 +119,24 @@ def _parse_rate(value: str | None) -> float:
         return 0.0
 
 
-def probe_video(path: str) -> VideoInfo:
-    """Liest Breite, Hoehe, mittlere Bildrate und Laufzeit mit ``ffprobe``."""
+def probe_video(path: str, input_args: tuple[str, ...] = (), timeout: float | None = None) -> VideoInfo:
+    """Liest Breite, Hoehe, mittlere Bildrate und Laufzeit mit ``ffprobe``.
+
+    ``input_args`` are ffmpeg input options placed before the input (e.g. for
+    RTSP); a live stream has no duration (0.0).
+    """
     _require(FFPROBE)
     cmd = [
-        FFPROBE, "-v", "error",
+        FFPROBE, "-v", "error", *input_args,
         "-select_streams", "v:0",
         "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate",
         "-show_entries", "format=duration",
         "-of", "json", path,
     ]
-    out = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise VideoError(f"ffprobe: no answer from '{path}' within {timeout:.0f} s") from None
     if out.returncode != 0:
         raise VideoError(f"ffprobe konnte '{path}' nicht lesen:\n{out.stderr.strip()}")
     data = json.loads(out.stdout)
@@ -144,12 +151,17 @@ def probe_video(path: str) -> VideoInfo:
     if fps <= 0:
         raise VideoError(f"Bildrate von '{path}' konnte nicht bestimmt werden.")
 
+    duration = data.get("format", {}).get("duration")
+    try:
+        duration = float(duration) if duration else 0.0
+    except ValueError:            # live streams report "N/A"
+        duration = 0.0
     return VideoInfo(
         path=path,
         width=int(stream["width"]),
         height=int(stream["height"]),
         fps=fps,
-        duration=float(data.get("format", {}).get("duration") or 0.0),
+        duration=duration,
     )
 
 
@@ -231,10 +243,13 @@ class FrameReader:
         duration: float | None = None,
         cadence: float | None = None,
         context: SourceContext | None = None,
+        input_args: tuple[str, ...] = (),
     ) -> None:
         _require(FFMPEG)
         self.info = info
         self.context = context
+        # ffmpeg input options before '-i', e.g. RTSP transport and socket timeout for a live source.
+        self.input_args = tuple(input_args)
         self.start = max(0.0, float(start))
         self.duration = float(duration) if duration else None
         self.cadence = float(cadence) if cadence else 0.0
@@ -254,7 +269,7 @@ class FrameReader:
 
     def _command(self) -> list[str]:
         # '-v info' ist noetig, weil showinfo auf der Info-Ebene protokolliert.
-        cmd = [FFMPEG, "-v", "info", "-nostdin", "-copyts"]
+        cmd = [FFMPEG, "-v", "info", "-nostdin", "-copyts", *self.input_args]
         if self.start > 0:
             cmd += ["-ss", f"{self.start:.3f}"]
         cmd += ["-i", self.info.path]

@@ -16,9 +16,12 @@ Two purposes:
 
 from __future__ import annotations
 
+import io
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
 from typing import Any
+
+import numpy as np
 
 from .context import FrameContext
 
@@ -38,6 +41,8 @@ class TrackMoment:
     purpose: str
     quality: dict[str, Any] = field(default_factory=dict)
     image_ref: str | None = None             # stored crop; None when the source can be replayed
+    # The crop itself (``encode_pixels``), held in memory while the moment waits; never serialised.
+    pixels: bytes | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self):
         if self.purpose not in PURPOSES:
@@ -108,6 +113,21 @@ class CapturePolicy:
             self._last[track_id] = (t, box)
             return "base"
         return "reserve" if self._is_near(box) else None
+
+
+def encode_pixels(crop: np.ndarray, quality: int = 95) -> bytes:
+    """A secured crop as JPEG: about a tenth of the raw size, so a bounded store stays small."""
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.fromarray(np.ascontiguousarray(crop)).save(buffer, format="JPEG", quality=quality)
+    return buffer.getvalue()
+
+
+def decode_pixels(data: bytes) -> np.ndarray:
+    from PIL import Image
+
+    return np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
 
 
 class MomentStore:

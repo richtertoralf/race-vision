@@ -48,6 +48,18 @@ class TestAttribution(unittest.TestCase):
         reasons = [attributor.assign(attempt(track, float(track), sign), [FRONT])[0].reason for track in (5, 6, 7, 8)]
         self.assertEqual(reasons, [OTHER_PERSON] * 3 + [STATIC_TEXT])
 
+    def test_different_numbers_at_the_same_spot_are_not_static(self):
+        attributor = TorsoAttributor(static_tracks=3)
+        spot = (140, 330, 160, 350)
+        reasons = [attributor.assign(attempt(track, float(track), spot, text=str(500 + track)), [FRONT])[0].reason
+                   for track in (5, 6, 7, 8)]
+        self.assertNotIn(STATIC_TEXT, reasons)
+
+    def test_number_on_shorts_of_a_cut_box_belongs_to_the_person(self):
+        cut = PersonBox(1, (100, 400, 200, 720))       # lower edge at the frame border
+        a, = TorsoAttributor().assign(attempt(1, 10.0, (140, 660, 160, 680)), [cut])   # 84 % of the box height
+        self.assertEqual((a.track_id, a.reason), (1, QUERY_PERSON))
+
 
 def reading(number, t, score=0.9, track=1):
     return NumberReading(track, number, score, t, t + 2.0, track, 0, QUERY_PERSON, "fake")
@@ -66,6 +78,12 @@ class TestTrackEvidence(unittest.TestCase):
         self.assertEqual(partial.partial_of, ["81"])
         self.assertAlmostEqual(next(c for c in late.candidates if c.number == "81").support, 2.7)
         self.assertEqual(agg.state(2, [], [], 30.0).status, NO_ATTEMPT)
+
+    def test_a_single_extra_digit_does_not_swallow_a_well_read_number(self):
+        readings = [reading("211", float(t)) for t in range(10)] + [reading("4211", 20.0)]
+        state = Aggregation().state(1, readings, [(30.0, True)], 40.0)
+        self.assertEqual((state.leader, state.status), ("211", PLAUSIBLE))
+        self.assertEqual(next(c for c in state.candidates if c.number == "211").partial_of, [])
 
     def test_conflict_keeps_both_and_blocks_plausibility(self):
         agg = Aggregation()

@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from .bib_evidence import BibAttempt, Box, Producer
 
 NAME = "torso_attribution"
-VERSION = "1"
+VERSION = "2"
 
 QUERY_PERSON = "query_person"      # belongs to the track the query was cut for
 OTHER_PERSON = "other_person"      # belongs to another person visible in the same frame
@@ -70,22 +70,27 @@ def _iou(a: Box, b: Box) -> float:
 
 @dataclass
 class TorsoAttributor:
-    """Evidence belongs to the front-most person whose torso region contains its centre.
+    """Evidence belongs to the front-most person whose body region contains its centre.
 
-    Torso region: ``torso_x``/``torso_y`` as fractions of the person box.
-    Front-most: largest lower box edge (closest to a camera looking down the
-    course); if the next person's lower edge is within ``front_margin`` of
-    the front person's height, the evidence is ambiguous. Static text: at
-    least ``static_tracks`` other query tracks produced evidence at the same
-    screen position (IoU >= ``static_iou``) earlier.
+    Body region: ``torso_x``/``torso_y`` as fractions of the person box --
+    below the head, down to the lower box edge, because start numbers sit on
+    shorts too and close-up boxes are cut at the frame edge (v2; v1 stopped at
+    70 %). Front-most: largest lower box edge (closest to a camera looking
+    down the course); if the next person's lower edge is within
+    ``front_margin`` of the front person's height, the evidence is ambiguous.
+    Static text: at least ``static_tracks`` other query tracks produced
+    evidence with the same text at the same screen position (IoU >=
+    ``static_iou``) earlier. The same text matters (v2): with a fixed camera
+    every runner passes the same spot, so position alone would discard real
+    start numbers. Evidence without readings falls back to position.
     """
 
-    torso_x: tuple[float, float] = (0.15, 0.85)
-    torso_y: tuple[float, float] = (0.15, 0.70)
+    torso_x: tuple[float, float] = (0.05, 0.95)
+    torso_y: tuple[float, float] = (0.15, 1.0)
     front_margin: float = 0.05
     static_iou: float = 0.5
     static_tracks: int = 3
-    _seen: list[tuple[Box, int | None]] = field(default_factory=list, repr=False)
+    _seen: list[tuple[Box, int | None, str | None]] = field(default_factory=list, repr=False)
 
     @property
     def producer(self) -> Producer:
@@ -98,8 +103,9 @@ class TorsoAttributor:
         rx, ry = (point[0] - person[0]) / width, (point[1] - person[1]) / height
         return self.torso_x[0] <= rx <= self.torso_x[1] and self.torso_y[0] <= ry <= self.torso_y[1]
 
-    def _static(self, region: Box, query_track: int | None) -> bool:
-        others = {track for box, track in self._seen if track != query_track and _iou(region, box) >= self.static_iou}
+    def _static(self, region: Box, query_track: int | None, text: str | None) -> bool:
+        others = {track for box, track, seen_text in self._seen
+                  if track != query_track and seen_text == text and _iou(region, box) >= self.static_iou}
         return len(others) >= self.static_tracks
 
     def assign(self, attempt: BibAttempt, persons: list[PersonBox]) -> list[BibAssignment]:
@@ -116,8 +122,9 @@ class TorsoAttributor:
                 out.append(result(attempt.track_id, QUERY_PERSON))
                 continue
             region = evidence.region
-            static = self._static(region, attempt.track_id)
-            self._seen.append((region, attempt.track_id))
+            text = evidence.hypotheses[0].text.strip().lower() if evidence.hypotheses else None
+            static = self._static(region, attempt.track_id, text)
+            self._seen.append((region, attempt.track_id, text))
             if static:
                 out.append(result(None, STATIC_TEXT))
                 continue

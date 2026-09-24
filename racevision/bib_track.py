@@ -110,11 +110,22 @@ class Aggregation:
     min_score: float = 0.5
     min_frames: int = 2
     margin: float = 2.0
+    # Readings closer than this count as one frame for ``min_frames`` (0 = every distinct frame).
+    # Dense sampling repeats the same misread in consecutive frames; they are not independent views.
+    min_separation: float = 0.0
 
     @property
     def producer(self) -> Producer:
         return Producer(NAME, VERSION, settings={"min_score": self.min_score, "min_frames": self.min_frames,
-                                                 "margin": self.margin})
+                                                 "margin": self.margin, "min_separation": self.min_separation})
+
+    def _separated(self, times: set[float]) -> int:
+        """Number of frames at least ``min_separation`` apart (greedy in time)."""
+        count, last = 0, None
+        for t in sorted(times):
+            if last is None or t - last >= self.min_separation - 1e-9:
+                count, last = count + 1, t
+        return count
 
     def state(self, track_id: int, readings: list[NumberReading], attempts: list[tuple[float, bool]],
               as_of: float) -> TrackBibState:
@@ -128,7 +139,7 @@ class Aggregation:
         for number, rows in by_number.items():
             best = max(rows, key=lambda r: r.score)
             candidates.append(NumberCandidate(
-                number=number, frames=len({r.media_time for r in rows}), score_sum=sum(r.score for r in rows),
+                number=number, frames=self._separated({r.media_time for r in rows}), score_sum=sum(r.score for r in rows),
                 best_score=best.score, best_media_time=best.media_time,
                 first_media_time=min(r.media_time for r in rows), last_media_time=max(r.media_time for r in rows),
                 first_known_at=min(r.known_at for r in rows)))
@@ -140,7 +151,7 @@ class Aggregation:
         for candidate in candidates:
             partials = [c for c in candidates if c.partial_of == [candidate.number]]
             candidate.support = candidate.score_sum + sum(c.score_sum for c in partials)
-            candidate.frames = len(own_times[candidate.number].union(*(own_times[c.number] for c in partials)))
+            candidate.frames = self._separated(own_times[candidate.number].union(*(own_times[c.number] for c in partials)))
         candidates.sort(key=lambda c: (-c.support, c.number))
         full = [c for c in candidates if not c.partial_of] or candidates
         leader = full[0] if full else None

@@ -12,12 +12,15 @@ stehen in [PIPELINE.md](PIPELINE.md).
   (`racevision/bib_attribution.py`) und Track-Evidenz mit Time-Machine-Abfrage
   (`racevision/bib_track.py`), Szenenereignisse (`racevision/scene.py`),
   gesicherte Momente und Scheduler (`racevision/moments.py`,
-  `racevision/scheduler.py`); ein docTR-Adapter als Experiment
-  (`review/doctr_extractor.py`). Zuordnung und Track-Evidenz sind aus dem
-  End-to-End-Lauf [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) entstanden.
-- **nicht implementiert:** ein Laufzeit-Aufrufer in der Pipeline, eine
-  Live-Queue und ein echter Worker; genutzt werden die Komponenten von
-  Offline-Aufrufern in `review/` (`e2e_bib_run.py`, `sched_run.py`).
+  `racevision/scheduler.py`), ihr Zusammenspiel `racevision/bib_flow.py`
+  (von Offline-Replay und Livedienst gemeinsam genutzt), docTR als
+  experimenteller Leser (`racevision/doctr_reader.py`, optionale
+  Abhängigkeit). Zuordnung und Track-Evidenz sind aus dem End-to-End-Lauf
+  [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) entstanden.
+- **Aufrufer:** offline `review/e2e_bib_run.py` und `review/sched_run.py`;
+  live der Livedienst `racevision/live.py` für eine RTSP-Quelle mit einem
+  Worker ([LIVE.md](LIVE.md)). Nicht implementiert: mehrere Quellen oder
+  Worker, eine verteilte Queue.
 
 ## Fachliches Ziel und Grundsatz
 
@@ -357,7 +360,9 @@ Funktion der Evidenz.
 ### Umsetzung (Offline-Code-Pfad)
 
 Umgesetzt am 2026-09-24 (`review/sched_run.py`, Ergebnisse unter
-`review/e2e_runs/sched_*/summary.json`): Die Bilder der aufgezeichneten
+`review/e2e_runs/sched_*/summary.json`; die fachliche Logik liegt seit Live
+Pipeline v1 in `racevision/bib_flow.py`, byte-identische Ergebnisse, und der
+Livedienst nutzt sie genauso – [LIVE.md](LIVE.md#derselbe-fachliche-code-wie-offline)): Die Bilder der aufgezeichneten
 Szene kommen in Medienzeit an, gesichert und eingeteilt wird mit den echten
 Komponenten; ein simulierter Worker mit einstellbarer Bearbeitungszeit ruft
 einen `ReplayExtractor` auf, der die gespeicherten docTR-Ergebnisse des
@@ -455,14 +460,13 @@ anhand der Felder, nicht anhand des Verfahrens:
 | Verfahren | `claim` | `region` | `hypotheses` |
 |---|---|---|---|
 | `feasibility_v1` (`RtDetrBibLocalizer`) | `bib` | ja | leer |
-| docTR (`review/doctr_extractor.py`) | `text` | ja | eine Lesung je Wort |
+| docTR (`racevision/doctr_reader.py`) | `text` | ja | eine Lesung je Wort |
 | Localizer + Leser (künftig) | `bib` | ja | Lesungen der Region |
 | Spotter mit BIB-Training (künftig) | `bib` | ja | Lesungen |
 
-Eine Konfiguration wählt später per Name und Parametern einen Adapter (etwa
-`{"extractor": "rtdetr_bib_localizer", "checkpoint": "…", "min_score": 0.1}`).
-Eine solche Auswahltabelle entsteht mit dem ersten Laufzeit-Aufrufer, nicht
-vorher. Ein Plugin-System ist nicht vorgesehen: Adapter sind gewöhnliche
+Im Livedienst wählt `bib.extractor` in `race-vision.yml` den Adapter per
+Name (`doctr` oder `none`, [INSTALLATION.md](INSTALLATION.md#race-visionyml));
+weitere Namen kommen mit weiteren Laufzeit-Adaptern hinzu. Ein Plugin-System ist nicht vorgesehen: Adapter sind gewöhnliche
 Klassen in `racevision/` (Laufzeit) oder `review/` (Experiment).
 
 Alternative Pfade entstehen durch Komposition innerhalb eines Extraktors
@@ -527,9 +531,7 @@ verbessern damit gezielt eine Fähigkeit:
 
 ## Bewusst noch nicht umgesetzt
 
-- Auswahltabelle für Adapter und Konfigurationsdatei: entsteht mit dem
-  ersten Laufzeit-Aufrufer.
-- Laufzeit-Aufrufer in `TrackingPipeline`, Umbau von `BibConfig`,
+- `feasibility_v1` als Extraktor im Livedienst, Umbau von `BibConfig`,
   Batch-Inferenz im Adapter.
 - Verknüpfung von Track-Fragmenten (Re-Identifikation) als eigene
   Fähigkeit; im End-to-End-Lauf war sie selten nötig (ein Fragment mit
@@ -538,5 +540,8 @@ verbessern damit gezielt eine Fähigkeit:
   Track-Zustand nur als „Versuch mit Evidenz“ ein. Ein Signal „BIB sichtbar,
   aber noch nicht gelesen“ für die Planung ist naheliegend, aber noch nicht
   gebaut.
-- Ein Leser-Adapter in `racevision/`: Die Wahl des Lesers ist noch offen
-  ([OCR_PROBE_V1.md](OCR_PROBE_V1.md)).
+- Die Wahl des Lesers ist weiterhin offen ([OCR_PROBE_V1.md](OCR_PROBE_V1.md)).
+  docTR liegt seit Live Pipeline v1 als experimenteller, austauschbarer
+  Laufzeit-Adapter in `racevision/doctr_reader.py`; das ist keine
+  Entscheidung für docTR, sondern der kleinste Leser, der den Livepfad
+  Ende-zu-Ende möglich macht.

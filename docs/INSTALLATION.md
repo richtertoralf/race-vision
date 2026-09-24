@@ -1,0 +1,247 @@
+# Installation und Betrieb
+
+Primärer Ort für Installation, Upgrade, Deinstallation, die
+Betreiberkonfiguration `race-vision.yml`, das Verhältnis zu MediaMTX und LPE
+sowie das Kommando `race-vision`. Was der Dienst tut, steht in
+[LIVE.md](LIVE.md), die API in [API.md](API.md). Für die Entwicklung im
+Checkout gilt [DEVELOPMENT.md](DEVELOPMENT.md).
+
+**Stand (2026-09-24):** `install.sh`, `upgrade.sh` und `uninstall.sh`
+sind implementiert und in einem Staging-Präfix automatisch getestet; die
+Python-Umgebung wurde frisch aus den Anforderungen gebaut und der Dienst
+damit betrieben. **Noch nicht** mit `sudo` und systemd auf einem echten
+Zielsystem ausgeführt (siehe [Geprüft](#geprüft)).
+
+## Voraussetzungen
+
+| | |
+|---|---|
+| System | Ubuntu 24.04 LTS (getestet); andere Ubuntu-Versionen mit Warnung, andere Distributionen nicht |
+| Pakete | installiert `install.sh`: `python3`, `python3-venv`, `ffmpeg`, `git`, `curl`, `fonts-dejavu-core`, `ca-certificates` |
+| Netz beim Installieren | PyPI, `download.pytorch.org` (torch CPU), Hugging Face (RT-DETRv2), `doctr-static.mindee.com` (docTR-Gewichte) |
+| Speicher | rund 1,6 GB Python-Umgebung, einige 100 MB Modelle, 1,5 GB RAM im Betrieb |
+| MediaMTX | **nicht** auf diesem Rechner nötig. Die MediaMTX-Instanz der Quelle bzw. des Monitoring-Ziels braucht mindestens **1.21.0** – dieselbe Mindestversion wie LPE und mediamtx-monitor |
+| Redis | nicht verwendet |
+
+## Pfade
+
+| Pfad | Inhalt | beim Upgrade | bei Deinstallation |
+|---|---|---|---|
+| `/opt/race-vision` | Programm, `VERSION`, `BUILD` (Herkunft), `.venv`, Vorlagen | ersetzt (mit Rollback) | entfernt |
+| `/etc/race-vision/race-vision.yml` | Betreiberkonfiguration, Marker `.managed-by-race-vision` | **nie verändert** | bleibt; `--purge` entfernt |
+| `/var/lib/race-vision` | `runs/<run_id>/` (Laufdaten), `cache/` (Modelle) | bleibt | bleibt; `--purge` entfernt |
+| `/etc/systemd/system/race-vision.service` | Dienst (Benutzer `racevision`) | ersetzt | entfernt |
+| `/usr/local/bin/race-vision` | Verweis auf `/opt/race-vision/race-vision` | bleibt | entfernt |
+| Journal | `journalctl -u race-vision` | – | – |
+
+## Installieren
+
+```bash
+git clone https://github.com/richtertoralf/race-vision.git
+cd race-vision
+sudo ./install.sh
+sudo nano /etc/race-vision/race-vision.yml     # Quelle, Monitoring-Ziel
+sudo race-vision check
+sudo systemctl enable --now race-vision
+curl -s http://127.0.0.1:8780/api/v1/status
+```
+
+`install.sh` bricht ab, wenn schon eine Installation da ist („Ziel existiert
+bereits“) – dafür gibt es das Upgrade. Eine vorhandene
+`/etc/race-vision` mit Marker (etwa nach einer Deinstallation ohne `--purge`)
+wird übernommen, nicht überschrieben. Der Dienst wird **nicht** gestartet:
+Erst muss die Quelle eingetragen sein. Die Modellgewichte lädt `install.sh`
+vorab als Dienstkonto nach `/var/lib/race-vision/cache`; scheitert das, lädt
+der Dienst sie beim ersten Start.
+
+## Upgrade
+
+```bash
+sudo race-vision --upgrade                        # Release-Stand main von GitHub
+sudo race-vision --upgrade --source ~/race-vision # aus einem Checkout (auch ein Branch)
+```
+
+`race-vision --upgrade` ruft `/opt/race-vision/upgrade.sh` auf – dieselbe
+Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
+
+1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`), Versionen
+   vergleichen: gleiche Version → „Bereits aktuell“; ein Remote-Downgrade wird
+   verweigert.
+2. Neue Laufzeit neben der alten bauen (`/opt/race-vision.upgrade-…`). Sind
+   `requirements.txt` und `requirements-ocr.txt` unverändert, wird die
+   vorhandene Python-Umgebung kopiert, sonst neu gebaut.
+3. Neue Laufzeit prüfen: Import und die **vorhandene** `race-vision.yml` mit
+   dem neuen Code. Versteht die neue Version die Konfiguration nicht, bricht
+   das Upgrade vor dem Austausch ab und nennt den Fehler; die Datei wird nie
+   still umgeschrieben. Die neue Vorlage liegt zum Vergleich unter
+   `/opt/race-vision/config/race-vision.yml`.
+4. Dienstzustand merken, Dienst stoppen, Verzeichnisse tauschen, Unit
+   aktualisieren, Zustand wiederherstellen. Lief der Dienst, muss die API
+   binnen 90 s antworten.
+5. Scheitert Schritt 4, wird die alte Laufzeit samt Unit zurückgestellt.
+
+Die Upgrade-Logik der **neuen** Version kopiert ihre eigenen Dateien
+(`tools/install-lib.sh`), damit neue Bestandteile nicht verloren gehen.
+
+## Deinstallieren
+
+```bash
+sudo /opt/race-vision/uninstall.sh            # Programm, Dienst, Kommando
+sudo ./uninstall.sh --purge                   # im Checkout: zusätzlich Konfiguration, Laufdaten, Dienstkonto
+```
+
+MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
+
+## Kommando `race-vision`
+
+| Aufruf | Wirkung |
+|---|---|
+| `race-vision --version` | installierte Version und Herkunft, z. B. `race-vision 0.1.0 (commit 3273425, branch main, install.sh 2026-…)`; im Checkout `(checkout, commit …)` |
+| `race-vision --upgrade [--source PFAD]` | Upgrade wie oben |
+| `race-vision check [--config PFAD]` | Konfiguration, ffmpeg, Quelle (ffprobe), MediaMTX-Version, Monitoring-Ziel, Leser, Szene, Laufdatenverzeichnis, API-Port; Rückgabe 1 bei `FAIL` |
+| `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf) |
+
+`check` meldet `WARN`, nicht `FAIL`, wenn die Quelle gerade nicht sendet –
+vor einer Veranstaltung ist das normal; der Dienst wartet und verbindet sich
+selbst.
+
+## race-vision.yml
+
+Die Vorlage [`config/race-vision.yml`](../config/race-vision.yml) ist
+kommentiert. Unbekannte Schlüssel und falsche Typen sind Fehler: Der Dienst
+startet dann nicht, `race-vision check` nennt den Schlüssel.
+
+| Schlüssel | Standard | Pflicht | Bedeutung |
+|---|---|---|---|
+| `source.id` | – | ja | stabile Kennung der Quelle in API und Ereignissen (`A-Z a-z 0-9 . _ -`) |
+| `source.url` | – | ja | RTSP-URL (`rtsp://` oder `rtsps://`, Benutzer und Passwort in der URL werden in Ausgaben als `***` gezeigt) |
+| `source.rtsp_transport` | `tcp` | | `tcp` oder `udp` |
+| `source.mediamtx_api` | leer | | MediaMTX-API der Quelle (z. B. `http://10.0.0.20:9997`), nur für die Versionsprüfung |
+| `analysis.device` | `cpu` | | `cpu` oder `cuda` |
+| `analysis.threads` | `0` | | CPU-Threads der Modelle, 0 = automatisch |
+| `analysis.max_rate_hz` | `10` | | Obergrenze der Analyserate; tatsächlich wird das neueste Bild analysiert, sobald die Detektion frei ist |
+| `scene.file` | leer | | Szene (Zonen, Linien) als JSON, z. B. `/etc/race-vision/scenes/finish01.json` (absoluter Pfad) |
+| `scene.near_zone` | leer | | Zone der Szene für Reserve-Momente (Nahbereich) |
+| `bib.extractor` | `doctr` | | `doctr` (experimenteller Leser) oder `none` (nur Tracks) |
+| `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve |
+| `monitoring.enabled` | `false` | | Monitoring-Stream ein |
+| `monitoring.publish_url` | leer | wenn ein | RTSP-Ziel, z. B. `rtsp://10.0.0.30:8554/racevision-finish01` |
+| `monitoring.fps` | `10` | | Ausgabebildrate |
+| `monitoring.width` | `960` | | Ausgabebreite in Pixeln |
+| `monitoring.mediamtx_api` | leer | | MediaMTX-API des Ziels, nur für die Versionsprüfung |
+| `api.enabled`, `api.listen`, `api.port` | `true`, `0.0.0.0`, `8780` | | REST-API |
+| `storage.dir` | `/var/lib/race-vision` | | Laufdaten |
+| `logging.level` | `info` | | `debug`, `info`, `warning`, `error` |
+
+**Bewusst nicht konfigurierbar** (interne, gemessene Vorgaben, siehe
+[LIVE.md](LIVE.md) und [BIB_EVIDENCE.md](BIB_EVIDENCE.md)):
+Detektor, Tracking-Schwellen, Sicherungsregel (`CapturePolicy`), Größe des
+Reserve-Vorrats, Scheduler-Grenzen (`max_pending`, `stale_after`),
+Zuordnungs- und Aggregationsregeln, Haltezeiten im Speicher. Sie gehören zur
+fachlichen Logik; ändern sie sich, dann mit Messung und im Code.
+
+**Gehört nicht in race-vision.yml:** MediaMTX-Pfade, -Benutzer, -Ports,
+-Aufnahme (in die `mediamtx.yml` der jeweiligen Instanz), Startlisten,
+Produktionsentscheidungen (Consumer), Firewall.
+
+### Typische Aufstellungen
+
+**A – alles auf einem Rechner** (MediaMTX, LPE, Race Vision):
+
+```yaml
+source:
+  id: finish01
+  url: rtsp://127.0.0.1:8554/finish-live
+  mediamtx_api: http://127.0.0.1:9997
+monitoring:
+  enabled: true
+  publish_url: rtsp://127.0.0.1:8554/racevision-finish01
+```
+
+**B – getrennt** (Kamera → MediaMTX A → Race Vision im lokalen Netz;
+LPE in der Cloud mit MediaMTX B; Monitoring zurück auf MediaMTX A):
+
+```yaml
+source:
+  id: finish01
+  url: rtsp://10.77.0.20:8554/finish-live
+  mediamtx_api: http://10.77.0.20:9997
+monitoring:
+  enabled: true
+  publish_url: rtsp://10.77.0.20:8554/racevision-finish01
+api:
+  listen: 0.0.0.0        # LPE holt Daten über http://<race-vision>:8780/api/v1/…
+```
+
+Race Vision liest `finish-live` nur als weiterer Leser; LPE-Hooks und
+-Aufnahme an diesem Pfad bleiben unberührt. Einen Teststream nie auf einen
+Produktionspfad wie `finish-live` publizieren – dort hängen LPE-Hooks und
+Aufnahme.
+
+## MediaMTX
+
+- **Nur prüfen, nie verwalten.** MediaMTX und mediamtx-monitor sind
+  gemeinsame Infrastruktur (ADR-001 in `richter-production-architecture`).
+  Race Vision installiert, aktualisiert, startet und konfiguriert sie nicht.
+- **Version.** Mindestens 1.21.0. `race-vision check` prüft über
+  `source.mediamtx_api` bzw. `monitoring.mediamtx_api` (`/v3/info`) – das
+  funktioniert auch für entfernte Instanzen –, sonst bei einer lokalen Quelle
+  das Programm `/usr/local/bin/mediamtx`. Bei einer entfernten Quelle ohne
+  API-Angabe bleibt die Version ungeprüft (Meldung `INFO`).
+- **Kein Schreiben in die `mediamtx.yml`.** LPE fügt eigene Pfade über einen
+  markierten, verwalteten Block ein, weil es Hooks (`runOnAvailable`)
+  braucht. Race Vision braucht keine: Der Monitoring-Stream wird auf einen
+  Pfad publiziert, den MediaMTX über `all_others` (`source: publisher`)
+  annimmt. Braucht eine Instanz dafür einen eigenen Eintrag, liegt eine
+  Vorlage in [`config/mediamtx-monitoring-path.yml`](../config/mediamtx-monitoring-path.yml);
+  eintragen ist Sache des MediaMTX-Betreibers. So entsteht keine Annahme,
+  dass LPE und Race Vision dieselbe `mediamtx.yml` besitzen.
+
+## Verhältnis zu LPE
+
+Race Vision und LPE koppeln sich ausschließlich über die REST-API
+([API.md](API.md)): LPE fragt ab, wie bei anderen Datenquellen (RACE RESULT,
+WinLaufen). Kein gemeinsamer Redis, keine gemeinsamen Dateien, keine
+gemeinsame MediaMTX-Instanz nötig.
+
+Übernommene Konventionen – LPE selbst hat Installation und Deployment, aber
+kein Upgrade-/Deinstallationsskript und kein Versionskommando; dafür ist
+gfx-engineV2 das Vorbild im selben Projektverbund:
+
+| Thema | LPE | gfx-engineV2 | Race Vision |
+|---|---|---|---|
+| Programm | `/opt/live-production-engine` | `/opt/gfx-engine` | `/opt/race-vision` |
+| Konfiguration | `/opt/…/config/production.yml`, `runtime.env` | `/etc/gfx-engine/*.yaml` + Marker | `/etc/race-vision/race-vision.yml` + Marker |
+| Zustand | `/var/lib/live-production-engine` | Redis | `/var/lib/race-vision` |
+| Logs | Journal | `/var/log/gfx-engine`, logrotate | Journal |
+| Dienstkonto | `liveproduction` | `gfxengine` | `racevision` |
+| Update | `git pull` + `deploy.sh` | `upgrade.sh`, `gfx-engine --upgrade`, Staging + Rollback | `upgrade.sh`, `race-vision --upgrade`, Staging + Rollback |
+| Deinstallation | – | `uninstall.sh` | `uninstall.sh` (`--purge`) |
+| Version | – | `VERSION`, `--version` | `VERSION` + `BUILD`, `--version` |
+| MediaMTX | prüft lokal ≥ 1.21.0, schreibt verwalteten Block | – | prüft lokal oder über API ≥ 1.21.0, schreibt nichts |
+| Redis | Pflicht | Pflicht | keins |
+
+Begründete Abweichungen: kein Pflicht-MediaMTX auf demselben Rechner (die
+Quelle darf entfernt sein), kein Schreiben in die `mediamtx.yml` (siehe
+oben), Laufdaten statt Redis (Race Vision hat keinen geteilten
+Laufzeitzustand), `BUILD` zusätzlich zu `VERSION` (auch ein Branch-Stand ist
+eindeutig erkennbar).
+
+## Ports und Netz
+
+| Richtung | Port | Zweck |
+|---|---|---|
+| eingehend | TCP 8780 (`api.port`) | REST-API; nur in vertrauenswürdigen Netzen oder über VPN/Proxy öffnen – keine Anmeldung |
+| ausgehend | RTSP der Quelle (meist TCP 8554) | Videoeingang |
+| ausgehend | RTSP des Monitoring-Ziels | Monitoring-Stream |
+| ausgehend | HTTP der MediaMTX-API (meist 9997) | nur `race-vision check` |
+
+## Geprüft
+
+| Prüfung | Ergebnis |
+|---|---|
+| `racevision/test_install.py`: `install.sh` → `--version` → zweite Installation → Upgrade (Konfiguration geändert) → gleiche Version → Upgrade mit Fehler nach dem Austausch → Upgrade mit unlesbarer Konfiguration → Deinstallation → Neuinstallation → `--purge`, alles in einem Staging-Präfix ohne root, apt, Benutzer, systemd und pip | bestanden |
+| Python-Umgebung frisch aus `requirements.txt` + `requirements-ocr.txt` (torch CPU 2.8.0, torchvision 0.23.0, docTR 1.1.0), `pip check` | bestanden, 60 s mit pip-Cache, 1,6 GB |
+| Dienst mit dieser Umgebung und leeren Modell-Caches (`HF_HOME`, `DOCTR_CACHE_DIR` wie in der Unit) gegen einen RTSP-Stream | Modelle geladen, Lauf und API wie erwartet |
+| `race-vision check` gegen den lokalen MediaMTX 1.21.0 | alle Punkte `OK` |
+| `install.sh`/`upgrade.sh` mit `sudo`, systemd-Unit, Dienstkonto, Modell-Vorabladen, Gesundheitsprüfung nach dem Upgrade | **nicht ausgeführt** – auf der Entwicklungs-VM ohne interaktives `sudo`; vor dem ersten Einsatz nachholen |

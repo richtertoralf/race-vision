@@ -9,8 +9,10 @@ Heute erkennt Race Vision Personen, verfolgt sie als Tracks, schätzt ihre
 Rolle ein und wählt je Track geeignete Originalbilder für einen späteren
 Leseversuch aus. Die Bausteine für Startnummern – Extraktion, Zuordnung zur
 Person, Nummer je Track mit Wissensstand, gesicherte Momente und
-Scheduler – sind implementiert und über eine ganze aufgezeichnete Szene
-erprobt, laufen aber nur offline und noch nicht in der Verarbeitungskette.
+Scheduler – sind implementiert. Seit Live Pipeline v1 analysiert ein Dienst
+einen laufenden RTSP-Stream (etwa von MediaMTX) dauerhaft mit demselben Code
+und gibt Ereignisse und Zustand über eine REST-API und einen
+Monitoring-Stream aus ([docs/LIVE.md](docs/LIVE.md)).
 
 ## Verantwortung
 
@@ -33,10 +35,10 @@ Video → Personen → Tracks → Athleten → BIB-Kandidaten / gesicherte Momen
 | **Track** – Tracking mit ByteTrack/Kalman und technischem Lifecycle `provisional`/`confirmed` | implementiert |
 | **Athlete / Role Assessment** – Rolle aus Bewegung, optional zusätzlich Bildmodell SigLIP2 | implementiert; `unknown` ist ein gültiges Ergebnis |
 | **BIB Candidate** (M3) – Auswahl weniger Originalbilder je Track, Export unskalierter Crops | implementiert |
-| **Gesicherte Momente, Scheduler** – Bildausschnitte je Track sichern, Auswertung nach Priorität einteilen | implementiert, nur offline genutzt |
-| **BIB-Extraktion** – Startnummernfläche finden (`feasibility_v1`) und Nummer lesen | Ergebnistypen und Localizer-Adapter implementiert; Lesen nur als Experiment mit docTR außerhalb der Abhängigkeiten |
-| **Zuordnung, Track-Evidenz** – Lesung einer Person zuordnen, Nummer je Track mit Wissenszeit | implementiert, nur offline genutzt |
-| **Observation** – Ausgabe | Personenbeobachtungen als JSONL implementiert; Offline-Track-Ansicht `bib_tracks` mit Zeitleiste; Live-BIB-Beobachtungen und öffentliche Schnittstelle sind Zielbild |
+| **Gesicherte Momente, Scheduler** – Bildausschnitte je Track sichern, Auswertung nach Priorität einteilen | implementiert, offline und im Livedienst |
+| **BIB-Extraktion** – Startnummernfläche finden (`feasibility_v1`) und Nummer lesen | Ergebnistypen und Localizer-Adapter implementiert; Lesen mit docTR als experimentellem, optionalem Leser (im Livedienst) |
+| **Zuordnung, Track-Evidenz** – Lesung einer Person zuordnen, Nummer je Track mit Wissenszeit | implementiert, offline und im Livedienst |
+| **Observation** – Ausgabe | Personenbeobachtungen als JSONL; Offline-Track-Ansicht `bib_tracks`; live: REST-API v1 mit Ereignissen und Zustand ([docs/API.md](docs/API.md)) und Monitoring-Stream |
 
 `confirmed` ist ein technischer Tracking-Zustand: Die Spur ist stabil. Er
 bestätigt weder einen Athleten noch eine Startnummer. Ebenso ist eine
@@ -73,15 +75,19 @@ Felder für Zeit, Quelle und Position stehen in
   ([docs/DENSE_QUERIES_V1.md](docs/DENSE_QUERIES_V1.md),
   [docs/BIB_EVIDENCE.md](docs/BIB_EVIDENCE.md#umsetzung-offline-code-pfad)).
   Ansicht der Läufe in der Review-Anwendung unter `/e2e`.
-- **Grenze:** Auf der Entwicklungs-VM (CPU) ist das Lesen etwa 2,7-mal zu
-  langsam für Echtzeit, schon ohne Nachfassen.
-- **Nächste Schritte:** Aufrufer der BIB-Bausteine in der Pipeline mit
-  gespeicherten Bildausschnitten; ein schnellerer Leser; Prüfung gegen eine
-  echte Ergebnisliste; Material aus dem Skilanglauf.
+- **Live Pipeline v1:** eine RTSP-Quelle dauerhaft, REST-API mit
+  Ereignis-Cursor und Time Machine, Telemetrie, Monitoring-Stream nach
+  MediaMTX, Installation als Dienst (`install.sh`, `race-vision --upgrade`).
+  Erster Livebetrieb mit einem eingespielten Crosslauf-Stream: funktioniert
+  Ende-zu-Ende, auf der Entwicklungs-CPU aber nur rund 1 analysiertes Bild/s
+  und ein Leserückstand bis 160 s – 8 statt offline 27 Zieleinläufe mit
+  plausibler Nummer im selben Abschnitt ([docs/LIVE.md](docs/LIVE.md#erster-livebetrieb-2026-09-24)).
+- **Nächste Schritte:** Messung auf Zielhardware (GPU), Dauerlauf mit einer
+  echten Kamera, Installation mit `sudo` auf einem Zielsystem, LPE als erster
+  Consumer der API; ein schnellerer oder startnummernspezifischer Leser.
 
-Nicht implementiert: BIB-Verarbeitung in der Pipeline, Leser als
-Race-Vision-Abhängigkeit, Live-Worker, öffentliche API, Startlistenabgleich,
-Integration in Produktionssysteme.
+Nicht implementiert: mehrere Quellen oder Worker, Push-Transport,
+Startlistenabgleich, Integration in Produktionssysteme.
 
 ## Kamera-Baseline
 
@@ -123,6 +129,17 @@ BIB-Kandidaten aus diesem Lauf auswählen und ausschneiden:
   --out debug/m3a-candidates
 ```
 
+Livedienst aus dem Checkout gegen einen RTSP-Stream starten (Konfiguration:
+Kopie von `config/race-vision.yml` anpassen; als Dienst installieren:
+[docs/INSTALLATION.md](docs/INSTALLATION.md)):
+
+```bash
+.venv/bin/pip install -r requirements-ocr.txt   # Leser (optional)
+./race-vision check --config meine.yml
+./race-vision run --config meine.yml
+curl -s http://127.0.0.1:8780/api/v1/status
+```
+
 Review-Anwendung lokal starten und unter `http://127.0.0.1:8770` öffnen:
 
 ```bash
@@ -137,6 +154,7 @@ Umgebung, Tests und Datenablage: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 Die wichtigsten:
 
 - [Pipeline-Verträge und Datenfluss](docs/PIPELINE.md)
+- [Live Pipeline v1](docs/LIVE.md), [API](docs/API.md), [Installation und Betrieb](docs/INSTALLATION.md)
 - [Track Lifecycle](docs/TRACK_LIFECYCLE.md)
 - [BIB-Kandidaten (M3)](docs/BIB_CANDIDATES.md)
 - [BIB-Box-Annotation und Datensatz](docs/BIB_DATASET.md)

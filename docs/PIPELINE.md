@@ -14,9 +14,12 @@ BIB-Verarbeitung sind als Komponenten implementiert und werden **offline**
 genutzt: Ergebnistypen und Adapter der Extraktion, Zuordnung, Track-Evidenz
 mit Wissensstand und Time-Machine-Abfrage, Szenenereignisse, gesicherte
 Momente und Scheduler ([BIB_EVIDENCE.md](BIB_EVIDENCE.md); Einsatz über eine
-ganze Aufnahme: [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md)). Nicht
-implementiert sind ein Aufrufer dieser Bausteine in `TrackingPipeline`, ein
-Live-Worker und eine öffentliche API.
+ganze Aufnahme: [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md)). Seit Live
+Pipeline v1 ruft der Livedienst (`racevision/live.py`) `TrackingPipeline`
+und diese Bausteine für eine RTSP-Quelle dauerhaft auf und gibt Ereignisse
+und Zustand über eine REST-API aus ([LIVE.md](LIVE.md), [API.md](API.md)).
+`TrackingPipeline` selbst bleibt ohne BIB-Bezug; die BIB-Kette hängt der
+Aufrufer an.
 
 ## Verantwortung der Ausgabe
 
@@ -52,7 +55,9 @@ Eine `TrackSummary` entsteht, wenn ein aufgezeichneter Track endet oder die
 Eingabe zu Ende ist. Die CLI schreibt Beobachtungen während des Laufs, aber
 `ObservationWriter` leert den Puffer nicht nach jedem Datensatz; alle
 Zusammenfassungen schreibt die CLI erst nach dem Lauf. Keiner dieser Wege ist
-ein Live-Publisher für BIBs.
+ein Live-Publisher für BIBs; das ist der Livedienst ([LIVE.md](LIVE.md)), der
+dieselbe Pipeline mit `retain_history=False` nutzt (keine wachsende
+Zeitleiste im Dauerbetrieb).
 
 Das M3-Kommando liest diese Beobachtungs- und Zusammenfassungsdateien. Seine
 wiederverwendbaren Funktionen brauchen weder eine Zusammenfassung noch einen
@@ -292,10 +297,11 @@ steht in [HOLDOUT_V1.md](HOLDOUT_V1.md). Vorhandene Konfiguration
 (`roles=()`, `confirmed_only=False`) oder eine explizite Auswahlentscheidung
 kann diese Policy erweitern; dafür ist keine Änderung der Heuristik nötig.
 
-Der aktuelle Code plant keine wiederholten Einschätzungen oder
-Erkennungsversuche für einen aktiven Track. Er stellt nur Berechnungen bereit,
-die keinen Trackabschluss mehr voraussetzen; wann sie inkrementell laufen,
-ist ein späterer Live-/Produktschritt.
+Die Offline-Wege planen keine wiederholten Einschätzungen oder
+Erkennungsversuche für einen aktiven Track. Im Livedienst plant `BibFlow`
+Leseversuche für aktive Tracks nach der Sicherungsregel aus
+[BIB_EVIDENCE.md](BIB_EVIDENCE.md#umsetzung-offline-code-pfad); die
+Rolleneinschätzung läuft weiterhin erst am Trackende.
 
 ## Zielansichten aus einer Beobachtungshistorie – geplant
 
@@ -306,9 +312,9 @@ zu bauen.
 
 | Ansicht | Geforderte Semantik | Vorhandener Ansatzpunkt |
 | --- | --- | --- |
-| Live-Beobachtungen | Quelle/Lauf, Track und Bild-/Medienzeitreferenz; aktuelle Personenposition; verfügbare BIB-Region, erkannter Text und getrennte numerische Modellscores. Verfügbare Erkennungsergebnisse vor Trackende ausgeben, ohne auf eine Aggregatschwelle zu warten. | `Observation` und der Pipeline-Iterator tragen derzeit nur Personenbeobachtungen. |
-| Aktueller Track-Zustand | aufgezeichneter Anwesenheitsbeginn, letzte beobachtete Position und ihre Zeit, aktuelle geordnete BIB-Kandidaten und Aggregate, Beobachtungszahlen und der verwendete Historienstand. Verfügbar, solange der Track aktiv ist. | `TrackRecord`, `assess_record()` und `profile_observations()` rechnen auf unvollständiger Historie. Es gibt keinen öffentlichen Snapshot und keinen BIB-Zustand. |
-| Abgeschlossener Track / Anwesenheitszusammenfassung | erste/letzte Anwesenheit und Dauer, Aggregation über dieselben BIB-Beobachtungen, deren Anzahl, erste/letzte BIB-Medienzeit und beste Beobachtung mit ihren ursprünglichen räumlichen und numerischen Daten. Abschluss muss von letzter Sichtbarkeit unterscheidbar sein. | `TrackSummary` fasst nur Personen-, Bewegungs- und Rollenhistorie zusammen. Es gibt keine BIB-Historie oder -Aggregation. |
+| Live-Beobachtungen | Quelle/Lauf, Track und Bild-/Medienzeitreferenz; aktuelle Personenposition; verfügbare BIB-Region, erkannter Text und getrennte numerische Modellscores. Verfügbare Erkennungsergebnisse vor Trackende ausgeben, ohne auf eine Aggregatschwelle zu warten. | Live v1: Ereignisse `track_started`, `bib_reading` (Region, Nummer, Score, Verfahren) mit `media_time` und `known_at` ([API.md](API.md)). `Observation` selbst trägt weiterhin nur Personen. |
+| Aktueller Track-Zustand | aufgezeichneter Anwesenheitsbeginn, letzte beobachtete Position und ihre Zeit, aktuelle geordnete BIB-Kandidaten und Aggregate, Beobachtungszahlen und der verwendete Historienstand. Verfügbar, solange der Track aktiv ist. | Live v1: `/api/v1/tracks/{id}` mit Kandidaten, Stütze, Zeitleiste der Wissensstände. `TrackRecord` trägt keinen BIB-Zustand. |
+| Abgeschlossener Track / Anwesenheitszusammenfassung | erste/letzte Anwesenheit und Dauer, Aggregation über dieselben BIB-Beobachtungen, deren Anzahl, erste/letzte BIB-Medienzeit und beste Beobachtung mit ihren ursprünglichen räumlichen und numerischen Daten. Abschluss muss von letzter Sichtbarkeit unterscheidbar sein. | Live v1: `track_ended` (Stand zum Trackende) und `tracks_final.jsonl` (Endstand nach Late Binding). `TrackSummary` fasst weiterhin nur Personen-, Bewegungs- und Rollenhistorie zusammen. |
 
 Ein Track ohne BIB-Ergebnis hat trotzdem Anwesenheit. Fehlende Erkennung darf
 nicht als Beweis gelten, dass keine BIB getragen wird. Live-Beobachtungen
@@ -362,14 +368,14 @@ Basis; ein Erweiterungspunkt zählt nicht als implementierte BIB-Funktion.
 | --- | --- | --- | --- |
 | 1 | Athleten-Tracking und BIB-Erkennung getrennt | Bereits unterstützt | Tracking kennt keine Erkennung; Extraktion, Zuordnung und Track-Evidenz sind eigene Komponenten und hängen nur über Track-Schlüssel und Medienzeit am Track. [`pipeline.py`](../racevision/pipeline.py), [`bib_evidence.py`](../racevision/bib_evidence.py), [`bib_track.py`](../racevision/bib_track.py). |
 | 2 | Track beginnt vor der ersten BIB-Erkennung | Bereits unterstützt | Tracking hat keine BIB-Abhängigkeit. Anwesenheit besteht ohne Nummer; `tracking_first_seen` hält den internen Beginn getrennt vom Beobachtungsbeginn fest. [`tracking/bytetrack.py`](../racevision/tracking/bytetrack.py), [`summary.py`](../racevision/summary.py). |
-| 3 | Live-BIB-Beobachtungen vor Trackende ausgeben | Teilweise unterstützt | Kausale Sicherung, Einteilung und Aggregation existieren als Komponenten und laufen offline in Medienzeit; ein Aufrufer in der Pipeline, ein echter Worker und eine Ausgabe fehlen. [`moments.py`](../racevision/moments.py), [`scheduler.py`](../racevision/scheduler.py), [`bib_track.py`](../racevision/bib_track.py). |
+| 3 | Live-BIB-Beobachtungen vor Trackende ausgeben | Bereits unterstützt (Live v1) | Der Livedienst sichert, teilt ein, liest und gibt Lesungen und Zustandsänderungen als Ereignisse aus, sobald sie bekannt sind – vor oder nach dem Trackende. Auf der Entwicklungs-CPU oft erst nach dem Trackende ([LIVE.md](LIVE.md#erster-livebetrieb-2026-09-24)). [`live.py`](../racevision/live.py), [`bib_flow.py`](../racevision/bib_flow.py), [`live_state.py`](../racevision/live_state.py). |
 | 4 | Personen- und BIB-Positionen erhalten | Teilweise unterstützt | Personenboxen, Crop-Ursprung, Originalbildmaße und BIB-Regionen im Gesamtbild (`BibEvidence`) sind vorhanden; eine öffentliche Projektion nicht. [`observation.py`](../racevision/observation.py), [`bib_evidence.py`](../racevision/bib_evidence.py). |
 | 5 | Mehrere BIB-Beobachtungen eines Tracks aggregieren | Teilweise unterstützt | `Aggregation` berechnet Nummernkandidaten, Stütze und Status je Track zu jeder Wissenszeit; genutzt offline, nicht aus der Pipeline. [`bib_track.py`](../racevision/bib_track.py). |
 | 6 | Live-Beobachtung und abgeschlossene Zusammenfassung teilen Daten | Teilweise unterstützt | Personenbeobachtungen speisen denselben `TrackRecord` wie die Zusammenfassung. Der BIB-Zustand ist eine reine Funktion der angehängten Evidenz (jeder Wissensstand rekonstruierbar); in `TrackRecord`/`TrackSummary` ist er noch nicht eingebunden. [`pipeline.py`](../racevision/pipeline.py), [`bib_track.py`](../racevision/bib_track.py). |
 | 7 | Keine unnötige Consumer-, Produktions-, GFX- oder Rennlogik | Bereits unterstützt | Der Kern verarbeitet Bilder und trifft technische Auswahl, ohne Startlisten, Ergebnisklassen oder Grafikplanung. Debugdarstellung und Review/Evaluation sind getrennte Nutzungen. [`pipeline.py`](../racevision/pipeline.py), [`bib_offline.py`](../racevision/bib_offline.py), [`draw.py`](../racevision/draw.py). |
 | 8 | Zahlenwerte ohne qualitative Ersetzung erhalten | Teilweise unterstützt | Detektions-, Rollen- und M3-Werte bleiben numerisch und getrennt; BIB-Scores stehen je Verfahren mit `Producer`, Aggregate mit Stütze. Technische Lifecycle- und Rollenlabels bestehen daneben; in der Pipeline gibt es noch keine BIB-Werte. [`observation.py`](../racevision/observation.py), [`bib_evidence.py`](../racevision/bib_evidence.py), [`bib_track.py`](../racevision/bib_track.py). |
 | 9 | Eindeutige Zuordnung zu Medienzeit und Bild | Teilweise unterstützt | Quelle/Lauf, ungerundete Mediensekunden, Analyse-/Decoder-Indizes, Bildmaße und Zeitherkunft bleiben erhalten. Rohe PTS/Zeitbasis, Ausgabezeit und exakte Replay-Zuordnung liegen außerhalb der Implementierung. [`video.py`](../racevision/video.py), [`observation.py`](../racevision/observation.py), [`bib_pixels.py`](../racevision/bib_pixels.py). |
-| 10 | Architektur erlaubt spätere API-/Event-Ausgabe | Bereits unterstützt | Der Kern liefert Daten ohne Transportabhängigkeit; Dateischreiber und Review-HTTP sind Adapter. Öffentlicher BIB-Vertrag und Publisher fehlen noch. [`pipeline.py`](../racevision/pipeline.py), [`observation.py`](../racevision/observation.py), [`summary.py`](../racevision/summary.py). |
+| 10 | Architektur erlaubt spätere API-/Event-Ausgabe | Bereits unterstützt | Der Kern liefert Daten ohne Transportabhängigkeit; REST-API v1 mit Ereignis-Cursor ist ein Adapter darüber ([API.md](API.md)). [`pipeline.py`](../racevision/pipeline.py), [`live_state.py`](../racevision/live_state.py), [`live_api.py`](../racevision/live_api.py). |
 
 ## Konkrete Lücken und kleinste nächste Schritte
 
@@ -380,10 +386,10 @@ Verzeichnisse oder den Ersatz von Tracking oder M3.
 | Priorität | Lücke | Kleinste nächste Aufgabe und betroffene Module |
 | --- | --- | --- |
 | erledigt (2026-09-23) | Keine Ergebnistypen für Localization/Recognition. | `racevision/bib_evidence.py` (`BibQuery`, `BibAttempt`, `BibEvidence`, `Producer`) mit Geometrie im Gesamtbild, Bildreferenz, getrennten Verfahrensscores und leerem Ergebnis als technischem Ausgang; Adapter `racevision/bib_localizer.py`. Zuordnung und Track-Evidenz folgen ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)). |
-| nächste Implementierung | Kein Extraktor in der Pipeline; `feasibility_v1` und docTR existieren als Adapter bzw. Experiment ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)). | Einen `BibExtractor` über vorhandene Kandidaten-Pixel aufrufen (`collect_candidate_crops()` → `BibQuery`). Lokalisieren und Lesen sind keine Pflichtschritte in fester Reihenfolge: Ein Extraktor kann beides liefern. Keine Startlisten- oder Produktionsentscheidungen. |
-| nächste Implementierung | Der Offline-Pfad mit Abschluss/Replay kann keine Live-BIB-Ergebnisse liefern. | Gesicherte Momente, Scheduler und Aggregation laufen bereits kausal in Medienzeit (offline, `review/sched_run.py`). Fehlt: ihr Aufruf aus `TrackingPipeline` mit gespeicherten Bildausschnitten statt Replay, ein echter Worker und eine zeitnahe Ausgabe. `timeline`, `summaries` und Record-Historien wachsen heute mit dem Lauf; diese Aufbewahrung nicht unverändert für einen Dauer-Worker übernehmen. |
+| erledigt, Live v1 (2026-09-24) | Kein Extraktor im laufenden Pfad. | Der Livedienst ruft docTR (`racevision/doctr_reader.py`, optional) über `BibFlow` auf gesicherten Ausschnitten auf; `TrackingPipeline` bleibt ohne Extraktor. `feasibility_v1` ist im Livepfad nicht angebunden. |
+| erledigt, Live v1 (2026-09-24) | Der Offline-Pfad mit Abschluss/Replay kann keine Live-BIB-Ergebnisse liefern. | `racevision/live.py`: RTSP-Eingang, gesicherte Ausschnitte (JPEG) statt Replay, ein Worker, Ereignisse und Zustand über REST; `TrackingPipeline(retain_history=False)` ([LIVE.md](LIVE.md)). |
 | erledigt offline (2026-09-24) | Keine gemeinsame BIB-Historie für Live-, aktuelle und abgeschlossene Ansicht. | Anhängende Evidenz je Track mit Wissenszeit, `TrackBibState` zu jeder Wissenszeit, Track-Ansicht `racevision.bib_tracks/1` mit Zeitleiste und Versuchsverlauf ([BIB_EVIDENCE.md](BIB_EVIDENCE.md#ausgabe-eines-laufs)). Offen: Einbindung in Record- und Summary-Grenzen der Pipeline. |
-| später | Keine öffentliche API, kein Event-Transport, keine Ausgabezeit, kein Live-Ingest. | Wenn Vertrag und inkrementeller Pfad getestet sind, einen Consumer-Adapter und Live-Quellen ergänzen; dort Ausgabezeit und Uhrenzuordnung festlegen. Mehrere Worker und bewegte Kameras (Issue [#1](https://github.com/richtertoralf/race-vision/issues/1)) bleiben eigene Arbeit. |
+| teilweise erledigt, Live v1 | Keine öffentliche API, kein Event-Transport, keine Ausgabezeit, kein Live-Ingest. | REST-API v1 mit Ereignis-Cursor, `recorded_at` (UTC) und RTSP-Eingang sind implementiert ([API.md](API.md)). Offen: Uhrzuordnung Medienzeit ↔ Wettkampf-/LPE-Zeit (heute nur ein Empfangsanker je Lauf), mehrere Quellen und Worker, bewegte Kameras (Issue [#1](https://github.com/richtertoralf/race-vision/issues/1)). |
 
 ## Verhältnis zu GitHub-Issue #2
 

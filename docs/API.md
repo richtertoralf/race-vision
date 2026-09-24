@@ -1,0 +1,213 @@
+# Race-Vision-API v1
+
+Primärer Ort für den maschinenlesbaren Vertrag des Livebetriebs
+([LIVE.md](LIVE.md)). HTTP/REST, nur lesend, JSON, Standardbibliothek
+(`racevision/live_api.py`). Die API ist der vorgesehene Integrationsweg für
+LPE und andere Consumer: Sie funktioniert gleich, ob der Consumer auf
+demselben Rechner, im selben Netz oder entfernt läuft; sie setzt keinen
+gemeinsamen Speicher, keine gemeinsamen Dateien und keine gemeinsame
+MediaMTX-Instanz voraus.
+
+**Stand (2026-09-24):** implementiert und gegen einen laufenden Dienst
+abgefragt (Beispiele unten stammen daraus, gekürzt). Noch kein Consumer
+angebunden; LPE nutzt die API noch nicht.
+
+## Grundsätze
+
+- **Pull.** Consumer fragen ab. `GET /api/v1/events?since=<cursor>` liefert
+  alle Änderungen seit dem letzten Abruf; die übrigen Endpunkte liefern den
+  aktuellen Zustand. Push (SSE/WebSocket) ist nicht Teil von v1.
+- **Zwei Zeitachsen.** `media_time`: wann etwas im Bild war. `known_at`: ab
+  wann Race Vision es wusste. Beide in Sekunden **eines Laufs**. Eine Nummer
+  kann Sekunden oder Minuten nach dem Trackende bekannt werden und gilt
+  trotzdem für die frühere Medienzeit desselben Tracks (Late Binding).
+  `recorded_at` ist die UTC-Wanduhr des Dienstes beim Schreiben eines
+  Ereignisses. Zeitmodell: [LIVE.md](LIVE.md#zeitmodell-im-livebetrieb).
+- **Identitäten.** `source_id` (aus `race-vision.yml`), `run_id` (eine
+  Verbindung zur Quelle; nach einer Neuverbindung neu), `track_id` (eindeutig
+  nur innerhalb eines Laufs). Ein Track ist immer `(run_id, track_id)`.
+- **Keine fachliche Entscheidung.** `plausible` ist eine benannte Regel über
+  die Evidenz ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)), keine bestätigte
+  Startnummer. „Keine Lesung“ ist ein technisches Ergebnis, keine Aussage
+  über den Athleten. Startlisten, Ergebnisse und Produktionsentscheidungen
+  bleiben beim Consumer.
+- **Zahlen bleiben Zahlen.** Scores, Stütze und Bildanzahl werden
+  mitgeliefert, nicht in Klassen übersetzt.
+
+## Endpunkte
+
+| Endpunkt | Zweck |
+|---|---|
+| `GET /api/v1/status` | Dienst, Version, Quelle, Pipeline, Monitoring, Ereignis-Epoche, letzte Telemetriezeile |
+| `GET /api/v1/sources` | die Quelle (v1: genau eine) mit Verbindungsstatus |
+| `GET /api/v1/runs` | laufende und noch gehaltene Läufe mit Uhranker |
+| `GET /api/v1/tracks?state=all\|active\|ended&run_id=` | aktive und kürzlich beendete Tracks (15 min nach Ende) |
+| `GET /api/v1/tracks/{track_id}?run_id=` | ein Track mit BIB-Stand, Zeitleiste, Lesungen, Versuchen, Linienquerungen |
+| `GET /api/v1/events?since=<cursor>&limit=` | Ereignisse in Wissensreihenfolge |
+| `GET /api/v1/lookup?media_time=&known_at=&run_id=` | Time Machine: wer war zur Medienzeit da, was war zum Wissenszeitpunkt bekannt |
+| `GET /api/v1/telemetry?seconds=` | Telemetriezeilen der letzten Sekunden (höchstens 3600) |
+
+Ohne `run_id` gilt der aktuelle Lauf. Fehler: HTTP 400 (ungültiger
+Parameter) oder 404 (unbekannter Endpunkt, unbekannter oder nicht mehr
+gehaltener Track), jeweils `{"error": "…"}`. Keine Authentisierung: den Port
+nur in vertrauenswürdigen Netzen öffnen ([INSTALLATION.md](INSTALLATION.md#ports-und-netz)).
+
+## Ereignisse und Cursor
+
+```bash
+curl -s 'http://racevision:8780/api/v1/events?since=0f4c1cfc8afc:14&limit=500'
+```
+
+```json
+{
+  "epoch": "0f4c1cfc8afc",
+  "events": [ … ],
+  "next": "0f4c1cfc8afc:170",
+  "reset": false,
+  "gap": false,
+  "oldest_sequence": 1,
+  "latest_sequence": 170,
+  "more": false
+}
+```
+
+- `sequence` ist streng monoton innerhalb einer **Epoche** (eine laufende
+  Dienstinstanz). Der Cursor ist `"<epoch>:<sequence>"`; Zeitstempel sind
+  kein Cursor.
+- Ohne `since` beginnt die Antwort beim ältesten gehaltenen Ereignis.
+- `next` ist der Cursor für den nächsten Abruf; `more: true` heißt, dass
+  wegen `limit` (Standard 1000, höchstens 10 000) noch Ereignisse folgen.
+- `reset: true`: Der Cursor gehört zu einer anderen Epoche (Dienst neu
+  gestartet) oder liegt in der Zukunft. Die Antwort beginnt beim ältesten
+  Ereignis; der Consumer sollte seinen Zustand aus `/tracks` neu aufbauen.
+- `gap: true`: Ereignisse zwischen Cursor und `oldest_sequence` sind aus dem
+  Speicher gefallen (gehalten werden 100 000). Vollständig bleiben sie in
+  `runs/<run_id>/events.jsonl` auf dem Race-Vision-Rechner.
+
+Alle Ereignisse tragen `sequence`, `type`, `source_id`, `run_id`, `track_id`
+(oder `null`), `media_time`, `known_at` und `recorded_at`.
+
+| `type` | Wann | `media_time` / `known_at` | weitere Felder |
+|---|---|---|---|
+| `run_started` | Verbindung zur Quelle steht | `null` / `null` | `width`, `height`, `source_fps` |
+| `run_ended` | Stream beendet, abgebrochen oder Dienst gestoppt | Live-Kante / Live-Kante | `reason` |
+| `track_started` | erste Beobachtung eines Tracks | erste Medienzeit / Live-Kante beim Verarbeiten | `lifecycle` (`provisional`/`confirmed`), `bbox` |
+| `line_crossed` | Fußpunkt quert eine Szenenlinie | interpolierte Querung / Live-Kante | `line`, `direction` (+1 = zur Kamera, bei der Crosslauf-Szene) |
+| `bib_reading` | eine Zahlenlesung wurde einem Track zugeordnet | Bild der Lesung / Ende der Auswertung | `number`, `score`, `query_track_id`, `reason`, `producer`, `region` |
+| `bib_candidates_changed` | Leader, Status oder Kandidaten eines Tracks ändern sich (auch `no_attempt` → `no_reading`) | letzte Lesung des Leaders / Ende der Auswertung | `leader`, `status`, `leader_evidence_span`, `candidates` (`[Nummer, Bilder, Stütze]`), `track_first_seen`, `track_last_seen` |
+| `bib_plausible` | der Status wird `plausible` oder der plausible Leader wechselt | wie oben | `bib`, `leader_evidence_span`, `track_first_seen`, `track_last_seen`, `track_active` |
+| `track_ended` | der Tracker gibt den Track auf | letzte Medienzeit / Live-Kante | `first_seen`, `lifecycle`, `role`, `bib` (Stand zu diesem Zeitpunkt) |
+
+Ein Track kann nach `track_ended` noch `bib_*`-Ereignisse bekommen. Fällt
+ein plausibler Track durch neue Evidenz zurück, zeigt das ein
+`bib_candidates_changed` mit dem neuen Status.
+
+Beispiel aus dem Test (Track 42 querte die Ziellinie bei 33,1 s, wurde
+zuletzt bei 36,9 s gesehen; die Nummer war erst bei 56,4 s plausibel):
+
+```json
+{"sequence": 71, "type": "bib_plausible", "source_id": "finish01",
+ "run_id": "20260924T194532-5a8ff6", "track_id": 42,
+ "media_time": 35.459, "known_at": 56.439, "bib": "553",
+ "leader_evidence_span": [34.259, 35.459],
+ "track_first_seen": 25.012, "track_last_seen": 36.948, "track_active": false,
+ "recorded_at": "2026-09-24T17:46:29.181Z"}
+```
+
+```json
+{"sequence": 15, "type": "bib_reading", "source_id": "finish01",
+ "run_id": "20260924T194532-5a8ff6", "track_id": 2,
+ "media_time": 3.024, "known_at": 14.781, "number": "554", "score": 1.0,
+ "query_track_id": 2, "reason": "query_person", "producer": "doctr_spotter",
+ "region": [799.3, 375.6, 826.9, 391.6], "recorded_at": "2026-09-24T17:45:47.644Z"}
+```
+
+```json
+{"sequence": 19, "type": "line_crossed", "source_id": "finish01",
+ "run_id": "20260924T194532-5a8ff6", "track_id": 9,
+ "media_time": 17.473, "known_at": 18.646, "line": "ziellinie", "direction": 1,
+ "recorded_at": "2026-09-24T17:45:51.386Z"}
+```
+
+## Aktueller Zustand
+
+`GET /api/v1/tracks/42` (gekürzt):
+
+```json
+{
+  "run_id": "20260924T194532-5a8ff6", "track_id": 42, "active": false,
+  "first_seen": 25.012, "last_seen": 36.948,
+  "started_known_at": 25.945, "ended_known_at": 40.255,
+  "lifecycle": "confirmed", "role": "unknown", "bbox": [767.5, 195.3, 973.0, 716.3],
+  "bib": {"leader": "553", "status": "plausible", "known_at": 58.771,
+          "attempts": 5, "readings": 3,
+          "candidates": [{"number": "553", "frames": 3, "support": 2.938,
+                          "first_media_time": 34.259, "last_media_time": 36.948,
+                          "partial_of": []}]},
+  "readings": [{"number": "553", "score": 0.938, "media_time": 34.259, "known_at": 50.403,
+                "reason": "query_person", "producer": "doctr_spotter", "…": "…"}],
+  "bib_timeline": [
+    {"known_at": 43.221, "leader": null, "status": "no_reading", "readings": 0, "candidates": []},
+    {"known_at": 50.403, "leader": "553", "status": "unresolved", "readings": 1, "candidates": [["553", 1, 0.938]]},
+    {"known_at": 56.439, "leader": "553", "status": "plausible", "readings": 2, "candidates": [["553", 2, 1.938]]},
+    {"known_at": 58.771, "leader": "553", "status": "plausible", "readings": 3, "candidates": [["553", 3, 2.938]]}],
+  "line_crossings": [{"kind": "cross", "name": "ziellinie", "media_time": 33.128, "direction": 1,
+                      "known_at": 34.259}],
+  "attempt_history": [[43.221, false], [45.354, false], [50.403, true], [56.439, true], [58.771, true]]
+}
+```
+
+`bib_timeline` enthält jeden Wissensstand: Der Stand zu einem Wissenszeitpunkt
+k ist der letzte Eintrag mit `known_at ≤ k`. `GET /api/v1/tracks` liefert
+dieselben Grundfelder ohne Lesungen und Zeitleiste für alle gehaltenen Tracks.
+
+## Time Machine
+
+```bash
+curl -s 'http://racevision:8780/api/v1/lookup?media_time=30.0&known_at=40.0'
+```
+
+liefert alle Tracks, die zur Medienzeit 30,0 s im Bild waren, mit dem Stand,
+der bei Wissenszeit 40,0 s bekannt war (ohne `known_at`: jetzt). Jeder
+Eintrag trägt `leader`, `status`, `leader_evidence_span` und `projected`:
+`true`, wenn die abgefragte Medienzeit außerhalb der eigenen Lesungen des
+Leaders liegt – die Nummer gilt dann nur über die Track-Identität.
+
+## Status und Telemetrie
+
+`GET /api/v1/status` (gekürzt):
+
+```json
+{
+  "api_version": "1", "service": "race-vision", "version": "0.1.0",
+  "commit": "3273425", "branch": "feat/live-pipeline-v1", "dirty": true,
+  "started_at": "2026-09-24T17:28:15.586Z", "now": "2026-09-24T17:28:58.880Z",
+  "pipeline": {"running": true, "analysis_frames": 32, "extractor": "doctr", "worker": "busy"},
+  "source": {"id": "finish01", "url": "rtsp://127.0.0.1:8554/racevision-test/finish01",
+             "connected": true, "state": "connected", "error": null, "reconnects": 0,
+             "run_id": "20260924T192822-e9b70c", "live_edge": 35.131, "frames_received": 508},
+  "monitoring": {"enabled": true, "state": "publishing", "dropped": 0, "restarts": 0, "…": "…"},
+  "events": {"epoch": "c6651548c92c", "latest_sequence": 17},
+  "telemetry": {"live_edge": 34.664,
+                "analysis": {"fps": 1.0, "lag_s": 1.8, "…": "…"},
+                "tracks": {"active": 2, "confirmed": 1, "plausible": 0, "unresolved": 0},
+                "jobs": {"pending": {"base": 2, "follow_up": 0}, "oldest_pending_s": 49.5,
+                         "deadline_margin_s": {"15": -34.5, "60": 10.5},
+                         "outcomes": {"no_hit": 37, "executed": 10}, "load": 0.5, "…": "…"}}
+}
+```
+
+`source.state`: `starting`, `connected`, `disconnected` (Lauf beendet,
+Neuverbindung folgt) oder `unreachable` (Quelle antwortet nicht, `error`
+nennt den Grund). Passwörter in URLs werden als `***` ausgegeben. Die
+Telemetriefelder sind in [LIVE.md](LIVE.md#telemetrie) beschrieben.
+
+## Stabilität
+
+Für v1 gelten als stabil: Pfade und Parameter oben, die Felder
+`sequence`, `type`, `source_id`, `run_id`, `track_id`, `media_time`,
+`known_at`, `recorded_at`, die Ereignistypen und ihre genannten Felder,
+das Cursor-Format und die Bedeutung von `reset`/`gap`. Neue Felder können
+hinzukommen; Consumer ignorieren unbekannte Felder. Telemetriefelder sind
+Betriebsdaten und können sich mit der Messung ändern. Eine inkompatible
+Änderung bekommt einen neuen Pfad (`/api/v2/`).

@@ -13,7 +13,8 @@ ist, wird die Komponente nicht verwendet.
 Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2 und für M3a.
 Am 2026-09-23 nachgetragen: BIB-Localizer `feasibility_v1` und der
 Textdetektor des Localization-Smoke-Tests – beide wurden verwendet, bevor sie
-hier eingetragen waren.
+hier eingetragen waren. Am 2026-09-24 für Live Pipeline v1 geprüft: docTR als
+optionaler Leser samt mitgezogener Pakete und `PyYAML`.
 
 ---
 
@@ -109,17 +110,30 @@ Modells zu klären. Die Holdout-Videos werden nur zur Evaluation verwendet.
 
 ---
 
-## Localization-Smoke-Test (docTR)
+## docTR (Smoke-Test, OCR-Versuch, Leser im Livedienst)
 
 | | |
 |---|---|
-| Paket | `python-doctr` 1.1.0 – **Apache-2.0** (laut Paketmetadaten) |
-| Modell | `db_mobilenet_v3_large`, nur die Detection-Stufe, vortrainierte Gewichte über docTR |
-| Verwendung | nur im historischen Smoke-Test `review/localize_smoke.py`; nicht in `requirements.txt`, nicht in der Pipeline |
+| Paket | `python-doctr` 1.1.0 – **Apache-2.0** (Paketmetadaten und `LICENSE` im Repository <https://github.com/mindee/doctr>) |
+| Modelle | Livedienst und OCR-Versuch: `db_resnet50` (Textdetektion) + `parseq` (Erkennung); Smoke-Test: `db_mobilenet_v3_large` |
+| Gewichte | vom Herausgeber Mindee über `doctr-static.mindee.com` bereitgestellt, von docTR beim ersten Gebrauch geladen |
+| Verwendung | optionale Abhängigkeit `requirements-ocr.txt`; Leser `racevision/doctr_reader.py` im Livedienst (`bib.extractor: doctr`), experimentell |
 
-Die Lizenz der vortrainierten docTR-Gewichte wurde nicht gesondert geprüft.
-Für eine Verwendung über den abgeschlossenen Smoke-Test hinaus ist das
-nachzuholen.
+**Offen:** Für die vortrainierten Gewichte gibt es keine eigene
+Lizenzangabe; das Repository erklärt „Distributed under the Apache 2.0
+License“. Welche Daten zum Training dienten und ob die Gewichte ausdrücklich
+unter Apache-2.0 stehen, ist nicht geprüft. Vor einem kommerziellen Einsatz
+beim Herausgeber klären; bis dahin gilt docTR hier als experimenteller Leser.
+
+Mitgezogene Pakete von docTR: `torchvision` (BSD-3-Clause), `opencv-python`
+(Apache-2.0), `shapely` (BSD-3-Clause), `pypdfium2` (Apache-2.0/BSD-3-Clause),
+`rapidfuzz` (MIT), `langdetect` (MIT/Apache-2.0), `h5py` (BSD-3-Clause),
+`anyascii` (ISC), `validators` (MIT), `pyclipper` (MIT), `onnx` (Apache-2.0),
+`protobuf` (BSD-3-Clause), `ml_dtypes` (Apache-2.0). Das Rad von
+`opencv-python` bringt FFmpeg-Bibliotheken (LGPL-2.1+) und Qt5 (LGPL-3.0) als
+gemeinsame Bibliotheken mit; sie werden dynamisch geladen und unverändert
+verwendet – Weak Copyleft ohne Wirkung auf den Race-Vision-Code, wie bei
+ffmpeg unten.
 
 ---
 
@@ -154,6 +168,7 @@ Das zugrundeliegende Kalman-Filter-Modell stammt aus derselben Linie
 | `numpy` | 2.5.3 | BSD-3-Clause |
 | `scipy` | 1.18.1 | BSD-3-Clause |
 | `pillow` | 12.3.0 | MIT-CMU |
+| `PyYAML` | 6.0.3 | MIT (`race-vision.yml`; zuvor schon mittelbar über `transformers` installiert) |
 
 M2 hat **keine** neue Laufzeitabhängigkeit gebracht. Die visuelle
 Rollenklassifikation läuft über dasselbe `transformers`/`torch`, das der

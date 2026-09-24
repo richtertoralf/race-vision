@@ -132,8 +132,13 @@ cat <<HINWEIS
 Race Vision installiert: $("$CLI_LINK" --version)
 
 Der Dienst ist weder aktiviert noch gestartet. Nächste Schritte:
-  1. Quelle und Monitoring-Ziel eintragen:  sudo nano $CONFIG_FILE
-  2. Umgebung und Erreichbarkeit prüfen:     sudo race-vision check
-  3. Dienst aktivieren und starten:          sudo systemctl enable --now $UNIT
-  4. Status:                                 curl http://127.0.0.1:8780/api/v1/status
+  1. Quelle und Monitoring-Ziel eintragen:  sudo editor $CONFIG_FILE
+  2. Konfiguration prüfen (wie nginx -t):    sudo race-vision check
+  3. Dienst einmal aktivieren und starten:   sudo systemctl enable --now $UNIT
+     (startet danach bei jedem Systemstart)
+  4. Kontrolle:                              systemctl status $UNIT
+                                             journalctl -u $UNIT -f
+                                             curl http://127.0.0.1:8780/api/v1/status
+Nach späteren Änderungen an der Konfiguration:
+  sudo race-vision check && sudo systemctl restart $UNIT
 HINWEIS

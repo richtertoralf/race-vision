@@ -25,21 +25,17 @@ import argparse
 import json
 import logging
 import os
-import shutil
 import signal
-import socket
 import subprocess
 import sys
 import threading
 import time
-import urllib.request
 from collections import deque
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from .bib_flow import BibFlow
 from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
-from .live_config import ConfigError, LiveConfig, api_status_url, load, redact
+from .live_config import ConfigError, LiveConfig, load, redact
 from .live_state import EventLog, LiveState, utc_now
 from .moments import CapturePolicy, MomentStore
 from .scene import Scene
@@ -50,8 +46,8 @@ from .video import VideoError
 log = logging.getLogger("racevision.live")
 
 ROOT = Path(__file__).resolve().parent.parent
-MIN_MEDIAMTX_VERSION = (1, 21, 0)          # same minimum as live-production-engine and mediamtx-monitor
 RECENT_READING_S = 1.0                     # BIB regions shown on the monitoring frame
+EXIT_CONFIG = 2                            # invalid configuration; systemd: RestartPreventExitStatus=2
 
 
 # -- version -----------------------------------------------------------------
@@ -484,128 +480,34 @@ class LiveService:
         return 0
 
 
-# -- check ---------------------------------------------------------------------------
-
-def _version_tuple(text: str):
-    digits = text.strip().lstrip("v").split("-")[0].split(".")
-    try:
-        return tuple(int(d) for d in digits[:3])
-    except ValueError:
-        return None
-
-
-def _mediamtx_api_version(api: str) -> str:
-    with urllib.request.urlopen(api.rstrip("/") + "/v3/info", timeout=5) as response:
-        return json.loads(response.read().decode("utf-8")).get("version", "")
-
-
-def check(config: LiveConfig) -> int:
-    """Dependency and reachability check; exit code 1 when something required fails."""
-    results: list[tuple[str, str, str]] = []
-
-    def report(level: str, what: str, detail: str) -> None:
-        results.append((level, what, detail))
-        print(f"{level:5s} {what}: {detail}")
-
-    report("OK", "config", config.path or "(in memory)")
-    report("OK", "version", " ".join(f"{k}={v}" for k, v in version_info().items()))
-    for tool in ("ffmpeg", "ffprobe"):
-        path = shutil.which(tool)
-        report("OK" if path else "FAIL", tool, path or "not found (apt install ffmpeg)")
-
-    def mediamtx(label: str, url: str, api: str) -> None:
-        minimum = ".".join(map(str, MIN_MEDIAMTX_VERSION))
-        if api:
-            try:
-                version = _mediamtx_api_version(api)
-            except Exception as exc:
-                report("WARN", f"{label} MediaMTX", f"API {api} not reachable ({exc}); version unknown")
-                return
-            parsed = _version_tuple(version)
-            level = "OK" if parsed is not None and parsed >= MIN_MEDIAMTX_VERSION else "FAIL"
-            report(level, f"{label} MediaMTX", f"{version} via {api} (minimum {minimum})")
-            return
-        host = urlsplit(url).hostname or ""
-        local_binary = "/usr/local/bin/mediamtx"
-        if host in ("127.0.0.1", "localhost", "::1") and os.access(local_binary, os.X_OK):
-            output = subprocess.run([local_binary, "--version"], capture_output=True, text=True).stdout
-            parsed = _version_tuple(output)
-            level = "OK" if parsed is not None and parsed >= MIN_MEDIAMTX_VERSION else "FAIL"
-            report(level, f"{label} MediaMTX", f"{output.strip()} (local binary; minimum {minimum})")
-        else:
-            report("INFO", f"{label} MediaMTX", f"version not checked: remote host without mediamtx_api "
-                                                f"(minimum {minimum})")
-
-    source = StreamSource(config.source.url, config.source.id, config.source.rtsp_transport, probe_timeout=10)
-    try:
-        info = source.probe()
-        report("OK", "source", f"{redact(config.source.url)}: {info.width}x{info.height}, {info.fps:.2f} fps")
-    except VideoError as exc:
-        # A camera that is not publishing yet is normal before an event; the service keeps retrying.
-        report("WARN", "source", f"{redact(config.source.url)} not readable now: {str(exc).strip().splitlines()[-1]}")
-    mediamtx("source", config.source.url, config.source.mediamtx_api)
-
-    if config.monitoring.enabled:
-        target = urlsplit(config.monitoring.publish_url)
-        port = target.port or (322 if target.scheme == "rtsps" else 8554)
-        try:
-            socket.create_connection((target.hostname, port), timeout=5).close()
-            report("OK", "monitoring target", f"{target.hostname}:{port} reachable")
-        except OSError as exc:
-            report("WARN", "monitoring target", f"{target.hostname}:{port} not reachable ({exc.strerror or exc})")
-        mediamtx("monitoring", config.monitoring.publish_url, config.monitoring.mediamtx_api)
-    else:
-        report("INFO", "monitoring", "disabled")
-
-    if config.bib.extractor == "doctr":
-        try:
-            import doctr  # noqa: F401
-
-            report("OK", "extractor", f"doctr {getattr(doctr, '__version__', '?')}")
-        except ImportError:
-            report("FAIL", "extractor", "doctr not installed (requirements-ocr.txt) -- or set bib.extractor: none")
-    else:
-        report("INFO", "extractor", "none: tracking only, no BIB evidence")
-    if config.scene.file:
-        try:
-            scene = Scene.load(config.scene.file)
-            zones = [z.name for z in scene.zones]
-            ok = not config.scene.near_zone or config.scene.near_zone in zones
-            report("OK" if ok else "FAIL", "scene",
-                   f"{config.scene.file}: zones {zones}, lines {[l.name for l in scene.lines]}")
-        except (OSError, ValueError, KeyError) as exc:
-            report("FAIL", "scene", f"{config.scene.file}: {exc}")
-    storage = Path(config.storage.dir)
-    probe = storage if storage.exists() else storage.parent
-    report("OK" if os.access(probe, os.W_OK) else "WARN", "storage",
-           f"{storage} {'writable' if os.access(probe, os.W_OK) else 'not writable for this user'}")
-    if config.api.enabled:
-        url = api_status_url(config)
-        try:
-            with urllib.request.urlopen(url, timeout=2) as response:
-                running = json.loads(response.read().decode("utf-8")).get("service") == "race-vision"
-            report("INFO", "api", f"{url}: {'answers (service running)' if running else 'answers, not Race Vision'}")
-        except OSError:
-            report("INFO", "api", f"{url}: no answer (service not running, or port used by something else)")
-    else:
-        report("INFO", "api", "disabled")
-    return 1 if any(level == "FAIL" for level, _, _ in results) else 0
-
-
 # -- entry -----------------------------------------------------------------------------
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="race-vision", description="Race Vision live service")
     parser.add_argument("command", choices=("run", "check"))
     parser.add_argument("--config", default=os.environ.get("RACE_VISION_CONFIG", "/etc/race-vision/race-vision.yml"))
+    parser.add_argument("--config-only", action="store_true",
+                        help="check: only the file, local permissions and the device, no network checks")
     args = parser.parse_args(argv)
+    if args.command == "check":
+        from .live_check import run_check
+
+        return run_check(args.config, config_only=args.config_only)
+
+    # An invalid operator configuration exits with EXIT_CONFIG; the systemd unit does not restart on
+    # it (RestartPreventExitStatus), because retrying cannot help. Runtime failures exit otherwise and
+    # are restarted.
     try:
         config = load(args.config)
     except ConfigError as exc:
-        print(f"race-vision: configuration error: {exc}", file=sys.stderr)
-        return 2
-    if args.command == "check":
-        return check(config)
+        print(f"race-vision: configuration error: {exc} (check with: sudo race-vision check)", file=sys.stderr)
+        return EXIT_CONFIG
+    from .live_check import device_problem
+
+    problem = device_problem(config.analysis.device)
+    if problem:
+        print(f"race-vision: configuration error: analysis.device: {problem}", file=sys.stderr)
+        return EXIT_CONFIG
 
     logging.basicConfig(level=config.logging.level.upper(), format="%(levelname)s %(name)s: %(message)s")
     # Model downloads log every HTTP request at INFO; keep the journal to Race Vision's own lines.
@@ -614,8 +516,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         service = LiveService(config)
     except (ConfigError, OSError, ValueError) as exc:
-        print(f"race-vision: {exc}", file=sys.stderr)
-        return 2
+        print(f"race-vision: configuration error: {exc} (check with: sudo race-vision check)", file=sys.stderr)
+        return EXIT_CONFIG
 
     def terminate(signum, _frame):
         log.info("signal %d: stopping", signum)

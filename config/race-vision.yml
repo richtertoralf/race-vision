@@ -41,7 +41,7 @@ source:
 # ANALYSE
 # ------------------------------------------------------------
 analysis:
-  device: cpu                   # cpu oder cuda
+  device: cpu                   # cpu (die Installation ist CPU-only; cuda nur mit CUDA-torch und GPU)
   threads: 0                    # CPU-Threads für die Modelle, 0 = automatisch
   # Obergrenze der Personenerkennung je Sekunde. Tatsächlich wird
   # immer das neueste Bild ausgewertet, sobald die Erkennung frei

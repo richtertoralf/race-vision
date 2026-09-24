@@ -3,7 +3,7 @@
 
     race-vision --version
     race-vision --upgrade [--source PATH]
-    race-vision check [--config PATH]
+    race-vision check [--config PATH] [--config-only]
     race-vision run   [--config PATH]
 
 --version and --upgrade need no Python environment; check and run use the
@@ -52,7 +52,7 @@ def provenance() -> str:
 
 def usage() -> str:
     return ("Usage: race-vision --version | --upgrade [--source PATH] | "
-            "check [--config PATH] | run [--config PATH]")
+            "check [--config PATH] [--config-only] | run [--config PATH]")
 
 
 def main(arguments: list[str]) -> int:

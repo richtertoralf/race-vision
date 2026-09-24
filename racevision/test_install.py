@@ -93,6 +93,16 @@ class TestInstallLifecycle(unittest.TestCase):
         self.assertIn("passt nicht zur neuen Version", out)
         self.assertEqual((opt / "VERSION").read_text().strip(), "9.0.0")
         self.assertEqual(config.read_text(), broken)
+
+        # The same for a device this installation cannot use (CPU torch, analysis.device: cuda).
+        import torch
+
+        if not torch.cuda.is_available():
+            config.write_text(edited.replace("analysis:\n  device: cpu", "analysis:\n  device: cuda"))
+            self.assertIn("device: cuda", config.read_text())
+            out = self.run_script(cli, "--upgrade", "--source", self.source_with_version("9.3.0"), ok=False)
+            self.assertIn("CUDA is not available", out)
+            self.assertEqual((opt / "VERSION").read_text().strip(), "9.0.0")
         config.write_text(edited)
 
         # Uninstall keeps configuration and run data; a new install adopts them; --purge removes all.

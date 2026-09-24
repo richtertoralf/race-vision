@@ -17,6 +17,9 @@ Environment=PYTHONUNBUFFERED=1
 ExecStart=/opt/race-vision/.venv/bin/python -m racevision.live run --config /etc/race-vision/race-vision.yml
 Restart=on-failure
 RestartSec=5
+# Exit code 2 = invalid race-vision.yml (or analysis.device not usable): a restart cannot help, so
+# systemd stops here instead of looping. Fix the file, run "sudo race-vision check", then restart.
+RestartPreventExitStatus=2
 TimeoutStopSec=30
 
 [Install]

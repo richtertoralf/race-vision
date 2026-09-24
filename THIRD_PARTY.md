@@ -41,6 +41,7 @@ prägt in der Zwischenzeit die Schnittstellen.
 | Referenzimplementierung | <https://github.com/lyuwenyu/RT-DETR> — **Apache-2.0** |
 | Verwendete Implementierung | `transformers`, Klasse `RTDetrV2ForObjectDetection` — <https://github.com/huggingface/transformers> — **Apache-2.0** |
 | Gewichte | <https://huggingface.co/PekingU/rtdetr_v2_r18vd> — **Apache-2.0** (laut Model Card und Repository-Metadaten) |
+| Revision | fest auf `5650961749fa93567c0d46fc7f43ea4f9e914107` (Stand 2025-02-06, `model.safetensors` sha256 `d18309d0d7ea5704…`, 78 MB), `DEFAULT_REVISION` in `racevision/detection.py`. Mit dieser Revision liefen alle Messungen und Tests; ohne Festlegung lüde jede Neuinstallation den dann aktuellen Stand von `main`. Nur für das Standardmodell; ein anderes Modell über `--model` lädt dessen `main`. |
 | Herausgeber der Gewichte | `PekingU`, die Organisation der RT-DETR-Autoren |
 | Trainingsdaten | COCO 2017, 80 Klassen. Genutzt wird ausschließlich Klasse 0, `person`. |
 | Alternative | `PekingU/rtdetr_v2_r34vd`, ebenfalls Apache-2.0, über `--model` wählbar |

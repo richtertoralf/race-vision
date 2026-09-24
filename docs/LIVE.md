@@ -260,6 +260,7 @@ Der Name `captured_at` bleibt aus PR #15; der Auftrag nannte dieselbe Größe
 | Monitoring-Ziel nicht erreichbar | ffmpeg endet → `monitoring.state = error`, Neustart nach 1, 2, 4 … 30 s; `offer()` bleibt unter 1 ms | Status | *gemessen* im Handtest (Fehlertext ist die letzte ffmpeg-Zeile, nicht immer die Ursache) |
 | Monitoring-Ziel kommt wieder | nächster Neustart publiziert | Status | *gemessen* im Handtest |
 | Netz zum Monitoring-Ziel hängt (TCP ohne Antwort) | der Publish-Thread kann im Schreiben hängen; Analyse unberührt | – | **ungetestet** |
+| ungültige `race-vision.yml` oder unbrauchbares `analysis.device` (etwa `cuda` in der CPU-Installation) | `race-vision run` endet mit Exit-Code 2; die Unit startet **nicht** neu (`RestartPreventExitStatus=2`), `systemctl status` zeigt `failed` mit der Meldung im Journal | Journal, `race-vision check` | *gemessen* mit einer systemd-Benutzereinheit: 0 Neustarts; Gegenprobe Laufzeitfehler (Exit 1): neu gestartet |
 | SIGTERM / `systemctl stop` | Lauf endet mit `stopped`, Dateien geschlossen, Prozess endet | Journal | *gemessen*: 4 s |
 | Neustart des Dienstes | Speicherzustand weg; neue Ereignis-Epoche → Cursor alter Epoche bekommt `reset`; Laufdaten bleiben auf Platte | `events.epoch` | Epochenwechsel *gemessen*; `reset` für fremde Epoche *gemessen* |
 | Schnelle Wiederholung „verbinden, sofort Ende“ | jede Verbindung ist ein Lauf mit eigenem Verzeichnis; die Pause beginnt nach erfolgreichem `probe` wieder bei 1 s | – | **ungetestet** |

@@ -1,0 +1,9 @@
+# Vorlage, KEIN automatisch eingefügter Block: Race Vision schreibt nicht in
+# die mediamtx.yml (gemeinsame Infrastruktur, ADR-001 in
+# richter-production-architecture). Nötig ist dieser Eintrag nur, wenn die
+# MediaMTX-Instanz des Monitoring-Ziels keinen offenen Pfad "all_others"
+# (source: publisher) hat oder der Pfad eigene Einstellungen braucht.
+# Die Einrückung ist die der Ebene unterhalb von "paths:".
+  racevision-finish01:
+    source: publisher
+    record: no

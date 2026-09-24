@@ -1,0 +1,110 @@
+# ============================================================
+# RACE VISION – ZENTRALE KONFIGURATION (race-vision.yml)
+# ============================================================
+#
+# Diese Datei enthält ausschließlich, wofür Race Vision selbst
+# verantwortlich ist:
+#
+# - welche Videoquelle analysiert wird
+# - wohin der optionale Monitoring-Stream publiziert wird
+# - wo die API lauscht und wo Laufdaten liegen
+#
+# NICHT hier:
+# - MediaMTX-Pfade, Benutzer, Ports (gehören in die mediamtx.yml
+#   der jeweiligen MediaMTX-Instanz)
+# - Erkennungs-, Tracking- und Scheduler-Regeln (interne,
+#   gemessene Vorgaben, siehe docs/LIVE.md)
+# - Startlisten, Ergebnisse, Produktionsentscheidungen (Consumer)
+#
+# Installiert liegt die Datei unter /etc/race-vision/race-vision.yml.
+# Ein Upgrade überschreibt sie nie. Nach Änderungen:
+#   sudo race-vision check
+#   sudo systemctl restart race-vision
+#
+# Unbekannte Schlüssel sind ein Fehler (Tippfehler fallen auf).
+# ============================================================
+
+# ------------------------------------------------------------
+# VIDEOQUELLE
+# ------------------------------------------------------------
+# Genau eine RTSP-Quelle, typischerweise ein MediaMTX-Pfad.
+# MediaMTX darf auf demselben oder einem anderen Rechner laufen.
+source:
+  id: finish01                  # stabile Kennung der Quelle, erscheint in API und Ereignissen
+  url: rtsp://127.0.0.1:8554/finish-live
+  rtsp_transport: tcp           # tcp (empfohlen) oder udp
+  # Optional: MediaMTX-API der Quelle, nur für die Versionsprüfung
+  # (race-vision check). Leer = nicht prüfen.
+  mediamtx_api: ""              # z. B. http://127.0.0.1:9997
+
+# ------------------------------------------------------------
+# ANALYSE
+# ------------------------------------------------------------
+analysis:
+  device: cpu                   # cpu oder cuda
+  threads: 0                    # CPU-Threads für die Modelle, 0 = automatisch
+  # Obergrenze der Personenerkennung je Sekunde. Tatsächlich wird
+  # immer das neueste Bild ausgewertet, sobald die Erkennung frei
+  # ist; auf einer CPU liegt das deutlich darunter (docs/LIVE.md).
+  max_rate_hz: 10
+
+# ------------------------------------------------------------
+# SZENE (optional)
+# ------------------------------------------------------------
+# Zonen und Linien der Kameraposition im Bild (JSON, siehe
+# review/scenes/). Linien ergeben Ereignisse "line_crossed";
+# near_zone begrenzt die dichte Sicherung von Reserve-Momenten.
+scene:
+  file: ""                      # z. B. /etc/race-vision/scenes/finish01.json
+  near_zone: ""                 # Name einer Zone aus der Szene, z. B. zielkanal
+
+# ------------------------------------------------------------
+# STARTNUMMERN
+# ------------------------------------------------------------
+bib:
+  # doctr = experimenteller Leser (requirements-ocr.txt)
+  # none  = nur Personen und Tracks, keine BIB-Evidenz
+  extractor: doctr
+
+# ------------------------------------------------------------
+# TELEMETRIE
+# ------------------------------------------------------------
+telemetry:
+  # Verzögerungen der Consumer in Sekunden. Für jede wird die
+  # Fristreserve berechnet: Verzögerung minus Rückstand der
+  # ältesten wartenden Basisarbeit (negativ = zu spät).
+  consumer_delays_s: [15, 60]
+
+# ------------------------------------------------------------
+# MONITORING-STREAM (optional)
+# ------------------------------------------------------------
+# Das analysierte Bild mit Boxen, Track-ID, BIB und Status als
+# RTSP-Stream. Zeichnet nur vorhandenen Zustand; bei Überlast
+# werden Monitoring-Bilder verworfen, die Analyse läuft weiter.
+monitoring:
+  enabled: false
+  publish_url: ""               # z. B. rtsp://127.0.0.1:8554/racevision-finish01
+  fps: 10                       # Ausgabebildrate (Analysebilder werden wiederholt)
+  width: 960                    # Ausgabebreite in Pixeln
+  mediamtx_api: ""              # optional, nur für race-vision check
+
+# ------------------------------------------------------------
+# API
+# ------------------------------------------------------------
+# REST/JSON unter /api/v1/, nur lesend, ohne Anmeldung:
+# nur in vertrauenswürdigen Netzen erreichbar machen.
+api:
+  enabled: true
+  listen: 0.0.0.0
+  port: 8780
+
+# ------------------------------------------------------------
+# LAUFDATEN
+# ------------------------------------------------------------
+# Je Verbindung ein Verzeichnis runs/<run_id>/ mit Ereignissen,
+# Aufträgen, Versuchen, Telemetrie und Track-Zusammenfassungen.
+storage:
+  dir: /var/lib/race-vision
+
+logging:
+  level: info                   # debug, info, warning, error

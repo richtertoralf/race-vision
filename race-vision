@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Small operator command for Race Vision (installed as /usr/local/bin/race-vision).
+
+    race-vision --version
+    race-vision --upgrade [--source PATH]
+    race-vision check [--config PATH]
+    race-vision run   [--config PATH]
+
+--version and --upgrade need no Python environment; check and run use the
+project environment next to this file (.venv), the same the service uses.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+VERSION_PATTERN = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+
+
+def read_version() -> str:
+    version = (HERE / "VERSION").read_text(encoding="utf-8").strip()
+    if not VERSION_PATTERN.fullmatch(version):
+        raise ValueError(f"{HERE / 'VERSION'} must contain MAJOR.MINOR.PATCH")
+    return version
+
+
+def provenance() -> str:
+    """Where this runtime came from: BUILD (install/upgrade) or the git checkout."""
+    build = HERE / "BUILD"
+    if build.is_file():
+        data = json.loads(build.read_text(encoding="utf-8"))
+        parts = [f"commit {data.get('commit') or 'unknown'}"]
+        if data.get("branch"):
+            parts.append(f"branch {data['branch']}")
+        if data.get("dirty"):
+            parts.append("with local changes")
+        parts.append(f"{data.get('source', 'installed')} {data.get('installed_at', '')}".strip())
+        return ", ".join(parts)
+    if (HERE / ".git").exists():
+        def git(*args):
+            return subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True).stdout.strip()
+        dirty = ", with local changes" if git("status", "--porcelain", "--untracked-files=no") else ""
+        return f"checkout, commit {git('rev-parse', '--short', 'HEAD')}{dirty}"
+    return "provenance unknown"
+
+
+def usage() -> str:
+    return ("Usage: race-vision --version | --upgrade [--source PATH] | "
+            "check [--config PATH] | run [--config PATH]")
+
+
+def main(arguments: list[str]) -> int:
+    if arguments in (["--version"], ["version"]):
+        try:
+            print(f"race-vision {read_version()} ({provenance()})")
+        except (OSError, ValueError) as exc:
+            print(f"race-vision: error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+
+    if arguments and arguments[0] == "--upgrade":
+        script = HERE / "upgrade.sh"
+        if not script.is_file():
+            print(f"race-vision: error: upgrade helper is missing: {script}", file=sys.stderr)
+            return 1
+        os.execv(str(script), [str(script), *arguments[1:]])
+
+    if arguments and arguments[0] in ("check", "run"):
+        python = HERE / ".venv" / "bin" / "python"
+        if not python.is_file():
+            python = Path(sys.executable)
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(HERE), os.environ.get("PYTHONPATH")])))
+        os.execve(str(python), [str(python), "-m", "racevision.live", *arguments], env)
+
+    if arguments in (["--help"], ["-h"]):
+        print(usage())
+        return 0
+    if arguments:
+        print(f"race-vision: error: unsupported command: {' '.join(arguments)}", file=sys.stderr)
+    print(usage(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -30,7 +30,13 @@ verwenden, laufen mit `.venv/bin/python`.
 | `debug/` | Ausgaben von Läufen (Debugvideos, Beobachtungen, M3a) | nein |
 | `artifacts/` | unveränderliche Archive mit Prüfsummen-Manifest (BIB-Datensatz, Holdout-Laufdaten, Review-Bilder) | Git LFS |
 | `review/bib_runs/` | Trainingskonfiguration, Verlauf, Metriken und Checkpoint des BIB-Localizers | Checkpoint in Git LFS |
+| `review/e2e_runs/` | End-to-End-Läufe: Track-Ansichten, Auswertungen, Sichtungen; Rohdaten (`*.jsonl`) als Archiv unter `artifacts/` | teilweise |
+| `review/scenes/` | Szenen je Kamerastandort (Zonen, Linien) | ja |
 | `review/*.json` | menschliche Urteile und Arbeitslisten | ja |
+
+docTR läuft nur in einer getrennten Experiment-Umgebung, die `torch` aus
+`.venv` mitbenutzt; es ist keine Abhängigkeit von Race Vision
+([OCR_PROBE_V1.md](OCR_PROBE_V1.md#aufbau)).
 
 `*.jsonl` ist grundsätzlich von Git ausgeschlossen. Laufdaten, auf denen eine
 Auswertung beruht, werden deshalb als Archiv unter `artifacts/` gesichert

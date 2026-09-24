@@ -10,11 +10,14 @@ stehen in [PIPELINE.md](PIPELINE.md).
 - **implementiert:** Datenobjekte der Extraktion (`racevision/bib_evidence.py`),
   der `feasibility_v1`-Adapter (`racevision/bib_localizer.py`), Zuordnung
   (`racevision/bib_attribution.py`) und Track-Evidenz mit Time-Machine-Abfrage
-  (`racevision/bib_track.py`); ein docTR-Adapter als Experiment
+  (`racevision/bib_track.py`), Szenenereignisse (`racevision/scene.py`),
+  gesicherte Momente und Scheduler (`racevision/moments.py`,
+  `racevision/scheduler.py`); ein docTR-Adapter als Experiment
   (`review/doctr_extractor.py`). Zuordnung und Track-Evidenz sind aus dem
   End-to-End-Lauf [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) entstanden.
-- **nicht implementiert:** ein Laufzeit-Aufrufer in der Pipeline; der
-  End-to-End-Lauf ist ein Offline-Aufrufer in `review/`.
+- **nicht implementiert:** ein Laufzeit-Aufrufer in der Pipeline, eine
+  Live-Queue und ein echter Worker; genutzt werden die Komponenten von
+  Offline-Aufrufern in `review/` (`e2e_bib_run.py`, `sched_run.py`).
 
 ## Fachliches Ziel und Grundsatz
 
@@ -258,7 +261,10 @@ Tracking ─► Momente sichern ─► begrenzter Vorrat ─► Scheduler ─►
                                   ◄──────── Track-Zustand (plausibel?) ◄──── Zuordnung, Track-Evidenz
 ```
 
-### Bestandsaufnahme (heute)
+### Bestandsaufnahme (vor der Umsetzung)
+
+Stand vor `moments.py`/`scheduler.py`; was davon inzwischen gebaut ist,
+steht unter [Umsetzung](#umsetzung-offline-code-pfad).
 
 | Frage | Stand |
 |---|---|

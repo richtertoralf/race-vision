@@ -1,0 +1,13 @@
+# Optionaler Leser fuer Live Pipeline v1 (bib.extractor: doctr), experimentell.
+# Lizenzen und Herkunft: siehe THIRD_PARTY.md
+#
+# torchvision passend zum CPU-torch aus requirements.txt installieren:
+#
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0
+#   pip install -r requirements.txt -r requirements-ocr.txt
+#
+# Modellgewichte (db_resnet50, parseq) laedt docTR beim ersten Start nach
+# DOCTR_CACHE_DIR (installiert: /var/lib/race-vision/cache/doctr).
+
+torchvision==0.23.0   # BSD-3-Clause
+python-doctr==1.1.0   # Apache-2.0

@@ -28,10 +28,8 @@ import json
 import sys
 from argparse import Namespace
 from collections import defaultdict
-from dataclasses import replace
 from pathlib import Path
 
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
@@ -40,12 +38,11 @@ sys.path.insert(0, str(HERE))
 
 from dense_study import SINGLE_READING, correctness, finishers  # noqa: E402
 from e2e_bib_run import read_jsonl, step_attribute  # noqa: E402
-from racevision.bib import BibConfig, crop_box  # noqa: E402
-from racevision.bib_attribution import PersonBox, TorsoAttributor  # noqa: E402
-from racevision.bib_evidence import BibQuery  # noqa: E402
-from racevision.bib_track import PLAUSIBLE, Aggregation, NumberReading, number_of  # noqa: E402
+from racevision.bib_attribution import TorsoAttributor  # noqa: E402
+from racevision.bib_flow import BibFlow  # noqa: E402
+from racevision.bib_track import Aggregation  # noqa: E402
 from racevision.context import FrameContext  # noqa: E402
-from racevision.moments import CapturePolicy, MomentStore, TrackMoment  # noqa: E402
+from racevision.moments import CapturePolicy, MomentStore  # noqa: E402
 from racevision.scene import Scene  # noqa: E402
 from racevision.scheduler import Job, Scheduler  # noqa: E402
 from replay_extractor import NotInReplay, ReplayExtractor  # noqa: E402
@@ -65,94 +62,35 @@ class Simulation:
         self.store = MomentStore(reserve_per_track=args.reserve, retention=args.retention)
         self.scheduler = Scheduler(max_pending=args.max_pending, stale_after=args.stale_after)
         self.extractor = ReplayExtractor(DENSE / "attempts.doctr.jsonl")
-        self.attributor = TorsoAttributor()
-        self.aggregation = Aggregation(min_separation=args.min_separation)
-        # Follow-up window per track: reserve moments secured until this media time become
-        # follow-up jobs at once (causal counterpart of "the frames around a reading").
-        self.follow_until: dict[int, float] = {}
-        # What "plausible" cancels: all waiting work of the track, or only the extra follow-up work
-        # (base planning continues and can still correct an early wrong leader).
-        self.cancel_kinds = ("base", "follow_up") if args.cancel == "all" else ("follow_up",)
-        self.readings: dict[int, list[NumberReading]] = defaultdict(list)
-        self.asked: dict[int, list[tuple[float, bool]]] = defaultdict(list)
-        self.plausible: set[int] = set()
+        # The domain logic (capture, follow-up, cancelling) is racevision.bib_flow, shared with the
+        # live service; this simulation only supplies the clock, the worker and the replayed extractor.
+        self.flow = BibFlow(self.policy, self.store, self.scheduler, TorsoAttributor(),
+                            Aggregation(min_separation=args.min_separation), window=args.window,
+                            cancel_kinds=("base", "follow_up") if args.cancel == "all" else ("follow_up",))
         self.attempts_out: list[dict] = []
         self.not_in_replay = 0
-        self.base_moments = self.reserve_moments = 0
-        self.cfg = BibConfig()
 
-    # -- capture -----------------------------------------------------------
+    @property
+    def base_moments(self) -> int:
+        return self.flow.base_moments
+
+    @property
+    def reserve_moments(self) -> int:
+        return self.flow.reserve_moments
 
     def capture(self, t: float, rows: list[dict]) -> None:
-        persons = tuple((r["track_id"], tuple(r["bbox"])) for r in rows)
-        for row in rows:
-            purpose = self.policy.purpose(row["track_id"], t, tuple(row["bbox"]))
-            if purpose is None:
-                continue
-            fc = row["frame_context"]
-            box = crop_box(row["bbox"], fc["width"], fc["height"], self.cfg)
-            if box is None:
-                continue
-            moment = TrackMoment(
-                moment_id=f"{row['track_id']}@{t:.3f}", frame=FrameContext.from_dict(fc), track_id=row["track_id"],
-                person_bbox=tuple(row["bbox"]), crop_bbox=tuple(box), persons=persons, captured_at=t,
-                purpose=purpose, quality={"height_px": round(row["bbox"][3] - row["bbox"][1], 1)})
-            if purpose == "base":
-                self.base_moments += 1
-                self.scheduler.submit(Job(moment, "base", created_at=t))
-                if moment.track_id in self.plausible and "base" in self.cancel_kinds:
-                    # Enough evidence already: the moment is secured, but its job is cancelled at once.
-                    self.scheduler.cancel_track(moment.track_id, "plausible", self.cancel_kinds)
-            else:
-                self.reserve_moments += 1
-                track = moment.track_id
-                if track not in self.plausible and self.follow_until.get(track, -1.0) >= t:
-                    self.scheduler.submit(Job(moment, "follow_up", created_at=t))
-                else:
-                    self.store.add(moment)
-
-    # -- evaluation --------------------------------------------------------
+        self.flow.capture(t, [(r["track_id"], tuple(r["bbox"]), FrameContext.from_dict(r["frame_context"]))
+                              for r in rows])
 
     def evaluate(self, job: Job, finish: float) -> None:
-        moment = job.moment
-        x1, y1, x2, y2 = moment.crop_bbox
-        query = BibQuery(moment.frame, moment.track_id, moment.person_bbox, moment.crop_bbox,
-                         np.zeros((y2 - y1, x2 - x1, 3), np.uint8))   # replay ignores pixels
         try:
-            attempt, = self.extractor.extract([query])
+            attempt, = self.extractor.extract([self.flow.query(job)])
         except NotInReplay:
             self.not_in_replay += 1
-            self.scheduler.skip(job, "not_in_replay")
+            self.flow.skip(job, "not_in_replay")
             return
-        attempt = replace(attempt, known_at=finish)
-        self.scheduler.complete(job, finish, bool(attempt.evidence))
-        self.attempts_out.append(attempt.to_dict())
-        self.asked[moment.track_id].append((finish, bool(attempt.evidence)))
-        persons = [PersonBox(t, box) for t, box in moment.persons]
-        touched: dict[int, list[float]] = defaultdict(list)
-        for assignment, evidence in zip(self.attributor.assign(attempt, persons), attempt.evidence):
-            if assignment.track_id is None:
-                continue
-            for h in evidence.hypotheses:
-                number = number_of(h.text)
-                if number is None or h.score < self.aggregation.min_score:
-                    continue
-                self.readings[assignment.track_id].append(NumberReading(
-                    assignment.track_id, number, h.score, moment.media_time, finish, moment.track_id,
-                    assignment.evidence_index, assignment.reason, attempt.producer.name, evidence.region))
-                touched[assignment.track_id].append(moment.media_time)
-        for track_id, times in touched.items():
-            if track_id in self.plausible:
-                continue
-            state = self.aggregation.state(track_id, self.readings[track_id], self.asked[track_id], finish)
-            if state.status == PLAUSIBLE:
-                self.plausible.add(track_id)
-                self.scheduler.cancel_track(track_id, "plausible", self.cancel_kinds)
-                continue
-            for media_time in times:
-                for m in self.store.take_around(track_id, media_time, self.args.window):
-                    self.scheduler.submit(Job(m, "follow_up", created_at=finish))
-                self.follow_until[track_id] = max(self.follow_until.get(track_id, -1.0), media_time + self.args.window)
+        applied = self.flow.apply(job, attempt, finish)
+        self.attempts_out.append(applied.attempt.to_dict())
 
     # -- clock -------------------------------------------------------------
 

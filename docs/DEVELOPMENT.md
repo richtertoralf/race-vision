@@ -34,8 +34,9 @@ verwenden, laufen mit `.venv/bin/python`.
 | `review/scenes/` | Szenen je Kamerastandort (Zonen, Linien) | ja |
 | `review/*.json` | menschliche Urteile und Arbeitslisten | ja |
 
-docTR läuft nur in einer getrennten Experiment-Umgebung, die `torch` aus
-`.venv` mitbenutzt; es ist keine Abhängigkeit von Race Vision
+docTR ist eine optionale Abhängigkeit (`requirements-ocr.txt`) für den
+Leser des Livedienstes; in der Entwicklungs-`.venv` ist es installiert. Die
+Experimente von 2026-09-23 liefen noch in einer getrennten Umgebung
 ([OCR_PROBE_V1.md](OCR_PROBE_V1.md#aufbau)).
 
 `*.jsonl` ist grundsätzlich von Git ausgeschlossen. Laufdaten, auf denen eine
@@ -50,8 +51,16 @@ Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
 .venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 \
   racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context \
   racevision.test_bib_evidence racevision.test_bib_track racevision.test_scene \
-  racevision.test_moments
+  racevision.test_moments racevision.test_live racevision.test_install
 ```
+
+`test_live` prüft Konfiguration, Ereignis-Cursor, Zustand, Late Binding,
+`BibFlow`, Bildübergabe, Monitoring, API und einen ganzen Lauf des
+Livedienstes mit Attrappen für Quelle, Detektor und Leser (ohne ffmpeg und
+Modelle). `test_install` führt `install.sh`, `upgrade.sh` und
+`uninstall.sh` in einem Staging-Präfix aus (ohne root, systemd und pip).
+Den realen Livebetrieb gegen MediaMTX beschreibt
+[LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 
 Review-Anwendung und Review-Werkzeuge:
 

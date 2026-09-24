@@ -1,0 +1,121 @@
+"""REST API v1 of the live service (docs/API.md): read-only JSON over HTTP, standard library only.
+
+Consumers poll. ``/api/v1/events?since=<cursor>`` gives every change in
+knowledge order; the other endpoints give the current state. No
+authentication: bind to a trusted network or put a proxy in front
+(docs/INSTALLATION.md).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Callable
+from urllib.parse import parse_qs, urlsplit
+
+from .live_state import LiveState
+
+log = logging.getLogger("racevision.api")
+API_VERSION = "1"
+
+
+class ApiError(Exception):
+    def __init__(self, status: int, message: str) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+def _number(query: dict, name: str, cast=float, default=None, minimum=None, maximum=None):
+    if name not in query:
+        return default
+    try:
+        value = cast(query[name][0])
+    except ValueError:
+        raise ApiError(400, f"{name}: expected a number") from None
+    if minimum is not None and value < minimum or maximum is not None and value > maximum:
+        raise ApiError(400, f"{name}: out of range")
+    return value
+
+
+class LiveApi:
+    """Routes over a ``LiveState``; ``status_extra`` adds service facts (source, workers, monitoring)."""
+
+    def __init__(self, state: LiveState, status_extra: Callable[[], dict]) -> None:
+        self.state = state
+        self.status_extra = status_extra
+
+    def handle(self, path: str, query: dict) -> dict:
+        parts = [p for p in path.split("/") if p]
+        if parts[:2] != ["api", "v1"]:
+            raise ApiError(404, "not found; the API lives under /api/v1/")
+        route = parts[2:]
+        state = self.state
+        with state.lock:
+            if route == ["status"]:
+                return {"api_version": API_VERSION, **self.status_extra(),
+                        "telemetry": state.telemetry[-1] if state.telemetry else None}
+            if route == ["sources"]:
+                return {"sources": [self.status_extra()["source"]]}
+            if route == ["runs"]:
+                return {"current_run": state.current_run, "runs": [r.to_dict() for r in state.runs.values()]}
+            if route == ["tracks"]:
+                which = query.get("state", ["all"])[0]
+                if which not in ("all", "active", "ended"):
+                    raise ApiError(400, "state: all, active or ended")
+                run_id = query.get("run_id", [None])[0]
+                return {"current_run": state.current_run, "tracks": state.track_list(which, run_id)}
+            if len(route) == 2 and route[0] == "tracks":
+                try:
+                    track_id = int(route[1])
+                except ValueError:
+                    raise ApiError(400, "track id must be an integer") from None
+                detail = state.track_detail(track_id, query.get("run_id", [None])[0])
+                if detail is None:
+                    raise ApiError(404, "unknown track in this run (or no longer retained)")
+                return detail
+            if route == ["events"]:
+                limit = _number(query, "limit", int, 1000, 1, 10000)
+                return state.events.since(query.get("since", [None])[0], limit)
+            if route == ["telemetry"]:
+                seconds = _number(query, "seconds", int, 300, 1, state.telemetry.maxlen or 3600)
+                return {"rows": list(state.telemetry)[-seconds:]}
+            if route == ["lookup"]:
+                media_time = _number(query, "media_time")
+                if media_time is None:
+                    raise ApiError(400, "media_time is required")
+                return state.lookup(media_time, _number(query, "known_at"), query.get("run_id", [None])[0])
+        raise ApiError(404, "unknown endpoint")
+
+
+def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "race-vision"
+
+        def do_GET(self):  # noqa: N802 - http.server naming
+            url = urlsplit(self.path)
+            # Serialise under the state lock: the answer may share lists with the live state.
+            with api.state.lock:
+                try:
+                    body, status = api.handle(url.path, parse_qs(url.query)), 200
+                except ApiError as exc:
+                    body, status = {"error": str(exc)}, exc.status
+                except Exception as exc:  # pragma: no cover - report, keep serving
+                    log.exception("api: %s failed", url.path)
+                    body, status = {"error": f"internal error: {type(exc).__name__}"}, 500
+                data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def log_message(self, fmt, *args):
+            log.debug("api: " + fmt, *args)
+
+    server = ThreadingHTTPServer((host, port), Handler)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, name="api", daemon=True).start()
+    return server

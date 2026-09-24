@@ -17,3 +17,4 @@ transformers==5.17.0  # Apache-2.0
 numpy==2.5.3          # BSD-3-Clause
 scipy==1.18.1         # BSD-3-Clause
 pillow==12.3.0        # MIT-CMU
+PyYAML==6.0.3         # MIT; race-vision.yml (racevision/live_config.py)

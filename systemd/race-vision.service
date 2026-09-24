@@ -1,0 +1,23 @@
+[Unit]
+Description=Race Vision live analysis (one RTSP source)
+Documentation=file:///opt/race-vision/README.md
+# Kein After=mediamtx.service: die Quelle kann auf einem anderen Rechner liegen;
+# der Dienst wartet selbst auf sie und verbindet sich neu.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=racevision
+Group=racevision
+WorkingDirectory=/opt/race-vision
+Environment=HF_HOME=/var/lib/race-vision/cache/huggingface
+Environment=DOCTR_CACHE_DIR=/var/lib/race-vision/cache/doctr
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/race-vision/.venv/bin/python -m racevision.live run --config /etc/race-vision/race-vision.yml
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

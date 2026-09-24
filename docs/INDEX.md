@@ -21,6 +21,10 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | M3 BIB-Kandidaten: Auswahl, Bewertung, Crop-Herkunft, Größenleiter, M3-Ausgabe, M3-Evaluation mit Labels | [BIB_CANDIDATES.md](BIB_CANDIDATES.md) |
 | BIB Localization: Smoke-Test, Training und Evaluation von `feasibility_v1`, Stand der Einbindung | [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md) |
 | BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Szenen, gesicherte Momente und Scheduler; Ergebnistypen, Zeitachsen, Ausgänge, Herkunft, austauschbare Adapter, Ausgabe `bib_tracks` | [BIB_EVIDENCE.md](BIB_EVIDENCE.md) |
+| Live Pipeline v1: Livedienst, Threads, Zeitmodell live, Überlast und Wiederanlauf, Telemetrie, Monitoring-Stream, Laufdaten, erster Livebetrieb | [LIVE.md](LIVE.md) |
+| Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
+| REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
+| Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 
 ## Ground Truth, Datensätze und Evaluation
 

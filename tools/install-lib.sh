@@ -1,0 +1,195 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034  # the variables are used by the scripts that source this file
+# Gemeinsame Bausteine von install.sh, upgrade.sh und uninstall.sh (docs/INSTALLATION.md).
+# Wird per "source" eingebunden, nie direkt ausgeführt.
+#
+# Nur für automatische Tests (racevision/test_install.py), nie im Betrieb:
+#   RACE_VISION_PREFIX      alle Zielpfade unterhalb dieses Verzeichnisses
+#   RACE_VISION_TEST_MODE=1 kein root, kein apt, keine Benutzer, kein systemd,
+#                           keine Modell-Downloads; die Python-Umgebung ist ein
+#                           Verweis auf RACE_VISION_TEST_VENV
+
+RV_PREFIX="${RACE_VISION_PREFIX:-}"
+RV_TEST_MODE="${RACE_VISION_TEST_MODE:-0}"
+
+INSTALL_DIR="$RV_PREFIX/opt/race-vision"
+CONFIG_DIR="$RV_PREFIX/etc/race-vision"
+CONFIG_FILE="$CONFIG_DIR/race-vision.yml"
+CONFIG_MARKER="$CONFIG_DIR/.managed-by-race-vision"
+STATE_DIR="$RV_PREFIX/var/lib/race-vision"
+CLI_LINK="$RV_PREFIX/usr/local/bin/race-vision"
+SERVICE_DIR="$RV_PREFIX/etc/systemd/system"
+UNIT=race-vision.service
+SERVICE_USER=racevision
+SERVICE_GROUP=racevision
+RELEASE_REPOSITORY_URL="https://github.com/richtertoralf/race-vision.git"
+RELEASE_BRANCH=main
+TORCH_INDEX=https://download.pytorch.org/whl/cpu
+TORCH_PACKAGES=(torch==2.8.0 torchvision==0.23.0)
+MEDIAMTX_BIN=/usr/local/bin/mediamtx
+MIN_MEDIAMTX_VERSION=1.21.0     # wie live-production-engine und mediamtx-monitor
+RUNTIME_ITEMS=(racevision race-vision upgrade.sh uninstall.sh VERSION requirements.txt
+               requirements-ocr.txt config systemd tools README.md THIRD_PARTY.md)
+
+rv_fail() {
+  printf 'Abbruch: %s\n' "$*" >&2
+  exit 1
+}
+
+rv_progress() {
+  printf '\n==> %s\n' "$*"
+}
+
+rv_info() {
+  printf '%s\n' "$*"
+}
+
+# Systemeingriffe: im Testmodus nur protokolliert.
+rv_system() {
+  if [ "$RV_TEST_MODE" = 1 ]; then
+    printf '[test] %s\n' "$*"
+  else
+    "$@"
+  fi
+}
+
+rv_require_root() {
+  [ "$RV_TEST_MODE" = 1 ] && return 0
+  [ "${EUID:-$(id -u)}" -eq 0 ] || rv_fail "Root-Rechte sind erforderlich. Aufruf: sudo $1"
+}
+
+rv_read_version() {
+  local version_file=$1 version
+  [ -r "$version_file" ] || rv_fail "Versionsdatei fehlt oder ist nicht lesbar: $version_file"
+  IFS= read -r version < "$version_file" || true
+  [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || \
+    rv_fail "Ungültige Version in $version_file; erwartet wird MAJOR.MINOR.PATCH."
+  printf '%s' "$version"
+}
+
+rv_version_is_newer() {
+  local -a candidate reference
+  local index
+  IFS=. read -r -a candidate <<< "$1"
+  IFS=. read -r -a reference <<< "$2"
+  for index in 0 1 2; do
+    [ "${candidate[index]}" -gt "${reference[index]}" ] && return 0
+    [ "${candidate[index]}" -lt "${reference[index]}" ] && return 1
+  done
+  return 1
+}
+
+rv_check_source() {
+  local source_dir=$1 item
+  for item in "${RUNTIME_ITEMS[@]}" config/race-vision.yml "systemd/$UNIT" tools/install-lib.sh; do
+    [ -e "$source_dir/$item" ] || rv_fail "Quelle ist unvollständig, es fehlt: $item"
+  done
+}
+
+# MediaMTX ist gemeinsame Infrastruktur: nur prüfen, nie installieren oder
+# ändern. Race Vision braucht MediaMTX nicht auf diesem Rechner; die Prüfung der
+# tatsächlich konfigurierten Quelle macht "race-vision check".
+rv_mediamtx_note() {
+  local version
+  if [ ! -x "$MEDIAMTX_BIN" ]; then
+    rv_info "MediaMTX: auf diesem Rechner nicht gefunden - in Ordnung, wenn Quelle und"
+    rv_info "          Monitoring-Ziel auf einem anderen Rechner liegen (race-vision check)."
+    return 0
+  fi
+  version=$("$MEDIAMTX_BIN" --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
+  if [ -z "$version" ]; then
+    rv_info "WARNUNG: MediaMTX-Version unter $MEDIAMTX_BIN nicht lesbar."
+  elif [ "$(printf '%s\n%s\n' "$MIN_MEDIAMTX_VERSION" "$version" | sort -V | head -n1)" != "$MIN_MEDIAMTX_VERSION" ]; then
+    rv_info "WARNUNG: lokales MediaMTX $version ist älter als $MIN_MEDIAMTX_VERSION."
+    rv_info "         Race Vision aktualisiert MediaMTX nicht (gemeinsame Infrastruktur)."
+  else
+    rv_info "MediaMTX: lokal $version (Mindestversion $MIN_MEDIAMTX_VERSION erfüllt)"
+  fi
+}
+
+# Laufzeitdateien aus einem Checkout in ein Zielverzeichnis kopieren, ohne
+# Tests, Caches und Git-Daten; dazu BUILD mit der Herkunft.
+rv_copy_runtime() {
+  local source_dir=$1 target=$2 origin=$3 item commit branch dirty
+  install -d -m 0755 "$target"
+  for item in "${RUNTIME_ITEMS[@]}"; do
+    tar --exclude='__pycache__' --exclude='*.pyc' --exclude='test_*.py' \
+      -C "$source_dir" -cf - "$item" | tar -C "$target" -xf -
+  done
+  commit=$(git -C "$source_dir" rev-parse --short HEAD 2>/dev/null || true)
+  branch=$(git -C "$source_dir" branch --show-current 2>/dev/null || true)
+  dirty=false
+  if [ -n "$(git -C "$source_dir" status --porcelain --untracked-files=no 2>/dev/null || true)" ]; then
+    dirty=true
+  fi
+  printf '{"commit": "%s", "branch": "%s", "dirty": %s, "source": "%s", "installed_at": "%s"}\n' \
+    "${commit:-unknown}" "$branch" "$dirty" "$origin" "$(date --iso-8601=seconds)" > "$target/BUILD"
+  chmod 0755 "$target/race-vision" "$target/upgrade.sh" "$target/uninstall.sh"
+  if [ "$RV_TEST_MODE" != 1 ]; then
+    chown -R root:root "$target"
+  fi
+}
+
+# Python-Umgebung unter TARGET/.venv. Ist REUSE_FROM angegeben und sind die
+# Anforderungen unverändert, wird die bestehende Umgebung kopiert (torch neu zu
+# laden kostet Minuten und rund 1 GB); sonst neu gebaut. Pfade in Skripten der
+# Umgebung zeigen danach auf FINAL (das Ziel nach dem Austausch).
+rv_build_venv() {
+  local target=$1 final=$2 reuse_from=${3:-} script
+  if [ "$RV_TEST_MODE" = 1 ]; then
+    [ -n "${RACE_VISION_TEST_VENV:-}" ] || rv_fail "RACE_VISION_TEST_VENV fehlt im Testmodus"
+    ln -s "$RACE_VISION_TEST_VENV" "$target/.venv"
+    return 0
+  fi
+  if [ -n "$reuse_from" ] && [ -x "$reuse_from/.venv/bin/python" ] && \
+     cmp -s "$reuse_from/requirements.txt" "$target/requirements.txt" && \
+     cmp -s "$reuse_from/requirements-ocr.txt" "$target/requirements-ocr.txt"; then
+    rv_info "Python-Anforderungen unverändert: bestehende Umgebung wird übernommen"
+    cp -a -- "$reuse_from/.venv" "$target/.venv"
+  else
+    python3 -m venv "$target/.venv"
+    "$target/.venv/bin/python" -m pip install --disable-pip-version-check --quiet --upgrade pip
+    "$target/.venv/bin/python" -m pip install --disable-pip-version-check \
+      --index-url "$TORCH_INDEX" "${TORCH_PACKAGES[@]}"
+    "$target/.venv/bin/python" -m pip install --disable-pip-version-check \
+      -r "$target/requirements.txt" -r "$target/requirements-ocr.txt"
+  fi
+  "$target/.venv/bin/python" -m pip check
+  if [ "$target" != "$final" ]; then
+    while IFS= read -r script; do
+      sed -i "s|$target|$final|g" "$script"
+    done < <(grep -Il "$target" "$target"/.venv/bin/* 2>/dev/null || true)
+  fi
+  chown -R root:root "$target/.venv"
+}
+
+# Neue Laufzeit prüfen: Import und die vorhandene Betreiberkonfiguration mit
+# dem neuen Code. Eine Konfiguration, die die neue Version nicht mehr versteht,
+# wird gemeldet und nie still umgeschrieben.
+rv_verify_runtime() {
+  local target=$1
+  PYTHONPATH="$target" "$target/.venv/bin/python" -c 'import racevision.live' || \
+    rv_fail "Die neue Laufzeit lässt sich nicht importieren."
+  if [ -f "$CONFIG_FILE" ]; then
+    PYTHONPATH="$target" "$target/.venv/bin/python" - "$CONFIG_FILE" <<'PY' || \
+      rv_fail "Die vorhandene $CONFIG_FILE passt nicht zur neuen Version (siehe Meldung). Sie wurde nicht verändert; bitte anpassen (Vorlage: $target/config/race-vision.yml) und erneut starten."
+import sys
+from racevision.live_config import ConfigError, load
+try:
+    load(sys.argv[1])
+except ConfigError as exc:
+    print(f"Konfigurationsfehler: {exc}", file=sys.stderr)
+    raise SystemExit(1)
+PY
+  fi
+}
+
+# API-Port aus der Betreiberkonfiguration (für die Prüfung nach dem Start).
+rv_api_port() {
+  PYTHONPATH="$INSTALL_DIR" "$INSTALL_DIR/.venv/bin/python" - "$CONFIG_FILE" <<'PY' 2>/dev/null || true
+import sys
+from racevision.live_config import load
+config = load(sys.argv[1])
+print(config.api.port if config.api.enabled else "")
+PY
+}

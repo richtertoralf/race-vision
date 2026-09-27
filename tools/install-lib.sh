@@ -25,7 +25,12 @@ SERVICE_GROUP=racevision
 RELEASE_REPOSITORY_URL="https://github.com/richtertoralf/race-vision.git"
 RELEASE_BRANCH=main
 TORCH_INDEX=https://download.pytorch.org/whl/cpu
-TORCH_PACKAGES=(torch==2.8.0 torchvision==0.23.0)
+# The torch and torchvision pins live only in requirements.txt and
+# requirements-ocr.txt (rv_torch_packages). Supported interpreters: the pinned
+# CPU wheels exist for Python 3.10-3.14, numpy and scipy need >= 3.12.
+# Tested: 3.14 (Ubuntu 26.04).
+PYTHON_MIN=3.12
+PYTHON_MAX=3.14
 MEDIAMTX_BIN=/usr/local/bin/mediamtx
 MIN_MEDIAMTX_VERSION=1.21.0     # wie live-production-engine und mediamtx-monitor
 RUNTIME_ITEMS=(racevision race-vision upgrade.sh uninstall.sh VERSION requirements.txt
@@ -77,6 +82,33 @@ rv_version_is_newer() {
     [ "${candidate[index]}" -lt "${reference[index]}" ] && return 1
   done
   return 1
+}
+
+rv_python_version() {
+  "${1:-python3}" -c 'import sys; print("%d.%d" % sys.version_info[:2])'
+}
+
+# The system python3 must match the pinned wheels; otherwise pip fails only
+# minutes later with "No matching distribution found for torch==...".
+# DIR holds the requirements (used for the message only).
+rv_check_python() {
+  local dir=$1 version
+  command -v python3 >/dev/null || rv_fail "python3 fehlt."
+  version=$(rv_python_version) || rv_fail "python3 lässt sich nicht ausführen."
+  if [ "$(printf '%s\n%s\n' "$PYTHON_MIN" "$version" | sort -V | head -n1)" != "$PYTHON_MIN" ] || \
+     [ "$(printf '%s\n%s\n' "$PYTHON_MAX" "$version" | sort -V | tail -n1)" != "$PYTHON_MAX" ]; then
+    rv_fail "Python $version ($(command -v python3)) wird nicht unterstützt; erwartet wird $PYTHON_MIN bis $PYTHON_MAX. Für die gepinnten Pakete ($(rv_torch_packages "$dir" 2>/dev/null | tr '\n' ' ')numpy, scipy) gibt es für diese Version keine passenden Räder."
+  fi
+  rv_info "Python $version (unterstützt: $PYTHON_MIN bis $PYTHON_MAX)"
+}
+
+# The torch and torchvision pins of DIR's requirements, installed from TORCH_INDEX.
+rv_torch_packages() {
+  local dir=$1 packages
+  packages=$(grep -hoE '^(torch|torchvision)==[^[:space:]#]+' "$dir/requirements.txt" "$dir/requirements-ocr.txt") || true
+  [ "$(printf '%s\n' "$packages" | grep -c .)" -eq 2 ] || \
+    rv_fail "torch- und torchvision-Pin (==) in $dir/requirements*.txt nicht gefunden."
+  printf '%s\n' "$packages"
 }
 
 rv_check_source() {
@@ -134,23 +166,36 @@ rv_copy_runtime() {
 # Anforderungen unverändert, wird die bestehende Umgebung kopiert (torch neu zu
 # laden kostet Minuten und rund 1 GB); sonst neu gebaut. Pfade in Skripten der
 # Umgebung zeigen danach auf FINAL (das Ziel nach dem Austausch).
+# An environment built for another python3 minor version (e.g. after a
+# release upgrade of Ubuntu) is never reused: its packages are not importable.
 rv_build_venv() {
-  local target=$1 final=$2 reuse_from=${3:-} script
+  local target=$1 final=$2 reuse_from=${3:-} script venv_python
+  local -a torch_packages
+  rv_check_python "$target"
   if [ "$RV_TEST_MODE" = 1 ]; then
     [ -n "${RACE_VISION_TEST_VENV:-}" ] || rv_fail "RACE_VISION_TEST_VENV fehlt im Testmodus"
     ln -s "$RACE_VISION_TEST_VENV" "$target/.venv"
     return 0
   fi
+  if [ -n "$reuse_from" ] && [ -f "$reuse_from/.venv/pyvenv.cfg" ]; then
+    venv_python=$(sed -nE 's/^version(_info)? *= *([0-9]+\.[0-9]+).*/\2/p' "$reuse_from/.venv/pyvenv.cfg" | head -n1)
+  fi
   if [ -n "$reuse_from" ] && [ -x "$reuse_from/.venv/bin/python" ] && \
+     [ "${venv_python:-}" = "$(rv_python_version)" ] && \
      cmp -s "$reuse_from/requirements.txt" "$target/requirements.txt" && \
      cmp -s "$reuse_from/requirements-ocr.txt" "$target/requirements-ocr.txt"; then
     rv_info "Python-Anforderungen unverändert: bestehende Umgebung wird übernommen"
     cp -a -- "$reuse_from/.venv" "$target/.venv"
   else
+    if [ -n "$reuse_from" ] && [ -n "${venv_python:-}" ] && [ "$venv_python" != "$(rv_python_version)" ]; then
+      rv_info "Bestehende Umgebung gehört zu Python $venv_python, das System hat $(rv_python_version): wird neu gebaut"
+    fi
+    mapfile -t torch_packages < <(rv_torch_packages "$target")
+    [ "${#torch_packages[@]}" -eq 2 ] || rv_fail "torch- und torchvision-Pin in $target/requirements*.txt nicht gefunden."
     python3 -m venv "$target/.venv"
     "$target/.venv/bin/python" -m pip install --disable-pip-version-check --quiet --upgrade pip
     "$target/.venv/bin/python" -m pip install --disable-pip-version-check \
-      --index-url "$TORCH_INDEX" "${TORCH_PACKAGES[@]}"
+      --index-url "$TORCH_INDEX" "${torch_packages[@]}"
     "$target/.venv/bin/python" -m pip install --disable-pip-version-check \
       -r "$target/requirements.txt" -r "$target/requirements-ocr.txt"
   fi
@@ -170,6 +215,10 @@ rv_verify_runtime() {
   local target=$1
   PYTHONPATH="$target" "$target/.venv/bin/python" -c 'import racevision.live' || \
     rv_fail "Die neue Laufzeit lässt sich nicht importieren."
+  # docTR is always installed (requirements-ocr.txt). Its opencv-python needs
+  # libGL.so.1 from the apt package libgl1, which upgrade.sh does not install.
+  PYTHONPATH="$target" "$target/.venv/bin/python" -c 'import doctr' || \
+    rv_fail "docTR lässt sich in der neuen Laufzeit nicht importieren (Meldung oben). Fehlt libGL.so.1: sudo apt-get install libgl1, dann erneut starten."
   if [ -f "$CONFIG_FILE" ]; then
     PYTHONPATH="$target" "$target/.venv/bin/python" - "$CONFIG_FILE" <<'PY' || \
       rv_fail "Die vorhandene $CONFIG_FILE passt nicht zur neuen Version (siehe Meldung). Sie wurde nicht verändert; bitte anpassen (Vorlage: $target/config/race-vision.yml) und erneut starten."

@@ -100,7 +100,7 @@ sind ein eigenes, späteres Thema (Issue
 
 ## Race Vision als Dienst betreiben
 
-Normaler Weg auf einem eigenen Race-Vision-Rechner (Ubuntu 24.04; Details,
+Normaler Weg auf einem eigenen Race-Vision-Rechner (Ubuntu 26.04, Python 3.14; Details,
 Pfade und Konfiguration: [docs/INSTALLATION.md](docs/INSTALLATION.md)):
 
 ```bash

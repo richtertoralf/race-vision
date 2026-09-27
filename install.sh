@@ -19,8 +19,9 @@ readonly SOURCE_DIR
 # shellcheck source=tools/install-lib.sh
 source "$SOURCE_DIR/tools/install-lib.sh"
 
-TESTED_UBUNTU=(24.04)
-PACKAGES=(ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core)
+TESTED_UBUNTU=(26.04)
+# libgl1: libGL.so.1 for opencv-python, which docTR requires (headless servers lack it).
+PACKAGES=(ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core libgl1)
 CREATED=()
 
 cleanup() {
@@ -51,6 +52,13 @@ if [ "$RV_TEST_MODE" != 1 ]; then
   else
     rv_info "WARNUNG: Ubuntu ${VERSION_ID:-unbekannt} ist mit Race Vision nicht getestet (getestet: ${TESTED_UBUNTU[*]})."
   fi
+fi
+
+# --- Python: passt das System-Python zu den gepinnten Rädern? -----------------------
+# Before any change to the system. Without python3 yet, apt installs it and
+# rv_build_venv checks it; the cleanup below removes this run's paths.
+if command -v python3 >/dev/null; then
+  rv_check_python "$SOURCE_DIR"
 fi
 
 # --- Vorhandene Installation: nichts überschreiben ---------------------------------

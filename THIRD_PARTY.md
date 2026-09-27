@@ -126,7 +126,7 @@ License“. Welche Daten zum Training dienten und ob die Gewichte ausdrücklich
 unter Apache-2.0 stehen, ist nicht geprüft. Vor einem kommerziellen Einsatz
 beim Herausgeber klären; bis dahin gilt docTR hier als experimenteller Leser.
 
-Mitgezogene Pakete von docTR: `torchvision` (BSD-3-Clause), `opencv-python`
+Mitgezogene Pakete von docTR: `torchvision` 0.27.1+cpu (BSD-3-Clause), `opencv-python`
 (Apache-2.0), `shapely` (BSD-3-Clause), `pypdfium2` (Apache-2.0/BSD-3-Clause),
 `rapidfuzz` (MIT), `langdetect` (MIT/Apache-2.0), `h5py` (BSD-3-Clause),
 `anyascii` (ISC), `validators` (MIT), `pyclipper` (MIT), `onnx` (Apache-2.0),
@@ -164,7 +164,7 @@ Das zugrundeliegende Kalman-Filter-Modell stammt aus derselben Linie
 
 | Paket | Version | Lizenz |
 |---|---|---|
-| `torch` (CPU-Build) | 2.8.0+cpu | BSD-3-Clause |
+| `torch` (CPU-Build) | 2.12.1+cpu | BSD-3-Clause |
 | `transformers` | 5.17.0 | Apache-2.0 |
 | `numpy` | 2.5.3 | BSD-3-Clause |
 | `scipy` | 1.18.1 | BSD-3-Clause |

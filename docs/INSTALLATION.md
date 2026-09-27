@@ -6,22 +6,64 @@ sowie das Kommando `race-vision`. Was der Dienst tut, steht in
 [LIVE.md](LIVE.md), die API in [API.md](API.md). Für die Entwicklung im
 Checkout gilt [DEVELOPMENT.md](DEVELOPMENT.md).
 
-**Stand (2026-09-24):** `install.sh`, `upgrade.sh` und `uninstall.sh`
-sind implementiert und in einem Staging-Präfix automatisch getestet; die
-Python-Umgebung wurde frisch aus den Anforderungen gebaut und der Dienst
-damit betrieben. **Noch nicht** mit `sudo` und systemd auf einem echten
-Zielsystem ausgeführt (siehe [Geprüft](#geprüft)).
+**Stand (2026-09-27):** `install.sh`, `upgrade.sh` und `uninstall.sh`
+sind implementiert und in einem Staging-Präfix automatisch getestet.
+Zielplattform ist Ubuntu 26.04 LTS mit Python 3.14. Die Installation mit
+`sudo` ist dort erfolgreich getestet (Version 0.1.1), `race-vision check`
+gegen eine aktive RTSP-Quelle ebenso. Der **dauerhafte Livebetrieb ist nicht
+validiert:** Unter Last wuchs die Auftragswarteschlange; der Dienst wurde
+gestoppt und deaktiviert (siehe [Geprüft](#geprüft)).
 
 ## Voraussetzungen
 
 | | |
 |---|---|
-| System | Ubuntu 24.04 LTS (getestet); andere Ubuntu-Versionen mit Warnung, andere Distributionen nicht |
-| Pakete | installiert `install.sh`: `python3`, `python3-venv`, `ffmpeg`, `git`, `curl`, `fonts-dejavu-core`, `ca-certificates` |
+| System | Ubuntu 26.04 LTS, amd64 (getestet); andere Ubuntu-Versionen mit Warnung, andere Distributionen nicht |
+| Python | das System-`python3`, **3.12 bis 3.14** (getestet: 3.14); `install.sh` und `upgrade.sh` prüfen das vor jeder Änderung, siehe [Python-Pakete](#python-pakete-und-versionswahl) |
+| Pakete | installiert `install.sh`: `python3`, `python3-venv`, `ffmpeg`, `git`, `curl`, `fonts-dejavu-core`, `ca-certificates`, `libgl1` (`libGL.so.1` für `opencv-python`, das docTR verlangt) |
 | Netz beim Installieren | PyPI, `download.pytorch.org` (torch CPU), Hugging Face (RT-DETRv2), `doctr-static.mindee.com` (docTR-Gewichte) |
 | Speicher | rund 1,6 GB Python-Umgebung, einige 100 MB Modelle, 1,5 GB RAM im Betrieb |
 | MediaMTX | **nicht** auf diesem Rechner nötig. Die MediaMTX-Instanz der Quelle bzw. des Monitoring-Ziels braucht mindestens **1.21.0** – dieselbe Mindestversion wie LPE und mediamtx-monitor |
 | Redis | nicht verwendet |
+
+## Python-Pakete und Versionswahl
+
+Die Versionen stehen nur in `requirements.txt` und `requirements-ocr.txt`.
+`install.sh` und `upgrade.sh` installieren `torch` und `torchvision` mit
+genau diesen Pins aus dem CPU-Index `download.pytorch.org/whl/cpu`, danach
+den Rest von PyPI; eine zweite Versionsangabe in den Skripten gibt es nicht.
+
+**Python 3.12 bis 3.14.** Die Untergrenze setzen `numpy` 2.5.3 und `scipy`
+1.18.1 (`Requires-Python >=3.12`), die Obergrenze die neueste Python-Version,
+für die es CPU-Räder von `torch`/`torchvision` gibt. Alle übrigen Pakete mit
+nativem Code haben Räder für `cp314` oder `abi3` (Stand 2026-09-27). Liegt
+`python3` außerhalb, brechen `install.sh` und `upgrade.sh` vor jeder Änderung
+mit einer Meldung ab, statt erst beim Download von `torch` zu scheitern.
+
+**torch 2.12.1 + torchvision 0.27.1** (bis 2026-09-27: 2.8.0 + 0.23.0).
+Die frühere Version war der Stand der Entwicklungs-VM (Ubuntu 24.04,
+Python 3.12), nicht technisch begründet: Code, Tests und Dokumentation hängen
+an keiner Eigenschaft von torch 2.8; Race Vision nutzt weder `torch.compile`
+noch `torch.jit`. Für torch 2.8.0 gibt es keine Räder für Python 3.14 (nur
+bis `cp313`), deshalb schlug die Installation auf Ubuntu 26.04 fehl. Warum
+2.12.1:
+
+| Version | Python 3.14 laut PyTorch | Bewertung |
+|---|---|---|
+| 2.9.0, 2.9.1 | „preview“ | nicht für den Betrieb |
+| 2.10.0 | vollständig unterstützt | kein Fehlerbehebungsrelease |
+| 2.11.0 | unterstützt | kein Fehlerbehebungsrelease |
+| **2.12.1** | unterstützt | **gewählt:** neueste Linie mit Fehlerbehebungsrelease, 3.14 seit vier Linien unterstützt |
+| 2.13.0, 2.14.0 | unterstützt | erste Releases einer Linie, 2.14.0 erst drei Wochen alt |
+
+`torchvision` verlangt jeweils genau eine `torch`-Version (0.27.1 →
+`torch==2.12.1`). docTR 1.1.0 verlangt `torch>=2.0,<3` und
+`torchvision>=0.15`; `transformers` 5.17.0 `torch>=2.5`.
+
+Messungen in [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) und
+[LIVE_TEST_V1.md](LIVE_TEST_V1.md) stammen noch von torch 2.8.0 und sind
+mit 2.12.1 nicht wiederholt; was mit 2.12.1 geprüft ist, steht unter
+[Geprüft](#geprüft).
 
 ## Pfade
 
@@ -96,11 +138,14 @@ Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
 1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`), Versionen
    vergleichen: gleiche Version → „Bereits aktuell“; ein Remote-Downgrade wird
    verweigert.
-2. Neue Laufzeit neben der alten bauen (`/opt/race-vision.upgrade-…`). Sind
-   `requirements.txt` und `requirements-ocr.txt` unverändert, wird die
-   vorhandene Python-Umgebung kopiert, sonst neu gebaut.
-3. Neue Laufzeit prüfen: Import und die **vorhandene** `race-vision.yml` mit
-   dem neuen Code. Versteht die neue Version die Konfiguration nicht, bricht
+2. System-Python prüfen (wie bei der Installation), dann die neue Laufzeit
+   neben der alten bauen (`/opt/race-vision.upgrade-…`). Sind
+   `requirements.txt` und `requirements-ocr.txt` unverändert und gehört die
+   vorhandene Python-Umgebung zur selben Python-Version wie das System, wird
+   sie kopiert, sonst neu gebaut (etwa nach einem Ubuntu-Release-Upgrade).
+3. Neue Laufzeit prüfen: Import (auch docTR – fehlt das Systempaket `libgl1`,
+   das `upgrade.sh` nicht installiert, bricht das Upgrade hier mit Hinweis ab)
+   und die **vorhandene** `race-vision.yml` mit dem neuen Code. Versteht die neue Version die Konfiguration nicht, bricht
    das Upgrade vor dem Austausch ab und nennt den Fehler; die Datei wird nie
    still umgeschrieben. Die neue Vorlage liegt zum Vergleich unter
    `/opt/race-vision/config/race-vision.yml`.
@@ -160,7 +205,7 @@ Effective configuration (defaults applied, secrets masked):
 Checks:
   Configuration syntax     OK
   Configuration schema     OK
-  Model/device             OK    cpu, torch 2.8.0+cpu
+  Model/device             OK    cpu, torch 2.12.1+cpu
   Extractor                OK    doctr v1.1.0
   Scene                    OK    none (no line crossings, no near zone)
   Configuration file       OK    readable by racevision
@@ -184,7 +229,7 @@ To apply:
 Configuration check FAILED
 
 ERROR analysis.device:
-  cuda requested, but CUDA is not available: the installed torch 2.8.0+cpu is a CPU build (the installer installs CPU torch). Use analysis.device: cpu.
+  cuda requested, but CUDA is not available: the installed torch 2.12.1+cpu is a CPU build (the installer installs CPU torch). Use analysis.device: cpu.
 
 Service was not changed.
 ```
@@ -231,9 +276,9 @@ der Installer nicht ein.
 
 | Aufruf | Verhalten | Geprüft |
 |---|---|---|
-| `sudo ./install.sh` | nur als root, nur aus einem Git-Checkout (auch Worktree), nur Ubuntu (andere Version: Warnung); bricht ab, wenn `/opt/race-vision`, das Kommando oder die Unit schon existieren oder `/etc/race-vision` ohne Marker existiert; apt-Pakete; Dienstkonto; Konfiguration nur anlegen, wenn sie fehlt; Programm kopieren, venv bauen, Import und Konfiguration prüfen; Modelle vorab laden (Fehler nur Warnung); Kommando und Unit, `daemon-reload`, **kein** Start; bei Abbruch werden die in diesem Lauf angelegten Pfade entfernt | Staging (Test); venv-Bau real ohne root |
+| `sudo ./install.sh` | nur als root, nur aus einem Git-Checkout (auch Worktree), nur Ubuntu (andere Version: Warnung); bricht **vor** jeder Änderung ab, wenn `python3` außerhalb 3.12–3.14 liegt; bricht ab, wenn `/opt/race-vision`, das Kommando oder die Unit schon existieren oder `/etc/race-vision` ohne Marker existiert; apt-Pakete; Dienstkonto; Konfiguration nur anlegen, wenn sie fehlt; Programm kopieren, venv bauen, Import und Konfiguration prüfen; Modelle vorab laden (Fehler nur Warnung); Kommando und Unit, `daemon-reload`, **kein** Start; bei Abbruch werden die in diesem Lauf angelegten Pfade entfernt (Dienstkonto und apt-Pakete bleiben) | Staging (Test), auch Abbruch beim venv-Bau und falsches Python; venv-Bau real ohne root |
 | `race-vision --version` | Version aus `VERSION`, Herkunft aus `BUILD` (installiert) bzw. Git (Checkout); braucht keine venv | real (Checkout), Staging (installiert) |
-| `sudo race-vision --upgrade [--source PFAD]` | siehe [Upgrade](#upgrade) | Staging: Upgrade, gleiche Version, Fehler nach Austausch mit Rollback, unlesbare Konfiguration |
+| `sudo race-vision --upgrade [--source PFAD]` | siehe [Upgrade](#upgrade) | Staging: Upgrade, gleiche Version, Fehler nach Austausch mit Rollback, unlesbare Konfiguration, falsches Python; venv-Wiederverwendung und Neubau bei anderer Python-Version real ohne root |
 | `sudo /opt/race-vision/uninstall.sh [--purge]` | Dienst stoppen und deaktivieren, Unit, Kommando, `/opt/race-vision` entfernen; mit `--purge` auch Konfiguration (nur mit Marker), Laufdaten, Konto | Staging |
 | `race-vision check` | siehe [Konfiguration prüfen](#konfiguration-prüfen) | real gegen MediaMTX 1.21.0 (OK, fehlender Stream, nicht-RTSP-Port, geschlossener Port, Netz, das jede TCP-Verbindung annimmt), Fehlerfälle als Tests |
 | `race-vision run` | Dienst im Vordergrund; Beenden mit SIGTERM/SIGINT | real (Livetests) |
@@ -405,9 +450,32 @@ eindeutig erkennbar).
 
 ## Geprüft
 
+**2026-09-27, Zielplattform** (Lenovo M75q Gen 5, Ubuntu 26.04.1 LTS, amd64,
+Python 3.14.4, torch 2.12.1+cpu, torchvision 0.27.1+cpu, docTR 1.1.0):
+
 | Prüfung | Ergebnis |
 |---|---|
-| `racevision/test_install.py`: `install.sh` → `--version` → zweite Installation → Upgrade (Konfiguration geändert) → gleiche Version → Upgrade mit Fehler nach dem Austausch → Upgrade mit unlesbarer Konfiguration → Deinstallation → Neuinstallation → `--purge`, alles in einem Staging-Präfix ohne root, apt, Benutzer, systemd und pip | bestanden |
+| `racevision/test_install.py`: `install.sh` → `--version` → zweite Installation → Upgrade (Konfiguration geändert) → gleiche Version → Upgrade mit Fehler nach dem Austausch → Upgrade mit unlesbarer Konfiguration → Deinstallation → Neuinstallation → `--purge`; außerdem: Python 3.11/3.15 bricht Installation und Upgrade vor jeder Änderung ab, Abbruch beim venv-Bau entfernt die angelegten Pfade, torch-Pins stimmen mit der Umgebung überein – alles in einem Staging-Präfix ohne root, apt, Benutzer, systemd und pip | bestanden |
+| `rv_build_venv` real ohne root (nur `chown` ersetzt): Neubau, Wiederverwendung, Neubau bei anderer Python-Version der alten Umgebung, Abbruch bei pip-Fehler | bestanden; Neubau 26 s mit pip-Cache |
+| Kerntests ([DEVELOPMENT.md](DEVELOPMENT.md#tests)) | 256 Tests: 254 bestanden, **2 nicht bestanden** (umgebungsbedingt, siehe [DEVELOPMENT.md](DEVELOPMENT.md#tests)): `test_bib_evidence` … `test_boxes_are_in_frame_coordinates_with_provenance` ERROR (Checkpoint nur Git-LFS-Zeiger), `test_live_check` … `test_valid_file_shows_effective_config_and_passes` FAIL (Dienstkonto `racevision` vorhanden) |
+| Review-Tests | 243 Tests in 11 Skripten, alle bestanden |
+| Upgrade 0.1.0 → 0.1.1 im Staging-Präfix: Installation aus Commit `3cf12b0` (alte Skripte), dann das **installierte alte** `upgrade.sh --source` mit dem neuen Stand; danach erneut | `Upgrade erfolgreich: 0.1.0 -> 0.1.1`, neue Pins in `/opt`; zweiter Lauf `Bereits aktuell: 0.1.1` |
+| docTR-Importprüfung vor dem Austausch mit nachgebildetem fehlendem `libGL.so.1` | Abbruch mit Hinweis auf `libgl1`; mit echtem docTR bestanden |
+| CPU-Inferenz über dieselben Einstiege wie der Dienst (`default_tracking`, `build_extractor("doctr")`) auf COCO-val2017-Bildern: RT-DETRv2 in der gepinnten Revision, docTR `db_resnet50` + `parseq` auf einer eingesetzten Startnummer, `torchvision.ops.nms`; Offline-Pipeline mit ByteTrack und SigLIP 2 über ein kurzes Video | bestanden: Personen 0,95/0,92/0,90, Startnummer „347“ und „Startnummer 1052“ gelesen, 2 stabile Tracks, Rolle `athlete`; Detektion 0,19 s/Bild, docTR 1,2 s/Ausschnitt |
+| `sudo ./install.sh` real mit Ubuntu 26.04.1, Python 3.14.4 (Stand 0.1.0 plus diese Korrektur; Dienstkonto bestand aus einem abgebrochenen Lauf): Python-Prüfung vor apt, apt mit `libgl1`, venv-Bau, Modell-Vorabladen als `racevision`, Kommando, Unit, `daemon-reload`; MediaMTX 1.21.1 nur gelesen | bestanden; Dienst wie vorgesehen nicht aktiviert |
+| installierte Laufzeit: `race-vision --version`, Unit (`User=racevision`, Caches unter `/var/lib/race-vision/cache`), `/opt/race-vision/.venv` mit Python 3.14.4, torch 2.12.1+cpu, torchvision 0.27.1+cpu, `pip check`, derselbe Inferenztest wie oben, `race-vision check --config-only` mit der Vorlage | bestanden |
+| `sudo race-vision check` mit eingetragener, aktiver RTSP-Quelle (Betreiber) | bestanden |
+| Dienststart gegen diese Quelle (Betreiber) | Stream gelesen, API antwortete |
+| **dauerhafter Livebetrieb unter Last** | **nicht validiert** – die Auftragswarteschlange wuchs; Dienst gestoppt und für den Systemstart deaktiviert. Analyse ist ein eigener Folgeauftrag |
+| echtes Upgrade mit `sudo` und laufendem Dienst (Gesundheitsprüfung, Rollback) | **offen** – nur im Staging-Präfix geprüft |
+| `feasibility_v1`-Test (`test_bib_evidence`) und Vergleich mit den torch-2.8-Messungen | **offen** – braucht Git-LFS-Daten, die auf dem Zielrechner fehlen |
+| ohne `libgl1`: `import doctr` | scheitert (`libGL.so.1: cannot open shared object file`) – deshalb installiert `install.sh` jetzt `libgl1` |
+
+**2026-09-24, Entwicklungs-VM** (Ubuntu 24.04, Python 3.12, torch 2.8.0+cpu):
+
+| Prüfung | Ergebnis |
+|---|---|
+| Staging-Test wie oben (ohne die Python- und Abbruchfälle) | bestanden |
 | Python-Umgebung frisch aus `requirements.txt` + `requirements-ocr.txt` (torch CPU 2.8.0, torchvision 0.23.0, docTR 1.1.0), `pip check` | bestanden, 60 s mit pip-Cache, 1,6 GB |
 | Dienst mit dieser Umgebung und leeren Modell-Caches (`HF_HOME`, `DOCTR_CACHE_DIR` wie in der Unit) gegen einen RTSP-Stream | Modelle geladen, Lauf und API wie erwartet |
 | `race-vision check` gegen den lokalen MediaMTX 1.21.0 | alle Punkte `OK` |

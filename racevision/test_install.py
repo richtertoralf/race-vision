@@ -9,6 +9,7 @@ The real system path (sudo, systemd, pip) is validated separately.
 """
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -119,6 +120,59 @@ class TestInstallLifecycle(unittest.TestCase):
 
     def source_with_version_again(self, version: str) -> Path:
         return self.tmp / f"src-{version}"
+
+    def env_with_python(self, version: str) -> dict:
+        """The staging environment with a python3 on PATH that reports ``version``."""
+        shim = self.tmp / f"python-{version}"
+        shim.mkdir()
+        (shim / "python3").write_text(f"#!/bin/sh\necho {version}\n")
+        (shim / "python3").chmod(0o755)
+        return dict(self.env, PATH=f"{shim}{os.pathsep}{os.environ['PATH']}")
+
+    def test_unsupported_python_stops_before_any_change(self):
+        for version in ("3.11", "3.15"):
+            out = self.run_script(ROOT / "install.sh", ok=False, env=self.env_with_python(version))
+            self.assertIn(f"Python {version}", out)
+            self.assertIn("wird nicht unterstützt", out)
+            self.assertIn("torch==", out)                                  # names the pinned wheels
+            self.assertFalse(self.prefix.exists(), out)                    # nothing created
+
+    def test_failed_environment_build_removes_this_runs_paths(self):
+        env = dict(self.env)
+        del env["RACE_VISION_TEST_VENV"]                                   # rv_build_venv fails here
+        out = self.run_script(ROOT / "install.sh", ok=False, env=env)
+        self.assertIn("entferne die in diesem Lauf angelegten Dateien", out)
+        for path in ("opt/race-vision", "etc/race-vision", "var/lib/race-vision", "usr/local/bin/race-vision",
+                     "etc/systemd/system/race-vision.service"):
+            self.assertFalse((self.prefix / path).exists(), path)
+        self.run_script(ROOT / "install.sh")                               # a new attempt starts clean
+
+    def test_unsupported_python_stops_upgrade_before_staging(self):
+        self.run_script(ROOT / "install.sh")
+        opt = self.prefix / "opt/race-vision"
+        before = (opt / "VERSION").read_text()
+        out = self.run_script(opt / "upgrade.sh", "--source", self.source_with_version("9.0.0"), ok=False,
+                              env=self.env_with_python("3.11"))
+        self.assertIn("wird nicht unterstützt", out)
+        self.assertEqual((opt / "VERSION").read_text(), before)
+        self.assertEqual([x.name for x in self.prefix.glob("opt/race-vision.*")], [])
+
+
+class TestTorchPins(unittest.TestCase):
+    """The installer takes torch/torchvision from the requirements; they must be a matching pair."""
+
+    def test_pins_come_from_requirements_and_match_the_environment(self):
+        from importlib.metadata import requires, version
+
+        out = subprocess.run(["bash", "-c", 'source tools/install-lib.sh && rv_torch_packages .'], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+        pins = dict(line.split("==") for line in out.split())
+        self.assertEqual(set(pins), {"torch", "torchvision"})
+        self.assertNotRegex((ROOT / "tools/install-lib.sh").read_text(), r"torch(vision)?==\d")  # one place
+        # The development .venv (also the environment of the staging tests) is built from these pins.
+        self.assertEqual(version("torch").split("+")[0], pins["torch"])
+        self.assertEqual(version("torchvision").split("+")[0], pins["torchvision"])
+        self.assertIn(f"torch=={pins['torch']}", [re.sub(r"[\s()]", "", r) for r in requires("torchvision")])
 
 
 if __name__ == "__main__":

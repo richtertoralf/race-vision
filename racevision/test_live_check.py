@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from .live import EXIT_CONFIG, main
-from .live_check import device_problem, effective_config, rtsp_options, run_check
+from .live_check import _monitoring_summary, device_problem, effective_config, rtsp_options, run_check
 from .live_config import parse
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,6 +93,20 @@ class TestDeviceAndConfigView(unittest.TestCase):
         self.assertEqual(view["analysis"], {"device": "cpu", "threads": 0, "max_rate_hz": 10})
         self.assertEqual(view["source"]["url"], "rtsp://u:***@10.0.0.2:8554/cam")
         self.assertNotIn("geheim", str(view))
+
+
+class TestMonitoringSummary(unittest.TestCase):
+    def test_check_names_the_resolved_target_enabled_or_not(self):
+        source = {"id": "cam", "url": "rtsp://u:geheim@127.0.0.1:8554/finish-live"}
+        on = _monitoring_summary(parse({"source": source, "monitoring": {"enabled": True}}))
+        self.assertEqual(on, "enabled -> rtsp://u:***@127.0.0.1:8554/finish-racevision (auto from source.url), "
+                             "10 fps, width 960")
+        off = _monitoring_summary(parse({"source": source}))
+        self.assertEqual(off, "disabled (enabling publishes to rtsp://u:***@127.0.0.1:8554/finish-racevision "
+                              "(auto from source.url))")
+        explicit = _monitoring_summary(parse({"source": source, "monitoring": {
+            "enabled": True, "publish_url": "rtsp://10.0.0.30:8554/mon", "fps": 5, "width": 640}}))
+        self.assertEqual(explicit, "enabled -> rtsp://10.0.0.30:8554/mon, 5 fps, width 640")
 
 
 class TestCheckCommand(unittest.TestCase):

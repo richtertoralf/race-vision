@@ -22,6 +22,8 @@ import yaml
 DEFAULT_PATH = "/etc/race-vision/race-vision.yml"
 EXTRACTORS = ("doctr", "none")
 ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+AUTO = "auto"                               # monitoring.publish_url derived from source.url
+SOURCE_SUFFIX, MONITORING_SUFFIX = "-live", "-racevision"
 
 
 class ConfigError(ValueError):
@@ -62,7 +64,7 @@ class TelemetryConfig:
 @dataclass(frozen=True)
 class MonitoringConfig:
     enabled: bool = False
-    publish_url: str = ""
+    publish_url: str = AUTO                 # "auto" (or empty): derived from source.url, see monitoring_url
     fps: float = 10.0
     width: int = 960
     mediamtx_api: str = ""
@@ -129,6 +131,36 @@ def api_status_url(config: "LiveConfig") -> str:
     if ":" in host:
         host = f"[{host}]"
     return f"http://{host}:{config.api.port}/api/v1/status"
+
+
+def derive_monitoring_url(source_url: str) -> str:
+    """The monitoring target on the source's server: .../finish-live -> .../finish-racevision.
+
+    A last path segment ending in "-live" gets "-racevision" instead, any other
+    gets "-racevision" appended. Scheme, user, host and port stay those of the
+    source; the query is dropped.
+    """
+    parts = urlsplit(source_url)
+    head, _, name = parts.path.rstrip("/").rpartition("/")
+    if not name:
+        raise ConfigError(f"monitoring.publish_url: auto needs a path in source.url ({redact(source_url)!r}); "
+                          "set an explicit rtsp:// URL")
+    if name.endswith(SOURCE_SUFFIX) and len(name) > len(SOURCE_SUFFIX):
+        name = name[:-len(SOURCE_SUFFIX)]
+    return urlunsplit((parts.scheme, parts.netloc, f"{head}/{name}{MONITORING_SUFFIX}", "", ""))
+
+
+def monitoring_url(config: "LiveConfig") -> str:
+    """The URL the monitoring stream is published to: explicit, or derived for "auto"/empty."""
+    configured = config.monitoring.publish_url.strip()
+    if configured in ("", AUTO):
+        return derive_monitoring_url(config.source.url)
+    return configured
+
+
+def _stream_identity(url: str) -> tuple:
+    parts = urlsplit(url)
+    return (parts.hostname, parts.port or 554, parts.path.rstrip("/"))
 
 
 def _section(name: str, cls, raw) -> object:
@@ -211,9 +243,11 @@ def parse(data, path: str = "") -> LiveConfig:
     if any(d <= 0 for d in config.telemetry.consumer_delays_s):
         raise ConfigError("telemetry.consumer_delays_s: positive seconds")
     if config.monitoring.enabled:
-        if not config.monitoring.publish_url:
-            raise ConfigError("monitoring.publish_url: required when monitoring is enabled")
-        _check_url("monitoring.publish_url", config.monitoring.publish_url, ("rtsp", "rtsps"))
+        target = monitoring_url(config)
+        _check_url("monitoring.publish_url", target, ("rtsp", "rtsps"))
+        if _stream_identity(target) == _stream_identity(config.source.url):
+            raise ConfigError(f"monitoring.publish_url: {redact(target)} is the source stream itself; "
+                              "publish to a different path")
         if not 0 < config.monitoring.fps <= 30:
             raise ConfigError("monitoring.fps: between 0 and 30")
         if not 160 <= config.monitoring.width <= 3840:

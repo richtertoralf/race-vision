@@ -100,6 +100,8 @@ if [ -n "$REMOTE_CLONE_DIR" ] && ! rv_version_is_newer "$target" "$installed"; t
   rv_fail "Release-Stand $target ist nicht neuer als $installed; ein Remote-Downgrade wird nicht ausgeführt."
 fi
 
+rv_check_python "$SOURCE_DIR"
+
 rv_progress "Baue und prüfe die neue Laufzeit"
 STAGING_DIR=$(mktemp -d "$INSTALL_DIR.upgrade-XXXXXX")
 chmod 0755 "$STAGING_DIR"

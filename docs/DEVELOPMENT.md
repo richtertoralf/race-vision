@@ -7,10 +7,16 @@ steht in den Fachdokumenten ([Übersicht](INDEX.md)).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+  $(grep -hoE '^torch(vision)?==[^ ]+' requirements.txt requirements-ocr.txt)
+.venv/bin/python -m pip install -r requirements.txt -r requirements-ocr.txt
 ```
 
-`requirements.txt` beschreibt, wie `torch` als CPU-Build installiert wird.
+Die erste Zeile holt `torch` und `torchvision` als CPU-Build mit den Pins aus
+den Requirements; ohne sie lädt pip den CUDA-Build von PyPI. Python 3.12 bis
+3.14, Begründung der Versionen in
+[INSTALLATION.md](INSTALLATION.md#python-pakete-und-versionswahl). docTR
+braucht `libGL.so.1` (apt: `libgl1`).
 Zusätzlich nötig: FFmpeg mit `ffprobe` für Videoeingang und Crop-Harvest, und
 Git LFS für Videos, Modellgewichte und Datenarchive (`git lfs pull`). Modelle
 von Hugging Face werden beim ersten Lauf in den lokalen Cache geladen; Lizenzen
@@ -61,7 +67,16 @@ Modelle). `test_live_check` prüft `race-vision check` (effektive
 Konfiguration, maskierte Passwörter, Fehlermeldungen je Schlüssel), den
 RTSP-`OPTIONS`-Test gegen lokale Attrappen, die CUDA-Sperre, die Exit-Codes
 beim Start und die feste Detektor-Revision. `test_install` führt `install.sh`, `upgrade.sh` und
-`uninstall.sh` in einem Staging-Präfix aus (ohne root, systemd und pip).
+`uninstall.sh` in einem Staging-Präfix aus (ohne root, systemd und pip),
+dazu die Python-Prüfung, den Abbruch beim venv-Bau und ob die torch-Pins der
+Requirements zur `.venv` passen.
+
+Zwei Fälle hängen von der Umgebung ab, nicht vom Code: Der
+`feasibility_v1`-Test in `test_bib_evidence` scheitert, wenn der Checkpoint
+nur als Git-LFS-Zeiger vorliegt (ohne `git lfs pull`), und
+`test_live_check` erwartet einen Rechner **ohne** Dienstkonto `racevision` –
+auf einem Rechner mit installiertem Dienst prüft `check` die Rechte dieses
+Kontos und meldet das Testverzeichnis als nicht schreibbar.
 Den realen Livebetrieb gegen MediaMTX beschreibt
 [LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 

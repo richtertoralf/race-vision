@@ -4,15 +4,19 @@
 # torch bitte als CPU-Build installieren, sonst werden ueber 2 GB
 # CUDA-Bibliotheken mitgeladen, die auf einer Maschine ohne GPU nichts tun:
 #
-#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.12.1
 #   pip install -r requirements.txt
+#
+# Python 3.12 bis 3.14 (numpy/scipy ab 3.12, torch-CPU-Raeder bis 3.14).
+# install.sh und upgrade.sh lesen die torch-Version aus dieser Datei; die
+# Begruendung der Versionswahl steht in docs/INSTALLATION.md.
 
 # Die zweite Stufe (zeitbasiertes Tracking, Duplikatunterdrueckung, visuelle
 # Rollenklassifikation mit SigLIP 2) braucht KEINE neue Abhaengigkeit: das
 # Bildmodell laeuft ueber dasselbe transformers/torch wie der Detektor.
 # Zusaetzlich geladen werden nur Gewichte (rund 1,5 GB nach ~/.cache/huggingface).
 
-torch==2.8.0          # BSD-3-Clause
+torch==2.12.1         # BSD-3-Clause
 transformers==5.17.0  # Apache-2.0
 numpy==2.5.3          # BSD-3-Clause
 scipy==1.18.1         # BSD-3-Clause

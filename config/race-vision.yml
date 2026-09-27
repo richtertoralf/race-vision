@@ -72,7 +72,11 @@ bib:
 telemetry:
   # Verzögerungen der Consumer in Sekunden. Für jede wird die
   # Fristreserve berechnet: Verzögerung minus Rückstand der
-  # ältesten wartenden Basisarbeit (negativ = zu spät).
+  # ältesten wartenden Basisarbeit (negativ = zu spät; unter der
+  # Planung nach Aussicht meist ein zurückgestellter kleiner
+  # Moment, siehe docs/LIVE.md#telemetrie). Die längste
+  # Verzögerung ist zugleich die Verfallszeit wartender
+  # Leseaufträge: Ein späteres Ergebnis nützt keinem Consumer.
   consumer_delays_s: [15, 60]
 
 # ------------------------------------------------------------

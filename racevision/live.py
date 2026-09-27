@@ -48,6 +48,9 @@ log = logging.getLogger("racevision.live")
 ROOT = Path(__file__).resolve().parent.parent
 RECENT_READING_S = 1.0                     # BIB regions shown on the monitoring frame
 EXIT_CONFIG = 2                            # invalid configuration; systemd: RestartPreventExitStatus=2
+# Waiting base jobs per track under overload; a more promising view replaces the least promising one
+# (racevision/scheduler.py, measured in docs/OVERLOAD_V1.md).
+BASE_JOBS_PER_TRACK = 2
 
 
 # -- version -----------------------------------------------------------------
@@ -153,6 +156,7 @@ class LiveService:
         self.last_analysed: float | None = None
         self.analysed_frames = 0
         self.service_times: deque[float] = deque(maxlen=30)
+        self.start_ages: deque[float] = deque(maxlen=30)       # media seconds from image to start of evaluation
         self._job_service: dict[int, float] = {}
         self._rates: deque[tuple[float, int, int, int, int]] = deque(maxlen=11)
         self.worker_state = "idle"
@@ -210,6 +214,7 @@ class LiveService:
         active = [v for v in self.state.tracks.values() if not v.ended and v.run_id == self.run_id]
         statuses = [(v.bib or {}).get("status", "no_attempt") for v in active]
         mean_service = sum(self.service_times) / len(self.service_times) if self.service_times else None
+        mean_age = sum(self.start_ages) / len(self.start_ages) if self.start_ages else None
         submitted_rate = (submitted - first[4]) / span
         row = {
             "time": utc_now(), "run_id": self.run_id, "live_edge": None if edge is None else round(edge, 3),
@@ -239,6 +244,8 @@ class LiveService:
                            "done_per_s": round((done - first[3]) / span, 3),
                            "submitted_per_s": round(submitted_rate, 3),
                            "service_s": None if mean_service is None else round(mean_service, 3),
+                           # How old evaluated moments are when their turn comes; backlog_s is the oldest waiting one.
+                           "age_at_start_s": None if mean_age is None else round(mean_age, 3),
                            # Offered load: arrivals x service time. Above 1 the backlog grows.
                            "load": None if mean_service is None else round(submitted_rate * mean_service, 3)}
         if self.monitor is not None:
@@ -247,8 +254,7 @@ class LiveService:
 
     @staticmethod
     def _pending(flow: BibFlow) -> dict:
-        return {kind: sum(1 for entry in flow.scheduler._heap if entry[3].outcome is None and entry[3].kind == kind)
-                for kind in ("base", "follow_up")}
+        return flow.scheduler.pending()
 
     def _ticker(self) -> None:
         last_log = 0.0
@@ -302,6 +308,7 @@ class LiveService:
             with self.state.lock:
                 edge = slot.edge
                 self.service_times.append(service)
+                self.start_ages.append(job.started_at - job.moment.media_time)
                 self._job_service[job._seq] = round(service, 3)
                 applied = flow.apply(job, attempt, edge)
                 self.state.bib_applied(run_id, applied, edge)
@@ -361,6 +368,7 @@ class LiveService:
             self.analysed_frames, self.last_analysed = 0, None
             self._rates.clear()
             self.service_times.clear()
+            self.start_ages.clear()
             self.run_files = RunFiles(self.storage / "runs" / context.run_id, {
                 "run_id": context.run_id, "source_id": context.source_id,
                 "source_url": redact(self.config.source.url), "started_at": utc_now(),
@@ -371,7 +379,12 @@ class LiveService:
                                              height=info.height, context=context, retain_history=False)
             self.flow = None
             if self.extractor is not None:
-                self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), Scheduler(),
+                # A result later than the slowest consumer is too late for all of them; without any
+                # consumer delay the scheduler's own default applies.
+                delays = self.config.telemetry.consumer_delays_s
+                scheduler = Scheduler(**({"stale_after": max(delays)} if delays else {}),
+                                      per_track=BASE_JOBS_PER_TRACK, order="promise")
+                self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), scheduler,
                                     aggregation=self.aggregation)
             self.state.start_run(context.run_id, info.width, info.height, info.fps)
         log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.config.source.url),

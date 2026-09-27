@@ -41,7 +41,7 @@ MediaMTX (lokal oder entfernt)
 ⑤ Track-Ereignisse    track_started, line_crossed, track_ended                         live_state.py, scene.py
 ⑥ Momente sichern     Sicherungsregel → Ausschnitt als JPEG → Basis-Auftrag           bib_flow.capture, moments.py
   ▼                   bzw. Reserve-Vorrat / Nachfass-Auftrag
-⑦ Scheduler           Basis vor Nachfassen, älteste zuerst, stale/drop/cancel          scheduler.py
+⑦ Scheduler           Basis vor Nachfassen, aussichtsreichste zuerst, stale/drop/cancel scheduler.py
   ▼
 ⑧ Extraktor           Worker-Thread: docTR auf dem Ausschnitt                          doctr_reader.py
 ⑨ Zuordnung           Torso-Regel über alle Personen des Bildes                        bib_attribution.py (in bib_flow.apply)
@@ -145,7 +145,7 @@ Verlustzerlegung und Ratenversuch: [LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 |---|---|---|---|
 | dekodierte Bilder | nein (ein Platz) | 1 | ältere werden ersetzt (gezählt) |
 | Detektion/Tracking | nein | – | die Analyserate sinkt, die Analyse bleibt in der Gegenwart |
-| Basis-Aufträge (gesicherte Ausschnitte) | ja | 2 000 wartend, 300 s Alter | Rückstand wächst; danach `stale`/`dropped` |
+| Basis-Aufträge (gesicherte Ausschnitte) | ja | 2 je Track, 2 000 insgesamt, Alter bis zur längsten Consumer-Verzögerung (Standard 60 s) | aussichtsreichere Momente ersetzen wartende desselben Tracks (`dropped: superseded`); ältere verfallen (`stale`) |
 | Reserve-Momente | ja | 40 je Track, 120 s | ältester wird verdrängt bzw. freigegeben (gezählt) |
 | Nachfass-Aufträge | ja | wie Basis, werden zuerst verworfen | warten hinter der Basis |
 | Monitoring-Bilder | nein (ein Platz) | 1 | ersetzt (gezählt) |
@@ -177,8 +177,9 @@ konfigurierbar):
 | Basis-Moment | höchstens alle 0,5 s je Track, Person ≥ 90 px hoch; bei unveränderter Ansicht (Mitte und Höhe innerhalb 10 % der Höhe) erst wieder nach 10 s | `CapturePolicy` |
 | Reserve-Moment | jede weitere Beobachtung mit Person ≥ 150 px und Fußpunkt in `scene.near_zone` (ohne Nahzone: nur Höhe) | `CapturePolicy` |
 | Reserve-Vorrat | 40 je Track, ältester fällt heraus (`reserve_evicted`); nach 120 s Medienzeit freigegeben (`reserve_released`) | `MomentStore` |
-| Priorität | Basis immer vor Nachfassen; innerhalb der Klasse älteste Medienzeit zuerst | `Scheduler` |
-| Veraltet | Medienzeit älter als 300 s bei Vergabe → `skipped: stale` | `Scheduler.stale_after` |
+| Priorität | Basis immer vor Nachfassen; innerhalb der Klasse der **aussichtsreichste** Moment zuerst: Personenhöhe in Pixeln, ×0,75 wenn die Person am Bildrand abgeschnitten ist ([OVERLOAD_V1.md](OVERLOAD_V1.md); gemessen an einer Kamera und einem Video) | `Scheduler(order="promise")`, `scheduler.promise` |
+| Je Track | höchstens 2 wartende Basis-Aufträge; ein aussichtsreicherer Moment ersetzt den am wenigsten aussichtsreichen → `dropped: superseded` | `Scheduler.per_track`, `live.BASE_JOBS_PER_TRACK` |
+| Veraltet | Medienzeit älter als die längste `telemetry.consumer_delays_s` (Standard 60 s) → `skipped: stale`; verfallene verlassen die Schlange auch, wenn die Reihenfolge sie nicht erreicht | `Scheduler.stale_after` |
 | Obergrenze | mehr als 2 000 wartende → `dropped: max_pending`, Nachfassen vor Basis, älteste zuerst | `Scheduler.max_pending` |
 | Nachfassen | eine Zahlenlesung für einen noch nicht plausiblen Track holt dessen Reserve-Momente im Abstand ±1 s als Nachfass-Aufträge und öffnet ein Fenster bis +1 s, in dem neue Reserve-Momente sofort Aufträge werden | `BibFlow.apply/capture`, `window = 1.0` |
 | Plausibel | storniert **nur wartende Nachfass-Aufträge** des Tracks (`cancelled: plausible`); Basis-Momente werden weiter gesichert **und** ausgewertet | `BibFlow(cancel_kinds=("follow_up",))` |
@@ -196,17 +197,19 @@ Weil die Basis weiterläuft, kann spätere unabhängige Evidenz den Leader noch
 |---|---|---|
 | `executed` | – | ausgewertet, der Leser lieferte Evidenz |
 | `no_hit` | – | ausgewertet, der Leser lieferte nichts – technisch, keine Aussage über den Athleten |
-| `skipped` | `stale` | nicht ausgewertet, bei Vergabe älter als 300 s |
+| `skipped` | `stale` | nicht ausgewertet, älter als die längste Consumer-Verzögerung |
 | `skipped` | `run_ended` | nicht ausgewertet, der Lauf endete (Verbindung weg, Dienst gestoppt) |
 | `skipped` | `extractor_error: <Typ>` | der Leser warf eine Ausnahme |
 | `cancelled` | `plausible` | wartender Nachfass-Auftrag, Track schon plausibel |
+| `dropped` | `superseded` | ein aussichtsreicherer Moment desselben Tracks hat ihn ersetzt (höchstens 2 wartend je Track) |
 | `dropped` | `max_pending` | mehr als 2 000 wartende Aufträge |
 
 *Gemessen im Livetest:* `executed`, `no_hit` und `skipped: run_ended` kamen
 real vor; `skipped: extractor_error` im Handtest mit einem absichtlich
-fehlschlagenden Leser. `stale`, `cancelled` und `dropped` traten live nicht
-auf (Rückstand höchstens 162 s, höchstens 91 wartend) und sind durch die
-Scheduler-Tests aus PR #15 abgedeckt.
+fehlschlagenden Leser. Seit der Planung nach Aussicht (2026-09-27,
+[OVERLOAD_V1.md](OVERLOAD_V1.md)) auch `dropped: superseded`, `skipped: stale`
+und `cancelled: plausible`; `dropped: max_pending` trat live nicht auf und
+ist durch die Scheduler-Tests abgedeckt.
 
 **Bei ~1 analysiertem Bild/s greift das Nachfassen praktisch nicht**
 (*gemessen*, drei Läufe): Fast jedes Bild eines sich bewegenden Läufers ist
@@ -254,7 +257,7 @@ Der Name `captured_at` bleibt aus PR #15; der Auftrag nannte dieselbe Größe
 | MediaMTX-Neustart | erwartet wie Abbruch plus „nicht erreichbar“, bis MediaMTX wieder da ist | – | **ungetestet** (gemeinsamer MediaMTX nicht neu gestartet) |
 | Wiederkehr der Quelle | nächster erfolgreicher `probe` → neuer Lauf, neue `run_id`, Track-IDs von vorn | `run_started` | *gemessen* |
 | Leser wirft eine Ausnahme | Auftrag `skipped: extractor_error: <Typ>`, nächster Auftrag | `jobs.jsonl`, Journal | *gemessen* im Handtest (7 von 14 Aufträgen) |
-| Extraktion überlastet | Rückstand wächst; Basis vor Nachfassen; nach 300 s `stale`; über 2 000 `dropped` | `jobs.backlog_s`, `deadline_margin_s`, `load` | Rückstand *gemessen* (bis 162 s); `stale`/`dropped` live **nicht erreicht**, nur Unit-Tests |
+| Extraktion überlastet | aussichtsreichste Momente zuerst, je Track höchstens 2 wartend (`superseded`), ältere als die längste Consumer-Verzögerung `stale`; die Schlange bleibt kurz ([OVERLOAD_V1.md](OVERLOAD_V1.md)) | `jobs.age_at_start_s`, `backlog_s`, `load`, Ausgänge | *gemessen* 2026-09-27: vorher Rückstand bis 666 wartend/300 s; mit der Regel höchstens 30 wartend, ausgewertete Momente im Median 3–5 s alt; `superseded` und `stale` live aufgetreten |
 | Reserve-Vorrat voll | ältester Reserve-Moment des Tracks fällt heraus | `moments.reserve_evicted` | live **nicht erreicht** (0), Unit-Test |
 | Detektion zu langsam | weniger analysierte Bilder, keine Warteschlange | `analysis.fps`, `frames_replaced` | *gemessen* |
 | Monitoring-Ziel nicht erreichbar | ffmpeg endet → `monitoring.state = error`, Neustart nach 1, 2, 4 … 30 s; `offer()` bleibt unter 1 ms | Status | *gemessen* im Handtest (Fehlertext ist die letzte ffmpeg-Zeile, nicht immer die Ursache) |
@@ -283,10 +286,11 @@ letzten rund 10 s.
 | `moments.base/reserve/reserve_held/taken/evicted/released` | Anzahl, kumuliert | `BibFlow`, `MomentStore` | Sicherung |
 | `jobs.pending` | Anzahl je Klasse | wartende Aufträge | Warteschlange |
 | `jobs.backlog_s`, `oldest_pending_s` | s | Live-Kante minus `media_time` des ältesten wartenden Auftrags je Klasse bzw. insgesamt | Rückstand |
-| `jobs.deadline_margin_s` | s je D aus `telemetry.consumer_delays_s` | D minus Rückstand der **Basis** | negativ: ein Consumer mit Verzögerung D bekäme Basis-Ergebnisse zu spät |
+| `jobs.deadline_margin_s` | s je D aus `telemetry.consumer_delays_s` | D minus Rückstand der **Basis** | negativ: der älteste wartende Basis-Auftrag käme für D zu spät. Unter der Planung nach Aussicht ist das meist ein wenig aussichtsreicher Moment, der bis zum Verfall wartet – für die ausgewerteten gilt `age_at_start_s` |
 | `jobs.outcomes` | Anzahl, kumuliert | Ausgänge | nichts verschwindet |
 | `jobs.done_per_s`, `submitted_per_s` | 1/s | Fenster | Durchsatz |
 | `jobs.service_s` | s | Mittel der letzten 30 Leseraufrufe | Kosten je Auftrag |
+| `jobs.age_at_start_s` | s | Mittel der letzten 30: Live-Kante bei Vergabe minus `media_time` | wie alt ausgewertete Momente sind, wenn sie drankommen |
 | `jobs.load` | – | `submitted_per_s × service_s` | über 1 wächst der Rückstand (*abgeleitet*, Warteschlangen-Grundsatz) |
 | `monitoring.*` | Anzahl | angeboten, verworfen, gezeichnet, geschrieben, Neustarts | Monitoring |
 
@@ -308,7 +312,9 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
   `T860 057 ?`; Farbe grün plausibel, gelb unentschieden, grau ohne Lesung),
   BIB-Regionen von Lesungen der letzten Sekunde Medienzeit (magenta), zwei
   Kopfzeilen aus der letzten Telemetriezeile (Quelle, Medienzeit, Tracks,
-  unentschieden, Analyserate, wartend, Rückstand, Fristreserve je D). Keine
+  unentschieden, Analyserate, wartend, Rückstand, Fristreserve je D; beide
+  beziehen sich auf den ältesten wartenden Auftrag und sind unter der Planung
+  nach Aussicht oft negativ, siehe [Telemetrie](#telemetrie)). Keine
   zweite Detektion, kein zweites OCR.
 - **Übergabe:** Die Analyse ruft `offer()` auf (Ein-Platz, wartet nie; ein
   noch nicht gezeichnetes Bild wird ersetzt und in `dropped` gezählt). Ein

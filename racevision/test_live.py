@@ -25,7 +25,7 @@ from .moments import CapturePolicy, MomentStore
 from .monitor import TrackLabel, label_text, render
 from .observation import Observation
 from .scene import Line, Scene
-from .scheduler import Scheduler
+from .scheduler import Scheduler, promise
 from .stream import LatestFrame, frames_from
 from .video import Frame, VideoInfo
 
@@ -220,6 +220,27 @@ class TestBibFlow(unittest.TestCase):
         self.assertEqual(query.pixels.shape, (y2 - y1, x2 - x1, 3))
         self.assertLess(abs(int(query.pixels.mean()) - 200), 3)
 
+    def test_telemetry_with_waiting_jobs(self):
+        from .live import LiveService
+
+        with tempfile.TemporaryDirectory() as tmp:
+            config = parse({"source": {"id": "cam", "url": "rtsp://127.0.0.1:8554/cam"},
+                            "storage": {"dir": tmp}, "api": {"enabled": False}})
+            service = LiveService(config, detector=FakeDetector(), tracker_factory=lambda: None, extractor=None)
+            service.flow = self.flow()
+            service.flow.capture(5.0, [(1, (100, 100, 200, 400), frame_context(5.0)),
+                                       (2, (300, 100, 400, 400), frame_context(5.0))])
+            row = service.telemetry_row()
+            self.assertEqual(row["jobs"]["pending"], {"base": 2, "follow_up": 0})
+
+    def test_moments_record_size_and_cut_off_for_the_scheduler(self):
+        flow = self.flow()
+        inside, at_border = flow.capture(5.0, [(1, (100, 100, 200, 400), frame_context(5.0)),
+                                               (2, (1100, 300, 1280, 720), frame_context(5.0))])
+        self.assertEqual(inside.quality, {"height_px": 300.0, "cut_off": False})
+        self.assertEqual(at_border.quality, {"height_px": 420.0, "cut_off": True})
+        self.assertLess(promise(at_border), at_border.quality["height_px"])       # cut off: less promising
+
 
 class TestStreamHandoff(unittest.TestCase):
     def test_newest_frame_wins_and_replacements_are_counted(self):
@@ -366,6 +387,25 @@ class TestLiveService(unittest.TestCase):
             self.assertEqual(final[0]["bib"]["leader"], "321")              # final state, after late evidence
             row = service.telemetry_row()
             self.assertIn("deadline_margin_s", row["jobs"])
+            self.assertGreaterEqual(row["jobs"]["age_at_start_s"], 0.0)      # age of evaluated moments at their turn
+            # Live scheduling: most promising first, bounded per track, nothing older than the slowest consumer.
+            scheduler = service.flow.scheduler
+            self.assertEqual((scheduler.order, scheduler.per_track, scheduler.stale_after), ("promise", 2, 60.0))
+
+    def test_no_consumer_delay_keeps_the_scheduler_default(self):
+        from .live import LiveService
+
+        with tempfile.TemporaryDirectory() as tmp:
+            config = parse({"source": {"id": "cam", "url": "rtsp://127.0.0.1:8554/cam"},
+                            "telemetry": {"consumer_delays_s": []}, "storage": {"dir": tmp}, "api": {"enabled": False}})
+            detector = FakeDetector()
+            service = LiveService(config, detector=detector, tracker_factory=lambda: None,
+                                  extractor=FakeReader(), source=FakeSource(detector))
+            from .tracking import ByteTrackConfig, ByteTracker
+
+            service.tracker_factory = lambda: ByteTracker(ByteTrackConfig(low_thresh=0.25))
+            self.assertEqual(service.run_once(VideoInfo("fake", 1280, 720, 10.0, 0.0)), "end of stream")
+            self.assertEqual(service.flow.scheduler.stale_after, Scheduler().stale_after)
 
     def test_status_shows_the_resolved_monitoring_url(self):
         from .live import LiveService

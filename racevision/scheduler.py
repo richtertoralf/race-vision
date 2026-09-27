@@ -9,7 +9,17 @@ class the oldest media time first. Every job ends in exactly one outcome:
 * ``skipped`` -- not evaluated: older than ``stale_after`` s when its turn came, or the
   caller could not evaluate it (reason given, e.g. no stored result in a replay),
 * ``cancelled`` -- not evaluated: its track had enough evidence meanwhile,
-* ``dropped`` -- not evaluated: more than ``max_pending`` jobs were waiting.
+* ``dropped`` -- not evaluated: more than ``max_pending`` jobs were waiting, or (with
+  ``per_track``) a more promising base moment of the same track replaced it (``superseded``).
+
+Two orders within a class: ``media_time`` (oldest first; the offline default) and
+``promise`` (the live service): the most promising moment first, by ``promise``
+-- an observable proxy for a readable BIB: the person's size in the frame, lower
+when the person is cut off at the frame border. With
+``per_track`` at most that many base jobs of one track wait; a more promising
+moment replaces the least promising one. Under sustained overload this keeps
+the queue short and spends the extractor on the late, large views of a track
+instead of on old, small ones (docs/OVERLOAD_V1.md).
 
 No threads, no queue service: the caller owns the clock and the worker loop.
 """
@@ -24,6 +34,18 @@ from .moments import TrackMoment
 
 KINDS = ("base", "follow_up")
 OUTCOMES = ("executed", "no_hit", "skipped", "cancelled", "dropped")
+ORDERS = ("media_time", "promise")
+
+
+CUT_OFF_WEIGHT = 0.75
+
+
+def promise(moment: TrackMoment) -> float:
+    """How promising a moment is for reading a BIB: the person's height in pixels, lower when the person
+    is cut off at the frame border. Measured on one camera and one video (docs/OVERLOAD_V1.md): numbers
+    came almost only from persons of 400 px and more, cut-off persons gave them less often at the same height."""
+    height = float(moment.quality.get("height_px", 0.0))
+    return height * CUT_OFF_WEIGHT if moment.quality.get("cut_off") else height
 
 
 @dataclass
@@ -46,10 +68,15 @@ class Job:
 
 
 class Scheduler:
-    def __init__(self, max_pending: int = 2000, stale_after: float | None = 300.0) -> None:
+    def __init__(self, max_pending: int = 2000, stale_after: float | None = 300.0,
+                 per_track: int | None = None, order: str = "media_time") -> None:
+        if order not in ORDERS:
+            raise ValueError(f"unknown order {order!r}")
         self.max_pending = max_pending
         self.stale_after = stale_after
-        self._heap: list[tuple[int, float, int, Job]] = []
+        self.per_track = per_track
+        self.order = order
+        self._heap: list[tuple[int, float, float, int, Job]] = []
         self._seq = 0
         self.finished: list[Job] = []
         self.outcomes: Counter = Counter()
@@ -57,12 +84,28 @@ class Scheduler:
     # -- queue -------------------------------------------------------------
 
     def _live(self) -> list[Job]:
-        return [entry[3] for entry in self._heap if entry[3].outcome is None]
+        return [entry[-1] for entry in self._heap if entry[-1].outcome is None]
+
+    def pending(self) -> dict[str, int]:
+        """Waiting jobs per kind."""
+        live = self._live()
+        return {kind: sum(1 for j in live if j.kind == kind) for kind in KINDS}
+
+    def _rank(self, job: Job) -> float:
+        return job.moment.media_time if self.order == "media_time" else -promise(job.moment)
 
     def submit(self, job: Job) -> None:
         self._seq += 1
         job._seq = self._seq
-        heapq.heappush(self._heap, (KINDS.index(job.kind), job.moment.media_time, self._seq, job))
+        if self.per_track and job.kind == "base":
+            waiting = [j for j in self._live() if j.kind == "base" and j.moment.track_id == job.moment.track_id]
+            if len(waiting) >= self.per_track:
+                # Keep the most promising views of the track; ties go to the newer one.
+                least = min((*waiting, job), key=lambda j: (promise(j.moment), j.moment.media_time))
+                self._finish(least, "dropped", "superseded")
+                if least is job:
+                    return
+        heapq.heappush(self._heap, (KINDS.index(job.kind), self._rank(job), job.moment.media_time, self._seq, job))
         live = self._live()
         if len(live) > self.max_pending:
             # Drop the least valuable waiting job: a follow-up before a base job, the oldest first.
@@ -79,8 +122,13 @@ class Scheduler:
 
     def next(self, now: float) -> Job | None:
         """The next job to evaluate; stale jobs on the way are skipped."""
+        if self.order == "promise" and self.stale_after is not None:
+            # Not oldest-first: a stale job may never come up on its own, so it leaves the queue here.
+            for job in self._live():
+                if now - job.moment.media_time > self.stale_after:
+                    self._finish(job, "skipped", "stale")
         while self._heap:
-            _, _, _, job = heapq.heappop(self._heap)
+            job = heapq.heappop(self._heap)[-1]
             if job.outcome is not None:
                 continue
             if self.stale_after is not None and now - job.moment.media_time > self.stale_after:
@@ -112,7 +160,7 @@ class Scheduler:
         backlog = {kind: None if oldest[kind] is None else round(now - oldest[kind], 3) for kind in KINDS}
         base_backlog = backlog["base"] or 0.0
         return {"now": round(now, 3),
-                "pending": {kind: sum(1 for j in live if j.kind == kind) for kind in KINDS},
+                "pending": self.pending(),
                 "backlog_s": backlog,
                 # Reserve for a consumer delayed by D: D minus how far the oldest base job is behind.
                 "deadline_margin_s": {str(int(d)): round(d - base_backlog, 3) for d in delays},

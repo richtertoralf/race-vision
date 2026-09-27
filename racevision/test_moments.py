@@ -77,6 +77,42 @@ class TestScheduler(unittest.TestCase):
         self.assertEqual(s.next(2.0).kind, "base")
         self.assertIsNone(s.next(2.0))
 
+    def test_per_track_keeps_the_most_promising_views(self):
+        def base(track, t, height):
+            m = moment(track, t, "base")
+            m.quality["height_px"] = height
+            return Job(m, "base", t)
+
+        s = Scheduler(per_track=2, order="promise")
+        far, nearer, near = base(1, 1.0, 100.0), base(1, 2.0, 150.0), base(1, 3.0, 220.0)
+        for job in (far, nearer, near, base(2, 3.5, 120.0)):
+            s.submit(job)
+        self.assertEqual((far.outcome, far.reason), ("dropped", "superseded"))    # replaced by a larger view
+        smaller = base(1, 4.0, 130.0)
+        s.submit(smaller)                                                       # less promising than both waiting
+        self.assertEqual((smaller.outcome, smaller.reason), ("dropped", "superseded"))
+        order = [(j.moment.track_id, j.moment.media_time) for j in iter(lambda: s.next(5.0), None)]
+        self.assertEqual(order, [(1, 3.0), (1, 2.0), (2, 3.5)])                 # most promising first
+        self.assertEqual(sum(s.outcomes.values()), len(s.finished))
+
+    def test_promise_order_still_expires_unpromising_jobs(self):
+        s = Scheduler(stale_after=60.0, per_track=2, order="promise")
+        small = Job(moment(1, 0.0, "base"), "base", 0.0)                       # no height: least promising
+        s.submit(small)
+        for i in range(3):
+            big = moment(2 + i, 50.0 + i, "base")
+            big.quality["height_px"] = 300.0
+            s.submit(Job(big, "base", 50.0 + i))
+        self.assertEqual(s.next(61.0).moment.track_id, 2)
+        self.assertEqual((small.outcome, small.reason), ("skipped", "stale"))  # left the queue although never first
+        self.assertEqual(s.snapshot(61.0)["pending"]["base"], 2)
+
+    def test_default_order_is_unchanged(self):
+        with self.assertRaises(ValueError):
+            Scheduler(order="newest")
+        s = Scheduler()
+        self.assertEqual((s.per_track, s.order), (None, "media_time"))
+
     def test_snapshot_reports_backlog_and_margin(self):
         s = Scheduler()
         s.submit(Job(moment(1, 100.0), "base", 100.0))

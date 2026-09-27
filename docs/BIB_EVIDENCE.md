@@ -376,7 +376,7 @@ simulierte Fertigstellung, nicht mehr die angenommene Latenz.
 | `TrackMoment` | Bildausschnitt eines Tracks mit Medienzeit, Sicherungszeit, Personenbox, allen Personenboxen des Bildes, Qualitätswerten; Zweck `base` oder `reserve` |
 | `CapturePolicy` | `base` = bisherige Planung (höchstens alle 0,5 s, unveränderte Ansicht erst nach 10 s); `reserve` = jedes weitere Analysebild im Nahbereich (≥ 150 px, Zone `zielkanal`) – **keine feste höhere OCR-Frequenz**: Reserve wird gesichert, nicht ausgewertet |
 | `MomentStore` | Reserve je Track als Ringpuffer (40, aus dem Median von 39 Nahbereichsbildern je Zieleinlauf), Freigabe nach 120 s Medienzeit; verdrängte und freigegebene Momente werden gezählt |
-| `Scheduler` | zwei Klassen, **Basis immer vor Nachfassen** (die Basis verhungert nicht), innerhalb der Klasse älteste Medienzeit zuerst; `skipped` nach 300 s, `dropped` über 2 000 wartenden Aufträgen (Nachfassen zuerst) |
+| `Scheduler` | zwei Klassen, **Basis immer vor Nachfassen** (die Basis verhungert nicht), innerhalb der Klasse älteste Medienzeit zuerst; `skipped` nach 300 s, `dropped` über 2 000 wartenden Aufträgen (Nachfassen zuerst). **Im Livedienst seit 2026-09-27 anders:** aussichtsreichster Moment zuerst (Personenhöhe, abgeschnitten ×0,75), höchstens 2 wartende Basis-Aufträge je Track (`superseded`), Verfall nach der längsten Consumer-Verzögerung ([OVERLOAD_V1.md](OVERLOAD_V1.md)); die Offline-Wiedergabe nutzt die Voreinstellung oben |
 | Nachfassen | eine Zahlenlesung holt die Reserve des Tracks im Abstand ±1 s in Nachfass-Aufträge und öffnet ein Fenster bis +1 s: später gesicherte Reserve-Momente werden sofort Aufträge |
 | genug Evidenz | „plausibel“ **storniert die wartende Nachfass-Arbeit** des Tracks; die Basisplanung läuft weiter |
 

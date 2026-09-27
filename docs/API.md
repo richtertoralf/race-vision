@@ -247,7 +247,8 @@ Leaders liegt – die Nummer gilt dann nur über die Track-Identität.
   "source": {"id": "finish01", "url": "rtsp://127.0.0.1:8554/racevision-test/finish01",
              "connected": true, "state": "connected", "error": null, "reconnects": 0,
              "run_id": "20260924T192822-e9b70c", "live_edge": 35.131, "frames_received": 508},
-  "monitoring": {"enabled": true, "state": "publishing", "dropped": 0, "restarts": 0, "…": "…"},
+  "monitoring": {"enabled": true, "publish_url": "rtsp://127.0.0.1:8554/finish-racevision",
+                 "publish_url_derived": true, "state": "publishing", "dropped": 0, "restarts": 0, "…": "…"},
   "events": {"epoch": "c6651548c92c", "latest_sequence": 17},
   "telemetry": {"live_edge": 34.664,
                 "analysis": {"fps": 1.0, "lag_s": 1.8, "…": "…"},
@@ -257,6 +258,11 @@ Leaders liegt – die Nummer gilt dann nur über die Track-Identität.
                          "outcomes": {"no_hit": 37, "executed": 10}, "load": 0.5, "…": "…"}}
 }
 ```
+
+`monitoring.publish_url` ist die tatsächlich verwendete Ziel-URL (Passwort
+als `***`; `null`, wenn Monitoring aus ist), `publish_url_derived` sagt, ob
+sie nach `publish_url: auto` aus `source.url` abgeleitet ist
+([INSTALLATION.md](INSTALLATION.md#race-visionyml)).
 
 `GET /api/v1/telemetry?seconds=1` (echte Zeile aus dem dritten Livelauf;
 `follow_up`-Rückstand 130,9 s: ein Nachfass-Auftrag wartet hinter der Basis):

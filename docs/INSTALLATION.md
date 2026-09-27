@@ -205,6 +205,7 @@ Effective configuration (defaults applied, secrets masked):
 Checks:
   Configuration syntax     OK
   Configuration schema     OK
+  Monitoring               OK    enabled -> rtsp://10.77.0.20:8554/finish-racevision (auto from source.url), 10 fps, width 960
   Model/device             OK    cpu, torch 2.12.1+cpu
   Extractor                OK    doctr v1.1.0
   Scene                    OK    none (no line crossings, no near zone)
@@ -213,8 +214,8 @@ Checks:
   ffmpeg                   OK    /usr/bin/ffmpeg
   RTSP source              OK    rtsp://10.77.0.20:8554/finish-live: 1280x720, 25.00 fps
   MediaMTX (source)        OK    v1.21.0 via http://10.77.0.20:9997 (minimum 1.21.0)
-  Monitoring target        OK    rtsp://racevision:***@10.77.0.20:8554/racevision-finish01: RTSP server answers (200)
-  MediaMTX (monitoring)    INFO  version not checked: set monitoring.mediamtx_api to check it (minimum 1.21.0)
+  Monitoring target        OK    rtsp://10.77.0.20:8554/finish-racevision: RTSP server answers (200)
+  MediaMTX (monitoring)    OK    v1.21.0 via http://10.77.0.20:9997 (minimum 1.21.0)
   API                      INFO  http://127.0.0.1:8780/api/v1/status: service running
 
 Configuration is valid.
@@ -237,6 +238,7 @@ Service was not changed.
 | Prüfung | OK | WARN | FAIL |
 |---|---|---|---|
 | Syntax, Schema | YAML lesbar, alle Schlüssel bekannt und gültig | – | Zeile/Spalte bzw. der Schlüssel (`ERROR analysis.device:` …) |
+| Monitoring | immer: die tatsächlich verwendete Ziel-URL, bei `auto` mit Herkunft – auch ausgeschaltet („enabling publishes to …“) | – | über Schema: Ziel = Quelle, oder `auto` ohne Pfad in `source.url` |
 | Model/device | `cpu`, oder `cuda` mit nutzbarem CUDA | – | `cuda` ohne CUDA – die Installation ist CPU-only |
 | Extractor | docTR importierbar oder `none` | – | `doctr` ohne docTR |
 | Scene | lesbar, Nahzone vorhanden, für `racevision` lesbar | – | sonst |
@@ -307,11 +309,11 @@ startet dann nicht, `race-vision check` nennt den Schlüssel.
 | `scene.near_zone` | leer | | Zone der Szene für Reserve-Momente (Nahbereich) |
 | `bib.extractor` | `doctr` | | `doctr` (experimenteller Leser) oder `none` (nur Tracks) |
 | `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve |
-| `monitoring.enabled` | `false` | | Monitoring-Stream ein |
-| `monitoring.publish_url` | leer | wenn ein | RTSP-Ziel, z. B. `rtsp://10.0.0.30:8554/racevision-finish01` |
+| `monitoring.enabled` | `false` | | Monitoring-Stream ein – im Normalfall die **einzige** Änderung zum Einschalten |
+| `monitoring.publish_url` | `auto` | | `auto`: derselbe Server und Benutzer wie `source.url`, Pfad abgeleitet (`finish-live` → `finish-racevision`, `start-live` → `start-racevision`, sonst `-racevision` angehängt). Eine eigene RTSP-URL ersetzt die Ableitung. Ziel = Quelle ist ein Fehler. Ein leerer Wert (Dateien aus 0.1.0) gilt wie `auto` |
 | `monitoring.fps` | `10` | | Ausgabebildrate |
 | `monitoring.width` | `960` | | Ausgabebreite in Pixeln |
-| `monitoring.mediamtx_api` | leer | | MediaMTX-API des Ziels, nur für die Versionsprüfung |
+| `monitoring.mediamtx_api` | leer | | MediaMTX-API des Ziels, nur für die Versionsprüfung; bei `auto` ohne Angabe die von `source.mediamtx_api` |
 | `api.enabled`, `api.listen`, `api.port` | `true`, `0.0.0.0`, `8780` | | REST-API |
 | `storage.dir` | `/var/lib/race-vision` | | Laufdaten |
 | `logging.level` | `info` | | `debug`, `info`, `warning`, `error` |
@@ -337,8 +339,7 @@ source:
   url: rtsp://127.0.0.1:8554/finish-live
   mediamtx_api: http://127.0.0.1:9997
 monitoring:
-  enabled: true
-  publish_url: rtsp://127.0.0.1:8554/racevision-finish01
+  enabled: true          # publish_url: auto -> rtsp://127.0.0.1:8554/finish-racevision
 ```
 
 **B – getrennt** (Kamera → MediaMTX A → Race Vision im lokalen Netz;
@@ -350,8 +351,7 @@ source:
   url: rtsp://10.77.0.20:8554/finish-live
   mediamtx_api: http://10.77.0.20:9997
 monitoring:
-  enabled: true
-  publish_url: rtsp://10.77.0.20:8554/racevision-finish01
+  enabled: true          # auto -> rtsp://10.77.0.20:8554/finish-racevision
 api:
   listen: 0.0.0.0        # LPE holt Daten über http://<race-vision>:8780/api/v1/…
 ```
@@ -371,7 +371,10 @@ monitoring:
 ```
 
 Benutzer und Passwort für das Publizieren stehen in der URL (MediaMTX
-`authInternalUsers` des Ziels); API und Logs zeigen sie als `***`. RTSPS
+`authInternalUsers` des Ziels); API und Logs zeigen sie als `***`. Bei
+`auto` publiziert Race Vision mit dem Benutzer aus `source.url`; darf dieser
+nur lesen, eine eigene `publish_url` mit einem Benutzer mit `publish`-Recht
+eintragen. RTSPS
 (`rtsps://`) ist erlaubt, aber nicht getestet.
 
 Race Vision liest `finish-live` nur als weiterer Leser; LPE-Hooks und
@@ -466,6 +469,7 @@ Python 3.14.4, torch 2.12.1+cpu, torchvision 0.27.1+cpu, docTR 1.1.0):
 | installierte Laufzeit: `race-vision --version`, Unit (`User=racevision`, Caches unter `/var/lib/race-vision/cache`), `/opt/race-vision/.venv` mit Python 3.14.4, torch 2.12.1+cpu, torchvision 0.27.1+cpu, `pip check`, derselbe Inferenztest wie oben, `race-vision check --config-only` mit der Vorlage | bestanden |
 | `sudo race-vision check` mit eingetragener, aktiver RTSP-Quelle (Betreiber) | bestanden |
 | Dienststart gegen diese Quelle (Betreiber) | Stream gelesen, API antwortete |
+| Monitoring mit der Vorlage und nur `enabled: true` (aus dem Checkout, nicht als installierter Dienst): `check` zeigt `rtsp://127.0.0.1:8554/finish-racevision (auto from source.url)`, Ziel antwortet; Status-API mit aufgelöster URL; Stream aktiv in MediaMTX und im MediaMTX Monitor; Last gemessen | bestanden, siehe [LIVE.md](LIVE.md#monitoring-stream) – Monitoring kostet ≈ 0,08 Kerne, die Überlast besteht auch ohne |
 | **dauerhafter Livebetrieb unter Last** | **nicht validiert** – die Auftragswarteschlange wuchs; Dienst gestoppt und für den Systemstart deaktiviert. Analyse ist ein eigener Folgeauftrag |
 | echtes Upgrade mit `sudo` und laufendem Dienst (Gesundheitsprüfung, Rollback) | **offen** – nur im Staging-Präfix geprüft |
 | `feasibility_v1`-Test (`test_bib_evidence`) und Vergleich mit den torch-2.8-Messungen | **offen** – braucht Git-LFS-Daten, die auf dem Zielrechner fehlen |

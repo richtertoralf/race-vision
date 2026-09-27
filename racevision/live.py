@@ -35,7 +35,7 @@ from pathlib import Path
 
 from .bib_flow import BibFlow
 from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
-from .live_config import ConfigError, LiveConfig, load, redact
+from .live_config import AUTO, ConfigError, LiveConfig, load, monitoring_url, redact
 from .live_state import EventLog, LiveState, utc_now
 from .moments import CapturePolicy, MomentStore
 from .scene import Scene
@@ -188,7 +188,8 @@ class LiveService:
                          "worker": self.worker_state},
             "source": source,
             "monitoring": {"enabled": self.config.monitoring.enabled,
-                           "publish_url": redact(self.config.monitoring.publish_url) or None,
+                           "publish_url": redact(monitoring_url(self.config)) if self.config.monitoring.enabled else None,
+                           "publish_url_derived": self.config.monitoring.publish_url.strip() in ("", AUTO),
                            **(self.monitor.status() if self.monitor is not None else {})},
             "events": {"epoch": self.state.events.epoch, "latest_sequence": self.state.events.sequence},
         }
@@ -448,10 +449,10 @@ class LiveService:
         if config.monitoring.enabled:
             from .monitor import MonitorPublisher
 
-            self.monitor = MonitorPublisher(config.monitoring.publish_url, config.monitoring.fps,
-                                            config.monitoring.width)
+            target = monitoring_url(config)
+            self.monitor = MonitorPublisher(target, config.monitoring.fps, config.monitoring.width)
             self.monitor.start()
-            log.info("monitoring to %s", redact(config.monitoring.publish_url))
+            log.info("monitoring to %s", redact(target))
         threading.Thread(target=self._ticker, name="ticker", daemon=True).start()
 
         backoff = 1.0

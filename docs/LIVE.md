@@ -316,8 +316,11 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
 - **Publizieren:** Ein zweiter Thread schreibt das jeweils neueste
   gezeichnete Bild mit fester Rate `monitoring.fps` in einen ffmpeg-Prozess
   (`rawvideo` → `libx264 -preset ultrafast -tune zerolatency`, GOP 2 s,
-  `-f rtsp -rtsp_transport tcp`), der an `monitoring.publish_url`
-  publiziert. Zwischen zwei Analysebildern wird das letzte wiederholt.
+  `-f rtsp -rtsp_transport tcp`), der an die aufgelöste Ziel-URL
+  publiziert (`monitoring.publish_url`, bei `auto` aus `source.url`
+  abgeleitet: `finish-live` → `finish-racevision`, siehe
+  [INSTALLATION.md](INSTALLATION.md#race-visionyml)); `race-vision check` und
+  `/api/v1/status` zeigen sie. Zwischen zwei Analysebildern wird das letzte wiederholt.
 - **Wiederanlauf:** Endet ffmpeg (Ziel weg), `state = error`, Neustart nach
   1, 2, 4 … 30 s; nach 10 s stabilem Betrieb beginnt die Pause wieder bei 1 s.
   Ändert sich die Bildgröße, startet der Encoder neu.
@@ -326,6 +329,33 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
   auch bei unerreichbarem Ziel). Zeichnen, Kodieren und Netz laufen in den
   beiden Monitoring-Threads. Ein hängendes Schreiben blockiert nur den
   Publish-Thread (**ungetestet**).
+
+**Last des Monitorings** (*gemessen* 2026-09-27, Lenovo M75q Gen 5, 12
+logische CPUs, Quelle `finish-live` 1920×1080 mit 50 fps am lokalen MediaMTX
+1.21.1, `bib.extractor: doctr`, keine Szene, `fps: 10`, `width: 960`; zwei
+Läufe von je 75 s nacheinander aus dem Checkout, A ohne, B mit Monitoring):
+
+| | A ohne | B mit Monitoring |
+|---|---|---|
+| CPU Race Vision (Prozessbaum) | 11,1 Kerne | 11,1 Kerne; davon Monitoring-ffmpeg ≈ 0,08 Kerne (6,9 s CPU) |
+| System ausgelastet | 97 % | 97 % |
+| Analyserate | 1,72 Bilder/s | 1,66 Bilder/s |
+| docTR je Auftrag (`service_s`) | 2,54 s | 2,75 s |
+| erledigte Aufträge | 0,51/s | 0,39/s |
+| eingereichte Aufträge | 0,5–2,4/s | 1,0–5,6/s |
+| Rückstand am Ende | 53 Aufträge, ältester 63 s | 227 Aufträge, ältester 69 s |
+| Monitoring | – | `publishing`, 0 verworfen, `finish-racevision` im MediaMTX Monitor |
+
+*Abgeleitet:* Das Monitoring selbst kostet wenige Prozent eines Kerns. Weil
+die CPU schon ohne Monitoring voll ausgelastet ist, geht dieser Anteil der
+Analyse ab; die Unterschiede bei Analyserate und docTR-Zeit (3 % bzw. 8 %)
+liegen in dieser Größenordnung, sind aber mit zwei kurzen Läufen nicht von
+Schwankungen zu trennen. Der Rückstand wuchs in **beiden** Läufen stetig; der
+größere Rückstand in B folgt vor allem aus mehr eingereichten Aufträgen (mehr
+Personen im Bild während B), nicht aus dem Monitoring. Die Überlast besteht
+unabhängig vom Monitoring. Nicht mitgezählt: Der MediaMTX Monitor startet für
+seine Vorschau einen eigenen ffmpeg-Prozess in MediaMTX
+(`__preview__/finish-racevision`, `nice`, ein Thread).
 
 ## Laufdaten
 

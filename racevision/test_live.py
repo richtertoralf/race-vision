@@ -19,7 +19,7 @@ from .bib_track import Aggregation
 from .context import FrameContext, SourceContext
 from .detection import Detection
 from .live_api import ApiError, LiveApi
-from .live_config import ConfigError, api_status_url, load, parse, redact
+from .live_config import ConfigError, api_status_url, load, monitoring_url, parse, redact
 from .live_state import EventLog, LiveState
 from .moments import CapturePolicy, MomentStore
 from .monitor import TrackLabel, label_text, render
@@ -55,6 +55,31 @@ class TestConfig(unittest.TestCase):
         config = load(ROOT / "config" / "race-vision.yml")
         self.assertEqual(config.api.port, 8780)
         self.assertEqual(config.bib.extractor, "doctr")
+        # Monitoring is one switch: the template's visible defaults resolve to a target on the source's server.
+        self.assertEqual((config.monitoring.publish_url, config.monitoring.fps, config.monitoring.width),
+                         ("auto", 10, 960))
+        self.assertEqual(monitoring_url(config), "rtsp://127.0.0.1:8554/finish-racevision")
+        text = (ROOT / "config" / "race-vision.yml").read_text().replace("enabled: false", "enabled: true", 1)
+        self.assertIn("monitoring:\n  enabled: true", text)
+        path = Path(tempfile.mkdtemp()) / "race-vision.yml"
+        path.write_text(text)
+        self.assertTrue(load(path).monitoring.enabled)
+
+    def test_monitoring_url_is_derived_from_the_source_or_explicit(self):
+        def target(source, **monitoring):
+            return monitoring_url(parse({"source": {"id": "cam", "url": source},
+                                         "monitoring": {"enabled": True, **monitoring}}))
+
+        self.assertEqual(target("rtsp://127.0.0.1:8554/finish-live"), "rtsp://127.0.0.1:8554/finish-racevision")
+        self.assertEqual(target("rtsp://127.0.0.1:8554/start-live"), "rtsp://127.0.0.1:8554/start-racevision")
+        self.assertEqual(target("rtsp://10.0.0.2:8554/cam"), "rtsp://10.0.0.2:8554/cam-racevision")
+        self.assertEqual(target("rtsp://10.0.0.2:8554/live"), "rtsp://10.0.0.2:8554/live-racevision")
+        self.assertEqual(target("rtsp://u:pw@10.0.0.2:8554/a/finish-live/?x=1"),
+                         "rtsp://u:pw@10.0.0.2:8554/a/finish-racevision")         # same server and user
+        self.assertEqual(target("rtsp://10.0.0.2:8554/finish-live", publish_url=""),
+                         "rtsp://10.0.0.2:8554/finish-racevision")                 # 0.1.0 files: "" = auto
+        self.assertEqual(target("rtsp://10.0.0.2:8554/finish-live", publish_url="rtsp://10.0.0.30:8554/mon"),
+                         "rtsp://10.0.0.30:8554/mon")                               # explicit override
 
     def test_unknown_keys_and_missing_values_are_errors(self):
         base = {"source": {"id": "cam", "url": "rtsp://10.0.0.2:8554/cam"}}
@@ -63,7 +88,11 @@ class TestConfig(unittest.TestCase):
                 ({**base, "sourc": {}}, "unknown section"),
                 ({"source": {"id": "cam", "url": "rtsp://h/x", "ulr": "x"}}, "unknown key"),
                 ({"source": {"id": "cam"}}, "source.url"),
-                ({**base, "monitoring": {"enabled": True}}, "publish_url"),
+                ({**base, "monitoring": {"enabled": True, "publish_url": "rtsp://10.0.0.2:8554/cam/"}},
+                 "source stream itself"),
+                ({"source": {"id": "cam", "url": "rtsp://10.0.0.2:8554/"}, "monitoring": {"enabled": True}},
+                 "auto needs a path"),
+                ({**base, "monitoring": {"enabled": True, "publish_url": "http://h/x"}}, "publish_url"),
                 ({**base, "api": {"port": "80"}}, "integer"),
                 ({"source": {"id": "cam", "url": "http://h/x"}}, "rtsp"),
                 ({**base, "scene": {"near_zone": "z"}}, "scene.file")):
@@ -337,6 +366,19 @@ class TestLiveService(unittest.TestCase):
             self.assertEqual(final[0]["bib"]["leader"], "321")              # final state, after late evidence
             row = service.telemetry_row()
             self.assertIn("deadline_margin_s", row["jobs"])
+
+    def test_status_shows_the_resolved_monitoring_url(self):
+        from .live import LiveService
+
+        for monitoring, url, derived in (
+                ({"enabled": True}, "rtsp://u:***@127.0.0.1:8554/finish-racevision", True),
+                ({"enabled": True, "publish_url": "rtsp://10.0.0.30:8554/mon"}, "rtsp://10.0.0.30:8554/mon", False),
+                ({}, None, True)):
+            config = parse({"source": {"id": "cam", "url": "rtsp://u:pw@127.0.0.1:8554/finish-live"},
+                            "monitoring": monitoring, "api": {"enabled": False}})
+            status = LiveService(config, detector=FakeDetector(), tracker_factory=lambda: None,
+                                 extractor=None, source=None).status()["monitoring"]
+            self.assertEqual((status["publish_url"], status["publish_url_derived"]), (url, derived))
 
 
 if __name__ == "__main__":

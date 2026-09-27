@@ -29,7 +29,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import yaml
 
-from .live_config import ConfigError, LiveConfig, api_status_url, parse, redact
+from .live_config import AUTO, ConfigError, LiveConfig, api_status_url, monitoring_url, parse, redact
 
 SERVICE_USER = "racevision"
 MIN_MEDIAMTX_VERSION = (1, 21, 0)          # same minimum as live-production-engine and mediamtx-monitor
@@ -210,6 +210,7 @@ def run_check(path: str, config_only: bool = False) -> int:
 
     report.add("Configuration syntax", "OK")
     report.add("Configuration schema", "OK")
+    report.add("Monitoring", "OK", _monitoring_summary(config))
     _local_checks(config, path, report)
     if config_only:
         report.add("Network checks", "SKIP", "--config-only")
@@ -226,6 +227,20 @@ def run_check(path: str, config_only: bool = False) -> int:
     print("To apply:\n  sudo systemctl restart race-vision\n")
     print("race-vision check does not change or restart the service.")
     return 0
+
+
+def _monitoring_summary(config: LiveConfig) -> str:
+    """The resolved monitoring target, also when disabled (what enabling it would publish to)."""
+    derived = config.monitoring.publish_url.strip() in ("", AUTO)
+    try:
+        target = redact(monitoring_url(config))
+    except ConfigError:
+        target = "no target derivable from source.url; set monitoring.publish_url"
+    origin = " (auto from source.url)" if derived else ""
+    size = f", {config.monitoring.fps:g} fps, width {config.monitoring.width}"
+    if config.monitoring.enabled:
+        return f"enabled -> {target}{origin}{size}"
+    return f"disabled (enabling publishes to {target}{origin})"
 
 
 def _local_checks(config: LiveConfig, path: str, report: Report) -> None:
@@ -307,15 +322,19 @@ def _network_checks(config: LiveConfig, report: Report) -> None:
     _mediamtx(report, "MediaMTX (source)", config.source.url, config.source.mediamtx_api, "source.mediamtx_api")
 
     if config.monitoring.enabled:
-        target = redact(config.monitoring.publish_url)
-        kind, detail = rtsp_options(config.monitoring.publish_url)
+        publish_url = monitoring_url(config)
+        target = redact(publish_url)
+        kind, detail = rtsp_options(publish_url)
         if kind == "rtsp":
             note = " (authentication required; the URL credentials are used when publishing)" if detail == "401" else ""
             report.add("Monitoring target", "OK", f"{target}: RTSP server answers ({detail}){note}")
         else:
             report.add("Monitoring target", "FAIL", f"{target}: {detail}", "monitoring.publish_url")
-        _mediamtx(report, "MediaMTX (monitoring)", config.monitoring.publish_url, config.monitoring.mediamtx_api,
-                  "monitoring.mediamtx_api")
+        # A derived target is on the source's server: without an own API, its API answers for both.
+        api = config.monitoring.mediamtx_api
+        if not api and config.monitoring.publish_url.strip() in ("", AUTO):
+            api = config.source.mediamtx_api
+        _mediamtx(report, "MediaMTX (monitoring)", publish_url, api, "monitoring.mediamtx_api")
     else:
         report.add("Monitoring target", "OK", "disabled")
 

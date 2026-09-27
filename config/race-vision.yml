@@ -81,12 +81,19 @@ telemetry:
 # Das analysierte Bild mit Boxen, Track-ID, BIB und Status als
 # RTSP-Stream. Zeichnet nur vorhandenen Zustand; bei Überlast
 # werden Monitoring-Bilder verworfen, die Analyse läuft weiter.
+#
+# Einschalten: nur enabled auf true setzen. Mit publish_url: auto
+# geht der Stream auf denselben Server wie die Quelle, der Pfad
+# wird abgeleitet: .../finish-live -> .../finish-racevision,
+# .../start-live -> .../start-racevision, sonst wird -racevision
+# angehängt. Eine eigene rtsp://-URL ersetzt die Ableitung.
+# race-vision check zeigt die tatsächlich verwendete URL.
 monitoring:
   enabled: false
-  publish_url: ""               # z. B. rtsp://127.0.0.1:8554/racevision-finish01
+  publish_url: auto             # auto oder z. B. rtsp://10.0.0.30:8554/racevision-finish01
   fps: 10                       # Ausgabebildrate (Analysebilder werden wiederholt)
   width: 960                    # Ausgabebreite in Pixeln
-  mediamtx_api: ""              # optional, nur für race-vision check
+  mediamtx_api: ""              # optional, nur für race-vision check (bei auto: die der Quelle)
 
 # ------------------------------------------------------------
 # API

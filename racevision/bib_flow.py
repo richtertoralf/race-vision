@@ -52,6 +52,12 @@ class Applied:
     cancelled: int = 0
 
 
+def cut_off(bbox: Box, width: int, height: int, margin: float = 2.0) -> bool:
+    """The person box touches the frame border: part of the person, possibly the BIB, is outside."""
+    x1, y1, x2, y2 = bbox
+    return bool(x1 <= margin or y1 <= margin or x2 >= width - margin or y2 >= height - margin)
+
+
 class BibFlow:
     def __init__(self, policy: CapturePolicy, store: MomentStore, scheduler: Scheduler,
                  attributor: TorsoAttributor | None = None, aggregation: Aggregation | None = None,
@@ -105,7 +111,8 @@ class BibFlow:
             moment = TrackMoment(
                 moment_id=f"{track_id}@{t:.3f}", frame=frame, track_id=track_id,
                 person_bbox=tuple(bbox), crop_bbox=tuple(box), persons=boxes, captured_at=captured_at,
-                purpose=purpose, quality={"height_px": round(bbox[3] - bbox[1], 1)}, pixels=pixels)
+                purpose=purpose, quality={"height_px": round(bbox[3] - bbox[1], 1),
+                                          "cut_off": cut_off(bbox, frame.width, frame.height)}, pixels=pixels)
             secured.append(moment)
             if purpose == "base":
                 self.base_moments += 1

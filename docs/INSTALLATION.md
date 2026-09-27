@@ -308,7 +308,7 @@ startet dann nicht, `race-vision check` nennt den Schlüssel.
 | `scene.file` | leer | | Szene (Zonen, Linien) als JSON, z. B. `/etc/race-vision/scenes/finish01.json` (absoluter Pfad) |
 | `scene.near_zone` | leer | | Zone der Szene für Reserve-Momente (Nahbereich) |
 | `bib.extractor` | `doctr` | | `doctr` (experimenteller Leser) oder `none` (nur Tracks) |
-| `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve |
+| `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve; die **längste** ist zugleich die Verfallszeit wartender Leseaufträge (`skipped: stale`, [LIVE.md](LIVE.md#scheduler-und-moment-vorrat-im-livepfad)) |
 | `monitoring.enabled` | `false` | | Monitoring-Stream ein – im Normalfall die **einzige** Änderung zum Einschalten |
 | `monitoring.publish_url` | `auto` | | `auto`: derselbe Server und Benutzer wie `source.url`, Pfad abgeleitet (`finish-live` → `finish-racevision`, `start-live` → `start-racevision`, sonst `-racevision` angehängt). Eine eigene RTSP-URL ersetzt die Ableitung. Ziel = Quelle ist ein Fehler. Ein leerer Wert (Dateien aus 0.1.0) gilt wie `auto` |
 | `monitoring.fps` | `10` | | Ausgabebildrate |
@@ -321,7 +321,9 @@ startet dann nicht, `race-vision check` nennt den Schlüssel.
 **Bewusst nicht konfigurierbar** (interne, gemessene Vorgaben, siehe
 [LIVE.md](LIVE.md) und [BIB_EVIDENCE.md](BIB_EVIDENCE.md)):
 Detektor, Tracking-Schwellen, Sicherungsregel (`CapturePolicy`), Größe des
-Reserve-Vorrats, Scheduler-Grenzen (`max_pending`, `stale_after`),
+Reserve-Vorrats, Scheduler-Regeln (Reihenfolge nach Aussicht, 2 wartende
+Aufträge je Track, `max_pending`; die Verfallszeit folgt aus
+`telemetry.consumer_delays_s`),
 Zuordnungs- und Aggregationsregeln, Haltezeiten im Speicher. Sie gehören zur
 fachlichen Logik; ändern sie sich, dann mit Messung und im Code.
 

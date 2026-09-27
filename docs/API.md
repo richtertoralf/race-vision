@@ -277,7 +277,7 @@ sie nach `publish_url: auto` aus `source.url` abgeleitet ist
   "jobs": {"pending": {"base": 27, "follow_up": 1}, "backlog_s": {"base": 54.311, "follow_up": 130.915},
            "oldest_pending_s": 130.915, "deadline_margin_s": {"15": -39.311, "60": 5.689, "120": 65.689},
            "outcomes": {"no_hit": 36, "executed": 14}, "done_per_s": 0.4, "submitted_per_s": 0.1,
-           "service_s": 2.641, "load": 0.264},
+           "service_s": 2.641, "age_at_start_s": 4.2, "load": 0.264},
   "monitoring": {"state": "publishing", "offered": 130, "dropped": 0, "rendered": 130,
                  "written": 1324, "restarts": 0}}]}
 ```

@@ -150,6 +150,7 @@ function showCurrent() {
   renderStates();
   renderBoxList();
   el("ann-note").value = (image && image.annotation && image.annotation.note) || "";
+  renderTags();
   loadImage();
 }
 
@@ -222,6 +223,7 @@ function renderStates() {
     flag.addEventListener("click", () => toggleBoxError());
     wrap.appendChild(flag);
   }
+  renderTags();
 }
 
 async function toggleBoxError() {
@@ -644,6 +646,71 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Einordnung per Knopf: schreibt ein Kürzel an den Anfang der Bemerkung, der übrige Text bleibt erhalten.
+// Einzelbild: Rolle der Zielperson A (Athlet/in) / K (kein Athlet) / ? (unklar).
+// Vergleichsbild (ohne Zielperson-Box): gleich / verschieden / unklar; es zählt das erste dieser Wörter.
+const ROLE_TAGS = [["A", "Athlet/in"], ["K", "kein Athlet"], ["?", "unklar"]];
+const PAIR_TAGS = [["gleich", "gleiche Person"], ["verschieden", "verschiedene Personen"], ["unklar", "unklar"]];
+const ROLE_RE = /^\s*([AK?])(?=$|[\s,:;\-–])[\s,:;\-–]*/i;
+const PAIR_RE = /^\s*(gleich|verschieden|unklar)[a-zäöü]*[\s,:;\-–]*/i;
+
+function isPair(image) { return image && !image.person_in_crop; }
+
+function currentTag(image, note) {
+  if (isPair(image)) {
+    const m = note.toLowerCase().match(/unklar|verschieden|gleich|selbe/);
+    return m ? (m[0] === "selbe" ? "gleich" : m[0]) : null;
+  }
+  const m = note.match(ROLE_RE);
+  return m ? m[1].toUpperCase() : null;
+}
+
+function renderTags() {
+  const wrap = el("ann-tags");
+  wrap.textContent = "";
+  const image = current();
+  if (!image) return;
+  const pair = isPair(image);
+  el("ann-tags-label").textContent = pair ? "A und B: dieselbe Person?" : "Zielperson";
+  const note = (image.annotation && image.annotation.note) || "";
+  const active = currentTag(image, note);
+  for (const [tag, label] of pair ? PAIR_TAGS : ROLE_TAGS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "loc-state" + (active === tag ? " is-active" : "");
+    btn.textContent = label;
+    btn.disabled = !pair && !image.annotation;
+    btn.addEventListener("click", () => setTag(tag));
+    wrap.appendChild(btn);
+  }
+  if (!pair && !image.annotation) {
+    const hint = document.createElement("span");
+    hint.className = "hint";
+    hint.textContent = " erst Box setzen oder „kein BIB sichtbar“";
+    wrap.appendChild(hint);
+  }
+}
+
+async function setTag(tag) {
+  const image = current();
+  if (!image) return;
+  const pair = isPair(image);
+  const note = (image.annotation && image.annotation.note) || "";
+  const rest = note.replace(pair ? PAIR_RE : ROLE_RE, "").trim();
+  const next = rest ? tag + " - " + rest : tag;
+  const state = image.annotation ? image.annotation.state : "no_bib_visible";
+  const res = await api("/api/annotation/box", {
+    key: image.key, scene: image.scene, track_id: image.track_id,
+    timestamp: image.timestamp, frame: image.frame, state: state,
+    boxes: image.annotation ? image.annotation.boxes : [], note: next, box_error: currentBoxError(),
+  });
+  image.annotation = res.entry;
+  el("ann-note").value = next;
+  renderStates();
+  renderTags();
+  renderProgress();
+}
+
 el("ann-note").addEventListener("change", () => {
   const image = current();
   if (!image || !image.annotation) return;
@@ -652,7 +719,7 @@ el("ann-note").addEventListener("change", () => {
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
     note: el("ann-note").value, box_error: currentBoxError(),
-  }).then((res) => { image.annotation = res.entry; });
+  }).then((res) => { image.annotation = res.entry; renderTags(); });
 });
 
 load();

@@ -980,9 +980,18 @@ textarea:focus, input[type="text"]:focus {
   margin-top: 8px;
 }
 
+/* Two columns: image state, tags and navigation left, the box list right,
+   so neither column has to scroll. Narrow windows fall back to one column. */
 #ann-side {
-  width: 300px;
-  flex: 0 0 300px;
+  display: grid;
+  grid-template-columns: 290px 290px;
+  gap: 0 16px;
+  align-content: start;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1250px) {
+  #ann-side { grid-template-columns: 290px; }
 }
 
 .ann-box {
@@ -1167,18 +1176,154 @@ textarea:focus, input[type="text"]:focus {
   font-size: 13px;
 }
 
+/* Choices as a row of large click targets; the whole label is clickable and
+   the picked one is filled, so the side panel stays short. */
+.ann-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .ann-radio label {
-  display: block;
-  padding: 3px 0;
-  font-size: 15px;
+  flex: 1 1 0;
+  padding: 7px 8px;
+  font-size: 14px;
+  text-align: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
   cursor: pointer;
 }
 
-.ann-radio input[type="radio"] {
-  width: 16px;
-  height: 16px;
-  vertical-align: -2px;
+.ann-radio label:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
 }
+
+.ann-radio input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ann-radio legend {
+  float: left;
+  width: 100%;
+}
+
+/* Side panel: compact sections, bigger state and tag buttons. */
+#ann-side .field {
+  margin-bottom: 12px;
+}
+
+#ann-states .loc-state,
+#ann-tags .loc-state {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+#ann-tags .loc-state.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#ann-tags .loc-state:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ann-fold summary {
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ann-fold[open] summary {
+  margin-bottom: 8px;
+}
+
+#ann-set-description {
+  margin-bottom: 8px;
+}
+
+/* Shortcut keys: written on each button and in the line at the bottom. */
+#ann-app kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: .75;
+}
+
+#ann-app #shortcut-hint {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Box numbers: the same badge on the box in the image and on its list entry.
+   Colour follows the owner (green target, blue other, amber still open). */
+.ann-box-label,
+.ann-item-label {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: #041014;
+  background: var(--warn);
+  border-radius: 3px;
+}
+
+.ann-box-label {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  margin-bottom: 2px;
+  pointer-events: none;
+}
+
+.ann-box .ann-box-label { background: var(--warn); }
+.ann-box.ann-target .ann-box-label,
+.ann-item-label.ann-target { background: var(--ok); }
+.ann-box.ann-other .ann-box-label,
+.ann-item-label.ann-other { background: var(--accent); }
+
+/* Selected box: white outline in the image, framed list entry. */
+.ann-box.is-hit {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+#ann-box-list .gt-item {
+  padding: 6px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+#ann-box-list .gt-item.is-selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+#ann-box-list .gt-item > .gt-row {
+  cursor: pointer;
+}
+
 
 /* /annotate: a chosen image state must be unmistakable (was invisible for
    "kein BIB sichtbar"). */

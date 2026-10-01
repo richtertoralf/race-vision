@@ -110,7 +110,12 @@ async function load() {
   if (SET) {
     // The hard cases refer to the original list only.
     el("ann-special-cases").closest(".field").hidden = true;
-    if (data.meta && data.meta.description) el("ann-subtitle").textContent = data.meta.description;
+    // The set description is long; it sits in the collapsible guide, not above the image.
+    el("ann-subtitle").hidden = true;
+    if (data.meta && data.meta.description) {
+      el("ann-set-description").textContent = data.meta.description;
+      el("ann-set-description").hidden = false;
+    }
   } else {
     renderSpecialCases();
   }
@@ -150,6 +155,8 @@ function showCurrent() {
   renderStates();
   renderBoxList();
   el("ann-note").value = (image && image.annotation && image.annotation.note) || "";
+  renderTags();
+  renderShortcutHint();
   loadImage();
 }
 
@@ -202,7 +209,8 @@ function renderStates() {
     btn.type = "button";
     btn.className = "loc-state" + (activeState === state ? " is-active" : "");
     btn.dataset.state = state;
-    btn.textContent = STATE_LABEL[state];
+    // On comparison images the keys belong to the pair choice (U = unklar there).
+    withKey(btn, STATE_LABEL[state], SET && isPair(image) ? null : STATE_KEYS[state]);
     btn.addEventListener("click", () => setImageState(state));
     wrap.appendChild(btn);
   }
@@ -222,6 +230,7 @@ function renderStates() {
     flag.addEventListener("click", () => toggleBoxError());
     wrap.appendChild(flag);
   }
+  renderTags();
 }
 
 async function toggleBoxError() {
@@ -301,8 +310,25 @@ function loadImage() {
     return;
   }
   img.src = ann.imagePrefix + image.scene + "/" + image.crop;
-  img.onload = () => renderBoxes();
+  img.onload = () => { fitImage(); renderBoxes(); };
 }
+
+// Largest size that fits the free space below the image top and the stage width,
+// keeping the aspect ratio: no page scrolling and no letterbox around the image.
+// The reserve leaves room for the "Noch offen" line that appears while boxes are incomplete.
+function fitImage() {
+  const img = el("ann-image");
+  if (!img.naturalWidth) return;
+  el("ann-body").scrollTop = 0; // measure from the unscrolled layout
+  const below = el("ann-context").offsetHeight + el("ann-missing").offsetHeight +
+    el("shortcut-hint").offsetHeight + 64;
+  const freeH = window.innerHeight - img.getBoundingClientRect().top - below;
+  const freeW = el("ann-stage").clientWidth - 2;
+  const scale = Math.min(freeH / img.naturalHeight, freeW / img.naturalWidth);
+  img.style.height = Math.max(240, Math.floor(img.naturalHeight * scale)) + "px";
+}
+
+window.addEventListener("resize", () => { fitImage(); renderBoxes(); });
 
 function renderBoxes() {
   const overlay = el("ann-overlay");
@@ -339,6 +365,13 @@ function boxElement(box, index) {
   div.style.width = pct(box.x2 - box.x1, w);
   div.style.height = pct(box.y2 - box.y1, h);
   div.dataset.index = String(index);
+
+  // Number badge, the same as on the list entry; inside the box when it touches the top edge.
+  const badge = document.createElement("span");
+  badge.className = "ann-box-label";
+  badge.textContent = String(index + 1);
+  if (box.y1 < 0.06 * h) { badge.style.bottom = "auto"; badge.style.top = "0"; badge.style.marginBottom = "0"; }
+  div.appendChild(badge);
 
   div.addEventListener("mousedown", (event) => {
     if (event.target !== div) return; // Griffe behandeln sich selbst
@@ -474,30 +507,40 @@ function renderBoxList() {
   }
   ann.boxes.forEach((box, index) => {
     const li = document.createElement("li");
-    li.className = "gt-item";
+    li.className = "gt-item" + (ann.selected === index ? " is-selected" : "");
     const row = document.createElement("div");
     row.className = "gt-row";
+    // Clicking the entry selects the box in the image (and the other way round).
+    row.addEventListener("click", () => {
+      ann.selected = index;
+      renderBoxes();
+      renderBoxList();
+    });
 
+    const owner = box.target_track === true ? " ann-target" : box.target_track === false ? " ann-other" : "";
+    const badge = document.createElement("span");
+    badge.className = "ann-item-label" + owner;
+    badge.textContent = String(index + 1);
     const label = document.createElement("span");
-    label.textContent = `Box ${index + 1} · ${Math.round(box.x2 - box.x1)}×${Math.round(box.y2 - box.y1)} px`;
-    row.appendChild(label);
+    label.textContent = `Box ${Math.round(box.x2 - box.x1)}×${Math.round(box.y2 - box.y1)} px`;
+    row.append(badge, label);
 
     const del = document.createElement("button");
     del.type = "button";
     del.className = "gt-ghost";
     del.textContent = "löschen";
-    del.addEventListener("click", () => deleteBox(index));
+    del.addEventListener("click", (event) => { event.stopPropagation(); deleteBox(index); });
     row.appendChild(del);
     li.appendChild(row);
 
     if (ann.schema.require_owner) {
       li.appendChild(radioGroup(`owner-${index}`, "Startnummer gehört zu:",
-        [["Zielperson (gestrichelte Box)", true], ["andere Person", false]],
+        [["Zielperson", true, "Z"], ["andere Person", false, "O"]],
         box.target_track, (value) => setOwner(index, value), false));
     }
     if (ann.schema.require_readability) {
       li.appendChild(radioGroup(`readable-${index}`, "Nummer lesbar?",
-        [["ja, alle Ziffern sicher", true], ["nein", false]],
+        [["ja, alle Ziffern sicher", true, "L"], ["nein", false, "X"]],
         box.readable, (value) => setReadable(index, value), box.target_track !== true));
     }
     if (ann.schema.require_number && box.readable === true) {
@@ -549,14 +592,15 @@ function radioGroup(name, title, choices, current, onPick, disabled) {
   const legend = document.createElement("legend");
   legend.textContent = disabled ? `${title} (nur bei Zielperson)` : title;
   group.appendChild(legend);
-  for (const [text, value] of choices) {
+  for (const [text, value, key] of choices) {
     const label = document.createElement("label");
     const input = document.createElement("input");
     input.type = "radio";
     input.name = name;
     input.checked = current === value;
     input.addEventListener("change", () => { input.blur(); onPick(value); });
-    label.append(input, " ", text);
+    label.append(input);
+    withKey(label, text, key);
     group.appendChild(label);
   }
   return group;
@@ -576,7 +620,7 @@ function setReadable(index, value) {
   if (box.readable === value) delete box.readable; else box.readable = value;
   if (box.readable !== true) delete box.number;
   renderBoxList();
-  saveBoxes();
+  return saveBoxes();
 }
 
 function renderSets(sets) {
@@ -632,17 +676,160 @@ el("ann-jump-key").addEventListener("keydown", (event) => {
   if (event.key === "Enter") { event.preventDefault(); jumpToKey(el("ann-jump-key").value.trim()); }
 });
 
+/* ------------------------------------------------------------ Tastenkuerzel
+   Every key is written on its button and in the line at the bottom, which
+   changes with the image kind (single image or comparison image). */
+
+const STATE_KEYS = { no_bib_visible: "N", unclear: "U" };
+const TAG_KEYS = { A: "A", K: "K", "?": "?", gleich: "G", verschieden: "V", unklar: "U" };
+
+function withKey(node, text, key) {
+  node.append(text);
+  if (!key) return;
+  const kbd = document.createElement("kbd");
+  kbd.textContent = key;
+  node.append(" ", kbd);
+}
+
+function renderShortcutHint() {
+  const image = current();
+  const parts = ["←/→ Bild zurück/vor", "Leertaste nächstes offenes Bild"];
+  if (SET && isPair(image)) {
+    parts.push("G gleiche Person", "V verschiedene Personen", "U unklar");
+  } else {
+    parts.push("N kein BIB sichtbar", "U unklar");
+    if (SET) parts.push("A/K/? Athlet/in, kein Athlet, unklar");
+    if (ann.schema.require_owner) {
+      parts.push("Box (ausgewählt oder einzige): Z Zielperson, O andere Person, " +
+        "L lesbar → Nummer tippen + Enter, X nicht lesbar");
+    }
+    parts.push("Entf Box löschen");
+  }
+  el("shortcut-hint").textContent = parts.join(" · ");
+}
+
+// The box a key acts on: the selected one, else the only one.
+function keyBoxIndex() {
+  if (ann.selected != null && ann.boxes[ann.selected]) return ann.selected;
+  return ann.boxes.length === 1 ? 0 : null;
+}
+
+function focusNumber(index) {
+  const item = el("ann-box-list").children[index];
+  const input = item && item.querySelector(".ann-number input");
+  if (input) input.focus();
+}
+
+function onShortcut(key) {
+  const image = current();
+  if (!image) return false;
+  if (key === "arrowright") goTo(1);
+  else if (key === "arrowleft") goTo(-1);
+  else if (key === " ") el("ann-next-open").click();
+  else if (key === "delete" && ann.selected != null) deleteBox(ann.selected);
+  else if (SET && isPair(image)) {
+    const tag = { g: "gleich", v: "verschieden", u: "unklar" }[key];
+    if (!tag) return false;
+    setTag(tag);
+  } else if (key === "n" || key === "u") {
+    // Same as the button: the state replaces drawn boxes, so ask first.
+    if (ann.boxes.length && !confirm("Gezeichnete Boxen verwerfen?")) return true;
+    setImageState(key === "n" ? "no_bib_visible" : "unclear");
+  } else if (SET && (key === "a" || key === "k" || key === "?")) {
+    if (image.annotation) setTag(key.toUpperCase());
+  } else if (ann.schema.require_owner && ["z", "o", "l", "x"].includes(key)) {
+    const index = keyBoxIndex();
+    if (index == null) return true;
+    const box = ann.boxes[index];
+    if (key === "z" && box.target_track !== true) setOwner(index, true);
+    else if (key === "o" && box.target_track !== false) setOwner(index, false);
+    else if ((key === "l" || key === "x") && box.target_track === true) {
+      const readable = key === "l";
+      // Saving redraws the box list, so the number field gets focus afterwards.
+      const saved = box.readable !== readable ? setReadable(index, readable) : null;
+      if (readable && ann.schema.require_number) Promise.resolve(saved).then(() => focusNumber(index));
+    }
+  } else return false;
+  return true;
+}
+
 document.addEventListener("keydown", (event) => {
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA") return;
-  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-  if (event.key === "ArrowRight") { event.preventDefault(); goTo(1); }
-  else if (event.key === "ArrowLeft") { event.preventDefault(); goTo(-1); }
-  else if (event.key === "Delete" && ann.selected != null) {
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  // Shift is only allowed for "?", which needs it on most layouts.
+  if (event.shiftKey && event.key !== "?") return;
+  if (onShortcut(event.key.toLowerCase())) {
     event.preventDefault();
-    deleteBox(ann.selected);
+    // A focused button or fold would otherwise also react to Space.
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
   }
 });
+
+// Einordnung per Knopf: schreibt ein Kürzel an den Anfang der Bemerkung, der übrige Text bleibt erhalten.
+// Einzelbild: Rolle der Zielperson A (Athlet/in) / K (kein Athlet) / ? (unklar).
+// Vergleichsbild (ohne Zielperson-Box): gleich / verschieden / unklar; es zählt das erste dieser Wörter.
+const ROLE_TAGS = [["A", "Athlet/in"], ["K", "kein Athlet"], ["?", "unklar"]];
+const PAIR_TAGS = [["gleich", "gleiche Person"], ["verschieden", "verschiedene Personen"], ["unklar", "unklar"]];
+const ROLE_RE = /^\s*([AK?])(?=$|[\s,:;\-–])[\s,:;\-–]*/i;
+const PAIR_RE = /^\s*(gleich|verschieden|unklar)[a-zäöü]*[\s,:;\-–]*/i;
+
+function isPair(image) { return image && !image.person_in_crop; }
+
+function currentTag(image, note) {
+  if (isPair(image)) {
+    const m = note.toLowerCase().match(/unklar|verschieden|gleich|selbe/);
+    return m ? (m[0] === "selbe" ? "gleich" : m[0]) : null;
+  }
+  const m = note.match(ROLE_RE);
+  return m ? m[1].toUpperCase() : null;
+}
+
+function renderTags() {
+  const wrap = el("ann-tags");
+  wrap.textContent = "";
+  const image = current();
+  if (!image) return;
+  const pair = isPair(image);
+  el("ann-tags-label").textContent = pair ? "A und B: dieselbe Person?" : "Zielperson";
+  const note = (image.annotation && image.annotation.note) || "";
+  const active = currentTag(image, note);
+  for (const [tag, label] of pair ? PAIR_TAGS : ROLE_TAGS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "loc-state" + (active === tag ? " is-active" : "");
+    withKey(btn, label, TAG_KEYS[tag]);
+    btn.disabled = !pair && !image.annotation;
+    btn.addEventListener("click", () => setTag(tag));
+    wrap.appendChild(btn);
+  }
+  if (!pair && !image.annotation) {
+    const hint = document.createElement("span");
+    hint.className = "hint";
+    hint.textContent = " erst Box setzen oder „kein BIB sichtbar“";
+    wrap.appendChild(hint);
+  }
+}
+
+async function setTag(tag) {
+  const image = current();
+  if (!image) return;
+  const pair = isPair(image);
+  const note = (image.annotation && image.annotation.note) || "";
+  const rest = note.replace(pair ? PAIR_RE : ROLE_RE, "").trim();
+  const next = rest ? tag + " - " + rest : tag;
+  const state = image.annotation ? image.annotation.state : "no_bib_visible";
+  const res = await api("/api/annotation/box", {
+    key: image.key, scene: image.scene, track_id: image.track_id,
+    timestamp: image.timestamp, frame: image.frame, state: state,
+    boxes: image.annotation ? image.annotation.boxes : [], note: next, box_error: currentBoxError(),
+  });
+  image.annotation = res.entry;
+  el("ann-note").value = next;
+  renderStates();
+  renderTags();
+  renderProgress();
+}
 
 el("ann-note").addEventListener("change", () => {
   const image = current();
@@ -652,7 +839,7 @@ el("ann-note").addEventListener("change", () => {
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
     note: el("ann-note").value, box_error: currentBoxError(),
-  }).then((res) => { image.annotation = res.entry; });
+  }).then((res) => { image.annotation = res.entry; renderTags(); });
 });
 
 load();

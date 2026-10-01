@@ -33,70 +33,78 @@
     </div>
 
     <div id="ann-side">
-      <div class="field ann-guide" id="ann-guide" hidden>
-        <label>So wird annotiert</label>
-        <ol>
-          <li>Jede sichtbare Startnummer mit der Maus umrahmen – auch die von anderen Personen.</li>
-          <li>Unter jeder Box ankreuzen: <strong>Zielperson</strong> = Person in der grün gestrichelten Box, sonst <strong>andere Person</strong>.</li>
-          <li>Bei der Zielperson zusätzlich ankreuzen, ob die Nummer <strong>lesbar</strong> ist. Unlesbar ist eine gültige Antwort, bitte nicht leer lassen.</li>
-          <li>Erscheint ein Feld <strong>Nummer</strong>: die Startnummer eintippen, Enter. Bei einer unsicheren Ziffer Alternativen mit / trennen, z. B. 81/87.</li>
-          <li>Keine Startnummer im ganzen Bild: <strong>kein BIB sichtbar</strong> klicken.</li>
-          <li><strong>nächstes offenes Bild</strong> springt zu allem, was noch fehlt.</li>
-        </ol>
-      </div>
-      <div class="field">
-        <label>Bildzustand</label>
-        <div id="ann-states" class="loc-states"></div>
-      </div>
-
-      <div class="field" id="ann-tags-field">
-        <label id="ann-tags-label">Einordnung</label>
-        <div id="ann-tags" class="loc-states"></div>
-      </div>
-
-      <div class="field">
-        <label>Boxen <span class="tag" id="ann-box-count"></span></label>
-        <ul id="ann-box-list" class="gt-list gt-scroll"></ul>
-      </div>
-
-      <div class="field">
-        <label>Bemerkung</label>
-        <input id="ann-note" type="text" placeholder="optional">
-      </div>
-
-      <div class="field">
-        <div class="gt-row">
-          <button id="ann-prev" class="status">← zurück</button>
-          <button id="ann-next" class="status">weiter →</button>
+      <div class="ann-col">
+        <details class="field ann-guide ann-fold" id="ann-guide" hidden>
+          <summary>So wird annotiert</summary>
+          <div id="ann-set-description" class="hint" hidden></div>
+          <ol>
+            <li>Jede sichtbare Startnummer mit der Maus umrahmen – auch die von anderen Personen.</li>
+            <li>Unter jeder Box ankreuzen: <strong>Zielperson</strong> = Person in der grün gestrichelten Box, sonst <strong>andere Person</strong>.</li>
+            <li>Bei der Zielperson zusätzlich ankreuzen, ob die Nummer <strong>lesbar</strong> ist. Unlesbar ist eine gültige Antwort, bitte nicht leer lassen.</li>
+            <li>Erscheint ein Feld <strong>Nummer</strong>: die Startnummer eintippen, Enter. Bei einer unsicheren Ziffer Alternativen mit / trennen, z. B. 81/87.</li>
+            <li>Keine Startnummer im ganzen Bild: <strong>kein BIB sichtbar</strong> klicken.</li>
+            <li><strong>nächstes offenes Bild</strong> springt zu allem, was noch fehlt.</li>
+          </ol>
+        </details>
+        <div class="field">
+          <label>Bildzustand</label>
+          <div id="ann-states" class="loc-states"></div>
         </div>
-        <div class="gt-row" style="margin-top: 6px;">
-          <button id="ann-next-open" class="status" type="button">nächstes offenes Bild</button>
+
+        <div class="field" id="ann-tags-field">
+          <label id="ann-tags-label">Einordnung</label>
+          <div id="ann-tags" class="loc-states"></div>
         </div>
-      </div>
 
-      <div class="field">
-        <label>Annotationssatz</label>
-        <div id="ann-sets" class="loc-states"></div>
-      </div>
-
-      <div class="field">
-        <label>Direkt zu einem Bild</label>
-        <div class="gt-row">
-          <input id="ann-jump-key" type="text" placeholder="Bildnummer, z. B. 39 – oder szene/track-.../bild.jpg">
-          <button id="ann-jump-go" class="status">los</button>
+        <div class="field">
+          <label>Bemerkung</label>
+          <input id="ann-note" type="text" placeholder="optional">
         </div>
-        <div class="hint">Auch als Link aufrufbar: <code>/annotate?key=&lt;szene&gt;/&lt;crop&gt;</code></div>
+
+        <div class="field">
+          <div class="gt-row">
+            <button id="ann-prev" class="status">← zurück</button>
+            <button id="ann-next" class="status">weiter →</button>
+          </div>
+          <div class="gt-row" style="margin-top: 6px;">
+            <button id="ann-next-open" class="status" type="button">nächstes offenes Bild</button>
+          </div>
+        </div>
+
+        <details class="field ann-fold">
+          <summary>Satz wechseln, direkt zu einem Bild</summary>
+          <div class="field">
+            <label>Annotationssatz</label>
+            <div id="ann-sets" class="loc-states"></div>
+          </div>
+
+          <div class="field">
+            <label>Direkt zu einem Bild</label>
+            <div class="gt-row">
+              <input id="ann-jump-key" type="text" placeholder="Bildnummer, z. B. 39 – oder szene/track-.../bild.jpg">
+              <button id="ann-jump-go" class="status">los</button>
+            </div>
+            <div class="hint">Auch als Link aufrufbar: <code>/annotate?key=&lt;szene&gt;/&lt;crop&gt;</code></div>
+          </div>
+
+          <div class="field">
+            <label>Bekannte Sonderfälle</label>
+            <div id="ann-special-cases" class="gt-row" style="flex-wrap: wrap;"></div>
+          </div>
+        </details>
       </div>
 
-      <div class="field">
-        <label>Bekannte Sonderfälle</label>
-        <div id="ann-special-cases" class="gt-row" style="flex-wrap: wrap;"></div>
+      <div class="ann-col">
+        <div class="field">
+          <label>Boxen <span class="tag" id="ann-box-count"></span></label>
+          <ul id="ann-box-list" class="gt-list gt-scroll"></ul>
+        </div>
       </div>
     </div>
   </div>
 
   <footer id="shortcut-hint">
-    ←/→: Bild zurück/vor · Entf: ausgewählte Box löschen · alles andere per Klick
+    ←/→: Bild zurück/vor · Entf: ausgewählte Box löschen
   </footer>
 </main>
 

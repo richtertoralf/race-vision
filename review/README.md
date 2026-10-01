@@ -298,7 +298,15 @@ Box „Zielperson“ oder „andere Person“ sowie bei der Zielperson „lesbar
 Wunsch des Satzes auch die Nummer (Eingabefeld, Enter speichert). „nächstes
 offenes Bild“ springt zu unannotierten oder unvollständigen Bildern, „Direkt
 zu einem Bild“ nimmt auch die Bildnummer. In Sätzen werden Szene, Quelle und
-Track nicht angezeigt (Verblindung).
+Track nicht angezeigt (Verblindung). Damit die Seite ohne Scrollen
+auskommt, passt sich die Bildgröße dem Fenster an, der Bedienbereich ist
+zweispaltig (links Bildzustand, Einordnung und Navigation, rechts die Boxen),
+und Anleitung samt Satzbeschreibung sowie Satzwechsel, Direktsprung und
+Sonderfälle sind eingeklappt; die Ankreuzfelder je Box stehen als Knopfreihe
+nebeneinander. Jede Box trägt im Bild und in der Liste dieselbe Nummer, farbig
+nach Zuordnung (grün Zielperson, blau andere Person, gelb noch offen); ein
+Klick auf den Listeneintrag wählt die Box aus. Alle Auswahlknöpfe haben Tastenkürzel (siehe
+[Tastaturkürzel](#tastaturkürzel)).
 
 Annotationsregeln, Arbeitsliste und die Aufbereitung zum Datensatz:
 [BIB_DATASET.md](../docs/BIB_DATASET.md).
@@ -408,10 +416,29 @@ Leertaste: Play/Pause · ←/→: ±5 s · M: Zeitmarke
 ```
 
 Die eigenständigen Seiten haben nur Navigation und das Nötigste, jeweils
-unten auf der Seite angegeben: `/annotate` ←/→ (Bild zurück/vor) und `Entf`
-(ausgewählte Box löschen), `/holdout-review` ←/→ (Track zurück/vor), `/e2e`
+unten auf der Seite angegeben: `/holdout-review` ←/→ (Track zurück/vor), `/e2e`
 Leertaste (Wiedergabe) und ←/→ (ein Bild zurück/vor). Alles andere läuft über
 sichtbare Bedienelemente.
+
+Ausnahme ist `/annotate`: Für schnelles Annotieren großer Sätze lassen sich
+alle Auswahlknöpfe auch per Taste bedienen. Die Taste steht auf jedem Knopf,
+die Zeile unten auf der Seite nennt die Kürzel passend zur Bildart.
+
+| Taste | Wirkung |
+|---|---|
+| `←` / `→` | Bild zurück / vor |
+| `Leertaste` | nächstes offenes Bild |
+| `N` / `U` | kein BIB sichtbar / unklar (verwirft gezeichnete Boxen nach Rückfrage) |
+| `A` / `K` / `?` | Zielperson: Athlet/in / kein Athlet / unklar (nur in Sätzen, nach Box oder „kein BIB“) |
+| `Z` / `O` | Box gehört zur Zielperson / zu einer anderen Person |
+| `L` / `X` | Ziel-BIB lesbar (springt ins Nummernfeld; Enter speichert) / nicht lesbar |
+| `Entf` | ausgewählte Box löschen |
+| `G` / `V` / `U` | Vergleichsbild: gleiche Person / verschiedene Personen / unklar |
+
+`Z`, `O`, `L` und `X` wirken auf die ausgewählte Box – nach dem Zeichnen ist
+das die neue Box – oder, wenn keine ausgewählt ist, auf die einzige Box. Wie
+überall greifen die Kürzel nicht in Eingabefeldern; `Shift` ist nur für `?`
+erlaubt.
 
 Beim Sichten einer Stunde Material ist die **Sichtungsgeschwindigkeit** das
 nützlichste Werkzeug. Die Schaltflächen `1×`, `2×`, `4×` und `8×` stehen direkt

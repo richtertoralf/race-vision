@@ -834,10 +834,10 @@ async function setTag(tag) {
   el("ann-note").value = next;
   renderStates();
   renderTags();
-  renderMissing();
   // A pair image is completed by its tag alone, so the counts change here too.
   ann.progress = await refreshProgress();
   renderProgress();
+  renderMissing();
 }
 
 el("ann-note").addEventListener("change", () => {

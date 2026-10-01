@@ -365,6 +365,8 @@ class TestAnnotationSets(unittest.TestCase):
         self.assertTrue(data["schema"]["require_owner"])
         self.assertEqual(data["image_prefix"], "/media-annotation/demo/")
         self.assertEqual(data["progress"]["incomplete"], 0)
+        self.assertEqual(data["set_progress"]["demo"]["total"], 1)
+        self.assertEqual(data["set_progress"]["demo"]["open"], 1)
         status, body = self.request("/media-annotation/demo/s/track-0001/t1.jpg")
         self.assertEqual((status, body), (200, b"\xff\xd8bild"))
         status, _ = self.request("/media-annotation/demo/../../../geheim.jpg")

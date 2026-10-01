@@ -105,7 +105,8 @@ async function load() {
   ann.progress = data.progress;
   ann.schema = data.schema || {};
   ann.imagePrefix = data.image_prefix || "/media-m3a/";
-  renderSets(data.sets || []);
+  renderSetName();
+  renderSets(data.set_progress || {});
   el("ann-guide").hidden = !(ann.schema.require_owner || ann.schema.require_readability);
   if (SET) {
     // The hard cases refer to the original list only.
@@ -165,7 +166,7 @@ function renderProgress() {
   const image = current();
   const n = image ? ann.index + 1 : 0;
   el("ann-progress").textContent =
-    `Bild ${n}/${ann.images.length} · ${p.boxes || 0} mit Box · ` +
+    `Satz ${SET || ORIGINAL_SET_LABEL} · ${doneCount(p)}/${p.total || 0} fertig · Bild ${n}/${ann.images.length} · ${p.boxes || 0} mit Box · ` +
     `${p.no_bib_visible || 0} kein BIB · ${p.unclear || 0} unklar · ${p.open || 0} offen` +
     ("incomplete" in p ? ` · ${p.incomplete} unvollständig` : "");
 }
@@ -297,6 +298,7 @@ async function saveBoxes() {
 async function refreshProgress() {
   const res = await fetch("/api/annotation/worklist?set=" + encodeURIComponent(SET));
   const data = await res.json();
+  renderSets(data.set_progress || {});
   return data.progress;
 }
 
@@ -623,17 +625,47 @@ function setReadable(index, value) {
   return saveBoxes();
 }
 
-function renderSets(sets) {
-  const field = el("ann-sets");
-  if (!field) return;
-  field.textContent = "";
-  const all = [["", "BIB-Datensatz (Standard)"], ...sets.map((name) => [name, name])];
-  for (const [name, text] of all) {
+const ORIGINAL_SET_LABEL = "BIB-Datensatz (Standard)";
+
+function renderSetName() {
+  const name = SET || ORIGINAL_SET_LABEL;
+  el("ann-set-name").textContent = "– " + name;
+  document.title = name + " – BIB-Box-Annotation";
+}
+
+// Done = annotated and complete under the set's schema.
+function doneCount(p) {
+  return (p.total || 0) - (p.open || 0) - (p.incomplete || 0);
+}
+
+// Set bar above the footer: every set with its progress, a click switches set.
+function renderSets(setProgress) {
+  const bar = el("ann-setbar");
+  bar.textContent = "";
+  for (const [name, p] of Object.entries(setProgress)) {
+    const done = doneCount(p);
+    const finished = done === p.total;
     const link = document.createElement("a");
     link.href = "/annotate" + (name ? "?set=" + encodeURIComponent(name) : "");
-    link.textContent = text;
-    link.className = "loc-state" + (name === SET ? " is-active hr-on" : "");
-    field.appendChild(link);
+    link.className = "ann-set" + (name === SET ? " is-current" : "") + (finished ? " is-finished" : "");
+    link.title = `${p.total} Bilder · ${done} fertig · ${p.open || 0} offen` +
+      ("incomplete" in p ? ` · ${p.incomplete} unvollständig` : "");
+    const title = document.createElement("span");
+    title.className = "ann-set-title";
+    title.textContent = (finished ? "✓ " : "") + (name || ORIGINAL_SET_LABEL);
+    const count = document.createElement("span");
+    count.className = "ann-set-count";
+    count.textContent = `${done}/${p.total}`;
+    const meter = document.createElement("span");
+    meter.className = "ann-set-meter";
+    const fill = document.createElement("span");
+    fill.style.width = (p.total ? (100 * done) / p.total : 0) + "%";
+    meter.appendChild(fill);
+    const head = document.createElement("span");
+    head.className = "ann-set-head";
+    head.append(title, count);
+    link.append(head, meter);
+    bar.appendChild(link);
   }
 }
 
@@ -828,6 +860,8 @@ async function setTag(tag) {
   el("ann-note").value = next;
   renderStates();
   renderTags();
+  // A pair image is completed by its tag alone, so the counts change here too.
+  ann.progress = await refreshProgress();
   renderProgress();
 }
 

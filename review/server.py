@@ -825,10 +825,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"available": False})
             return
         snapshot = store.snapshot()
+        schema = worklist.schema
         images = []
         for image in worklist.images:
             key = annotation.image_key(image["scene"], image["crop"])
-            images.append({**image, "key": key, "annotation": snapshot.get(key)})
+            entry = snapshot.get(key)
+            if entry is not None and any(schema.values()):
+                # Recomputed under the current rule; the stored flag dates from the last save.
+                entry = {**entry, "complete": annotation.is_complete(
+                    entry, schema, annotation.is_pair(image, schema))}
+            images.append({**image, "key": key, "annotation": entry})
         self.send_json({
             "available": True,
             "set": name,
@@ -857,6 +863,7 @@ class Handler(BaseHTTPRequestHandler):
             key = str(payload.get("key") or "")
             if not key:
                 raise ValueError("key fehlt")
+            image = worklist.image(key)
             box_error = payload.get("box_error")
             if box_error is not None and not isinstance(box_error, bool):
                 raise ValueError("box_error must be true, false or null")
@@ -871,6 +878,7 @@ class Handler(BaseHTTPRequestHandler):
                 note=str(payload.get("note") or ""),
                 box_error=box_error,
                 schema=worklist.schema,
+                pair=image is not None and annotation.is_pair(image, worklist.schema),
             )
         except (TypeError, ValueError) as exc:
             self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))

@@ -36,6 +36,8 @@ STATES = ("boxes", "no_bib_visible", "unclear")
 SCHEMA_KEYS = ("require_owner", "require_readability", "require_number")
 # A read start number; alternatives for an ambiguous digit are separated by "/".
 NUMBER_PATTERN = re.compile(r"^\d{1,5}(/\d{1,5})*$")
+# Decision words of a comparison image; the first one in the note counts (E1 rule).
+PAIR_DECISION = re.compile(r"unklar|verschieden|gleich|selbe", re.IGNORECASE)
 
 
 def now_iso() -> str:
@@ -52,6 +54,7 @@ class Worklist:
     def __init__(self, path: Path):
         self.path = Path(path)
         self._data: dict | None = None
+        self._by_key: dict | None = None
 
     def available(self) -> bool:
         return self.path.is_file()
@@ -84,6 +87,12 @@ class Worklist:
         self.load()
         raw = (self._data or {}).get("schema") or {}
         return {key: bool(raw.get(key)) for key in SCHEMA_KEYS}
+
+    def image(self, key: str) -> dict | None:
+        """The worklist entry of an image key, or None."""
+        if self._by_key is None:
+            self._by_key = {image_key(i["scene"], i["crop"]): i for i in self.images}
+        return self._by_key.get(key)
 
     @property
     def image_root(self) -> str | None:
@@ -160,6 +169,7 @@ class BibBoxStore:
         note: str = "",
         box_error: bool | None = None,
         schema: dict | None = None,
+        pair: bool = False,
     ) -> dict:
         if state not in STATES:
             raise ValueError(f"unbekannter Annotationszustand: {state}")
@@ -216,7 +226,7 @@ class BibBoxStore:
             if box_error is not None:
                 entry["box_error"] = bool(box_error)
             if schema and any(schema.values()):
-                entry["complete"] = is_complete(entry, schema)
+                entry["complete"] = is_complete(entry, schema, pair)
             self._data["images"][key] = entry
             self._save_locked()
             return json.loads(json.dumps(entry))
@@ -229,11 +239,20 @@ class BibBoxStore:
             self._save_locked()
 
 
-def is_complete(entry: dict, schema: dict) -> bool:
+def is_pair(image: dict, schema: dict) -> bool:
+    """A comparison image of a set (crops A and B side by side): it has no tracked person box."""
+    return bool(schema.get("require_owner")) and not image.get("person_in_crop")
+
+
+def is_complete(entry: dict, schema: dict, pair: bool = False) -> bool:
     """Whether an annotated image carries every attribute its schema requires.
 
     Without a schema every annotated image is complete (original behaviour).
+    A comparison image is complete only with an A/B decision in its note;
+    boxes drawn on it are optional.
     """
+    if pair:
+        return bool(PAIR_DECISION.search(entry.get("note") or ""))
     if entry.get("state") != "boxes":
         return True
     for box in entry.get("boxes", []):
@@ -261,6 +280,6 @@ def progress(worklist: Worklist, store: BibBoxStore) -> dict:
             counts["open"] += 1
         else:
             counts[entry["state"]] = counts.get(entry["state"], 0) + 1
-            if "incomplete" in counts and not is_complete(entry, schema):
+            if "incomplete" in counts and not is_complete(entry, schema, is_pair(image, schema)):
                 counts["incomplete"] += 1
     return counts

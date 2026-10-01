@@ -84,8 +84,14 @@ ist; die Oberfläche blendet diese Box gestrichelt ein. Zusätzlich kann ein
 Bild als `box_error` markiert werden, wenn die Tracker-Box nicht im
 Wesentlichen eine Person umfasst. Ein Bild ist erst **vollständig**, wenn
 alle vom Schema verlangten Angaben gesetzt sind; die Fortschrittsanzeige zählt
-unvollständige Bilder getrennt. Ohne Schema verhält sich die ursprüngliche
-Liste unverändert.
+unvollständige Bilder getrennt. Ein **Vergleichsbild** (Eintrag ohne
+`person_in_crop` in einem Satz mit `require_owner`) ist nur vollständig, wenn
+die Bemerkung eine Entscheidung enthält („gleich“/„selbe“, „verschieden“ oder
+„unklar“); darauf gezeichnete Boxen sind dafür weder nötig noch ausreichend.
+Der Server berechnet `complete` beim Laden der Arbeitsliste neu, sodass auch
+vor dieser Regel gespeicherte Einträge richtig angezeigt werden; in
+`ground_truth.json` wird der Wert erst beim nächsten Speichern des Bildes
+aktualisiert. Ohne Schema verhält sich die ursprüngliche Liste unverändert.
 
 Regeln für Sätze mit Schema:
 

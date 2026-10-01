@@ -245,6 +245,30 @@ class TestOwnerSchema(unittest.TestCase):
         self.assertEqual(ann.progress(worklist, store)["incomplete"], 1)
         self.assertEqual(worklist.schema, {**self.SCHEMA, "require_number": False})
 
+    def test_pair_image_needs_a_decision(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "worklist.json").write_text(json.dumps({"schema": self.SCHEMA, "images": [
+            {"scene": "s", "crop": "pair.jpg", "person_in_crop": None},
+            {"scene": "s", "crop": "frame.jpg", "person_in_crop": [0, 0, 5, 5]}]}))
+        worklist = ann.Worklist(tmp / "worklist.json")
+        store = ann.BibBoxStore(tmp / "ground_truth.json")
+        self.assertTrue(ann.is_pair(worklist.image("s/pair.jpg"), worklist.schema))
+        self.assertFalse(ann.is_pair(worklist.image("s/frame.jpg"), worklist.schema))
+        box = {"x1": 0, "y1": 0, "x2": 5, "y2": 5, "target_track": True, "readable": False}
+        save = lambda note, state="boxes", boxes=(box,): store.save(
+            "s/pair.jpg", "s", 1, 0.0, None, state, list(boxes), note=note, schema=worklist.schema, pair=True)
+        self.assertFalse(save("")["complete"])  # complete boxes are not enough
+        self.assertEqual(ann.progress(worklist, store)["incomplete"], 1)
+        self.assertTrue(save("verschieden - Notiz")["complete"])
+        self.assertTrue(save("unklar", "no_bib_visible", ())["complete"])
+        self.assertFalse(save("", "no_bib_visible", ())["complete"])
+        self.assertTrue(save("personen sind die selben", "no_bib_visible", ())["complete"])
+        self.assertEqual(ann.progress(worklist, store)["incomplete"], 0)
+
+    def test_frames_and_sets_without_owner_schema_are_no_pairs(self):
+        self.assertFalse(ann.is_pair({"person_in_crop": None}, {}))
+        self.assertFalse(ann.is_pair({"person_in_crop": [0, 0, 5, 5]}, self.SCHEMA))
+
 
 if __name__ == "__main__":
     unittest.main()

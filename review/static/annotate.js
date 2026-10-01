@@ -176,7 +176,9 @@ function renderContext() {
   if (!image) return;
   el("ann-context").textContent = SET
     // Sets are blinded: no scene, source, split or stratum on screen.
-    ? `Bild ${ann.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`
+    ? (isPair(image)
+      ? `Bild ${ann.index + 1} · Vergleichsbild: Sind A und B dieselbe Person? Boxen sind nicht nötig.`
+      : `Bild ${ann.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`)
     : `${image.scene} · Track ${image.track_id} · t=${image.timestamp.toFixed(3)} s` +
       (image.forced_hard_case ? " · bekannter Schwierigkeitsfall" : "");
   renderMissing();
@@ -187,6 +189,10 @@ function renderMissing() {
   const box = el("ann-missing");
   if (!box) return;
   const missing = [];
+  const image = current();
+  if (SET && isPair(image) && !currentTag(image, (image.annotation && image.annotation.note) || "")) {
+    missing.push("Vergleichsbild: G gleiche Person · V verschiedene Personen · U unklar");
+  }
   ann.boxes.forEach((b, i) => {
     if (ann.schema.require_owner && b.target_track == null) missing.push(`Box ${i + 1}: Zielperson oder andere Person?`);
     if (ann.schema.require_readability && b.target_track === true && b.readable == null) {
@@ -863,6 +869,7 @@ async function setTag(tag) {
   // A pair image is completed by its tag alone, so the counts change here too.
   ann.progress = await refreshProgress();
   renderProgress();
+  renderMissing();
 }
 
 el("ann-note").addEventListener("change", () => {
@@ -873,7 +880,14 @@ el("ann-note").addEventListener("change", () => {
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
     note: el("ann-note").value, box_error: currentBoxError(),
-  }).then((res) => { image.annotation = res.entry; renderTags(); });
+  }).then(async (res) => {
+    image.annotation = res.entry;
+    renderTags();
+    renderMissing();
+    // A typed decision word completes a comparison image as well.
+    ann.progress = await refreshProgress();
+    renderProgress();
+  });
 });
 
 load();

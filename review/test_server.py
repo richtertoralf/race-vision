@@ -370,6 +370,28 @@ class TestAnnotationSets(unittest.TestCase):
         status, _ = self.request("/media-annotation/demo/../../../geheim.jpg")
         self.assertIn(status, (403, 404))
 
+    def test_pair_without_decision_is_reported_incomplete(self):
+        # A stored flag from an older rule is recomputed in the worklist response.
+        (self.set_dir / "worklist.json").write_text(json.dumps({
+            "name": "demo", "schema": {"require_owner": True, "require_readability": True},
+            "image_root": str(self.set_dir / "crops"),
+            "images": [{"scene": "s", "crop": "track-0001/t1.jpg", "track_id": 1, "timestamp": 0.0,
+                        "person_in_crop": None}]}))
+        (self.set_dir / "ground_truth.json").write_text(json.dumps({"version": 1, "images": {
+            "s/track-0001/t1.jpg": {"scene": "s", "track_id": 1, "timestamp": 0.0, "frame": None,
+                                    "state": "no_bib_visible", "boxes": [], "note": "", "complete": True}}}))
+        self.httpd.RequestHandlerClass.annotation_sets["demo"] = (
+            server.annotation.Worklist(self.set_dir / "worklist.json"),
+            server.annotation.BibBoxStore(self.set_dir / "ground_truth.json"))
+        _, body = self.request("/api/annotation/worklist?set=demo")
+        data = json.loads(body)
+        self.assertFalse(data["images"][0]["annotation"]["complete"])
+        self.assertEqual(data["progress"]["incomplete"], 1)
+        _, body = self.request("/api/annotation/box", {
+            "set": "demo", "key": "s/track-0001/t1.jpg", "scene": "s", "track_id": 1, "timestamp": 0.0,
+            "state": "no_bib_visible", "boxes": [], "note": "gleich"})
+        self.assertTrue(json.loads(body)["entry"]["complete"])
+
     def test_owner_is_validated_and_stored_in_the_set(self):
         status, body = self.request("/api/annotation/box", {
             "set": "demo", "key": "s/track-0001/t1.jpg", "scene": "s", "track_id": 1, "timestamp": 1.0,

@@ -291,7 +291,10 @@ gezogen, verschoben und in der Größe verändert. Der Zustand eines Bildes ist
 bewusst nicht angezeigt. Direktlink: `/annotate?key=<szene>/<crop>`.
 
 Weitere Annotationssätze unter `review/annotation_sets/<name>/` öffnet
-`/annotate?set=<name>`; die Seite listet alle vorhandenen Sätze. Verlangt ein
+`/annotate?set=<name>`. Der aktuelle Satz steht im Kopf und in der
+Fortschrittszeile; die Leiste über der Statuszeile zeigt alle Sätze mit
+„fertig/gesamt“ und Fortschrittsbalken (✓ und grün, wenn vollständig), ein
+Klick wechselt den Satz. Verlangt ein
 Satz ein Schema, blendet die Seite die Zielperson gestrichelt ein und fragt je
 Box „Zielperson“ oder „andere Person“ sowie bei der Zielperson „lesbar“ oder
 „nicht lesbar“ (Ankreuzfelder unter jeder Box), bei lesbarer Ziel-BIB auf
@@ -301,8 +304,8 @@ zu einem Bild“ nimmt auch die Bildnummer. In Sätzen werden Szene, Quelle und
 Track nicht angezeigt (Verblindung). Damit die Seite ohne Scrollen
 auskommt, passt sich die Bildgröße dem Fenster an, der Bedienbereich ist
 zweispaltig (links Bildzustand, Einordnung und Navigation, rechts die Boxen),
-und Anleitung samt Satzbeschreibung sowie Satzwechsel, Direktsprung und
-Sonderfälle sind eingeklappt; die Ankreuzfelder je Box stehen als Knopfreihe
+und Anleitung samt Satzbeschreibung sowie Direktsprung und Sonderfälle sind
+eingeklappt; die Ankreuzfelder je Box stehen als Knopfreihe
 nebeneinander. Jede Box trägt im Bild und in der Liste dieselbe Nummer, farbig
 nach Zuordnung (grün Zielperson, blau andere Person, gelb noch offen); ein
 Klick auf den Listeneintrag wählt die Box aus. Alle Auswahlknöpfe haben Tastenkürzel (siehe

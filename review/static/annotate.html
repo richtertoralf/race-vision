@@ -10,7 +10,7 @@
 <main id="ann-app">
   <header id="ann-header">
     <div>
-      <h1>BIB-Box-Annotation</h1>
+      <h1>BIB-Box-Annotation <span id="ann-set-name" class="ann-set-name"></span></h1>
       <div id="ann-subtitle" class="hint">
         Klasse <code>bib</code>: die sichtbare nummerntragende Startnummernfläche.
         Keine einzelnen Ziffern, kein Sponsorentext, nicht pauschal das ganze
@@ -72,12 +72,7 @@
         </div>
 
         <details class="field ann-fold">
-          <summary>Satz wechseln, direkt zu einem Bild</summary>
-          <div class="field">
-            <label>Annotationssatz</label>
-            <div id="ann-sets" class="loc-states"></div>
-          </div>
-
+          <summary>Direkt zu einem Bild</summary>
           <div class="field">
             <label>Direkt zu einem Bild</label>
             <div class="gt-row">
@@ -102,6 +97,8 @@
       </div>
     </div>
   </div>
+
+  <nav id="ann-setbar" aria-label="Annotationssätze"></nav>
 
   <footer id="shortcut-hint">
     ←/→: Bild zurück/vor · Entf: ausgewählte Box löschen

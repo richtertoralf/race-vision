@@ -839,6 +839,12 @@ class Handler(BaseHTTPRequestHandler):
             "image_prefix": f"/media-annotation/{name}/" if name else "/media-m3a/",
             "images": images,
             "progress": annotation.progress(worklist, store),
+            # Progress of every set for the set bar; "" is the original list.
+            "set_progress": {
+                set_name: annotation.progress(*self._annotation_set(set_name))
+                for set_name in ["", *sorted(self.annotation_sets)]
+                if self._annotation_set(set_name)[0].available()
+            },
         })
 
     def api_annotation_box(self, payload: dict) -> None:

@@ -34,7 +34,8 @@ verwenden, laufen mit `.venv/bin/python`.
 | `youtube/` | weitere Quellen; nur das Sayda-Video des BIB-Datensatzes ist in Git LFS | teilweise |
 | `holdout-videos/` | Quellen der Holdout-Tests | nein; Identität und Prüfsummen in `artifacts/holdout-v1-sources.json` |
 | `debug/` | Ausgaben von Läufen (Debugvideos, Beobachtungen, M3a) | nein |
-| `artifacts/` | unveränderliche Archive mit Prüfsummen-Manifest (BIB-Datensatz, Holdout-Laufdaten, Review-Bilder) | Git LFS |
+| `artifacts/` | unveränderliche Archive mit Prüfsummen-Manifest (BIB-Datensatz, Holdout-Laufdaten, Review-Bilder, Experimente E0/E1) | Git LFS |
+| `experiments/` | entpackte Arbeitskopien der Experimente E0/E1 (`artifacts/experiment-e*-v1.tar.zst`); Quellvideos nur mit Prüfsumme in `artifacts/experiments-e0-e1-sources.json` | nein |
 | `review/bib_runs/` | Trainingskonfiguration, Verlauf, Metriken und Checkpoint des BIB-Localizers | Checkpoint in Git LFS |
 | `review/e2e_runs/` | End-to-End-Läufe: Track-Ansichten, Auswertungen, Sichtungen; Rohdaten (`*.jsonl`) als Archiv unter `artifacts/` | teilweise |
 | `review/scenes/` | Szenen je Kamerastandort (Zonen, Linien) | ja |

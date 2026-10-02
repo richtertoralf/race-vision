@@ -19,3 +19,8 @@ review/holdout_runs_holdout_v1.log
 review/holdout_reviews/*/frames/
 review/temporal_runs/*/crops/
 review/annotation_sets/*/crops/
+
+# Experimente E0/E1 (Messdaten, Ground Truth, Vorhersagen, Auswertung): kanonisch als
+# Archiv mit Pruefsummen-Manifest unter artifacts/ (Git LFS), Videos nur als Quellenliste.
+# Die entpackten Arbeitskopien hier nicht versionieren.
+experiments/

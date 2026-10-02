@@ -1,0 +1,53 @@
+{
+  "note": "Quellvideos der Experimente E0 und E1. Nicht versioniert (zusammen gut 2,2 GB; Aufnahmen von Teststreams, die fremde YouTube-Inhalte wiedergeben). Massgeblich ist der SHA-256 der lokal verwendeten Datei; eine erneute Aufnahme ist nicht bytegleich. Pfade relativ zum Home-Verzeichnis des Entwicklungsrechners (Beispiel). Alle uebrigen Dateien: artifacts/experiment-e0-v1.tar.zst, artifacts/experiment-e1-v1.tar.zst.",
+  "videos": [
+    {
+      "id": "e0",
+      "path": "race-vision-e0/material/erdmannsdorf-rec2.mkv",
+      "sha256": "cda16a6b0d2e88f45b880e9425dfdc6613325bbb3c3679f9906822f1e6819400",
+      "size_bytes": 299083787,
+      "duration_s": 600.04,
+      "video_codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "origin": "Aufnahme des Erdmannsdorf-Teststreams (finish-live, OBS-Endlosschleife des YouTube-Videos D6R9bwe3xZ0), 2026-09-27 20:39-20:49 UTC, Videominuten ~9-19; Material von E0 (race-vision-e0/README.txt)"
+    },
+    {
+      "id": "e1-erdmannsdorf",
+      "path": "race-vision-e1/material/erdmannsdorf-loop-43to08.mkv",
+      "sha256": "85475f5b88c0c744f7867d5c91032f508bf53a9efc720c739768e375f8b4ac0e",
+      "size_bytes": 840277187,
+      "duration_s": 1680.06,
+      "video_codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "origin": "Aufnahme desselben Erdmannsdorf-Teststreams ab 2026-09-28 14:56 UTC; Loopgrenze bei 1212,0-1212,5 s; Quelle der E1-Abschnitte active4, active5, active1 (PREREGISTRATION.md, Nachtrag 2026-09-28)"
+    },
+    {
+      "id": "e1-rollski",
+      "path": "race-vision-e1/material/rollski2/rollski-obs-from0.mkv",
+      "sha256": "bc05f54d9019e0613944075cdab517b0cd9a450e0c805161ded5368023f4ca14",
+      "size_bytes": 1079141216,
+      "duration_s": 2160.049,
+      "video_codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "origin": "OBS-Stream der Holdout-Quelle RMz9so-d4mM (Rollski FT U16/U18, Oberhof, 25.09.2022), Aufnahme 2026-09-28 16:12:39-16:48:40 UTC ab Videoanfang; Quelle der E1-Abschnitte frauenstart, frauenziel"
+    },
+    {
+      "id": "e1-rollski-partial",
+      "path": "race-vision-e1/material/rollski/rollski-obs.mkv",
+      "sha256": "75f5291298077ad68e1869e4c5d4cc124f77245261c58d61c589b4a899e22f83",
+      "size_bytes": 77739579,
+      "duration_s": 156.42,
+      "video_codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "origin": "erste Teilaufnahme desselben Rollski-Streams mit unbekannter Startposition, 2026-09-28 16:08-16:11 UTC; in E1 nicht verwendet"
+    }
+  ]
+}

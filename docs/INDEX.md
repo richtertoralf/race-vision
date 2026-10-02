@@ -40,6 +40,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Überlast im Livebetrieb v1: Ursache der wachsenden Warteschlange, Lesbarkeit nach Personengröße, Planung nach Aussicht, Messung | [OVERLOAD_V1.md](OVERLOAD_V1.md) |
 | Track-Entscheidung v1: eine Nummer je Track aus OCR-Lesungen, Filter gegen Einblendungen (Offline-Versuch) | [TRACK_DECISION_V1.md](TRACK_DECISION_V1.md) |
 | Experiment E1 (mit Vorlauf E0): vorab festgelegter Test schneller Leser + strengere Bestätigung gegen 0.1.2, blinde Ground Truth, Kriterien, Ergebnis, Archiv | [E1_V1.md](E1_V1.md) |
+| Relevanz und OCR-Last v1: für wen gelesen wird, Messung auf E1, Entscheidung BIB statt Rolle, Plan | [RELEVANCE_V1.md](RELEVANCE_V1.md) |
 | Holdout-Test `holdout_v1`, Holdout-Review, Befunde, Beobachtungsgelegenheiten je Track, eingefrorener Stand | [HOLDOUT_V1.md](HOLDOUT_V1.md) |
 | Temporale BIB-Studie v1: Design, vorab festgelegte Kennzahlen, Ergebnisse | [TEMPORAL_BIB_V1.md](TEMPORAL_BIB_V1.md) |
 | Messwerte: Stufenkosten, Durchsatz gegenüber konfigurierter Rate, historische Baseline | [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md) |

@@ -83,10 +83,19 @@ Felder für Zeit, Quelle und Position stehen in
   (Detektion und docTR teilen sich die Kerne) und ein Leserückstand bis
   160 s; live 21 statt offline 41 erkannte Zieleinläufe im selben Abschnitt,
   bei gleichmäßigen 2 Hz wären es 37 ([docs/LIVE_TEST_V1.md](docs/LIVE_TEST_V1.md)).
-- **Nächste Schritte:** Installation mit `sudo` auf einem Zielsystem,
-  Messung auf Zielhardware (gleichmäßig ≥ 2 Hz Analyse neben dem Lesen),
-  Dauerlauf mit einer echten Kamera, LPE als erster Consumer der API; ein
-  schnellerer oder startnummernspezifischer Leser.
+- **E1 (vorab festgelegter Test, 2026-10-02):** Ein schnellerer docTR-Leser
+  mit strengerer Bestätigung (V7 + `exact2`) bestätigt live-skaliert 27 von 75
+  lesbaren Personen rechtzeitig (0.1.2: 1), aber 4 Personen falsch (0.1.2: 1).
+  Ergebnis: verworfen; der Livedienst bleibt bei 0.1.2
+  ([docs/E1_V1.md](docs/E1_V1.md)).
+- **Zielhardware:** Lenovo ThinkCentre M75q Gen 5 (AMD Ryzen 5 8500GE,
+  keine GPU); der Dienst ist dort installiert, E1 lief dort. Ältere Messungen
+  (u. a. Livetest v1) stammen von einer Entwicklungs-VM.
+- **Nächste Schritte:** Dauerlauf mit einer echten Kamera auf der
+  Zielhardware (gleichmäßig ≥ 2 Hz Analyse neben dem Lesen), LPE als erster
+  Consumer der API; ein schnellerer oder startnummernspezifischer Leser,
+  nach E1 zusammen mit einer Track-Entscheidung, die Teillesungen nicht
+  bestätigt ([docs/E1_V1.md](docs/E1_V1.md#offen)).
 
 Nicht implementiert: mehrere Quellen oder Worker, Push-Transport,
 Startlistenabgleich, Integration in Produktionssysteme.

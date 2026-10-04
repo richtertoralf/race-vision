@@ -4,8 +4,9 @@ Primärer Ort für die Frage, für welche Personen gelesen werden soll. Der Live
 die groß genug ist. Grundlage sind die Daten aus [E1_V1.md](E1_V1.md); Scheduler und Überlast:
 [OVERLOAD_V1.md](OVERLOAD_V1.md), Architektur: [BIB_EVIDENCE.md](BIB_EVIDENCE.md).
 
-**Stand 2026-10-02:**
-- **Gemessen:** Teil A auf E1 (Abschnitt [Messung](#messung-teil-a-gemessen)).
+**Stand 2026-10-04:**
+- **Gemessen:** Teil A auf E1 (Abschnitt [Messung](#messung-teil-a-gemessen)), dazu Plan-Schritte 1 und 2
+  (Abschnitt [Ergebnisse](#ergebnisse-plan-schritte-1-und-2)).
 - **Entschieden:** Eingeteilt wird nach „hat Startnummer / hat keine“, nicht nach Athlet und Nicht-Athlet
   (Abschnitt [Entscheidung](#entscheidung-bib-statt-rolle)).
 - **Geplant:** die nächsten Messungen (Abschnitt [Plan](#plan)).
@@ -84,9 +85,44 @@ Entschieden vom Betreiber am 2026-10-02, nach der Annotation eines Teils der Rol
 
 Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es ist nichts zurückzubauen.
 
+## Ergebnisse Plan-Schritte 1 und 2
+
+**1. `feasibility_v1` als Vorfilter: ungeeignet (gemessen 2026-10-02).**
+- Gleiche 100 E1-Basismomente (Seed 20261002), Zielhardware M75q Gen 5, 6 Torch-Threads.
+- Localizer: Median 0,210 s je Bild (p90 0,216 s). V7: Median 0,042 s (p90 0,064 s). Der Localizer ist etwa
+  **5× teurer** als das Lesen, das er einsparen soll.
+- Zusammen mit dem Recall von 67 % ist er als Vorfilter vor V7 damit erledigt.
+
+**2. „Lesen als Prüfung“: keine Variante ohne Verlust (Simulation auf E1, Entwicklungsmaterial).**
+- Regel: Nach k ausgeführten V7-Aufträgen ohne Nummer pausiert ein Track C Sekunden. Seine wartenden Aufträge
+  entfallen, danach bekommt er einen neuen Versuch. Eine gelesene Nummer beendet die Regel für den Track.
+- v1, jeder Fehlversuch zählt:
+
+| Regel | richtig im Bild | falsch | Aufträge | Warteschlange `active1`, letztes Drittel |
+|---|---|---|---|---|
+| keine Regel | 27/75 | 4 | 5 415 | 37,5 |
+| k=1, 2 s | 22/75 | 2 | 2 759 | 1,0 |
+| k=2, 2 s | 22/75 | 4 | 3 673 | 1,6 |
+| k=3, 2 s (beste) | 23/75 | 2 | 4 206 | 2,1 |
+| k=3, 10 s | 15/75 | 1 | 2 997 | 1,1 |
+| Orakel „BIB gesehen“ | 28/75 | 3 | 1 585 | 1,2 |
+
+  Jede Variante kostet 4 bis 17 richtige Bestätigungen. Längere Pausen sparen mehr und verlieren mehr.
+- v2, ein Fehlversuch zählt erst ab 400 px Personenhöhe. Prüft die Vermutung, dass v1 Tracks pausiert, solange
+  die Person für eine lesbare BIB noch zu klein ist:
+  - Die Verluste bleiben, beste Variante wieder k=3, 2 s: 23/75, 3 falsch.
+  - Die Einsparung verschwindet: 5 316 statt 5 415 Aufträge, Warteschlange 20,7.
+- Einordnung (*gedeutet*):
+  - Die Vermutung aus v1 trifft nicht zu. Verloren gehen Tracks, die schon groß im Bild sind und deren Nummer
+    erst bei späteren Versuchen lesbar wird, etwa wegen Drehung, Verdeckung oder Bewegungsunschärfe.
+  - Die Einsparung in v1 kam fast nur von kleinen Personen. Die 400-px-Grenze stammt von Erdmannsdorf; bei
+    Rollski (Annotationsschwelle 250 px) ist sie grob.
+  - Ein „BIB gesehen“-Signal allein aus fehlgeschlagenen Leseversuchen reicht nicht. Es braucht ein eigenes,
+    billiges Signal, oder die Priorität sinkt nur, statt Aufträge zu streichen.
+
 ## Plan
 
-**1. Laufzeit von `feasibility_v1` auf der Zielhardware.**
+**1. Laufzeit von `feasibility_v1` auf der Zielhardware.** Erledigt, siehe [Ergebnisse](#ergebnisse-plan-schritte-1-und-2).
 - Frage: Kommt der BIB-Localizer als Vorfilter überhaupt in Frage?
 - Messung: etwa 100 E1-Ausschnitte.
 - Bekannt dazu ([BIB_BASELINE_V1.md](BIB_BASELINE_V1.md), [TRACK_DECISION_V1.md](TRACK_DECISION_V1.md)):
@@ -94,7 +130,8 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
 - Annahme, nicht gemessen: Als RT-DETRv2 kostet er etwa so viel wie die Personenerkennung und damit mehr als
   das Lesen mit V7.
 
-**2. „Lesen als Prüfung“, Simulation auf E1 (Entwicklungsmaterial).**
+**2. „Lesen als Prüfung“, Simulation auf E1 (Entwicklungsmaterial).** Erledigt (v1, v2), siehe
+[Ergebnisse](#ergebnisse-plan-schritte-1-und-2).
 - Idee: Der erste V7-Auftrag eines Tracks ist zugleich der BIB-Test. Ziffern im Rumpfbereich setzen
   „BIB gesehen“. Bleiben mehrere Versuche ohne Ziffern, sinkt die Priorität des Tracks für eine Weile,
   mit späterem erneutem Versuch.
@@ -108,7 +145,9 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
   würde ein Größenfilter viele kleine Personen mit BIB verwerfen.
 
 **4. Danach.**
-- Eine Regel, die sich in Schritt 2 bewährt, kommt mit der Regel gegen Teillesungen aus [E1_V1.md](E1_V1.md)
+- Schritt 2 hat keine verlustfreie Regel ergeben. Offen ist, ob eine reine Priorisierung (Aufträge nach hinten
+  statt streichen) oder ein billiges Signal (z. B. aus dem Personendetektor) trägt.
+- Eine Regel, die sich bewährt, kommt mit der Regel gegen Teillesungen aus [E1_V1.md](E1_V1.md)
   in einen vorab festgelegten Folgeversuch.
 - Getestet wird auf neuem Material, möglichst direkt von einer Kamera mit hoher Bildqualität (Issue
   [#4](https://github.com/richtertoralf/race-vision/issues/4)).
@@ -116,5 +155,5 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
 ## Ablage
 
 Messdaten und Skripte liegen im E1-Arbeitsordner (`relevance/`, `tools/relevance.py`,
-`tools/make_role_sample.py`, Prüfsummen in `relevance/SHA256SUMS`). Nach Abschluss der Stichprobe kommen sie als
+`tools/make_role_sample.py`, `tools/localizer_timing.py`, `tools/probe_sim.py`, `tools/probe_sim_v2.py`, Prüfsummen in `relevance/SHA256SUMS`). Nach Abschluss der Stichprobe kommen sie als
 neue Fassung des E1-Archivs nach `artifacts/` ([DEVELOPMENT.md](DEVELOPMENT.md)).

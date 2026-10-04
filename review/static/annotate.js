@@ -253,6 +253,13 @@ async function toggleBoxError() {
   renderStates();
 }
 
+// The stored note goes along with every save: the server replaces the whole entry,
+// and the note carries the role tag (A/K/?) or the pair decision.
+function currentNote() {
+  const image = current();
+  return (image && image.annotation && image.annotation.note) || "";
+}
+
 function currentBoxError() {
   const image = current();
   return image && image.annotation && image.annotation.box_error ? true : null;
@@ -267,7 +274,7 @@ async function setImageState(state) {
   const entry = await api("/api/annotation/box", {
     key: image.key, scene: image.scene, track_id: image.track_id,
     timestamp: image.timestamp, frame: image.frame, state, boxes: [],
-    box_error: currentBoxError(),
+    note: currentNote(), box_error: currentBoxError(),
   });
   image.annotation = entry.entry;
   ann.progress = await refreshProgress();
@@ -291,7 +298,7 @@ async function saveBoxes() {
     const entry = await api("/api/annotation/box", {
       key: image.key, scene: image.scene, track_id: image.track_id,
       timestamp: image.timestamp, frame: image.frame, state: "boxes",
-      boxes: ann.boxes, box_error: currentBoxError(),
+      boxes: ann.boxes, note: currentNote(), box_error: currentBoxError(),
     });
     image.annotation = entry.entry;
   }

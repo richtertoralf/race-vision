@@ -5,8 +5,8 @@ die groß genug ist. Grundlage sind die Daten aus [E1_V1.md](E1_V1.md); Schedule
 [OVERLOAD_V1.md](OVERLOAD_V1.md), Architektur: [BIB_EVIDENCE.md](BIB_EVIDENCE.md).
 
 **Stand 2026-10-04:**
-- **Gemessen:** Teil A auf E1 (Abschnitt [Messung](#messung-teil-a-gemessen)), dazu Plan-Schritte 1 und 2
-  (Abschnitt [Ergebnisse](#ergebnisse-plan-schritte-1-und-2)).
+- **Gemessen:** Teil A auf E1 (Abschnitt [Messung](#messung-teil-a-gemessen)), dazu Plan-Schritte 1 bis 3
+  (Abschnitt [Ergebnisse](#ergebnisse-plan-schritte-1-bis-3)).
 - **Entschieden:** Eingeteilt wird nach „hat Startnummer / hat keine“, nicht nach Athlet und Nicht-Athlet
   (Abschnitt [Entscheidung](#entscheidung-bib-statt-rolle)).
 - **Geplant:** die nächsten Messungen (Abschnitt [Plan](#plan)).
@@ -85,7 +85,7 @@ Entschieden vom Betreiber am 2026-10-02, nach der Annotation eines Teils der Rol
 
 Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es ist nichts zurückzubauen.
 
-## Ergebnisse Plan-Schritte 1 und 2
+## Ergebnisse Plan-Schritte 1 bis 3
 
 **1. `feasibility_v1` als Vorfilter: ungeeignet (gemessen 2026-10-02).**
 - Gleiche 100 E1-Basismomente (Seed 20261002), Zielhardware M75q Gen 5, 6 Torch-Threads.
@@ -120,9 +120,25 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
   - Ein „BIB gesehen“-Signal allein aus fehlgeschlagenen Leseversuchen reicht nicht. Es braucht ein eigenes,
     billiges Signal, oder die Priorität sinkt nur, statt Aufträge zu streichen.
 
+**3. Stichprobe unter der Annotationsschwelle: abgeschlossen (188 Bilder, 2026-10-04).**
+- Nur die BIB-Frage zählt. Hochgerechnet je Band mit Gewicht Band-Tracks / Stichprobe.
+
+| Ort | Tracks unter der Schwelle (geschätzt) | davon mit sichtbarer BIB | Basismomente dieser Tracks mit BIB |
+|---|---|---|---|
+| Erdmannsdorf (400 px) | 261 | 45 (17 %), 7 unklar | 26 % |
+| Rollski (250 px) | 304 | 142 (47 %) | 31 % |
+
+- Auffällig: Bei Rollski `frauenziel` zeigen 16 von 20 Personen im kleinsten Band (90–150 px) eine BIB.
+- Einordnung (*gedeutet*):
+  - Unter der Schwelle gehen bei Erdmannsdorf etwa drei Viertel, bei Rollski etwa zwei Drittel der Basismomente
+    an Personen ohne sichtbare BIB. Ein „BIB gesehen“-Signal hätte dort also viel einzusparen.
+  - Ein reiner Größenfilter ist keine Lösung: Bei Rollski würde er viele kleine Personen mit BIB verwerfen.
+  - „BIB sichtbar“ heißt nicht „lesbar“. Bei dieser Größe und Bildqualität ist ein großer Teil dieser BIBs
+    vermutlich nicht lesbar.
+
 ## Plan
 
-**1. Laufzeit von `feasibility_v1` auf der Zielhardware.** Erledigt, siehe [Ergebnisse](#ergebnisse-plan-schritte-1-und-2).
+**1. Laufzeit von `feasibility_v1` auf der Zielhardware.** Erledigt, siehe [Ergebnisse](#ergebnisse-plan-schritte-1-bis-3).
 - Frage: Kommt der BIB-Localizer als Vorfilter überhaupt in Frage?
 - Messung: etwa 100 E1-Ausschnitte.
 - Bekannt dazu ([BIB_BASELINE_V1.md](BIB_BASELINE_V1.md), [TRACK_DECISION_V1.md](TRACK_DECISION_V1.md)):
@@ -131,18 +147,16 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
   das Lesen mit V7.
 
 **2. „Lesen als Prüfung“, Simulation auf E1 (Entwicklungsmaterial).** Erledigt (v1, v2), siehe
-[Ergebnisse](#ergebnisse-plan-schritte-1-und-2).
+[Ergebnisse](#ergebnisse-plan-schritte-1-bis-3).
 - Idee: Der erste V7-Auftrag eines Tracks ist zugleich der BIB-Test. Ziffern im Rumpfbereich setzen
   „BIB gesehen“. Bleiben mehrere Versuche ohne Ziffern, sinkt die Priorität des Tracks für eine Weile,
   mit späterem erneutem Versuch.
 - Wenige Regelvarianten auf den vorhandenen E1-Vorhersagen, ohne neue Modellläufe.
 - Gemessen: richtig, falsch, Aufträge, Warteschlange. Vergleich mit dem Orakel (28/75 bei 1 585 Aufträgen).
 
-**3. Rollen-Stichprobe abschließen.**
+**3. Rollen-Stichprobe abschließen.** Erledigt, siehe [Ergebnisse](#ergebnisse-plan-schritte-1-bis-3).
 - Satz `e1_roles`: 188 Bilder unter der Annotationsschwelle, blind nach Größe und Zufall.
 - Ausgewertet wird nur die BIB-Frage (sichtbar / nein / unklar), hochgerechnet auf die Population.
-- Zwischenstand nach 144 Bildern: Erdmannsdorf zeigt 7 von 83 eine BIB, Rollski 29 von 61. Bei Rollski
-  würde ein Größenfilter viele kleine Personen mit BIB verwerfen.
 
 **4. Danach.**
 - Schritt 2 hat keine verlustfreie Regel ergeben. Offen ist, ob eine reine Priorisierung (Aufträge nach hinten
@@ -155,5 +169,6 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
 ## Ablage
 
 Messdaten und Skripte liegen im E1-Arbeitsordner (`relevance/`, `tools/relevance.py`,
-`tools/make_role_sample.py`, `tools/localizer_timing.py`, `tools/probe_sim.py`, `tools/probe_sim_v2.py`, Prüfsummen in `relevance/SHA256SUMS`). Nach Abschluss der Stichprobe kommen sie als
+`tools/make_role_sample.py`, `tools/localizer_timing.py`, `tools/probe_sim.py`, `tools/probe_sim_v2.py`,
+`tools/role_sample_eval.py`, Prüfsummen in `relevance/SHA256SUMS`). Nach Abschluss der Stichprobe kommen sie als
 neue Fassung des E1-Archivs nach `artifacts/` ([DEVELOPMENT.md](DEVELOPMENT.md)).

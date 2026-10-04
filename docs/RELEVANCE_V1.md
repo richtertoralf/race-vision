@@ -168,7 +168,7 @@ Die Rollenbewertung (`racevision/roles.py`) wird im Livedienst nicht genutzt; es
 
 ## Ablage
 
-Messdaten und Skripte liegen im E1-Arbeitsordner (`relevance/`, `tools/relevance.py`,
+Messdaten und Skripte liegen im E1-Archiv `artifacts/experiment-e1-v2.tar.zst` (`relevance/`, `tools/relevance.py`,
 `tools/make_role_sample.py`, `tools/localizer_timing.py`, `tools/probe_sim.py`, `tools/probe_sim_v2.py`,
-`tools/role_sample_eval.py`, Prüfsummen in `relevance/SHA256SUMS`). Nach Abschluss der Stichprobe kommen sie als
-neue Fassung des E1-Archivs nach `artifacts/` ([DEVELOPMENT.md](DEVELOPMENT.md)).
+`tools/role_sample_eval.py`, Prüfsummen in `relevance/SHA256SUMS`). Wiederherstellen siehe
+[E1_V1.md](E1_V1.md) und [DEVELOPMENT.md](DEVELOPMENT.md).

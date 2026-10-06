@@ -43,6 +43,19 @@ class TestMomentStore(unittest.TestCase):
 
 
 class TestScheduler(unittest.TestCase):
+    def test_pending_tracks_deduplicates_kinds_and_excludes_finished_jobs(self):
+        scheduler = Scheduler()
+        first = Job(moment(1, 1.0), "base", 1.0)
+        scheduler.submit(first)
+        scheduler.submit(Job(moment(1, 2.0), "follow_up", 2.0))
+        scheduler.submit(Job(moment(2, 3.0), "base", 3.0))
+        self.assertEqual(scheduler.snapshot(4.0)["pending_tracks"], 2)
+        scheduler._finish(first, "cancelled", "test")
+        self.assertEqual(scheduler.snapshot(4.0)["pending_tracks"], 2)
+        for job in scheduler._live():
+            scheduler._finish(job, "cancelled", "test")
+        self.assertEqual(scheduler.snapshot(4.0)["pending_tracks"], 0)
+
     def test_base_before_follow_up_then_oldest_first(self):
         s = Scheduler()
         s.submit(Job(moment(1, 5.0), "follow_up", 5.0))

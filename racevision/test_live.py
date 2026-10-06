@@ -190,6 +190,22 @@ class TestLiveState(unittest.TestCase):
 
 
 class TestBibFlow(unittest.TestCase):
+    def test_forget_releases_capture_and_expired_attribution_history(self):
+        from .bib_attribution import TorsoAttributor
+
+        flow = BibFlow(CapturePolicy(), MomentStore(), Scheduler(),
+                       attributor=TorsoAttributor(history_s=10.0))
+        for track in (1, 2):
+            flow.capture(0.0, [(track, (100, 100, 200, 400), frame_context(0.0))])
+            job = flow.scheduler.next(0.1)
+            flow.apply(job, reading_attempt(job), 0.2)
+        flow.forget(1, now=20.0)
+        self.assertNotIn(1, flow.policy._last)
+        self.assertIn(2, flow.policy._last)
+        self.assertNotIn(1, flow.readings)
+        self.assertIn(2, flow.readings)
+        self.assertEqual(flow.attributor._seen, {})
+
     def flow(self):
         return BibFlow(CapturePolicy(near_height=100), MomentStore(), Scheduler())
 

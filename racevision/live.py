@@ -34,6 +34,7 @@ from collections import deque
 from pathlib import Path
 
 from .bib_flow import BibFlow
+from .bib_attribution import TorsoAttributor
 from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
 from .live_config import AUTO, ConfigError, LiveConfig, load, monitoring_url, redact
 from .live_state import EventLog, LiveState, utc_now
@@ -273,7 +274,9 @@ class LiveService:
                         if self.run_files is not None:
                             self.run_files.write("tracks_final", detail)
                         if self.flow is not None:
-                            self.flow.forget(track_id)
+                            self.flow.forget(track_id, self.slot.edge)
+                    if self.flow is not None and self.slot.edge is not None:
+                        self.flow.attributor.prune(self.slot.edge)
                 if time.monotonic() - last_log >= 30:
                     last_log = time.monotonic()
                     jobs = row.get("jobs", {})
@@ -388,7 +391,7 @@ class LiveService:
                 scheduler = Scheduler(**({"stale_after": max(delays)} if delays else {}),
                                       per_track=BASE_JOBS_PER_TRACK, order="promise")
                 self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), scheduler,
-                                    aggregation=self.aggregation)
+                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation)
             self.state.start_run(context.run_id, info.width, info.height, info.fps)
         log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.config.source.url),
                  info.width, info.height, info.fps)

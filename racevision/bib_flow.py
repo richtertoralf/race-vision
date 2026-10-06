@@ -181,7 +181,7 @@ class BibFlow:
         """A started job that could not be evaluated (e.g. extractor error, not in a replay)."""
         self.scheduler.skip(job, reason)
 
-    def forget(self, track_id: int) -> None:
+    def forget(self, track_id: int, now: float | None = None) -> None:
         """Drop all per-track working state of a track that ended long ago (live: bounded memory).
 
         The caller keeps what it wants to publish. A job still waiting for
@@ -190,3 +190,6 @@ class BibFlow:
         for table in (self.follow_until, self.readings, self.asked):
             table.pop(track_id, None)
         self.plausible.discard(track_id)
+        self.policy.forget(track_id)
+        if now is not None:
+            self.attributor.prune(now)

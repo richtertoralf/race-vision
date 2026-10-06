@@ -79,6 +79,10 @@ class CapturePolicy:
     near_zone: Any = None                    # racevision.scene.Zone or None
     _last: dict[int, tuple[float, Box]] = field(default_factory=dict, repr=False)
 
+    def forget(self, track_id: int) -> None:
+        """Release capture history after a track leaves the live retention window."""
+        self._last.pop(track_id, None)
+
     def settings(self) -> dict:
         return {"interval": self.interval, "min_height": self.min_height, "change": self.change,
                 "keepalive": self.keepalive, "near_height": self.near_height,

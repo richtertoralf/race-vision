@@ -90,7 +90,19 @@ class TorsoAttributor:
     front_margin: float = 0.05
     static_iou: float = 0.5
     static_tracks: int = 3
-    _seen: dict[str | None, list[tuple[Box, int | None]]] = field(default_factory=dict, repr=False)
+    history_s: float | None = None
+    _seen: dict[str | None, list[tuple[Box, int | None, float]]] = field(default_factory=dict, repr=False)
+
+    def prune(self, now: float) -> None:
+        """Expire evidence by knowledge time; retain recent ended tracks for static-text detection."""
+        if self.history_s is None:
+            return
+        for text in list(self._seen):
+            rows = [row for row in self._seen[text] if now - row[2] <= self.history_s]
+            if rows:
+                self._seen[text] = rows
+            else:
+                del self._seen[text]
 
     @property
     def producer(self) -> Producer:
@@ -104,7 +116,7 @@ class TorsoAttributor:
         return self.torso_x[0] <= rx <= self.torso_x[1] and self.torso_y[0] <= ry <= self.torso_y[1]
 
     def _static(self, region: Box, query_track: int | None, text: str | None) -> bool:
-        others = {track for box, track in self._seen.get(text, ())
+        others = {track for box, track, _ in self._seen.get(text, ())
                   if track != query_track and _iou(region, box) >= self.static_iou}
         return len(others) >= self.static_tracks
 
@@ -112,6 +124,8 @@ class TorsoAttributor:
         """Attribute every evidence item; call in knowledge-time order (static text is causal)."""
         producer = self.producer
         media_time = attempt.frame.timestamp if attempt.frame is not None else float("nan")
+        known_at = attempt.known_at if attempt.known_at is not None else media_time
+        self.prune(known_at)
         out = []
         for index, evidence in enumerate(attempt.evidence):
             def result(track, reason, candidates=()):
@@ -124,7 +138,7 @@ class TorsoAttributor:
             region = evidence.region
             text = evidence.hypotheses[0].text.strip().lower() if evidence.hypotheses else None
             static = self._static(region, attempt.track_id, text)
-            self._seen.setdefault(text, []).append((region, attempt.track_id))
+            self._seen.setdefault(text, []).append((region, attempt.track_id, known_at))
             if static:
                 out.append(result(None, STATIC_TEXT))
                 continue

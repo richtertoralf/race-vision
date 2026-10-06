@@ -12,6 +12,14 @@ die groß genug ist. Grundlage sind die Daten aus [E1_V1.md](E1_V1.md); Schedule
 - **Geplant:** die nächsten Messungen (Abschnitt [Plan](#plan)).
 - **Nicht implementiert:** Am Livedienst ist nichts geändert.
 
+**Zeitbezug:** Diese Aussagen und der Plan beschreiben den Stand vom
+2026-10-04. Später wurde im lokalen Livetest v2 eine räumliche/zeitliche
+Auswahl geprüft; keine zuverlässige Klassifikation „hat keine BIB“.
+Die Ergebnisse zu Localizer-Vorfilter und Fehlversuchspausen bleiben
+erhalten. Aktuelle Einordnung, einschließlich Grenzen der früheren
+Materialdeutung: [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) und
+[E1_V1.md](E1_V1.md#einordnung-nach-livetest-v2-2026-10-06).
+
 ## Frage
 
 Ein großer Teil der Leseaufträge geht an Personen, die keine Startnummer liefern. In der dichten Szene `active1`

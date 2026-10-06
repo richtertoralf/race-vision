@@ -572,17 +572,17 @@ function numberField(index, value) {
   wrap.append("Nummer: ");
   const input = document.createElement("input");
   input.type = "text";
-  input.inputMode = "numeric";
+  input.inputMode = "text";
   input.value = value;
-  input.placeholder = "z. B. 507 – unsicher: 81/87";
+  input.placeholder = "z. B. 507, ?49 oder 81/87";
   const hint = document.createElement("span");
   hint.className = "ann-number-hint";
   input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
   input.addEventListener("change", () => {
     const text = input.value.trim();
-    if (text && !/^\d{1,5}(\/\d{1,5})*$/.test(text)) {
+    if (text && !/^(?=[\d?]*\d)[\d?]{1,5}(\/(?=[\d?]*\d)[\d?]{1,5})*$/.test(text)) {
       // Shown inline and not saved; the typed text stays for correction.
-      hint.textContent = "Nur Ziffern; unsicher: Alternativen mit / trennen, z. B. 81/87";
+      hint.textContent = "Ziffern und ? für eine unbekannte Ziffer; Alternativen mit /. Mindestens eine Ziffer je Alternative.";
       return;
     }
     setNumber(index, text);

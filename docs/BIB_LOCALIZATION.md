@@ -3,12 +3,17 @@
 Primärer Ort für die Lokalisierung von Startnummern-Flächen in Person-Crops:
 Localization-Smoke-Test, Training und Evaluation des ersten Localizers.
 
-**Stand:**
+**Stand des Checkouts 2026-10-06:** Training und historische Evaluation
+unten bleiben unverändert. Der inzwischen vorhandene Extraktionsadapter
+und die OCR-Kette sind in [BIB_EVIDENCE.md](BIB_EVIDENCE.md) beschrieben;
+aktuelle Bewertung und Versuchsfolge in
+[ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md).
 
 | | |
 |---|---|
 | implementiert, offline | Smoke-Test mit allgemeinem Textdetektor; Training und Evaluation des Machbarkeitsmodells `feasibility_v1`; Inferenz im Holdout-Harness |
-| nicht implementiert | Localization als Stufe der Pipeline (`racevision/`), Ergebnistypen für BIB-Beobachtungen, BIB Recognition/OCR |
+| inzwischen implementiert | Ergebnistypen und Localizer-Adapter der BIB-Extraktion sowie optionaler docTR-OCR-Leser im Livepfad; diese waren beim ursprünglichen Localization-Versuch noch nicht vorhanden |
+| nicht durch diesen Versuch nachgewiesen | Localizer als sinnvoller Live-Vorfilter; im späteren V7-Versuch verworfen, siehe [RELEVANCE_V1.md](RELEVANCE_V1.md) |
 
 Der Localizer liest keine Nummer. Er liefert Boxen mit einem Modellscore für
 die Fläche einer Startnummer innerhalb eines Person-Crops.

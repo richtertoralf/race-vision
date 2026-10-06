@@ -34,6 +34,7 @@ from collections import deque
 from pathlib import Path
 
 from .bib_flow import BibFlow
+from .bib_attribution import TorsoAttributor
 from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
 from .live_config import AUTO, ConfigError, LiveConfig, load, monitoring_url, redact
 from .live_state import EventLog, LiveState, utc_now
@@ -46,7 +47,6 @@ from .video import VideoError
 log = logging.getLogger("racevision.live")
 
 ROOT = Path(__file__).resolve().parent.parent
-RECENT_READING_S = 1.0                     # BIB regions shown on the monitoring frame
 EXIT_CONFIG = 2                            # invalid configuration; systemd: RestartPreventExitStatus=2
 # Waiting base jobs per track under overload; a more promising view replaces the least promising one
 # (racevision/scheduler.py, measured in docs/OVERLOAD_V1.md).
@@ -238,7 +238,7 @@ class LiveService:
             row["moments"] = {"base": flow.base_moments, "reserve": flow.reserve_moments,
                               "reserve_held": store.held, "reserve_taken": store.taken,
                               "reserve_evicted": store.evicted, "reserve_released": store.released}
-            row["jobs"] = {"pending": snap["pending"], "backlog_s": snap["backlog_s"],
+            row["jobs"] = {"pending": snap["pending"], "pending_tracks": snap["pending_tracks"], "backlog_s": snap["backlog_s"],
                            "oldest_pending_s": max(backlogs) if backlogs else None,
                            "deadline_margin_s": snap["deadline_margin_s"], "outcomes": outcomes,
                            "done_per_s": round((done - first[3]) / span, 3),
@@ -259,27 +259,32 @@ class LiveService:
     def _ticker(self) -> None:
         last_log = 0.0
         while not self.stop.wait(1.0):
-            with self.state.lock:
-                if self.run_id is None:
-                    continue
-                row = self.telemetry_row()
-                self.state.telemetry.append(row)
-                if self.run_files is not None:
-                    self.run_files.write("telemetry", row)
-                for (run_id, track_id), detail in self.state.prune():
-                    if run_id != self.run_id:
-                        continue                  # recorded when its run ended
+            try:
+                with self.state.lock:
+                    if self.run_id is None:
+                        continue
+                    row = self.telemetry_row()
+                    self.state.telemetry.append(row)
                     if self.run_files is not None:
-                        self.run_files.write("tracks_final", detail)
-                    if self.flow is not None:
-                        self.flow.forget(track_id)
-            if time.monotonic() - last_log >= 30:
-                last_log = time.monotonic()
-                jobs = row.get("jobs", {})
-                log.info("edge=%s fps=%.1f/%.1f tracks=%d unresolved=%d pending=%s backlog=%s margin=%s load=%s",
-                         row["live_edge"], row["analysis"]["fps"], row["source"]["fps_received"],
-                         row["tracks"]["active"], row["tracks"]["unresolved"], jobs.get("pending"),
-                         jobs.get("oldest_pending_s"), jobs.get("deadline_margin_s"), jobs.get("load"))
+                        self.run_files.write("telemetry", row)
+                    for (run_id, track_id), detail in self.state.prune():
+                        if run_id != self.run_id:
+                            continue                  # recorded when its run ended
+                        if self.run_files is not None:
+                            self.run_files.write("tracks_final", detail)
+                        if self.flow is not None:
+                            self.flow.forget(track_id, self.slot.edge)
+                    if self.flow is not None and self.slot.edge is not None:
+                        self.flow.attributor.prune(self.slot.edge)
+                if time.monotonic() - last_log >= 30:
+                    last_log = time.monotonic()
+                    jobs = row.get("jobs", {})
+                    log.info("edge=%s fps=%.1f/%.1f tracks=%d unresolved=%d pending=%s backlog=%s margin=%s load=%s",
+                             row["live_edge"], row["analysis"]["fps"], row["source"]["fps_received"],
+                             row["tracks"]["active"], row["tracks"]["unresolved"], jobs.get("pending"),
+                             jobs.get("oldest_pending_s"), jobs.get("deadline_margin_s"), jobs.get("load"))
+            except Exception:
+                log.exception("telemetry tick failed; retrying on next tick")
 
     # -- worker ------------------------------------------------------------------------
 
@@ -319,16 +324,13 @@ class LiveService:
     # -- one run (one connection) ------------------------------------------------------
 
     def _labels(self, observations, t: float):
-        from .monitor import TrackLabel
+        from .monitor import TrackLabel, track_label
 
         labels = []
         for obs in observations:
             view = self.state.tracks.get((self.run_id, obs.track_id))
-            bib = (view.bib if view is not None else None) or {}
-            regions = [r.region for r in (view.readings[-5:] if view is not None else [])
-                       if r.region is not None and abs(r.media_time - t) <= RECENT_READING_S]
-            labels.append(TrackLabel(obs.track_id, tuple(obs.bbox), obs.state, bib.get("leader"),
-                                     bib.get("status", "no_attempt"), regions))
+            labels.append(track_label(view, obs.bbox, obs.state, t, bool(self.scene and self.scene.lines)) if view is not None else
+                          TrackLabel(obs.track_id, tuple(obs.bbox), obs.state))
         return labels
 
     def _header(self) -> str:
@@ -341,9 +343,18 @@ class LiveService:
         if jobs:
             pending = sum(jobs["pending"].values())
             backlog = jobs["oldest_pending_s"]
-            text += f"\npending={pending}  backlog={0.0 if backlog is None else backlog:.1f}s"
+            text += (f"\nWarteschlange: {jobs['pending_tracks']} Tracks / {pending} Auftraege"
+                     f"\nAeltestes wartendes Bild: {0.0 if backlog is None else backlog:.1f} s")
             for delay, margin in jobs["deadline_margin_s"].items():
                 text += f"  margin({delay}s)={margin:+.1f}s"
+        text += "\nBIB: grau=keine Lesung | rot=Kandidat ? | gruen=plausibel ✓"
+        recent = [v for (run_id, _), v in self.state.tracks.items()
+                  if run_id == self.run_id and v.ended and v.ended_known_at is not None
+                  and row['live_edge'] - v.ended_known_at <= 10]
+        for view in sorted(recent, key=lambda v: v.ended_known_at, reverse=True)[:2]:
+            bib = view.bib or {}
+            text += (f"\nBeendet T{view.track_id}: {bib.get('leader') or '—'}"
+                     f" [{bib.get('status', 'no_attempt')}]")
         return text
 
     def _flush_summaries(self, edge: float) -> None:
@@ -385,7 +396,7 @@ class LiveService:
                 scheduler = Scheduler(**({"stale_after": max(delays)} if delays else {}),
                                       per_track=BASE_JOBS_PER_TRACK, order="promise")
                 self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), scheduler,
-                                    aggregation=self.aggregation)
+                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation)
             self.state.start_run(context.run_id, info.width, info.height, info.fps)
         log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.config.source.url),
                  info.width, info.height, info.fps)
@@ -464,6 +475,7 @@ class LiveService:
 
             target = monitoring_url(config)
             self.monitor = MonitorPublisher(target, config.monitoring.fps, config.monitoring.width)
+            self.monitor.scene = self.scene
             self.monitor.start()
             log.info("monitoring to %s", redact(target))
         threading.Thread(target=self._ticker, name="ticker", daemon=True).start()

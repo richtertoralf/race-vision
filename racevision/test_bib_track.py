@@ -24,6 +24,18 @@ ON_BOTH_TORSOS = (140, 250, 160, 270)     # centre y 260: torso of both
 
 
 class TestAttribution(unittest.TestCase):
+    def test_static_history_expires_by_knowledge_time(self):
+        attributor = TorsoAttributor(history_s=10.0)
+        for track in (5, 6, 7):
+            attributor.assign(attempt(track, float(track), ON_FRONT_TORSO), [FRONT])
+        recent, = attributor.assign(attempt(8, 8.0, ON_FRONT_TORSO), [FRONT])
+        self.assertEqual(recent.reason, STATIC_TEXT)
+        later, = attributor.assign(attempt(9, 30.0, ON_FRONT_TORSO), [FRONT])
+        self.assertNotEqual(later.reason, STATIC_TEXT)
+        self.assertEqual(len(attributor._seen["81"]), 1)
+        attributor.prune(50.0)
+        self.assertEqual(attributor._seen, {})
+
     def test_query_and_other_person(self):
         attributor = TorsoAttributor()
         own, = attributor.assign(attempt(1, 10.0, ON_FRONT_TORSO), [FRONT, BEHIND])

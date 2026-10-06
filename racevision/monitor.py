@@ -2,7 +2,7 @@
 
 docs/LIVE.md. The renderer draws only existing state -- person boxes and
 track ids from tracking, the BIB leader and status from track evidence,
-recent BIB regions, and a telemetry line. It runs no detection and no OCR.
+recent BIB regions, existing evidence times/counters, scene geometry and telemetry. It runs no detection and no OCR.
 
 The analysis hands over (frame, labels) through a one-slot handoff and never
 waits: if rendering or publishing is slow, older monitoring frames are
@@ -25,11 +25,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .draw import _font
+from .scene import Scene, foot_point
 
 log = logging.getLogger("racevision.monitor")
 
-STATUS_COLORS = {"plausible": (40, 200, 90), "unresolved": (240, 190, 40), "no_reading": (150, 150, 150),
-                 "no_attempt": (110, 110, 110)}
+STATUS_COLORS = {"plausible": (40, 200, 90), "unresolved": (235, 55, 55), "no_reading": (150, 150, 150),
+                 "no_attempt": (150, 150, 150)}
 STATUS_MARK = {"plausible": "✓", "unresolved": "?"}
 
 
@@ -41,39 +42,158 @@ class TrackLabel:
     leader: str | None = None
     status: str = "no_attempt"
     regions: list[tuple[float, float, float, float]] = field(default_factory=list)
+    details: list[str] = field(default_factory=list)
 
 
 def label_text(label: TrackLabel) -> str:
-    """``T908 128 ✓`` / ``T860 057 ?`` / ``T12``; ``P`` marks a provisional track (as in draw.py)."""
-    prefix = "T" if label.lifecycle == "confirmed" else "P"
-    text = f"{prefix}{label.track_id}"
-    if label.leader is not None:
-        text += f" {label.leader} {STATUS_MARK.get(label.status, '')}".rstrip()
-    return text
+    """Technical plausibility is not verified correctness; all IDs retain T."""
+    suffix = "" if label.lifecycle == "confirmed" else " (vorl.)"
+    bib = "—" if label.leader is None else label.leader
+    mark = STATUS_MARK.get(label.status, "")
+    return f"T{label.track_id}{suffix}  BIB: {bib} {mark}".rstrip()
 
 
-def render(image: np.ndarray, labels: list[TrackLabel], header: str, width: int) -> np.ndarray:
-    """The monitoring picture, scaled to ``width`` (even height for H.264)."""
+def track_label(view, bbox=None, lifecycle=None, media_time=None, crossing_enabled=False) -> TrackLabel:
+    """Copy existing TrackView evidence for the renderer, without updating it."""
+    bib = view.bib or {}
+    regions = [r.region for r in view.readings[-5:]
+               if r.region is not None and media_time is not None
+               and abs(r.media_time - media_time) <= 1.0]
+    details = []
+    crossings = [e for e in view.scene_events if e['kind'] == 'cross']
+    for event in crossings[-2:]:
+        details.extend([f"CROSS: ✓ {event['name']}", f"{event['media_time']:.2f}s ({event['direction']:+d})"])
+    if not crossings and crossing_enabled:
+        details.append("CROSS: —")
+    details.extend([f"Alter {view.last_seen-view.first_seen:.1f}s",
+                    f"OCR: {len(view.attempts)} / Les.: {len(view.readings)}"])
+    # Timeline also contains vote-only updates. Keep actual leader/status changes.
+    transitions = []
+    previous = (None, "no_attempt")
+    for event in view.bib_timeline:
+        key = (event['leader'], event['status'])
+        if key != previous:
+            transitions.append(event)
+        previous = key
+    for event in transitions[-2:]:
+        number = event['leader'] or "—"
+        mark = STATUS_MARK.get(event['status'], "")
+        details.append(f"bekannt {event['known_at']:.2f}s: {number} {mark} [{event['status']}]")
+    if view.readings:
+        first = min(view.readings, key=lambda r: r.known_at)
+        last = max(view.readings, key=lambda r: r.known_at)
+        details.append(f"Erste Lesung bekannt {first.known_at:.2f}s / letzter OCR-Score {last.score:.2f}")
+    first_plausible = next((e for e in view.bib_timeline if e['status'] == 'plausible'), None)
+    if first_plausible:
+        details.append(f"Erstmals plausibel {first_plausible['known_at']:.2f}s")
+    alternatives = [c['number'] for c in bib.get('candidates', []) if c['number'] != bib.get('leader')]
+    if alternatives:
+        details.append("Weitere Kandidaten: " + ", ".join(alternatives[:2]))
+    leader = next((c for c in bib.get('candidates', []) if c['number'] == bib.get('leader')), None)
+    if leader:
+        details.append(f"Bilder {leader['frames']}  Stütze {leader['support']:.2f}")
+    if bib.get('status') == 'no_reading':
+        details.append("OCR bisher ohne Ziffernlesung")
+    if view.ended:
+        details.append("Track beendet" + (" / BIB ungelöst" if bib.get('status') != 'plausible' else ""))
+    return TrackLabel(view.track_id, tuple(bbox if bbox is not None else view.bbox),
+                      lifecycle or view.lifecycle, bib.get('leader'), bib.get('status', 'no_attempt'),
+                      regions, details)
+
+
+def label_layout(draw, label, bbox, image_size, font_size):
+    """Fit inside the clipped box; tiny boxes fall back to a visible image label.
+
+    Return panel bounds, text lines and font. Never truncate an ID or BIB.
+    Optional evidence rows are omitted when space is insufficient.
+    """
+    width, height = image_size
+    x1, y1, x2, y2 = bbox
+    x1, y1 = max(0, min(width-1, x1)), max(0, min(height-1, y1))
+    x2, y2 = max(x1, min(width, x2)), max(y1, min(height, y2))
+    full = label_text(label)
+    number = label.leader or "—"
+    compact = [f"T{label.track_id}", f"BIB: {number} {STATUS_MARK.get(label.status, '')}".rstrip()]
+    for size in range(font_size, 9, -1):
+        font = _font(size)
+        for lines in ([full], compact):
+            bound = draw.multiline_textbbox((0, 0), "\n".join(lines), font=font, spacing=2)
+            tw, th = bound[2]-bound[0]+6, bound[3]-bound[1]+6
+            if tw <= x2-x1-4 and th <= y2-y1-4:
+                visible = list(lines)
+                for detail in label.details:
+                    if len(visible) >= 8:
+                        break
+                    # Wrap existing evidence text; keep tokens (IDs/times) intact.
+                    wrapped = []
+                    current = ""
+                    for word in detail.split():
+                        candidate = (current + " " + word).strip()
+                        cb = draw.textbbox((0, 0), candidate, font=font)
+                        if current and cb[2]-cb[0]+6 > x2-x1-4:
+                            wrapped.append(current)
+                            current = word
+                        else:
+                            current = candidate
+                    wrapped.append(current)
+                    if len(visible)+len(wrapped) > 8:
+                        continue
+                    test = visible+wrapped
+                    box = draw.multiline_textbbox((0, 0), "\n".join(test), font=font, spacing=2)
+                    if box[2]-box[0]+6 <= x2-x1-4 and box[3]-box[1]+6 <= y2-y1-4:
+                        visible = test
+                bound = draw.multiline_textbbox((0, 0), "\n".join(visible), font=font, spacing=2)
+                return (x1+2, y1+2, x1+bound[2]-bound[0]+8, y1+bound[3]-bound[1]+8), visible, font
+    # Full ID and number cannot fit in an arbitrarily small person box.
+    font = _font(10)
+    bound = draw.multiline_textbbox((0, 0), "\n".join(compact), font=font, spacing=2)
+    tw, th = bound[2]-bound[0]+6, bound[3]-bound[1]+6
+    left, top = max(0, min(x1+2, width-tw)), max(0, min(y1+2, height-th))
+    return (left, top, left+tw, top+th), compact, font
+
+
+def render(image: np.ndarray, labels: list[TrackLabel], header: str, width: int,
+           scene: Scene | None = None) -> np.ndarray:
+    """Draw existing evidence; preserve image geometry and even H.264 height."""
     height, source_width = image.shape[:2]
     scale = width / source_width
     out_height = max(2, int(round(height * scale / 2)) * 2)
     picture = Image.fromarray(image).resize((width, out_height), Image.BILINEAR)
     draw = ImageDraw.Draw(picture)
-    font = _font(max(12, width // 60))
+    font_size = max(12, width // 60)
+    font = _font(font_size)
+    if scene is not None:
+        for zone in scene.zones:
+            if not zone.polygon:
+                continue
+            draw.line([(x*scale, y*scale) for x, y in (*zone.polygon, zone.polygon[0])],
+                      fill=(70, 180, 255), width=2)
+        for line in scene.lines:
+            draw.line((line.a[0]*scale, line.a[1]*scale, line.b[0]*scale, line.b[1]*scale),
+                      fill=(255, 180, 30), width=3)
+            draw.text((max(0, line.a[0]*scale), max(0, line.a[1]*scale-20)),
+                      line.name, font=font, fill=(255, 180, 30), stroke_width=1, stroke_fill=(0,0,0))
+    # Labels are drawn last, so the diagnostic header never hides an ID.
+    box = draw.multiline_textbbox((0, 0), header, font=font, spacing=3)
+    draw.rectangle((0, 0, min(width, box[2]+10), box[3]+8), fill=(0, 0, 0))
+    draw.multiline_text((5, 3), header, fill=(255, 255, 255), font=font, spacing=3)
     for label in labels:
         color = STATUS_COLORS.get(label.status, (110, 110, 110))
-        x1, y1, x2, y2 = (v * scale for v in label.bbox)
-        draw.rectangle((x1, y1, x2, y2), outline=color, width=2)
+        coords = tuple(v*scale for v in label.bbox)
+        x1,y1,x2,y2 = coords
+        if x2 <= x1 or y2 <= y1 or x2 < 0 or y2 < 0 or x1 >= width or y1 >= out_height:
+            continue
+        draw.rectangle(coords, outline=color, width=2)
         for region in label.regions:
-            draw.rectangle(tuple(v * scale for v in region), outline=(255, 60, 200), width=2)
-        text = label_text(label)
-        box = draw.textbbox((x1, y1), text, font=font)
-        top = max(0, y1 - (box[3] - box[1]) - 4)
-        draw.rectangle((x1, top, x1 + box[2] - box[0] + 6, top + box[3] - box[1] + 4), fill=color)
-        draw.text((x1 + 3, top + 1), text, fill=(0, 0, 0), font=font)
-    box = draw.multiline_textbbox((0, 0), header, font=font, spacing=3)
-    draw.rectangle((0, 0, box[2] + 10, box[3] + 8), fill=(0, 0, 0))
-    draw.multiline_text((5, 3), header, fill=(255, 255, 255), font=font, spacing=3)
+            draw.rectangle(tuple(v*scale for v in region), outline=(255, 60, 200), width=2)
+        fx, fy = foot_point(coords)
+        draw.ellipse((fx-3,fy-3,fx+3,fy+3), fill=(255,180,30))
+        panel, lines, fitted_font = label_layout(draw, label, coords, picture.size, font_size)
+        draw.rectangle(panel, fill=(12,12,12), outline=color, width=1)
+        text = "\n".join(lines)
+        bound = draw.multiline_textbbox((0,0), text, font=fitted_font, spacing=2)
+        draw.multiline_text((panel[0]+3-bound[0],panel[1]+3-bound[1]), text,
+                            fill=(255,255,255), font=fitted_font, spacing=2)
     return np.asarray(picture)
 
 
@@ -82,6 +202,7 @@ class MonitorPublisher:
         self.url = url
         self.fps = fps
         self.width = width
+        self.scene: Scene | None = None
         self._cond = threading.Condition()
         self._pending: tuple[np.ndarray, list[TrackLabel], str] | None = None
         self._picture: np.ndarray | None = None
@@ -127,7 +248,7 @@ class MonitorPublisher:
                 continue
             image, labels, header = item
             try:
-                picture = render(image, labels, header, self.width)
+                picture = render(image, labels, header, self.width, self.scene)
             except Exception as exc:  # pragma: no cover - a drawing error must not stop monitoring
                 log.warning("monitor: render failed: %s", exc)
                 continue

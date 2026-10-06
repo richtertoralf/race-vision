@@ -10,6 +10,8 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Thema | Primärer Ort |
 |---|---|
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
+| Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
+| Historische Bestandsbewertung vor Livetest v2, Zeitstand 2026-10-04, übernommener Originalbericht | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md) |
 | Arbeitsregeln für Coding-Agenten | [AGENTS.md](../AGENTS.md) (`CLAUDE.md` verweist nur darauf) |
 
 ## Verarbeitung und Verträge
@@ -23,6 +25,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Szenen, gesicherte Momente und Scheduler; Ergebnistypen, Zeitachsen, Ausgänge, Herkunft, austauschbare Adapter, Ausgabe `bib_tracks` | [BIB_EVIDENCE.md](BIB_EVIDENCE.md) |
 | Live Pipeline v1: Livedienst, Threads, Zeitmodell live, Überlast und Wiederanlauf, Telemetrie, Monitoring-Stream, Laufdaten, erster Livebetrieb | [LIVE.md](LIVE.md) |
 | Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
+| Livetest v2: Abschlussauswertung auf der Zielhardware, echte Livezeiten, blinde Ground Truth | [LIVE_TEST_V2.md](LIVE_TEST_V2.md) |
 | REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
 | Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 

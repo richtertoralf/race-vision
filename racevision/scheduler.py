@@ -161,6 +161,7 @@ class Scheduler:
         base_backlog = backlog["base"] or 0.0
         return {"now": round(now, 3),
                 "pending": self.pending(),
+                "pending_tracks": len({j.moment.track_id for j in live}),
                 "backlog_s": backlog,
                 # Reserve for a consumer delayed by D: D minus how far the oldest base job is behind.
                 "deadline_margin_s": {str(int(d)): round(d - base_backlog, 3) for d in delays},

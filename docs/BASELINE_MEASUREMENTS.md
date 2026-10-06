@@ -6,6 +6,12 @@ Entwicklungs-VM am 2026-09-23; die späteren Abschnitte bleiben als
 historischer Kontext der Baseline M1–M3 erhalten. Holdout-spezifische
 Auswertungen stehen in [HOLDOUT_V1.md](HOLDOUT_V1.md).
 
+Die damalige Aussage „Zielhardware offen“ bleibt historischer Befund;
+inzwischen wurde gemeinsame CPU-Inferenz auf dem Lenovo M75q Gen 5
+gemessen. Aktuelle Hardware-/Versuchseinordnung und Messmodi:
+[ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md),
+[LIVE_TEST_V2.md](LIVE_TEST_V2.md). Die VM-Zahlen unten werden nicht ersetzt.
+
 ## Raten und Stufenkosten, Entwicklungs-VM, 2026-09-23
 
 **Race Vision nicht als „läuft mit 10 fps“ beschreiben.** 10 Hz ist die

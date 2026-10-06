@@ -42,6 +42,7 @@ angebunden; LPE nutzt die API noch nicht.
 | `GET /api/v1/sources` | die Quelle (v1: genau eine) mit Verbindungsstatus |
 | `GET /api/v1/runs` | laufende und noch gehaltene Läufe mit Uhranker |
 | `GET /api/v1/tracks?state=all\|active\|ended&run_id=` | aktive und kürzlich beendete Tracks (15 min nach Ende) |
+| `GET /api/v1/bibs?bib=plausible\|read&state=all\|active\|ended&run_id=` | nur Tracks mit zugeordneter Leader-Nummer; Standard `plausible`, `read` schließt vorläufige `unresolved`-Lesungen ein |
 | `GET /api/v1/tracks/{track_id}?run_id=` | ein Track mit BIB-Stand, Zeitleiste, Lesungen, Versuchen, Linienquerungen |
 | `GET /api/v1/events?since=<cursor>&limit=` | Ereignisse in Wissensreihenfolge |
 | `GET /api/v1/lookup?media_time=&known_at=&run_id=` | Time Machine: wer war zur Medienzeit da, was war zum Wissenszeitpunkt bekannt |
@@ -51,6 +52,16 @@ Ohne `run_id` gilt der aktuelle Lauf. Fehler: HTTP 400 (ungültiger
 Parameter) oder 404 (unbekannter Endpunkt, unbekannter oder nicht mehr
 gehaltener Track), jeweils `{"error": "…"}`. Keine Authentisierung: den Port
 nur in vertrauenswürdigen Netzen öffnen ([INSTALLATION.md](INSTALLATION.md#ports-und-netz)).
+
+Die Nummernansicht `/bibs` liefert dieselbe Hülle wie `/tracks` mit
+`current_run` und `tracks`, aber ohne Tracks ohne zugeordnete Nummer.
+`plausible` bedeutet eine Modellentscheidung und keine bestätigte Richtigkeit.
+Der vollständige Track- und Ereignisvertrag bleibt für Diagnose und Annotation
+erhalten. Während eines bereits laufenden Livetests kann
+`review/live_v2_bib_api.py` diese reine Leseansicht auf einem eigenen Port
+bereitstellen, ohne die Inferenz neu zu starten. Beispiel des lokalen Tests:
+`http://192.168.95.145:8783/api/v1/bibs`. Der Helfer fragt ausschließlich
+die vorhandene Track-API ab und führt keine zusätzliche Erkennung aus.
 
 ## Ereignisse und Cursor
 
@@ -173,6 +184,13 @@ Medienzeit zur Uhr des Consumers ist in v1 nur über den Empfangsanker
 bei einem dichten Zieleinlauf-Abschnitt.
 
 ## Aktueller Zustand
+
+Die Telemetrie enthält zusätzlich `jobs.pending_tracks`: Anzahl unterschiedlicher
+Tracks mit wartenden Leseaufträgen, über alle Auftragsarten hinweg dedupliziert.
+`jobs.oldest_pending_s` bezeichnet das Alter des ältesten wartenden Bildes in
+Mediensekunden, nicht die geschätzte Abarbeitungsdauer; bei leerer Queue ist
+es `null`. Bereits laufende Aufträge sind in diesen Warteschlangenwerten nicht
+enthalten.
 
 `GET /api/v1/tracks/42` (gekürzt):
 

@@ -190,6 +190,22 @@ class TestLiveState(unittest.TestCase):
 
 
 class TestBibFlow(unittest.TestCase):
+    def test_forget_releases_capture_and_expired_attribution_history(self):
+        from .bib_attribution import TorsoAttributor
+
+        flow = BibFlow(CapturePolicy(), MomentStore(), Scheduler(),
+                       attributor=TorsoAttributor(history_s=10.0))
+        for track in (1, 2):
+            flow.capture(0.0, [(track, (100, 100, 200, 400), frame_context(0.0))])
+            job = flow.scheduler.next(0.1)
+            flow.apply(job, reading_attempt(job), 0.2)
+        flow.forget(1, now=20.0)
+        self.assertNotIn(1, flow.policy._last)
+        self.assertIn(2, flow.policy._last)
+        self.assertNotIn(1, flow.readings)
+        self.assertIn(2, flow.readings)
+        self.assertEqual(flow.attributor._seen, {})
+
     def flow(self):
         return BibFlow(CapturePolicy(near_height=100), MomentStore(), Scheduler())
 
@@ -270,9 +286,9 @@ class TestStreamHandoff(unittest.TestCase):
 
 class TestMonitor(unittest.TestCase):
     def test_labels_and_picture(self):
-        self.assertEqual(label_text(TrackLabel(908, (0, 0, 1, 1), "confirmed", "128", "plausible")), "T908 128 ✓")
-        self.assertEqual(label_text(TrackLabel(860, (0, 0, 1, 1), "confirmed", "057", "unresolved")), "T860 057 ?")
-        self.assertEqual(label_text(TrackLabel(12, (0, 0, 1, 1), "provisional")), "P12")
+        self.assertEqual(label_text(TrackLabel(908, (0, 0, 1, 1), "confirmed", "128", "plausible")), "T908  BIB: 128 ✓")
+        self.assertEqual(label_text(TrackLabel(860, (0, 0, 1, 1), "confirmed", "057", "unresolved")), "T860  BIB: 057 ?")
+        self.assertEqual(label_text(TrackLabel(12, (0, 0, 1, 1), "provisional")), "T12 (vorl.)  BIB: —")
         picture = render(np.zeros((720, 1280, 3), np.uint8),
                          [TrackLabel(1, (100, 100, 300, 600), "confirmed", "7", "plausible", [(150, 200, 200, 240)])],
                          "cam t=1.0", 961)
@@ -281,6 +297,19 @@ class TestMonitor(unittest.TestCase):
 
 
 class TestApi(unittest.TestCase):
+    def test_bib_view_excludes_tracks_without_numbers_and_filters_status(self):
+        state = LiveState("cam", Aggregation(), None, EventLog(epoch="e"))
+        state.start_run("r1", 1280, 720, 25.0)
+        state.observe("r1", 1.0, [observation(i, 1.0, (0, 0, 50, 150)) for i in (1, 2, 3)], edge=1.1)
+        for i, status in ((2, "unresolved"), (3, "plausible")):
+            state.tracks[("r1", i)].bib = {"leader": str(i), "status": status}
+        api = LiveApi(state, lambda: {})
+        self.assertEqual([r["track_id"] for r in api.handle("/api/v1/bibs", {})["tracks"]], [3])
+        self.assertEqual([r["track_id"] for r in api.handle("/api/v1/bibs", {"bib": ["read"]})["tracks"]], [2, 3])
+        self.assertEqual(len(api.handle("/api/v1/tracks", {})["tracks"]), 3)
+        with self.assertRaises(ApiError):
+            api.handle("/api/v1/bibs", {"bib": ["absent"]})
+
     def test_routes_and_errors(self):
         state = LiveState("cam", Aggregation(), None, EventLog(epoch="e"))
         state.start_run("r1", 1280, 720, 25.0)
@@ -352,6 +381,26 @@ class FakeSource:
 
 
 class TestLiveService(unittest.TestCase):
+    def test_ticker_recovers_after_exception(self):
+        from unittest.mock import Mock
+        from .live import LiveService
+
+        config = parse({"source": {"id": "cam", "url": "rtsp://127.0.0.1:8554/cam"},
+                        "api": {"enabled": False}})
+        service = LiveService(config, detector=FakeDetector(), tracker_factory=lambda: None)
+        service.run_id = "r1"
+        service.stop = Mock()
+        service.stop.wait.side_effect = [False, False, True]
+        row = {"live_edge": 1, "analysis": {"fps": 2}, "source": {"fps_received": 25},
+               "tracks": {"active": 0, "unresolved": 0}}
+        service.telemetry_row = Mock(side_effect=[RuntimeError("test failure"), row])
+        with self.assertLogs("racevision.live", level="ERROR") as captured:
+            service._ticker()
+        self.assertIn("telemetry tick failed", captured.output[0])
+        self.assertEqual(list(service.state.telemetry), [row])
+        self.assertTrue(service.state.lock.acquire(blocking=False))
+        service.state.lock.release()
+
     def test_one_run_end_to_end_without_models(self):
         from .live import LiveService
         from .tracking import ByteTrackConfig, ByteTracker

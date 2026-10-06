@@ -27,6 +27,15 @@ class ApiError(Exception):
         self.status = status
 
 
+def bib_tracks(rows: list[dict], mode: str) -> list[dict]:
+    """Select attributed numbers; plausible remains a model decision, not ground truth."""
+    if mode not in ("read", "plausible"):
+        raise ApiError(400, "bib: read or plausible")
+    return [row for row in rows if (row.get("bib") or {}).get("leader") is not None
+            and (row["bib"].get("status") == "plausible" if mode == "plausible"
+                 else row["bib"].get("status") in ("unresolved", "plausible"))]
+
+
 def _number(query: dict, name: str, cast=float, default=None, minimum=None, maximum=None):
     if name not in query:
         return default
@@ -60,12 +69,15 @@ class LiveApi:
                 return {"sources": [self.status_extra()["source"]]}
             if route == ["runs"]:
                 return {"current_run": state.current_run, "runs": [r.to_dict() for r in state.runs.values()]}
-            if route == ["tracks"]:
+            if route in (["tracks"], ["bibs"]):
                 which = query.get("state", ["all"])[0]
                 if which not in ("all", "active", "ended"):
                     raise ApiError(400, "state: all, active or ended")
                 run_id = query.get("run_id", [None])[0]
-                return {"current_run": state.current_run, "tracks": state.track_list(which, run_id)}
+                rows = state.track_list(which, run_id)
+                if route == ["bibs"]:
+                    rows = bib_tracks(rows, query.get("bib", ["plausible"])[0])
+                return {"current_run": state.current_run, "tracks": rows}
             if len(route) == 2 and route[0] == "tracks":
                 try:
                     track_id = int(route[1])

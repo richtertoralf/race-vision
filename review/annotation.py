@@ -35,7 +35,7 @@ STATES = ("boxes", "no_bib_visible", "unclear")
 # target BIB is readable (``readable``).
 SCHEMA_KEYS = ("require_owner", "require_readability", "require_number")
 # A read start number; alternatives for an ambiguous digit are separated by "/".
-NUMBER_PATTERN = re.compile(r"^\d{1,5}(/\d{1,5})*$")
+NUMBER_PATTERN = re.compile(r"^(?=[\d?]*\d)[\d?]{1,5}(/(?=[\d?]*\d)[\d?]{1,5})*$")
 # Decision words of a comparison image; the first one in the note counts (E1 rule).
 PAIR_DECISION = re.compile(r"unklar|verschieden|gleich|selbe", re.IGNORECASE)
 
@@ -195,7 +195,7 @@ class BibBoxStore:
             if number is not None:
                 number = str(number).strip()
                 if not NUMBER_PATTERN.match(number):
-                    raise ValueError("number must be digits, alternatives separated by '/'")
+                    raise ValueError("number must contain digits; '?' is one unknown digit, '/' separates alternatives")
                 if readable is not True:
                     raise ValueError("number is only defined for a readable target-person BIB")
             item = {

@@ -215,8 +215,12 @@ class TestOwnerSchema(unittest.TestCase):
         self.assertFalse(save(box)["complete"])
         self.assertTrue(save({**box, "number": "81/87"})["complete"])
         self.assertEqual(save({**box, "number": " 507 "})["boxes"][0]["number"], "507")
+        for partial in ("?49", "4?9", "49?", "?7/17", "0?1"):
+            result = save({**box, "number": partial})
+            self.assertEqual(result["boxes"][0]["number"], partial)
+            self.assertTrue(result["complete"])
         self.assertTrue(save({**box, "readable": False})["complete"])  # unreadable needs no number
-        for bad in ("8a", "", "81//87"):
+        for bad in ("8a", "", "81//87", "???", "?49/???", "123456", "*49"):
             with self.assertRaises(ValueError):
                 save({**box, "number": bad})
         with self.assertRaises(ValueError):

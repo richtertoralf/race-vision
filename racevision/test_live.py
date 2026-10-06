@@ -286,9 +286,9 @@ class TestStreamHandoff(unittest.TestCase):
 
 class TestMonitor(unittest.TestCase):
     def test_labels_and_picture(self):
-        self.assertEqual(label_text(TrackLabel(908, (0, 0, 1, 1), "confirmed", "128", "plausible")), "T908 128 ✓")
-        self.assertEqual(label_text(TrackLabel(860, (0, 0, 1, 1), "confirmed", "057", "unresolved")), "T860 057 ?")
-        self.assertEqual(label_text(TrackLabel(12, (0, 0, 1, 1), "provisional")), "P12")
+        self.assertEqual(label_text(TrackLabel(908, (0, 0, 1, 1), "confirmed", "128", "plausible")), "T908  BIB: 128 ✓")
+        self.assertEqual(label_text(TrackLabel(860, (0, 0, 1, 1), "confirmed", "057", "unresolved")), "T860  BIB: 057 ?")
+        self.assertEqual(label_text(TrackLabel(12, (0, 0, 1, 1), "provisional")), "T12 (vorl.)  BIB: —")
         picture = render(np.zeros((720, 1280, 3), np.uint8),
                          [TrackLabel(1, (100, 100, 300, 600), "confirmed", "7", "plausible", [(150, 200, 200, 240)])],
                          "cam t=1.0", 961)
@@ -297,6 +297,19 @@ class TestMonitor(unittest.TestCase):
 
 
 class TestApi(unittest.TestCase):
+    def test_bib_view_excludes_tracks_without_numbers_and_filters_status(self):
+        state = LiveState("cam", Aggregation(), None, EventLog(epoch="e"))
+        state.start_run("r1", 1280, 720, 25.0)
+        state.observe("r1", 1.0, [observation(i, 1.0, (0, 0, 50, 150)) for i in (1, 2, 3)], edge=1.1)
+        for i, status in ((2, "unresolved"), (3, "plausible")):
+            state.tracks[("r1", i)].bib = {"leader": str(i), "status": status}
+        api = LiveApi(state, lambda: {})
+        self.assertEqual([r["track_id"] for r in api.handle("/api/v1/bibs", {})["tracks"]], [3])
+        self.assertEqual([r["track_id"] for r in api.handle("/api/v1/bibs", {"bib": ["read"]})["tracks"]], [2, 3])
+        self.assertEqual(len(api.handle("/api/v1/tracks", {})["tracks"]), 3)
+        with self.assertRaises(ApiError):
+            api.handle("/api/v1/bibs", {"bib": ["absent"]})
+
     def test_routes_and_errors(self):
         state = LiveState("cam", Aggregation(), None, EventLog(epoch="e"))
         state.start_run("r1", 1280, 720, 25.0)

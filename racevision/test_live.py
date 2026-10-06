@@ -352,6 +352,26 @@ class FakeSource:
 
 
 class TestLiveService(unittest.TestCase):
+    def test_ticker_recovers_after_exception(self):
+        from unittest.mock import Mock
+        from .live import LiveService
+
+        config = parse({"source": {"id": "cam", "url": "rtsp://127.0.0.1:8554/cam"},
+                        "api": {"enabled": False}})
+        service = LiveService(config, detector=FakeDetector(), tracker_factory=lambda: None)
+        service.run_id = "r1"
+        service.stop = Mock()
+        service.stop.wait.side_effect = [False, False, True]
+        row = {"live_edge": 1, "analysis": {"fps": 2}, "source": {"fps_received": 25},
+               "tracks": {"active": 0, "unresolved": 0}}
+        service.telemetry_row = Mock(side_effect=[RuntimeError("test failure"), row])
+        with self.assertLogs("racevision.live", level="ERROR") as captured:
+            service._ticker()
+        self.assertIn("telemetry tick failed", captured.output[0])
+        self.assertEqual(list(service.state.telemetry), [row])
+        self.assertTrue(service.state.lock.acquire(blocking=False))
+        service.state.lock.release()
+
     def test_one_run_end_to_end_without_models(self):
         from .live import LiveService
         from .tracking import ByteTrackConfig, ByteTracker

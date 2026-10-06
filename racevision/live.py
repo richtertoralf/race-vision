@@ -259,27 +259,30 @@ class LiveService:
     def _ticker(self) -> None:
         last_log = 0.0
         while not self.stop.wait(1.0):
-            with self.state.lock:
-                if self.run_id is None:
-                    continue
-                row = self.telemetry_row()
-                self.state.telemetry.append(row)
-                if self.run_files is not None:
-                    self.run_files.write("telemetry", row)
-                for (run_id, track_id), detail in self.state.prune():
-                    if run_id != self.run_id:
-                        continue                  # recorded when its run ended
+            try:
+                with self.state.lock:
+                    if self.run_id is None:
+                        continue
+                    row = self.telemetry_row()
+                    self.state.telemetry.append(row)
                     if self.run_files is not None:
-                        self.run_files.write("tracks_final", detail)
-                    if self.flow is not None:
-                        self.flow.forget(track_id)
-            if time.monotonic() - last_log >= 30:
-                last_log = time.monotonic()
-                jobs = row.get("jobs", {})
-                log.info("edge=%s fps=%.1f/%.1f tracks=%d unresolved=%d pending=%s backlog=%s margin=%s load=%s",
-                         row["live_edge"], row["analysis"]["fps"], row["source"]["fps_received"],
-                         row["tracks"]["active"], row["tracks"]["unresolved"], jobs.get("pending"),
-                         jobs.get("oldest_pending_s"), jobs.get("deadline_margin_s"), jobs.get("load"))
+                        self.run_files.write("telemetry", row)
+                    for (run_id, track_id), detail in self.state.prune():
+                        if run_id != self.run_id:
+                            continue                  # recorded when its run ended
+                        if self.run_files is not None:
+                            self.run_files.write("tracks_final", detail)
+                        if self.flow is not None:
+                            self.flow.forget(track_id)
+                if time.monotonic() - last_log >= 30:
+                    last_log = time.monotonic()
+                    jobs = row.get("jobs", {})
+                    log.info("edge=%s fps=%.1f/%.1f tracks=%d unresolved=%d pending=%s backlog=%s margin=%s load=%s",
+                             row["live_edge"], row["analysis"]["fps"], row["source"]["fps_received"],
+                             row["tracks"]["active"], row["tracks"]["unresolved"], jobs.get("pending"),
+                             jobs.get("oldest_pending_s"), jobs.get("deadline_margin_s"), jobs.get("load"))
+            except Exception:
+                log.exception("telemetry tick failed; retrying on next tick")
 
     # -- worker ------------------------------------------------------------------------
 

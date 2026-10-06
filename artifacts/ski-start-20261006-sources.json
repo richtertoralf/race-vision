@@ -1,0 +1,738 @@
+{
+  "scope": "Native copied OBS stream recordings retained outside repository; all segments closed; not a continuous original camera timeline",
+  "created_at": "2026-10-06T20:01:43.971460+00:00",
+  "capture": {
+    "pid": 804824,
+    "args": [
+      "ffmpeg",
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "warning",
+      "-rtsp_transport",
+      "tcp",
+      "-timeout",
+      "10000000",
+      "-i",
+      "rtsp://127.0.0.1:8554/finish-live",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-c",
+      "copy",
+      "-f",
+      "segment",
+      "-segment_time",
+      "120",
+      "-segment_list",
+      "/home/tori/race-vision-ski-start-20261006/recordings/segments.csv",
+      "-segment_list_type",
+      "csv",
+      "-reset_timestamps",
+      "0",
+      "/home/tori/race-vision-ski-start-20261006/recordings/source_%04d.mkv"
+    ],
+    "started_wall": 1791300183.760184,
+    "source": "rtsp://127.0.0.1:8554/finish-live",
+    "scope": "source capture before test protocol; no predictions or annotation"
+  },
+  "segments": [
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0000.mkv",
+      "size_bytes": 62549649,
+      "sha256": "527e93a3deb65a6dc332dc658159617944dec272b7d27690f16ffa2233dec65d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0001.mkv",
+      "size_bytes": 60047779,
+      "sha256": "0b6f897fc631d5c70d196c6bf8dcc40c7047f3ee8db79e831d2701a48d443a32"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0002.mkv",
+      "size_bytes": 60060463,
+      "sha256": "e15d18519c264dbdff33b9a011c7b8684dbb558c7dcd99c322fa95a9f9cd3143"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0003.mkv",
+      "size_bytes": 60054426,
+      "sha256": "bfb880b3ff7580a3561f48ed7b16b2890e19840a6d172d0ac678d00e82e263bd"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0004.mkv",
+      "size_bytes": 60028069,
+      "sha256": "2869c1cff631962ead11f6f41358654ee730c1c8db77eb6cb7f6973e9b32cb70"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0005.mkv",
+      "size_bytes": 60047956,
+      "sha256": "828a5ed58fb4fc25070530cd80975312ea46ed42d649ce4d5ba43d5db6eb6b1e"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0006.mkv",
+      "size_bytes": 60097352,
+      "sha256": "de32f7eb9eb0f13dbe92d7be5a9282220527d48df7b681a01d0f21d7ccdeffb0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0007.mkv",
+      "size_bytes": 59998101,
+      "sha256": "8268456396adaa3aa0d48f3424309cef4ccad026e123c4f8060ec1e993220c13"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0008.mkv",
+      "size_bytes": 60052113,
+      "sha256": "420c7e7cb68af9db7d10c6a7026c541274b6903bfba7f1503213e38ebe698c59"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0009.mkv",
+      "size_bytes": 60042607,
+      "sha256": "c229e17bec1c660596660bb4f1d1ec30458dd675d5e36a83311eb3add97c0cb1"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0010.mkv",
+      "size_bytes": 60100854,
+      "sha256": "de16da9bdcdbd6f084aec19458194e77e01c31691154665dffc905d0af88d2dd"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0011.mkv",
+      "size_bytes": 57690973,
+      "sha256": "aa09df89b4a55208497096324d3adadd08b0806233ed5c5666749e33ed094398"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0012.mkv",
+      "size_bytes": 61028547,
+      "sha256": "b081cefb23229d1fc4f679f9c591d42234e66781189eae6be4575901d0f0ec3a"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0013.mkv",
+      "size_bytes": 60046926,
+      "sha256": "24828d37c030ea325c2912c28efe4b97d5c3759f1237ea1fc8240a158759a4f0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0014.mkv",
+      "size_bytes": 61368764,
+      "sha256": "ddcc91a8566a42971e47e65b2c788fe67cca41e98fda036d2128c4ee7b920bbc"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0015.mkv",
+      "size_bytes": 60047640,
+      "sha256": "fb393f961c4890b4a5c464cea197adfd34f1f6cc1f5bb8f00095e854ca22aba6"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0016.mkv",
+      "size_bytes": 60053278,
+      "sha256": "245b728cbc551c1505a43d9257a01cd7df7446bc6d6c4a5300ec8547f4229c71"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0017.mkv",
+      "size_bytes": 60042424,
+      "sha256": "9e47b2628c62639b3119e9b9036757f187eeee30e6373a1bdc85957a2706d4ef"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0018.mkv",
+      "size_bytes": 60053630,
+      "sha256": "95bc5b0678a3e412a95b63fa3b0a51b27e351a7ba22bc1d746ed0eb43759e99b"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0019.mkv",
+      "size_bytes": 60041470,
+      "sha256": "64c1bddef93238d7810bc8e39584a1e6fdc68c7acc1e1485dbff499da9230535"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0020.mkv",
+      "size_bytes": 60048025,
+      "sha256": "af6a1928d06acf0c846c6fb04a33272a6e531cfa4046fb3bc457044df2f0b1eb"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0021.mkv",
+      "size_bytes": 60047516,
+      "sha256": "08e37f2366ccf408c81b0424d75be6cd4be80ffc623cd1528b765ebb75608e37"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0022.mkv",
+      "size_bytes": 60047818,
+      "sha256": "dcca8eb9505e4c25066587bce69781376a5e93bbbe3afdefbbf2fac100a67073"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0023.mkv",
+      "size_bytes": 60047720,
+      "sha256": "21bb59204cb56199dab9025218a5ad1cf0b52878020784ee750215cef901cb6f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0024.mkv",
+      "size_bytes": 60046701,
+      "sha256": "895c2b57a4e8619a957d970c8bc652ed2a3d08747c1a41ae5e9540c6e62e936a"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0025.mkv",
+      "size_bytes": 60046520,
+      "sha256": "a75d07bf3c2634171ea701f1e371b889cf7574f9ac65e0009fcbe8e2c080e115"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0026.mkv",
+      "size_bytes": 58726394,
+      "sha256": "1b9f9922fdf0b8445d7d207ad60172c01ae4e114c49c923501ba7e50c6476da8"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0027.mkv",
+      "size_bytes": 60047759,
+      "sha256": "1e23f913ecbaa3cc4631c3be34863f93d7b78a2732133595adab8ad9f50b093f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0028.mkv",
+      "size_bytes": 60050822,
+      "sha256": "8f751a65c16ddcb55f1c5f44694ebff6a0b7e3dd1883778c7a8eae07593747db"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0029.mkv",
+      "size_bytes": 61364863,
+      "sha256": "c7552aeaee604ad27f98e26f9d3430a88f8a14b7412a78367b937d481783c956"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0030.mkv",
+      "size_bytes": 60073919,
+      "sha256": "736fca8c6448b0aee8b96afb096160ddefcf731f3a4d42fbf40664878eb0589f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0031.mkv",
+      "size_bytes": 60021572,
+      "sha256": "6284e3c0d5d77528ee9ed2ab7f002c80fa650df2b96a346a28cc3500096724b1"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0032.mkv",
+      "size_bytes": 60047834,
+      "sha256": "76a19522f17e2e51f3ced4088580dc76f95b45df41834c1cf4de6e1a8daafdb5"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0033.mkv",
+      "size_bytes": 60047304,
+      "sha256": "f764bd0a2819b1b623e6bd47a7ec02c33d6fb34a77ab1ff7e01d1975976b42bc"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0034.mkv",
+      "size_bytes": 60047890,
+      "sha256": "90cc3fea57ad96ff2ee26bdf4f4588ac1320afb420498f7b0ed133cee50dc04c"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0035.mkv",
+      "size_bytes": 60047998,
+      "sha256": "2161978acc23ec1c9b457d8bd0be0dc8a16ad595eabc114383081012ea3cee9b"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0036.mkv",
+      "size_bytes": 60047544,
+      "sha256": "e10f0506f9bcd1d3b8a630652396b08e8721541fc1efc785753bfa33175e26c2"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0037.mkv",
+      "size_bytes": 60047742,
+      "sha256": "203d3e90d2327deb561589d18bed0dda8ef001765c18d3b10f1fea60509695bc"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0038.mkv",
+      "size_bytes": 60047680,
+      "sha256": "3ebc2b88e96c967f1a66d03022663c9fee4727e525a80bb6386bbc71e4a68236"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0039.mkv",
+      "size_bytes": 60050202,
+      "sha256": "f827198081781cb2bfe26ede9223c41ab659df0f41671cfa1ecc079735f33fe4"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0040.mkv",
+      "size_bytes": 57741140,
+      "sha256": "0b833adb535f015a5fbc69bdb81cf033d3fe8c5fd2cb9b926dd69be5ba9cd1c7"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0041.mkv",
+      "size_bytes": 61028303,
+      "sha256": "1de95e0953b9f1ec183d03705dab44a5315800e8af91ce3e47e396bb01b2a100"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0042.mkv",
+      "size_bytes": 60072044,
+      "sha256": "605a988ffa5eabdc9ac7392663ad93f0600a2cc20fabdd725032bc775f2c3be2"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0043.mkv",
+      "size_bytes": 61343615,
+      "sha256": "f4b30e9f32e6ea174c2251d087bbba45927597026b7d71e98a8bc38090db189d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0044.mkv",
+      "size_bytes": 60078680,
+      "sha256": "a08f1d72dc45dd479016d5ed81d9c19b1f3d82408d6ead214e3d15ccf4914b2d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0045.mkv",
+      "size_bytes": 60032088,
+      "sha256": "0283551c4890cc1a5ae08f38aafea0728cc28abf0c64314c06904b9102c6e977"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0046.mkv",
+      "size_bytes": 60032565,
+      "sha256": "e58bc6c071c20c8309e5c6897f65899ffa29c9f145d2d282f94fe7a47b0a1258"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0047.mkv",
+      "size_bytes": 60047826,
+      "sha256": "8bba9e4302cfd7f180deb75de5f8687ca721600dbcfa247ae1c477a0faf3abb6"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0048.mkv",
+      "size_bytes": 60047237,
+      "sha256": "895ad3b4a6cfec7d5d4a10aadcc72108a9f0c7ba2966278316ac5e9879541160"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0049.mkv",
+      "size_bytes": 60047909,
+      "sha256": "e01b4a49bfb5250bd9b44ea781b54ec063aa23bff4d2174d3efcd5555a81edef"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0050.mkv",
+      "size_bytes": 60059058,
+      "sha256": "34300f99bbdb3a4c28963a9dcb981233425485e550c5fa92d3227481a754587e"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0051.mkv",
+      "size_bytes": 60047820,
+      "sha256": "3ffe81bb97f3796326acd0386bccd4832afb3a1d1f23dc2f8d67cb98acda7ed4"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0052.mkv",
+      "size_bytes": 60036389,
+      "sha256": "d7e73072f233b5e7dbe236701ab0c145b52baca801344892012e37969e31dab0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0053.mkv",
+      "size_bytes": 60063256,
+      "sha256": "08c477827868ee780a74350229f455e548296b648de0ddef7e5f9cbc1ecc0a84"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0054.mkv",
+      "size_bytes": 60073963,
+      "sha256": "1439121d778c8348b09daf6230f083cee4a29c6edfed68ee6c471f52cd9d4656"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0055.mkv",
+      "size_bytes": 57711253,
+      "sha256": "53c9869c3415b5b05d2c97eeb9d629c8551d592454ed8a08f9264f2df54d6156"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0056.mkv",
+      "size_bytes": 61054350,
+      "sha256": "8e0d9cfb8beb849b1d3cea68c8f201dfc011646f5a6f62c2ca950c7326c94acc"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0057.mkv",
+      "size_bytes": 60014158,
+      "sha256": "af40a41ba648e2b82144561abdee8d69353b5f9aa81f7ceb09dacc77f1522da7"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0058.mkv",
+      "size_bytes": 61366041,
+      "sha256": "be92202a06e9adf682348dffb9a4974780958160b180fd8d459af1ba3af39f96"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0059.mkv",
+      "size_bytes": 60047706,
+      "sha256": "11b308fdfedb3ee46e3f37540f6d1af9c2ca9f655ccd3ea24df2316f119b8191"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0060.mkv",
+      "size_bytes": 60047781,
+      "sha256": "3d8613b1feb284633ebbd17fa0820db3089cb25a6a7a5b9e3f916c9234852586"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0061.mkv",
+      "size_bytes": 60060461,
+      "sha256": "da6163980cecefcedacfea5776d37b61cdeca446c0f37fcb657e294808e02c63"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0062.mkv",
+      "size_bytes": 60054337,
+      "sha256": "1a2da9c61081ac7928fd8beccb0a3da66eda244fe57d9247f6f948b726fcab1f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0063.mkv",
+      "size_bytes": 60028149,
+      "sha256": "e1a285fc672ca0164925780c062ce4679dc37bda18998d356234296569ee1475"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0064.mkv",
+      "size_bytes": 60047964,
+      "sha256": "5b6c3dab5fdd0b0b17bb375fdc83b20143d3af7c2c6a5da07b207c2e305be503"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0065.mkv",
+      "size_bytes": 60097350,
+      "sha256": "446f9f00b5dde0d8da5c965192431069dde007e3c5173a9ada63e451959c3891"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0066.mkv",
+      "size_bytes": 59998105,
+      "sha256": "77c0183819d68f0b309620ebc8e19766e4846335f78e6c168d5193b5547707fa"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0067.mkv",
+      "size_bytes": 60052129,
+      "sha256": "e323856a56cccbc6cf3b918b63473346e12d37ef0d7753ad4efeb95d20bbc05f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0068.mkv",
+      "size_bytes": 60042579,
+      "sha256": "8959149a3949a565a1c9e3565f7fb178a0ca37d791749cad484097bdda658e45"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0069.mkv",
+      "size_bytes": 60101074,
+      "sha256": "da5932fd11ca44427894979dc177a7677c66b19dc7cefaddaf96f9f74b61530a"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0070.mkv",
+      "size_bytes": 57690747,
+      "sha256": "dd1a2d92ecbc2cd2ad984d398240c62c909b154e3a5012751135a3de1326d283"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0071.mkv",
+      "size_bytes": 61028547,
+      "sha256": "7f3e8ed991793872fd302c70d9c5a653ea302f230fb8076d938b41d4069f3fb1"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0072.mkv",
+      "size_bytes": 60046915,
+      "sha256": "19d468c2a7edaebd54b336dfab412c237ff418aa70d18d7b02ab1092415f2dbe"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0073.mkv",
+      "size_bytes": 61368759,
+      "sha256": "74c712d7779e85911a44ea258aad516732ca582cb2f109600edc07eab348853d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0074.mkv",
+      "size_bytes": 60047641,
+      "sha256": "1bf602db2910d0f9e98a253bbe586fae163e197bf2f3b4d99bacafc919851332"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0075.mkv",
+      "size_bytes": 60053272,
+      "sha256": "2d92129e840f56b4bf9ca413a99c736c12c9cd3cc50fbdae03be7c8e0df2084c"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0076.mkv",
+      "size_bytes": 60042431,
+      "sha256": "c4a86ec6ad316e795b5cab35070874ca44896a2d7bf49bcc738016637e1daf88"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0077.mkv",
+      "size_bytes": 60053447,
+      "sha256": "4c05583045cac0bc5359b4149a3732a5da49bf8422e976d6bc60f561ed62c186"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0078.mkv",
+      "size_bytes": 60041675,
+      "sha256": "8f9c9f95327f96409a3eaeb70fc0624a8f8c59f6b5cf6b0e105a123000baa921"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0079.mkv",
+      "size_bytes": 60048026,
+      "sha256": "bd9f02c1088e3b1f312a2e5a32863fa270256998727ddc051543e6dd5dee1ccf"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0080.mkv",
+      "size_bytes": 60047518,
+      "sha256": "e2063b9706d110572abd292662b33c1af6922108f577fc18ac7c39533dacf985"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0081.mkv",
+      "size_bytes": 60047817,
+      "sha256": "8d44fc09f6dda50aaa195bba82d3764990f5ffc8b19447a50f6b6a3a8e0daab3"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0082.mkv",
+      "size_bytes": 60047722,
+      "sha256": "12cf490ede53f7355a65cc807331e15a367597a6a926e85ddabd854f0676b0a9"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0083.mkv",
+      "size_bytes": 60046711,
+      "sha256": "fb8b488e8940ee3b0ed90121c0ace4bbfa8934a8a88ea19243fa67203310d06c"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0084.mkv",
+      "size_bytes": 60046525,
+      "sha256": "f42a028a7664cd53fcba89df11ff38b3da2bb0d4ce5b3ab6118889bd03244f6c"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0085.mkv",
+      "size_bytes": 58726393,
+      "sha256": "89f96cdd7ef743d74cbc0d0bb4289c3a542408fa3efe00a5ad6b484310ec5ad0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0086.mkv",
+      "size_bytes": 60047760,
+      "sha256": "cb2464e241e0c9264dca42e771a4b00636862ff0d8d094a2bb6994dc6f842c96"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0087.mkv",
+      "size_bytes": 60050785,
+      "sha256": "c3c18c42ffa6934f914a5485a8b625129d4daf4a36ee2d2aeef89d8e2b568fba"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0088.mkv",
+      "size_bytes": 61364914,
+      "sha256": "39115fee36752b4c74caf6da1e9a2f375130aa647925ed7b91265a7da5a6f0d9"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0089.mkv",
+      "size_bytes": 60057212,
+      "sha256": "ce37c2f243dcb06b1a17cb9eaae7371191ecc28c285e26c84179d4b1dad6cd8c"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0090.mkv",
+      "size_bytes": 60038281,
+      "sha256": "51463cfe544b784f876d5ff07e20e30920f117fe2bad242656c22b2358e867b1"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0091.mkv",
+      "size_bytes": 60047833,
+      "sha256": "8a4afe131246ff0e1aea7dddd8ea41faf4c6622229e8dc43952429dc625c0d47"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0092.mkv",
+      "size_bytes": 60047300,
+      "sha256": "017a8651f3b08851c878230b147e3e1eed39927e39983aee752a2b87a551f445"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0093.mkv",
+      "size_bytes": 60047875,
+      "sha256": "1c9c0f69f0b16523befef5dfc2351f8929891e0ac950de05c7ec29e8c139a5de"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0094.mkv",
+      "size_bytes": 60047991,
+      "sha256": "083fff09f19f27a16e2171a0c11b1a1f5122b911c94d5e100a760acaa6a428d9"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0095.mkv",
+      "size_bytes": 60047547,
+      "sha256": "f07e6baef306725ad7d352c1a03edb2ba41706acb61a2ce86ab8b2bae1872866"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0096.mkv",
+      "size_bytes": 60047741,
+      "sha256": "149038c566f20e194cb9902df75fc021f0743cd5cff22451ab97d385959997fd"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0097.mkv",
+      "size_bytes": 60047678,
+      "sha256": "66abe4dc210cfe808545e55ac998fc01446a93438dfeed91722a789287a69f9d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0098.mkv",
+      "size_bytes": 60050202,
+      "sha256": "54658be1d7cbaa0ba0b16ef35ae14d1d687a15f757c3e2fd82f5365952a405c6"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0099.mkv",
+      "size_bytes": 57741144,
+      "sha256": "82dd0674763074e12b94607cc984ba8efc451c3e03e03647ff4e36f4a3a6977f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0100.mkv",
+      "size_bytes": 61028305,
+      "sha256": "4788d2c8b329467a8ad9473b188a789df1dde0359a82c2c3266a4fa7bcbbda1b"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0101.mkv",
+      "size_bytes": 60071479,
+      "sha256": "09cde72c455c081f46ced298a4c11c14a3fc8f45a403d596a03b8c4e75ec0dff"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0102.mkv",
+      "size_bytes": 61344186,
+      "sha256": "7b73d9c96f4990f3ca33b5416b869513ecb7a4473cfefa8ca17f82de2f11935f"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0103.mkv",
+      "size_bytes": 60078685,
+      "sha256": "2d4038f8cdd24266ef68b5a4eb9256b0a89201d0fb8e2bb9a6b4d3ae64441887"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0104.mkv",
+      "size_bytes": 60032237,
+      "sha256": "e14f7845b366b41c478526386602986ba332417a05997a5e13411b0bac0e2989"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0105.mkv",
+      "size_bytes": 60032418,
+      "sha256": "2ff5a2e0b3628f8a5117cbfb51b55ff353b6e5a457b3c29483802c2571a381d0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0106.mkv",
+      "size_bytes": 60047822,
+      "sha256": "d6292431dc56ef21b41eed603f0ebf8560a8cd8549a29766a381c9ae7f2ce4ae"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0107.mkv",
+      "size_bytes": 60047249,
+      "sha256": "db8995fb28892eaae989cb87629321e9dc937e5b30c9a87e3a0b17d51002da44"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0108.mkv",
+      "size_bytes": 60047917,
+      "sha256": "f1a2b92833209f39629ff4a74da86850cfd313a7732f97125a60453b531d5e85"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0109.mkv",
+      "size_bytes": 60059053,
+      "sha256": "4b9f9d287cdacbf5c6de1c5f7d7bc8809f4d58218bd7ac30c727bbd67c5c0f0b"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0110.mkv",
+      "size_bytes": 60042653,
+      "sha256": "528b86e8b59638deed7e15c93261298dbc9952ad8302bd498393ddb22ee9985d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0111.mkv",
+      "size_bytes": 60041558,
+      "sha256": "1324415d6051c5bab38f250324bf40e6131ca12a0b42eb5ec28bfaf4b2ec2dec"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0112.mkv",
+      "size_bytes": 60063354,
+      "sha256": "96a1de34d08bbae66ce0d5706b4bd93eab99ca3b783aa33bae76220f6d272541"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0113.mkv",
+      "size_bytes": 60073776,
+      "sha256": "3ac5ac97c64ce9a9416b23b444a9de0012b6ff65e85ed78278729015500fcc18"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0114.mkv",
+      "size_bytes": 57711323,
+      "sha256": "2f439b9af3ffef1cee0bd609dae1bacb3158fd2a9fb397370397778586f6bd32"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0115.mkv",
+      "size_bytes": 61054402,
+      "sha256": "2bb7d315f56edc0b874a68018e22ee55fd01103ab4fe0fb8e98415301e095d7d"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0116.mkv",
+      "size_bytes": 60014095,
+      "sha256": "0b14e5d70579e940837bea7f53e8fed417a1c2458daee3c01a104af77cf337e2"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0117.mkv",
+      "size_bytes": 61366033,
+      "sha256": "98963d8e923b1ce06681a7644bc8f2ee252ca48cc89340d78caff12bee93c0bf"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0118.mkv",
+      "size_bytes": 60047702,
+      "sha256": "5557e7efa3bebd59ae84eca2762d86c0ebdcb2015828b2ede1ae5811e454f55e"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0119.mkv",
+      "size_bytes": 60047782,
+      "sha256": "366027d08717d099dd1035e9b33619a14e44ea65adf5473a3b48a451158614dc"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0120.mkv",
+      "size_bytes": 60060743,
+      "sha256": "c7ec11da54fa129a0e9fae6dfc16f5ab0f878d4d576f928cc0093948d8328d4e"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0121.mkv",
+      "size_bytes": 60054859,
+      "sha256": "468609b9ac542052d60951b29749de783a60f329ad76e57246b35573e2cd6af0"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0122.mkv",
+      "size_bytes": 60027363,
+      "sha256": "b798f4d110703397145f12262637ca8e062b88f3cfda7d97de7a83fc154e7148"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0123.mkv",
+      "size_bytes": 60047976,
+      "sha256": "1a31af32979cb21cd6fb14a7932f4008bc4ec448ae383a5645e272d4c7f4759a"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0124.mkv",
+      "size_bytes": 60097350,
+      "sha256": "2804e6d8e3f573ead9830c2cfafc4fc6d13a70acfe7e8186549bfccae5f93ab4"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0125.mkv",
+      "size_bytes": 59998103,
+      "sha256": "7c98f51973910d52fd1301e13e64087c32d4dfc8c3dd49cd2a438aed1fc83bac"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0126.mkv",
+      "size_bytes": 60052116,
+      "sha256": "0fe24fdbfc56cd1edb73b651c301fbb4d42b59c994e2a697f060405d5b168632"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0127.mkv",
+      "size_bytes": 60042600,
+      "sha256": "750eb77aaaaa2d737bc12f56464b0d2d53cf214c5d97498234c5eb070ea0602b"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0128.mkv",
+      "size_bytes": 60100846,
+      "sha256": "789930f294857f647bb26226717c77a45813fb6f855dc3e873685f2ebb0cd278"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0129.mkv",
+      "size_bytes": 57690975,
+      "sha256": "2b06d820e3fa0a8a66b5b2a11cd46c53e60f899c9d4a9882dd91295ddba49571"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0130.mkv",
+      "size_bytes": 61028549,
+      "sha256": "0268719b418025fba2413121f9bcad448a72f76d6ed17a2b2b053e16b9695588"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0131.mkv",
+      "size_bytes": 60046923,
+      "sha256": "36fdf32b2be4281f989464715c601c033af71382b31b811d19fc2782ad2b1278"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0132.mkv",
+      "size_bytes": 61368759,
+      "sha256": "275b6e6f503e1fe358ab035dcd6037ccab926f378ec16c7b05e52c51fac17051"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0133.mkv",
+      "size_bytes": 60047639,
+      "sha256": "24ece50f7a8f1d1fd8e14ea2d3862c9428a05477f86a4e249f24e5ab8ef7e430"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0134.mkv",
+      "size_bytes": 60053225,
+      "sha256": "79d182bc58d50c308ef84e9c84ad6baf8711b950fcc8aaed79e0e2a2c1dceba3"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0135.mkv",
+      "size_bytes": 60042481,
+      "sha256": "225a0294394703fe89dc4c4603eb6e9efb5ac54218a03bd346d9ed142ba985d3"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0136.mkv",
+      "size_bytes": 60053471,
+      "sha256": "7ba4fe373e835923b4564da65b075465e928e83ec4a156a6bee45acf22b5c6a6"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0137.mkv",
+      "size_bytes": 60041630,
+      "sha256": "9a0d3b72f40fb04973e6c50aa90dece9679290e911fdbb415536a15b5b1cd195"
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0138.mkv",
+      "size_bytes": 30771422,
+      "sha256": "e18c3dccb65c2d09645833807da91e5dfd7ca15e1e45ae99f6274fc3bd89ed56"
+    }
+  ],
+  "total_bytes": 8319829642,
+  "restoration": "Files must be separately copied from the listed local paths; source video bytes are not in the GitHub raw-data archive"
+}

@@ -43,6 +43,26 @@ Betreiberauftrag abgebrochen; keine nachträglich erfundene A–B–A-Basis.
 Quelle ist eine OBS-Wiedergabe über MediaMTX, kein neuer echter Kameralauf;
 die OBS-Originaldatei war nicht verfügbar.
 
+## Arbeitsabschluss nach Skilanglaufversuch, 2026-10-06
+
+**Gemessen:** Der zusätzliche [Skilanglaufversuch](SKI_START_TEST_V1.md)
+ist beendet: rund 4 h 20 min korrigierter Lauf, 10.061 OCR-Aufträge,
+median 0,141 s Leserzeit, rund 3,65 Analysebilder/s. API-Ereignisse vollständig
+gesichert. Wegen Videosprüngen keine Track-, Zuordnungs- oder Crossingbewertung.
+
+**Gemessen gegen 60 Betreiberurteile:** 30 vollständig lesbare Einzelbilder,
+26 Nicht-Sportler und vier Teilfälle. Historische OCR enthält in 18 der
+30 lesbaren Bilder die richtige Nummer; kein repräsentativer Qualitätswert.
+Höhere Textdetektor-Auflösung korrigiert Fälle, verschlechtert andere und
+kostet mehr Rechenzeit. Relative Regionsgeometrie ist ein Kandidat zur
+Textauswahl, noch kein validierter BIB-Flächendetektor. Keine Regel übernommen.
+
+**Entschieden durch Betreiber:** Entwicklung mit diesem Material abgeschlossen.
+Weitere Verbesserungen erst mit neuem, besserem Video. Daten, menschliche
+Urteile, Fehlversuch, Vergleiche, Code und Berichte bleiben nachvollziehbar
+archiviert; Quellaufzeichnungen separat mit SHA-256. GitHub-Übernahme der
+Versuchswerkzeuge und Dokumentation ist kein Deployment des Dienstes.
+
 ## Implementierung, Versuch und Betriebsstand auseinanderhalten
 
 | Bereich | Stand im untersuchten Checkout |

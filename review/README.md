@@ -501,3 +501,16 @@ weder Netzwerkzugang noch die realen Videos.
 | `test_track_decision.py` | Track-Entscheidung aus OCR-Lesungen: Kandidatenfilter (Torso der Personenbox, fester Bildtext, Localizer-Stützung), Zusammenführung, Konflikte |
 | `test_temporal_bib.py` | Auswertung der temporalen BIB-Studie: Trefferdefinition, Strategien, Treffer-Folgen |
 | `test_holdout_review.py` | Schichtzuordnung, reproduzierbare Stichprobe, Bild- und Leiterauswahl, Validierung und Ablage der Urteile, Auswertung (nur auswertbare Urteile, Wilson-Intervalle), Prüfung gegen das Manifest, Serverrouten mit Verblindung |
+
+### Einzelbild-Prüfung der Skilanglauf-OCR
+
+Die zusätzliche statische Seite `/static/ski_ocr.html?set=<name>` vergleicht ein Einzelbild mit seiner historischen OCR-Rohlesung, ohne Track-Aggregation. Zuerst sichtbare Nummer beurteilen, anschließend Rohtext aufdecken. Bewertungen werden im Browser gespeichert und als JSON exportiert, nicht automatisch auf dem Server. Bilder und `data.json` müssen als lokaler Prüfsatz unter `static/ski_ocr_sets/<name>/` vorliegen; solche generierten Daten gehören nicht in Git. Auswahl, Provenienz und Einschränkungen des aktuellen Versuchs stehen in [SKI_START_TEST_V1.md](../docs/SKI_START_TEST_V1.md).
+
+Die ergänzende Seite `/static/ski_ocr_regions.html?set=<name>&case=case_003` zeigt gespeicherte Offline-Textregionen nebeneinander. Orange = ausgewählte Ziffernregion, Blau = andere Ziffernregion, Grau = sonstiger Text; keine Richtigkeitsfarben. Daten müssen unter dem Satz in `regions/comparison.json` mit den entsprechenden Bildern liegen.
+
+Nach Wiederherstellung des Skilanglaufarchivs kann der Prüfsatz aus
+`experiments/ski-start/archive_data/raw_ocr_review/ski_raw_20261006_01/served_data/`
+nach `review/static/ski_ocr_sets/ski_raw_20261006_01/` kopiert werden. Für den
+Regionsvergleich zusätzlich den archivierten Ordner `region_overlays/` als
+`regions/` darunter kopieren. Betreiberurteile liegen im Archiv getrennt in
+`operator_reviews.json`; Browserurteile werden dadurch nicht automatisch importiert.

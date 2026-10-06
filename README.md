@@ -51,7 +51,34 @@ Track-Zustand, abgeschlossene Zusammenfassung – und die bereits vorhandenen
 Felder für Zeit, Quelle und Position stehen in
 [docs/PIPELINE.md](docs/PIPELINE.md).
 
-## Aktueller Stand
+## Aktueller Stand – Bewertung vom 2026-10-06
+
+**Technisch tragfähiger CPU-Livebetrieb, Qualität noch nicht ausreichend
+für verlässliche automatische Nummernausgabe.** Im lokalen Livetest v2
+liefen Detektion und schneller V7-Leser auf dem Lenovo M75q Gen 5 gemeinsam
+mit rund 4,1 Analysebildern/s. Zielzone und begrenztes Lesefenster verhindern
+den früheren Dauerstau. Falsche Teillesungen und ausgelassene brauchbare
+Bilder an der Linie bleiben die wichtigsten offenen Probleme.
+
+Die drei ausgewerteten Wiederholungszyklen liefern bis Trackende +15 s
+34/46, 30/46 und 37/46 richtige Nummern. Das sind 46 eindeutig annotierte,
+dreistellige Nummern auf derselben Videoquelle, kein globaler Qualitätswert.
+Nicht sichtbare BIB zählen nicht als fehlgeschlagene Erkennung.
+`plausible` bestätigt eine Modellregel, nicht die Richtigkeit der Nummer.
+Details, falsche Ausgaben und Grenzen: [Livetest v2](docs/LIVE_TEST_V2.md).
+
+**Nächste Arbeit:** Bildauswahl/Puffer an der Linie robust machen und
+korrelierte Teillesungen besser behandeln; anschließend gezielt vergleichen.
+Die Varianten sind Versuchswerkzeuge unter `review/live_v2_*.py`, kein
+Release, und wurden nicht in den installierten Dienst übernommen. Testläufe sind
+beendet. Hardwaretausch ist kein Bestandteil der Lösung.
+
+Die [Gesamtbewertung mit Untersuchungsregister](docs/ENTWICKLUNGSSTAND.md)
+ordnet sämtliche bisherigen Studien, Messmodi, Zwischenstände, Archive und
+offenen Nachweise ein. Frühere Offline- und simulierte Ergebnisse bleiben
+als historische Befunde erhalten; sie sind keine direkten Live-Vergleiche.
+
+## Implementierung und historische Untersuchungen
 
 - **Offline-Analyse** eines Videos: Detektion, Tracking, Lifecycle, Rollen,
   Ausgabe von Beobachtungen und Track-Zusammenfassungen als JSONL,
@@ -89,13 +116,21 @@ Felder für Zeit, Quelle und Position stehen in
   Ergebnis: verworfen; der Livedienst bleibt bei 0.1.2
   ([docs/E1_V1.md](docs/E1_V1.md)).
 - **Zielhardware:** Lenovo ThinkCentre M75q Gen 5 (AMD Ryzen 5 8500GE,
-  keine GPU); der Dienst ist dort installiert, E1 lief dort. Ältere Messungen
+  CPU-Inferenz; vorhandene Radeon-iGPU wird nicht genutzt); der Dienst ist
+  dort installiert, E1 lief dort. Ältere Messungen
   (u. a. Livetest v1) stammen von einer Entwicklungs-VM.
-- **Nächste Schritte:** Dauerlauf mit einer echten Kamera auf der
-  Zielhardware (gleichmäßig ≥ 2 Hz Analyse neben dem Lesen), LPE als erster
-  Consumer der API; ein schnellerer oder startnummernspezifischer Leser,
-  nach E1 zusammen mit einer Track-Entscheidung, die Teillesungen nicht
-  bestätigt ([docs/E1_V1.md](docs/E1_V1.md#offen)).
+- **Nach E1 noch offen gewesen:** gemeinsamer Echtzeitnachweis des schnellen
+  Lesers und der Detektion auf der Zielhardware. Livetest v2 hat diesen
+  technischen Nachweis erbracht; echte Kamera, geringe Fehlerrate und
+  Generalisierung sind weiterhin offen. Die damaligen Folgefragen bleiben
+  in [docs/E1_V1.md](docs/E1_V1.md#offen) dokumentiert.
+- **Lokaler Livetest v2 (2026-10-05, Branch `test/live-v2`):** Detektion und
+  V7 liefen auf der Ziel-CPU gemeinsam mit rund 4,1 Analysebildern/s.
+  Zielzone und begrenztes Lesefenster machen die Verarbeitung technisch
+  tragfähig; die aktuelle Bestätigung liefert in der eingefrorenen Stichprobe
+  noch zu viele falsche plausible Nummern. Kein Produktionsnachweis und kein
+  vollständiger Vergleich gegen unverändertes 0.1.2
+  ([docs/LIVE_TEST_V2.md](docs/LIVE_TEST_V2.md)).
 
 Nicht implementiert: mehrere Quellen oder Worker, Push-Transport,
 Startlistenabgleich, Integration in Produktionssysteme.
@@ -192,6 +227,7 @@ Umgebung, Tests und Datenablage: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 Die wichtigsten:
 
 - [Pipeline-Verträge und Datenfluss](docs/PIPELINE.md)
+- [Aktuelle Bewertung und vollständiges Untersuchungsregister](docs/ENTWICKLUNGSSTAND.md)
 - [Live Pipeline v1](docs/LIVE.md), [API](docs/API.md), [Installation und Betrieb](docs/INSTALLATION.md)
 - [Track Lifecycle](docs/TRACK_LIFECYCLE.md)
 - [BIB-Kandidaten (M3)](docs/BIB_CANDIDATES.md)

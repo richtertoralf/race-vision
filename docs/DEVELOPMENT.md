@@ -58,7 +58,7 @@ Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
 .venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 \
   racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context \
   racevision.test_bib_evidence racevision.test_bib_track racevision.test_scene \
-  racevision.test_moments racevision.test_live racevision.test_live_check racevision.test_install
+  racevision.test_moments racevision.test_monitor racevision.test_live racevision.test_live_check racevision.test_install
 ```
 
 `test_live` prüft Konfiguration, Ereignis-Cursor, Zustand, Late Binding,

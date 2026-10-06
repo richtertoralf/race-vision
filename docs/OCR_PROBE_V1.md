@@ -5,10 +5,17 @@ unseren Personen-Crops Startnummern ohne eigens trainierten BIB-Localizer
 finden und lesen kann, und für die daraus abgeleitete Stufentrennung.
 Ausgangsmessung des Localizers: [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md).
 
-**Stand:** Versuch am 2026-09-23, **nur dev**. docTR ist **keine**
+**Historischer Versuchsstand:** Versuch am 2026-09-23, **nur dev**. docTR war
+in diesem Versuch **keine**
 Abhängigkeit von Race Vision: Es lief in einer getrennten Umgebung, die torch
 aus `.venv` mitbenutzt; `requirements.txt` und `.venv` sind unverändert. Die
 Modellgewichte liegen im Cache des Benutzers (`~/.cache/doctr`).
+
+**Einordnung 2026-10-06:** Später wurde docTR als optionaler Leser im
+Livepfad eingebunden (`requirements-ocr.txt`). Das verändert weder diesen
+dev-Versuch noch seine Transkriptionsherkunft. Aktueller Echtzeitnachweis:
+[LIVE_TEST_V2.md](LIVE_TEST_V2.md); Verlauf aller Untersuchungen:
+[ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md).
 
 ## Frage
 

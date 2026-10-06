@@ -1,0 +1,156 @@
+# Entwicklungsstand und Untersuchungsregister
+
+Primärer Ort für die übergreifende Bewertung, die Entwicklung der Befunde
+und den Zugang zu bisherigen Untersuchungen. Fachliche Details und
+Messprotokolle bleiben in ihren jeweiligen Dokumenten. Dieses Register
+ersetzt keine Messung und ändert keine Rohdaten, Annotationen oder Kriterien.
+
+## Gesamtbewertung 2026-10-06
+
+**Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für
+CPU-Inferenz auf dem vorhandenen Lenovo ThinkCentre M75q Gen 5 mit Ryzen 5
+8500GE. Die Architektur aus gesicherten Bildern, getrenntem Leser,
+Zuordnung, Track-Evidenz und getrennten Medien-/Wissenszeiten ist sinnvoll.
+Gemeinsamer Livebetrieb ist inzwischen gemessen. Eine ausreichend
+fehlerarme automatische Startnummernausgabe ist noch nicht nachgewiesen.
+Hardwaretausch ist weder Voraussetzung noch vorgeschlagene Folgearbeit.
+
+**Gemessen im [Livetest v2](LIVE_TEST_V2.md):** V7 und Personendetektion
+liefen gemeinsam rund 6 h 38 min auf der Ziel-CPU. Drei vollständige
+Wiederholungszyklen sind ausgewertet. Rund 4,1 Analysebilder/s, median
+0,14 s pro OCR-Auftrag, keine Analysebildlücken über 1,5 s in den
+Auswertungszyklen, kein früherer Dauerstau. Die richtige plausible Nummer
+war bei erfolgreichen Fällen median rund 0,8–0,9 s nach der geometrischen
+Querung bekannt. Das ist eine bedingte Latenz erfolgreicher Fälle, kein
+Beleg für alle Personen und keine offizielle Zielzeitmessung.
+
+**Gemessen, Qualität:** v3 erreicht bis Trackende +15 s 34/46 und in der
+Wiederholung 37/46 richtige Nummern; exact2 30/46. Im Hauptvergleich mit
+vollständiger Nummernreferenz sind 5/39, 2/32 und 3/40 ausgegebene
+Track-/Nummerpaare falsch. Einschließlich sicherer Widersprüche zu
+Teilannotationen (`?` = genau eine unbekannte Ziffer) sind mindestens
+6/41, 3/33 und 4/42 aller Stichprobenpaare falsch. Spätere Korrekturen
+beseitigen den ursprünglichen Livefehler nicht. Kein Lauf erfüllt den
+vorab festgelegten Qualitätsmaßstab vollständig.
+
+**Grenzen:** 60 blind annotierte Referenzpersonen; nur 46 eindeutige
+vollständige Nummern, sämtlich dreistellig. Wiederholungen zeigen dieselben
+Quellpersonen. Die Stichprobe erlaubt keine globale Fehlerrate des Streams,
+keinen vollständigen Personen-Recall und keine Qualitätszusage für echte
+ein-/zweistellige Nummern. Nicht sichtbare BIB zählen nicht als Fehler
+fehlender Erkennung. Der unveränderte 0.1.2-Vergleich wurde auf
+Betreiberauftrag abgebrochen; keine nachträglich erfundene A–B–A-Basis.
+Quelle ist eine OBS-Wiedergabe über MediaMTX, kein neuer echter Kameralauf;
+die OBS-Originaldatei war nicht verfügbar.
+
+## Implementierung, Versuch und Betriebsstand auseinanderhalten
+
+| Bereich | Stand im untersuchten Checkout |
+|---|---|
+| Kern | Detektion, Tracking, Lifecycle, Rollen, Momente, Scheduler, OCR-Adapter, Zuordnung, Track-Evidenz und REST-API implementiert; [PIPELINE.md](PIPELINE.md), [BIB_EVIDENCE.md](BIB_EVIDENCE.md), [API.md](API.md) |
+| Livebetrieb | Eine RTSP-Quelle, CPU-Inferenz, Telemetrie, Wiederanlauf und Monitoring vorhanden; [LIVE.md](LIVE.md) |
+| Dauerlaufkorrekturen | Ticker fängt Ausnahmen ab; Attributionshistorie im Livepfad nach Alter begrenzt; vergessene Tracks räumen Capture-Zustand ab. Einzeln prüfbare Patches und Tests im v2-Archiv |
+| Live-v2-Auswahl | V7, szenenspezifischer Korridor, −3/+2-s-Pufferfenster (OCR erst nach beobachteter Querung) und höchstens 15 Aufträge sind **lokale Testvarianten** in `review/live_v2_*.py`, keine allgemeine Produktionskonfiguration |
+| Monitor | ID und BIB-Status im sichtbaren Bild, bevorzugt in der Box; vorhandene Zeit-/Evidenzwerte, Linie/Boxfußpunkt und Queue sichtbar. Darstellung verändert keine OCR-/Trackingentscheidung; [LIVE.md](LIVE.md#monitoring-stream) |
+| Zielquerung | Bestehende virtuelle Linie und Querung der Boxunterkante; keine anatomischen Fuß-Keypoints oder gegen Transponderzeiten validierte Zielzeit |
+| Fehlende BIB | Keine Lesung bedeutet unbekannte Sichtbarkeit. Kein verlässlicher Zustand „verdeckt“, „abwesend“ oder „BIB-Fläche erkannt, OCR leer“ |
+| Sicherheit der Nummer | `plausible` ist eine technische Aggregationsregel; Modellscore/Evidenz sind keine kalibrierte Richtigkeitswahrscheinlichkeit |
+| Betrieb am Versuchsabschluss vor GitHub-Übernahme | Arbeit zunächst lokal im Branch `test/live-v2`. Testprozesse beendet; installierter Dienst und `/opt/race-vision` unverändert. Die anschließende GitHub-Übernahme von Code, Doku und Archiv ist kein Release oder Deployment |
+
+Die Radeon-iGPU des Rechners wird für die Inferenz nicht verwendet.
+Historische Formulierungen „keine GPU“ meinen in den Versuchen CPU-Inferenz;
+sie sind kein vollständiges Hardwareinventar.
+
+## Wie sich die Bewertung verändert hat
+
+| Zeit / Untersuchung | Damaliger Befund | Heutige Einordnung |
+|---|---|---|
+| M1–M3 und Holdout, bis 2026-09-23 | Personen-/Track-Pipeline und Crop-Auswahl funktionieren; Rollen- und Größenfilter verlieren Gelegenheiten | Fundament bleibt sinnvoll; Track-/Crop-Zahlen ohne Wahrheit sind kein Personen-Recall |
+| Localizer, temporale Studie, OCR- und Track-Versuche, 2026-09-23 | Schlechte Localizer-Generalisierung; kurze/unterbrochene Gelegenheiten; OCR direkt auf Person-Crops ist ein Kandidat | Ein Localizer ist kein notwendiger V7-Vorfilter; mehr Bilder allein können falsche Evidenz vervielfachen |
+| E2E und dichte Abfrage, 2026-09-24 | Offline vielversprechende Ausbeute, Nachfassen hilft; Teillesungen und Fremdzuordnung bleiben | Beleg für Potenzial, nicht für dieselbe Qualität unter Live-Rechenbudget; Wissenszeiten teilweise angenommen |
+| Livetest v1, 2026-09-24, Entwicklungs-VM | Gemeinsamer Betrieb mit schwerem Leser nur rund 1 Hz und erheblichem Rückstand | Historischer Rechner-/Leserbefund; nicht die Leistung des heutigen v2-Aufbaus |
+| Überlast, 2026-09-27, Zielrechner | Bessere Auftragsplanung nötig; große Queue und ungünstiges Material | Lastbefund trägt, Richtigkeit der Nummern wurde dort nicht bewertet |
+| E0/E1, 2026-09-28 bis 2026-10-02 | V7 schneller, exact2 verliert an falsch bestätigten Nummern; E1 nach Vorabregel verworfen | Wiedergabe gespeicherter Vorhersagen mit angesetzten Lesezeiten; kein gemeinsamer vollständiger Echtzeitnachweis |
+| Relevanz, bis 2026-10-04 | Localizer vor V7 teurer als Lesen; Lesepausen verlieren richtige Nummern | Diese konkreten Ansätze bleiben verworfen. Orakel-Filter sind Obergrenzen, keine implementierte Sichtbarkeitserkennung |
+| [Bestandsbewertung vor v2](BEWERTUNG_2026_10_04.md), 2026-10-04 | Richtung sinnvoll; Hardware kein Ausschlussgrund, gemeinsamer Echtzeitnachweis offen; zwei Dauerlaufmängel | Historische Bewertung erhalten. Echtzeitfrage und Dauerlaufkorrekturen inzwischen bearbeitet; Qualitätswarnung bleibt |
+| Livetest v2, 2026-10-05 / Abschluss 2026-10-06 | Gemeinsame CPU-Inferenz tragfähig; Teillesungen und ausgelassene Triggerbilder weiterhin problematisch | Technischer Nachweis erbracht, Qualitätsmaßstab verfehlt; nächste Arbeit an Auswahl und Evidenz statt Hardware |
+
+## Untersuchungsregister
+
+Das Register nennt den Messmodus ausdrücklich. Zahlen verschiedener
+Populationen, Rechner, Materialqualitäten und Zeitmodelle dürfen nicht als
+direkter Fortschrittsvergleich gegeneinander gerechnet werden.
+
+| Untersuchung | Modus / Referenz | Primärer Bericht und Belege |
+|---|---|---|
+| M1–M3, Raten und Stufenkosten | Offline, Entwicklungs-VM; konfigurierte Rate von gemessenem Durchsatz getrennt | [BASELINE_MEASUREMENTS.md](BASELINE_MEASUREMENTS.md), Auswahl-/Evaluationsdetails [BIB_CANDIDATES.md](BIB_CANDIDATES.md) |
+| Holdout v1 und Track-Review | Eingefrorener Offline-Lauf; erst Track-/Crop-Verlustrechnung, danach getrennte menschliche Stichprobe | [HOLDOUT_V1.md](HOLDOUT_V1.md); [Laufmanifest](../artifacts/holdout-v1-run.manifest.json), [Review-Bilder](../artifacts/holdout-v1-review-frames.manifest.json), [Quellen](../artifacts/holdout-v1-sources.json) |
+| BIB-Box-Datensatz und Localizer | Annotierter Train/Val/Test-Split, Smoke-Test, Training `feasibility_v1` | [BIB_DATASET.md](BIB_DATASET.md), [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md); [Datensatzmanifest](../artifacts/bib-dataset-v1.manifest.json) |
+| Localizer auf neuen Quellen | Menschliches `holdout-v1-bibs` dev/dev2; kein unberührter Testnachweis | [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md), [Evaluationsregeln/Testbuch](BIB_EVALUATION.md); [dev-Crops](../artifacts/holdout-v1-bibs-crops.manifest.json), [dev2-Crops](../artifacts/holdout-v1-bibs-dev2-crops.manifest.json) |
+| Temporale BIB-Studie | Localizer auf gesicherten Beobachtungen; Trefferfenster sind nicht reine Sichtbarkeitswahrheit | [TEMPORAL_BIB_V1.md](TEMPORAL_BIB_V1.md); [Manifest](../artifacts/temporal-bib-v1-run.manifest.json) |
+| OCR-Architekturversuch | Offline-dev; historische Transkription zunächst durch Agent, dann menschlich bestätigt/korrigiert | [OCR_PROBE_V1.md](OCR_PROBE_V1.md); dort Eingaben, Ausgaben und Herkunft |
+| Erste Track-Entscheidung | Offline-dev, gespeicherte OCR-Lesungen, wenige Bilder je Track | [TRACK_DECISION_V1.md](TRACK_DECISION_V1.md); dort Regeln, Zahlen und Grenzen |
+| E2E Crosslauf | Offline, 57,5-min-Szene; angenommene Wissenslatenz und nachgelagerte Sichtung | [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md); [Manifest](../artifacts/e2e-crosslauf-0931-v1.manifest.json) |
+| Dichtere Abfrage / Nachfassen | Offline-Strategien und Lastsimulation; schnellerer Worker teilweise angenommen | [DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md), [Code-Pfad](BIB_EVIDENCE.md#umsetzung-offline-code-pfad); [Manifest](../artifacts/e2e-crosslauf-0931-dense-v1.manifest.json) |
+| Livetest v1 | Echte RTSP-Verarbeitung auf VM; Vergleich zum Offline-Ergebnis statt unabhängiger menschlicher Nummern-GT | [LIVE_TEST_V1.md](LIVE_TEST_V1.md); dort Laufdateien und Reproduktion |
+| Überlast v1 | Echte Live-Lastmessung auf Zielrechner, keine Nummernqualitätsauswertung | [OVERLOAD_V1.md](OVERLOAD_V1.md); dort Material, Regel, Messung und Grenzen |
+| E0 | Entwicklungsmaterial; Betreiber-GT mit vorherigen Agentenvorschlägen, nicht blind; Scheduler-Wiedergabe | [E1_V1.md](E1_V1.md#vorlauf-e0); [E0-Manifest](../artifacts/experiment-e0-v1.manifest.json) |
+| E1 | Blind eingefrorene GT, gespeicherte Vorhersagen, vorab Kriterien; live-skalierte Zeiten | [E1_V1.md](E1_V1.md); [ursprüngliches Manifest](../artifacts/experiment-e1-v1.manifest.json), [erweiterte Fassung](../artifacts/experiment-e1-v2.manifest.json), [Quellidentitäten](../artifacts/experiments-e0-e1-sources.json) |
+| Relevanz / OCR-Last | E1-Simulation und Orakel; zusätzlich echte isolierte Localizer-/V7-Zeiten; menschliche Rollen-/BIB-Stichprobe | [RELEVANCE_V1.md](RELEVANCE_V1.md); Ergebnisse in erweiterter E1-Archivfassung |
+| Vor-v2-Bestandsbewertung | Code-/Dokumentsichtung, damalige Tests; keine neue Live-Qualitätsmessung | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md); übernommene Bewertung mit Quellenhash |
+| Livetest v2 inklusive Vorläufe | Echte gemeinsame CPU-Inferenz auf Zielrechner; blind eingefrorene Betreiber-GT; drei vollständige Zyklen | [LIVE_TEST_V2.md](LIVE_TEST_V2.md); [Archivmanifest](../artifacts/live-test-v2-20261006.manifest.json), [Archiv](../artifacts/live-test-v2-20261006.tar.zst) |
+
+## Nachvollziehbarkeit der Zwischenstände
+
+- Ein Messbericht beschreibt seinen damaligen Versuchsstand. Dessen Zahlen,
+  Kriterien, abgebrochene Läufe und negative Befunde bleiben erhalten.
+  Datierten Nachtrag von einer ursprünglichen Vorabfestlegung unterscheiden.
+- [LIVE_TEST_V2.md](LIVE_TEST_V2.md) beginnt mit dem Abschlussbericht;
+  darunter bleibt das vollständige Vorbereitungs-/Änderungsprotokoll im
+  aufklappbaren Abschnitt erhalten, einschließlich vorläufiger Teilprüfungen.
+- Die alte E1-Archivfassung bleibt neben der ergänzten Fassung bestehen.
+  Das v2-Archiv enthält einen Code-/Dokumentationssnapshot **vor dieser
+  neuen Gesamteinordnung**, außerdem unveränderte API-/Laufdaten, GT,
+  Vorläufe, Auswertung und einzeln prüfbare Dauerlaufpatches.
+- v2: 480 Archivdateien nach Größe und SHA-256 geprüft; 24.333 Ereignisse
+  ohne Cursor-/Sequenzverlust abgeglichen; neun native Videos mit 50 fps
+  und Prüfsummen. Reproduktion/Ablage im [Abschlussbericht](LIVE_TEST_V2.md#videos-und-archiv).
+  Quellaufnahmen, Gewichte und Videos bleiben externe Dateien mit Manifest;
+  ein Rohdatenarchiv allein ersetzt diese externen Quellen nicht.
+- Projektdateien unter `experiments/` sind teilweise lokale Arbeitsdaten;
+  für eingefrorene Belege sind Archiv und Manifest maßgeblich. Der aktuelle
+  lokale v2-Fortsetzungsstatus ist `experiments/live-v2/status.json`.
+- **Keine 100-%-Forderung:** Trefferquote nur für lesbare Personen;
+  unbekannte/verdeckt getragene BIB nicht als negative Erkennung werten.
+  Unklare Wahrheit separat ausweisen. `?49` darf bekannte Stellen belegen,
+  darf aber weder eine fehlende Ziffer erraten noch `49` als vollständige
+  richtige Lesung bestätigen.
+
+## Nächste fachliche Schritte
+
+1. **Bildauswahl an der Linie reparieren und gezielt prüfen:** Gepufferte
+   brauchbare Bilder bei einzelnen Boxausreißern/überprungenem Korridor
+   nicht verlieren. Im v2-Median nur neun Versuche je Querungstrack, maximal
+   elf; die konfigurierte Mindestlücke 1/3 s ergibt bei rund 4,1 Hz nicht
+   automatisch drei Versuche/s. Die Triggerdiagnose steht im v2-Bericht.
+2. **Nummernevidenz gegen Teillesungen prüfen:** Wiederholungen sind oft
+   korrelierte Fehler. Eine richtige längere Nummer darf nicht leicht durch
+   eine kürzere Folgelesung abgelöst werden. Kurze echte BIB bleiben gültig;
+   keine pauschale Mindestziffernzahl. Relative BIB-Geometrie ist ein
+   möglicher zusätzlicher Hinweis, bisher nicht implementiert/validiert.
+3. **Gezielter neuer Vergleich mit Vorabplan:** Vorhandene eingefrorene GT
+   für Entwicklung verwenden; ein zusätzlicher echter Holdout bleibt für
+   Generalisierungsnachweis nötig. Ein-/zweistellige BIB blind ergänzen,
+   wenn Regeln zu deren Behandlung belastbar beurteilt werden sollen.
+   Breite neue Annotation erst nach technisch brauchbarer Variante.
+4. **Eigene Validierung für Identität, Sichtbarkeit und Crossing:**
+   Track-Brüche, Fremdzuordnung, erste wirkliche Lesbarkeit und anatomische
+   Fußquerung brauchen passende menschliche Referenzen. Consumer-Integration
+   folgt auf brauchbare Erkennung; sie behebt diese Fehler nicht.
+
+**Hypothesen, keine zugesagten Verbesserungen:** robustere Auswahl,
+Teillesungsbehandlung, relative BIB-Größe, ONNX/int8 oder andere
+Threadaufteilung müssen einzeln gemessen werden. Localizer-Vorfilter und
+Fehlversuchspausen haben in den bisherigen konkreten Versuchen verloren;
+deren Befunde werden durch den erfolgreichen technischen v2-Lauf nicht
+aufgehoben. Bewegte Kameras bleiben ein eigenes, unvalidiertes Thema.

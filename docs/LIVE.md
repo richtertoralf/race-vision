@@ -1,17 +1,36 @@
 # Live Pipeline v1
 
+Die Monitoring-Kopfzeile zeigt zusätzlich die Warteschlange: unterschiedliche
+Tracks mit wartenden Leseaufträgen, Anzahl der Aufträge und Alter des ältesten
+wartenden Bildes in Mediensekunden. Das Alter ist keine geschätzte Dauer bis
+zur Abarbeitung. Ein bereits laufender Auftrag ist nicht mehr wartend.
+In der API-Telemetrie steht die Trackanzahl unter `jobs.pending_tracks`.
+
 Primärer Ort für den Livebetrieb: wie Race Vision einen laufenden RTSP-Stream
 dauerhaft analysiert, welche Stufen dabei zusammenwirken, wo Bilder und
 Arbeit verworfen oder gepuffert werden, welches Zeitmodell gilt, wie
 Überlast, Fehler und Wiederanlauf aussehen und was die Telemetrie bedeutet.
 Messungen und der reproduzierbare Livetest stehen in
-[LIVE_TEST_V1.md](LIVE_TEST_V1.md), die REST-API in [API.md](API.md),
+[LIVE_TEST_V1.md](LIVE_TEST_V1.md) (historisch, Entwicklungs-VM) und
+[LIVE_TEST_V2.md](LIVE_TEST_V2.md) (gemeinsame CPU-Inferenz auf der
+Zielhardware), die REST-API in [API.md](API.md),
 Installation und `race-vision.yml` in [INSTALLATION.md](INSTALLATION.md),
 die fachlichen Regeln der BIB-Kette in [BIB_EVIDENCE.md](BIB_EVIDENCE.md).
 
 Kennzeichnung: **gemessen** (durch einen Lauf belegt), **gesichtet** (von
 Hand am Bild oder an Dateien geprüft), **abgeleitet** (aus Messungen
 geschlossen), **Hypothese**, **ungetestet**.
+
+**Aktuelle Einordnung 2026-10-06:** [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md)
+trennt den allgemeinen Livepfad von den lokalen V7-/Finish-Auswahlvarianten
+und ordnet die Messungen ein. Der v2-Lauf belegt technischen Durchsatz,
+aber keine ausreichend fehlerarme automatische Ausgabe. Die unten datierte
+Erstimplementierung bleibt als historischer Kontext erhalten. Aktuell im
+Checkout: Ticker mit Ausnahmeabsicherung, Bereinigung vergessener Tracks,
+begrenzte Live-Attributionshistorie und erweitertes Beobachtungsmonitoring.
+Diese Änderungen und die Testvarianten wurden nicht als neuer Dienststand
+installiert. Eine feste Zielzone ist kamerabezogene Testkonfiguration;
+sie ist kein allgemeiner Nachweis für bewegte Kameras.
 
 **Stand (2026-09-24):**
 
@@ -75,10 +94,14 @@ laufen außerhalb der Sperre. Einstieg: `python -m racevision.live run`
 | ⑩ Track-Evidenz (`number_of`, `Aggregation` v3: Score ≥ 0,5, ≥ 2 Bilder, 2-fache Stütze) | Zahlenlesungen → Kandidaten, Leader, Status; `BibFlow`: Nachfassen, Stornieren | Lesungen und Versuche je Track | `processed_at` = `known_at` = Live-Kante nach dem Leser | – |
 | ⑪ Zustand, Ereignisse (`LiveState`, `EventLog`, `RunFiles`) | alles oben → Ereignisse mit `sequence`, Track-Zustand, Zeitleiste; `runs/<run_id>/*.jsonl` | 100 000 Ereignisse, Tracks bis 15 min nach Ende, 3 600 Telemetriezeilen | `recorded_at` UTC | Überlauf der Ereignisse → `gap` im Cursor |
 | ⑫ API (`LiveApi`, `ThreadingHTTPServer`) | GET → JSON, unter derselben Sperre serialisiert | keiner | – | 400/404 mit `error` |
-| ⑬ Telemetrie (Ticker) | Zähler → eine Zeile je Wandsekunde, alle 30 s ins Journal | Fenster der letzten ~10 s | – | – |
+| ⑬ Telemetrie (Ticker) | Zähler → eine Zeile je Wandsekunde, alle 30 s ins Journal | Fenster der letzten ~10 s | – | Ausnahme protokollieren, Thread läuft weiter (Checkout-Korrektur vor Livetest v2) |
 | ⑭ Monitoring (`MonitorPublisher`) | analysiertes Bild + Labels → Bild → ffmpeg (libx264 ultrafast) → RTSP | ein Bild | feste Ausgaberate | Ziel weg → Neustart mit 1…30 s Pause; die Analyse ist nicht betroffen |
 
 ## Derselbe fachliche Code wie offline
+
+Die folgende Herkunftstabelle beschreibt die Erstimplementierung vom
+2026-09-24. „Unverändert“ bezieht sich auf deren damalige Übernahme, nicht
+auf sämtliche späteren Checkout-Änderungen.
 
 | | Herkunft |
 |---|---|
@@ -307,15 +330,50 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
 
 - **Bildquelle:** das Bild, das die Analyse gerade verarbeitet hat (②) – keine
   eigene Dekodierung. Bei ~1 analysiertem Bild/s ruckelt der Stream sichtbar.
-- **Inhalt**, nur vorhandener Zustand: Personenbox und Track-ID aus ④ (`T`
-  bestätigt, `P` vorläufig), Leader und Status aus ⑩ (`T908 128 ✓`,
-  `T860 057 ?`; Farbe grün plausibel, gelb unentschieden, grau ohne Lesung),
-  BIB-Regionen von Lesungen der letzten Sekunde Medienzeit (magenta), zwei
-  Kopfzeilen aus der letzten Telemetriezeile (Quelle, Medienzeit, Tracks,
-  unentschieden, Analyserate, wartend, Rückstand, Fristreserve je D; beide
-  beziehen sich auf den ältesten wartenden Auftrag und sind unter der Planung
-  nach Aussicht oft negativ, siehe [Telemetrie](#telemetrie)). Keine
-  zweite Detektion, kein zweites OCR.
+- **Inhalt**, nur vorhandener Zustand: Personenbox und permanente Track-ID
+  `T<id>` aus ④. Ein vorläufiger Tracking-Lifecycle wird zusätzlich mit
+  `(vorl.)` markiert. Er ist unabhängig vom BIB-Status.
+- **BIB:** `BIB: —` ohne Leader, `BIB: 567 ?` für `unresolved`,
+  `BIB: 567 ✓` für `plausible`. Grau = `no_attempt` oder `no_reading`,
+  rot = `unresolved`, grün = `plausible`. Das Häkchen bedeutet nur, dass
+  die konfigurierte Evidenzregel erfüllt ist; keine verifizierte Richtigkeit.
+  `no_reading` wird bei Platz zusätzlich als „OCR bisher ohne Ziffernlesung“
+  beschrieben. Weder Grau noch eine erfolglose Lesung bedeuten „keine BIB“
+  oder „verdeckt“. Das Modell unterscheidet diese Ursachen nicht.
+- **Beschriftung:** oben links innerhalb der auf das Videobild beschnittenen
+  Personenbox, mit Innenabstand, dunklem Hintergrund und weißem Text.
+  Bei wenig Platz kleinere Schrift beziehungsweise zwei Zeilen. Wenn selbst
+  Track-ID und BIB nicht in die Box passen, darf das Label die Box verlassen,
+  bleibt aber vollständig im Videobild. Die vollständige ID und Nummer haben
+  Vorrang; Zusatzzeilen werden umgebrochen und entfallen bei Platzmangel.
+  Höchstens acht Textzeilen je Box; Crossing erhält bei Zusatzdaten Vorrang. Labels werden nach dem
+  Telemetrieblock gezeichnet, damit dieser keine Kennung verdeckt. Überlappende
+  Personenboxen können weiterhin ihre Labels gegenseitig verdecken.
+- **Zusatzzeilen am Track**, soweit Platz vorhanden: Alter seit erster
+  Personenbeobachtung in Mediensekunden, ausgeführte OCR-Versuche, Anzahl
+  zugeordneter Ziffernlesungen, die letzten zwei tatsächlichen Leader-/Status-
+  Änderungen mit `known_at`, erste Lesung, erstmalige Plausibilität,
+  letzter OCR-Score, Bildanzahl und Stütze des Leaders sowie höchstens zwei
+  weitere Kandidaten. Reine Stimmenänderungen werden nicht als Statuswechsel
+  dargestellt. Lesungen sind Ziffernbeobachtungen, keine Anzahl erfolgreicher
+  Aufträge. Score und Stütze sind keine kalibrierten Wahrscheinlichkeiten.
+- **Linien und Zonen:** konfigurierte Szenenlinien orange, Zonenumrisse blau;
+  orange Punkte markieren die untere Boxmitte. Vorhandene Crossing-Ereignisse
+  zeigen Linienname, interpolierte Medienzeit und Richtung; ohne bisherige
+  Querung steht bei konfigurierter Linie `CROSS: —`. Es werden keine Fuß-
+  Keypoints erkannt. Der Boxfußpunkt kann insbesondere bei angeschnittenen
+  oder verdeckten Personen falsch liegen. Keine neue Querungsregel und keine
+  Garantie einer offiziellen Zielzeit. Mehrere Querungen bleiben in der API
+  vollständig; im Bild höchstens die letzten zwei.
+- **BIB-Regionen:** Lesungen der letzten Sekunde Medienzeit magenta.
+  Telemetrieblock: Quelle, Medienzeit, Tracks, ungelöste BIBs, Analyse-fps,
+  wartende Tracks und Aufträge, Alter des ältesten wartenden Bildes,
+  Fristreserven sowie Statuslegende. Höchstens zwei zuletzt beendete Tracks
+  bleiben zehn Sekunden als Text sichtbar; ihre alten Boxen werden nicht auf
+  das aktuelle Bild projiziert. Späte BIB-Ergebnisse aktualisieren diese
+  Anzeige aus demselben Track-Zustand. Sämtliche Details und längere Historien
+  bleiben über die [Track-API](API.md#aktueller-zustand) zugänglich.
+  Keine zweite Dekodierung, Detektion oder OCR und kein eigener Evidenzspeicher.
 - **Übergabe:** Die Analyse ruft `offer()` auf (Ein-Platz, wartet nie; ein
   noch nicht gezeichnetes Bild wird ersetzt und in `dropped` gezählt). Ein
   Render-Thread zeichnet und skaliert auf `monitoring.width`.
@@ -429,3 +487,18 @@ Mehrere Quellen oder Worker, verteilter Scheduler, Message-Broker (Redis,
 RabbitMQ, Kafka), Kubernetes, GPU-Verteilung, Plugin-System, Health-Manager
 und Ampel, Push-Transport, Schreiben in die `mediamtx.yml`, Löschen alter
 Laufdaten, Optimierung für Skilanglauf.
+
+## Telemetriefehler
+
+Der Ticker protokolliert Ausnahmen mit Traceback und versucht den nächsten
+Sekundentakt erneut. Ein fehlgeschlagener Takt wird nicht nachträglich als
+erfolgreiche Messung ausgegeben; Lücken bleiben in den Laufdaten sichtbar.
+
+## Begrenzung der Zuordnungshistorie im Dauerlauf
+
+Im Livepfad läuft die Historie für festen Bildtext nach 120 Sekunden
+Wissenszeit ab. Der Ticker räumt auch in OCR-Pausen ab; neue Versuche räumen
+vor der Zuordnung ab. Kürzlich beendete Tracks bleiben innerhalb dieses
+Fensters als Beleg für festen Bildtext erhalten. Beim Vergessen eines Tracks
+entfällt außerdem dessen Zustand in `CapturePolicy._last`. Offline bleibt
+die Zuordnungshistorie ohne gesetztes Zeitfenster unverändert.

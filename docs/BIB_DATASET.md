@@ -1,5 +1,17 @@
 # BIB-Box-Annotation und Datensatz
 
+## Teilweise lesbare Nummern
+
+Das Nummernfeld akzeptiert `?` für genau eine unbekannte Ziffer: `?49`,
+`4?9` oder `49?`. Bei teilweise lesbarer Ziel-BIB „lesbar“ wählen und
+die bekannte Ziffernfolge mit Platzhalter eintragen. Mindestens eine
+bekannte Ziffer je Alternative ist erforderlich; vollständig unlesbare
+BIB bleiben „nicht lesbar“. Bekannte Alternativen können weiterhin mit
+`/` getrennt werden. Eine gespeicherte Teilnummer ist eine vollständige
+Annotation der Unsicherheit, keine eindeutig bestätigte Startnummer.
+In der Live-v2-Auswertung dürfen Teilnummern keinen exakten richtigen
+Treffer bestätigen; sie werden getrennt als teilweise lesbar behandelt.
+
 Primärer Ort für die menschliche BIB-Box-Annotation und den daraus erzeugten
 Trainings- und Evaluationsdatensatz: Arbeitsliste, Annotationsregeln,
 Validierung, Deduplizierung, Split, COCO-Export und Archiv. Training und

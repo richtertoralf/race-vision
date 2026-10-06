@@ -26,6 +26,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Live Pipeline v1: Livedienst, Threads, Zeitmodell live, Überlast und Wiederanlauf, Telemetrie, Monitoring-Stream, Laufdaten, erster Livebetrieb | [LIVE.md](LIVE.md) |
 | Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
 | Livetest v2: Abschlussauswertung auf der Zielhardware, echte Livezeiten, blinde Ground Truth | [LIVE_TEST_V2.md](LIVE_TEST_V2.md) |
+| Skilanglauf-Startvideo: abgeschlossener OCR-Versuch, Betreiberprüfung und Archive; keine Track-Bewertung | [SKI_START_TEST_V1.md](SKI_START_TEST_V1.md) |
 | REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
 | Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 

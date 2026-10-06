@@ -67,11 +67,19 @@ Nicht sichtbare BIB zählen nicht als fehlgeschlagene Erkennung.
 `plausible` bestätigt eine Modellregel, nicht die Richtigkeit der Nummer.
 Details, falsche Ausgaben und Grenzen: [Livetest v2](docs/LIVE_TEST_V2.md).
 
-**Nächste Arbeit:** Bildauswahl/Puffer an der Linie robust machen und
-korrelierte Teillesungen besser behandeln; anschließend gezielt vergleichen.
-Die Varianten sind Versuchswerkzeuge unter `review/live_v2_*.py`, kein
-Release, und wurden nicht in den installierten Dienst übernommen. Testläufe sind
-beendet. Hardwaretausch ist kein Bestandteil der Lösung.
+**Arbeitsabschluss 2026-10-06:** Auch der anschließende
+[Skilanglauf-Leibchenversuch](docs/SKI_START_TEST_V1.md) ist beendet und
+archiviert. Wegen Sprüngen und Standbildern wird dessen Material ausschließlich
+für OCR-Einzelbildbefunde verwendet, nicht zur Bewertung von Tracks oder
+Zuordnung. Werbung, unvollständige Textregionen und falsche Ziffern bleiben
+relevante Befunde; die getesteten Auswahlregeln sind keine Produktionslösung.
+
+**Weitere Entwicklung wartet auf neues, besseres Videomaterial.** Auf Basis
+des bisherigen Videos werden keine weiteren Verbesserungen vorgenommen.
+Alle Testprozesse dieses Skilanglaufversuchs sind beendet. Review-Werkzeuge
+und bisherige Untersuchungen bleiben verfügbar; Varianten unter `review/`
+sind Versuchswerkzeuge, kein Release. Installierter Dienst unverändert,
+Hardwaretausch kein Bestandteil der Lösung.
 
 Die [Gesamtbewertung mit Untersuchungsregister](docs/ENTWICKLUNGSSTAND.md)
 ordnet sämtliche bisherigen Studien, Messmodi, Zwischenstände, Archive und

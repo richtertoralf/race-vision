@@ -91,12 +91,12 @@ rv_check_source "$SOURCE_DIR"
 installed=$(rv_read_version "$INSTALL_DIR/VERSION")
 target=$(rv_read_version "$SOURCE_DIR/VERSION")
 printf 'Installiert: %s\nZiel:        %s\n' "$installed" "$target"
-if [ "$installed" = "$target" ]; then
+if [ "$installed" = "$target" ] && rv_same_revision "$INSTALL_DIR" "$SOURCE_DIR"; then
   printf 'Bereits aktuell: %s\n' "$installed"
   UPGRADE_SUCCEEDED=true
   exit 0
 fi
-if [ -n "$REMOTE_CLONE_DIR" ] && ! rv_version_is_newer "$target" "$installed"; then
+if [ -n "$REMOTE_CLONE_DIR" ] && [ "$installed" != "$target" ] && ! rv_version_is_newer "$target" "$installed"; then
   rv_fail "Release-Stand $target ist nicht neuer als $installed; ein Remote-Downgrade wird nicht ausgeführt."
 fi
 

@@ -9,6 +9,7 @@ The real system path (sudo, systemd, pip) is validated separately.
 """
 
 import os
+import json
 import re
 import shutil
 import subprocess
@@ -79,7 +80,8 @@ class TestInstallLifecycle(unittest.TestCase):
         self.assertIn('"source": "upgrade.sh"', (opt / "BUILD").read_text())
         self.assertEqual(config.read_text(), edited)
         self.assertEqual([x.name for x in p.glob("opt/race-vision.*")], [])   # no staging or rollback left
-        self.assertIn("Bereits aktuell", self.run_script(cli, "--upgrade", "--source", self.source_with_version_again("9.0.0")))
+        # A source without git provenance is rebuilt instead of silently skipped.
+        self.assertIn("Upgrade erfolgreich", self.run_script(cli, "--upgrade", "--source", self.source_with_version_again("9.0.0")))
 
         # A failure after the swap restores the previous runtime.
         fail_env = dict(self.env, RACE_VISION_TEST_FAIL_AFTER_SWAP="1")
@@ -120,6 +122,45 @@ class TestInstallLifecycle(unittest.TestCase):
 
     def source_with_version_again(self, version: str) -> Path:
         return self.tmp / f"src-{version}"
+
+    def test_same_version_new_commit_upgrades_then_identical_commit_skips(self):
+        source = self.source_with_version("0.1.3")
+
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(source), *args], text=True).strip()
+
+        git("init", "-q")
+        git("config", "user.name", "Upgrade Test")
+        git("config", "user.email", "upgrade@example.invalid")
+        git("add", ".")
+        git("commit", "-qm", "Initial runtime")
+        first = git("rev-parse", "HEAD")
+        # Install scripts are not runtime files; install from ROOT, then use the
+        # upgrade path to establish the fixture's first revision.
+        self.run_script(ROOT / "install.sh")
+        cli = self.prefix / "usr/local/bin/race-vision"
+        self.run_script(cli, "--upgrade", "--source", source)
+        opt = self.prefix / "opt/race-vision"
+        config = self.prefix / "etc/race-vision/race-vision.yml"
+        original_config = config.read_bytes()
+        (source / "README.md").write_text("New commit with unchanged version\n")
+        git("add", "README.md")
+        git("commit", "-qm", "Same-version correction")
+        second = git("rev-parse", "HEAD")
+        self.assertNotEqual(first, second)
+        out = self.run_script(cli, "--upgrade", "--source", source)
+        self.assertIn("Upgrade erfolgreich: 0.1.3 -> 0.1.3", out)
+        self.assertEqual(json.loads((opt / "BUILD").read_text())["commit"], second)
+        self.assertEqual(config.read_bytes(), original_config)
+        self.assertIn("Bereits aktuell", self.run_script(cli, "--upgrade", "--source", source))
+        # Legacy abbreviated BUILD revisions still identify an identical runtime.
+        build = json.loads((opt / "BUILD").read_text())
+        build["commit"] = second[:7]
+        (opt / "BUILD").write_text(json.dumps(build))
+        self.assertIn("Bereits aktuell", self.run_script(cli, "--upgrade", "--source", source))
+        (source / "README.md").write_text("Uncommitted operator correction\n")
+        self.assertIn("Upgrade erfolgreich", self.run_script(cli, "--upgrade", "--source", source))
+        self.assertTrue(json.loads((opt / "BUILD").read_text())["dirty"])
 
     def env_with_python(self, version: str) -> dict:
         """The staging environment with a python3 on PATH that reports ``version``."""

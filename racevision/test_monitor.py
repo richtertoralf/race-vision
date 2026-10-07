@@ -64,6 +64,77 @@ class TestMonitorEvidence(unittest.TestCase):
                     self.assertLessEqual(panel[2], min(960,box[2]))
                     self.assertLessEqual(panel[3], min(540,box[3]))
 
+class TestCompetitionMonitor(unittest.TestCase):
+    def test_alpha_background_preserves_underlying_pixels(self):
+        import numpy as np
+        from .monitor import render
+        image = np.full((540,960,3), 200, dtype=np.uint8)
+        label = TrackLabel(27,(100,100,400,450),'confirmed','136','plausible',summary=['OCR 7/4'])
+        translucent = render(image,[label],'',960,background_opacity=0.5)
+        opaque = render(image,[label],'',960,background_opacity=1)
+        clear = render(image,[label],'',960,background_opacity=0)
+        # Inside the panel, away from border/text; background carries information.
+        self.assertTrue(90 < translucent[104,104,0] < 120)
+        self.assertEqual(opaque[104,104,0],12)
+        self.assertEqual(clear[104,104,0],200)
+        self.assertEqual(translucent[500,500,0],200)
+
+    def test_normal_view_keeps_counters_even_for_tiny_box(self):
+        draw = ImageDraw.Draw(Image.new('RGB',(960,540)))
+        for box in ((955,535,970,550),(1,0,40,30),(100,100,150,400)):
+            label = TrackLabel(191,box,'provisional','84','unresolved',summary=['OCR 5/2'])
+            panel,lines,font = label_layout(draw,label,box,(960,540),16)
+            self.assertIn('OCR 5/2',lines)
+            self.assertIn('84','\n'.join(lines))
+            self.assertNotIn('vorl.','\n'.join(lines))
+            self.assertLessEqual(panel[2],960)
+            self.assertLessEqual(panel[3],540)
+            self.assertGreaterEqual(font.size,12)
+
+    def test_long_track_details_use_first_transition_not_latest_bib_known_at(self):
+        view=TrackView('r',31,0,40,0,'confirmed',(100,100,400,500))
+        view.bib={'leader':'136','status':'plausible','known_at':39}
+        view.bib_timeline=[{'leader':'136','status':'unresolved','known_at':10},
+                           {'leader':'136','status':'plausible','known_at':12},
+                           {'leader':'136','status':'plausible','known_at':39}]
+        before=copy.deepcopy(view)
+        label=track_label(view)
+        self.assertIn('Alter 40.0s',label.details)
+        self.assertIn('Track: confirmed',label.details)
+        self.assertIn('Erstmals plausibel 12.00s',label.details)
+        self.assertFalse(any('39.00s' in text for text in label.details))
+        draw=ImageDraw.Draw(Image.new('RGB',(960,540)))
+        _,normal,_=label_layout(draw,label,label.bbox,(960,540),16)
+        _,details,_=label_layout(draw,label,label.bbox,(960,540),16,True)
+        self.assertNotIn('Alter 40.0s',normal)
+        self.assertIn('Alter 40.0s',details)
+        self.assertIn('Track: confirmed',details)
+        self.assertEqual(view,before)
+
+    def test_opacity_and_font_configuration_validation(self):
+        from .live_config import parse,ConfigError
+        for key,value in [('background_opacity',-0.1),('background_opacity',1.1),
+                          ('background_opacity',float('nan')),('font_size',10),('font_size',29)]:
+            with self.subTest(key=key,value=value),self.assertRaises(ConfigError):
+                parse({'source':{'id':'a','url':'rtsp://localhost/a'},'monitoring':{key:value}})
+
+    def test_status_colors_and_dense_edge_rendering_in_both_modes(self):
+        import numpy as np
+        from .monitor import render,STATUS_COLORS
+        self.assertEqual(STATUS_COLORS['no_attempt'],STATUS_COLORS['no_reading'])
+        self.assertNotEqual(STATUS_COLORS['unresolved'],STATUS_COLORS['plausible'])
+        image=np.full((540,960,3),180,dtype=np.uint8)
+        boxes=[(-20,-20,200,400),(750,-30,980,350),(-20,400,130,600),
+               (935,510,970,560),(100,80,300,450),(120,80,330,450)]
+        labels=[TrackLabel(i,box,'confirmed',None if i%3==0 else '136',
+                          ['no_attempt','unresolved','plausible'][i%3],
+                          details=['Alter 40.0s','OCR: 7 / Les.: 4'],summary=['OCR 7/4'])
+                for i,box in enumerate(boxes)]
+        for detailed in (False,True):
+            result=render(image,labels,'START | 2 fps | Tracks 6 | ? 2 | Q 4\nrun example',960,detailed=detailed)
+            self.assertEqual(result.shape,image.shape)
+            self.assertGreater(np.count_nonzero(result != image),0)
+
 
 if __name__ == '__main__':
     unittest.main()

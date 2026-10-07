@@ -52,7 +52,7 @@ def provenance() -> str:
 
 def usage() -> str:
     return ("Usage: race-vision --version | --upgrade [--source PATH] | "
-            "check [--config PATH] [--config-only] | run [--config PATH]")
+            "check [--config PATH] [--profile NAME] [--config-only] | run [--config PATH] [--profile NAME]")
 
 
 def main(arguments: list[str]) -> int:

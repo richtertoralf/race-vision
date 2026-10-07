@@ -1,5 +1,13 @@
 # Live Pipeline v1
 
+**Field Baseline 0.1.3 (2026-10-07):** `build_extractor("doctr")` erzeugt
+`FastDoctrSpotter` (V7 MobileNet@384/PARSeq, Rumpfcrop x 0,05–0,95 und
+y 0,15–0,85). Normale Detection/Tracking/Capture/Scheduler/v3 unverändert;
+keine P2- oder FinishWindow-Logik. Freigegeben für Beobachtung und API-Konsum,
+keine ungeprüfte Identitäts-/Ergebnisentscheidung. `plausible` kann falsch
+sein und korrigiert werden. [Messwerte und akzeptierter Fall 107 → 507](FIELD_BASELINE_0_1_3.md).
+Die historischen Tabellen unten beschreiben ihren jeweils datierten Stand.
+
 Die Monitoring-Kopfzeile zeigt zusätzlich die Warteschlange: unterschiedliche
 Tracks mit wartenden Leseaufträgen, Anzahl der Aufträge und Alter des ältesten
 wartenden Bildes in Mediensekunden. Das Alter ist keine geschätzte Dauer bis
@@ -328,52 +336,100 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
 
 ## Monitoring-Stream
 
+### Bestandsaufnahme und Wettkampfansicht, 2026-10-07
+
+Der Renderer und die Übergabe wurden vollständig geprüft. Keine zweite
+Datenstruktur für Tracking/OCR wird aufgebaut. Verfügbare Daten und Anzeige:
+
+| Vorhandene Quelle | Normal (`details: false`) | Details (`details: true`) |
+|---|---|---|
+| Track-ID, aktuelle Personenbox | Dauerhaft, alle Personen unabhängig von Rolle | Ebenso |
+| Technischer Lifecycle | Keine BIB-Bestätigung daraus ableiten | Explizit `Track: provisional/confirmed`; `(vorl.)` in voller Beschriftung |
+| BIB-Leader und technischer Regelstatus | Nummer `?` unresolved / `✓` plausible / `—` ohne Lesung | Ebenso, mit vorhandenen tatsächlichen Statuswechseln |
+| `view.attempts`, `view.readings` | `OCR 7/4`, auch als benachbartes Panel bei kleiner Box | Ausgeschriebene Zähler; Alter hat Vorrang |
+| `first_seen`, `last_seen` | Kein Alter in der Standardzeile | `Alter 40.0s`, beobachtete Medienzeitspanne |
+| `bib_timeline` | Aktueller Zustand | Erstmaliges plausible aus erstem passenden Timeline-Eintrag, nicht `bib.known_at`; letzte tatsächliche Leader-/Statuswechsel |
+| Zugeordnete Lesungen | Anzahl | Erste Wissenszeit, letzter OCR-Score, vorhandene Regionen der letzten Sekunde |
+| Kandidaten, Frames, Stütze | Keine zusätzliche Historie | Vorhandene Alternativen/Evidenz bei Platz |
+| Szenenlinien/-zonen, scene_events | Konfigurierte Geometrie | Zusätzlich vorhandene Querungszeiten/Name/Richtung und Boxunterkante als Hilfspunkt |
+| Globale Telemetrie | Profil/source.id, fps, aktive Tracks, unresolved, Queuejobs/-tracks; Run-ID, Version/Commit klein | Zusätzlich ältestes wartendes Bild und Fristreserve |
+| Grund fehlender OCR, Pending pro Track | Nicht ausreichend im übergebenen TrackView vorhanden | **Nicht erfunden**; keine Ursache aus null Attempts ableiten |
+
+**Vorher:** Diese Daten waren bereits vorhanden; Standardpanels enthielten
+zusätzlich Alter/Querung und deckten Bildflächen vollständig ab. Bei Platzmangel
+konnten OCR-Zähler entfallen und Schrift bis zehn Pixel schrumpfen. Alternative
+Labelpositionen hatten keine ausdrückliche Zuordnungslinie; nachfolgende Boxen
+konnten bereits gezeichnete Texte kreuzen. Der Kopf bestand aus drei Zeilen.
+
+**Jetzt:** Standardpanels zeigen nur ID/BIB und Attempts/Readings. Ein kleines
+Personenrechteck wird nicht mit Diagnosezeilen gefüllt; notwendige Zähler stehen
+in einem kompakten benachbarten Panel. Bevorzugte Schrift 16 px bei 960-px-Ausgabe,
+normalerweise mindestens 12 px; nur außergewöhnlich lange Texte bei sehr
+schmaler Gesamtausgabe benötigen kleinere Schrift. Kollisionen mit anderen
+Panels und Personenboxen werden bei der Positionierung berücksichtigt.
+Ausweichende Panels werden mit einer farbigen Linie und einem Ankerpunkt mit
+der eigenen Box verbunden. Die Platzierungsreihenfolge ist nach Track-ID stabil;
+keine neue zeitliche Layout-/Trackinghistorie wird geführt. Sämtliche Boxen
+werden vor sämtlichen Labels gezeichnet.
+
+Textflächen einschließlich des Kopfes sind halbtransparent; Schrift und
+Umrisse bleiben deckend. Einstellbar ausschließlich für die Darstellung:
+
+```yaml
+monitoring:
+  details: false
+  background_opacity: 0.55  # 0 transparent, 1 deckend
+  font_size: 16             # 12–28 px
+```
+
+Der Kopf nutzt zwei Zeilen, z. B. `START | 2.0 fps | Tracks 8 | ? 3 | Q 4
+jobs/2 tracks`, darunter Run-ID/Version/Commit. Im Detailmodus kommen vorhandene
+Queueinformationen hinzu. Die globale Queue ist **nicht** der Grund für einen
+bestimmten Track ohne Lesung. ID-Sprünge, nicht getrackte Athleten und
+Helfertracks können visuell erkannt werden; der Monitor diagnostiziert sie
+nicht automatisch. Vorhandene Rollen werden nicht zu Athletenwahrheit umgedeutet.
+
+Auch transparente Flächen und Kollisionsauswahl können in einem dichten Feld
+nicht alle Texte gleichzeitig ohne Überdeckung zeigen. Die Ursprungsbilder
+bleiben in der unabhängigen LPE/MediaMTX-Aufzeichnung erhalten. Scene-Profilierung
+ist höchstens Folgearbeit, hier nicht implementiert. Streamprofile sind unverändert.
+
+
 - **Bildquelle:** das Bild, das die Analyse gerade verarbeitet hat (②) – keine
   eigene Dekodierung. Bei ~1 analysiertem Bild/s ruckelt der Stream sichtbar.
-- **Inhalt**, nur vorhandener Zustand: Personenbox und permanente Track-ID
-  `T<id>` aus ④. Ein vorläufiger Tracking-Lifecycle wird zusätzlich mit
-  `(vorl.)` markiert. Er ist unabhängig vom BIB-Status.
-- **BIB:** `BIB: —` ohne Leader, `BIB: 567 ?` für `unresolved`,
-  `BIB: 567 ✓` für `plausible`. Grau = `no_attempt` oder `no_reading`,
-  rot = `unresolved`, grün = `plausible`. Das Häkchen bedeutet nur, dass
-  die konfigurierte Evidenzregel erfüllt ist; keine verifizierte Richtigkeit.
-  `no_reading` wird bei Platz zusätzlich als „OCR bisher ohne Ziffernlesung“
-  beschrieben. Weder Grau noch eine erfolglose Lesung bedeuten „keine BIB“
-  oder „verdeckt“. Das Modell unterscheidet diese Ursachen nicht.
-- **Beschriftung:** oben links innerhalb der auf das Videobild beschnittenen
-  Personenbox, mit Innenabstand, dunklem Hintergrund und weißem Text.
-  Bei wenig Platz kleinere Schrift beziehungsweise zwei Zeilen. Wenn selbst
-  Track-ID und BIB nicht in die Box passen, darf das Label die Box verlassen,
-  bleibt aber vollständig im Videobild. Die vollständige ID und Nummer haben
-  Vorrang; Zusatzzeilen werden umgebrochen und entfallen bei Platzmangel.
-  Höchstens acht Textzeilen je Box; Crossing erhält bei Zusatzdaten Vorrang. Labels werden nach dem
-  Telemetrieblock gezeichnet, damit dieser keine Kennung verdeckt. Überlappende
-  Personenboxen können weiterhin ihre Labels gegenseitig verdecken.
-- **Zusatzzeilen am Track**, soweit Platz vorhanden: Alter seit erster
-  Personenbeobachtung in Mediensekunden, ausgeführte OCR-Versuche, Anzahl
-  zugeordneter Ziffernlesungen, die letzten zwei tatsächlichen Leader-/Status-
-  Änderungen mit `known_at`, erste Lesung, erstmalige Plausibilität,
-  letzter OCR-Score, Bildanzahl und Stütze des Leaders sowie höchstens zwei
-  weitere Kandidaten. Reine Stimmenänderungen werden nicht als Statuswechsel
-  dargestellt. Lesungen sind Ziffernbeobachtungen, keine Anzahl erfolgreicher
-  Aufträge. Score und Stütze sind keine kalibrierten Wahrscheinlichkeiten.
-- **Linien und Zonen:** konfigurierte Szenenlinien orange, Zonenumrisse blau;
-  orange Punkte markieren die untere Boxmitte. Vorhandene Crossing-Ereignisse
-  zeigen Linienname, interpolierte Medienzeit und Richtung; ohne bisherige
-  Querung steht bei konfigurierter Linie `CROSS: —`. Es werden keine Fuß-
-  Keypoints erkannt. Der Boxfußpunkt kann insbesondere bei angeschnittenen
-  oder verdeckten Personen falsch liegen. Keine neue Querungsregel und keine
-  Garantie einer offiziellen Zielzeit. Mehrere Querungen bleiben in der API
-  vollständig; im Bild höchstens die letzten zwei.
+- **Inhalt**, nur vorhandener Zustand: Personenbox und permanente technische
+  Track-ID `T<id>`. Standard: `T4039  84 ✓`, `T4906  3 ?` oder `T12  —`.
+  Grau = `no_attempt`/`no_reading` (keine Ziffernlesung), rot = `unresolved`,
+  grün = `plausible`. Das Häkchen ist keine verifizierte richtige BIB;
+  Track-`confirmed` wird nicht als BIB-Bestätigung ausgegeben.
+- **Kompakte Zusatzzeile:** `OCR 16/15` bedeutet ausgeführte eigene
+  Versuche / zugeordnete Ziffernlesungen. Lesungen sind keine Anzahl erfolgreicher Jobs und können
+  mehrere Regionen oder zugeordnete Nachbarlesungen umfassen. Das Trackalter steht in der Detailansicht. Bei Platzmangel
+  entfallen optionale Details, nicht ID/Nummer oder die vorhandenen Zähler.
+- **Positionierung:** bevorzugt innerhalb der beschnittenen Personenbox mit
+  kontrastierendem Hintergrund. Kleine Boxen erhalten kleinere beziehungsweise
+  zweizeilige Labels. Alternative Boxecken oder nahe Bildpositionen reduzieren
+  Überschneidungen bereits platzierter Panels. In dichten Szenen bleibt
+  unvermeidbare Überlappung möglich; keine Layoutlogik kann allen Text auf
+  beliebig wenig Fläche darstellen.
+- **Standardkopf:** Profil/Quellenkennung, Analyse-fps, wartende Jobs/Tracks,
+  aktive Tracks und ungelöste BIB. Version/Commit (`*` bei lokal geändertem
+  Checkout) und Run-ID zur Zuordnung. Keine langen Evidenzhistorien im
+  Standardbild. Vollständige Telemetrie bleibt in der API.
+- **Ausführliche Ansicht:** `monitoring.details: true` zeigt die vorhandenen
+  längeren Trackdetails, erste Plausibilität, tatsächliche Statuswechsel,
+  OCR-Score, Stütze/Alternativen und Fristreserven. Keine künstlichen
+  Verdeckungs-/Abwesenheits-/Athletenzustände. Tracking-`(vorl.)` bezeichnet
+  ausschließlich den technischen Lifecycle. Höchstens acht Zeilen je Box.
+- **Linien/Zonen:** konfigurierte Szenenlinien orange, Zonenumrisse blau;
+  orange Punkte markieren in der Detailansicht die untere Boxmitte.
+  Vorhandene Querungen zeigen dort Name/Zeit/Richtung. Ohne
+  vorhandene Linie wird keine Querung erfunden. Keine Fuß-Keypoints und
+  keine Garantie offizieller Start-/Zielzeit.
 - **BIB-Regionen:** Lesungen der letzten Sekunde Medienzeit magenta.
-  Telemetrieblock: Quelle, Medienzeit, Tracks, ungelöste BIBs, Analyse-fps,
-  wartende Tracks und Aufträge, Alter des ältesten wartenden Bildes,
-  Fristreserven sowie Statuslegende. Höchstens zwei zuletzt beendete Tracks
-  bleiben zehn Sekunden als Text sichtbar; ihre alten Boxen werden nicht auf
-  das aktuelle Bild projiziert. Späte BIB-Ergebnisse aktualisieren diese
-  Anzeige aus demselben Track-Zustand. Sämtliche Details und längere Historien
-  bleiben über die [Track-API](API.md#aktueller-zustand) zugänglich.
-  Keine zweite Dekodierung, Detektion oder OCR und kein eigener Evidenzspeicher.
+  Alle längeren Historien und Diagnosen bleiben über die
+  [Track-API](API.md) erreichbar. Keine zweite Detektion, OCR oder
+  eigener Evidenzspeicher. Keine Rohvideoaufzeichnung.
 - **Übergabe:** Die Analyse ruft `offer()` auf (Ein-Platz, wartet nie; ein
   noch nicht gezeichnetes Bild wird ersetzt und in `dropped` gezählt). Ein
   Render-Thread zeichnet und skaliert auf `monitoring.width`.

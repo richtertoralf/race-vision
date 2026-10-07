@@ -116,7 +116,7 @@ Modells zu klären. Die Holdout-Videos werden nur zur Evaluation verwendet.
 | | |
 |---|---|
 | Paket | `python-doctr` 1.1.0 – **Apache-2.0** (Paketmetadaten und `LICENSE` im Repository <https://github.com/mindee/doctr>) |
-| Modelle | Livedienst und OCR-Versuch: `db_resnet50` (Textdetektion) + `parseq` (Erkennung); Smoke-Test: `db_mobilenet_v3_large` |
+| Modelle | Field Baseline 0.1.3: `db_mobilenet_v3_large` @384 + `parseq`; historischer Livedienst/OCR-Versuch: `db_resnet50` + `parseq` |
 | Gewichte | vom Herausgeber Mindee über `doctr-static.mindee.com` bereitgestellt, von docTR beim ersten Gebrauch geladen |
 | Verwendung | optionale Abhängigkeit `requirements-ocr.txt`; Leser `racevision/doctr_reader.py` im Livedienst (`bib.extractor: doctr`), experimentell |
 

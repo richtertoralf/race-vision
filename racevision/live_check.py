@@ -174,7 +174,7 @@ class Report:
             print(f"  {what:{self.WIDTH}s} {level:5s} {detail}".rstrip())
 
 
-def run_check(path: str, config_only: bool = False) -> int:
+def run_check(path: str, config_only: bool = False, profile: str | None = None) -> int:
     print("Race Vision configuration check\n")
     print(f"Configuration:\n  {path}\n")
     report = Report()
@@ -198,7 +198,7 @@ def run_check(path: str, config_only: bool = False) -> int:
         report.add("Configuration syntax", "FAIL", str(exc).replace("\n", "\n  "), "configuration syntax")
         return failed()
     try:
-        config = parse(data, path)
+        config = parse(data, path, profile)
     except ConfigError as exc:
         key, detail = _error_key(str(exc))
         report.add("Configuration schema", "FAIL", detail, key)

@@ -6,13 +6,100 @@ sowie das Kommando `race-vision`. Was der Dienst tut, steht in
 [LIVE.md](LIVE.md), die API in [API.md](API.md). Für die Entwicklung im
 Checkout gilt [DEVELOPMENT.md](DEVELOPMENT.md).
 
-**Stand (2026-09-27):** `install.sh`, `upgrade.sh` und `uninstall.sh`
+**Historischer Erstbetrieb (2026-09-27):** `install.sh`, `upgrade.sh` und `uninstall.sh`
 sind implementiert und in einem Staging-Präfix automatisch getestet.
 Zielplattform ist Ubuntu 26.04 LTS mit Python 3.14. Die Installation mit
 `sudo` ist dort erfolgreich getestet (Version 0.1.1), `race-vision check`
 gegen eine aktive RTSP-Quelle ebenso. Der **dauerhafte Livebetrieb ist nicht
 validiert:** Unter Last wuchs die Auftragswarteschlange; der Dienst wurde
 gestoppt und deaktiviert (siehe [Geprüft](#geprüft)).
+
+## Field-Baseline: eine Quelle beobachten
+
+Version 0.1.3 ist die Field Baseline für betreute Live-Beobachtung,
+Monitoring, Datensammlung, API-Konsum und spätere Auswertung. Der normale
+Leser ist FastDoctrSpotter (V7 MobileNet@384 + PARSeq, Rumpfcrop).
+Detektion, Tracking, v3, CapturePolicy und Scheduler bleiben unverändert;
+P2-/FinishWindow-Varianten werden nicht übernommen.
+`plausible` ist keine sichere Teilnehmeridentität. Ungeprüfte automatische
+Ergebnisentscheidungen und Korrekturen von Zeitnehmerdaten sind nicht
+freigegeben. Der akzeptierte Fehler 107 → 507 und Messwerte stehen in
+[Field Baseline 0.1.3](FIELD_BASELINE_0_1_3.md); Einsatzgrenzen in der
+[Capability Matrix](RACE_VISION_CAPABILITY_MATRIX.md).
+
+Die Betreiberdatei bleibt `/etc/race-vision/race-vision.yml`; im Checkout
+ist `config/race-vision.yml` die Vorlage. Folgende Ergänzung ist optional:
+
+```yaml
+profile: finish
+profiles:
+  start:
+    source_url: rtsp://127.0.0.1:8554/start-live
+    monitor_url: rtsp://127.0.0.1:8554/start-racevision
+  course01:
+    source_url: rtsp://127.0.0.1:8554/course01-live
+    monitor_url: rtsp://127.0.0.1:8554/course01-racevision
+  finish:
+    source_url: rtsp://127.0.0.1:8554/finish-live
+    monitor_url: rtsp://127.0.0.1:8554/finish-racevision
+monitoring:
+  enabled: true
+  details: false
+  background_opacity: 0.55
+  font_size: 16
+```
+
+Lokale Beispieladressen, keine Produkteigenschaft. Ein Profil überschreibt
+nur `source.id` (Profilname), `source.url` und `monitoring.publish_url`.
+Ohne `monitor_url` wird das Ziel wie bisher aus der Quelle abgeleitet.
+Andere Einstellungen bleiben gemeinsam und unverändert. Das sind
+**Streamprofile**, keine kameratypabhängigen Erkennungsprofile. Eine vorhandene
+`scene.file` muss weiterhin zur ausgewählten Kamera passen; Profile wählen
+keine neue Linien-/Zonengeometrie aus. Es wird genau
+eine Quelle analysiert; keine automatische Umschaltung oder Parallelverarbeitung.
+
+`profile: ""` beziehungsweise ein fehlendes Profil erhält den bisherigen
+`source`-/`monitoring`-Mechanismus. `--profile` überschreibt die Dateiauswahl:
+
+```bash
+./race-vision check --config config/race-vision.yml --profile finish --config-only
+./race-vision run --config config/race-vision.yml --profile finish
+```
+
+Für den installierten systemd-Dienst genügt die Dateiauswahl `profile: finish`
+mit `monitoring.enabled: true`; dessen vorhandener `ExecStart` braucht keine
+Änderung. Nach Installation dieser Codeversion und Prüfung der Betreiberdatei:
+
+```bash
+sudo race-vision check
+sudo systemctl start race-vision
+sudo systemctl stop race-vision
+```
+
+Für eine geänderte laufende Konfiguration ist ein Neustart erforderlich.
+SIGINT/SIGTERM beenden den Lauf; RTSP-Reconnect und neue Run-ID bleiben wie
+bisher. Versionsnummer stammt aus `VERSION`, Commit/Branch/Dirty-Flag aus
+Git beziehungsweise dem installierten `BUILD`. Ein Dirty-Flag weist lokale
+Änderungen aus; dieser Arbeitsstand ist kein neues Release.
+
+Status/API: `http://127.0.0.1:8780/api/v1/status`, Tracks unter `/api/v1/tracks`,
+Nummern unter `/api/v1/bibs`, Änderungen über `/api/v1/events?since=<cursor>`.
+Vertrag und weitere Endpunkte: [API](API.md). Der Monitoring-Stream wird an
+die wirksame `monitor_url` publiziert. MediaMTX muss diesen Pfad zulassen;
+Viewer/WebRTC/HLS werden dort bereitgestellt, nicht durch Race Vision.
+Beispiel bei entsprechendem MediaMTX-WebRTC-Port:
+`http://127.0.0.1:8889/finish-racevision/`.
+
+Race Vision startet/stoppt **keinen Recorder**, steuert weder LPE noch
+MediaMTX, schreibt keine Produktionsergebnisse zurück und sendet keine BIB
+aktiv an Consumer. Rohstreamaufzeichnung bleibt bei LPE/MediaMTX.
+Die bestehenden JSONL-Analyse-/Diagnosedaten unter `storage.dir` bleiben
+unverändert; sie sind keine Videoaufzeichnung. Es werden keine neuen
+Video-/Crop-Recorder ergänzt.
+
+Bei einem Upgrade bleibt die vorhandene Betreiberdatei unverändert.
+Installations- und Dienstzustand eines konkreten Rechners sind gesondert
+zu prüfen; die Release-Version allein bestätigt keine Boot-Bereitschaft.
 
 ## Voraussetzungen
 

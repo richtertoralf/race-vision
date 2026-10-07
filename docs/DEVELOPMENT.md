@@ -58,7 +58,7 @@ Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
 .venv/bin/python -B -m unittest racevision.test_tracking racevision.test_m2 \
   racevision.test_m21 racevision.test_m3a racevision.test_contracts racevision.test_context \
   racevision.test_bib_evidence racevision.test_bib_track racevision.test_scene \
-  racevision.test_moments racevision.test_monitor racevision.test_live racevision.test_live_check racevision.test_install
+  racevision.test_moments racevision.test_doctr_reader racevision.test_monitor racevision.test_field_baseline racevision.test_live racevision.test_live_check racevision.test_install
 ```
 
 `test_live` prüft Konfiguration, Ereignis-Cursor, Zustand, Late Binding,
@@ -126,3 +126,59 @@ Beispiele, keine Produkteigenschaft. Einzelheiten:
 - `git diff --check` und `git status` prüfen,
 - geändertes Verhalten an der zuständigen Dokumentationsstelle nachführen
   ([INDEX.md](INDEX.md)).
+
+## Field-Baseline-Prüfung 2026-10-07
+
+Neue Tests in `racevision.test_field_baseline`: Profilauswahl/Vorrang,
+Quell-/Publish-URL und Ableitung, ungültige Profile/Rückkopplung, unveränderte
+Erkennungseinstellungen, Statusfelder/Passwortmaskierung, kompakte echte
+Zähler, kurze/lange Nummern an allen Bildrändern, benachbarte Panels,
+kompakte Kopfzeile und Stop des Publishers.
+
+Kurzer echter Smoke-Test aus dem Checkout mit `finish-live`, ausgewähltem
+Profil `finish`, eigenem API-Port 8793 und Publish-Pfad
+`racevision-field-smoke`: sechs analysierte Bilder, 30 publizierte Bilder,
+keine Monitor-Drops/Restarts; SIGTERM, Exit-Code 0 nach insgesamt 41,28 s
+inklusive Modellstart. Keine Videoaufzeichnung. Lokaler Nachweis:
+`debug/field-smoke/result.json` und `service.log` (nicht versionierte
+Diagnosedaten). Kein Langtest, kein Qualitätsbenchmark, keine Änderung am
+installierten Dienst. Smoke-Stand war Version 0.1.2, Commit 18db6cb mit
+lokalen Änderungen; kein Release. Die abschließende Verkleinerung der
+Metadatenzeile wurde anschließend durch Renderer-/Integrationstests geprüft.
+
+Der direkte Lauf von Monitor/Live/Check hatte einen Fehler aufgrund des
+vorhandenen Kontos `racevision` und des unzugänglichen temporären Testordners
+(siehe bekannte Einschränkung oben). Derselbe Testsatz plus neue Tests
+besteht mit einer ausschließlich im Testlauf gesetzten Attrappe
+`live_check._service_account -> None`. Der produktive Rechtecheck bleibt
+unverändert; keine Berechtigungen wurden für den Test gelockert.
+
+## Wettkampfmonitor-Prüfung 2026-10-07
+
+53 Tests aus `test_monitor`, `test_field_baseline`, `test_live` und
+`test_live_check` bestanden; derselbe dokumentierte `_service_account`-Mock
+für den umgebungsabhängigen Rechtecheck wie oben. Neue Fälle prüfen
+halbtransparente Hintergründe einschließlich vollständig transparent/deckend,
+OCR-Zähler auch bei winzigen Boxen, alle Bildränder, dichte/überlappende Boxen,
+keine Lesung/unresolved/plausible, 40-s-Track, Lifecycle-Trennung,
+erste Plausibilität aus Timeline statt letzter `bib.known_at`, Normal-/Detailmodus
+und ungültige Transparenz-/Schriftgrößenwerte. Kein Langtest.
+
+Echter kurzer RTSP-Smoke-Test: Run `20261007T112254-9d40d9`, Quelle
+`finish-live`, separates Monitoring `racevision-monitor-smoke` und API-Port
+8793; 15 analysierte und 81 publizierte Bilder, keine Monitor-Drops/Restarts,
+SIGTERM und Exit-Code 0, 22,93 s einschließlich Start/Stop. Beispielbilder
+`debug/monitor-usability-smoke-20261007/normal.png` und `details.png` sind
+nachträgliche Renderings **desselben letzten tatsächlich analysierten Frames
+mit den tatsächlich übergebenen Trackdaten**, keine erfundenen BIBs. Die
+Detailansicht wurde aus diesem Snapshot gerendert; der kurze Publish-Test
+nutzte die Normalansicht. `snapshot.json`, `result.json`, `service.log` und
+`images.manifest.json` sichern Kontext/Prüfsummen lokal, nicht versioniert.
+Die abschließende Priorisierung der ersten Plausibilität wurde durch Tests
+verifiziert; die Beispielbilder enthalten noch keine plausible BIB. Keine fortlaufende
+Rohvideoaufzeichnung; keine historischen Testdaten geändert.
+
+Die Bilder zeigen die Lesbarkeit des Monitors, nicht einen Qualitätsnachweis
+für BIB/Tracking. Dichte Diagnosepanels können sich weiter überdecken.
+Erkennungsalgorithmen, CapturePolicy, Scheduler und Evidenz wurden bei diesem
+Auftrag nicht verändert; Profile und Dienstinstallation ebenfalls nicht.

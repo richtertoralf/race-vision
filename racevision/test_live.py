@@ -470,5 +470,89 @@ class TestLiveService(unittest.TestCase):
             self.assertEqual((status["publish_url"], status["publish_url_derived"]), (url, derived))
 
 
+class TestSourceRetryLogging(unittest.TestCase):
+    def serve_script(self, probes, run_reasons=()):
+        from unittest.mock import Mock, patch
+        from .live import LiveService
+        from .video import VideoError
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        config = parse({"source": {"id": "cam", "url": "rtsp://user:secret@localhost/cam"},
+                        "storage": {"dir": tmp.name}, "api": {"enabled": False},
+                        "bib": {"extractor": "none"}, "monitoring": {"enabled": False}})
+        service = LiveService(config, detector=FakeDetector(), tracker_factory=lambda: None)
+        clock = [0.0]
+        waits, states = [], []
+        remaining = iter(probes)
+
+        def probe():
+            result = next(remaining, None)
+            if result is None:
+                service.stop.set()
+                raise VideoError("final failure")
+            if isinstance(result, str):
+                raise VideoError(result)
+            return result
+
+        def wait(delay):
+            if not service.stop.is_set():
+                waits.append(delay)
+                states.append(dict(service.state.source_status))
+                clock[0] += delay
+
+        service.source.probe = Mock(side_effect=probe)
+        reasons = iter(run_reasons)
+
+        def run_once(info):
+            reason = next(reasons)
+            if reason == "stopped":
+                service.stop.set()
+            return reason
+
+        service.run_once = Mock(side_effect=run_once)
+        with patch("racevision.live.threading.Thread"), \
+             patch("racevision.live.time.monotonic", side_effect=lambda: clock[0]), \
+             patch.object(service.stop, "wait", side_effect=wait), \
+             self.assertLogs("racevision.live", level="DEBUG") as logs:
+            self.assertEqual(service.serve(), 0)
+        self.assertNotIn("secret", "\n".join(logs.output))
+        return waits, states, logs.records
+
+    def test_long_outage_throttles_warnings_and_keeps_retries_and_status_current(self):
+        failures = [f"failure {i}" for i in range(28)]
+        waits, states, records = self.serve_script(failures)
+        self.assertEqual(waits, [1, 2, 4, 8, 16] + [30] * 23)
+        for state, error in zip(states, failures):
+            self.assertFalse(state["connected"])
+            self.assertEqual(state["state"], "unreachable")
+            self.assertEqual(state["error"], error)
+        warnings = [r.getMessage() for r in records if r.levelname == "WARNING"]
+        self.assertEqual(len(warnings), 7)  # Five early warnings, two reminders.
+        self.assertEqual(sum("source still unavailable" in m for m in warnings), 2)
+        self.assertTrue(any(r.levelname == "DEBUG" for r in records))
+
+    def test_connection_and_loss_reset_outage_logging(self):
+        waits, _, records = self.serve_script(
+            ["missing"] * 16 + [object()] + ["missing again"] * 6 + [object()],
+            ["end of stream", "decoder: connection closed"])
+        self.assertEqual(waits, [1, 2, 4, 8, 16] + [30] * 11 + [1] +
+                         [1, 2, 4, 8, 16, 30] + [1])
+        messages = [r.getMessage() for r in records]
+        self.assertEqual(sum(m.startswith("source connected ") for m in messages), 2)
+        self.assertEqual(sum(m.startswith("source lost ") for m in messages), 2)
+        self.assertEqual(sum("missing again" in m and r.levelname == "WARNING"
+                             for m, r in zip(messages, records)), 5)
+
+    def test_shutdown_does_not_report_source_loss(self):
+        _, _, records = self.serve_script([object()], ["stopped"])
+        self.assertEqual(sum(r.getMessage().startswith("source connected ") for r in records), 1)
+        self.assertFalse(any(r.getMessage().startswith("source lost ") for r in records))
+
+    def test_analysis_failure_is_not_reported_as_source_loss(self):
+        _, _, records = self.serve_script([object()], ["analysis error: ValueError: bad frame"])
+        self.assertFalse(any(r.getMessage().startswith("source lost ") for r in records))
+
+
 if __name__ == "__main__":
     unittest.main()

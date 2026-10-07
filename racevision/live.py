@@ -119,9 +119,9 @@ def build_extractor(name: str):
     if name == "none":
         return None
     if name == "doctr":
-        from .doctr_reader import DoctrSpotter
+        from .doctr_reader import FastDoctrSpotter
 
-        return DoctrSpotter()
+        return FastDoctrSpotter()
     raise ConfigError(f"unknown extractor {name}")
 
 
@@ -186,6 +186,7 @@ class LiveService:
                   "frames_received": slot.received if slot else 0}
         return {
             "service": "race-vision", **{k: v for k, v in self.version.items()},
+            "profile": self.config.profile or None,
             "started_at": utc_now(self.state.started_wall), "now": utc_now(),
             "pipeline": {"running": not self.stop.is_set(), "analysis_frames": self.analysed_frames,
                          "extractor": self.config.bib.extractor if self.extractor is not None else "none",
@@ -335,26 +336,22 @@ class LiveService:
 
     def _header(self) -> str:
         row = self.state.telemetry[-1] if self.state.telemetry else None
+        profile = self.config.profile or self.config.source.id
         if row is None:
-            return f"{self.config.source.id}  starting"
-        text = (f"{self.config.source.id}  t={row['live_edge']}  tracks={row['tracks']['active']}"
-                f"  unresolved={row['tracks']['unresolved']}  fps={row['analysis']['fps']}")
-        jobs = row.get("jobs")
-        if jobs:
-            pending = sum(jobs["pending"].values())
-            backlog = jobs["oldest_pending_s"]
-            text += (f"\nWarteschlange: {jobs['pending_tracks']} Tracks / {pending} Auftraege"
-                     f"\nAeltestes wartendes Bild: {0.0 if backlog is None else backlog:.1f} s")
-            for delay, margin in jobs["deadline_margin_s"].items():
-                text += f"  margin({delay}s)={margin:+.1f}s"
-        text += "\nBIB: grau=keine Lesung | rot=Kandidat ? | gruen=plausibel ✓"
-        recent = [v for (run_id, _), v in self.state.tracks.items()
-                  if run_id == self.run_id and v.ended and v.ended_known_at is not None
-                  and row['live_edge'] - v.ended_known_at <= 10]
-        for view in sorted(recent, key=lambda v: v.ended_known_at, reverse=True)[:2]:
-            bib = view.bib or {}
-            text += (f"\nBeendet T{view.track_id}: {bib.get('leader') or '—'}"
-                     f" [{bib.get('status', 'no_attempt')}]")
+            return f"profile: {profile}  starting"
+        jobs = row.get("jobs") or {}
+        pending = sum(jobs.get("pending", {}).values())
+        text = (f"{profile.upper()} | {row['analysis']['fps']} fps"
+                f" | Tracks {row['tracks']['active']} | ? {row['tracks']['unresolved']}"
+                f" | Q {pending} jobs/{jobs.get('pending_tracks', 0)} tracks")
+        text += (f"\nrun {self.run_id or '—'} | v{self.version.get('version', '?')}"
+                 f" {self.version.get('commit') or 'unknown'}"
+                 f"{'*' if self.version.get('dirty') else ''}")
+        if self.config.monitoring.details and jobs:
+            age = jobs.get('oldest_pending_s') or 0
+            text += f"\noldest: {age:.1f}s"
+            for delay, margin in jobs.get('deadline_margin_s', {}).items():
+                text += f"  margin({delay}s): {margin:+.1f}s"
         return text
 
     def _flush_summaries(self, edge: float) -> None:
@@ -476,6 +473,9 @@ class LiveService:
             target = monitoring_url(config)
             self.monitor = MonitorPublisher(target, config.monitoring.fps, config.monitoring.width)
             self.monitor.scene = self.scene
+            self.monitor.details = config.monitoring.details
+            self.monitor.background_opacity = config.monitoring.background_opacity
+            self.monitor.font_size = config.monitoring.font_size
             self.monitor.start()
             log.info("monitoring to %s", redact(target))
         threading.Thread(target=self._ticker, name="ticker", daemon=True).start()
@@ -512,19 +512,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="race-vision", description="Race Vision live service")
     parser.add_argument("command", choices=("run", "check"))
     parser.add_argument("--config", default=os.environ.get("RACE_VISION_CONFIG", "/etc/race-vision/race-vision.yml"))
+    parser.add_argument("--profile", default=None, help="select a stream profile (overrides config profile)")
     parser.add_argument("--config-only", action="store_true",
                         help="check: only the file, local permissions and the device, no network checks")
     args = parser.parse_args(argv)
     if args.command == "check":
         from .live_check import run_check
 
-        return run_check(args.config, config_only=args.config_only)
+        return run_check(args.config, config_only=args.config_only, profile=args.profile)
 
     # An invalid operator configuration exits with EXIT_CONFIG; the systemd unit does not restart on
     # it (RestartPreventExitStatus), because retrying cannot help. Runtime failures exit otherwise and
     # are restarted.
     try:
-        config = load(args.config)
+        config = load(args.config, profile=args.profile)
     except ConfigError as exc:
         print(f"race-vision: configuration error: {exc} (check with: sudo race-vision check)", file=sys.stderr)
         return EXIT_CONFIG

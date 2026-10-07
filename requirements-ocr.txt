@@ -7,7 +7,7 @@
 #   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.12.1 torchvision==0.27.1
 #   pip install -r requirements.txt -r requirements-ocr.txt
 #
-# Modellgewichte (db_resnet50, parseq) laedt docTR beim ersten Start nach
+# Modellgewichte (db_mobilenet_v3_large, parseq) laedt docTR beim ersten Start nach
 # DOCTR_CACHE_DIR (installiert: /var/lib/race-vision/cache/doctr).
 # docTR zieht opencv-python; dessen cv2 braucht libGL.so.1 (apt: libgl1).
 

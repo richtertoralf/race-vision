@@ -24,6 +24,20 @@
 # Unbekannte Schlüssel sind ein Fehler (Tippfehler fallen auf).
 # ============================================================
 
+# Optional: genau ein Profil auswählen (CLI --profile überschreibt diesen Wert).
+# Leer erhält die bisherige source/monitoring-Konfiguration.
+profile: ""
+profiles:
+  start:
+    source_url: rtsp://127.0.0.1:8554/start-live
+    monitor_url: rtsp://127.0.0.1:8554/start-racevision
+  course01:
+    source_url: rtsp://127.0.0.1:8554/course01-live
+    monitor_url: rtsp://127.0.0.1:8554/course01-racevision
+  finish:
+    source_url: rtsp://127.0.0.1:8554/finish-live
+    monitor_url: rtsp://127.0.0.1:8554/finish-racevision
+
 # ------------------------------------------------------------
 # VIDEOQUELLE
 # ------------------------------------------------------------
@@ -62,7 +76,7 @@ scene:
 # STARTNUMMERN
 # ------------------------------------------------------------
 bib:
-  # doctr = experimenteller Leser (requirements-ocr.txt)
+  # doctr = V7-basierter Field-Leser (requirements-ocr.txt), keine Wahrheitsgarantie
   # none  = nur Personen und Tracks, keine BIB-Evidenz
   extractor: doctr
 
@@ -96,6 +110,9 @@ monitoring:
   enabled: false
   publish_url: auto             # auto oder z. B. rtsp://10.0.0.30:8554/racevision-finish01
   fps: 10                       # Ausgabebildrate (Analysebilder werden wiederholt)
+  details: false                # true: ausführliche vorhandene Evidenz/Telemetrie
+  background_opacity: 0.55      # 0 = durchsichtig, 1 = deckend (Text bleibt deckend)
+  font_size: 16                 # Textgröße bei Monitoring-Ausgabe, 12–28 Pixel
   width: 960                    # Ausgabebreite in Pixeln
   mediamtx_api: ""              # optional, nur für race-vision check (bei auto: die der Quelle)
 

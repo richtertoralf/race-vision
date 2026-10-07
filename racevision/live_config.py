@@ -68,6 +68,9 @@ class MonitoringConfig:
     fps: float = 10.0
     width: int = 960
     mediamtx_api: str = ""
+    details: bool = False
+    background_opacity: float = 0.55
+    font_size: int = 16
 
 
 @dataclass(frozen=True)
@@ -99,6 +102,7 @@ class LiveConfig:
     storage: StorageConfig = field(default_factory=StorageConfig)
     logging: LoggingConfig = field(default_factory=LoggingConfig)
     path: str = ""
+    profile: str = ""
 
 
 SECTIONS = {
@@ -206,10 +210,38 @@ def _check_url(label: str, url: str, schemes: tuple[str, ...]) -> None:
         raise ConfigError(f"{label}: expected a URL with scheme {' or '.join(schemes)} and a host, got {redact(url)!r}")
 
 
-def parse(data, path: str = "") -> LiveConfig:
+def parse(data, path: str = "", profile: str | None = None) -> LiveConfig:
     if not isinstance(data, dict):
         raise ConfigError("the configuration must be a mapping")
-    unknown = sorted(set(data) - set(SECTIONS))
+    profiles = data.get("profiles", {})
+    if not isinstance(profiles, dict):
+        raise ConfigError("profiles: expected a mapping")
+    for name, values in profiles.items():
+        if not isinstance(name, str) or not ID_PATTERN.fullmatch(name):
+            raise ConfigError("profiles: invalid profile name")
+        if not isinstance(values, dict) or set(values) - {"source_url", "monitor_url"}:
+            raise ConfigError(f"profiles.{name}: expected source_url and optional monitor_url")
+        if not isinstance(values.get("source_url"), str):
+            raise ConfigError(f"profiles.{name}.source_url: required text")
+        _check_url(f"profiles.{name}.source_url", values["source_url"], ("rtsp", "rtsps"))
+        if "monitor_url" in values:
+            if not isinstance(values["monitor_url"], str):
+                raise ConfigError(f"profiles.{name}.monitor_url: expected text")
+            _check_url(f"profiles.{name}.monitor_url", values["monitor_url"], ("rtsp", "rtsps"))
+    selected = profile if profile is not None else data.get("profile", "")
+    if not isinstance(selected, str):
+        raise ConfigError("profile: expected text")
+    data = dict(data)
+    if selected:
+        if selected not in profiles:
+            raise ConfigError(f"profile: unknown profile {selected!r}")
+        for section in ("source", "monitoring"):
+            if section in data and not isinstance(data[section], dict):
+                raise ConfigError(f"{section}: expected a mapping")
+        values = profiles[selected]
+        data["source"] = {**data.get("source", {}), "id": selected, "url": values["source_url"]}
+        data["monitoring"] = {**data.get("monitoring", {}), "publish_url": values.get("monitor_url", AUTO)}
+    unknown = sorted(set(data) - set(SECTIONS) - {"profiles", "profile"})
     if unknown:
         raise ConfigError(f"unknown section(s): {', '.join(unknown)}")
     if "source" not in data or not isinstance(data["source"], dict):
@@ -218,7 +250,7 @@ def parse(data, path: str = "") -> LiveConfig:
         if not data["source"].get(key):
             raise ConfigError(f"source.{key}: required")
     sections = {name: _section(name, cls, data.get(name)) for name, cls in SECTIONS.items()}
-    config = LiveConfig(path=path, **sections)
+    config = LiveConfig(path=path, profile=selected, **sections)
 
     if not ID_PATTERN.match(config.source.id):
         raise ConfigError("source.id: letters, digits, '.', '_' or '-', at most 64 characters")
@@ -242,6 +274,10 @@ def parse(data, path: str = "") -> LiveConfig:
         raise ConfigError("scene.near_zone needs scene.file")
     if any(d <= 0 for d in config.telemetry.consumer_delays_s):
         raise ConfigError("telemetry.consumer_delays_s: positive seconds")
+    if not 0 <= config.monitoring.background_opacity <= 1:
+        raise ConfigError("monitoring.background_opacity: between 0 (transparent) and 1 (opaque)")
+    if not 12 <= config.monitoring.font_size <= 28:
+        raise ConfigError("monitoring.font_size: between 12 and 28 pixels")
     if config.monitoring.enabled:
         target = monitoring_url(config)
         _check_url("monitoring.publish_url", target, ("rtsp", "rtsps"))
@@ -261,7 +297,7 @@ def parse(data, path: str = "") -> LiveConfig:
     return config
 
 
-def load(path: str | Path = DEFAULT_PATH) -> LiveConfig:
+def load(path: str | Path = DEFAULT_PATH, profile: str | None = None) -> LiveConfig:
     path = Path(path)
     try:
         text = path.read_text(encoding="utf-8")
@@ -271,4 +307,4 @@ def load(path: str | Path = DEFAULT_PATH) -> LiveConfig:
         data = yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise ConfigError(f"{path}: invalid YAML: {exc}") from None
-    return parse(data, str(path))
+    return parse(data, str(path), profile)

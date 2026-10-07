@@ -28,7 +28,7 @@ Die Worklists enthalten Bildpfade und Prüfsummen; ohne die zugehörigen Bilder
 ist kein vollständiger visueller Review möglich. JSON-Versionierung ist keine
 Sicherung dieser Bildbytes. Vorhandene Einträge und Rohdaten werden nicht geändert.
 
-## Sicherungsprüfung
+## Sicherungsprüfung vor der ergänzenden GitHub-Sicherung
 
 Am 2026-10-07 sind die aktuellen E0/E1-Annotations-JSONs bytegleich im lokalen
 `/home/tori/race-vision-e1/backups/annotation_sets_20261004T211410Z.tar.gz`
@@ -112,3 +112,18 @@ oder ein erfolgreicher Git-Push allein gelten nicht als Download-Nachweis.
 Auch nach bestätigtem Download erfolgt keine Löschung. Eine spätere Bereinigung
 muss berücksichtigen, dass die vollständigen alten Quellvideos bewusst nicht
 auf GitHub gesichert sind.
+
+### Verifizierter Abschluss
+
+Die sechs LFS-Dateien mit zusammen 2.220.308.345 Byte wurden erfolgreich auf
+GitHub gepusht und anschließend über HTTPS aus einem frischen Clone mit
+anfangs leerem, eigenem LFS-Objektspeicher heruntergeladen. Alle sechs Größen
+und SHA-256 stimmen mit den Git-LFS-Zeigern und den lokalen Originalen überein.
+Der geprüfte Nutzdatencommit ist `62d1392`; der vollständige Abschlussnachweis
+steht in `artifacts/historical-github-lfs-20261007.receipt.json`.
+
+Damit ist eine unabhängige GitHub-Kopie des ausgewählten Fehlerbelegstands
+bestätigt. Die Vollsammlung der alten nativen Videos ist weiterhin nicht extern
+gesichert: fünf von 53 Biathlon-Segmenten sowie ein Live-v2-Segment sind enthalten.
+Originalaufnahmen, übrige lokale Daten und ursprüngliche Manifeste bleiben
+unverändert erhalten. Der Experiment-PR wird nicht automatisch gemergt.

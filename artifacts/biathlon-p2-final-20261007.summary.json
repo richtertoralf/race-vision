@@ -20,5 +20,7 @@
     "sha256": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
     "location": "Git LFS: artifacts/biathlon-p2-final-20261007.manifest.json"
   },
-  "independent_external_backup_verified": false
+  "independent_external_backup_verified": true,
+  "external_backup_scope": "Final P2 archive and full manifest downloaded and SHA-256 verified from GitHub LFS; complete native video collection is not backed up",
+  "verification_receipt": "artifacts/historical-github-lfs-20261007.receipt.json"
 }

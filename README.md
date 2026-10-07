@@ -1,5 +1,14 @@
 # Race Vision
 
+**0.1.3 Field Baseline:** freigegeben für betreute Live-Beobachtung,
+Monitoring, Datensammlung, API-Konsum und spätere Auswertung. Der normale
+Livepfad verwendet jetzt den schnellen V7-basierten Leser; Tracking,
+CapturePolicy, Scheduler und v3 bleiben unverändert. `plausible` ist technische
+Aggregation, **keine Wahrheitsgarantie**. Keine Freigabe für ungeprüfte
+Teilnehmeridentität, Ergebnisentscheidung oder automatische Korrektur von
+Zeitnehmerdaten. Der belegte kurzzeitige Fehler 107 → 507 bleibt bewusst
+akzeptiert und dokumentiert: [Field Baseline 0.1.3](docs/FIELD_BASELINE_0_1_3.md).
+
 Race Vision analysiert Videos von Ausdauerwettkämpfen – derzeit Crosslauf und
 Rollski – und soll daraus zeitgestempelte Beobachtungen liefern: welche
 Startnummer (BIB) wann und wo im Bild zu sehen war, mit den zugehörigen
@@ -13,6 +22,12 @@ Scheduler – sind implementiert. Seit Live Pipeline v1 analysiert ein Dienst
 einen laufenden RTSP-Stream (etwa von MediaMTX) dauerhaft mit demselben Code
 und gibt Ereignisse und Zustand über eine REST-API und einen
 Monitoring-Stream aus ([docs/LIVE.md](docs/LIVE.md)).
+
+Für den betreuten Field-Betrieb sind optionale Streamprofile
+`start`/`course01`/`finish` und eine kompakte Monitoransicht vorbereitet.
+Konfiguration, Start/Stop und Grenzen:
+[Field-Baseline](docs/INSTALLATION.md#field-baseline-eine-quelle-beobachten).
+Streamprofile ändern keine Erkennungsregeln; die Rohaufzeichnung übernimmt LPE/MediaMTX.
 
 ## Verantwortung
 
@@ -51,7 +66,12 @@ Track-Zustand, abgeschlossene Zusammenfassung – und die bereits vorhandenen
 Felder für Zeit, Quelle und Position stehen in
 [docs/PIPELINE.md](docs/PIPELINE.md).
 
-## Aktueller Stand – Bewertung vom 2026-10-06
+Die belegten Einsatzfälle und derzeitigen Produktgrenzen stehen in der
+[Capability Matrix, Stand 2026-10-07](docs/RACE_VISION_CAPABILITY_MATRIX.md).
+Sie trennt brauchbare betreute Anwendung, technische Livefähigkeit und
+noch unzureichend geprüfte Sport-/Kamerasituationen.
+
+## Historische Bewertung vom 2026-10-06
 
 **Technisch tragfähiger CPU-Livebetrieb, Qualität noch nicht ausreichend
 für verlässliche automatische Nummernausgabe.** Im lokalen Livetest v2
@@ -74,8 +94,16 @@ für OCR-Einzelbildbefunde verwendet, nicht zur Bewertung von Tracks oder
 Zuordnung. Werbung, unvollständige Textregionen und falsche Ziffern bleiben
 relevante Befunde; die getesteten Auswahlregeln sind keine Produktionslösung.
 
-**Weitere Entwicklung wartet auf neues, besseres Videomaterial.** Auf Basis
-des bisherigen Videos werden keine weiteren Verbesserungen vorgenommen.
+**Biathlonversuch abgeschlossen, 2026-10-07:** Der
+[Programmstream](docs/BIATHLON_LIVE_V1.md) wurde 3:30 h auf dieser CPU geprüft.
+Die [vollständige Forensik, Abschnitt K](docs/BIATHLON_FORENSIK_P2_20261006.md)
+trennt Start-Überlastung, Schießstand-Detektion/Relevanz und Zielverluste vor OCR.
+10.254 technische Tracks und 93 jemals plausible Tracks sind kein Athleten-Recall;
+Helfer-Fehlalarme und unreine Identitäten sind belegt. Menschliche Referenz fehlt.
+Alle OCR-Eingaben und Laufdaten sind inventarisiert; die native Kopie endet
+etwa 16½ min vor Run-Ende. [Sicherungs-/Speicherplan](docs/SPEICHERPLAN_20261007.md).
+Keine neue Engineänderung oder weiterer Test aus dieser Analyse. Auf Basis
+des bisherigen Skilanglaufvideos werden keine weiteren Verbesserungen vorgenommen.
 Alle Testprozesse dieses Skilanglaufversuchs sind beendet. Review-Werkzeuge
 und bisherige Untersuchungen bleiben verfügbar; Varianten unter `review/`
 sind Versuchswerkzeuge, kein Release. Installierter Dienst unverändert,

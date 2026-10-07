@@ -12,6 +12,25 @@ MediaMTX-Instanz voraus.
 abgefragt (Beispiele unten stammen daraus, gekürzt). Noch kein Consumer
 angebunden; LPE nutzt die API noch nicht.
 
+## Field-Baseline-Status, Ergänzung 2026-10-07
+
+`GET /api/v1/status` liefert zusätzlich `profile`: den gewählten
+Streamprofilnamen oder `null` bei der bisherigen direkten Quellkonfiguration.
+Vorhanden bleiben `version`, `commit`, `branch`, `dirty` (Git/BUILD-Provenienz),
+`source.id`, die passwortmaskierte `source.url`, `source.run_id` und
+`monitoring.publish_url` (maskiert, `null` bei deaktiviertem Monitoring).
+Profil und effektive URLs sind fest für einen Dienststart; ein Reconnect
+ändert die Run-ID. API und Ereignisse bleiben nur lesend; keine aktive
+Übertragung an andere Systeme. Auswahl: [Installation](INSTALLATION.md#field-baseline-eine-quelle-beobachten).
+
+Seit 0.1.3 gilt ausdrücklich die Freigabe für beobachtenden API-Konsum,
+Datensammlung und spätere Auswertung. LPE darf Kandidaten oder `plausible`
+nicht ungeprüft als sichere Teilnehmeridentität verwenden, Ergebnisse
+entscheiden oder Zeitnehmerdaten automatisch korrigieren. v3 kann eine
+vorläufig falsche plausible Nummer später korrigieren; belegter akzeptierter
+Fall 107 → 507 und Grenzen: [Field Baseline](FIELD_BASELINE_0_1_3.md).
+Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
+
 ## Grundsätze
 
 - **Pull.** Consumer fragen ab. `GET /api/v1/events?since=<cursor>` liefert

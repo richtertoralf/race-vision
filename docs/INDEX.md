@@ -9,8 +9,10 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 
 | Thema | Primärer Ort |
 |---|---|
+| Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
 | Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
+| Belegte Einsatzfälle, Capability Matrix, Betriebsgrenzen und Produktprioritäten, Stand 2026-10-07 | [RACE_VISION_CAPABILITY_MATRIX.md](RACE_VISION_CAPABILITY_MATRIX.md) |
 | Historische Bestandsbewertung vor Livetest v2, Zeitstand 2026-10-04, übernommener Originalbericht | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md) |
 | Arbeitsregeln für Coding-Agenten | [AGENTS.md](../AGENTS.md) (`CLAUDE.md` verweist nur darauf) |
 
@@ -27,6 +29,9 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
 | Livetest v2: Abschlussauswertung auf der Zielhardware, echte Livezeiten, blinde Ground Truth | [LIVE_TEST_V2.md](LIVE_TEST_V2.md) |
 | Skilanglauf-Startvideo: abgeschlossener OCR-Versuch, Betreiberprüfung und Archive; keine Track-Bewertung | [SKI_START_TEST_V1.md](SKI_START_TEST_V1.md) |
+| Biathlon-Programmstream: abgeschlossener Versuch mit Kameraschnitten, Grafikmasken und mehreren Nummernpositionen | [BIATHLON_LIVE_V1.md](BIATHLON_LIVE_V1.md) |
+| Biathlon P2: vollständige Abschlussforensik in K, frühere Zwischenanalyse und Abschnitt 23 erhalten | [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md) |
+| Speicherforensik, Archivprüfung und sicherer Bereinigungsplan ohne Löschung | [SPEICHERPLAN_20261007.md](SPEICHERPLAN_20261007.md) |
 | REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
 | Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 

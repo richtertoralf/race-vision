@@ -1,0 +1,238 @@
+{
+  "images": {
+    "e1/img_001.jpg": {
+      "boxes": [
+        {
+          "number": "187",
+          "readable": true,
+          "target_track": true,
+          "x1": 62.6,
+          "x2": 174.0,
+          "y1": 402.6,
+          "y2": 485.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:09:49+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 591.76,
+      "track_id": 1,
+      "updated_at": "2026-10-01T20:40:26+00:00"
+    },
+    "e1/img_002.jpg": {
+      "box_error": true,
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-29T18:10:08+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 575.64,
+      "track_id": 2,
+      "updated_at": "2026-09-29T18:15:55+00:00"
+    },
+    "e1/img_003.jpg": {
+      "boxes": [
+        {
+          "number": "131",
+          "readable": true,
+          "target_track": true,
+          "x1": 63.7,
+          "x2": 180.1,
+          "y1": 427.6,
+          "y2": 498.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:10:14+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 605.64,
+      "track_id": 3,
+      "updated_at": "2026-09-29T18:15:41+00:00"
+    },
+    "e1/img_004.jpg": {
+      "boxes": [
+        {
+          "number": "153",
+          "readable": true,
+          "target_track": true,
+          "x1": 102.9,
+          "x2": 207.2,
+          "y1": 471.7,
+          "y2": 556.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:10:39+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 529.54,
+      "track_id": 4,
+      "updated_at": "2026-10-01T20:40:40+00:00"
+    },
+    "e1/img_005.jpg": {
+      "boxes": [
+        {
+          "number": "106",
+          "readable": true,
+          "target_track": true,
+          "x1": 130.8,
+          "x2": 248.9,
+          "y1": 481.9,
+          "y2": 557.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:11:01+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 567.32,
+      "track_id": 5,
+      "updated_at": "2026-09-29T18:15:33+00:00"
+    },
+    "e1/img_006.jpg": {
+      "boxes": [
+        {
+          "number": "187",
+          "readable": true,
+          "target_track": true,
+          "x1": 72.6,
+          "x2": 190.1,
+          "y1": 413.7,
+          "y2": 488.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:11:17+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 592.32,
+      "track_id": 6,
+      "updated_at": "2026-09-29T18:15:29+00:00"
+    },
+    "e1/img_007.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-29T18:11:28+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 602.32,
+      "track_id": 7,
+      "updated_at": "2026-10-01T20:40:53+00:00"
+    },
+    "e1/img_008.jpg": {
+      "boxes": [
+        {
+          "number": "106",
+          "readable": true,
+          "target_track": true,
+          "x1": 37.1,
+          "x2": 152.2,
+          "y1": 527.5,
+          "y2": 606.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:11:35+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 567.88,
+      "track_id": 8,
+      "updated_at": "2026-09-29T18:15:16+00:00"
+    },
+    "e1/img_009.jpg": {
+      "boxes": [
+        {
+          "number": "153",
+          "readable": true,
+          "target_track": true,
+          "x1": 1.4,
+          "x2": 100.3,
+          "y1": 540.8,
+          "y2": 618.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:11:50+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 530.1,
+      "track_id": 9,
+      "updated_at": "2026-09-29T18:15:11+00:00"
+    },
+    "e1/img_010.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 79.1,
+          "x2": 199.2,
+          "y1": 562.9,
+          "y2": 631.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:12:05+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 575.1,
+      "track_id": 10,
+      "updated_at": "2026-09-29T18:15:05+00:00"
+    },
+    "e1/img_011.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 120.8,
+          "x2": 257.3,
+          "y1": 517.0,
+          "y2": 613.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-29T18:12:12+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 606.76,
+      "track_id": 11,
+      "updated_at": "2026-09-29T18:15:01+00:00"
+    },
+    "e1/img_012.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-29T18:12:19+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 601.2,
+      "track_id": 12,
+      "updated_at": "2026-09-29T18:14:53+00:00"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,206 @@
+{
+ "version": 2,
+ "name": "e1_active5",
+ "description": "E1-Test (active5). Einzelbild: jede sichtbare BIB einzeichnen; je Box Zielperson (gestrichelte Box) oder andere Person, bei der Zielperson lesbar oder nicht lesbar und die Nummer. Ist eine Ziffer nicht sicher: Alternativen mit '/' (z. B. 582/562) oder das Bild als 'unklar' markieren. Keine BIB zu sehen: 'kein BIB sichtbar'. Vergleichsbild (zwei Ausschnitte A und B nebeneinander, ohne gestrichelte Box): Zustand 'kein BIB sichtbar' wählen und ins Notizfeld 'gleich', 'verschieden' oder 'unklar' eintragen – ist A dieselbe Person wie B? ZUSATZ (ab 2026-09-28): Bei 'kein BIB sichtbar' im Notizfeld angeben: 'A' = Athlet/in ohne sichtbare BIB, 'K' = kein Athlet (Zuschauer, Helfer, Offizielle, Kamera), '?' = unklar. Nicht-Athlet mit Nummer: BIB wie gewohnt einzeichnen und 'K' ins Notizfeld. Bei Vergleichsbildern bleibt die Notiz 'gleich'/'verschieden'/'unklar'.",
+ "schema": {
+  "require_owner": true,
+  "require_readability": true,
+  "require_number": true
+ },
+ "image_root": "review/annotation_sets/e1_active5/crops",
+ "created_at": "2026-09-28T20:26:37+00:00",
+ "images": [
+  {
+   "scene": "e1",
+   "crop": "img_001.jpg",
+   "track_id": 1,
+   "timestamp": 591.76,
+   "frame": null,
+   "height_px": 818.7,
+   "person_in_crop": [
+    25.0,
+    65.8,
+    329.7,
+    884.5
+   ],
+   "crop_sha256": "caffef0b457b3325a988726f9cfa3843b1390343d8dd043ecb8b2c6cbb7bf52e",
+   "order": 0
+  },
+  {
+   "scene": "e1",
+   "crop": "img_002.jpg",
+   "track_id": 2,
+   "timestamp": 575.64,
+   "frame": null,
+   "height_px": 882.3,
+   "person_in_crop": [
+    -70.4,
+    71.6,
+    225.0,
+    953.9
+   ],
+   "crop_sha256": "e62acb160ba19afcc84b06fdbd12ac103342d051e4066238029b44145a0dc0b9",
+   "order": 1
+  },
+  {
+   "scene": "e1",
+   "crop": "img_003.jpg",
+   "track_id": 3,
+   "timestamp": 605.64,
+   "frame": null,
+   "height_px": 901.5,
+   "person_in_crop": [
+    26.6,
+    72.9,
+    351.3,
+    974.4
+   ],
+   "crop_sha256": "79702a230d53c3bb80a34ac914ba5e202d57a15b4c7106ee708ef7f06fa6786f",
+   "order": 2
+  },
+  {
+   "scene": "e1",
+   "crop": "img_004.jpg",
+   "track_id": 4,
+   "timestamp": 529.54,
+   "frame": null,
+   "height_px": 887.6,
+   "person_in_crop": [
+    27.0,
+    71.9,
+    352.9,
+    959.5
+   ],
+   "crop_sha256": "3e3c0af9baaaf09eebd346086bacc87a6412a81f28e40cb73745a057ab00049c",
+   "order": 3
+  },
+  {
+   "scene": "e1",
+   "crop": "img_005.jpg",
+   "track_id": 5,
+   "timestamp": 567.32,
+   "frame": null,
+   "height_px": 903.8,
+   "person_in_crop": [
+    27.6,
+    73.2,
+    365.1,
+    977.1
+   ],
+   "crop_sha256": "cd4533bd2572ee90f4ea1d979f2e664f6f3047f625993e90e120e8127c133de3",
+   "order": 4
+  },
+  {
+   "scene": "e1",
+   "crop": "img_006.jpg",
+   "track_id": 6,
+   "timestamp": 592.32,
+   "frame": null,
+   "height_px": 795.4,
+   "person_in_crop": [
+    24.7,
+    63.8,
+    323.0,
+    859.2
+   ],
+   "crop_sha256": "a6f504175ae1fd63a2e6fff2cc394df1fd08ccd0ac2ffb443a7d07c094e11c81",
+   "order": 5
+  },
+  {
+   "scene": "e1",
+   "crop": "img_007.jpg",
+   "track_id": 7,
+   "timestamp": 602.32,
+   "frame": null,
+   "height_px": 572.1,
+   "person_in_crop": [
+    3.6,
+    46.7,
+    716.9,
+    618.8
+   ],
+   "crop_sha256": "b2f30ed2d22d0d7d439b71a459436c722bedaa5dea93ec223866db5b5c51c09e",
+   "order": 6
+  },
+  {
+   "scene": "e1",
+   "crop": "img_008.jpg",
+   "track_id": 8,
+   "timestamp": 567.88,
+   "frame": null,
+   "height_px": 867.6,
+   "person_in_crop": [
+    -7.7,
+    69.9,
+    314.6,
+    937.4
+   ],
+   "crop_sha256": "af32d0a50ff737183be029dadc1d77c1db4d981026f3fb7b3bd3e943f9f001ab",
+   "order": 7
+  },
+  {
+   "scene": "e1",
+   "crop": "img_009.jpg",
+   "track_id": 9,
+   "timestamp": 530.1,
+   "frame": null,
+   "height_px": 927.8,
+   "person_in_crop": [
+    -22.9,
+    74.5,
+    312.9,
+    1002.3
+   ],
+   "crop_sha256": "ead0f6782c0191507877bae699ced6426915d72a82f2f63c3f3c096e5e44af9b",
+   "order": 8
+  },
+  {
+   "scene": "e1",
+   "crop": "img_010.jpg",
+   "track_id": 10,
+   "timestamp": 575.1,
+   "frame": null,
+   "height_px": 893.1,
+   "person_in_crop": [
+    12.0,
+    72.2,
+    326.2,
+    965.3
+   ],
+   "crop_sha256": "1e04203bfd6498472d9a84871fb38b85ecc9bca46a2ee5f7b4b898ba645db959",
+   "order": 9
+  },
+  {
+   "scene": "e1",
+   "crop": "img_011.jpg",
+   "track_id": 11,
+   "timestamp": 606.76,
+   "frame": null,
+   "height_px": 932.3,
+   "person_in_crop": [
+    27.7,
+    75.2,
+    364.4,
+    1007.5
+   ],
+   "crop_sha256": "45279f2109e8c3ba70b339bdc0e3fb0a72abbe6297c4fdd906a60ea4dc0521c0",
+   "order": 10
+  },
+  {
+   "scene": "e1",
+   "crop": "img_012.jpg",
+   "track_id": 12,
+   "timestamp": 601.2,
+   "frame": null,
+   "height_px": 640.7,
+   "person_in_crop": [
+    64.0,
+    51.4,
+    860.7,
+    692.1
+   ],
+   "crop_sha256": "2e22731f06c5399601075dba431bbec2603b4e60199f19d75735b718074519d4",
+   "order": 11
+  }
+ ]
+}

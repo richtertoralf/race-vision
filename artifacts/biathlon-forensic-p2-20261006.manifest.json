@@ -1,0 +1,8 @@
+{
+  "archive": "biathlon-forensic-p2-20261006.tar.gz",
+  "size": 28509104,
+  "sha256": "bcf1a4ac0ad2f2c4eaf66dea557be29cd61cff21914162bddbbbd63fc6750c82",
+  "verified_files": 104,
+  "scope": "First 69:23 min frozen snapshot and section23 69:29\u201378:29; not full run; no athlete Ground Truth",
+  "original_native_video_and_all_ocr_inputs": "Remain outside repository in race-vision-biathlon-20261006"
+}

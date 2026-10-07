@@ -1,0 +1,2070 @@
+{
+ "version": 2,
+ "name": "e0_erdmannsdorf",
+ "description": "E0-Stichprobe (Erdmannsdorf, 10 min). Einzelbild: jede sichtbare BIB einzeichnen; je Box Zielperson (gestrichelte Box) oder andere Person, bei der Zielperson lesbar oder nicht lesbar und die Nummer. Ist eine Ziffer nicht sicher: Alternativen mit '/' (z. B. 582/562) oder das Bild als 'unklar' markieren. Keine BIB zu sehen: 'kein BIB sichtbar'. Vergleichsbild (zwei Ausschnitte A und B nebeneinander, ohne gestrichelte Box): Zustand 'kein BIB sichtbar' wählen und ins Notizfeld 'gleich', 'verschieden' oder 'unklar' eintragen – ist A dieselbe Person wie B?",
+ "schema": {
+  "require_owner": true,
+  "require_readability": true,
+  "require_number": true
+ },
+ "image_root": "review/annotation_sets/e0_erdmannsdorf/crops",
+ "created_at": "2026-09-28T11:49:47+00:00",
+ "material": "~/race-vision-e0/material/erdmannsdorf-rec2.mkv (see ~/race-vision-e0/material/SHA256SUMS)",
+ "images": [
+  {
+   "scene": "e0",
+   "crop": "img_001.jpg",
+   "track_id": 1,
+   "timestamp": 538.44,
+   "frame": null,
+   "height_px": 563.7,
+   "person_in_crop": [
+    34.0,
+    45.2,
+    456.2,
+    609.0
+   ],
+   "crop_sha256": "de37fd885b6b35dd501115cf1e0bc0e699f7637d1b4e60376301ee15f177137d",
+   "order": 0
+  },
+  {
+   "scene": "e0",
+   "crop": "img_002.jpg",
+   "track_id": 2,
+   "timestamp": 196.22,
+   "frame": null,
+   "height_px": 790.1,
+   "person_in_crop": [
+    20.7,
+    63.5,
+    267.7,
+    853.6
+   ],
+   "crop_sha256": "51306d3aba0752fbbfabce9292185e73da29dbf683f7e6f7790a53946a25d125",
+   "order": 1
+  },
+  {
+   "scene": "e0",
+   "crop": "img_003.jpg",
+   "track_id": 3,
+   "timestamp": 367.32,
+   "frame": null,
+   "height_px": 963.4,
+   "person_in_crop": [
+    -55.5,
+    77.7,
+    285.6,
+    1041.2
+   ],
+   "crop_sha256": "6379bff944f8285d810e932ec0b80ed08635d61a02f0d7b7aeabd9c02ca4bb73",
+   "order": 2
+  },
+  {
+   "scene": "e0",
+   "crop": "img_004.jpg",
+   "track_id": 4,
+   "timestamp": 579.0,
+   "frame": null,
+   "height_px": 798.8,
+   "person_in_crop": [
+    22.4,
+    64.9,
+    301.3,
+    863.7
+   ],
+   "crop_sha256": "166ef40ace8d6f3979e19926cad8b9be5093288b086b9cf9ef36cc00a509619b",
+   "order": 3
+  },
+  {
+   "scene": "e0",
+   "crop": "img_005.jpg",
+   "track_id": 5,
+   "timestamp": 524.56,
+   "frame": null,
+   "height_px": 660.0,
+   "person_in_crop": [
+    21.1,
+    53.6,
+    276.5,
+    713.6
+   ],
+   "crop_sha256": "eadfcf0dce59e78950a0fe57106f967bb85ccc568a0e2e47a00c5e40d3614bb4",
+   "order": 4
+  },
+  {
+   "scene": "e0",
+   "crop": "img_006.jpg",
+   "track_id": 6,
+   "timestamp": 34.0,
+   "frame": null,
+   "height_px": 728.0,
+   "person_in_crop": [
+    21.9,
+    58.7,
+    292.0,
+    786.6
+   ],
+   "crop_sha256": "ff0526ed12bb57025d0e24bb847d1dd1922dbf3aeee8733754f1ac269c9574fc",
+   "order": 5
+  },
+  {
+   "scene": "e0",
+   "crop": "img_007.jpg",
+   "track_id": 7,
+   "timestamp": 424.0,
+   "frame": null,
+   "height_px": 950.1,
+   "person_in_crop": [
+    26.0,
+    76.3,
+    347.8,
+    1026.4
+   ],
+   "crop_sha256": "3a9b0cd0c5e380187a459697c0feb5125993ebcc1e9fb9c983089e8cb6c76840",
+   "order": 6
+  },
+  {
+   "scene": "e0",
+   "crop": "img_008.jpg",
+   "track_id": 8,
+   "timestamp": 579.56,
+   "frame": null,
+   "height_px": 863.2,
+   "person_in_crop": [
+    25.3,
+    69.7,
+    330.3,
+    932.9
+   ],
+   "crop_sha256": "374d7dafd49c883e0e65b0be415e8317df9cbd0bfa2f57878d4ea98be3eac013",
+   "order": 7
+  },
+  {
+   "scene": "e0",
+   "crop": "img_009.jpg",
+   "track_id": 9,
+   "timestamp": 561.78,
+   "frame": null,
+   "height_px": 858.2,
+   "person_in_crop": [
+    59.7,
+    69.0,
+    801.8,
+    927.2
+   ],
+   "crop_sha256": "89346a747f92c8e2d6133f37bef2f66447c3c882ec72f216948f7e9d31148690",
+   "order": 8
+  },
+  {
+   "scene": "e0",
+   "crop": "img_010.jpg",
+   "track_id": 10,
+   "timestamp": 571.78,
+   "frame": null,
+   "height_px": 818.8,
+   "person_in_crop": [
+    23.6,
+    65.8,
+    313.0,
+    884.6
+   ],
+   "crop_sha256": "a79e5802fbdb6252582117e9c3357f44144fe74fecfd82c08a9b39d92af85c3a",
+   "order": 9
+  },
+  {
+   "scene": "e0",
+   "crop": "img_011.jpg",
+   "track_id": 11,
+   "timestamp": 76.22,
+   "frame": null,
+   "height_px": 678.9,
+   "person_in_crop": [
+    19.7,
+    54.6,
+    254.7,
+    733.5
+   ],
+   "crop_sha256": "7dab4251581e557acb68e0b9ca65747587ee21eac6050c76bf97ee3cc27cc495",
+   "order": 10
+  },
+  {
+   "scene": "e0",
+   "crop": "img_012.jpg",
+   "track_id": 12,
+   "timestamp": 298.44,
+   "frame": null,
+   "height_px": 922.4,
+   "person_in_crop": [
+    16.1,
+    74.5,
+    361.0,
+    996.9
+   ],
+   "crop_sha256": "354654b1f193fffc4eda5ef86da8b3d07a56dc3ff66ab674320d77e646c67a06",
+   "order": 11
+  },
+  {
+   "scene": "e0",
+   "crop": "img_013.jpg",
+   "track_id": 13,
+   "timestamp": 195.1,
+   "frame": null,
+   "height_px": 710.5,
+   "person_in_crop": [
+    -78.4,
+    57.4,
+    199.0,
+    767.8
+   ],
+   "crop_sha256": "ff56c0e35e99495740ba71bc2484d42f501648f67c3a0613571c70cbc8f7bf13",
+   "order": 12
+  },
+  {
+   "scene": "e0",
+   "crop": "img_014.jpg",
+   "track_id": 14,
+   "timestamp": 340.66,
+   "frame": null,
+   "height_px": 1031.0,
+   "person_in_crop": [
+    28.5,
+    46.1,
+    379.9,
+    1077.1
+   ],
+   "crop_sha256": "256f1da34db5b299da5dd83040a4cb61d85f5aa59fd2fa69e6a2eec37e388d64",
+   "order": 13
+  },
+  {
+   "scene": "e0",
+   "crop": "img_015.jpg",
+   "track_id": 15,
+   "timestamp": 276.78,
+   "frame": null,
+   "height_px": 968.0,
+   "person_in_crop": [
+    27.4,
+    78.2,
+    369.3,
+    1046.2
+   ],
+   "crop_sha256": "111e4d8467f5d6479275710b3ad0204a907114a3baf47077a52d4b308bb0075a",
+   "order": 14
+  },
+  {
+   "scene": "e0",
+   "crop": "img_016.jpg",
+   "track_id": 16,
+   "timestamp": 33.44,
+   "frame": null,
+   "height_px": 642.8,
+   "person_in_crop": [
+    19.5,
+    52.3,
+    254.6,
+    695.1
+   ],
+   "crop_sha256": "84c71527fc36b66570001f13b90e760a9f4e7cff0cbf361e7bcd3088e2d6c898",
+   "order": 15
+  },
+  {
+   "scene": "e0",
+   "crop": "img_017.jpg",
+   "track_id": 17,
+   "timestamp": 385.1,
+   "frame": null,
+   "height_px": 967.4,
+   "person_in_crop": [
+    7.4,
+    77.9,
+    421.1,
+    1045.3
+   ],
+   "crop_sha256": "b9515cda342663e7414c35fcb99bda4eba6afda0097be6e952ed487f6b512be3",
+   "order": 16
+  },
+  {
+   "scene": "e0",
+   "crop": "img_018.jpg",
+   "track_id": 18,
+   "timestamp": 592.88,
+   "frame": null,
+   "height_px": 621.1,
+   "person_in_crop": [
+    17.1,
+    50.4,
+    221.0,
+    671.4
+   ],
+   "crop_sha256": "6248aec08d4c533a6ca9208278aa55a29d6b6a825bc042721c507a9d40251dad",
+   "order": 17
+  },
+  {
+   "scene": "e0",
+   "crop": "img_019.jpg",
+   "track_id": 19,
+   "timestamp": 292.88,
+   "frame": null,
+   "height_px": 824.0,
+   "person_in_crop": [
+    23.4,
+    66.4,
+    314.9,
+    890.4
+   ],
+   "crop_sha256": "de34cbdc7cb4389f76328b10bef3ab8be3e80eb123ffbb5fa3b8d15624e63521",
+   "order": 18
+  },
+  {
+   "scene": "e0",
+   "crop": "img_020.jpg",
+   "track_id": 20,
+   "timestamp": 499.56,
+   "frame": null,
+   "height_px": 978.1,
+   "person_in_crop": [
+    29.6,
+    78.5,
+    391.0,
+    1056.5
+   ],
+   "crop_sha256": "f9d3c984579878c6190fb12c1afa656fe0467456485a888d0870f891c6d0e269",
+   "order": 19
+  },
+  {
+   "scene": "e0",
+   "crop": "img_021.jpg",
+   "track_id": 21,
+   "timestamp": 341.22,
+   "frame": null,
+   "height_px": 641.4,
+   "person_in_crop": [
+    19.4,
+    51.6,
+    262.1,
+    693.0
+   ],
+   "crop_sha256": "1c974374c037d2bdafdeb8058e078a5cecd31218d7829ed15b6e1e329aad3295",
+   "order": 20
+  },
+  {
+   "scene": "e0",
+   "crop": "img_022.jpg",
+   "track_id": 22,
+   "timestamp": 595.66,
+   "frame": null,
+   "height_px": 814.7,
+   "person_in_crop": [
+    22.6,
+    66.1,
+    300.5,
+    880.8
+   ],
+   "crop_sha256": "98ac5551cab174dc510b88aa2409f37b6548ff2d032aa4da7b0979ac062369f6",
+   "order": 21
+  },
+  {
+   "scene": "e0",
+   "crop": "img_023.jpg",
+   "track_id": 23,
+   "timestamp": 536.22,
+   "frame": null,
+   "height_px": 824.2,
+   "person_in_crop": [
+    20.9,
+    66.2,
+    280.7,
+    890.4
+   ],
+   "crop_sha256": "373d28db0d08faa839d9c4dad91387fb5d51f903c77e0ecc53cada492e04ee5c",
+   "order": 22
+  },
+  {
+   "scene": "e0",
+   "crop": "img_024.jpg",
+   "track_id": 24,
+   "timestamp": 593.44,
+   "frame": null,
+   "height_px": 446.8,
+   "person_in_crop": [
+    12.0,
+    36.7,
+    153.5,
+    483.4
+   ],
+   "crop_sha256": "44c335bf46fbb06f141e14c707d5d625a3d07ecf8c22b3f2624c9d8725eb7a6d",
+   "order": 23
+  },
+  {
+   "scene": "e0",
+   "crop": "img_025.jpg",
+   "track_id": 25,
+   "timestamp": 460.1,
+   "frame": null,
+   "height_px": 814.7,
+   "person_in_crop": [
+    22.1,
+    65.6,
+    296.5,
+    880.3
+   ],
+   "crop_sha256": "a96adc75caa947a34f00059c945acf1deb1d4644df945be611d0999dce578a75",
+   "order": 24
+  },
+  {
+   "scene": "e0",
+   "crop": "img_026.jpg",
+   "track_id": 26,
+   "timestamp": 339.56,
+   "frame": null,
+   "height_px": 782.1,
+   "person_in_crop": [
+    24.1,
+    63.0,
+    317.3,
+    845.1
+   ],
+   "crop_sha256": "0043c143a28cd9effd54f89bd248d12840931d784431d5246fdebafbca38b8d5",
+   "order": 25
+  },
+  {
+   "scene": "e0",
+   "crop": "img_027.jpg",
+   "track_id": 27,
+   "timestamp": 369.0,
+   "frame": null,
+   "height_px": 858.5,
+   "person_in_crop": [
+    -24.7,
+    69.4,
+    298.3,
+    927.8
+   ],
+   "crop_sha256": "2c60ed99b175e24772aaa249e32ef2b687de65fa272c9cda827e64f718ef5d94",
+   "order": 26
+  },
+  {
+   "scene": "e0",
+   "crop": "img_028.jpg",
+   "track_id": 28,
+   "timestamp": 550.66,
+   "frame": null,
+   "height_px": 1076.3,
+   "person_in_crop": [
+    -723.8,
+    2.1,
+    1236.6,
+    1078.4
+   ],
+   "crop_sha256": "690d4c4d4fd04bcecef6725dbb6c148c40c394313ec9a51d5638b1a80e82e095",
+   "order": 27
+  },
+  {
+   "scene": "e0",
+   "crop": "img_029.jpg",
+   "track_id": 29,
+   "timestamp": 386.22,
+   "frame": null,
+   "height_px": 946.8,
+   "person_in_crop": [
+    28.2,
+    76.6,
+    375.2,
+    1023.3
+   ],
+   "crop_sha256": "cd0cb447374682b3ab1364a53b3ea9056592252fd2b40c15d1a2850ca1deb583",
+   "order": 28
+  },
+  {
+   "scene": "e0",
+   "crop": "img_030.jpg",
+   "track_id": 30,
+   "timestamp": 25.1,
+   "frame": null,
+   "height_px": 581.5,
+   "person_in_crop": [
+    9.3,
+    47.2,
+    124.8,
+    628.7
+   ],
+   "crop_sha256": "b7dbec65abd3b5b0b061681d85199ac2d9460bb81f03ab99ff198fd8951c019e",
+   "order": 29
+  },
+  {
+   "scene": "e0",
+   "crop": "img_031.jpg",
+   "track_id": 31,
+   "timestamp": 267.88,
+   "frame": null,
+   "height_px": 760.9,
+   "person_in_crop": [
+    21.3,
+    61.5,
+    280.0,
+    822.4
+   ],
+   "crop_sha256": "bc57502f10868347eb0c5f4405f36c75fa2995e156707b871bd6b8f87e873ff9",
+   "order": 30
+  },
+  {
+   "scene": "e0",
+   "crop": "img_032.jpg",
+   "track_id": 32,
+   "timestamp": 596.22,
+   "frame": null,
+   "height_px": 407.4,
+   "person_in_crop": [
+    11.1,
+    33.2,
+    142.5,
+    440.6
+   ],
+   "crop_sha256": "81ac33739da9bafb3c493064ccdfafb9380e0e40cf4d2e3ac3d3059b2878bff7",
+   "order": 31
+  },
+  {
+   "scene": "e0",
+   "crop": "img_033.jpg",
+   "track_id": 33,
+   "timestamp": 380.1,
+   "frame": null,
+   "height_px": 931.5,
+   "person_in_crop": [
+    26.2,
+    75.1,
+    343.3,
+    1006.6
+   ],
+   "crop_sha256": "fc86f557efa89578ceabbdbfca1cca7ffbfddc7d487150b1efbe8ade4a312a0b",
+   "order": 32
+  },
+  {
+   "scene": "e0",
+   "crop": "img_034.jpg",
+   "track_id": 34,
+   "timestamp": 344.56,
+   "frame": null,
+   "height_px": 618.7,
+   "person_in_crop": [
+    18.2,
+    49.7,
+    239.8,
+    668.5
+   ],
+   "crop_sha256": "b4228fefd0414fc7f93e8061162aaae534ca7cbaae0ca2f8e4720f45bb475bba",
+   "order": 33
+  },
+  {
+   "scene": "e0",
+   "crop": "img_035.jpg",
+   "track_id": 35,
+   "timestamp": 333.44,
+   "frame": null,
+   "height_px": 1070.1,
+   "person_in_crop": [
+    -35.6,
+    6.2,
+    329.5,
+    1076.3
+   ],
+   "crop_sha256": "01bab013b9a3f055374f08e5de419b00b17beee4d9829d6489c87ca928a05469",
+   "order": 34
+  },
+  {
+   "scene": "e0",
+   "crop": "img_036.jpg",
+   "track_id": 36,
+   "timestamp": 192.88,
+   "frame": null,
+   "height_px": 675.9,
+   "person_in_crop": [
+    8.5,
+    55.0,
+    105.8,
+    731.0
+   ],
+   "crop_sha256": "929470bd46d378f56cec0a1f1e80fa8563d417eb2fe603477d828f27357a593c",
+   "order": 35
+  },
+  {
+   "scene": "e0",
+   "crop": "img_037.jpg",
+   "track_id": 37,
+   "timestamp": 311.22,
+   "frame": null,
+   "height_px": 934.8,
+   "person_in_crop": [
+    14.5,
+    75.4,
+    192.9,
+    1010.2
+   ],
+   "crop_sha256": "7c5ebceca36db42bc51375c755026cb3116943029b727d2ab9c4ff1cf6dacdb3",
+   "order": 36
+  },
+  {
+   "scene": "e0",
+   "crop": "img_038.jpg",
+   "track_id": 38,
+   "timestamp": 454.0,
+   "frame": null,
+   "height_px": 945.7,
+   "person_in_crop": [
+    -47.6,
+    75.9,
+    276.7,
+    1021.6
+   ],
+   "crop_sha256": "7e7222fa2a952a0ee349f062e48a3f190eaf8a25792e08572e972e9b3e401268",
+   "order": 37
+  },
+  {
+   "scene": "e0",
+   "crop": "img_039.jpg",
+   "track_id": 39,
+   "timestamp": 259.0,
+   "frame": null,
+   "height_px": 940.5,
+   "person_in_crop": [
+    27.8,
+    75.2,
+    367.3,
+    1015.8
+   ],
+   "crop_sha256": "308d793288e1ce7f1eb2b5f182e50cf7082a6fdb8446bc630f0e113fb0616a5e",
+   "order": 38
+  },
+  {
+   "scene": "e0",
+   "crop": "img_040.jpg",
+   "track_id": 40,
+   "timestamp": 268.44,
+   "frame": null,
+   "height_px": 925.7,
+   "person_in_crop": [
+    25.9,
+    74.7,
+    340.4,
+    1000.4
+   ],
+   "crop_sha256": "f3b7a8bd1d4ad6e3ed9cf4388db81b247ec3ddfaa120896c1f6134ac7127d54c",
+   "order": 39
+  },
+  {
+   "scene": "e0",
+   "crop": "img_041.jpg",
+   "track_id": 41,
+   "timestamp": 454.0,
+   "frame": null,
+   "height_px": 920.1,
+   "person_in_crop": [
+    26.7,
+    73.7,
+    356.7,
+    993.8
+   ],
+   "crop_sha256": "39e2753c02c7a7322f4b4bf137b93a9170d985c9cd3ca9d566a43633292f84ff",
+   "order": 40
+  },
+  {
+   "scene": "e0",
+   "crop": "img_042.jpg",
+   "track_id": 42,
+   "timestamp": 0.0,
+   "frame": null,
+   "height_px": 0.0,
+   "person_in_crop": null,
+   "crop_sha256": "3c635f52dacea1ba387a2f9416208945087bcb873933fbc6a172ddbd77a3de98",
+   "order": 41
+  },
+  {
+   "scene": "e0",
+   "crop": "img_043.jpg",
+   "track_id": 43,
+   "timestamp": 278.44,
+   "frame": null,
+   "height_px": 856.2,
+   "person_in_crop": [
+    12.2,
+    69.0,
+    152.3,
+    925.2
+   ],
+   "crop_sha256": "62f0955840aa0206d9bad3c51bf3e0801e7e262a3126fdded40e7100ef1c971c",
+   "order": 42
+  },
+  {
+   "scene": "e0",
+   "crop": "img_044.jpg",
+   "track_id": 44,
+   "timestamp": 560.66,
+   "frame": null,
+   "height_px": 770.6,
+   "person_in_crop": [
+    -254.5,
+    62.0,
+    495.2,
+    832.6
+   ],
+   "crop_sha256": "768a52658a5625b1e13a9693df3b27fb4136a9165d81f2c7768a734c461e1363",
+   "order": 43
+  },
+  {
+   "scene": "e0",
+   "crop": "img_045.jpg",
+   "track_id": 45,
+   "timestamp": 502.88,
+   "frame": null,
+   "height_px": 1050.2,
+   "person_in_crop": [
+    45.2,
+    25.0,
+    811.7,
+    1075.2
+   ],
+   "crop_sha256": "7507e192c3f6a0fe0efdf1fc06b59e16fe3fe7bea30ce0489e7c537e2ffc777b",
+   "order": 44
+  },
+  {
+   "scene": "e0",
+   "crop": "img_046.jpg",
+   "track_id": 46,
+   "timestamp": 345.1,
+   "frame": null,
+   "height_px": 1006.6,
+   "person_in_crop": [
+    31.8,
+    70.3,
+    417.7,
+    1076.9
+   ],
+   "crop_sha256": "b0052bbba05af2a3ca3c1ba487b4b01e7ec9cb9138a9b6642c7035c8c2279d09",
+   "order": 45
+  },
+  {
+   "scene": "e0",
+   "crop": "img_047.jpg",
+   "track_id": 47,
+   "timestamp": 257.32,
+   "frame": null,
+   "height_px": 946.1,
+   "person_in_crop": [
+    28.2,
+    76.6,
+    378.5,
+    1022.7
+   ],
+   "crop_sha256": "d8718819931468cb7a84db5700b398f9e8239ccdccc76cfc839ef98a013b4e62",
+   "order": 46
+  },
+  {
+   "scene": "e0",
+   "crop": "img_048.jpg",
+   "track_id": 48,
+   "timestamp": 535.1,
+   "frame": null,
+   "height_px": 876.1,
+   "person_in_crop": [
+    27.1,
+    70.5,
+    360.3,
+    946.6
+   ],
+   "crop_sha256": "7ecc67c9204f9c8b5a95ebc1e4e15b26252d0eded0473e6481c738ed86d8dab3",
+   "order": 47
+  },
+  {
+   "scene": "e0",
+   "crop": "img_049.jpg",
+   "track_id": 49,
+   "timestamp": 291.22,
+   "frame": null,
+   "height_px": 995.8,
+   "person_in_crop": [
+    -22.5,
+    80.4,
+    320.0,
+    1076.2
+   ],
+   "crop_sha256": "f902f09d31f8138a5c2baa8d48b08e9942ee06d4e5e3d0a1f81661b8b3e2e32e",
+   "order": 48
+  },
+  {
+   "scene": "e0",
+   "crop": "img_050.jpg",
+   "track_id": 50,
+   "timestamp": 404.56,
+   "frame": null,
+   "height_px": 1027.6,
+   "person_in_crop": [
+    28.8,
+    0.7,
+    381.9,
+    1028.3
+   ],
+   "crop_sha256": "df0b6001412e2b2894c88452e915b6ddd15940ac12bcc10298aeb1195120bd8b",
+   "order": 49
+  },
+  {
+   "scene": "e0",
+   "crop": "img_051.jpg",
+   "track_id": 51,
+   "timestamp": 405.1,
+   "frame": null,
+   "height_px": 1008.2,
+   "person_in_crop": [
+    21.8,
+    69.2,
+    285.0,
+    1077.4
+   ],
+   "crop_sha256": "699e20a1f425cd1fcb9f22ce5e177d6025ca17c5c55e7b835b2332b36646aeff",
+   "order": 50
+  },
+  {
+   "scene": "e0",
+   "crop": "img_052.jpg",
+   "track_id": 52,
+   "timestamp": 246.22,
+   "frame": null,
+   "height_px": 1018.1,
+   "person_in_crop": [
+    30.2,
+    6.0,
+    407.6,
+    1024.1
+   ],
+   "crop_sha256": "357a721abb0115b39c4cda2e605c5fd1be63942f9c72bdd48a639fa12cd9df9c",
+   "order": 51
+  },
+  {
+   "scene": "e0",
+   "crop": "img_053.jpg",
+   "track_id": 53,
+   "timestamp": 559.56,
+   "frame": null,
+   "height_px": 915.7,
+   "person_in_crop": [
+    24.8,
+    73.9,
+    333.2,
+    989.5
+   ],
+   "crop_sha256": "1708a32d408d3cefea2aa8d034d7f928d3cb76d0fc23b625cab292f5e751a4e5",
+   "order": 52
+  },
+  {
+   "scene": "e0",
+   "crop": "img_054.jpg",
+   "track_id": 54,
+   "timestamp": 590.1,
+   "frame": null,
+   "height_px": 415.7,
+   "person_in_crop": [
+    9.5,
+    33.8,
+    122.8,
+    449.5
+   ],
+   "crop_sha256": "89fc140e5c12db7dc9bef56ac5a874f2eb930320546297168dbd3275399d5e43",
+   "order": 53
+  },
+  {
+   "scene": "e0",
+   "crop": "img_055.jpg",
+   "track_id": 55,
+   "timestamp": 293.44,
+   "frame": null,
+   "height_px": 903.1,
+   "person_in_crop": [
+    25.0,
+    72.4,
+    333.1,
+    975.5
+   ],
+   "crop_sha256": "e088bebb5728084e6b914e592c0b35d72c7a2b40da0349a0ac55decb4eef902d",
+   "order": 54
+  },
+  {
+   "scene": "e0",
+   "crop": "img_056.jpg",
+   "track_id": 56,
+   "timestamp": 546.78,
+   "frame": null,
+   "height_px": 878.1,
+   "person_in_crop": [
+    16.4,
+    70.8,
+    216.8,
+    949.0
+   ],
+   "crop_sha256": "820bf00f559a0f68a7477864fc83346f1a21889a7c790f6800777537f53b0821",
+   "order": 55
+  },
+  {
+   "scene": "e0",
+   "crop": "img_057.jpg",
+   "track_id": 57,
+   "timestamp": 450.66,
+   "frame": null,
+   "height_px": 972.3,
+   "person_in_crop": [
+    29.4,
+    78.6,
+    388.2,
+    1051.0
+   ],
+   "crop_sha256": "faa5878103db0c1c252f2d2c907fbea3c017a225cfa14acff12afec181b82437",
+   "order": 56
+  },
+  {
+   "scene": "e0",
+   "crop": "img_058.jpg",
+   "track_id": 58,
+   "timestamp": 582.88,
+   "frame": null,
+   "height_px": 768.7,
+   "person_in_crop": [
+    -92.4,
+    61.7,
+    405.0,
+    830.5
+   ],
+   "crop_sha256": "e94b90ed3fdcf6c419a7ccd84c0d0ab69a3c765b771f67fa7cc7230b4a66c445",
+   "order": 57
+  },
+  {
+   "scene": "e0",
+   "crop": "img_059.jpg",
+   "track_id": 59,
+   "timestamp": 581.22,
+   "frame": null,
+   "height_px": 697.0,
+   "person_in_crop": [
+    6.9,
+    56.6,
+    88.4,
+    753.6
+   ],
+   "crop_sha256": "eb4fe7fd000825cc722808556505f466a4499bc5e01bd0b6473a488e9e8e5740",
+   "order": 58
+  },
+  {
+   "scene": "e0",
+   "crop": "img_060.jpg",
+   "track_id": 60,
+   "timestamp": 460.1,
+   "frame": null,
+   "height_px": 556.7,
+   "person_in_crop": [
+    15.7,
+    44.6,
+    206.7,
+    601.4
+   ],
+   "crop_sha256": "2358ec1c083b6bf0567e60dd110846e7de1d971663efc91622780e5dd5031b1f",
+   "order": 59
+  },
+  {
+   "scene": "e0",
+   "crop": "img_061.jpg",
+   "track_id": 61,
+   "timestamp": 2.32,
+   "frame": null,
+   "height_px": 785.8,
+   "person_in_crop": [
+    23.4,
+    63.7,
+    309.1,
+    849.6
+   ],
+   "crop_sha256": "f2162b4de6e6918a56b2f11e8e205450d1b32c6858d37502073a1e9a9234e53e",
+   "order": 60
+  },
+  {
+   "scene": "e0",
+   "crop": "img_062.jpg",
+   "track_id": 62,
+   "timestamp": 590.66,
+   "frame": null,
+   "height_px": 973.1,
+   "person_in_crop": [
+    34.6,
+    78.0,
+    454.7,
+    1051.1
+   ],
+   "crop_sha256": "be40fe433c740df3006bd527b0abe17abd0721fdc98d7504cd461e6bcd79b20f",
+   "order": 61
+  },
+  {
+   "scene": "e0",
+   "crop": "img_063.jpg",
+   "track_id": 63,
+   "timestamp": 368.44,
+   "frame": null,
+   "height_px": 825.8,
+   "person_in_crop": [
+    26.2,
+    66.3,
+    342.0,
+    892.1
+   ],
+   "crop_sha256": "2afa78c67779a16fd2a07421f428f773d54dc33c1e668635e5453121859b4648",
+   "order": 62
+  },
+  {
+   "scene": "e0",
+   "crop": "img_064.jpg",
+   "track_id": 64,
+   "timestamp": 0.0,
+   "frame": null,
+   "height_px": 0.0,
+   "person_in_crop": null,
+   "crop_sha256": "8c938fbaadef925cc6591cc9e43ba44a0e474e9f98f4d9446cc86bf68de73bb6",
+   "order": 63
+  },
+  {
+   "scene": "e0",
+   "crop": "img_065.jpg",
+   "track_id": 65,
+   "timestamp": 576.22,
+   "frame": null,
+   "height_px": 829.6,
+   "person_in_crop": [
+    26.1,
+    67.2,
+    353.9,
+    896.8
+   ],
+   "crop_sha256": "3ef289f6d4f8f9e1460991de23b2d1177fcec959d39107c361ff2310640bdf3f",
+   "order": 64
+  },
+  {
+   "scene": "e0",
+   "crop": "img_066.jpg",
+   "track_id": 66,
+   "timestamp": 474.56,
+   "frame": null,
+   "height_px": 780.5,
+   "person_in_crop": [
+    -63.1,
+    62.5,
+    195.5,
+    843.0
+   ],
+   "crop_sha256": "5f57f6e2aca93ed548316306719b55c336b2202d3b362dbd90f60362f2e975c9",
+   "order": 65
+  },
+  {
+   "scene": "e0",
+   "crop": "img_067.jpg",
+   "track_id": 67,
+   "timestamp": 465.1,
+   "frame": null,
+   "height_px": 863.0,
+   "person_in_crop": [
+    25.7,
+    69.9,
+    337.2,
+    932.9
+   ],
+   "crop_sha256": "dd2b195566b76a19dfc631a0050e0372b6e45e791b5b581f0f55049debb68a2a",
+   "order": 66
+  },
+  {
+   "scene": "e0",
+   "crop": "img_068.jpg",
+   "track_id": 68,
+   "timestamp": 249.0,
+   "frame": null,
+   "height_px": 1072.8,
+   "person_in_crop": [
+    -80.4,
+    3.3,
+    295.6,
+    1076.0
+   ],
+   "crop_sha256": "33f3859668a082cb9ec835665b30b75652efc5fdb4eee5efea6573c0d2561349",
+   "order": 67
+  },
+  {
+   "scene": "e0",
+   "crop": "img_069.jpg",
+   "track_id": 69,
+   "timestamp": 460.66,
+   "frame": null,
+   "height_px": 605.5,
+   "person_in_crop": [
+    17.1,
+    48.8,
+    229.8,
+    654.3
+   ],
+   "crop_sha256": "504d60665be47caef8a72d3d4421bd7a2eb8f421a878ce4b575b462a522beb45",
+   "order": 68
+  },
+  {
+   "scene": "e0",
+   "crop": "img_070.jpg",
+   "track_id": 70,
+   "timestamp": 584.56,
+   "frame": null,
+   "height_px": 919.1,
+   "person_in_crop": [
+    25.3,
+    73.6,
+    334.7,
+    992.7
+   ],
+   "crop_sha256": "7b5cb03a77c31b71ddbdc8ec91bc94770bd12004bd926a2f8e43ccc7887b1330",
+   "order": 69
+  },
+  {
+   "scene": "e0",
+   "crop": "img_071.jpg",
+   "track_id": 71,
+   "timestamp": 66.22,
+   "frame": null,
+   "height_px": 749.4,
+   "person_in_crop": [
+    22.9,
+    60.7,
+    308.1,
+    810.0
+   ],
+   "crop_sha256": "9de1e6a0273b8af67aff3257e4080b4c099794b7fa34fa34da182d6b495d8c26",
+   "order": 70
+  },
+  {
+   "scene": "e0",
+   "crop": "img_072.jpg",
+   "track_id": 72,
+   "timestamp": 57.34,
+   "frame": null,
+   "height_px": 837.9,
+   "person_in_crop": [
+    22.8,
+    67.8,
+    304.0,
+    905.7
+   ],
+   "crop_sha256": "2556c838dc402d17eb97d0273c577351535ca4c253913a58ab39f2f6e30e0ca0",
+   "order": 71
+  },
+  {
+   "scene": "e0",
+   "crop": "img_073.jpg",
+   "track_id": 73,
+   "timestamp": 294.0,
+   "frame": null,
+   "height_px": 864.0,
+   "person_in_crop": [
+    25.0,
+    70.1,
+    327.7,
+    934.1
+   ],
+   "crop_sha256": "548c88f80da5a9bbbbdc9c679b23572a04e30d31f1e785633664b2293829252d",
+   "order": 72
+  },
+  {
+   "scene": "e0",
+   "crop": "img_074.jpg",
+   "track_id": 74,
+   "timestamp": 475.66,
+   "frame": null,
+   "height_px": 750.5,
+   "person_in_crop": [
+    22.4,
+    61.0,
+    298.4,
+    811.5
+   ],
+   "crop_sha256": "bd92f199eeb9d288af295884ebfca990054d5533ba96fd5d30312aa843d4abf9",
+   "order": 73
+  },
+  {
+   "scene": "e0",
+   "crop": "img_075.jpg",
+   "track_id": 75,
+   "timestamp": 555.66,
+   "frame": null,
+   "height_px": 848.1,
+   "person_in_crop": [
+    93.7,
+    68.7,
+    1259.8,
+    916.8
+   ],
+   "crop_sha256": "b810754d435c07221687dfd90a2d8c5de164aa105668c4a6515833c7a07c2e3f",
+   "order": 74
+  },
+  {
+   "scene": "e0",
+   "crop": "img_076.jpg",
+   "track_id": 76,
+   "timestamp": 412.88,
+   "frame": null,
+   "height_px": 944.4,
+   "person_in_crop": [
+    19.5,
+    75.8,
+    344.2,
+    1020.1
+   ],
+   "crop_sha256": "58c0eb11c5daf57be9a08e9a217c5b382fae9051587a4b133ac6b36121186aa1",
+   "order": 75
+  },
+  {
+   "scene": "e0",
+   "crop": "img_077.jpg",
+   "track_id": 77,
+   "timestamp": 569.0,
+   "frame": null,
+   "height_px": 861.6,
+   "person_in_crop": [
+    92.5,
+    69.3,
+    1239.4,
+    930.9
+   ],
+   "crop_sha256": "2ea93b7e758358a206e2dc8e84b518df1a9fe9358407eefec22bfdf70123189a",
+   "order": 76
+  },
+  {
+   "scene": "e0",
+   "crop": "img_078.jpg",
+   "track_id": 78,
+   "timestamp": 197.88,
+   "frame": null,
+   "height_px": 706.9,
+   "person_in_crop": [
+    27.1,
+    57.0,
+    361.0,
+    763.9
+   ],
+   "crop_sha256": "0f23ea1330bc747aa67ae833f839448c59454ca02ae3d3d2b9f0f204e523cac8",
+   "order": 77
+  },
+  {
+   "scene": "e0",
+   "crop": "img_079.jpg",
+   "track_id": 79,
+   "timestamp": 442.32,
+   "frame": null,
+   "height_px": 887.4,
+   "person_in_crop": [
+    2.5,
+    71.0,
+    323.6,
+    958.5
+   ],
+   "crop_sha256": "37c6008be20cc1adddc6dfd5ca97f57cf3a425d783f7fb4a0eff44143ad44465",
+   "order": 78
+  },
+  {
+   "scene": "e0",
+   "crop": "img_080.jpg",
+   "track_id": 80,
+   "timestamp": 454.56,
+   "frame": null,
+   "height_px": 933.0,
+   "person_in_crop": [
+    20.3,
+    75.2,
+    358.2,
+    1008.2
+   ],
+   "crop_sha256": "b4cd6d71bd1bd47718f448ff6f8ed547ce37fd178f2222818aed33f33bd44331",
+   "order": 79
+  },
+  {
+   "scene": "e0",
+   "crop": "img_081.jpg",
+   "track_id": 81,
+   "timestamp": 426.78,
+   "frame": null,
+   "height_px": 1028.3,
+   "person_in_crop": [
+    31.6,
+    50.1,
+    425.0,
+    1078.4
+   ],
+   "crop_sha256": "d21e882182f383c261623316dd6814cc55e3ae5cd9c04219b4d3d0ba84bdafe2",
+   "order": 80
+  },
+  {
+   "scene": "e0",
+   "crop": "img_082.jpg",
+   "track_id": 82,
+   "timestamp": 554.56,
+   "frame": null,
+   "height_px": 694.5,
+   "person_in_crop": [
+    -1310.6,
+    56.3,
+    3476.8,
+    750.9
+   ],
+   "crop_sha256": "3faf255855ee6e4f1e78db3151b6de00a79fbbd4248b0081906eb91543f7c059",
+   "order": 81
+  },
+  {
+   "scene": "e0",
+   "crop": "img_083.jpg",
+   "track_id": 83,
+   "timestamp": 420.1,
+   "frame": null,
+   "height_px": 994.6,
+   "person_in_crop": [
+    29.5,
+    80.3,
+    390.8,
+    1075.0
+   ],
+   "crop_sha256": "fb90e45b5e6030d07f66ceb919455266d020a6e8f6018488e948fe5f7a60197f",
+   "order": 82
+  },
+  {
+   "scene": "e0",
+   "crop": "img_084.jpg",
+   "track_id": 84,
+   "timestamp": 525.66,
+   "frame": null,
+   "height_px": 772.8,
+   "person_in_crop": [
+    1.1,
+    62.6,
+    422.3,
+    835.4
+   ],
+   "crop_sha256": "ef050c0d4281f22ce839f76bd84717013f6c071bf5202747392152b52e0391c0",
+   "order": 83
+  },
+  {
+   "scene": "e0",
+   "crop": "img_085.jpg",
+   "track_id": 85,
+   "timestamp": 523.44,
+   "frame": null,
+   "height_px": 1024.2,
+   "person_in_crop": [
+    12.9,
+    53.3,
+    384.0,
+    1077.5
+   ],
+   "crop_sha256": "f2dd2629e5686b79e31d142913d14bd1cd3f9c049db16549422b05299cc4e599",
+   "order": 84
+  },
+  {
+   "scene": "e0",
+   "crop": "img_086.jpg",
+   "track_id": 86,
+   "timestamp": 2.88,
+   "frame": null,
+   "height_px": 747.1,
+   "person_in_crop": [
+    22.6,
+    60.5,
+    294.5,
+    807.6
+   ],
+   "crop_sha256": "37147ad4724c781f0956f7739092c324d92bd49ee4b14e8c9c5e3944189c75ee",
+   "order": 85
+  },
+  {
+   "scene": "e0",
+   "crop": "img_087.jpg",
+   "track_id": 87,
+   "timestamp": 427.32,
+   "frame": null,
+   "height_px": 526.2,
+   "person_in_crop": [
+    19.0,
+    42.6,
+    246.2,
+    568.8
+   ],
+   "crop_sha256": "664c46dc8004c1ab77c1710ef212775555605dc12a2df0d8356d909ba2d3ba4c",
+   "order": 86
+  },
+  {
+   "scene": "e0",
+   "crop": "img_088.jpg",
+   "track_id": 88,
+   "timestamp": 450.1,
+   "frame": null,
+   "height_px": 850.2,
+   "person_in_crop": [
+    26.0,
+    68.8,
+    342.2,
+    918.9
+   ],
+   "crop_sha256": "1d15b3655ff261a0cbc6c1602d0a6ff8e3971414749679d565e1de502af67b93",
+   "order": 87
+  },
+  {
+   "scene": "e0",
+   "crop": "img_089.jpg",
+   "track_id": 89,
+   "timestamp": 456.22,
+   "frame": null,
+   "height_px": 1001.9,
+   "person_in_crop": [
+    8.9,
+    75.1,
+    337.9,
+    1077.0
+   ],
+   "crop_sha256": "955f98d221c7a20b5800dac1c2c7105908b909d6c266c2401c4ddfb4a007dd37",
+   "order": 88
+  },
+  {
+   "scene": "e0",
+   "crop": "img_090.jpg",
+   "track_id": 90,
+   "timestamp": 459.0,
+   "frame": null,
+   "height_px": 555.6,
+   "person_in_crop": [
+    2.1,
+    45.2,
+    205.9,
+    600.8
+   ],
+   "crop_sha256": "4c658d769749381cf6d025f74b12bc64a2e2fc1455395ef9b667bb7aff63ae58",
+   "order": 89
+  },
+  {
+   "scene": "e0",
+   "crop": "img_091.jpg",
+   "track_id": 91,
+   "timestamp": 0.0,
+   "frame": null,
+   "height_px": 0.0,
+   "person_in_crop": null,
+   "crop_sha256": "a30f36546a67291e291c9901aeb71d95a70765ed441f0d90914981078b039e27",
+   "order": 90
+  },
+  {
+   "scene": "e0",
+   "crop": "img_092.jpg",
+   "track_id": 92,
+   "timestamp": 492.88,
+   "frame": null,
+   "height_px": 967.5,
+   "person_in_crop": [
+    29.2,
+    77.7,
+    382.3,
+    1045.2
+   ],
+   "crop_sha256": "98557109e2a6814eb2b8146be481fa852d75a8cf5f492f4011ca3c77bb1194e1",
+   "order": 91
+  },
+  {
+   "scene": "e0",
+   "crop": "img_093.jpg",
+   "track_id": 93,
+   "timestamp": 406.78,
+   "frame": null,
+   "height_px": 1069.8,
+   "person_in_crop": [
+    36.2,
+    2.7,
+    483.2,
+    1072.5
+   ],
+   "crop_sha256": "494f88756a409f86fdd4d828940bfe8c7638d79c083029a0313cffb75c99345e",
+   "order": 92
+  },
+  {
+   "scene": "e0",
+   "crop": "img_094.jpg",
+   "track_id": 94,
+   "timestamp": 253.44,
+   "frame": null,
+   "height_px": 1076.8,
+   "person_in_crop": [
+    21.8,
+    2.4,
+    377.7,
+    1079.2
+   ],
+   "crop_sha256": "36c62025c8dcd616aeba7ac85e3db9ef1521bf0c3719966120b26cf62b514b5b",
+   "order": 93
+  },
+  {
+   "scene": "e0",
+   "crop": "img_095.jpg",
+   "track_id": 95,
+   "timestamp": 0.0,
+   "frame": null,
+   "height_px": 0.0,
+   "person_in_crop": null,
+   "crop_sha256": "c4a8184a9beeba243663012eb29c19031c0af4092debb44fa79ceedde22d708d",
+   "order": 94
+  },
+  {
+   "scene": "e0",
+   "crop": "img_096.jpg",
+   "track_id": 96,
+   "timestamp": 500.1,
+   "frame": null,
+   "height_px": 1032.8,
+   "person_in_crop": [
+    -12.4,
+    42.9,
+    366.2,
+    1075.7
+   ],
+   "crop_sha256": "3007e3e51874980bd1d79e12e338b1bef9f41d54fdb32c4904b897a144492ff7",
+   "order": 95
+  },
+  {
+   "scene": "e0",
+   "crop": "img_097.jpg",
+   "track_id": 97,
+   "timestamp": 599.56,
+   "frame": null,
+   "height_px": 865.1,
+   "person_in_crop": [
+    -59.7,
+    69.9,
+    259.1,
+    935.0
+   ],
+   "crop_sha256": "1bd56d491fad7977896429f9e9dfbdfbb9b8450ddd49ae79525e190681f319b9",
+   "order": 96
+  },
+  {
+   "scene": "e0",
+   "crop": "img_098.jpg",
+   "track_id": 98,
+   "timestamp": 596.78,
+   "frame": null,
+   "height_px": 428.0,
+   "person_in_crop": [
+    11.9,
+    34.7,
+    150.0,
+    462.7
+   ],
+   "crop_sha256": "07654b176550dae5e2224dd95199a70bfd49ff52b853d6c5361bd2280556d534",
+   "order": 97
+  },
+  {
+   "scene": "e0",
+   "crop": "img_099.jpg",
+   "track_id": 99,
+   "timestamp": 577.88,
+   "frame": null,
+   "height_px": 980.8,
+   "person_in_crop": [
+    7.2,
+    78.7,
+    87.6,
+    1059.4
+   ],
+   "crop_sha256": "faf0af27d9f1367e55304288fdb3a7f507743121dc7a58510620f19ccd4cc68a",
+   "order": 98
+  },
+  {
+   "scene": "e0",
+   "crop": "img_100.jpg",
+   "track_id": 100,
+   "timestamp": 292.32,
+   "frame": null,
+   "height_px": 905.4,
+   "person_in_crop": [
+    26.1,
+    73.1,
+    340.6,
+    978.5
+   ],
+   "crop_sha256": "2e20ec519c4fb772fbc200b6cf1f18a729ffac48e818b5fde428a3ae7bacd34c",
+   "order": 99
+  },
+  {
+   "scene": "e0",
+   "crop": "img_101.jpg",
+   "track_id": 101,
+   "timestamp": 0.0,
+   "frame": null,
+   "height_px": 0.0,
+   "person_in_crop": null,
+   "crop_sha256": "acac22c9a66b12dabeb5b10a3f62fc2cb5734cc1efd9d00a5e13485bc95671e6",
+   "order": 100
+  },
+  {
+   "scene": "e0",
+   "crop": "img_102.jpg",
+   "track_id": 102,
+   "timestamp": 599.0,
+   "frame": null,
+   "height_px": 829.4,
+   "person_in_crop": [
+    25.9,
+    67.3,
+    343.7,
+    896.8
+   ],
+   "crop_sha256": "1dc6b22529ad19abf2b3ac207905b066cbb81a6e37e8470f5db8f568a5e4e51d",
+   "order": 101
+  },
+  {
+   "scene": "e0",
+   "crop": "img_103.jpg",
+   "track_id": 103,
+   "timestamp": 486.22,
+   "frame": null,
+   "height_px": 970.1,
+   "person_in_crop": [
+    -1.6,
+    78.5,
+    309.4,
+    1048.5
+   ],
+   "crop_sha256": "b80353b19d031ce0192e4d67dd5aee766ab7ef47f7a63355ebd5420522bb160b",
+   "order": 102
+  },
+  {
+   "scene": "e0",
+   "crop": "img_104.jpg",
+   "track_id": 104,
+   "timestamp": 92.88,
+   "frame": null,
+   "height_px": 844.8,
+   "person_in_crop": [
+    27.2,
+    68.5,
+    356.3,
+    913.3
+   ],
+   "crop_sha256": "d862b1554ad61cda696a2c4b793dea72318d0e03088512a5b54019856f875d41",
+   "order": 103
+  },
+  {
+   "scene": "e0",
+   "crop": "img_105.jpg",
+   "track_id": 105,
+   "timestamp": 453.44,
+   "frame": null,
+   "height_px": 934.1,
+   "person_in_crop": [
+    26.9,
+    74.9,
+    357.6,
+    1009.0
+   ],
+   "crop_sha256": "7032962c82a5f88c966aa0c02120c21d73a9301e572d90e7f7690f339fbb8199",
+   "order": 104
+  },
+  {
+   "scene": "e0",
+   "crop": "img_106.jpg",
+   "track_id": 106,
+   "timestamp": 587.88,
+   "frame": null,
+   "height_px": 408.2,
+   "person_in_crop": [
+    10.0,
+    33.3,
+    124.5,
+    441.5
+   ],
+   "crop_sha256": "0cc7ff7cc9bb4cbdd3d31ff833903edf352ecdd9385e5a69701051250e132777",
+   "order": 105
+  },
+  {
+   "scene": "e0",
+   "crop": "img_107.jpg",
+   "track_id": 107,
+   "timestamp": 481.22,
+   "frame": null,
+   "height_px": 871.0,
+   "person_in_crop": [
+    11.8,
+    70.6,
+    152.3,
+    941.6
+   ],
+   "crop_sha256": "35820813f478c6f1c47b9dabeba305031338df1973df1b1805a98ced18e54970",
+   "order": 106
+  },
+  {
+   "scene": "e0",
+   "crop": "img_108.jpg",
+   "track_id": 108,
+   "timestamp": 461.22,
+   "frame": null,
+   "height_px": 807.4,
+   "person_in_crop": [
+    -18.6,
+    64.7,
+    260.1,
+    872.1
+   ],
+   "crop_sha256": "08fa78ca9851435f7cdb87d0ea3a44e0cf94438013c080b5043465a4757a2584",
+   "order": 107
+  },
+  {
+   "scene": "e0",
+   "crop": "img_109.jpg",
+   "track_id": 109,
+   "timestamp": 568.44,
+   "frame": null,
+   "height_px": 891.6,
+   "person_in_crop": [
+    26.3,
+    71.5,
+    347.7,
+    963.1
+   ],
+   "crop_sha256": "5b547dac4870712a3f4744183baf671043bdb52abda32e7b874959fa985efac2",
+   "order": 108
+  },
+  {
+   "scene": "e0",
+   "crop": "img_110.jpg",
+   "track_id": 110,
+   "timestamp": 100.1,
+   "frame": null,
+   "height_px": 540.0,
+   "person_in_crop": [
+    16.5,
+    44.2,
+    215.3,
+    584.2
+   ],
+   "crop_sha256": "7855b31429969395f061e032283127ee17238bad3689376fe8eaab3b47f72c9f",
+   "order": 109
+  },
+  {
+   "scene": "e0",
+   "crop": "img_111.jpg",
+   "track_id": 111,
+   "timestamp": 410.1,
+   "frame": null,
+   "height_px": 985.5,
+   "person_in_crop": [
+    -1.6,
+    57.6,
+    342.5,
+    1043.1
+   ],
+   "crop_sha256": "67291b8a1f8e70ff76a901af36685580afe90be94defb08926828fd19ae89e55",
+   "order": 110
+  },
+  {
+   "scene": "e0",
+   "crop": "img_112.jpg",
+   "track_id": 112,
+   "timestamp": 426.78,
+   "frame": null,
+   "height_px": 448.7,
+   "person_in_crop": [
+    15.8,
+    36.6,
+    210.2,
+    485.3
+   ],
+   "crop_sha256": "6147e1076b0b54489c73a0242ab960b131df0f00ced2331f6e2fe4c165c60342",
+   "order": 111
+  },
+  {
+   "scene": "e0",
+   "crop": "img_113.jpg",
+   "track_id": 113,
+   "timestamp": 588.44,
+   "frame": null,
+   "height_px": 629.5,
+   "person_in_crop": [
+    20.1,
+    50.8,
+    266.2,
+    680.3
+   ],
+   "crop_sha256": "89609dc249b27cf2e501e571a1392a767a9d6e7f5f17898a5176901c819561c5",
+   "order": 112
+  },
+  {
+   "scene": "e0",
+   "crop": "img_114.jpg",
+   "track_id": 114,
+   "timestamp": 345.1,
+   "frame": null,
+   "height_px": 704.2,
+   "person_in_crop": [
+    20.2,
+    56.4,
+    264.0,
+    760.7
+   ],
+   "crop_sha256": "2016ce90d4158ac35e8767041228665a4926684cea7aac86bf9faf046b824966",
+   "order": 113
+  },
+  {
+   "scene": "e0",
+   "crop": "img_115.jpg",
+   "track_id": 115,
+   "timestamp": 599.56,
+   "frame": null,
+   "height_px": 878.8,
+   "person_in_crop": [
+    -183.3,
+    70.9,
+    1094.3,
+    949.6
+   ],
+   "crop_sha256": "7f802272eca57281a4deb4d4c8a6b699a598b8b6bcd76f4bd8d304f26d681322",
+   "order": 114
+  },
+  {
+   "scene": "e0",
+   "crop": "img_116.jpg",
+   "track_id": 116,
+   "timestamp": 324.56,
+   "frame": null,
+   "height_px": 964.2,
+   "person_in_crop": [
+    27.2,
+    78.1,
+    358.9,
+    1042.3
+   ],
+   "crop_sha256": "31259cba75996e73d17662e0fede5627636d4774f68fc924e79d126d50da8e0b",
+   "order": 115
+  },
+  {
+   "scene": "e0",
+   "crop": "img_117.jpg",
+   "track_id": 117,
+   "timestamp": 431.78,
+   "frame": null,
+   "height_px": 897.2,
+   "person_in_crop": [
+    30.6,
+    72.7,
+    406.4,
+    969.8
+   ],
+   "crop_sha256": "690f37e927aa46422f381a7d5b29fb217500d7dc2bbac2eec0c61af3e386a01e",
+   "order": 116
+  },
+  {
+   "scene": "e0",
+   "crop": "img_118.jpg",
+   "track_id": 118,
+   "timestamp": 173.44,
+   "frame": null,
+   "height_px": 1019.8,
+   "person_in_crop": [
+    -32.3,
+    55.7,
+    308.7,
+    1075.5
+   ],
+   "crop_sha256": "e83fcb81df36f7a5bd6ee6573403aea0a3bb8d5135a28b72bd07b7af2aaf3a0b",
+   "order": 117
+  },
+  {
+   "scene": "e0",
+   "crop": "img_119.jpg",
+   "track_id": 119,
+   "timestamp": 511.22,
+   "frame": null,
+   "height_px": 917.8,
+   "person_in_crop": [
+    14.6,
+    74.1,
+    190.1,
+    991.9
+   ],
+   "crop_sha256": "fce5d118d7b2eb2f728c9ce98f6f97f30d52780457cf104fae20ccd035f8c35f",
+   "order": 118
+  },
+  {
+   "scene": "e0",
+   "crop": "img_120.jpg",
+   "track_id": 120,
+   "timestamp": 272.32,
+   "frame": null,
+   "height_px": 480.2,
+   "person_in_crop": [
+    7.7,
+    39.3,
+    95.0,
+    519.5
+   ],
+   "crop_sha256": "f7ba8d973984a74fa66a7a932dd85dfbb39c24c72659e1bbc088a13597605bde",
+   "order": 119
+  },
+  {
+   "scene": "e0",
+   "crop": "img_121.jpg",
+   "track_id": 121,
+   "timestamp": 345.66,
+   "frame": null,
+   "height_px": 850.2,
+   "person_in_crop": [
+    28.0,
+    68.4,
+    369.5,
+    918.7
+   ],
+   "crop_sha256": "9ee2c7a06050f44d8029b9105c6f42959dd480367612d9995f00bcf8373cabbf",
+   "order": 120
+  },
+  {
+   "scene": "e0",
+   "crop": "img_122.jpg",
+   "track_id": 122,
+   "timestamp": 11.22,
+   "frame": null,
+   "height_px": 491.5,
+   "person_in_crop": [
+    37.5,
+    39.5,
+    494.8,
+    531.0
+   ],
+   "crop_sha256": "b56c8b51632c4c497c12058b4e3ccbf9ba277cf6010b32a32a11cade8a32e007",
+   "order": 121
+  },
+  {
+   "scene": "e0",
+   "crop": "img_123.jpg",
+   "track_id": 123,
+   "timestamp": 520.1,
+   "frame": null,
+   "height_px": 1001.3,
+   "person_in_crop": [
+    28.6,
+    77.4,
+    378.3,
+    1078.7
+   ],
+   "crop_sha256": "f46a2468cb4de046401922935dc26ffe3c98e9246360c5bec255b62fb1b12fb8",
+   "order": 122
+  },
+  {
+   "scene": "e0",
+   "crop": "img_124.jpg",
+   "track_id": 124,
+   "timestamp": 581.22,
+   "frame": null,
+   "height_px": 860.5,
+   "person_in_crop": [
+    -26.1,
+    69.8,
+    542.5,
+    930.3
+   ],
+   "crop_sha256": "59a8d05240da2b1fc467d72acdcd946ad67c3ab9067e2966a2fbed0ac245a7cd",
+   "order": 123
+  },
+  {
+   "scene": "e0",
+   "crop": "img_125.jpg",
+   "track_id": 125,
+   "timestamp": 575.66,
+   "frame": null,
+   "height_px": 852.3,
+   "person_in_crop": [
+    27.5,
+    69.0,
+    365.3,
+    921.3
+   ],
+   "crop_sha256": "75c5106c1aaf9429562c7b3b9cbf8735b2fd1847ae0d2a12949686a1f969365d",
+   "order": 124
+  },
+  {
+   "scene": "e0",
+   "crop": "img_126.jpg",
+   "track_id": 126,
+   "timestamp": 9.56,
+   "frame": null,
+   "height_px": 567.3,
+   "person_in_crop": [
+    24.5,
+    45.6,
+    325.9,
+    612.9
+   ],
+   "crop_sha256": "ab51be29f986152056b204701f6e08309d987b3770db154f67e2d6810b5e95b5",
+   "order": 125
+  },
+  {
+   "scene": "e0",
+   "crop": "img_127.jpg",
+   "track_id": 127,
+   "timestamp": 172.88,
+   "frame": null,
+   "height_px": 985.6,
+   "person_in_crop": [
+    27.3,
+    79.7,
+    363.5,
+    1065.4
+   ],
+   "crop_sha256": "e919cf9de6d4b335d62f675b7c321979da38de0c03d5f803b388cb5a446cfd71",
+   "order": 126
+  },
+  {
+   "scene": "e0",
+   "crop": "img_128.jpg",
+   "track_id": 128,
+   "timestamp": 248.44,
+   "frame": null,
+   "height_px": 985.7,
+   "person_in_crop": [
+    29.6,
+    79.6,
+    390.5,
+    1065.3
+   ],
+   "crop_sha256": "504df95b3d7a24d5d72088df8a626addc6f7b488b5e3de65357678be94316469",
+   "order": 127
+  },
+  {
+   "scene": "e0",
+   "crop": "img_129.jpg",
+   "track_id": 129,
+   "timestamp": 366.78,
+   "frame": null,
+   "height_px": 945.1,
+   "person_in_crop": [
+    27.9,
+    76.1,
+    374.0,
+    1021.2
+   ],
+   "crop_sha256": "a28292a7016e6cad2654051dce0cd7a377c624edf963dab17f8b2dff900e7ec4",
+   "order": 128
+  },
+  {
+   "scene": "e0",
+   "crop": "img_130.jpg",
+   "track_id": 130,
+   "timestamp": 474.0,
+   "frame": null,
+   "height_px": 768.1,
+   "person_in_crop": [
+    22.0,
+    61.9,
+    289.6,
+    830.0
+   ],
+   "crop_sha256": "df46c6820dc5b6afd46042e3ddce8608664db0031a6c281507ea42420a9c8ddc",
+   "order": 129
+  }
+ ]
+}

@@ -1,0 +1,2584 @@
+{
+  "images": {
+    "e0/img_001.jpg": {
+      "boxes": [
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 203.4,
+          "x2": 364.0,
+          "y1": 456.3,
+          "y2": 536.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:55:29+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 538.44,
+      "track_id": 1,
+      "updated_at": "2026-09-28T11:55:48+00:00"
+    },
+    "e0/img_002.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T11:56:00+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 196.22,
+      "track_id": 2,
+      "updated_at": "2026-09-28T11:56:00+00:00"
+    },
+    "e0/img_003.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 95.3,
+          "y1": 584.9,
+          "y2": 670.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:56:08+00:00",
+      "frame": null,
+      "note": "nur ?46 sichtbar. Die erste Ziffer ist abgeschnitten",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 367.32,
+      "track_id": 3,
+      "updated_at": "2026-09-28T11:56:42+00:00"
+    },
+    "e0/img_004.jpg": {
+      "boxes": [
+        {
+          "number": "568",
+          "readable": true,
+          "target_track": true,
+          "x1": 72.7,
+          "x2": 142.4,
+          "y1": 338.7,
+          "y2": 415.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:56:46+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 579.0,
+      "track_id": 4,
+      "updated_at": "2026-09-28T11:57:00+00:00"
+    },
+    "e0/img_005.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 20.5,
+          "x2": 60.4,
+          "y1": 296.1,
+          "y2": 365.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:07+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 524.56,
+      "track_id": 5,
+      "updated_at": "2026-09-28T11:57:11+00:00"
+    },
+    "e0/img_006.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 75.4,
+          "x2": 133.1,
+          "y1": 384.5,
+          "y2": 475.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:16+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 34.0,
+      "track_id": 6,
+      "updated_at": "2026-09-28T11:57:19+00:00"
+    },
+    "e0/img_007.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:23+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 424.0,
+      "track_id": 7,
+      "updated_at": "2026-09-28T11:57:23+00:00"
+    },
+    "e0/img_008.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 57.9,
+          "x2": 134.1,
+          "y1": 386.0,
+          "y2": 476.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:29+00:00",
+      "frame": null,
+      "note": "nur ?68, die erste Ziffer ist nicht sichtbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 579.56,
+      "track_id": 8,
+      "updated_at": "2026-09-28T11:57:52+00:00"
+    },
+    "e0/img_009.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:55+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 561.78,
+      "track_id": 9,
+      "updated_at": "2026-09-28T11:57:55+00:00"
+    },
+    "e0/img_010.jpg": {
+      "boxes": [
+        {
+          "number": "402",
+          "readable": true,
+          "target_track": true,
+          "x1": 76.1,
+          "x2": 167.1,
+          "y1": 408.6,
+          "y2": 490.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:57:59+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 571.78,
+      "track_id": 10,
+      "updated_at": "2026-09-28T11:58:09+00:00"
+    },
+    "e0/img_011.jpg": {
+      "boxes": [
+        {
+          "number": "206",
+          "readable": true,
+          "target_track": true,
+          "x1": 70.9,
+          "x2": 151.8,
+          "y1": 313.1,
+          "y2": 384.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:58:12+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 76.22,
+      "track_id": 11,
+      "updated_at": "2026-09-28T11:58:20+00:00"
+    },
+    "e0/img_012.jpg": {
+      "boxes": [
+        {
+          "number": "538",
+          "readable": true,
+          "target_track": true,
+          "x1": 99.7,
+          "x2": 234.6,
+          "y1": 503.7,
+          "y2": 595.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:58:24+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 298.44,
+      "track_id": 12,
+      "updated_at": "2026-09-28T11:58:33+00:00"
+    },
+    "e0/img_013.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T11:58:35+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 195.1,
+      "track_id": 13,
+      "updated_at": "2026-09-28T11:58:35+00:00"
+    },
+    "e0/img_014.jpg": {
+      "boxes": [
+        {
+          "number": "581",
+          "readable": true,
+          "target_track": true,
+          "x1": 136.7,
+          "x2": 279.5,
+          "y1": 556.7,
+          "y2": 681.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:58:39+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 340.66,
+      "track_id": 14,
+      "updated_at": "2026-09-28T11:58:48+00:00"
+    },
+    "e0/img_015.jpg": {
+      "boxes": [
+        {
+          "number": "400",
+          "readable": true,
+          "target_track": true,
+          "x1": 130.1,
+          "x2": 251.3,
+          "y1": 518.1,
+          "y2": 611.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T11:58:52+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 276.78,
+      "track_id": 15,
+      "updated_at": "2026-09-28T11:59:02+00:00"
+    },
+    "e0/img_016.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 83.0,
+          "x2": 137.6,
+          "y1": 350.4,
+          "y2": 420.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:08:42+00:00",
+      "frame": null,
+      "note": "nur ??3 lesbar, die ersten beidenZiffern sind abgeschnitten",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 33.44,
+      "track_id": 16,
+      "updated_at": "2026-09-28T12:09:10+00:00"
+    },
+    "e0/img_017.jpg": {
+      "boxes": [
+        {
+          "number": "522",
+          "readable": true,
+          "target_track": true,
+          "x1": 140.1,
+          "x2": 267.0,
+          "y1": 602.7,
+          "y2": 711.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:09:14+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 385.1,
+      "track_id": 17,
+      "updated_at": "2026-09-28T12:09:21+00:00"
+    },
+    "e0/img_018.jpg": {
+      "boxes": [
+        {
+          "number": "572",
+          "readable": true,
+          "target_track": true,
+          "x1": 78.2,
+          "x2": 153.3,
+          "y1": 294.0,
+          "y2": 354.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:09:24+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 592.88,
+      "track_id": 18,
+      "updated_at": "2026-09-28T12:09:34+00:00"
+    },
+    "e0/img_019.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 7.5,
+          "x2": 91.8,
+          "y1": 504.8,
+          "y2": 592.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:09:40+00:00",
+      "frame": null,
+      "note": "nur ?18 sichtbar, erste Ziffer abgeschnitten",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 292.88,
+      "track_id": 19,
+      "updated_at": "2026-09-28T12:10:05+00:00"
+    },
+    "e0/img_020.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 116.0,
+          "x2": 252.9,
+          "y1": 590.0,
+          "y2": 670.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:10:08+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 499.56,
+      "track_id": 20,
+      "updated_at": "2026-09-28T12:10:12+00:00"
+    },
+    "e0/img_021.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 56.6,
+          "y1": 300.2,
+          "y2": 373.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:10:17+00:00",
+      "frame": null,
+      "note": "nur ??0 lesbar, die erstenbeiden Ziffern sind abgeschnitten",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 341.22,
+      "track_id": 21,
+      "updated_at": "2026-09-28T12:10:46+00:00"
+    },
+    "e0/img_022.jpg": {
+      "boxes": [
+        {
+          "number": "585",
+          "readable": true,
+          "target_track": true,
+          "x1": 84.9,
+          "x2": 220.0,
+          "y1": 373.8,
+          "y2": 453.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:10:49+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 595.66,
+      "track_id": 22,
+      "updated_at": "2026-09-28T12:10:59+00:00"
+    },
+    "e0/img_023.jpg": {
+      "boxes": [
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 85.1,
+          "x2": 212.6,
+          "y1": 398.1,
+          "y2": 489.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:11:02+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 536.22,
+      "track_id": 23,
+      "updated_at": "2026-09-28T12:11:11+00:00"
+    },
+    "e0/img_024.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:11:13+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 593.44,
+      "track_id": 24,
+      "updated_at": "2026-09-28T12:11:13+00:00"
+    },
+    "e0/img_025.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:11:21+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 460.1,
+      "track_id": 25,
+      "updated_at": "2026-09-28T12:11:23+00:00"
+    },
+    "e0/img_026.jpg": {
+      "boxes": [
+        {
+          "number": "528",
+          "readable": true,
+          "target_track": true,
+          "x1": 107.9,
+          "x2": 215.8,
+          "y1": 378.9,
+          "y2": 461.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:11:27+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 339.56,
+      "track_id": 26,
+      "updated_at": "2026-09-28T12:11:36+00:00"
+    },
+    "e0/img_027.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 39.3,
+          "y1": 469.4,
+          "y2": 575.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:11:39+00:00",
+      "frame": null,
+      "note": "nur ??3 sichtbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 369.0,
+      "track_id": 27,
+      "updated_at": "2026-09-28T12:11:52+00:00"
+    },
+    "e0/img_028.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:12:01+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 550.66,
+      "track_id": 28,
+      "updated_at": "2026-09-28T12:12:01+00:00"
+    },
+    "e0/img_029.jpg": {
+      "boxes": [
+        {
+          "number": "590",
+          "readable": true,
+          "target_track": true,
+          "x1": 112.5,
+          "x2": 241.0,
+          "y1": 508.6,
+          "y2": 572.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:12:05+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 386.22,
+      "track_id": 29,
+      "updated_at": "2026-09-28T12:12:16+00:00"
+    },
+    "e0/img_030.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:12:18+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 25.1,
+      "track_id": 30,
+      "updated_at": "2026-09-28T12:12:18+00:00"
+    },
+    "e0/img_031.jpg": {
+      "boxes": [
+        {
+          "number": "529/629",
+          "readable": true,
+          "target_track": true,
+          "x1": 69.6,
+          "x2": 171.6,
+          "y1": 366.2,
+          "y2": 432.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:00:03+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 267.88,
+      "track_id": 31,
+      "updated_at": "2026-09-28T12:12:42+00:00"
+    },
+    "e0/img_032.jpg": {
+      "boxes": [
+        {
+          "number": "329/320/520",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.3,
+          "x2": 102.0,
+          "y1": 188.3,
+          "y2": 225.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:00:44+00:00",
+      "frame": null,
+      "note": "BIB stark verschwommen",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 596.22,
+      "track_id": 32,
+      "updated_at": "2026-09-28T12:13:42+00:00"
+    },
+    "e0/img_033.jpg": {
+      "boxes": [
+        {
+          "number": "539",
+          "readable": true,
+          "target_track": true,
+          "x1": 106.4,
+          "x2": 210.0,
+          "y1": 429.3,
+          "y2": 527.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:01:49+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 380.1,
+      "track_id": 33,
+      "updated_at": "2026-09-28T12:13:55+00:00"
+    },
+    "e0/img_034.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 79.8,
+          "x2": 156.5,
+          "y1": 281.2,
+          "y2": 327.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:02:04+00:00",
+      "frame": null,
+      "note": "nur ?17 erkennbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 344.56,
+      "track_id": 34,
+      "updated_at": "2026-09-28T12:14:19+00:00"
+    },
+    "e0/img_035.jpg": {
+      "boxes": [
+        {
+          "number": "586",
+          "readable": true,
+          "target_track": true,
+          "x1": 50.1,
+          "x2": 191.4,
+          "y1": 480.7,
+          "y2": 585.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:02:13+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 333.44,
+      "track_id": 35,
+      "updated_at": "2026-09-28T12:14:31+00:00"
+    },
+    "e0/img_036.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:14:33+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 192.88,
+      "track_id": 36,
+      "updated_at": "2026-09-28T12:14:33+00:00"
+    },
+    "e0/img_037.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:14:36+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 311.22,
+      "track_id": 37,
+      "updated_at": "2026-09-28T12:14:36+00:00"
+    },
+    "e0/img_038.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:14:42+00:00",
+      "frame": null,
+      "note": "Trackrahmen unklar, zwei Personen nur zur Hälfte im Bild",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 454.0,
+      "track_id": 38,
+      "updated_at": "2026-09-28T12:15:21+00:00"
+    },
+    "e0/img_039.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 53.0,
+          "x2": 116.0,
+          "y1": 533.3,
+          "y2": 596.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:15:25+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 259.0,
+      "track_id": 39,
+      "updated_at": "2026-09-28T12:15:28+00:00"
+    },
+    "e0/img_040.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 110.1,
+          "x2": 211.8,
+          "y1": 438.4,
+          "y2": 526.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:02:40+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 268.44,
+      "track_id": 40,
+      "updated_at": "2026-09-28T12:15:36+00:00"
+    },
+    "e0/img_041.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 79.5,
+          "x2": 147.0,
+          "y1": 431.4,
+          "y2": 529.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:15:40+00:00",
+      "frame": null,
+      "note": "nur ??0 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 454.0,
+      "track_id": 41,
+      "updated_at": "2026-09-28T12:15:56+00:00"
+    },
+    "e0/img_042.jpg": {
+      "boxes": [
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 66.4,
+          "x2": 148.7,
+          "y1": 337.0,
+          "y2": 408.7
+        },
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 505.2,
+          "x2": 680.3,
+          "y1": 577.5,
+          "y2": 673.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:15:59+00:00",
+      "frame": null,
+      "note": "gleich",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 42,
+      "updated_at": "2026-09-28T13:47:30+00:00"
+    },
+    "e0/img_043.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:16:27+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 278.44,
+      "track_id": 43,
+      "updated_at": "2026-09-28T12:16:27+00:00"
+    },
+    "e0/img_044.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 76.8,
+          "y1": 424.7,
+          "y2": 521.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:16:34+00:00",
+      "frame": null,
+      "note": "nur ??2 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 560.66,
+      "track_id": 44,
+      "updated_at": "2026-09-28T12:16:49+00:00"
+    },
+    "e0/img_045.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:16:50+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 502.88,
+      "track_id": 45,
+      "updated_at": "2026-09-28T12:16:50+00:00"
+    },
+    "e0/img_046.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:16:56+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 345.1,
+      "track_id": 46,
+      "updated_at": "2026-09-28T12:16:56+00:00"
+    },
+    "e0/img_047.jpg": {
+      "boxes": [
+        {
+          "number": "558",
+          "readable": true,
+          "target_track": true,
+          "x1": 149.9,
+          "x2": 289.6,
+          "y1": 482.5,
+          "y2": 577.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:00+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 257.32,
+      "track_id": 47,
+      "updated_at": "2026-09-28T12:17:07+00:00"
+    },
+    "e0/img_048.jpg": {
+      "boxes": [
+        {
+          "number": "578",
+          "readable": true,
+          "target_track": true,
+          "x1": 115.0,
+          "x2": 260.8,
+          "y1": 629.3,
+          "y2": 718.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:10+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 535.1,
+      "track_id": 48,
+      "updated_at": "2026-09-28T12:17:18+00:00"
+    },
+    "e0/img_049.jpg": {
+      "boxes": [
+        {
+          "number": "540",
+          "readable": true,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 101.7,
+          "y1": 531.9,
+          "y2": 613.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:21+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 291.22,
+      "track_id": 49,
+      "updated_at": "2026-09-28T12:17:28+00:00"
+    },
+    "e0/img_050.jpg": {
+      "boxes": [
+        {
+          "number": "542",
+          "readable": true,
+          "target_track": true,
+          "x1": 177.7,
+          "x2": 302.2,
+          "y1": 430.6,
+          "y2": 509.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:31+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 404.56,
+      "track_id": 50,
+      "updated_at": "2026-09-28T12:17:38+00:00"
+    },
+    "e0/img_051.jpg": {
+      "boxes": [
+        {
+          "number": "557",
+          "readable": true,
+          "target_track": true,
+          "x1": 104.8,
+          "x2": 206.5,
+          "y1": 505.0,
+          "y2": 588.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:41+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 405.1,
+      "track_id": 51,
+      "updated_at": "2026-09-28T12:17:48+00:00"
+    },
+    "e0/img_052.jpg": {
+      "boxes": [
+        {
+          "number": "576",
+          "readable": true,
+          "target_track": true,
+          "x1": 113.9,
+          "x2": 206.6,
+          "y1": 488.3,
+          "y2": 576.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:17:51+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 246.22,
+      "track_id": 52,
+      "updated_at": "2026-09-28T12:17:59+00:00"
+    },
+    "e0/img_053.jpg": {
+      "boxes": [
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 151.9,
+          "x2": 316.3,
+          "y1": 462.0,
+          "y2": 558.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:01+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 559.56,
+      "track_id": 53,
+      "updated_at": "2026-09-28T12:18:08+00:00"
+    },
+    "e0/img_054.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:09+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 590.1,
+      "track_id": 54,
+      "updated_at": "2026-09-28T12:18:09+00:00"
+    },
+    "e0/img_055.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 44.1,
+          "x2": 133.5,
+          "y1": 402.7,
+          "y2": 490.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:15+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 293.44,
+      "track_id": 55,
+      "updated_at": "2026-09-28T12:18:18+00:00"
+    },
+    "e0/img_056.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:21+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 546.78,
+      "track_id": 56,
+      "updated_at": "2026-09-28T12:18:21+00:00"
+    },
+    "e0/img_057.jpg": {
+      "boxes": [
+        {
+          "number": "530",
+          "readable": true,
+          "target_track": true,
+          "x1": 151.0,
+          "x2": 262.1,
+          "y1": 523.5,
+          "y2": 603.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:25+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 450.66,
+      "track_id": 57,
+      "updated_at": "2026-09-28T12:18:45+00:00"
+    },
+    "e0/img_058.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:07:04+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 582.88,
+      "track_id": 58,
+      "updated_at": "2026-09-28T12:18:47+00:00"
+    },
+    "e0/img_059.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 21.3,
+          "x2": 85.2,
+          "y1": 358.3,
+          "y2": 438.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:18:54+00:00",
+      "frame": null,
+      "note": "?68 lesbar, erste Ziffer fehlt",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 581.22,
+      "track_id": 59,
+      "updated_at": "2026-09-28T12:19:19+00:00"
+    },
+    "e0/img_060.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 35.4,
+          "x2": 87.2,
+          "y1": 264.8,
+          "y2": 315.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:03:32+00:00",
+      "frame": null,
+      "note": "nur ??2 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 460.1,
+      "track_id": 60,
+      "updated_at": "2026-09-28T12:19:32+00:00"
+    },
+    "e0/img_061.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 215.2,
+          "x2": 289.8,
+          "y1": 344.5,
+          "y2": 431.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:19:34+00:00",
+      "frame": null,
+      "note": "nur 2?? lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 2.32,
+      "track_id": 61,
+      "updated_at": "2026-09-28T12:19:45+00:00"
+    },
+    "e0/img_062.jpg": {
+      "boxes": [
+        {
+          "number": "404",
+          "readable": true,
+          "target_track": true,
+          "x1": 133.4,
+          "x2": 260.9,
+          "y1": 500.3,
+          "y2": 604.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:19:48+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 590.66,
+      "track_id": 62,
+      "updated_at": "2026-09-28T12:19:54+00:00"
+    },
+    "e0/img_063.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 80.5,
+          "x2": 156.1,
+          "y1": 360.6,
+          "y2": 443.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:19:58+00:00",
+      "frame": null,
+      "note": "nur ?93 lesbar, erste Ziffer unklar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 368.44,
+      "track_id": 63,
+      "updated_at": "2026-09-28T12:20:18+00:00"
+    },
+    "e0/img_064.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 47.5,
+          "x2": 111.8,
+          "y1": 341.2,
+          "y2": 407.7
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 353.3,
+          "x2": 424.0,
+          "y1": 444.6,
+          "y2": 511.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:05:14+00:00",
+      "frame": null,
+      "note": "nur ?68 lesbar / Personen sind die selben",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 64,
+      "updated_at": "2026-09-28T13:48:37+00:00"
+    },
+    "e0/img_065.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 45.6,
+          "x2": 117.7,
+          "y1": 531.0,
+          "y2": 631.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:21:10+00:00",
+      "frame": null,
+      "note": "nur ??9 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 576.22,
+      "track_id": 65,
+      "updated_at": "2026-09-28T12:21:22+00:00"
+    },
+    "e0/img_066.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 39.3,
+          "y1": 437.8,
+          "y2": 514.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:21:25+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 474.56,
+      "track_id": 66,
+      "updated_at": "2026-09-28T12:21:27+00:00"
+    },
+    "e0/img_067.jpg": {
+      "boxes": [
+        {
+          "number": "577",
+          "readable": true,
+          "target_track": true,
+          "x1": 94.3,
+          "x2": 238.4,
+          "y1": 427.8,
+          "y2": 504.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:21:31+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 465.1,
+      "track_id": 67,
+      "updated_at": "2026-09-28T12:21:40+00:00"
+    },
+    "e0/img_068.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 115.4,
+          "y1": 594.7,
+          "y2": 672.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:21:42+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 249.0,
+      "track_id": 68,
+      "updated_at": "2026-09-28T12:21:45+00:00"
+    },
+    "e0/img_069.jpg": {
+      "boxes": [
+        {
+          "number": "582",
+          "readable": true,
+          "target_track": true,
+          "x1": 44.5,
+          "x2": 119.6,
+          "y1": 310.0,
+          "y2": 377.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:03:00+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 460.66,
+      "track_id": 69,
+      "updated_at": "2026-09-28T12:22:07+00:00"
+    },
+    "e0/img_070.jpg": {
+      "boxes": [
+        {
+          "number": "549",
+          "readable": true,
+          "target_track": true,
+          "x1": 103.6,
+          "x2": 224.1,
+          "y1": 419.5,
+          "y2": 517.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:22:09+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 584.56,
+      "track_id": 70,
+      "updated_at": "2026-09-28T12:22:18+00:00"
+    },
+    "e0/img_071.jpg": {
+      "boxes": [
+        {
+          "number": "27",
+          "readable": true,
+          "target_track": true,
+          "x1": 89.1,
+          "x2": 179.3,
+          "y1": 428.8,
+          "y2": 504.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:22:20+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 66.22,
+      "track_id": 71,
+      "updated_at": "2026-09-28T12:22:28+00:00"
+    },
+    "e0/img_072.jpg": {
+      "boxes": [
+        {
+          "number": "28",
+          "readable": true,
+          "target_track": true,
+          "x1": 67.7,
+          "x2": 160.9,
+          "y1": 420.8,
+          "y2": 493.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:22:30+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 57.34,
+      "track_id": 72,
+      "updated_at": "2026-09-28T12:22:36+00:00"
+    },
+    "e0/img_073.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 31.6,
+          "x2": 116.0,
+          "y1": 558.1,
+          "y2": 629.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:22:39+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 294.0,
+      "track_id": 73,
+      "updated_at": "2026-09-28T12:22:42+00:00"
+    },
+    "e0/img_074.jpg": {
+      "boxes": [
+        {
+          "number": "597",
+          "readable": true,
+          "target_track": true,
+          "x1": 41.7,
+          "x2": 157.0,
+          "y1": 433.5,
+          "y2": 520.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:22:46+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 475.66,
+      "track_id": 74,
+      "updated_at": "2026-09-28T12:22:57+00:00"
+    },
+    "e0/img_075.jpg": {
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 884.2,
+          "x2": 978.9,
+          "y1": 129.1,
+          "y2": 177.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:04+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 555.66,
+      "track_id": 75,
+      "updated_at": "2026-09-28T12:23:11+00:00"
+    },
+    "e0/img_076.jpg": {
+      "boxes": [
+        {
+          "number": "425",
+          "readable": true,
+          "target_track": true,
+          "x1": 103.6,
+          "x2": 248.9,
+          "y1": 492.8,
+          "y2": 607.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:16+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 412.88,
+      "track_id": 76,
+      "updated_at": "2026-09-28T12:23:25+00:00"
+    },
+    "e0/img_077.jpg": {
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 143.6,
+          "x2": 188.4,
+          "y1": 108.8,
+          "y2": 140.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:29+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 569.0,
+      "track_id": 77,
+      "updated_at": "2026-09-28T12:23:31+00:00"
+    },
+    "e0/img_078.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:35+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 197.88,
+      "track_id": 78,
+      "updated_at": "2026-09-28T12:23:35+00:00"
+    },
+    "e0/img_079.jpg": {
+      "boxes": [
+        {
+          "number": "571",
+          "readable": true,
+          "target_track": true,
+          "x1": 32.5,
+          "x2": 163.7,
+          "y1": 505.3,
+          "y2": 587.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:39+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 442.32,
+      "track_id": 79,
+      "updated_at": "2026-09-28T12:23:48+00:00"
+    },
+    "e0/img_080.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 42.7,
+          "x2": 123.9,
+          "y1": 486.5,
+          "y2": 564.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:51+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 454.56,
+      "track_id": 80,
+      "updated_at": "2026-09-28T12:23:54+00:00"
+    },
+    "e0/img_081.jpg": {
+      "boxes": [
+        {
+          "number": "598",
+          "readable": true,
+          "target_track": true,
+          "x1": 150.4,
+          "x2": 287.0,
+          "y1": 523.3,
+          "y2": 631.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:23:58+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 426.78,
+      "track_id": 81,
+      "updated_at": "2026-09-28T12:24:06+00:00"
+    },
+    "e0/img_082.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:08+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 554.56,
+      "track_id": 82,
+      "updated_at": "2026-09-28T12:24:08+00:00"
+    },
+    "e0/img_083.jpg": {
+      "boxes": [
+        {
+          "number": "408",
+          "readable": true,
+          "target_track": true,
+          "x1": 97.0,
+          "x2": 251.7,
+          "y1": 522.3,
+          "y2": 620.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:12+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 420.1,
+      "track_id": 83,
+      "updated_at": "2026-09-28T12:24:20+00:00"
+    },
+    "e0/img_084.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 77.8,
+          "x2": 141.4,
+          "y1": 426.1,
+          "y2": 503.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:23+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 525.66,
+      "track_id": 84,
+      "updated_at": "2026-09-28T12:24:25+00:00"
+    },
+    "e0/img_085.jpg": {
+      "boxes": [
+        {
+          "number": "553",
+          "readable": true,
+          "target_track": true,
+          "x1": 31.9,
+          "x2": 151.9,
+          "y1": 584.0,
+          "y2": 697.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:28+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 523.44,
+      "track_id": 85,
+      "updated_at": "2026-09-28T12:24:34+00:00"
+    },
+    "e0/img_086.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 185.4,
+          "x2": 266.2,
+          "y1": 385.1,
+          "y2": 462.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:37+00:00",
+      "frame": null,
+      "note": "nur 2? lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 2.88,
+      "track_id": 86,
+      "updated_at": "2026-09-28T12:24:48+00:00"
+    },
+    "e0/img_087.jpg": {
+      "boxes": [
+        {
+          "number": "532/537/538",
+          "readable": true,
+          "target_track": true,
+          "x1": 79.9,
+          "x2": 158.1,
+          "y1": 266.0,
+          "y2": 314.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:24:51+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 427.32,
+      "track_id": 87,
+      "updated_at": "2026-09-28T12:25:26+00:00"
+    },
+    "e0/img_088.jpg": {
+      "boxes": [
+        {
+          "number": "630/530",
+          "readable": true,
+          "target_track": true,
+          "x1": 120.8,
+          "x2": 238.7,
+          "y1": 436.6,
+          "y2": 497.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:25:29+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 450.1,
+      "track_id": 88,
+      "updated_at": "2026-09-28T12:25:52+00:00"
+    },
+    "e0/img_089.jpg": {
+      "boxes": [
+        {
+          "number": "423",
+          "readable": true,
+          "target_track": true,
+          "x1": 133.7,
+          "x2": 273.4,
+          "y1": 559.7,
+          "y2": 658.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:25:54+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 456.22,
+      "track_id": 89,
+      "updated_at": "2026-09-28T12:26:02+00:00"
+    },
+    "e0/img_090.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.9,
+          "x2": 39.8,
+          "y1": 353.9,
+          "y2": 438.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:26:05+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 459.0,
+      "track_id": 90,
+      "updated_at": "2026-09-28T12:26:07+00:00"
+    },
+    "e0/img_091.jpg": {
+      "boxes": [
+        {
+          "number": "404",
+          "readable": true,
+          "target_track": true,
+          "x1": 101.3,
+          "x2": 189.8,
+          "y1": 349.7,
+          "y2": 403.5
+        },
+        {
+          "number": "404",
+          "readable": true,
+          "target_track": true,
+          "x1": 397.6,
+          "x2": 492.5,
+          "y1": 387.6,
+          "y2": 443.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:26:11+00:00",
+      "frame": null,
+      "note": "gleich",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 91,
+      "updated_at": "2026-09-28T13:47:47+00:00"
+    },
+    "e0/img_092.jpg": {
+      "boxes": [
+        {
+          "number": "589",
+          "readable": true,
+          "target_track": true,
+          "x1": 90.1,
+          "x2": 214.1,
+          "y1": 483.6,
+          "y2": 554.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:26:33+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 492.88,
+      "track_id": 92,
+      "updated_at": "2026-09-28T12:26:41+00:00"
+    },
+    "e0/img_093.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:26:43+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 406.78,
+      "track_id": 93,
+      "updated_at": "2026-09-28T12:26:43+00:00"
+    },
+    "e0/img_094.jpg": {
+      "boxes": [
+        {
+          "number": "415",
+          "readable": true,
+          "target_track": true,
+          "x1": 68.3,
+          "x2": 199.0,
+          "y1": 629.6,
+          "y2": 717.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:26:48+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 253.44,
+      "track_id": 94,
+      "updated_at": "2026-09-28T12:26:56+00:00"
+    },
+    "e0/img_095.jpg": {
+      "boxes": [
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 109.7,
+          "x2": 219.4,
+          "y1": 375.0,
+          "y2": 441.4
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 289.0,
+          "x2": 360.7,
+          "y1": 396.1,
+          "y2": 480.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:28:02+00:00",
+      "frame": null,
+      "note": "nur ??2 lesbar / Personen sind Selben",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 95,
+      "updated_at": "2026-09-28T13:48:18+00:00"
+    },
+    "e0/img_096.jpg": {
+      "boxes": [
+        {
+          "number": "347/547/847/947",
+          "readable": true,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 127.6,
+          "y1": 640.2,
+          "y2": 745.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:28:31+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 500.1,
+      "track_id": 96,
+      "updated_at": "2026-09-28T12:29:12+00:00"
+    },
+    "e0/img_097.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 30.3,
+          "y1": 450.5,
+          "y2": 521.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:29:14+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 599.56,
+      "track_id": 97,
+      "updated_at": "2026-09-28T12:29:16+00:00"
+    },
+    "e0/img_098.jpg": {
+      "boxes": [
+        {
+          "number": "120/320",
+          "readable": true,
+          "target_track": true,
+          "x1": 46.8,
+          "x2": 104.1,
+          "y1": 210.7,
+          "y2": 253.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:04:39+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 596.78,
+      "track_id": 98,
+      "updated_at": "2026-09-28T12:29:34+00:00"
+    },
+    "e0/img_099.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:29:36+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 577.88,
+      "track_id": 99,
+      "updated_at": "2026-09-28T12:29:36+00:00"
+    },
+    "e0/img_100.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 67.5,
+          "x2": 158.5,
+          "y1": 465.2,
+          "y2": 536.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:29:40+00:00",
+      "frame": null,
+      "note": "nur ?18 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 292.32,
+      "track_id": 100,
+      "updated_at": "2026-09-28T12:29:54+00:00"
+    },
+    "e0/img_101.jpg": {
+      "boxes": [
+        {
+          "number": "557",
+          "readable": true,
+          "target_track": true,
+          "x1": 60.1,
+          "x2": 129.7,
+          "y1": 376.0,
+          "y2": 429.8
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 387.1,
+          "x2": 464.1,
+          "y1": 526.9,
+          "y2": 557.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:29:57+00:00",
+      "frame": null,
+      "note": "im Bild B ist die BIB verdeckt / Personen sind die selben",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 101,
+      "updated_at": "2026-09-28T13:48:53+00:00"
+    },
+    "e0/img_102.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 112.1,
+          "x2": 169.5,
+          "y1": 400.9,
+          "y2": 473.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:30:45+00:00",
+      "frame": null,
+      "note": "nur ??6 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 599.0,
+      "track_id": 102,
+      "updated_at": "2026-09-28T12:30:55+00:00"
+    },
+    "e0/img_103.jpg": {
+      "boxes": [
+        {
+          "number": "551",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.7,
+          "x2": 161.3,
+          "y1": 447.6,
+          "y2": 527.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:30:58+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 486.22,
+      "track_id": 103,
+      "updated_at": "2026-09-28T12:31:04+00:00"
+    },
+    "e0/img_104.jpg": {
+      "boxes": [
+        {
+          "number": "204",
+          "readable": true,
+          "target_track": true,
+          "x1": 188.1,
+          "x2": 318.2,
+          "y1": 468.3,
+          "y2": 541.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:31:06+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 92.88,
+      "track_id": 104,
+      "updated_at": "2026-09-28T12:31:13+00:00"
+    },
+    "e0/img_105.jpg": {
+      "boxes": [
+        {
+          "number": "517/316",
+          "readable": true,
+          "target_track": true,
+          "x1": 75.6,
+          "x2": 168.4,
+          "y1": 467.5,
+          "y2": 537.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:31:15+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 453.44,
+      "track_id": 105,
+      "updated_at": "2026-09-28T12:31:30+00:00"
+    },
+    "e0/img_106.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:31:31+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 587.88,
+      "track_id": 106,
+      "updated_at": "2026-09-28T12:31:31+00:00"
+    },
+    "e0/img_107.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:31:34+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 481.22,
+      "track_id": 107,
+      "updated_at": "2026-09-28T12:31:34+00:00"
+    },
+    "e0/img_108.jpg": {
+      "boxes": [
+        {
+          "number": "582/682",
+          "readable": true,
+          "target_track": true,
+          "x1": 18.7,
+          "x2": 102.2,
+          "y1": 395.6,
+          "y2": 456.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:03:50+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 461.22,
+      "track_id": 108,
+      "updated_at": "2026-09-28T12:31:57+00:00"
+    },
+    "e0/img_109.jpg": {
+      "boxes": [
+        {
+          "number": "563",
+          "readable": true,
+          "target_track": true,
+          "x1": 157.9,
+          "x2": 280.4,
+          "y1": 403.7,
+          "y2": 481.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:31:59+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 568.44,
+      "track_id": 109,
+      "updated_at": "2026-09-28T12:32:07+00:00"
+    },
+    "e0/img_110.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:32:08+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 100.1,
+      "track_id": 110,
+      "updated_at": "2026-09-28T12:32:08+00:00"
+    },
+    "e0/img_111.jpg": {
+      "boxes": [
+        {
+          "number": "534",
+          "readable": true,
+          "target_track": true,
+          "x1": 100.2,
+          "x2": 221.7,
+          "y1": 546.1,
+          "y2": 623.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:32:13+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 410.1,
+      "track_id": 111,
+      "updated_at": "2026-09-28T12:32:20+00:00"
+    },
+    "e0/img_112.jpg": {
+      "boxes": [
+        {
+          "number": "637/337",
+          "readable": true,
+          "target_track": true,
+          "x1": 92.5,
+          "x2": 153.4,
+          "y1": 228.0,
+          "y2": 272.7
+        },
+        {
+          "target_track": false,
+          "x1": 194.5,
+          "x2": 226.0,
+          "y1": 184.6,
+          "y2": 216.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:32:23+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 426.78,
+      "track_id": 112,
+      "updated_at": "2026-09-28T12:32:49+00:00"
+    },
+    "e0/img_113.jpg": {
+      "boxes": [
+        {
+          "number": "404",
+          "readable": true,
+          "target_track": true,
+          "x1": 111.0,
+          "x2": 180.9,
+          "y1": 318.2,
+          "y2": 364.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:32:54+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 588.44,
+      "track_id": 113,
+      "updated_at": "2026-09-28T12:33:01+00:00"
+    },
+    "e0/img_114.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 89.6,
+          "x2": 191.9,
+          "y1": 317.7,
+          "y2": 389.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:03+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 345.1,
+      "track_id": 114,
+      "updated_at": "2026-09-28T12:33:05+00:00"
+    },
+    "e0/img_115.jpg": {
+      "box_error": true,
+      "boxes": [
+        {
+          "target_track": false,
+          "x1": 377.5,
+          "x2": 507.4,
+          "y1": 413.1,
+          "y2": 489.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:11+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 599.56,
+      "track_id": 115,
+      "updated_at": "2026-09-28T12:33:18+00:00"
+    },
+    "e0/img_116.jpg": {
+      "boxes": [
+        {
+          "number": "509",
+          "readable": true,
+          "target_track": true,
+          "x1": 102.9,
+          "x2": 279.2,
+          "y1": 476.9,
+          "y2": 571.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:29+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 324.56,
+      "track_id": 116,
+      "updated_at": "2026-09-28T12:33:36+00:00"
+    },
+    "e0/img_117.jpg": {
+      "boxes": [
+        {
+          "number": "533",
+          "readable": true,
+          "target_track": true,
+          "x1": 125.9,
+          "x2": 265.4,
+          "y1": 509.7,
+          "y2": 605.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:38+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 431.78,
+      "track_id": 117,
+      "updated_at": "2026-09-28T12:33:45+00:00"
+    },
+    "e0/img_118.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 86.6,
+          "y1": 626.5,
+          "y2": 729.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:48+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 173.44,
+      "track_id": 118,
+      "updated_at": "2026-09-28T12:33:51+00:00"
+    },
+    "e0/img_119.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:54+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 511.22,
+      "track_id": 119,
+      "updated_at": "2026-09-28T12:33:54+00:00"
+    },
+    "e0/img_120.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:56+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 272.32,
+      "track_id": 120,
+      "updated_at": "2026-09-28T12:33:56+00:00"
+    },
+    "e0/img_121.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:33:59+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 345.66,
+      "track_id": 121,
+      "updated_at": "2026-09-28T12:33:59+00:00"
+    },
+    "e0/img_122.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:34:02+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 11.22,
+      "track_id": 122,
+      "updated_at": "2026-09-28T12:34:02+00:00"
+    },
+    "e0/img_123.jpg": {
+      "boxes": [
+        {
+          "number": "507",
+          "readable": true,
+          "target_track": true,
+          "x1": 103.3,
+          "x2": 244.5,
+          "y1": 511.1,
+          "y2": 600.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:34:06+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 520.1,
+      "track_id": 123,
+      "updated_at": "2026-09-28T12:34:13+00:00"
+    },
+    "e0/img_124.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 48.6,
+          "x2": 147.1,
+          "y1": 518.2,
+          "y2": 628.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:07:25+00:00",
+      "frame": null,
+      "note": "nur ?68 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 581.22,
+      "track_id": 124,
+      "updated_at": "2026-09-28T12:34:30+00:00"
+    },
+    "e0/img_125.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 125.1,
+          "x2": 224.2,
+          "y1": 480.4,
+          "y2": 556.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T12:34:32+00:00",
+      "frame": null,
+      "note": "nur ?59 lesbar",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 575.66,
+      "track_id": 125,
+      "updated_at": "2026-09-28T12:34:44+00:00"
+    },
+    "e0/img_126.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T12:34:46+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "no_bib_visible",
+      "timestamp": 9.56,
+      "track_id": 126,
+      "updated_at": "2026-09-28T12:34:50+00:00"
+    },
+    "e0/img_127.jpg": {
+      "boxes": [
+        {
+          "number": "401/407",
+          "readable": true,
+          "target_track": true,
+          "x1": 108.4,
+          "x2": 236.0,
+          "y1": 527.2,
+          "y2": 611.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T14:24:56+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 172.88,
+      "track_id": 127,
+      "updated_at": "2026-09-28T14:25:16+00:00"
+    },
+    "e0/img_128.jpg": {
+      "boxes": [
+        {
+          "number": "596",
+          "readable": true,
+          "target_track": true,
+          "x1": 136.2,
+          "x2": 282.9,
+          "y1": 563.4,
+          "y2": 652.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T14:25:19+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 248.44,
+      "track_id": 128,
+      "updated_at": "2026-09-28T14:25:29+00:00"
+    },
+    "e0/img_129.jpg": {
+      "boxes": [
+        {
+          "number": "546",
+          "readable": true,
+          "target_track": true,
+          "x1": 142.3,
+          "x2": 276.2,
+          "y1": 531.3,
+          "y2": 612.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T14:25:33+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 366.78,
+      "track_id": 129,
+      "updated_at": "2026-09-28T14:25:43+00:00"
+    },
+    "e0/img_130.jpg": {
+      "boxes": [
+        {
+          "number": "424",
+          "readable": true,
+          "target_track": true,
+          "x1": 73.8,
+          "x2": 180.3,
+          "y1": 401.1,
+          "y2": 465.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T14:25:47+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e0",
+      "state": "boxes",
+      "timestamp": 474.0,
+      "track_id": 130,
+      "updated_at": "2026-09-28T14:25:56+00:00"
+    }
+  },
+  "version": 1
+}

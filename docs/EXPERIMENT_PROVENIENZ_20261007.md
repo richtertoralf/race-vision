@@ -16,12 +16,14 @@ Freigabe für Erkennungsqualität oder Produktionsbetrieb.
   188 Einträge, davon sind 110 als vollständig markiert. Der leere
   `live_v2_preview_001`-Satz wird nicht aufgenommen.
 - Kleine Archivmanifeste und finales Receipt. Das große finale P2-Manifest
-  (21.951.744 Byte) bleibt lokal; `biathlon-p2-final-20261007.summary.json`
+  (21.951.744 Byte) wird nach der ergänzenden Sicherung über Git LFS erhalten; `biathlon-p2-final-20261007.summary.json`
   enthält seine Identität und die Archivzusammenfassung. Die zusätzliche
   `sources.json` erhält die Identitäten der 53 ausgeschlossenen nativen MKVs
   aus dem eingefrorenen Referenzmanifest.
 
-Annotationsbilder, Archive und Quellvideos sind nicht Teil dieses Commits.
+Der erste Experiment-Commit enthält keine Annotationsbilder, Archive oder
+Quellvideos. Die anschließend ausdrücklich beauftragte GitHub-Sicherung ergänzt
+diese gezielt; ihr Umfang steht im folgenden Abschnitt.
 Die Worklists enthalten Bildpfade und Prüfsummen; ohne die zugehörigen Bilder
 ist kein vollständiger visueller Review möglich. JSON-Versionierung ist keine
 Sicherung dieser Bildbytes. Vorhandene Einträge und Rohdaten werden nicht geändert.
@@ -69,3 +71,44 @@ Danach können nur nachweislich bytegleiche Rohdaten-Duplikate oder regenerierba
 Zwischendateien einzeln geprüft werden. Dieser Commit erteilt keine Löschfreigabe.
 Es wurden keine Dateien gelöscht. Native Quellen, menschliche Annotationen und
 Manifeste sind keine pauschalen Bereinigungskandidaten.
+
+## Ergänzende GitHub-Sicherung des historischen Fehlerbelegstands
+
+Die bisherigen Videos haben begrenzte Qualität. Künftige Entwicklung und
+Qualitätsvergleiche sollen besseres, neues Material nutzen. Die hier gesicherten
+Daten dienen der Erklärung früherer Fehler und Entscheidungen; sie sind keine
+Freigabe oder repräsentative Benchmark für künftigen Betrieb.
+
+Auf ausdrücklichen Auftrag werden zusätzlich über Git LFS aufgenommen:
+
+- finales P2-Archiv einschließlich vollständigem Datei-/Hashmanifest;
+- früher eingefrorenes P2-Forensikarchiv und Field-V7-Regressionsarchiv;
+- `historical-annotation-images-20261007.tar.zst`: 973 Bilder der acht
+  versionierten Annotationssätze. Alle Bilder passen zu den Worklist-SHA-256.
+  Der Inhalt lässt sich direkt mit den Pfaden unter `review/annotation_sets/`
+  wiederherstellen; die bestehenden Ignore-Regeln bleiben bestehen;
+- `historical-native-cases-20261007.tar.zst`: sechs vollständige, unverändert
+  kopierte native Segmente. Biathlon 0020 erhält den dokumentierten dichten
+  Start mit Drops und Personenwechseln; 0021/0022/0023 die untersuchten
+  Kameraabschnitte mit vier bereits fingerprint-verifizierten Bildankern;
+  0039 den zeitlich zugeordneten späteren Identitätswechsel T12685.
+  Live-v2 0009 und Biathlon 0022 sind exakt die beiden Quellsegmente des
+  Field-V7-Vergleichs. Auswahl und Zeitzuordnungsgrenzen stehen in
+  `artifacts/historical-native-cases-20261007.selection.json`.
+
+Die Auswahl nutzt vollständige vorhandene Segmente, um Originalbytes,
+Bildqualität und Zeitstempel ohne erneute Kodierung zu erhalten. Für Start und
+T12685 ist die Run-/Aufnahme-Zuordnung aus dem historischen Zeitversatz
+abgeleitet, nicht zusätzlich per Fingerprint verifiziert. Die Segmentauswahl
+ersetzt keine vollständige Sicherung der historischen Videos. Nur fünf der
+53 Biathlon-MKVs sind enthalten; alle übrigen Originale bleiben lokal.
+
+Dateianzahl, Größe und Einzeldatei-SHA-256 der neuen Bündel werden vor dem
+Upload geprüft. Die LFS-Dateien werden anschließend aus GitHub in ein frisches
+Repository mit eigenem leerem LFS-Objektspeicher heruntergeladen und gehasht.
+Der tatsächliche Abschlussnachweis wird separat versioniert; lokale LFS-Objekte
+oder ein erfolgreicher Git-Push allein gelten nicht als Download-Nachweis.
+
+Auch nach bestätigtem Download erfolgt keine Löschung. Eine spätere Bereinigung
+muss berücksichtigen, dass die vollständigen alten Quellvideos bewusst nicht
+auf GitHub gesichert sind.

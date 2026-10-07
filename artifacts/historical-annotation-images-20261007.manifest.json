@@ -1,0 +1,4875 @@
+{
+  "schema": 1,
+  "archive": {
+    "path": "artifacts/historical-annotation-images-20261007.tar.zst",
+    "size_bytes": 41164675,
+    "sha256": "5605c479dbac141dcc2afe12b383288aabb6e5db12648a42b2774373a924c0e2"
+  },
+  "files": [
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_001.jpg",
+      "size_bytes": 57540,
+      "sha256": "de37fd885b6b35dd501115cf1e0bc0e699f7637d1b4e60376301ee15f177137d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_002.jpg",
+      "size_bytes": 46589,
+      "sha256": "51306d3aba0752fbbfabce9292185e73da29dbf683f7e6f7790a53946a25d125"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_003.jpg",
+      "size_bytes": 57243,
+      "sha256": "6379bff944f8285d810e932ec0b80ed08635d61a02f0d7b7aeabd9c02ca4bb73"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_004.jpg",
+      "size_bytes": 56838,
+      "sha256": "166ef40ace8d6f3979e19926cad8b9be5093288b086b9cf9ef36cc00a509619b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_005.jpg",
+      "size_bytes": 44166,
+      "sha256": "eadfcf0dce59e78950a0fe57106f967bb85ccc568a0e2e47a00c5e40d3614bb4"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_006.jpg",
+      "size_bytes": 48865,
+      "sha256": "ff0526ed12bb57025d0e24bb847d1dd1922dbf3aeee8733754f1ac269c9574fc"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_007.jpg",
+      "size_bytes": 76440,
+      "sha256": "3a9b0cd0c5e380187a459697c0feb5125993ebcc1e9fb9c983089e8cb6c76840"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_008.jpg",
+      "size_bytes": 61262,
+      "sha256": "374d7dafd49c883e0e65b0be415e8317df9cbd0bfa2f57878d4ea98be3eac013"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_009.jpg",
+      "size_bytes": 110788,
+      "sha256": "89346a747f92c8e2d6133f37bef2f66447c3c882ec72f216948f7e9d31148690"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_010.jpg",
+      "size_bytes": 56856,
+      "sha256": "a79e5802fbdb6252582117e9c3357f44144fe74fecfd82c08a9b39d92af85c3a"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_011.jpg",
+      "size_bytes": 50151,
+      "sha256": "7dab4251581e557acb68e0b9ca65747587ee21eac6050c76bf97ee3cc27cc495"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_012.jpg",
+      "size_bytes": 71810,
+      "sha256": "354654b1f193fffc4eda5ef86da8b3d07a56dc3ff66ab674320d77e646c67a06"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_013.jpg",
+      "size_bytes": 36097,
+      "sha256": "ff56c0e35e99495740ba71bc2484d42f501648f67c3a0613571c70cbc8f7bf13"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_014.jpg",
+      "size_bytes": 78099,
+      "sha256": "256f1da34db5b299da5dd83040a4cb61d85f5aa59fd2fa69e6a2eec37e388d64"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_015.jpg",
+      "size_bytes": 82145,
+      "sha256": "111e4d8467f5d6479275710b3ad0204a907114a3baf47077a52d4b308bb0075a"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_016.jpg",
+      "size_bytes": 43749,
+      "sha256": "84c71527fc36b66570001f13b90e760a9f4e7cff0cbf361e7bcd3088e2d6c898"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_017.jpg",
+      "size_bytes": 80763,
+      "sha256": "b9515cda342663e7414c35fcb99bda4eba6afda0097be6e952ed487f6b512be3"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_018.jpg",
+      "size_bytes": 34481,
+      "sha256": "6248aec08d4c533a6ca9208278aa55a29d6b6a825bc042721c507a9d40251dad"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_019.jpg",
+      "size_bytes": 62786,
+      "sha256": "de34cbdc7cb4389f76328b10bef3ab8be3e80eb123ffbb5fa3b8d15624e63521"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_020.jpg",
+      "size_bytes": 70940,
+      "sha256": "f9d3c984579878c6190fb12c1afa656fe0467456485a888d0870f891c6d0e269"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_021.jpg",
+      "size_bytes": 41519,
+      "sha256": "1c974374c037d2bdafdeb8058e078a5cecd31218d7829ed15b6e1e329aad3295"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_022.jpg",
+      "size_bytes": 57548,
+      "sha256": "98ac5551cab174dc510b88aa2409f37b6548ff2d032aa4da7b0979ac062369f6"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_023.jpg",
+      "size_bytes": 53971,
+      "sha256": "373d28db0d08faa839d9c4dad91387fb5d51f903c77e0ecc53cada492e04ee5c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_024.jpg",
+      "size_bytes": 17319,
+      "sha256": "44c335bf46fbb06f141e14c707d5d625a3d07ecf8c22b3f2624c9d8725eb7a6d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_025.jpg",
+      "size_bytes": 50090,
+      "sha256": "a96adc75caa947a34f00059c945acf1deb1d4644df945be611d0999dce578a75"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_026.jpg",
+      "size_bytes": 58942,
+      "sha256": "0043c143a28cd9effd54f89bd248d12840931d784431d5246fdebafbca38b8d5"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_027.jpg",
+      "size_bytes": 53788,
+      "sha256": "2c60ed99b175e24772aaa249e32ef2b687de65fa272c9cda827e64f718ef5d94"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_028.jpg",
+      "size_bytes": 242243,
+      "sha256": "690d4c4d4fd04bcecef6725dbb6c148c40c394313ec9a51d5638b1a80e82e095"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_029.jpg",
+      "size_bytes": 71713,
+      "sha256": "cd0cb447374682b3ab1364a53b3ea9056592252fd2b40c15d1a2850ca1deb583"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_030.jpg",
+      "size_bytes": 19228,
+      "sha256": "b7dbec65abd3b5b0b061681d85199ac2d9460bb81f03ab99ff198fd8951c019e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_031.jpg",
+      "size_bytes": 56277,
+      "sha256": "bc57502f10868347eb0c5f4405f36c75fa2995e156707b871bd6b8f87e873ff9"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_032.jpg",
+      "size_bytes": 16082,
+      "sha256": "81ac33739da9bafb3c493064ccdfafb9380e0e40cf4d2e3ac3d3059b2878bff7"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_033.jpg",
+      "size_bytes": 75671,
+      "sha256": "fc86f557efa89578ceabbdbfca1cca7ffbfddc7d487150b1efbe8ade4a312a0b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_034.jpg",
+      "size_bytes": 38550,
+      "sha256": "b4228fefd0414fc7f93e8061162aaae534ca7cbaae0ca2f8e4720f45bb475bba"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_035.jpg",
+      "size_bytes": 75103,
+      "sha256": "01bab013b9a3f055374f08e5de419b00b17beee4d9829d6489c87ca928a05469"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_036.jpg",
+      "size_bytes": 21693,
+      "sha256": "929470bd46d378f56cec0a1f1e80fa8563d417eb2fe603477d828f27357a593c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_037.jpg",
+      "size_bytes": 29264,
+      "sha256": "7c5ebceca36db42bc51375c755026cb3116943029b727d2ab9c4ff1cf6dacdb3"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_038.jpg",
+      "size_bytes": 49966,
+      "sha256": "7e7222fa2a952a0ee349f062e48a3f190eaf8a25792e08572e972e9b3e401268"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_039.jpg",
+      "size_bytes": 72701,
+      "sha256": "308d793288e1ce7f1eb2b5f182e50cf7082a6fdb8446bc630f0e113fb0616a5e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_040.jpg",
+      "size_bytes": 74694,
+      "sha256": "f3b7a8bd1d4ad6e3ed9cf4388db81b247ec3ddfaa120896c1f6134ac7127d54c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_041.jpg",
+      "size_bytes": 71445,
+      "sha256": "39e2753c02c7a7322f4b4bf137b93a9170d985c9cd3ca9d566a43633292f84ff"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_042.jpg",
+      "size_bytes": 99564,
+      "sha256": "3c635f52dacea1ba387a2f9416208945087bcb873933fbc6a172ddbd77a3de98"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_043.jpg",
+      "size_bytes": 31088,
+      "sha256": "62f0955840aa0206d9bad3c51bf3e0801e7e262a3126fdded40e7100ef1c971c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_044.jpg",
+      "size_bytes": 68818,
+      "sha256": "768a52658a5625b1e13a9693df3b27fb4136a9165d81f2c7768a734c461e1363"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_045.jpg",
+      "size_bytes": 165361,
+      "sha256": "7507e192c3f6a0fe0efdf1fc06b59e16fe3fe7bea30ce0489e7c537e2ffc777b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_046.jpg",
+      "size_bytes": 82512,
+      "sha256": "b0052bbba05af2a3ca3c1ba487b4b01e7ec9cb9138a9b6642c7035c8c2279d09"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_047.jpg",
+      "size_bytes": 82559,
+      "sha256": "d8718819931468cb7a84db5700b398f9e8239ccdccc76cfc839ef98a013b4e62"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_048.jpg",
+      "size_bytes": 68383,
+      "sha256": "7ecc67c9204f9c8b5a95ebc1e4e15b26252d0eded0473e6481c738ed86d8dab3"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_049.jpg",
+      "size_bytes": 68592,
+      "sha256": "f902f09d31f8138a5c2baa8d48b08e9942ee06d4e5e3d0a1f81661b8b3e2e32e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_050.jpg",
+      "size_bytes": 80082,
+      "sha256": "df0b6001412e2b2894c88452e915b6ddd15940ac12bcc10298aeb1195120bd8b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_051.jpg",
+      "size_bytes": 55521,
+      "sha256": "699e20a1f425cd1fcb9f22ce5e177d6025ca17c5c55e7b835b2332b36646aeff"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_052.jpg",
+      "size_bytes": 90694,
+      "sha256": "357a721abb0115b39c4cda2e605c5fd1be63942f9c72bdd48a639fa12cd9df9c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_053.jpg",
+      "size_bytes": 67841,
+      "sha256": "1708a32d408d3cefea2aa8d034d7f928d3cb76d0fc23b625cab292f5e751a4e5"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_054.jpg",
+      "size_bytes": 14521,
+      "sha256": "89fc140e5c12db7dc9bef56ac5a874f2eb930320546297168dbd3275399d5e43"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_055.jpg",
+      "size_bytes": 67355,
+      "sha256": "e088bebb5728084e6b914e592c0b35d72c7a2b40da0349a0ac55decb4eef902d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_056.jpg",
+      "size_bytes": 36663,
+      "sha256": "820bf00f559a0f68a7477864fc83346f1a21889a7c790f6800777537f53b0821"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_057.jpg",
+      "size_bytes": 62866,
+      "sha256": "faa5878103db0c1c252f2d2c907fbea3c017a225cfa14acff12afec181b82437"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_058.jpg",
+      "size_bytes": 62250,
+      "sha256": "e94b90ed3fdcf6c419a7ccd84c0d0ab69a3c765b771f67fa7cc7230b4a66c445"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_059.jpg",
+      "size_bytes": 15628,
+      "sha256": "eb4fe7fd000825cc722808556505f466a4499bc5e01bd0b6473a488e9e8e5740"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_060.jpg",
+      "size_bytes": 28415,
+      "sha256": "2358ec1c083b6bf0567e60dd110846e7de1d971663efc91622780e5dd5031b1f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_061.jpg",
+      "size_bytes": 57847,
+      "sha256": "f2162b4de6e6918a56b2f11e8e205450d1b32c6858d37502073a1e9a9234e53e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_062.jpg",
+      "size_bytes": 96481,
+      "sha256": "be40fe433c740df3006bd527b0abe17abd0721fdc98d7504cd461e6bcd79b20f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_063.jpg",
+      "size_bytes": 61203,
+      "sha256": "2afa78c67779a16fd2a07421f428f773d54dc33c1e668635e5453121859b4648"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_064.jpg",
+      "size_bytes": 99284,
+      "sha256": "8c938fbaadef925cc6591cc9e43ba44a0e474e9f98f4d9446cc86bf68de73bb6"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_065.jpg",
+      "size_bytes": 61859,
+      "sha256": "3ef289f6d4f8f9e1460991de23b2d1177fcec959d39107c361ff2310640bdf3f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_066.jpg",
+      "size_bytes": 32306,
+      "sha256": "5f57f6e2aca93ed548316306719b55c336b2202d3b362dbd90f60362f2e975c9"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_067.jpg",
+      "size_bytes": 69069,
+      "sha256": "dd2b195566b76a19dfc631a0050e0372b6e45e791b5b581f0f55049debb68a2a"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_068.jpg",
+      "size_bytes": 60938,
+      "sha256": "33f3859668a082cb9ec835665b30b75652efc5fdb4eee5efea6573c0d2561349"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_069.jpg",
+      "size_bytes": 36145,
+      "sha256": "504d60665be47caef8a72d3d4421bd7a2eb8f421a878ce4b575b462a522beb45"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_070.jpg",
+      "size_bytes": 65231,
+      "sha256": "7b5cb03a77c31b71ddbdc8ec91bc94770bd12004bd926a2f8e43ccc7887b1330"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_071.jpg",
+      "size_bytes": 55662,
+      "sha256": "9de1e6a0273b8af67aff3257e4080b4c099794b7fa34fa34da182d6b495d8c26"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_072.jpg",
+      "size_bytes": 61049,
+      "sha256": "2556c838dc402d17eb97d0273c577351535ca4c253913a58ab39f2f6e30e0ca0"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_073.jpg",
+      "size_bytes": 56354,
+      "sha256": "548c88f80da5a9bbbbdc9c679b23572a04e30d31f1e785633664b2293829252d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_074.jpg",
+      "size_bytes": 56521,
+      "sha256": "bd92f199eeb9d288af295884ebfca990054d5533ba96fd5d30312aa843d4abf9"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_075.jpg",
+      "size_bytes": 207261,
+      "sha256": "b810754d435c07221687dfd90a2d8c5de164aa105668c4a6515833c7a07c2e3f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_076.jpg",
+      "size_bytes": 75965,
+      "sha256": "58c0eb11c5daf57be9a08e9a217c5b382fae9051587a4b133ac6b36121186aa1"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_077.jpg",
+      "size_bytes": 130121,
+      "sha256": "2ea93b7e758358a206e2dc8e84b518df1a9fe9358407eefec22bfdf70123189a"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_078.jpg",
+      "size_bytes": 52012,
+      "sha256": "0f23ea1330bc747aa67ae833f839448c59454ca02ae3d3d2b9f0f204e523cac8"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_079.jpg",
+      "size_bytes": 52321,
+      "sha256": "37c6008be20cc1adddc6dfd5ca97f57cf3a425d783f7fb4a0eff44143ad44465"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_080.jpg",
+      "size_bytes": 64541,
+      "sha256": "b4cd6d71bd1bd47718f448ff6f8ed547ce37fd178f2222818aed33f33bd44331"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_081.jpg",
+      "size_bytes": 88827,
+      "sha256": "d21e882182f383c261623316dd6814cc55e3ae5cd9c04219b4d3d0ba84bdafe2"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_082.jpg",
+      "size_bytes": 239036,
+      "sha256": "3faf255855ee6e4f1e78db3151b6de00a79fbbd4248b0081906eb91543f7c059"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_083.jpg",
+      "size_bytes": 89651,
+      "sha256": "fb90e45b5e6030d07f66ceb919455266d020a6e8f6018488e948fe5f7a60197f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_084.jpg",
+      "size_bytes": 66166,
+      "sha256": "ef050c0d4281f22ce839f76bd84717013f6c071bf5202747392152b52e0391c0"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_085.jpg",
+      "size_bytes": 78581,
+      "sha256": "f2dd2629e5686b79e31d142913d14bd1cd3f9c049db16549422b05299cc4e599"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_086.jpg",
+      "size_bytes": 47789,
+      "sha256": "37147ad4724c781f0956f7739092c324d92bd49ee4b14e8c9c5e3944189c75ee"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_087.jpg",
+      "size_bytes": 35532,
+      "sha256": "664c46dc8004c1ab77c1710ef212775555605dc12a2df0d8356d909ba2d3ba4c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_088.jpg",
+      "size_bytes": 60313,
+      "sha256": "1d15b3655ff261a0cbc6c1602d0a6ff8e3971414749679d565e1de502af67b93"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_089.jpg",
+      "size_bytes": 58781,
+      "sha256": "955f98d221c7a20b5800dac1c2c7105908b909d6c266c2401c4ddfb4a007dd37"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_090.jpg",
+      "size_bytes": 23121,
+      "sha256": "4c658d769749381cf6d025f74b12bc64a2e2fc1455395ef9b667bb7aff63ae58"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_091.jpg",
+      "size_bytes": 90263,
+      "sha256": "a30f36546a67291e291c9901aeb71d95a70765ed441f0d90914981078b039e27"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_092.jpg",
+      "size_bytes": 76478,
+      "sha256": "98557109e2a6814eb2b8146be481fa852d75a8cf5f492f4011ca3c77bb1194e1"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_093.jpg",
+      "size_bytes": 89047,
+      "sha256": "494f88756a409f86fdd4d828940bfe8c7638d79c083029a0313cffb75c99345e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_094.jpg",
+      "size_bytes": 82308,
+      "sha256": "36c62025c8dcd616aeba7ac85e3db9ef1521bf0c3719966120b26cf62b514b5b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_095.jpg",
+      "size_bytes": 91999,
+      "sha256": "c4a8184a9beeba243663012eb29c19031c0af4092debb44fa79ceedde22d708d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_096.jpg",
+      "size_bytes": 63526,
+      "sha256": "3007e3e51874980bd1d79e12e338b1bef9f41d54fdb32c4904b897a144492ff7"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_097.jpg",
+      "size_bytes": 49019,
+      "sha256": "1bd56d491fad7977896429f9e9dfbdfbb9b8450ddd49ae79525e190681f319b9"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_098.jpg",
+      "size_bytes": 18167,
+      "sha256": "07654b176550dae5e2224dd95199a70bfd49ff52b853d6c5361bd2280556d534"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_099.jpg",
+      "size_bytes": 16666,
+      "sha256": "faf0af27d9f1367e55304288fdb3a7f507743121dc7a58510620f19ccd4cc68a"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_100.jpg",
+      "size_bytes": 69810,
+      "sha256": "2e20ec519c4fb772fbc200b6cf1f18a729ffac48e818b5fde428a3ae7bacd34c"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_101.jpg",
+      "size_bytes": 77744,
+      "sha256": "acac22c9a66b12dabeb5b10a3f62fc2cb5734cc1efd9d00a5e13485bc95671e6"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_102.jpg",
+      "size_bytes": 60771,
+      "sha256": "1dc6b22529ad19abf2b3ac207905b066cbb81a6e37e8470f5db8f568a5e4e51d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_103.jpg",
+      "size_bytes": 64790,
+      "sha256": "b80353b19d031ce0192e4d67dd5aee766ab7ef47f7a63355ebd5420522bb160b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_104.jpg",
+      "size_bytes": 71769,
+      "sha256": "d862b1554ad61cda696a2c4b793dea72318d0e03088512a5b54019856f875d41"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_105.jpg",
+      "size_bytes": 70976,
+      "sha256": "7032962c82a5f88c966aa0c02120c21d73a9301e572d90e7f7690f339fbb8199"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_106.jpg",
+      "size_bytes": 14108,
+      "sha256": "0cc7ff7cc9bb4cbdd3d31ff833903edf352ecdd9385e5a69701051250e132777"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_107.jpg",
+      "size_bytes": 31251,
+      "sha256": "35820813f478c6f1c47b9dabeba305031338df1973df1b1805a98ced18e54970"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_108.jpg",
+      "size_bytes": 46593,
+      "sha256": "08fa78ca9851435f7cdb87d0ea3a44e0cf94438013c080b5043465a4757a2584"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_109.jpg",
+      "size_bytes": 68572,
+      "sha256": "5b547dac4870712a3f4744183baf671043bdb52abda32e7b874959fa985efac2"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_110.jpg",
+      "size_bytes": 34322,
+      "sha256": "7855b31429969395f061e032283127ee17238bad3689376fe8eaab3b47f72c9f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_111.jpg",
+      "size_bytes": 72544,
+      "sha256": "67291b8a1f8e70ff76a901af36685580afe90be94defb08926828fd19ae89e55"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_112.jpg",
+      "size_bytes": 27042,
+      "sha256": "6147e1076b0b54489c73a0242ab960b131df0f00ced2331f6e2fe4c165c60342"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_113.jpg",
+      "size_bytes": 42716,
+      "sha256": "89609dc249b27cf2e501e571a1392a767a9d6e7f5f17898a5176901c819561c5"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_114.jpg",
+      "size_bytes": 46934,
+      "sha256": "2016ce90d4158ac35e8767041228665a4926684cea7aac86bf9faf046b824966"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_115.jpg",
+      "size_bytes": 198050,
+      "sha256": "7f802272eca57281a4deb4d4c8a6b699a598b8b6bcd76f4bd8d304f26d681322"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_116.jpg",
+      "size_bytes": 75499,
+      "sha256": "31259cba75996e73d17662e0fede5627636d4774f68fc924e79d126d50da8e0b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_117.jpg",
+      "size_bytes": 82401,
+      "sha256": "690f37e927aa46422f381a7d5b29fb217500d7dc2bbac2eec0c61af3e386a01e"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_118.jpg",
+      "size_bytes": 66155,
+      "sha256": "e83fcb81df36f7a5bd6ee6573403aea0a3bb8d5135a28b72bd07b7af2aaf3a0b"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_119.jpg",
+      "size_bytes": 32069,
+      "sha256": "fce5d118d7b2eb2f728c9ce98f6f97f30d52780457cf104fae20ccd035f8c35f"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_120.jpg",
+      "size_bytes": 15444,
+      "sha256": "f7ba8d973984a74fa66a7a932dd85dfbb39c24c72659e1bbc088a13597605bde"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_121.jpg",
+      "size_bytes": 67074,
+      "sha256": "9ee2c7a06050f44d8029b9105c6f42959dd480367612d9995f00bcf8373cabbf"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_122.jpg",
+      "size_bytes": 47370,
+      "sha256": "b56c8b51632c4c497c12058b4e3ccbf9ba277cf6010b32a32a11cade8a32e007"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_123.jpg",
+      "size_bytes": 74715,
+      "sha256": "f46a2468cb4de046401922935dc26ffe3c98e9246360c5bec255b62fb1b12fb8"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_124.jpg",
+      "size_bytes": 94072,
+      "sha256": "59a8d05240da2b1fc467d72acdcd946ad67c3ab9067e2966a2fbed0ac245a7cd"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_125.jpg",
+      "size_bytes": 69392,
+      "sha256": "75c5106c1aaf9429562c7b3b9cbf8735b2fd1847ae0d2a12949686a1f969365d"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_126.jpg",
+      "size_bytes": 39705,
+      "sha256": "ab51be29f986152056b204701f6e08309d987b3770db154f67e2d6810b5e95b5"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_127.jpg",
+      "size_bytes": 86389,
+      "sha256": "e919cf9de6d4b335d62f675b7c321979da38de0c03d5f803b388cb5a446cfd71"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_128.jpg",
+      "size_bytes": 87313,
+      "sha256": "504df95b3d7a24d5d72088df8a626addc6f7b488b5e3de65357678be94316469"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_129.jpg",
+      "size_bytes": 75137,
+      "sha256": "a28292a7016e6cad2654051dce0cd7a377c624edf963dab17f8b2dff900e7ec4"
+    },
+    {
+      "path": "review/annotation_sets/e0_erdmannsdorf/crops/e0/img_130.jpg",
+      "size_bytes": 47086,
+      "sha256": "df46c6820dc5b6afd46042e3ddce8608664db0031a6c281507ea42420a9c8ddc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_001.jpg",
+      "size_bytes": 14899,
+      "sha256": "af863a736e0d240eead86e5b8ce9f36ad2197d0d5227c738a576b00e1a602cb0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_002.jpg",
+      "size_bytes": 26244,
+      "sha256": "a4b70ef5e6dcd6b2931535f2ae1de23fd63c1461da36372354783c607278578d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_003.jpg",
+      "size_bytes": 21325,
+      "sha256": "de7cd2b9ea3465bf9321f9c4e88e6f19d06b4d02b658ae4dc7dcd88dfb8435bc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_004.jpg",
+      "size_bytes": 48411,
+      "sha256": "d1daa6b96168f5415a2b0c51d772565381b0be3f65fc9105ea34405cc128da83"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_005.jpg",
+      "size_bytes": 34719,
+      "sha256": "1faef8e47fef01f8a540f0f1acf511904c5a698f34d0e4fc8236f0866a2d2c93"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_006.jpg",
+      "size_bytes": 22037,
+      "sha256": "ac077eb56ee8cd72fcd65dd69317eed6c92668a3c7373c3a4d15aa0ea4860206"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_007.jpg",
+      "size_bytes": 18311,
+      "sha256": "e96adf51a79852c7986d1647923480e4346e8b065ff7f74c3d9883ea1f90c834"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_008.jpg",
+      "size_bytes": 82245,
+      "sha256": "94dac47586e9e6414ffd71253f84bd5eee99df65397ea526e61bac0a8794e58e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_009.jpg",
+      "size_bytes": 61258,
+      "sha256": "07a9818f0417b55b5df510a100f6bc6441b1827e4cf029999c73b0426f07a000"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_010.jpg",
+      "size_bytes": 10292,
+      "sha256": "11a2d379d4d49362bb8ebcc6032d565bdcb1514372ddbbd3263fb6248f3ee76d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_011.jpg",
+      "size_bytes": 36982,
+      "sha256": "a412b27fcb3657423d759215fade1f0d028a032f15ddb0181a4d332540e10e29"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_012.jpg",
+      "size_bytes": 50793,
+      "sha256": "5078696938fa33175d70267ab014cbc4549360d073d8d7e701b5bd933762b68d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_013.jpg",
+      "size_bytes": 65652,
+      "sha256": "9f4e7df2ff2099ad800ee6064dd410762984da7a49986528b64474402cac5ac9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_014.jpg",
+      "size_bytes": 15784,
+      "sha256": "d6c257b0f2d227c0c4b1db8e6183d9808ce3e7c78f8a01d92a44d8ea85cd37dc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_015.jpg",
+      "size_bytes": 76950,
+      "sha256": "25f2808c2d76313865ffed17d4fb932262944ab775d4c7dad52af31364115043"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_016.jpg",
+      "size_bytes": 65874,
+      "sha256": "00048bc13c46e4c30d372bbddc9b1f6085f001b56113defe9df5d5c966fe759e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_017.jpg",
+      "size_bytes": 44364,
+      "sha256": "c6301343cd8712a0dc4fe3a92d16ae51481d34163631e55033e0e00e5443a4f0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_018.jpg",
+      "size_bytes": 9557,
+      "sha256": "440e6ff927d3fdec4bc7bd783e9c68ddddf68d4b1755f3ed0c8e861ce1c1a0fd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_019.jpg",
+      "size_bytes": 5178,
+      "sha256": "05074b764eac73a1b331c07ebdabc44f0b208b9d2e9614e607407024e6894ebb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_020.jpg",
+      "size_bytes": 62748,
+      "sha256": "fc896bde0ef5339d94dc4c151d73d8b61d4c979e27d6e8d8e92bc580acc3e5e5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_021.jpg",
+      "size_bytes": 51733,
+      "sha256": "f00171adb525408e1e971cdf9afb4fb3e9c2c07a7626ebeae52b5c739060b377"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_022.jpg",
+      "size_bytes": 89219,
+      "sha256": "8dcc2c01b7963d01d1f302119312804f488e563ed9795dde8748cebb1751293f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_023.jpg",
+      "size_bytes": 24516,
+      "sha256": "18ce617ffee9c2c4664f8a3239f2cf7f51cba398af086da9e3f8864eea0cc400"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_024.jpg",
+      "size_bytes": 61210,
+      "sha256": "a15cc75022bafe3dc2592e74e3e3541adbb312c15e7d33b07e55c6e9c46177b1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_025.jpg",
+      "size_bytes": 21223,
+      "sha256": "039428c739a67c8f175638eaf626b0ddc590d1efbdbb35cff2d1783aa16b1ccb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_026.jpg",
+      "size_bytes": 58767,
+      "sha256": "ba425b5b766521b3f5a0a61220dccb257e68a7df0134b31ffaf6c97bc3e8cebe"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_027.jpg",
+      "size_bytes": 26935,
+      "sha256": "3ba0881e6ffba2a0895cef4985a7b58d31a97613833cac7db6fa099a2118d356"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_028.jpg",
+      "size_bytes": 55940,
+      "sha256": "13891a41afea2e2e7a21ac2d7c4c0315575077e9cf9efa19172f3e4fe7177138"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_029.jpg",
+      "size_bytes": 57076,
+      "sha256": "b09d40b77366bda41adbf7533b5333c4b70d9dd75f988ce85ea6dc39257ab4ce"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_030.jpg",
+      "size_bytes": 47593,
+      "sha256": "0f085176cf948de5c01400548c43b6bb9d9914c47ae9eb480ebbeab6c697a854"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_031.jpg",
+      "size_bytes": 22184,
+      "sha256": "422243c13f9fffd94cf573f1a292391c8cc92e4fcfb925f910b1ec48bd14cf4d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_032.jpg",
+      "size_bytes": 52008,
+      "sha256": "e085d31ee59396e56aae99dbfd08de9421822bc14a0ec35378ec30c9f5d944f8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_033.jpg",
+      "size_bytes": 132997,
+      "sha256": "1cc9df8681b6385a7ccd70cfeb97a72b515bd1677bf0b302b7897249896bff6d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_034.jpg",
+      "size_bytes": 35251,
+      "sha256": "b693caecbf93363e5c0096638377e3cda3995e7cbf735f0a608f90a3bc321002"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_035.jpg",
+      "size_bytes": 58844,
+      "sha256": "e82097d0f581d9079103fc81b39fa7c252ae10bacad8d217a8531fc7d85f04a1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_036.jpg",
+      "size_bytes": 59233,
+      "sha256": "e9dbb472ad4249cf29b7121594a77f5dc8a427af8e7ad8a5928fd9f5a3ed56a6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_037.jpg",
+      "size_bytes": 22992,
+      "sha256": "cfddcd3504870267157f8168cccde89452985bc51d963e6fb59523a75da343b6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_038.jpg",
+      "size_bytes": 57249,
+      "sha256": "48739c2f90d6a6ae92d85956f6d301bb8695d2338a024a0d2ffc3327122d721a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_039.jpg",
+      "size_bytes": 49936,
+      "sha256": "2a10d472703d166814e5f99538da9dd15a8dc17c068413e5f9e1dc95776382f2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_040.jpg",
+      "size_bytes": 43827,
+      "sha256": "5655c3e2761e1d10d93c52551147f35f4365160c91018329abe29187cd82dd37"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_041.jpg",
+      "size_bytes": 61879,
+      "sha256": "439e99bd93c88317a26174cdba942f7a237a8ba7cf95cdeacfc888c98b6c8903"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_042.jpg",
+      "size_bytes": 25343,
+      "sha256": "9f143afab1d62caa391d88275d8dc018e6f14e4addf697a28ab6830be1892700"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_043.jpg",
+      "size_bytes": 66099,
+      "sha256": "7c8f3a69cc97eb82f9773391395cc97b68804406ddfd27fc8a4420ef794631ff"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_044.jpg",
+      "size_bytes": 61827,
+      "sha256": "c77e9e86917677dd8748ff764b4a30d3a69125a2a4f37c2cf8215d63a42be2f0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_045.jpg",
+      "size_bytes": 54097,
+      "sha256": "64eaa495174feba769429a787e963c48921f8d5e6c4163542081aebb6e76c3dd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_046.jpg",
+      "size_bytes": 52733,
+      "sha256": "08b70e453925675406fa0a3d1bf1c76e6798c27c58b1bf53898c866f1d872c93"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_047.jpg",
+      "size_bytes": 78394,
+      "sha256": "00d6d22cc70af443212dca16da5f3a6c09dd32e5dd6f48a82479e644a94174b2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_048.jpg",
+      "size_bytes": 25180,
+      "sha256": "f62350547f1c024cead57d203c47239e6ed0848b26d724bb3fea4bf7f165822f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_049.jpg",
+      "size_bytes": 26578,
+      "sha256": "511367e2916a446845ae17dff1c0f8e99068a1ba242719a54301ebbfb7caa778"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_050.jpg",
+      "size_bytes": 18388,
+      "sha256": "1ff129ddf38d6fcaf2d77e3cbed30490640b127371aac787d6240a7007f1b63a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_051.jpg",
+      "size_bytes": 54313,
+      "sha256": "86cd553864d12f9b6809c05c61f7a2878c2095abb7d2c3c7ef393cf7f94d38f9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_052.jpg",
+      "size_bytes": 60708,
+      "sha256": "d9f20f775d5e951e1c3ddab75af3fdc3bdf3148ffdbb369354b3540e6124e6cd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_053.jpg",
+      "size_bytes": 55758,
+      "sha256": "7aeadd0046df025955e03756a998af20f4798f8eab2f5cccbec468689152dd35"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_054.jpg",
+      "size_bytes": 23553,
+      "sha256": "8238ed99a85db3162c7b0cb06d7f7561af665a6f854c098f976a41e2bc00e1a3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_055.jpg",
+      "size_bytes": 21579,
+      "sha256": "b3efefecc962550ea52212b83690889dcaa2f7397d21a45cba5d7d9741734546"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_056.jpg",
+      "size_bytes": 58359,
+      "sha256": "e2f836b5c3b4839e8b9cd4cbec63b2c2c112b25f18ad2396fda72b92fd70dcd8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_057.jpg",
+      "size_bytes": 12608,
+      "sha256": "b6dca4bc9f9e47da197ede3307a11a9859535c4f85a10d51fd4355dda3e70c76"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_058.jpg",
+      "size_bytes": 33515,
+      "sha256": "eb0c554da9519a4fdd9b9e3c0dd2e4d28237038a3aeb4a0736c717e343c1f75a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_059.jpg",
+      "size_bytes": 12441,
+      "sha256": "7dff6da473c2dbf0dbbb31a2eb7c407d4ce01b518d54122db65ea248a347c041"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_060.jpg",
+      "size_bytes": 197194,
+      "sha256": "e9b8d3b4001507ae702196ab7cb3f634ac3f4f30b3697438e8413a48d0720249"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_061.jpg",
+      "size_bytes": 17083,
+      "sha256": "4f871a2e090cb40fd8306dcb146fe2031df91071ce137cb06831cc1fbc2dc3b3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_062.jpg",
+      "size_bytes": 55102,
+      "sha256": "c2d6916f5c0c5f2dc6fd22975498a978ade4595afd961f4980c0fedc8e75b0b7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_063.jpg",
+      "size_bytes": 56827,
+      "sha256": "d67d6bdcf723685c903c69a012a455e51bd997f471b37757b38f5f28d9e8bbd5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_064.jpg",
+      "size_bytes": 93479,
+      "sha256": "0702b6bf53a4727619c6eae318c5ac3661bc920a09bdd7cb30e34869ecc7a64c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_065.jpg",
+      "size_bytes": 36833,
+      "sha256": "2bfaefc89b2d82ea36ce30cfd21d53fc2f0ea5779ee0d416233fe5215fe9fa29"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_066.jpg",
+      "size_bytes": 67039,
+      "sha256": "8ed8c80a84f163d417a47590610eff654be378069da8e8e45ca40ed1be1cfe9e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_067.jpg",
+      "size_bytes": 68092,
+      "sha256": "729f37ed4c0c57c14e5efaf3dcfc1cc8c473126db11de1143b91df7b399d101a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_068.jpg",
+      "size_bytes": 38252,
+      "sha256": "ca149b364e95f020dbaad821cb59b227a05ee325526d218c655e23c8a50c1db6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_069.jpg",
+      "size_bytes": 102499,
+      "sha256": "abba672feace5fde6b49d6e5068d7287a1629f2356e73149ce73bfd5bf59a378"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_070.jpg",
+      "size_bytes": 28847,
+      "sha256": "3b296250047c5718e7ee7350f2e7d0df675d4d7989fd9c12b1a9674e694129dc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_071.jpg",
+      "size_bytes": 49739,
+      "sha256": "6a8be61afd7c43f37b6a5bb3365d5839e4130cccc564e2da7bed6dbc0da8ef6d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_072.jpg",
+      "size_bytes": 64137,
+      "sha256": "0bc10c0af302bd873b5be0183d2370d61524df1a380890d96f60eb4928304f95"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_073.jpg",
+      "size_bytes": 56449,
+      "sha256": "3bad92db246d5c6d360e9ede9fd30d64f1c22811c5338138c2f0c4fa906e9d53"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_074.jpg",
+      "size_bytes": 55917,
+      "sha256": "145c0d066bdd7cb131d7f22cb3b97bed92e6fc7e7c3210999dfb7ce950c691e2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_075.jpg",
+      "size_bytes": 28682,
+      "sha256": "81b1345803d26d7ac2a8efd871ba2e35c372a3eab956b9b0f34c447b28e8505b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_076.jpg",
+      "size_bytes": 68520,
+      "sha256": "196505598c48427e74a5220a097da34c627738a97926fe609318ae1fe913aaa8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_077.jpg",
+      "size_bytes": 23497,
+      "sha256": "3e288e7ea3279984eb2c78c276f8b4df1057e21fcf22e58c1abcd077b017e734"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_078.jpg",
+      "size_bytes": 52111,
+      "sha256": "04f5bc06a71e91d0356d818b57e75b71f99ff1012035e796901aed8b8c9eb59b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_079.jpg",
+      "size_bytes": 19204,
+      "sha256": "211f12f4c810f9101c32082676439ccd3d0de135bbda75fbbe59d5e84c0d5b4f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_080.jpg",
+      "size_bytes": 42937,
+      "sha256": "0b13c6e332c7cfc2ff7df99face7f57dffd1c1352869f633a39f3ddd58f917dd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_081.jpg",
+      "size_bytes": 29720,
+      "sha256": "59ef19ef70d469e322a176f9d887858676204cf99ebcaf4bdc835ec42b8e3ec4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_082.jpg",
+      "size_bytes": 41863,
+      "sha256": "5a690ba624daaa409d7c3385319b610ff38033b095b32d2aa2e709de6e20cc60"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_083.jpg",
+      "size_bytes": 66116,
+      "sha256": "d5d93fa8a16379cb29aca5b6477857c08d87c61f4f4d0eb1e21a4623f09695a9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_084.jpg",
+      "size_bytes": 34008,
+      "sha256": "7f260523133948e13aa47727bc1c56095105a928db1551f6c4af8c310f4f9d35"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_085.jpg",
+      "size_bytes": 41540,
+      "sha256": "236291a0301e4ace75bda4127e2e29ad80fd0b38540e76a3d9ddc0912fbdc61d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_086.jpg",
+      "size_bytes": 24906,
+      "sha256": "5eee8297e710e6bcfb2ef08504d35285f80b163bd960e0a5bdf4aee474981446"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_087.jpg",
+      "size_bytes": 12230,
+      "sha256": "e8d234b1441baab3ff99c8367092330d6650ccd976b4f89d69a0c0824c7e7ce4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_088.jpg",
+      "size_bytes": 13894,
+      "sha256": "675204fc24a09ac3178984468c23f672b92e1178d8354eb93b32378aa0d2795b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_089.jpg",
+      "size_bytes": 99218,
+      "sha256": "b0a62b7b85f8db8b3ba2e471141906a3a0de565bd1df219d409ca9259ccc42c7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_090.jpg",
+      "size_bytes": 69516,
+      "sha256": "90124aa965ef0747eab777172b47aa1b20556d018b90cb4f90a9f351dfcab10b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_091.jpg",
+      "size_bytes": 90255,
+      "sha256": "bb545cb13131dfd41a4a81ab0cf920b18d04524885112d30b68c222b650da776"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_092.jpg",
+      "size_bytes": 21710,
+      "sha256": "b4f3e013d4b6b50abf725f6e77db2b54d97c7e1fa9dd373f910e180f07e8c606"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_093.jpg",
+      "size_bytes": 40900,
+      "sha256": "256e93c9b7f3f493bef7bca41a65c571f713b36167b71927f17bf723432d22e3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_094.jpg",
+      "size_bytes": 103259,
+      "sha256": "4f8198ba58d76ac575082a512948f0f075754a6d0bb20cb5b72596c5ab3498a5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_095.jpg",
+      "size_bytes": 78228,
+      "sha256": "bd122c1a07fe31180983590a9815251f15e50b4de0dbbf0637e42bb419853d07"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_096.jpg",
+      "size_bytes": 79873,
+      "sha256": "beac814934bd430fedf3a6742e65bf595f04ef93c2770838c189f0cd7d14a4f6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_097.jpg",
+      "size_bytes": 59181,
+      "sha256": "4f06e45e15b4ca040b27dd435fe8e2a09e7eec8d3bc21f2f2703d36116e019a3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_098.jpg",
+      "size_bytes": 113214,
+      "sha256": "510fc94f3b4a2bebd3294d051b5ff68dd65697447ba81c18184102fa0d8a896f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_099.jpg",
+      "size_bytes": 21403,
+      "sha256": "02bc1cd617a21296301f0053c515eca70e2abf1b3acb43bde9770d340f11302c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_100.jpg",
+      "size_bytes": 40200,
+      "sha256": "56cac42da3aa6235fd86a65dd8593ae133531b3125aa7eba042b29bd1db8fa78"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_101.jpg",
+      "size_bytes": 18106,
+      "sha256": "03a0d366e701ee5c8ba89cbb63d15dfc837530b4e6f48941ed11d14da9ece1e4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_102.jpg",
+      "size_bytes": 38560,
+      "sha256": "2978a897b934690b2cf0e1861ea70ddf460da8f5f4cf2a9ab57f7565f8c332bf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_103.jpg",
+      "size_bytes": 25590,
+      "sha256": "588d40c1d6b32907b18f4375b837a40fc8948eef29200a43bc8fbbc96c254108"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_104.jpg",
+      "size_bytes": 73506,
+      "sha256": "3936a06ab34f4e7862c938f2ec7b9fd51afec12756a3dd22ac6b7c10a1b998a2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_105.jpg",
+      "size_bytes": 54266,
+      "sha256": "f67dfde8ef74fd847dd4b2a716eb8081635dd1309ab20d604c7aa7d6a2217012"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_106.jpg",
+      "size_bytes": 62181,
+      "sha256": "cf3a9dfc9f7bc99046c2c4315d8cb20fa301882dced4be33391c178140dcf957"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_107.jpg",
+      "size_bytes": 28114,
+      "sha256": "fe459decc11a18c2fe16784829bdbf21d1d36b6335279d225759aa3bb0334931"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_108.jpg",
+      "size_bytes": 70466,
+      "sha256": "287e4024c454c7a436d2bc92866dca15e4884a73793237ac227062cde594ae6a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_109.jpg",
+      "size_bytes": 35117,
+      "sha256": "eea671efc011dec5818a81282997ee819cd600665d681a4c40df15b5455e50c6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_110.jpg",
+      "size_bytes": 7656,
+      "sha256": "e097e89191a622e1cf5c9acebe47c0c024adb703879627259d255927b4f2541e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_111.jpg",
+      "size_bytes": 10219,
+      "sha256": "33f7781ecce332344d9e519d453cdacfe80d122cc8d3c7149b1d681be6d0e5e9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_112.jpg",
+      "size_bytes": 35775,
+      "sha256": "cb0fcde8214db5d1a964569c8910dc802a8ee54bee1aa3810576f98ee339d7f4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_113.jpg",
+      "size_bytes": 21110,
+      "sha256": "b7aacd4ec9eb31544af065a4a3f828b3b41f6440114973a329cb3035b1daf9a5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_114.jpg",
+      "size_bytes": 21738,
+      "sha256": "acf68ad82c716f58d8e5cafbc0d4d61c560107530dcd59400e39ce1816e84ded"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_115.jpg",
+      "size_bytes": 60604,
+      "sha256": "fc9962a115f2307884a82d97edcaf271d888288b22141ced0acafcd2e54e9efe"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_116.jpg",
+      "size_bytes": 75249,
+      "sha256": "ca2e35d598f26c6f4a341de1b809df4cccd7f7eb97ff4deebe3f73fee9f01caf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_117.jpg",
+      "size_bytes": 40692,
+      "sha256": "ad54101393edd1eba6e75d82263aefbe820de6e6f36142340e14b06116894b4f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_118.jpg",
+      "size_bytes": 15525,
+      "sha256": "aa724b7f87dd6bafa3f0f991483b5aa6a2c6340599895e7f59c0baa59143e84e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_119.jpg",
+      "size_bytes": 39316,
+      "sha256": "59bf9b88429c5af628e3f76f88d5829b85c3ff97e6729c3aff26b117b60e3532"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_120.jpg",
+      "size_bytes": 9010,
+      "sha256": "360be2b821ab5e5b3ce2d081fad8d39a24b475a0167f49e2aeafb87f6b733e85"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_121.jpg",
+      "size_bytes": 47242,
+      "sha256": "c200fe545ffd81616a6a44df0c9538422787ab8d2c1f725b9ff2a8c24ac1fb73"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_122.jpg",
+      "size_bytes": 61092,
+      "sha256": "8f30f04c4bdec47397d3a06f70b83616e4706df731a6d404ec815afd4574e8aa"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_123.jpg",
+      "size_bytes": 38340,
+      "sha256": "439e5075e3e514a0758654237dba6668d8ae8adc8e489a75d78e56a5f1f17386"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_124.jpg",
+      "size_bytes": 66547,
+      "sha256": "85bf29e21807ea268a6f95cc2abaf234c0ed58069585faa27d717fc053050b49"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_125.jpg",
+      "size_bytes": 28523,
+      "sha256": "cea46cc4857654bb09bac3088e5fc8c096042f6464f7dccd158740ac2c54c1d2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_126.jpg",
+      "size_bytes": 43972,
+      "sha256": "9e71ad3ced5e6cad0de21220786b1d2499441255b906cabea5171e41e8bf9fc3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_127.jpg",
+      "size_bytes": 44104,
+      "sha256": "551f55d7c914799cf2a1639963e413c94586751e9122f26d8f33cb1ea8e00f94"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_128.jpg",
+      "size_bytes": 61406,
+      "sha256": "bdd70742994cb3820c5901c51c4bb786c047359badf83607626f212dec0b9c8c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_129.jpg",
+      "size_bytes": 23190,
+      "sha256": "ed458d2c894f53ffabf9128bf332d446f7c4eace71ae0d72a4aceb2aae9223df"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_130.jpg",
+      "size_bytes": 109993,
+      "sha256": "d9740a6a3956b0481df78678e46b0eb05de1e4afeba3f18f01e8198739ffc32e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_131.jpg",
+      "size_bytes": 89094,
+      "sha256": "53d6883b157e42deedc90a2a52bb77d32602332d227ca59dfc42ab2a4f95dabe"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_132.jpg",
+      "size_bytes": 14578,
+      "sha256": "4595e92128b36b9416d9648c0d27977acec5fbd8d115987ad398552d98c58ea6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_133.jpg",
+      "size_bytes": 89305,
+      "sha256": "5ff62e36179c4d31647da4f0c26b0eea894670f8234fffaafc0703d75d7716c2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_134.jpg",
+      "size_bytes": 50440,
+      "sha256": "44f511b279747281d8fd270357d6c51a182f5a8bdf30d2505526227870fe9629"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_135.jpg",
+      "size_bytes": 38356,
+      "sha256": "05e47f25ca7bed950d170bb03eae84d29d5db643a09601948a175d69ce8a324d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_136.jpg",
+      "size_bytes": 16917,
+      "sha256": "f8455ade6cdcfd16cc1cadb20dfa3f6474afe6dd194d90cac117c71d701cde1c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_137.jpg",
+      "size_bytes": 24980,
+      "sha256": "c75e4dd199cd9e04aa5a8fae4278511fb8239e70ccda3a91e0c1702d82d3bac1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_138.jpg",
+      "size_bytes": 23696,
+      "sha256": "c64a79f02190db06887d224967093352ad81fd410d4ca71c4b28e71353a81cc5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_139.jpg",
+      "size_bytes": 62180,
+      "sha256": "5005fd81a2847ba3581dbf162eaa4a2a1dcacd55bc5e3566ebcd70beb87c42f2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_140.jpg",
+      "size_bytes": 40337,
+      "sha256": "6a077c57b68c10a25babaaf6af7bc1ba842154f67a4241b3272cee1eccd7bde3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_141.jpg",
+      "size_bytes": 20854,
+      "sha256": "d4a34fe8879dfed6cdbbea0465016e1e33e7a0a1d894ee497de049e481d94896"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_142.jpg",
+      "size_bytes": 56747,
+      "sha256": "58f1a0555abe8c52060269b9ccda699189ce2da8a448b911b303f2507b46ddcf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_143.jpg",
+      "size_bytes": 56259,
+      "sha256": "fa2dff5ca744cfb0593e5bee81d7765f91a1f6d6d291b78084b4f42adb895e73"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_144.jpg",
+      "size_bytes": 23605,
+      "sha256": "e1e825961be35385a44dabf45199416e5bf4c37e054a9b2ba8ca046771354cc9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_145.jpg",
+      "size_bytes": 32419,
+      "sha256": "7d1796c34c7696300e29fc17ddac8dbe95747bf5651b74521a90101686dea84c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_146.jpg",
+      "size_bytes": 48028,
+      "sha256": "1a4f68179f81281f86dda1253f491a51156c2691dadc0a92e362d7c84d48842e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_147.jpg",
+      "size_bytes": 41861,
+      "sha256": "a1003a4161c82222a0c1ee2d6799102001ec7920b71de3a680ad52d2199e55a9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_148.jpg",
+      "size_bytes": 96862,
+      "sha256": "0c4eccd294f0a41d7b7b1124c73eba59e0fdc25c25531755d81a376c1eace1e9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_149.jpg",
+      "size_bytes": 61285,
+      "sha256": "74e01121f7f836f3371e10c55f4c92def6fc1598ba3ffd9790bd841a06407009"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_150.jpg",
+      "size_bytes": 73169,
+      "sha256": "9dc9db32615d3efa7f6a26dac0e69ece350784caa6caabe6ca61ea1851efebd2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_151.jpg",
+      "size_bytes": 60118,
+      "sha256": "3dfcb2c251ba3f794f6d4d05d43b5b38b33550566f31e1d38386850c482877dc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_152.jpg",
+      "size_bytes": 28398,
+      "sha256": "5454a183b73dad6f4c2535115807aa1688438a7f7a773ee2bac50152821ee9e7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_153.jpg",
+      "size_bytes": 22445,
+      "sha256": "ab0aaa5c0588a5fefc951acf804c47f4fc46b41dc5b1679542bafc06cb1633a9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_154.jpg",
+      "size_bytes": 51037,
+      "sha256": "e7a9953d28462084a46ce5ea12890f6f5fde0b84eceae7d40d8e498f1e9f227a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_155.jpg",
+      "size_bytes": 83156,
+      "sha256": "9858cf3ef8c65bc47e9f2760fd97cc2785003593f1925974ddcfe5c217328095"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_156.jpg",
+      "size_bytes": 24360,
+      "sha256": "a3049b767eda759d9a682d2dd77a198a8f299c6c5623477fb78a59c9907ba337"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_157.jpg",
+      "size_bytes": 29383,
+      "sha256": "b7e9ef44da74c602849b8a98c16f769202b4e1a2b249a0e698293ecb9dd7a482"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_158.jpg",
+      "size_bytes": 54214,
+      "sha256": "f059de202ebe2fdfcfe14dba0d58a475d55c8d56d37e65a8c403f75fad6baa23"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_159.jpg",
+      "size_bytes": 35458,
+      "sha256": "4e9776bf09c2560c9517ca4595ad3cb994a82532b70d4de688c1192789108509"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_160.jpg",
+      "size_bytes": 66760,
+      "sha256": "e37e1d312304428da15cf38a9f834fd4735e19519229fb1ceef130cd5ab2648c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_161.jpg",
+      "size_bytes": 35915,
+      "sha256": "02024d3605fde5d8e8d1be0d98a81557f064dceb00d652c7de411d82c9ed93bf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_162.jpg",
+      "size_bytes": 33229,
+      "sha256": "be05e9220f65094b430690b1bb631a51c5845bd097b6cb464910fe860e9bf915"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_163.jpg",
+      "size_bytes": 48879,
+      "sha256": "619f9aa3f41f2b92f0598be11c573493c7414a1abc19420296551b7ccd222878"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_164.jpg",
+      "size_bytes": 14601,
+      "sha256": "ed7a79a2f2cd3b97f6e16f23fb735d4fb5452d844ea706f8bcad8a044cff9dfa"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_165.jpg",
+      "size_bytes": 29398,
+      "sha256": "c4d9470c3d52ddc80a3c73a607dfe9f15b78a22499f8fbd4f92a3563c0ee9dca"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_166.jpg",
+      "size_bytes": 46383,
+      "sha256": "1a2b389d82cea39bd7361305e3f61ac1cb2af24c38999be242f7a72732d08e77"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_167.jpg",
+      "size_bytes": 84478,
+      "sha256": "1545a81d3a1cf0a34a05ad851746d1f2f775444222d1ad61eaefec1cd71147a4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_168.jpg",
+      "size_bytes": 70113,
+      "sha256": "f68e0258909cf243eb67d9d16c6e27dc5b90483c92b88996dcea031e0e29fb6b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_169.jpg",
+      "size_bytes": 32876,
+      "sha256": "8ec9fd959d49aac4f8ec7d42cfa13721114342d61b2b38b9be5414db67b4a919"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_170.jpg",
+      "size_bytes": 17745,
+      "sha256": "2a9be8f4bb0eccf2a0a1af2f491e32e7fab1c6ba9e865c282cb3a9acb5d2aadd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_171.jpg",
+      "size_bytes": 16971,
+      "sha256": "60ec37bf1a6855999deec4d39a0634593dc198a2962f6db446e50de1c47ef13a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_172.jpg",
+      "size_bytes": 16074,
+      "sha256": "a12f4a68a0bf1a6fb7ed06238253302c9eb4c7dee1ae1d691d991d21f878dc28"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_173.jpg",
+      "size_bytes": 25104,
+      "sha256": "9e6a398c9d07399a23dc010c515b7cd8190d74a530dd67e43e8a9a176ec66660"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_174.jpg",
+      "size_bytes": 112386,
+      "sha256": "68fd3a11b590d4b9d4e57e5596e9cedd2857dd70d07ee373dfb5271823f22d93"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_175.jpg",
+      "size_bytes": 16581,
+      "sha256": "f753f1c8c455b07c36993a99a65a1a5743379c369640fd16d0f284d3c5824aeb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_176.jpg",
+      "size_bytes": 18930,
+      "sha256": "0b38361d615fae9728ee8ac251b8cf27655a69102034924b731f40007a5695a0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_177.jpg",
+      "size_bytes": 17182,
+      "sha256": "6577fc49197008b4385471751745b1b7d2145d165990e568923d65346c515479"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_178.jpg",
+      "size_bytes": 17306,
+      "sha256": "88b39b804bdba6e57842978f0de9c0229ea8a29db33e839840f33275953c6244"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_179.jpg",
+      "size_bytes": 96956,
+      "sha256": "32274e9aff66a61279eac4e2b11a4902bf8e78c1b6e8f7b4aa9e58359f999dea"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_180.jpg",
+      "size_bytes": 47997,
+      "sha256": "6ec31f36be65a97d3a2a5acda2a6a90d60e8b51b912f09ec681fd9623733608b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_181.jpg",
+      "size_bytes": 32494,
+      "sha256": "c5399d9d410bbef88f2b3223af901066c1dae7574b9f20742d174e2c3e7f8693"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_182.jpg",
+      "size_bytes": 107143,
+      "sha256": "b662045e33facc95a4faa54b8633a8b8334382315872663154447b4e9b42e22b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_183.jpg",
+      "size_bytes": 19180,
+      "sha256": "fed17d03e431b2697f926b6436b50947e4b773cc9c521d924680d26bf0a77fa9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_184.jpg",
+      "size_bytes": 46893,
+      "sha256": "4e1859f79c18b58e3ad18ce7372e35e8acc2020f5de36d66ed67d14b4972ace6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_185.jpg",
+      "size_bytes": 21316,
+      "sha256": "a0a7128ca1e449b32dc37bede933134dccee67b7fd0bc3b4f6e56792a8322390"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_186.jpg",
+      "size_bytes": 56842,
+      "sha256": "eba8b90fdbff7324eb50f679a00f38904c0522879737d1993adaa8f08765780f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_187.jpg",
+      "size_bytes": 28795,
+      "sha256": "8afb92f7b8f8d5d88c0f5ca9942e2f2bf61d0b3bec71ee6c26032693fbad163f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_188.jpg",
+      "size_bytes": 22242,
+      "sha256": "0fbacd6032b2745a91bca9f273b0720af31db157ce050a6e401696be6ed38c0c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_189.jpg",
+      "size_bytes": 58557,
+      "sha256": "ab633e627d9667070650c015243ccb1ea6073faf0fabab04f55944398f560427"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_190.jpg",
+      "size_bytes": 110387,
+      "sha256": "020b1bf51c2be61be78b05ae84b9d5397e0e46993f8a833d2c2b33be53b0d325"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_191.jpg",
+      "size_bytes": 46530,
+      "sha256": "b9189c4d8ed084252980ea9ff70b3eaf7d7b292460860a45a817ccd16eec87e9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_192.jpg",
+      "size_bytes": 42515,
+      "sha256": "a08a15c5ccccdb58d9a9606ff7b0cfcf88335097921f8cc5d7b29f44839ea69c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_193.jpg",
+      "size_bytes": 67385,
+      "sha256": "823e7ba20f7990f54bbb68792cd9f428f9cb41ae514de0b5f031135596827667"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_194.jpg",
+      "size_bytes": 81639,
+      "sha256": "a53ee5280106b8bf1e41ee84f0b7c2d9ae21811e696eb3b98d283525a998f79b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_195.jpg",
+      "size_bytes": 78382,
+      "sha256": "073bbf4ff83a27bb4e7f5a5f4fb105630a49ca669dc896afff8cb23a3765a7b2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_196.jpg",
+      "size_bytes": 79690,
+      "sha256": "e3ee15744b47c343cdaee559768d5d7d27b08f78cc5f27d577e60fcfc27d1ec6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_197.jpg",
+      "size_bytes": 69578,
+      "sha256": "339dec0da5e0e6edcc3fdfcf0a7d6ae026f953244d0f29814e3996a49b31123c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_198.jpg",
+      "size_bytes": 110529,
+      "sha256": "b6391c4eac05bb1cfb6c11676bbaa129d7bce344bce675fbd93bdb0f5d866392"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_199.jpg",
+      "size_bytes": 4249,
+      "sha256": "d0c13545893612fceabece8ec36ce5b7e9c9726561ad91c6eee74d12607ce66f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_200.jpg",
+      "size_bytes": 113355,
+      "sha256": "cd131bace6658e31ae076ab54149f2d4b9644e6c0d174f89ba2382db3ddf998a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_201.jpg",
+      "size_bytes": 41052,
+      "sha256": "0b52cebd119285a110e07bb2362ed195f6c6669e6619f788643f545d01e68dd0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_202.jpg",
+      "size_bytes": 17076,
+      "sha256": "429b571d9246a1d286ad56560a192798f7533114f55ec3ac3b94e4f43c4a9ac4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_203.jpg",
+      "size_bytes": 15584,
+      "sha256": "099bb44d47a994eac7a6ea227be044fc3c366c3846598347ef4e6d23730982f8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_204.jpg",
+      "size_bytes": 20534,
+      "sha256": "b26d8bd47a00a6cb0a2137f7158b695aa67c7284ad3e143e025381203326dbc1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_205.jpg",
+      "size_bytes": 42732,
+      "sha256": "9c431d6be4f6ce21553eb841bdbf2f794d43e8ebed73d778919af56674d94b08"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_206.jpg",
+      "size_bytes": 14720,
+      "sha256": "5366def6ce70d59f912af5ab0d24cc8b09c673d4c859ad0d749e69a61f2ff453"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_207.jpg",
+      "size_bytes": 59805,
+      "sha256": "889105546e73e0777d30b5f4619220a0fceba8a1a370ec16b6aa3ec30d128899"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_208.jpg",
+      "size_bytes": 53683,
+      "sha256": "360d76a56bab84a291dd4bc86a54dd26c839fb4626624f9df57c3d6616d54689"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_209.jpg",
+      "size_bytes": 37603,
+      "sha256": "2f780236b14c11dfa40eb20ea36586b60868c14ab8dcdf4f3816f58a797d6892"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_210.jpg",
+      "size_bytes": 37880,
+      "sha256": "6ae9a6957b88992405a66e6238624f5666822bd56cfe94ae23f38a3606b07ee4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_211.jpg",
+      "size_bytes": 10934,
+      "sha256": "b1395119cf113e16c943853ee09955339236175ffeb252539dec53c765a59dd7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_212.jpg",
+      "size_bytes": 9415,
+      "sha256": "c0e8ebfbe910ddd8ad792a0f18ca67eb0de2a7650553487f211815b2403631f3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_213.jpg",
+      "size_bytes": 67269,
+      "sha256": "b25f8a57fc446ccf704b7211181e7e3085574468dcc3c87a1a86a488e05bde54"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_214.jpg",
+      "size_bytes": 57952,
+      "sha256": "05df619739952fdf027bf0760ced35b9087adafdfabc64486bfd9eec4f3c46bc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_215.jpg",
+      "size_bytes": 46376,
+      "sha256": "deaf6a6c9e98768469a1fb20397289df99d9749e608d0ed78c0587c54075bccd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_216.jpg",
+      "size_bytes": 78909,
+      "sha256": "402824cb5ea8c2cf334ddb772c9f51d4bea7e691f8fd8c7081f32a93ce76866b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_217.jpg",
+      "size_bytes": 60385,
+      "sha256": "1685213e44037dd65808e3e4303012108aaf1d37940800abbf2d782ada7f8fab"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_218.jpg",
+      "size_bytes": 51711,
+      "sha256": "988c4613127e3ce126afd298edb44f390a0271d392cb78a6a7d2b3ce686f28b5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_219.jpg",
+      "size_bytes": 57267,
+      "sha256": "fd86acc8cd37c03aa977675cef7cecfbf33c2a3588228e3ca5f304033b81dfcb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_220.jpg",
+      "size_bytes": 26003,
+      "sha256": "3b7cca039fe083b263fea620c340fe65a89f63f75bcb9bdd59f8b30dd3042182"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_221.jpg",
+      "size_bytes": 42368,
+      "sha256": "17d3ed8b68a6ae828f8cb399b7c31ddcb41ef9fd9059da79f5c86276f0f3d0df"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_222.jpg",
+      "size_bytes": 42632,
+      "sha256": "1811f0fe72234f6a79913904ce1026b0db1073fbf4f0451433b7b48a8b105a75"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_223.jpg",
+      "size_bytes": 36473,
+      "sha256": "f0753451464a992a8da2cfc97a487f561efad55c467b2a86da39456ebf997717"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_224.jpg",
+      "size_bytes": 72503,
+      "sha256": "74188469db6b122141841542322c35ce5ec2d36c7435c9c4de52731d8a68ea65"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_225.jpg",
+      "size_bytes": 16634,
+      "sha256": "ba7a810e6907ecc530f244f1868359e0886524256cd6be864c0fd48ea32af24a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_226.jpg",
+      "size_bytes": 16565,
+      "sha256": "ae8b330eae105d763e0140355cc9c53178986010714ef9f13a6d74f41138ad83"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_227.jpg",
+      "size_bytes": 105752,
+      "sha256": "800a7152ec732fc843a3fbce96bcf4732277fa09d2544eae2203e9f4610235c7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_228.jpg",
+      "size_bytes": 61013,
+      "sha256": "f3aaaa3a80e792c462669cb168e08bbbca5e557409535d4c832b12a6a17d157b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_229.jpg",
+      "size_bytes": 56875,
+      "sha256": "a798d87f5219dc5640924226c6adc7133ddf70d46ce5c22d8573c88b316dff20"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_230.jpg",
+      "size_bytes": 62997,
+      "sha256": "a36456cdea4bd49d6bca540ac50c04f9296b6f1d89b106cdbb2652115f33448c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_231.jpg",
+      "size_bytes": 79537,
+      "sha256": "c56d5a76800199b3de6bd0970dfc4fd2216f12dcac760fcd91668ddea6c30989"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_232.jpg",
+      "size_bytes": 23861,
+      "sha256": "a34f76d3f1c69f813566a7be6a2ad570c6abc94b79032f07c7944e1251712826"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_233.jpg",
+      "size_bytes": 21131,
+      "sha256": "b67897f16e254d1d51e3cbf025123333ea2a6293a385d2f5cdd384f472ef7144"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_234.jpg",
+      "size_bytes": 30000,
+      "sha256": "e0e9c2b8f3bc1a145e2bb8c504416b0bc4284c45077a71fea6be721dd5e9923c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_235.jpg",
+      "size_bytes": 11602,
+      "sha256": "ecdacbd9d8d17338c1de57a492b211f0dafe87feb53983b26e5971eae6b3e276"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_236.jpg",
+      "size_bytes": 51068,
+      "sha256": "7253508a8e69e0a89d7c31ea85806f736b1ecab0d4df4048dc0de3ddbe5082e5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_237.jpg",
+      "size_bytes": 77433,
+      "sha256": "b67417e040b195da723900ce0a5e3bb79fd34dfa6cb045e18ebaa8893ecbeb33"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_238.jpg",
+      "size_bytes": 51389,
+      "sha256": "bfbe73e5d5e90aac912c2c88a9367d6449acc8f2b7548461cb9ef3c1f20359df"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_239.jpg",
+      "size_bytes": 65525,
+      "sha256": "3c22a0be1ed20fb882e5c0699049793368f620c343a69c34d4a830559777a739"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_240.jpg",
+      "size_bytes": 37041,
+      "sha256": "ff9dc21d42e441bb19284f7774c3fbb856d249129fa52be0e7772cde3e1468ab"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_241.jpg",
+      "size_bytes": 104253,
+      "sha256": "64bdd92361f1d2970e4b0843ad2549b70bc73639a054a5f8812fe07e3ed691bd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_242.jpg",
+      "size_bytes": 6620,
+      "sha256": "57565746946ec33fef36db3ee61025c9e818745423c65bfc1724cc75fef788ee"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_243.jpg",
+      "size_bytes": 44944,
+      "sha256": "621e8447d1213a2f7f019cd47a1814f7e26ddc602b0f85a0397a17b7d7560a24"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_244.jpg",
+      "size_bytes": 25159,
+      "sha256": "eccc1fd2bcbbe78868fdfc9451d93b61d4db4ad10c4166e3cbcdf4e9f5eb26fd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_245.jpg",
+      "size_bytes": 30916,
+      "sha256": "2588b93807baa88ff0a4e6147c6fabcb4fc978e237368eb336188682a0885e3a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_246.jpg",
+      "size_bytes": 14934,
+      "sha256": "76f530cea15271fd045762d2c217c2a7a229d449e012aa039957323f4f64ddd3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_247.jpg",
+      "size_bytes": 38683,
+      "sha256": "4a1f506e2012cc3731d459d0834bb3564237042f1fee7ed7e6b3745e03f34363"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_248.jpg",
+      "size_bytes": 15859,
+      "sha256": "832ace4cb399b0cd2cc070a69430439fc72910fe3f4f9721ce9de943ab5ea6f6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_249.jpg",
+      "size_bytes": 32348,
+      "sha256": "3ad7cd6d9c23379a0e75897831c5007907e11baa6c7b0e7cf43f0afa6ed97f89"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_250.jpg",
+      "size_bytes": 58154,
+      "sha256": "e8b077304ae5a6833a66f335d3952ed9994fef4aa9cc622eae9337861ca67b75"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_251.jpg",
+      "size_bytes": 24043,
+      "sha256": "6791bb9eb7c06d51b7903326a2741228a7ba1a044a3ad93a7226797fe4703edf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_252.jpg",
+      "size_bytes": 15515,
+      "sha256": "3361034db700e679e13bb4c96c5eab42d0b3398d5fab09f95eebf2d64965876c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_253.jpg",
+      "size_bytes": 47593,
+      "sha256": "049d0466a26a042b84c29b06ccbd328b865f1a4110a44ab082f9d3dd07400db2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_254.jpg",
+      "size_bytes": 43796,
+      "sha256": "4217c95ac29c07daaa3603235cf9a2926cdff54d4d13aa33e22a8599551e67f4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_255.jpg",
+      "size_bytes": 48537,
+      "sha256": "87c192719e58fc22da4171986b6fcf46162c23697055a6676e7ba6199ceb03b7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_256.jpg",
+      "size_bytes": 40410,
+      "sha256": "f9ab84a94466fef21c2d59381783f13d31373261b3d5d0e7c0a658626a2ea048"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_257.jpg",
+      "size_bytes": 46054,
+      "sha256": "37eebaf12212768227991b1ef871682f49ca25caa1e74c956ed622616463823a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_258.jpg",
+      "size_bytes": 20168,
+      "sha256": "72b5eaf2fe7542507739b151435a6ee4c76d648332377a471527b79bae010605"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_259.jpg",
+      "size_bytes": 49013,
+      "sha256": "1cfd6f1e7385f56fa7cd2b47e224d8d135db0e8636e1292b2da163a3f5c608fc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_260.jpg",
+      "size_bytes": 21735,
+      "sha256": "dfb055cca38491dfb083496258e76eacfe7392a1b5d0de769afaacd3b44f34ea"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_261.jpg",
+      "size_bytes": 62589,
+      "sha256": "90fc8a237807b6705f99fab506081424c0422a8d640d96b589a034425b44f4fe"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_262.jpg",
+      "size_bytes": 22870,
+      "sha256": "cc1ef6ec4fc6ab52a06498afc1dcc2e190e5c8df0c067b8a3b9f70be2377b2a0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_263.jpg",
+      "size_bytes": 33795,
+      "sha256": "358c9c4e9342c0c1a3c634caff1f3cb8cfb4ba8e84692a89c65b5bce557c128f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_264.jpg",
+      "size_bytes": 58871,
+      "sha256": "c32417ecf33131ae5b3898292075cfc440194ede8d55dc6b54347696bc393a93"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_265.jpg",
+      "size_bytes": 54355,
+      "sha256": "c7eef211a32096cf19f5cc8ed427f095d406e029d4cfdb95165808a029e58d75"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_266.jpg",
+      "size_bytes": 45447,
+      "sha256": "58bfa65c422ad52130b10dca9df04e0476fa4407bd145f85d5dd3e5f5ebdb781"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_267.jpg",
+      "size_bytes": 78725,
+      "sha256": "d2515aeb4ace43eec5648b39e5ebf6590fcb42f1e31719b632b873e8dfd4f92f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_268.jpg",
+      "size_bytes": 32259,
+      "sha256": "dacf9828fa1faf21a5f4f9180bf91fa8f37c9a2cd5db2c693af4432b6f810b59"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_269.jpg",
+      "size_bytes": 31748,
+      "sha256": "245b4ea11101671bdaa977e521f152dda6ad949bc4d95682799c4612e2bc983a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_270.jpg",
+      "size_bytes": 24606,
+      "sha256": "8948cfc89355e9e047d5a2e23a37080dad64e23c359c77a50c0ed0bb2290dd20"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_271.jpg",
+      "size_bytes": 93288,
+      "sha256": "53d3a1c710a4f55d84e73a8eff9858cb1b9f3720c2829b0518ed8d21fb76e71a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_272.jpg",
+      "size_bytes": 117172,
+      "sha256": "5536d6bfa288f419e9704148260616a65939037ffe55feeae4f97c77247ba443"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_273.jpg",
+      "size_bytes": 45778,
+      "sha256": "586338488489e82a02a3d0c22cd91b32ffa39fea457cb0f22338f4256b727cd3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_274.jpg",
+      "size_bytes": 42430,
+      "sha256": "cd1a128e1fbe3ff9ee30027a1d43f4c70cf029518c1821d5934e882b64418f9b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_275.jpg",
+      "size_bytes": 27762,
+      "sha256": "57b5605771c654111792ba06edcd3524c1f5de67264411a2edd4bb302dfd3fa4"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_276.jpg",
+      "size_bytes": 61725,
+      "sha256": "83112e9b61a751f0e46bad7351055e3ec74dd7790b5e58b4ae0aad0e5be8106c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_277.jpg",
+      "size_bytes": 100310,
+      "sha256": "c82b8c30ce0c438a20e9d26830f616b67acea152e9fefe8f502b1dbd14242f2a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_278.jpg",
+      "size_bytes": 43483,
+      "sha256": "d85f557b49ddb885f57f8f63a1f0f2827036c228cd8fa85712f1b2d07e866edb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_279.jpg",
+      "size_bytes": 46921,
+      "sha256": "8db449deaf076e591ab560aebed345d2ea4a30cb0212924817255c274634725a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_280.jpg",
+      "size_bytes": 86403,
+      "sha256": "a2ef78d7c55c66dc3a0278cb0b625737699f25f1925b9e3891b55ff3d2209096"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_281.jpg",
+      "size_bytes": 14502,
+      "sha256": "caa32b25899f486495b706bddca814de81bdaa3e548f89cb087c539d09800570"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_282.jpg",
+      "size_bytes": 58347,
+      "sha256": "3523e0aac954c7662ca0bab9fb0ed7b9cbb92f6e8bdbd34493e4147ddf9da9c6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_283.jpg",
+      "size_bytes": 40361,
+      "sha256": "4ca8d5d4bbf337806f6aa5ff47a877201a2878e5c48c90c1538c4c0cafdac869"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_284.jpg",
+      "size_bytes": 75319,
+      "sha256": "728e1f0ff2d3a7a50105a65ce024d97f45dba1dfa1f08309a65528a9b9f8ec8f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_285.jpg",
+      "size_bytes": 97262,
+      "sha256": "322f4ca436af3b7bf2b824567d391fb4575dc8e261e76317f1409905763532d6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_286.jpg",
+      "size_bytes": 52554,
+      "sha256": "d0e48af8477352d66a553b7e350aa145f5d7b9d9b02111a76fc78ccd783edd22"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_287.jpg",
+      "size_bytes": 30445,
+      "sha256": "44d668a3429de74d91aa747c260cfca32ef5e4532993ad914b5c52520597a898"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_288.jpg",
+      "size_bytes": 9950,
+      "sha256": "bf58679accbf9fdf63e1204f7834aa7cfcd65bc5989e491a3c69b86410195d1d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_289.jpg",
+      "size_bytes": 5843,
+      "sha256": "1215fb22e09dddca183468dcee4ba06076ed94eb71897498320666ccf646be72"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_290.jpg",
+      "size_bytes": 34351,
+      "sha256": "8b50899ec3dabc7ea0ec4a2ef5233e37e4b8ba02f16e0165f9651b60c1686929"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_291.jpg",
+      "size_bytes": 8181,
+      "sha256": "8332dc771b6dbbf1294197bb227b7e5d1980c736b500b583ee845aa3f1b0b58b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_292.jpg",
+      "size_bytes": 55163,
+      "sha256": "632931b6738fa90fe8ea5c6ca1bf5e51d7014546755b849cb84a12630bb67f19"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_293.jpg",
+      "size_bytes": 48476,
+      "sha256": "f0b2865db42960c9c9f16362d04dc9d392646908ee76277c94fcefb92b569766"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_294.jpg",
+      "size_bytes": 66893,
+      "sha256": "7314fe27a7f044e7a9dcda9623d3a30f2bee46746659b3c8ddea6dc968bc7d2e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_295.jpg",
+      "size_bytes": 50255,
+      "sha256": "f05f1247fe84378eaa3a41a9d19a3acf6a62a8383467a8b63a5aba72781f0cd3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_296.jpg",
+      "size_bytes": 20443,
+      "sha256": "9863e9ce38b05764b899af2e3e8b4ae6d8d2d0942a266edb30be12ae8a5603f0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_297.jpg",
+      "size_bytes": 95736,
+      "sha256": "2e486f1bf28dd4688630c59bb995dc8eca64b65ae0b2cbfbc39c16e670e30031"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_298.jpg",
+      "size_bytes": 23586,
+      "sha256": "064ba8043be3c90cdb49cc9bb37fc0eea8be60fdeefe97f39631821e5cbbb5ee"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_299.jpg",
+      "size_bytes": 36073,
+      "sha256": "02be8205b59c06657d604bfd6e1162cc3ab1d0f3633c810b4e026c3a48cae1c0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_300.jpg",
+      "size_bytes": 24031,
+      "sha256": "0937b691daab754dfbbfcddf59f7db14c02a23bb5f59bbdb725b106b4c2449c3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_301.jpg",
+      "size_bytes": 56264,
+      "sha256": "6573b9e92a65357ba90452c6e93a49612af564eeb6e8fa9c36b22da23c67ce8f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_302.jpg",
+      "size_bytes": 22777,
+      "sha256": "df9524d326b281adfc448f43c149954e865c9b4b4caf549b8dd7b65c723eea6a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_303.jpg",
+      "size_bytes": 21884,
+      "sha256": "ede4cd6ff3a0af1cf2f16c3601fe62a6a2e5db210bb33a7253fed852deb729fd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_304.jpg",
+      "size_bytes": 42261,
+      "sha256": "62deb4cb5caf7016740f11f74b314637f20fee1e0aaf980b059004f33eb9e6c1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_305.jpg",
+      "size_bytes": 63245,
+      "sha256": "305552cc6ae21fd189ccf6b761eff5c5dc2920b7e48fde25dfa80b8eba3bb956"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_306.jpg",
+      "size_bytes": 88114,
+      "sha256": "bc440a2df821ba81c72458f0b412b60c988bcbf0f47f279f31f8f44468eaf353"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_307.jpg",
+      "size_bytes": 39310,
+      "sha256": "c3a668d4c309896ee7b99811779abf9d156a71a9e9bc271611052c52a6862ab2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_308.jpg",
+      "size_bytes": 44602,
+      "sha256": "f62ca0361b8a7fbdf856295bcd3974db256a35d0e6f8cb4887a316dc44856a1d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_309.jpg",
+      "size_bytes": 61565,
+      "sha256": "78ed36b32f63596d7f6b6c169adcd741f2c45fbc1126e537acf3b278ed2cb58d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_310.jpg",
+      "size_bytes": 44718,
+      "sha256": "06300db98924b75c190842f2c897550427c9186edae13d5be1b14931f0d3265e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_311.jpg",
+      "size_bytes": 15018,
+      "sha256": "290e7612444a653d020dd199baeb90ee0e35f2f0cb8a17e46636445d79abdc05"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_312.jpg",
+      "size_bytes": 26614,
+      "sha256": "2a9e5c04780206b1b00bec69cbadf2bcaeed192a744dd691c379ed675155f1b3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_313.jpg",
+      "size_bytes": 55523,
+      "sha256": "6bdd9aaf5ac884865a7163a4b75cb32d86e287a812291d558c5e35dc71f75190"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_314.jpg",
+      "size_bytes": 20496,
+      "sha256": "ad2b2d065917d82b8d7ab926de90fb4bb4cf1d2c7b8f88221fd3e844386447b5"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_315.jpg",
+      "size_bytes": 55056,
+      "sha256": "34e6eb08776e7df9a93a9b7c062282487c91af309246191b5929a924781f3ad7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_316.jpg",
+      "size_bytes": 16890,
+      "sha256": "35823dd0b2689f7001e432816047f041a519960b0f6d6cdd3dc84352df12d4b8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_317.jpg",
+      "size_bytes": 13344,
+      "sha256": "e42118191b46e45ccb47bae0325e5b8068b0590fc640814108f47a7aa182e2b2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_318.jpg",
+      "size_bytes": 38198,
+      "sha256": "e58405b7094227bcf500c81036969e1f7c535140cc1b138f66f4d8ba1db3c81c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_319.jpg",
+      "size_bytes": 17471,
+      "sha256": "fadcce9ca176cf40c6ed30995293f974fd3f14a34a67593b5f5bcf765dce3282"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_320.jpg",
+      "size_bytes": 30230,
+      "sha256": "6aeea0df106d6fb799da01d0acae78638aaafd0de88ba78e2e6641cb75e3a542"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_321.jpg",
+      "size_bytes": 18802,
+      "sha256": "26142925a0dd88ec56131bb4a0eee68685e0706a13f8ad1731db7374358e41f9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_322.jpg",
+      "size_bytes": 23898,
+      "sha256": "583175f28a08d0fc3181129d45ce23140612a82efd8dd30cf9e82e07b4bbb76b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_323.jpg",
+      "size_bytes": 23248,
+      "sha256": "1be95e59001445bc3f9ed70917cec8d3f4f0be5c414c821e31bc949300c046e7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_324.jpg",
+      "size_bytes": 16947,
+      "sha256": "d68df680c5d12868f433e8c139211ca90b830e12ab2fce4217c24d495d8838b6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_325.jpg",
+      "size_bytes": 48045,
+      "sha256": "efcc712b29c9bb0ef9186524345b3bf96c04d93b593cca199984502579cccdd0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_326.jpg",
+      "size_bytes": 76026,
+      "sha256": "46f053e6ce4a3d7cbfb3c5fb01aa326f02262e08e1ce595f2563c315506dd950"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_327.jpg",
+      "size_bytes": 82633,
+      "sha256": "df5d21cae1dcc04e884ea43a95087a81d90187307fd8fb0bf912c2d39bb1f2b0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_328.jpg",
+      "size_bytes": 69160,
+      "sha256": "6b64a936daff4f637d72ccf25e89e67f6afcd6430c7bde099efce24d0164d13e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_329.jpg",
+      "size_bytes": 20147,
+      "sha256": "6aa34089bdc52d2a06b89ac35734e1ec5ce9e92760945644512214669630224f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_330.jpg",
+      "size_bytes": 93475,
+      "sha256": "a47d6f4e125bff9cbbf80a8b573ab77637e2a128083c5571a4620b6b667af762"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_331.jpg",
+      "size_bytes": 24202,
+      "sha256": "fc963c581e453212b036eaa0f541bcf5034914a3596abfe046732fdbaf538cdc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_332.jpg",
+      "size_bytes": 72308,
+      "sha256": "a962efb1575924566d305ef2797c777705d67c6a1706307ee9cd0d668fcbf2c6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_333.jpg",
+      "size_bytes": 88263,
+      "sha256": "2c26f879c7aeed3d101e1afb1d42b0fd4f7a76f7d4715435f680a6da1002c60d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_334.jpg",
+      "size_bytes": 20964,
+      "sha256": "5a2e1d7445162fa089b11cf694843b8e4008ca1507f1a28d414515f1ee6124e6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_335.jpg",
+      "size_bytes": 57663,
+      "sha256": "6b06228e462e81326f26d75ae78c4acdb19d39a0ffed4abf59d3342e1a93f2aa"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_336.jpg",
+      "size_bytes": 40767,
+      "sha256": "a782ab02cfff38077645776b009639388831a530389b7d395df7c0f153351eac"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_337.jpg",
+      "size_bytes": 22441,
+      "sha256": "6cf96aba3602f5279a80dd8cb0c27a41a945fd86cd75f87ce8ba6feda1f41518"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_338.jpg",
+      "size_bytes": 16424,
+      "sha256": "fb95e51ca67aa2b505a73e1bb39af0b2ba9851e08e42a1b3b911c2b9d47769a0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_339.jpg",
+      "size_bytes": 105783,
+      "sha256": "76de0307b0446fe272fcf3c869b86590a56f57f7052b2b7a53df8d5e07727561"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_340.jpg",
+      "size_bytes": 118162,
+      "sha256": "b333fe6d7fdbf0320e7e3bf2e8425dfa924629c2e1ed7639b8e9f63c498d0175"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_341.jpg",
+      "size_bytes": 41862,
+      "sha256": "4becdeff9aa4c600a5d1013d4bce8cc60593d5e75f7c89a959f19dc5954954b7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_342.jpg",
+      "size_bytes": 31614,
+      "sha256": "7b2008234e14518932569b4844f2dcdd358b620b51caf815580f7fcec41a89b8"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_343.jpg",
+      "size_bytes": 65107,
+      "sha256": "7f50aad54ed804f844e31f1a34f552fb2b431e1003ed1c7bd77cdc99133e97cc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_344.jpg",
+      "size_bytes": 62301,
+      "sha256": "fdb688e798de93ae40601fc9c9bd8612fabcad574581ee261e8644c84281f30e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_345.jpg",
+      "size_bytes": 40361,
+      "sha256": "e5b5ec1fc131715884b4c3927f772310090843c864e358b13c2bfac9e9aa9cd1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_346.jpg",
+      "size_bytes": 62846,
+      "sha256": "373a2969fb355904b895dfb465a8c41440d37d6aabdee0e1302fdf6636a20c1a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_347.jpg",
+      "size_bytes": 39291,
+      "sha256": "6e170270e90b83aa9a765baaf34d223afd1a71bdf0a5456ded9c0a81b7eb99f2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_348.jpg",
+      "size_bytes": 14721,
+      "sha256": "2b29eafe802219f76a20766a498d852f35008516c0034968e56a22e75b74ffb7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_349.jpg",
+      "size_bytes": 13380,
+      "sha256": "f51ca39622fb44863ccfcd6a9fb3cd3a97fa74b4b85256b9815d1dfdb77eca15"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_350.jpg",
+      "size_bytes": 20025,
+      "sha256": "3bd415b01dd147c04f6f558d8518ed17987c3a506c97ec65f109ed120119defa"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_351.jpg",
+      "size_bytes": 47390,
+      "sha256": "46f1b5cc07bb8e9995348882724ca7cbbbd3856fcaf0bbf3bc66bf85be2cf068"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_352.jpg",
+      "size_bytes": 18724,
+      "sha256": "10020a162f4dcbe373d3d4dc27f1ff4a92b43d2256054eff6086691090bcf071"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_353.jpg",
+      "size_bytes": 63849,
+      "sha256": "f97e883ff5d776e5fd0a6f1b404c4d348dbf906cf4d94f51c8f3ed86378c1a17"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_354.jpg",
+      "size_bytes": 24373,
+      "sha256": "67595702df022e742457675b166a5151ee87cf012662c64bf00dd183de6dabbf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_355.jpg",
+      "size_bytes": 109979,
+      "sha256": "8f7e104d341a88bdd65559c224db835a37fe7ede058522c6f02bb0233cff607a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_356.jpg",
+      "size_bytes": 31733,
+      "sha256": "21f548e461db50d14f9aec8daf9e4ec611f319df8848076ef4da7e5a41bce88b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_357.jpg",
+      "size_bytes": 67961,
+      "sha256": "a4a83512e81ed26ae9a2c80467dd1e20cef62784e1f2219581b0a1832a00b978"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_358.jpg",
+      "size_bytes": 100844,
+      "sha256": "3d68b5357f2feefa825b12bd3c5e6bf59477febe45ab2307a188b454d44d4a48"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_359.jpg",
+      "size_bytes": 23030,
+      "sha256": "eeacb97f4fb01e4954c43a9ac767369b6fd5578dc3846fe647996d8c2f7784b6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_360.jpg",
+      "size_bytes": 44525,
+      "sha256": "c0c472138fffa6a7595b5fc1806d51f966391fe17ea4a611123167a63d522f21"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_361.jpg",
+      "size_bytes": 33519,
+      "sha256": "ddc70cfe4ae6d0a97208b04cf5663057685edbcc27207c16d2e7a50dade21429"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_362.jpg",
+      "size_bytes": 91708,
+      "sha256": "fb54d6efacf697867f7cb68d30d9c666952ece807a5d5f9f3a7d448b8f012e4d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_363.jpg",
+      "size_bytes": 40771,
+      "sha256": "a75e626f912cc0cac1c21237b8341da6ebc59967eeab25ceee19e5070632063d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_364.jpg",
+      "size_bytes": 26841,
+      "sha256": "d9f0d49e2b2c6adbf518d07d0dcd5022f6ae25a576233bd98063486e168160a2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_365.jpg",
+      "size_bytes": 131218,
+      "sha256": "b79053087c08843f82d70bf409365b6f1ea1ca8b4bc3fcd231430b57fd9e39b6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_366.jpg",
+      "size_bytes": 27901,
+      "sha256": "e69f598a21407eb2e3c0f189d24c05315be9c652dbfa89125ba42be22df3e846"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_367.jpg",
+      "size_bytes": 52611,
+      "sha256": "a7da5b996bd3ddc9193eb1e47f8b015dc294b3e904f33b06ae1097987617c77f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_368.jpg",
+      "size_bytes": 25914,
+      "sha256": "65d0fac9a073d5daebc35738d25e000495c44c9a0b492189a63860d970c250e0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_369.jpg",
+      "size_bytes": 22402,
+      "sha256": "d1d76ae4cc780bb101c40afd5c9ca4d5f605e8cd305cc3bca63f352a674f0da3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_370.jpg",
+      "size_bytes": 44700,
+      "sha256": "059b1945a3e855c537755e51a22155d121b3ccd519e23dbf6644fca59f955543"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_371.jpg",
+      "size_bytes": 54590,
+      "sha256": "b9933ef0866ef3d104a684293938144266412f16a483673523cd26fbbaca5bdb"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_372.jpg",
+      "size_bytes": 55009,
+      "sha256": "d3946e3362d54b0c3bec07089008f10bfae737a5ea94aedacd674a88463687e2"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_373.jpg",
+      "size_bytes": 70895,
+      "sha256": "ea016aa0c651db349418ce3912d07019e78110a5da6982b508a2f234c8aaa72d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_374.jpg",
+      "size_bytes": 46415,
+      "sha256": "012971ec3c18d0fe62f9809f1dd5489942a0a10f7962c2b04099f9d85011bf7d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_375.jpg",
+      "size_bytes": 40532,
+      "sha256": "2e86ed1e3c0aab6c7e0f49b3a3f4e15f83a71fa37a07a1dcd4a8bbcf55af2fda"
+    },
+    {
+      "path": "review/annotation_sets/e1_active1/crops/e1/img_376.jpg",
+      "size_bytes": 55835,
+      "sha256": "c06f4bd810203ca459ac1686dd5b0e9ecad548af65def7708693f15e34eb8bb7"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_001.jpg",
+      "size_bytes": 92332,
+      "sha256": "024a43353d0db11203d49b7738a99bf4f77bb1ee42409950ef4c215a38605b87"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_002.jpg",
+      "size_bytes": 64371,
+      "sha256": "c801d24d0c9e3bce8d7014b00c9f81687d13ffba7f99cfd239afa3aabae31e5d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_003.jpg",
+      "size_bytes": 16675,
+      "sha256": "b1c62c061865b7d71cb97722ff34c7fbffd32368c5bce4f9e4c66e11e9c15ad6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_004.jpg",
+      "size_bytes": 63679,
+      "sha256": "314250b6a6d275df86f8d858dade3f8389ac67bec6b2581da7d5b7f6b1055837"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_005.jpg",
+      "size_bytes": 7384,
+      "sha256": "e53f2f4b5de4b50ca60fd9d9b428dd51a0ca93dde9bb80d4f3e7583de3b358f0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_006.jpg",
+      "size_bytes": 18307,
+      "sha256": "5744597880cd6f40484179c90f211e64b946c6451506da0b7d3baf323d257216"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_007.jpg",
+      "size_bytes": 58212,
+      "sha256": "e883562863943fc237feb857745c39a53da254861679147f9db6ec18ae16c3e0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_008.jpg",
+      "size_bytes": 56473,
+      "sha256": "8a9d0d8e25f3eff52ca8957e357ff4f0fc0f4ca14af4f319da9a610cb9dbde57"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_009.jpg",
+      "size_bytes": 14362,
+      "sha256": "276700c28139f1411d1669787fc32a7202d5c3b581a60c503ea8e5f61c79104d"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_010.jpg",
+      "size_bytes": 53663,
+      "sha256": "df92ca7d38bfd2bba1749557abc638ffeb803af0001e6c95e8206d1f0c22c94a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_011.jpg",
+      "size_bytes": 76060,
+      "sha256": "fad1dadf10e00b0da8e3e81d0c204500501f0b14bbcde2986594a5241fd6f8cf"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_012.jpg",
+      "size_bytes": 77041,
+      "sha256": "559d23d97dfca615ae53fb1a531fff1ec9a84342c728a5ab6ababc601689479a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_013.jpg",
+      "size_bytes": 70838,
+      "sha256": "91b4596489cb219dfc4ebc14f00c47e792dabcff0a9193ee4d5eaf1c7e956b00"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_014.jpg",
+      "size_bytes": 80260,
+      "sha256": "c5f63856cb4a193bbfafe924b04facdb50e2428f634c5e4680887a19fcc81dc0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_015.jpg",
+      "size_bytes": 10615,
+      "sha256": "c210764b5a63fb5c5886f21e7d29544189e051b7b55388bf0b0828662d6c02dd"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_016.jpg",
+      "size_bytes": 8307,
+      "sha256": "a56b4934f7337fdb8a742496cc3ed5e0df9a05c2b166be5971b83db6def61f37"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_017.jpg",
+      "size_bytes": 65433,
+      "sha256": "12cb1c48d767dec4e1a2cd62c929cf2511c4aa420a49671aacd336f5aa59e632"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_018.jpg",
+      "size_bytes": 61566,
+      "sha256": "e5af22a040f4b5b4849cca116a0b555d7eef7e6b259c89e6f8478fd21eb92333"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_019.jpg",
+      "size_bytes": 87294,
+      "sha256": "1002a55a8b3071da11403925465ad0c194ceb244f7f6a4c4dc99584774bc6787"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_020.jpg",
+      "size_bytes": 73587,
+      "sha256": "328239aa72908c33cad86ffad25058ff97bd4dd8fff697283e86d7f5d970cb07"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_021.jpg",
+      "size_bytes": 188883,
+      "sha256": "b2bc63aacc53c452684a910d7d1b94dbd4f7315e6879ea119db8ec4255aed3ce"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_022.jpg",
+      "size_bytes": 62672,
+      "sha256": "031040e3cbef7917151c78cdb669d495153c135bf7862d424cce223e211ca29b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_023.jpg",
+      "size_bytes": 71121,
+      "sha256": "728df5cc9ae8d870e0b8d95d2749433a4584c52c3e88f1097212bd228fa13d72"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_024.jpg",
+      "size_bytes": 74099,
+      "sha256": "6dc47e0660fe4e2ea0fb350f54b990a364410671f5f041909963fa9ab62a7455"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_025.jpg",
+      "size_bytes": 63374,
+      "sha256": "0160bcb0061ff08e327d444a2388bffe6ae1c8e4cf72b1802d5553cdf70e6be3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_026.jpg",
+      "size_bytes": 79014,
+      "sha256": "ebb50a20b916cd7b3ebea9649d23bbc76ca76c439d1149c64994211aaa4df2bc"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_027.jpg",
+      "size_bytes": 53461,
+      "sha256": "227af7104c7e4052a53847a009d8552cf7e6494123fa877058f7e7710fbb3767"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_028.jpg",
+      "size_bytes": 10711,
+      "sha256": "011e6ce9eba98ad52122121969baba2c98754e0037ff51dc7433db6c36502a43"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_029.jpg",
+      "size_bytes": 15391,
+      "sha256": "46756be2b1520c8d30512c91241db7eba53c620f299b8f6277eaf4b574576a80"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_030.jpg",
+      "size_bytes": 62653,
+      "sha256": "f62da66f6d763d1f6962d72f00507d7d308568ea42ab228d1b22cb0c9d5dc748"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_031.jpg",
+      "size_bytes": 111343,
+      "sha256": "392055c2fa2a8a0d428be22e0d568241d3e352c3e71968a83b2341e1d151e27f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_032.jpg",
+      "size_bytes": 70551,
+      "sha256": "f42d0a2b3d89452b42ad992295e74c22fa5d33a3c8b869b4730bf3f5b958eb09"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_033.jpg",
+      "size_bytes": 167410,
+      "sha256": "02be98f1cc848fde2e3d7e3c45e97de394bc742897ff439d75c4742c07d0f917"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_034.jpg",
+      "size_bytes": 75847,
+      "sha256": "5a69f645e7157dce31cfd02031cfb61dff85fe766a33388abeea36c47061b102"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_035.jpg",
+      "size_bytes": 58476,
+      "sha256": "41724d4ab63e501f2028734f1386371c653f0abdd2bef99aef7b48a2e144d217"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_036.jpg",
+      "size_bytes": 252837,
+      "sha256": "9754192fa26083fd9aa8f261c794a2306f7313311102dafa3f8cbec8566e12f1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_037.jpg",
+      "size_bytes": 4968,
+      "sha256": "f0d4d3ee47dbc105a79c544a5427683bd6da6cd001e9ab26990bbf6360676b0b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_038.jpg",
+      "size_bytes": 5304,
+      "sha256": "732d59a13171d9cfad4ee3bce5e2f17b6b9136a316f80d05a1982ff0e6806919"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_039.jpg",
+      "size_bytes": 63315,
+      "sha256": "ea279727b410afb9a14ce4d311192cdfd23a6b10e1020a8b886023e2b3b243ec"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_040.jpg",
+      "size_bytes": 23068,
+      "sha256": "f8d61e1b31d992e6a15545dee60caf17aae43a0b7b58ab85d16f9082e8163f49"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_041.jpg",
+      "size_bytes": 69600,
+      "sha256": "42fbab851c688fd5c4d22688fcf84ed46cf5088e15affb990a09a786b1ee1175"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_042.jpg",
+      "size_bytes": 40346,
+      "sha256": "8e3ee892fb87fbcfad4cadd5353f36e102363398e1cd0656c48f988917ab5986"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_043.jpg",
+      "size_bytes": 68797,
+      "sha256": "36c6ab77b3652532ac08080a20bed5c97f1e96187b88f6898829d3e4370ca8d3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_044.jpg",
+      "size_bytes": 85547,
+      "sha256": "c0e00c2308cf1da7c705b40e9b2b153004eafcf9b640328a79c65edcf96314d9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_045.jpg",
+      "size_bytes": 12966,
+      "sha256": "7aa2b8535d18b9888edcfeb1dcc277322b1c1078e801ee1fcac612aa7a8a24e6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_046.jpg",
+      "size_bytes": 22882,
+      "sha256": "4a08b38a7ea4988fa70fab84956f2b3dcd54954ed6302f84414c8fe5569fc222"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_047.jpg",
+      "size_bytes": 26178,
+      "sha256": "aa6357d2f0acae4fd421034762a4e20819e7e5a3a1ea8f53306d66c417a8e372"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_048.jpg",
+      "size_bytes": 72711,
+      "sha256": "c8214bfcb82c7c496b1dec05ff42284303616f5973e4293d7b6e7658f66ebf7f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_049.jpg",
+      "size_bytes": 72565,
+      "sha256": "8a210f5e0249e480f1b91fb9c46bd64e05b5d1794d0cba43ea7cff1823d1f82a"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_050.jpg",
+      "size_bytes": 20539,
+      "sha256": "ef559389b4045ce5e61499abdb20295c4d5a2d747687e6953edb9c8119983c7c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_051.jpg",
+      "size_bytes": 59805,
+      "sha256": "96a6e8ad49992dd164edf8aae94ee6e66edd6d418253a4296ae72a3efafc42a9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_052.jpg",
+      "size_bytes": 57930,
+      "sha256": "0f24c85b78c0dabd3dc56500a670c8a2c7e99af22e2565b18dcfd1ea6a9746b1"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_053.jpg",
+      "size_bytes": 63026,
+      "sha256": "92fc30bf69d316ab503e23e3801d209771b6cc4cb635d21e4fb4d6d34f9ddc0e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_054.jpg",
+      "size_bytes": 58914,
+      "sha256": "9a7bc2c4181d493f16c78f30a80e8012d3366259feb28c935cbbf97f23d8d3b6"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_055.jpg",
+      "size_bytes": 48717,
+      "sha256": "9d059e624c732b35634797845ab7984d1787ea841d3ce94321aca4f35dea4075"
+    },
+    {
+      "path": "review/annotation_sets/e1_active4/crops/e1/img_056.jpg",
+      "size_bytes": 66642,
+      "sha256": "981eb49f77ef331ab17ebecd49127971a075009f9c2c7e1b009ab769b7bb6715"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_001.jpg",
+      "size_bytes": 64462,
+      "sha256": "caffef0b457b3325a988726f9cfa3843b1390343d8dd043ecb8b2c6cbb7bf52e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_002.jpg",
+      "size_bytes": 37033,
+      "sha256": "e62acb160ba19afcc84b06fdbd12ac103342d051e4066238029b44145a0dc0b9"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_003.jpg",
+      "size_bytes": 69557,
+      "sha256": "79702a230d53c3bb80a34ac914ba5e202d57a15b4c7106ee708ef7f06fa6786f"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_004.jpg",
+      "size_bytes": 68169,
+      "sha256": "3e3c0af9baaaf09eebd346086bacc87a6412a81f28e40cb73745a057ab00049c"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_005.jpg",
+      "size_bytes": 76115,
+      "sha256": "cd4533bd2572ee90f4ea1d979f2e664f6f3047f625993e90e120e8127c133de3"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_006.jpg",
+      "size_bytes": 59503,
+      "sha256": "a6f504175ae1fd63a2e6fff2cc394df1fd08ccd0ac2ffb443a7d07c094e11c81"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_007.jpg",
+      "size_bytes": 85990,
+      "sha256": "b2f30ed2d22d0d7d439b71a459436c722bedaa5dea93ec223866db5b5c51c09e"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_008.jpg",
+      "size_bytes": 62850,
+      "sha256": "af32d0a50ff737183be029dadc1d77c1db4d981026f3fb7b3bd3e943f9f001ab"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_009.jpg",
+      "size_bytes": 62133,
+      "sha256": "ead0f6782c0191507877bae699ced6426915d72a82f2f63c3f3c096e5e44af9b"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_010.jpg",
+      "size_bytes": 60202,
+      "sha256": "1e04203bfd6498472d9a84871fb38b85ecc9bca46a2ee5f7b4b898ba645db959"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_011.jpg",
+      "size_bytes": 73257,
+      "sha256": "45279f2109e8c3ba70b339bdc0e3fb0a72abbe6297c4fdd906a60ea4dc0521c0"
+    },
+    {
+      "path": "review/annotation_sets/e1_active5/crops/e1/img_012.jpg",
+      "size_bytes": 114331,
+      "sha256": "2e22731f06c5399601075dba431bbec2603b4e60199f19d75735b718074519d4"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_001.jpg",
+      "size_bytes": 21495,
+      "sha256": "acea05b60663e04711c6f7e24f3d177547ccc40ef26e17e726a9a463bf604185"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_002.jpg",
+      "size_bytes": 12236,
+      "sha256": "c326da223f3c7469824e3056ae1cf3702e64afdb30e6820de21e532b187e3fec"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_003.jpg",
+      "size_bytes": 16161,
+      "sha256": "cc3cef7d67fe6b31afd2adeb3439c04fc308ed326e9d281a38c19bdd2a8bcf2d"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_004.jpg",
+      "size_bytes": 12206,
+      "sha256": "10dd49d3cfcbd23fc3d24fba574200eec9127b09c9850e8a0ae4d56363dd3fce"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_005.jpg",
+      "size_bytes": 14919,
+      "sha256": "00c6f5abcaf692db0c1f8025e3a9bcf7c55e238747878cf3fba0e15b6e9f20c3"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_006.jpg",
+      "size_bytes": 66077,
+      "sha256": "3f7ccacc4ca14b238bb444312268c4454208caf4ae6dbfe1e67e82ead1313d72"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_007.jpg",
+      "size_bytes": 12717,
+      "sha256": "17a9eab741e0bf6a2a56e95639e0700d4063ecb7b2311a58c2c8083f2e5b7ccf"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_008.jpg",
+      "size_bytes": 10126,
+      "sha256": "523df536a8f6db425569c3e1c39ace62a0c46edba6a8b2bb3b5bab343d794e26"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_009.jpg",
+      "size_bytes": 12524,
+      "sha256": "3e8b75621b39dbf365edbb61d1d088c37bb98f38a4ec3572cae4c071808d1fe2"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_010.jpg",
+      "size_bytes": 8649,
+      "sha256": "af28ebfa797617925d4881fc0b37d49706043c7f8008cff9c12a03f7ac9e6eac"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_011.jpg",
+      "size_bytes": 9299,
+      "sha256": "46b36b78c42f03de743a3b9bc435032a8f7a32985912de0e2298664a570f85ea"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_012.jpg",
+      "size_bytes": 58089,
+      "sha256": "1412f6421c2dc8434a8258fd7ad910cbb1aa444e2a71828af2a1ba70d0ca64ca"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_013.jpg",
+      "size_bytes": 8781,
+      "sha256": "3e1e90a709dabf8d055ed87a18ba33c7a7da3e1245d49e79fe82f60b19158869"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_014.jpg",
+      "size_bytes": 24179,
+      "sha256": "c0b2f671850306e8020075d5c10d4ddfbd6c044efd3ff5e082449f0002ef84fe"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_015.jpg",
+      "size_bytes": 21770,
+      "sha256": "3b81cace9d008035fd07229d20a92b2f0d47c66e1354f6e2d3376d49fbea7d56"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_016.jpg",
+      "size_bytes": 12893,
+      "sha256": "408312f2a0b0a9ed55d002eea3091ba27f9fc23ea4c2273cebb5bf8cd3767761"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_017.jpg",
+      "size_bytes": 9691,
+      "sha256": "2fabe53ede02035a95e1df20ef643655cbec37955e11d678a3ea51907ebc5b8a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_018.jpg",
+      "size_bytes": 13190,
+      "sha256": "7fba1c8039005f4d2b6b01c25659ccff1a7e54d7d8a29ad7aace902878a3efad"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_019.jpg",
+      "size_bytes": 66923,
+      "sha256": "f08ff4a0805d6e29e47567465a11ac5c0a65685168660accad27e13bb03d4861"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_020.jpg",
+      "size_bytes": 10823,
+      "sha256": "51112c4164faf51b6522e7d84e1aced42da76f89e06033ccb475e82c245d6fb9"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_021.jpg",
+      "size_bytes": 15398,
+      "sha256": "af6b8c207f197effc4217b10d411333e7fc5f263294609c84bae94b8edd2c45f"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_022.jpg",
+      "size_bytes": 9784,
+      "sha256": "bdf243ac977c95f7f91d3812718e8366e8b9284b4ce45244681f7cd982fd571f"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_023.jpg",
+      "size_bytes": 10555,
+      "sha256": "1b73799de1fb26ba2e440c55202c44144a6410c87b879ce3382d734495e3e52e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_024.jpg",
+      "size_bytes": 11915,
+      "sha256": "7846b1bee6c3c777810b829d28c2fc633748b38c109754d13d75fa025dff4b3b"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_025.jpg",
+      "size_bytes": 17641,
+      "sha256": "f69ca33863228242e7fd40e1414866e9020ee570dd29e9d5e435abc69de0a670"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_026.jpg",
+      "size_bytes": 78666,
+      "sha256": "39ab3933e86a826c6a0739bfb286a9e30ae8f2d1eda0ee2eabf7a83eceb6618c"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_027.jpg",
+      "size_bytes": 12218,
+      "sha256": "6ad2e06358fecf5a98af1b0bfd8ea0dde326765d253288e3eb4d13f2a87b2c3e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_028.jpg",
+      "size_bytes": 9625,
+      "sha256": "6049e1724fe685f2ff3f65f4b75b2f66516e0dce3d8723e3082a4125f0599d7a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_029.jpg",
+      "size_bytes": 16676,
+      "sha256": "329f3b4400a99e8dd5f64d028ba7bd5e0b07fa5d8bd3f0b3de0df8596626ad05"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_030.jpg",
+      "size_bytes": 26322,
+      "sha256": "f54ee149cddcb156d60cb6318be0a3b370ee1d221e72af66a265993b6456fc0d"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_031.jpg",
+      "size_bytes": 19929,
+      "sha256": "f5e1a0f5820f7294b800022278a40a80788356a1cbdfaea0eaadab470af0f13a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_032.jpg",
+      "size_bytes": 19263,
+      "sha256": "eef1e41c14087c1ab2e060fc39b12e6b4e183508578aaf8664a23b73906a9fc4"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_033.jpg",
+      "size_bytes": 12902,
+      "sha256": "d68191c338488aa50afc050482a5bd7bbc0936280e472f1d8b0ca690127870b5"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_034.jpg",
+      "size_bytes": 13843,
+      "sha256": "1341931a05293d2ca24e7ff69861f1ccccf041cf87c5a35e7dec920371fa0aa1"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_035.jpg",
+      "size_bytes": 14697,
+      "sha256": "4b1cdd57fd978f4079c9bcf616cd9af198fc11d1805c0f0930fa1822f1ac897b"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_036.jpg",
+      "size_bytes": 18783,
+      "sha256": "df30e11f880082ce25a2db9e574c9da784240ef3016a97e3bc90a629b4d9a58a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_037.jpg",
+      "size_bytes": 59615,
+      "sha256": "4eb50176d13fcf073ee19a58d827fc231afb63b1f9e83a4d689026d5e3f04a90"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_038.jpg",
+      "size_bytes": 47325,
+      "sha256": "336910cb203564f116ca8f0fb409196c24e38c8a9ed42fbf13c2d4e3420bdc48"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_039.jpg",
+      "size_bytes": 11536,
+      "sha256": "276fb96a0f5560a2538a4751c45135fe5375c2aab178afa88503acf3edff9319"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_040.jpg",
+      "size_bytes": 4550,
+      "sha256": "05e9944abbe069b5830966701bb391f62af608185352192ec9b878649e502916"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_041.jpg",
+      "size_bytes": 13640,
+      "sha256": "7679877c1f0dc461129476832b37f62e8ccf010db93338ae1e5978dd06464928"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_042.jpg",
+      "size_bytes": 10917,
+      "sha256": "983752da698e2bc7732f60f6682eb6074d31ab03ae81b636d437142613af1247"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_043.jpg",
+      "size_bytes": 12584,
+      "sha256": "e4b7abe7e85cf31f099597ccb88122255b51a4e2ffc8d9bb9c59365400bee0ab"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_044.jpg",
+      "size_bytes": 8125,
+      "sha256": "a17dce1fbaf5b8f225d16393c3b65ed8fdbbc413070ca059421345552cdcb159"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_045.jpg",
+      "size_bytes": 11579,
+      "sha256": "cd72b5a799704e39c68b4ebe5207a53d51f0dbbfd2cde18a44292bc8e1d73c43"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_046.jpg",
+      "size_bytes": 14938,
+      "sha256": "42643e7a3bf6bf9b4230661f14051d2e390752009463944512454b63401b2d63"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_047.jpg",
+      "size_bytes": 12450,
+      "sha256": "aa9e5a336bc08bb7d8a7f9d29fa5743848cf6de87a46e20960354667ae176625"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_048.jpg",
+      "size_bytes": 12804,
+      "sha256": "b0177c3bbbc4a6476c588e168ae7ca75bb4b3af06dcdb4f1a32ce6fdb96f7e00"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_049.jpg",
+      "size_bytes": 10818,
+      "sha256": "429d0b170ac511c613f257ae384f54462883c9c02423157af85c7883768c1e58"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_050.jpg",
+      "size_bytes": 11404,
+      "sha256": "3ad9fd5019610b241cf6aa16f028e39f556c3ac126b3945bc26c08fd0e2732d4"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_051.jpg",
+      "size_bytes": 25455,
+      "sha256": "d535a99a4493a0e01ecef32ad9394029f99930f76c1092988cefd77dd197aa98"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_052.jpg",
+      "size_bytes": 10489,
+      "sha256": "26a04f336c659783f09e8ca26eafdcdfae1fc14d55aa18d3f68acc2da9be1a1c"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_053.jpg",
+      "size_bytes": 29020,
+      "sha256": "4519ab0f352505814068355c362145b67c4b0720a4ce062987cc2940523c2392"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_054.jpg",
+      "size_bytes": 12352,
+      "sha256": "a0094faf30d89329bfe83f19fe4e5151dd489d5ad70f56ff17566ffe79926e4e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_055.jpg",
+      "size_bytes": 10936,
+      "sha256": "fae7ae33544327b28be81b4055ec3cba032ed3d157cbaaf029af91971386936e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_056.jpg",
+      "size_bytes": 19466,
+      "sha256": "e3112919b80cbbe95782707e4afe180552319c3a30cf32b39f8f131f2f1c42d1"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_057.jpg",
+      "size_bytes": 59309,
+      "sha256": "1a8515baf054b38caf7e613945d6131b5c81e22bc5d34d67450bf4e72956929e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_058.jpg",
+      "size_bytes": 39006,
+      "sha256": "579c24cca23f8c502fdb290ad91b6e9c232bf87af9cf906de99b7ccebe050c8b"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_059.jpg",
+      "size_bytes": 28422,
+      "sha256": "1f64ca9f558c541a464f689c943fba0ee1368cdb060eacc1a641d2a774c64986"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_060.jpg",
+      "size_bytes": 13602,
+      "sha256": "6a01f2a275f31e2b1f306a567d752ced722aa092a22ea8e3d99612fc04070670"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_061.jpg",
+      "size_bytes": 8101,
+      "sha256": "3f84215e235bfc2f602451aa911d756453a6f696d3f44f50359675bddfcdb063"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_062.jpg",
+      "size_bytes": 12252,
+      "sha256": "6f152a2b25e04c565750de6dc0938f42833b0604394d322e2174d05171e2d926"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_063.jpg",
+      "size_bytes": 40188,
+      "sha256": "b0c2dff5faea5d7c979d44e42fda82288491b59ae122866b4c3401c043ee5bcb"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_064.jpg",
+      "size_bytes": 20224,
+      "sha256": "5ff36f5417584540f5311dbf253ae16f73169421770a001241706fb4f9ca3b6a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_065.jpg",
+      "size_bytes": 18044,
+      "sha256": "3de98fb824415e24319e47abd0d6577fa394de98c0d05b946d3d2afc96193121"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_066.jpg",
+      "size_bytes": 13236,
+      "sha256": "bd8810c13fa133dc3835af0577fab70b822a9f906137d0566342cb93ebcb423c"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_067.jpg",
+      "size_bytes": 18070,
+      "sha256": "4f01e57c8105070429602e7aaf0732014aba95785dfaae379b849f2a7b8aec71"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_068.jpg",
+      "size_bytes": 19226,
+      "sha256": "04fda0cfd71426bcd9bc2501eefcab300507a80476c3ce31b9e84bb4ca3c45fc"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_069.jpg",
+      "size_bytes": 59211,
+      "sha256": "e144dd38f347c94b492c50c3f19a044b1c38ac0baf613c8479ceeb3daa9859ab"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_070.jpg",
+      "size_bytes": 13876,
+      "sha256": "4cf3fd2cda058197e9a35530d662bb904057182bb941da87faaaac0190457aba"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_071.jpg",
+      "size_bytes": 12107,
+      "sha256": "00d099e7fce5c0d2c12fd4553aaf9f26e5763c923a3e4f6822fa9496e0403624"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_072.jpg",
+      "size_bytes": 21748,
+      "sha256": "4da2f17fec9bf2a9f1268a42f985d6e2909fbb5cef46a1a2627887dedf8e5ae5"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_073.jpg",
+      "size_bytes": 16445,
+      "sha256": "cfbd958063e5cbbe7baabdda8920f7013e083029e4408024ff5ad095cc9387dd"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_074.jpg",
+      "size_bytes": 79645,
+      "sha256": "7e561858772e04e2184dd13bfc745062b69ed3fb3898dcd7e308ded1bf0a8792"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_075.jpg",
+      "size_bytes": 11758,
+      "sha256": "85f7e0e4a47274f14b510a3e6a46932442926796d3e0411aa4906ebca57b9d92"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_076.jpg",
+      "size_bytes": 20464,
+      "sha256": "aa565188d3f1f9219df4fbefba0a1e907238e4a3bb4468755567b82f0d276746"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_077.jpg",
+      "size_bytes": 10001,
+      "sha256": "5c82c4434d61cf37a83d7fb0050b7b406cd53d0a98405dafff84714cc271b826"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_078.jpg",
+      "size_bytes": 55798,
+      "sha256": "faa46ba409f0ca4e5d0b2e63fc23b36bc54051258185aa18a9f64d7d48ed38a7"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_079.jpg",
+      "size_bytes": 32284,
+      "sha256": "5ecff9f9dfdf5e238c059f018dc5e1abd8f5e0cafa0b514ef9383a56fffa071e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_080.jpg",
+      "size_bytes": 10084,
+      "sha256": "031a93ceff6cf14515c18c9b13d5a4091cbfb6a4b69099c38994eb82094c96aa"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_081.jpg",
+      "size_bytes": 4665,
+      "sha256": "7ea60c725ae02d7c9d6109ed2bab0b20e5a112b8c82f3c979cf045ceb25ea3b3"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_082.jpg",
+      "size_bytes": 14468,
+      "sha256": "8a9cd4d2e212c952d3f040753f4c3933e3711816f9171fb64ef18941ce55a99d"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_083.jpg",
+      "size_bytes": 5211,
+      "sha256": "1605659d7977151463a2d5497f0ae5ef9d78062dc0c188da5d01d594e5fc803d"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_084.jpg",
+      "size_bytes": 9953,
+      "sha256": "9fd883338813fe2b3e18ba429fe91691a220db841efb172f6ef738e20f3480e5"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_085.jpg",
+      "size_bytes": 60645,
+      "sha256": "c0c01cdeedd63af4946c2e25e7b5201b86ec9109ed7862d137cba3b4f69db259"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_086.jpg",
+      "size_bytes": 14415,
+      "sha256": "a2a99464dd39479cbf1dad59441e2015bcf7ccf4d40892a17b03ec0c60870612"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_087.jpg",
+      "size_bytes": 17079,
+      "sha256": "e73fefde8635c765fb4700cb6bff98c123ea70dcb9c78c9e33999b69eff688f5"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_088.jpg",
+      "size_bytes": 15105,
+      "sha256": "f77088498a1665f9e86e5f02a4161003ddd2545e23de97af47c76ecf67f01404"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_089.jpg",
+      "size_bytes": 10395,
+      "sha256": "dc00b1f03451a2332907fc442508c3131c97533b0c53e7cf37741e18c825c665"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_090.jpg",
+      "size_bytes": 11423,
+      "sha256": "6ddf6eb8990ea772d679fc69022bc6f648c41e684f11441eea8f8905b9cc3f2a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_091.jpg",
+      "size_bytes": 14454,
+      "sha256": "183ad32e80bc02bd54fb2274f8654f5c2e0f731429662d601d0373d24321000e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_092.jpg",
+      "size_bytes": 16150,
+      "sha256": "18c9eba3e4ed0f7a2814ba32d4ef4abc3ef1e95a4b0d93cde7e43fcdc9aecb3f"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_093.jpg",
+      "size_bytes": 17280,
+      "sha256": "b3f9359ca2df26909c88b86b98ce11b7e4d36d018d8db5697760e5ba9eb2f1cd"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_094.jpg",
+      "size_bytes": 13645,
+      "sha256": "e2b33cac4a1b122b41b2a742745590a336278d374b03a71af11b2c2b58e74039"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_095.jpg",
+      "size_bytes": 63622,
+      "sha256": "2898c60508850eb0247f99aff79cb2594183c1368771dbbe6951f2fd38e86518"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_096.jpg",
+      "size_bytes": 10841,
+      "sha256": "2b2eb09c90eab6ed49e42b1a303ce6633a4889dbc9b2298f39ae10ff54002147"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_097.jpg",
+      "size_bytes": 13118,
+      "sha256": "317573edde29d47e8d4eccd74e019689cf938d3f801ebc8441ad325496c935c6"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenstart/crops/e1/img_098.jpg",
+      "size_bytes": 73382,
+      "sha256": "f49c5912985a3d099ea0354eab62cbf08bb7353f061244fc5b4b3d98c2756435"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_001.jpg",
+      "size_bytes": 10346,
+      "sha256": "1fbf32060d3388ceac826737ca6e459835dd4cd0c450a591cc8dc1d5a14a4fe3"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_002.jpg",
+      "size_bytes": 12658,
+      "sha256": "78b6a554d491e86ad55f1181d39300cdc2cb8d8b780f505935868740e4cfe826"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_003.jpg",
+      "size_bytes": 17791,
+      "sha256": "56dff11aaae4cfd5dc7c1a6b85f80a8e38ba2f32b2aa93d3bcec8b70fa4467c6"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_004.jpg",
+      "size_bytes": 68269,
+      "sha256": "34c2cb704a8bc52e91dedc2579550fd6b57e00bfa96e9544560f2b918debec32"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_005.jpg",
+      "size_bytes": 105797,
+      "sha256": "10acca00217026d5ef72564fbcfe6b11562daabc394e67046bad9bba507461f7"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_006.jpg",
+      "size_bytes": 63009,
+      "sha256": "58540cb119a2fc0156a43324fee59df1f5d80b654024c1726c8500f7dbdc02e7"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_007.jpg",
+      "size_bytes": 114286,
+      "sha256": "2bfb2f7d3abbda1763ea10a8a601ce8646ffa453736506fd76e2130c147a409a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_008.jpg",
+      "size_bytes": 31539,
+      "sha256": "93d6bf7ad43132f3d36dc005e70738c383d882cbf594f90384e25d7a7a83ebdc"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_009.jpg",
+      "size_bytes": 58008,
+      "sha256": "e31b40c49babe188256aa91aa27a11a3ae3ab16630e8305d8a2da4366426b690"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_010.jpg",
+      "size_bytes": 32099,
+      "sha256": "d638eaa31c047c67ec02dba25eaf6f144ffa770eb0e0f561188f2053cdd35ff4"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_011.jpg",
+      "size_bytes": 19957,
+      "sha256": "5eb27505e501f23af7b74c12e2e3ac8cb49caf63609c0b00b6a3263d1eccdf6e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_012.jpg",
+      "size_bytes": 9554,
+      "sha256": "fdd9319dccc5c766119336f793d6c3dd4db942eb010c2872b7f283d852004ccd"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_013.jpg",
+      "size_bytes": 13420,
+      "sha256": "6f70f7cf1f1fe2406b5631119b657e18a2bbefc971a6a8ac095dc42f21a6ea95"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_014.jpg",
+      "size_bytes": 11381,
+      "sha256": "59654819ea6b2874ded5c99e181c3803e95e7b30e9941b47605879ba92882c3e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_015.jpg",
+      "size_bytes": 46513,
+      "sha256": "16f02c7f6007e5a78347bd8aad192ace0e49bd463263b4934c0f8efd6843a246"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_016.jpg",
+      "size_bytes": 12586,
+      "sha256": "6e8b0e14895d14786b9799c9716d15b3be412e51f485f1f45f8cdc89a0df4489"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_017.jpg",
+      "size_bytes": 9311,
+      "sha256": "d6b65bef986d5c62cdb268112acf13655d1550e7372c68d70c339a7d1e090066"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_018.jpg",
+      "size_bytes": 10828,
+      "sha256": "a27ee1feb090281c84da6bd6c0d1fa25b6083fab351caeee349fff383f52e2c1"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_019.jpg",
+      "size_bytes": 19932,
+      "sha256": "ac2b58e437965b4ae07ce7f871b0d1143c8a7d7cd68ef9c24bb8220eb49ce9d8"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_020.jpg",
+      "size_bytes": 23077,
+      "sha256": "41a665ff2f5a5e8187f70fcd1736ea24db09dd984467a35e099188b3761cd2af"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_021.jpg",
+      "size_bytes": 14202,
+      "sha256": "e6c6e18251287c03c597115d501fc01ae002c513ea05a49e4c40e730c5422228"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_022.jpg",
+      "size_bytes": 58807,
+      "sha256": "52f4ac29969a7c31ece452ccd382930e23da326df7dd42f98f31d404b6f9734b"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_023.jpg",
+      "size_bytes": 28063,
+      "sha256": "6cc7a9e4e27d1ba01458f483b1f33a7e124553dff96747462575ecf01dab6c66"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_024.jpg",
+      "size_bytes": 21208,
+      "sha256": "3f14611e0c497dcc2bb2ab12d4623d0a657add4690ceeba13addbdf6a66e0aad"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_025.jpg",
+      "size_bytes": 20110,
+      "sha256": "86e8ee3e07bc03603746e55f65a14bd770217aa18a406e1b8afd0ffdff4e6b38"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_026.jpg",
+      "size_bytes": 12282,
+      "sha256": "d62385286ace047e5140d763b754a773c9f5770ea91be73cf5ecb28b7a86d76e"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_027.jpg",
+      "size_bytes": 16672,
+      "sha256": "46c5caffc6951164158fd9015ac7d664fbf4b671d8d200f7b963b6a4fa44649d"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_028.jpg",
+      "size_bytes": 65974,
+      "sha256": "20fe373cf90ca20b755ae5f608ec6cefb09886304311c4901730d7e92980c014"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_029.jpg",
+      "size_bytes": 62763,
+      "sha256": "41412bdb0b374e5fb5da51e0761790eb4f92ad6bbfdf96827464795e922dd9ac"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_030.jpg",
+      "size_bytes": 10382,
+      "sha256": "02d8f48fc582585318ba0d5b6b47c8417739c85ddc4d1fec1f513f2427678e91"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_031.jpg",
+      "size_bytes": 11273,
+      "sha256": "ef00be21b58f57e59c972444733693b13c374fbc525bc6ada73765147ca03ea1"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_032.jpg",
+      "size_bytes": 11208,
+      "sha256": "b912319fe0c0004659ca3b3c7f930ca9a621179f63994b45a329fa537266ea92"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_033.jpg",
+      "size_bytes": 6790,
+      "sha256": "c3d1ae3febfa862e464ba8d89c3c3039ecddf623ed7cd668f927a6a5118f4f61"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_034.jpg",
+      "size_bytes": 11870,
+      "sha256": "878f8971bd83c5e07cc157b7c7181b964f9bbfc6cf303b6438e9fb80973c4e0c"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_035.jpg",
+      "size_bytes": 33207,
+      "sha256": "b8871836d54daa66a1825f48f215ebeb5c814944615a0ae33ca47d8f88d74071"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_036.jpg",
+      "size_bytes": 17605,
+      "sha256": "9ad1946c6c851b026b6892333859455f54f81775dc857ec1ec9f08f104980324"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_037.jpg",
+      "size_bytes": 14302,
+      "sha256": "8e09378806aad328ad86ceda1ac3e8fb7e959f436d11b87e8f40f496b31a0e05"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_038.jpg",
+      "size_bytes": 26354,
+      "sha256": "dfca295dc2b02281cbcfc619e9dea56cf4c5627cda01180a3d08b1be68728a35"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_039.jpg",
+      "size_bytes": 60857,
+      "sha256": "178283608c2ae273025bff650ebf0b30666ff4d3f7a2401dcfac103e1e4ecfb2"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_040.jpg",
+      "size_bytes": 9427,
+      "sha256": "3ad742ba3c986d6178bfaf701dcf738b7a81deaed22f504492591ee0096a2019"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_041.jpg",
+      "size_bytes": 8437,
+      "sha256": "c80a22057a12c7704f651e8ed67ddfdf6cbb093fe1c3a3e42f636e0689a5adfb"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_042.jpg",
+      "size_bytes": 21866,
+      "sha256": "bf489bc293e26aa70680ff00f9b5597709fac31b0a927f314f9bfc17320bffb0"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_043.jpg",
+      "size_bytes": 8481,
+      "sha256": "89b94109f6679fde21050c7a23f5be577c8050b5f904b4441568b69adc3c5002"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_044.jpg",
+      "size_bytes": 6356,
+      "sha256": "dabcefb83c430e75bfe5a7cf59f8fed2a8c45e46e37be1b756a712a269b7c5fc"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_045.jpg",
+      "size_bytes": 18566,
+      "sha256": "395a0ed7c2644cb9a5b045ac035577cd29c999024c51b7c0a0b8e4fcd08c30f6"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_046.jpg",
+      "size_bytes": 12757,
+      "sha256": "b70b1c033ac6d4acc9a151c0dd7f1df9bbce8bd5a5f42369dfff6d9c3e09c5d5"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_047.jpg",
+      "size_bytes": 22234,
+      "sha256": "cf656588313a6a7317124e367ef9865252723801e865df94f19c97cbe888e66c"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_048.jpg",
+      "size_bytes": 9796,
+      "sha256": "77f882d14dd0975d10d556603829fd09ee732a4d1473cbbcb971af7c562aba9a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_049.jpg",
+      "size_bytes": 114390,
+      "sha256": "c916a3f7ff3ba1cac13737153c9e3ad35c98ce5e2800e3322dcdfae84bb3a832"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_050.jpg",
+      "size_bytes": 12848,
+      "sha256": "e2c8baad75cd88ea4236afeb33683fee8e39410cdf6c757315cabee62183f520"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_051.jpg",
+      "size_bytes": 33016,
+      "sha256": "006ff28a979953b0e5f78bd69dad7dda5218fcb66ddb4cf5a962e574e714c176"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_052.jpg",
+      "size_bytes": 10897,
+      "sha256": "3b63e3ba986bb0410cd5d1a630ef91c9a48cef1dd0021ed22e7aba5a14728a3a"
+    },
+    {
+      "path": "review/annotation_sets/e1_frauenziel/crops/e1/img_053.jpg",
+      "size_bytes": 6197,
+      "sha256": "faebb808a61d7066c70da8e220f624c121d546a0341cae49199b89f3df85e2bb"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_001.jpg",
+      "size_bytes": 15967,
+      "sha256": "8ef810dc9a01f606ed7a9bf236ecda6577c85036ba161410613f5bebebc0504f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_002.jpg",
+      "size_bytes": 12369,
+      "sha256": "59a86f9cd4960d8903e0c418c17b46baa2f6f298284a7c7a20dbabc94c39bee4"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_003.jpg",
+      "size_bytes": 4100,
+      "sha256": "2dead9ea086922379f549ef775a503756bd423565d4d476c211650febc27e85c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_004.jpg",
+      "size_bytes": 5289,
+      "sha256": "f70b8632edface509e9d0c16e169ef2694a77a7eb68e8608077dded01b551ebf"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_005.jpg",
+      "size_bytes": 4635,
+      "sha256": "e5f4099fefe9308c35c073653444013c32feec2706dacf9e1b57cb7dfce7690d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_006.jpg",
+      "size_bytes": 12608,
+      "sha256": "69aa2687fa766b1d1f4726eed392717b7a33862e78ef0aa8f8020dd1aa157923"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_007.jpg",
+      "size_bytes": 8701,
+      "sha256": "d7b5713a1c039f9fba9b85e1b7a5e526743fe54f716458f6fb680d8902af3fa8"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_008.jpg",
+      "size_bytes": 1912,
+      "sha256": "5effbf69cce95d8ce541525583532d286902dfd1c8541aac4568a525d12474bd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_009.jpg",
+      "size_bytes": 3230,
+      "sha256": "b29bfe0d9d09c9bdf580da6576ba0c3020c038930be013c1d54a728916feead0"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_010.jpg",
+      "size_bytes": 4664,
+      "sha256": "c346926968866292674bc415bdb9dde97b4f9d9082275c65a74d249e8014facf"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_011.jpg",
+      "size_bytes": 3178,
+      "sha256": "74388951349203e3e934bb8734e7f829ba78be1e93a34e7911deab9a3af0ac52"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_012.jpg",
+      "size_bytes": 5784,
+      "sha256": "257196ac4a022bd6f4cb8ef4016bbc4da1214f5e594f37cf7842a972443f646e"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_013.jpg",
+      "size_bytes": 10172,
+      "sha256": "acd09adabe57847bf0f968ad05016bc4ab134fbdba8828c70aba7318ae695ef3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_014.jpg",
+      "size_bytes": 3024,
+      "sha256": "71e4bd32737d5ba5f0ebeb50484fa495c0c9364dbaf0e81a19e3e184b0d3b4db"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_015.jpg",
+      "size_bytes": 5425,
+      "sha256": "25034560dd6d5561f0bf5a46cc673105651eac35365e4b4adf9b1e47f4c75ce2"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_016.jpg",
+      "size_bytes": 8897,
+      "sha256": "56d540058ee224a1f29bcee33b8e6ee896723ca85633cc5141e7c951460a4851"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_017.jpg",
+      "size_bytes": 7950,
+      "sha256": "7824c61c129dd2f92a1327913de240fc414fee0b178d3f02fb7d614c69eeb3fe"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_018.jpg",
+      "size_bytes": 2430,
+      "sha256": "1948556f356fae087848ef0755a516d5902c9be56a200a1e9994af36ab7abfbe"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_019.jpg",
+      "size_bytes": 12183,
+      "sha256": "1387b83d63bb5711619bffb87cabc59dbf37ade2eeb5926839184ef47f6d7790"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_020.jpg",
+      "size_bytes": 5608,
+      "sha256": "56598abec5e152202ba6c080feab0856ac05f42579180ffe27f98092eb3a428f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_021.jpg",
+      "size_bytes": 3127,
+      "sha256": "84227de0eaad291867d5d1c60cc708531a83353561c0ac708e18e1ddd7f5961a"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_022.jpg",
+      "size_bytes": 9603,
+      "sha256": "92039e16f56673a4432bb7a3bc2b2d2dc8adc25cad316d03aedcf6de8a4d945b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_023.jpg",
+      "size_bytes": 8265,
+      "sha256": "e40e3c954068113145c40f2168488c388e89bfe66a4283b7739928ab3e77a1d1"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_024.jpg",
+      "size_bytes": 3011,
+      "sha256": "f6dbc97c898a24dc9f413b64e80c4d2be70192d9279629b7291931efffa3ef86"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_025.jpg",
+      "size_bytes": 3132,
+      "sha256": "7cb1e078727a098cfba98e50ec111267371323dc38ef9faaed154daa0d1dd0ea"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_026.jpg",
+      "size_bytes": 8617,
+      "sha256": "d74a654befa44c0e6b04d1472af4294c2c7f716ec60dce2bd0786278cb4be0d3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_027.jpg",
+      "size_bytes": 7779,
+      "sha256": "e8d4550a2672b57f98d6acf498c720dbebfa33c0916dc866fb801fcc5887565c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_028.jpg",
+      "size_bytes": 7399,
+      "sha256": "01e3c2c7bc39977de0c396505690f66548e6f42a2d1852d677c0ecbff6eb7a4f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_029.jpg",
+      "size_bytes": 4871,
+      "sha256": "405bdbae3aa02bae8b569183988d64e8099243c2ddfd95f577c5cacb24223dba"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_030.jpg",
+      "size_bytes": 4388,
+      "sha256": "851bfa2377010cc35a4f0fcfc2c611c82b76aba07dca28e776a493ac8d7d2e3c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_031.jpg",
+      "size_bytes": 4356,
+      "sha256": "a0ad854a68252518b41abb048475b4b5dff262aa47e8e8babde163826e74fdf7"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_032.jpg",
+      "size_bytes": 7618,
+      "sha256": "3a6230180e823ef49f53141da5bbb3918baf62fd85939415fc72a9a686c81721"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_033.jpg",
+      "size_bytes": 3978,
+      "sha256": "4da9c3a5383d861b04019537c688f04e9fc0f8d9ea62ba323fab65e41d04bef3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_034.jpg",
+      "size_bytes": 11955,
+      "sha256": "1437f340349790c472042cd34b4a7eecb7bdc8c618dc2265f64820a0680d3e7b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_035.jpg",
+      "size_bytes": 3140,
+      "sha256": "3021683aabc386992717e75881df021cdf7eefb539c9dae87fad800a52cc1320"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_036.jpg",
+      "size_bytes": 10224,
+      "sha256": "a952d343b50fdecffa6cb81c3d463370884a25dcc30e1cd6cacfd1028a49a34f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_037.jpg",
+      "size_bytes": 4463,
+      "sha256": "e6cbf8b4b5740c68bd76324cf69d2ea221bea75d3655d2fe9597ba74018c1751"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_038.jpg",
+      "size_bytes": 4451,
+      "sha256": "d8e32021785db8dc396b77a5b75329bb27c46380415991bac37a2645ac096441"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_039.jpg",
+      "size_bytes": 3695,
+      "sha256": "0d9820d01bfcdb0edd5421d187ed79a368660bae1b634e69d73529d764119045"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_040.jpg",
+      "size_bytes": 8934,
+      "sha256": "76316f47147c1d2aafa8423e3774fc9bc2987623b7a315bfebf4938b77834975"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_041.jpg",
+      "size_bytes": 4519,
+      "sha256": "35ec64f145d1bf65ecf51ed38da4aad22e4f56048778b6464426caa3f620e51c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_042.jpg",
+      "size_bytes": 3905,
+      "sha256": "6b71d0503e779df2b16c4b0d4a75b48c369a132de9510f4dec9f40583539a54e"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_043.jpg",
+      "size_bytes": 10455,
+      "sha256": "3a3a05f0917fc23057af3c888731f5d4609357a926f03a58cb136f1b6a64fcc7"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_044.jpg",
+      "size_bytes": 7244,
+      "sha256": "ce9fbd9da8cf86645c136ea67df1b5664e9d49b711b6652732f7a59d3403b454"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_045.jpg",
+      "size_bytes": 24986,
+      "sha256": "61a08dac60391961091c36ad0d36ecf66196ee260274723732f0d8f2ac4e1343"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_046.jpg",
+      "size_bytes": 4338,
+      "sha256": "69903686afdd5b4302198282a631c1d3c01e2ff919722dfc90d6a72972f5d67f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_047.jpg",
+      "size_bytes": 7562,
+      "sha256": "6d1459732148f3b9f2fd0210885680486ff782c8489d8d790d441bbe1edb6a74"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_048.jpg",
+      "size_bytes": 12041,
+      "sha256": "c90558258f5ba085154cf2ae7aece0f4c6f97d19a007dd83cbebf74b830d09f1"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_049.jpg",
+      "size_bytes": 5002,
+      "sha256": "3a152e04cf5c5f9032ad4220e9000029bcd525c384421077282ea30444ab5296"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_050.jpg",
+      "size_bytes": 2654,
+      "sha256": "46fe2e50b6d594b320db94021f6756281d932d4ebc69ace323eb897faf23e98c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_051.jpg",
+      "size_bytes": 7446,
+      "sha256": "603c9e6d4e2280380053302cce7e5293d343525dbac0d473c657956e7b7d9138"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_052.jpg",
+      "size_bytes": 11446,
+      "sha256": "0c3ccdd6e46c794ac17995a0c8661a8db63873f917f90598585e574428901750"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_053.jpg",
+      "size_bytes": 10813,
+      "sha256": "8223040d74400e4d5c972ee5e00a67ecda468fbdc5ab15e37e1a163581544808"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_054.jpg",
+      "size_bytes": 4814,
+      "sha256": "0da4e596f20797754a44aac36e6abb84ceb24e0b487b2498cd652519f34128f3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_055.jpg",
+      "size_bytes": 11097,
+      "sha256": "71e0d77ba60ff9751c0b430baf4a46f49d00477bbab5884221c0db7c5589402b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_056.jpg",
+      "size_bytes": 4663,
+      "sha256": "9a143d03eebafe72d7fc79545c0b565d9b5fa441509ae5623d5e72ea1eefa3fa"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_057.jpg",
+      "size_bytes": 3576,
+      "sha256": "569bb8b3b90ed9d6994bc95db5c11ff1c4cf6418930552285d48319d2961505c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_058.jpg",
+      "size_bytes": 6657,
+      "sha256": "16a7ff9ae12bcd180f0e9791a990d5afbe3beee5623acec85373fe442e929e09"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_059.jpg",
+      "size_bytes": 2229,
+      "sha256": "43737106a79cba68b455ab85451af07e53779e9001dbdb02e75b3dfbe39d6db8"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_060.jpg",
+      "size_bytes": 4041,
+      "sha256": "1a3e15a41fa711257c716b0a506af24dbc1e55781f663b0e592d972954319555"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_061.jpg",
+      "size_bytes": 6841,
+      "sha256": "5fceecb074ef6136ba8dcfbd6a8d11a12e40d62bf3a90e080522f6df15281ca4"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_062.jpg",
+      "size_bytes": 3550,
+      "sha256": "4b3259abd8f11a443c42d12bc044375ae2a30116e011054ddacafab233dfc223"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_063.jpg",
+      "size_bytes": 7619,
+      "sha256": "b935716a7bd27740fae124b4c6f9468a3c2679c79c8870345a6b39899f1e6adc"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_064.jpg",
+      "size_bytes": 8343,
+      "sha256": "4d3faf5e52735090feeaa3d4e7630f24fd3356b9c08127ba6653cc80e2b52319"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_065.jpg",
+      "size_bytes": 8552,
+      "sha256": "7e9e32621b3546f875328a381c05e3807406e247e422804aca8434334de7371b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_066.jpg",
+      "size_bytes": 6564,
+      "sha256": "2e7bf0d76d1ad0df3be0b1b635a864ee0e671c7ad57cc2142159f5c7c7ff75d5"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_067.jpg",
+      "size_bytes": 3143,
+      "sha256": "1c3841ebc03a06b1f9dd94f839a1874ac375a22ea72572aff5e15db6aff68110"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_068.jpg",
+      "size_bytes": 9042,
+      "sha256": "e7b551e48fe0ca59495b8723b2ae853b8bbc975a4d33ce525f8ca762f2d0fea1"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_069.jpg",
+      "size_bytes": 11250,
+      "sha256": "3a614f82902456e029916d57754f9813efe55e6576aabc8e8ba5df37efc4565d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_070.jpg",
+      "size_bytes": 4077,
+      "sha256": "099fc05c9fb76e182382d5a9b533dbb85515006a0925d4ce3c2acba3f08609bd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_071.jpg",
+      "size_bytes": 6653,
+      "sha256": "0797c9946a48f15a3ef10fffa5bc57664d0ed67f27cb3c3c5ca7a25f333369dd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_072.jpg",
+      "size_bytes": 6579,
+      "sha256": "b543ae1689f57a3e3399717aa1117f2013c4193f970d4bbca27828a50c2fb252"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_073.jpg",
+      "size_bytes": 6528,
+      "sha256": "87c67a0f38a4c736b60a91d8c98cf0492f17696f31ad5c2cb21921eaa469104d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_074.jpg",
+      "size_bytes": 3159,
+      "sha256": "6dbc4f0ec09b4c5602c0fa061271417fd08dc5b53949a8668382d10d0e85f06b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_075.jpg",
+      "size_bytes": 6166,
+      "sha256": "06d8ef7be267cafe2f5a3916229078a57b90d29385886be136a31bcf97f7926c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_076.jpg",
+      "size_bytes": 5159,
+      "sha256": "5a7b43aefbd62ffc5007b0970c88c694a3d94b25e0dce5321463f91744214331"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_077.jpg",
+      "size_bytes": 4789,
+      "sha256": "e1342487c267843ddd2ad1c513e7feb4928a56d454105036e1447dcbf1a89ea3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_078.jpg",
+      "size_bytes": 4022,
+      "sha256": "f37839d4a0a4609aaa981335eaf45879eb5808557b44fb16820a3a01e95a9546"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_079.jpg",
+      "size_bytes": 4088,
+      "sha256": "2c0a1d9197512ce2040452a7580330a4262d5e9637ce3d1cf1275354e7f1a179"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_080.jpg",
+      "size_bytes": 11294,
+      "sha256": "3820e183b1d0ae436980463b06ef060ad8eb9be9e9cbb571defe2689c193eb62"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_081.jpg",
+      "size_bytes": 7281,
+      "sha256": "0472b7f98ab91d410703654846c6a4261ba08ece8f88ee50eb0ea561e4c8a894"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_082.jpg",
+      "size_bytes": 3594,
+      "sha256": "4cd45218d39e226c95f17db6a247bf1495ef279e65f051b6bc28a97fdb233982"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_083.jpg",
+      "size_bytes": 3422,
+      "sha256": "e4c0c9a7af80afe4e164c515582ad09de96cf675e5d648686dd1614f8b788fdb"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_084.jpg",
+      "size_bytes": 9202,
+      "sha256": "fa071d317aa9a3b0ad46971c4586d3027d17322ee9ab0b6a5c6ec89c156681fd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_085.jpg",
+      "size_bytes": 5095,
+      "sha256": "bf3608a4cebfaf806c2cd83496973c17d7108d51caa1734cf65f1e9f963d4c10"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_086.jpg",
+      "size_bytes": 15833,
+      "sha256": "01cb4117266e6faf17c462013db5f691dcbaf88e4578bf15a1a7ac6d37167271"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_087.jpg",
+      "size_bytes": 4546,
+      "sha256": "3ed92779a5a6d31679864f4f089a90f5e3f01adb514e3df43cbda05a02141932"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_088.jpg",
+      "size_bytes": 6577,
+      "sha256": "cff8c8cf9a4bbb92dce1d857ec8fc268cf3e70f989fec54bff4ca79b2034af97"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_089.jpg",
+      "size_bytes": 2755,
+      "sha256": "f4a0f93c78f57e7845b14c34ea002d2f28d92cfd2c03660cda541f8556d02df5"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_090.jpg",
+      "size_bytes": 7445,
+      "sha256": "b041f81262002c993775c4fda03096af42f24b9c5839b977521bfe87a8e5415b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_091.jpg",
+      "size_bytes": 9613,
+      "sha256": "6bfb5a2fc89b9f745ba4f9a32e1cafccc57073d60f230be611b3d549bff89eb4"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_092.jpg",
+      "size_bytes": 9254,
+      "sha256": "f8dbf5cda3f3c6f27bdf3396fa85967a5a17df9afb3db6a9cb6886dd3ff8cda7"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_093.jpg",
+      "size_bytes": 35968,
+      "sha256": "13d1e07a95753fb30efa183060010edc8ce975c7b5f8afd61bc433134c7beacb"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_094.jpg",
+      "size_bytes": 8746,
+      "sha256": "d21d361925124f40bb5dc763fec0a56af6a0669ce31f64426749ccc10453b61f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_095.jpg",
+      "size_bytes": 2908,
+      "sha256": "b55fd8cf4d7b08fcb9104285a6ca0504a0a4f12e967cf86baf14c053b03e1096"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_096.jpg",
+      "size_bytes": 4037,
+      "sha256": "87022abd7a97473689caf20d2b83443548e7a55c6efab7311ff60110184fa2ab"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_097.jpg",
+      "size_bytes": 4367,
+      "sha256": "e4a1b4c10f4c497c11c7eb657921b49cbd756c17ce985dd1b346b05ef0c4b509"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_098.jpg",
+      "size_bytes": 7699,
+      "sha256": "71c9170ac4d97df16b95649931ada788f083eddeb7a751f30a6eb4b16a7ea018"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_099.jpg",
+      "size_bytes": 14580,
+      "sha256": "23fcc0ae65cbdb229d845a6e391f7c7b3d6a5ebe8dd268704d977dd742ccb084"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_100.jpg",
+      "size_bytes": 7325,
+      "sha256": "fa7ef07ef5944d9fddd5a361b7eac523b649f8b0486567a1ba0dae7c5445e480"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_101.jpg",
+      "size_bytes": 3622,
+      "sha256": "afc35e6f7fa4d1c3cfc24d0a073d5632f3665272f12a55109c4f4f0883418a4e"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_102.jpg",
+      "size_bytes": 7597,
+      "sha256": "f8fc55fed56a0ef6300cea1e04c3659ff9ec196040b3ef5ca389b54f02016c83"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_103.jpg",
+      "size_bytes": 6453,
+      "sha256": "f1f407e36591dbcc27527fbcbd4509b335e2ae44d49f88d2b28eda81e639a2ba"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_104.jpg",
+      "size_bytes": 3833,
+      "sha256": "f0c838c8015530001d9195d44367af90a79dfc9b911b79959003c43e79ad9534"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_105.jpg",
+      "size_bytes": 2884,
+      "sha256": "913c40fb879905c63ab8881a22b7e3473e274b616d2b0f2b35515cf0e1235add"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_106.jpg",
+      "size_bytes": 9147,
+      "sha256": "3d773c65f61da7851c224e3a478aa01acf1c340e77f3254fae23d98962838222"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_107.jpg",
+      "size_bytes": 7986,
+      "sha256": "4a3062c9f80f9704d4297f77b0d4bb37ef173086f1c14dc51f086df333b67f8a"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_108.jpg",
+      "size_bytes": 13706,
+      "sha256": "e347954705857050048e8586b07cb25a49caec8794c3455ffaf76f01598f1bc3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_109.jpg",
+      "size_bytes": 5939,
+      "sha256": "98eefdddbb520e66637d0af7ff3cf65bbc97fbfbafe042d696df9a893ac6b82a"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_110.jpg",
+      "size_bytes": 6492,
+      "sha256": "d880442f1677765ef79f3db36cbca80581a09775b08327b16aa09964de3709dc"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_111.jpg",
+      "size_bytes": 3412,
+      "sha256": "3f18774ad8b4350896218def779e1d17a15593af420b4f6f98ebc3c358c32199"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_112.jpg",
+      "size_bytes": 2516,
+      "sha256": "d3694a0632011ddcb2f22fc26f12d07946d51df397d9f71f3e57d977ba486b87"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_113.jpg",
+      "size_bytes": 4801,
+      "sha256": "48259a935c16faf578653fe4442ebaa43f34a4561a8857e99aafd807a367a8a7"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_114.jpg",
+      "size_bytes": 8027,
+      "sha256": "1b5d6f6ce196eeb18e5392acc8d7e11623b2d0ee2be16f573c10b3e6cb4336ec"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_115.jpg",
+      "size_bytes": 4522,
+      "sha256": "1502f7937a5755b8c01fd608972937d95160fb52f92ccca1029cea3035fa5bd8"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_116.jpg",
+      "size_bytes": 10021,
+      "sha256": "d7dce9e120c59e54dc5a243986f3294f27b6b96504ba71776ee3b9e71623aea1"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_117.jpg",
+      "size_bytes": 3656,
+      "sha256": "a45556e7131d5292e5825ba81e28c5a525aaa78380020e15400146c735644dbd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_118.jpg",
+      "size_bytes": 4038,
+      "sha256": "e961c5b584ff7f6f1053d637c7f7d60bf4e9b4b886ec7bf9dfe881de5cdba5ef"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_119.jpg",
+      "size_bytes": 4481,
+      "sha256": "fdcf5e92cca22d22cf4425cf0ec94524a8f74d3259f1fcd835208387b0f51b8d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_120.jpg",
+      "size_bytes": 3337,
+      "sha256": "63e56d43eb24ffa1082dc29f69d0c98900c9d960b555f55f36d550bf1e9cc610"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_121.jpg",
+      "size_bytes": 3842,
+      "sha256": "82d92b078005bd4a8d5a6629d10d2244ad7a6b9e3ea691939e4a81a2eaa6b7f9"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_122.jpg",
+      "size_bytes": 9346,
+      "sha256": "536e248ff9b48cbc993907465a12bbb1cf2cabd6843b9c5e39dc2d22f727cfe5"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_123.jpg",
+      "size_bytes": 5925,
+      "sha256": "76f6815018cfadc0d477027f21ef1b2855259446a23dd5e01140b95f1c4a4e3c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_124.jpg",
+      "size_bytes": 5879,
+      "sha256": "47c15b7ed1d4e7ddc05f92320c671b82cfed785c87ceb4a8976167d9ea508b3d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_125.jpg",
+      "size_bytes": 11728,
+      "sha256": "db53e7b7f0675b41a2829f0d17cc2d545d61d1e038816eb10afdcf53d358e6d5"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_126.jpg",
+      "size_bytes": 4316,
+      "sha256": "50aa4692a67fd0eaf4d942b3004586b4fda0b70888edcb0a92b21114cc71a89d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_127.jpg",
+      "size_bytes": 4598,
+      "sha256": "a4ff912f1e0a5a3c15df9682909e392e2b310a10de2e2a2ee92e16699d8c7c7d"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_128.jpg",
+      "size_bytes": 3077,
+      "sha256": "e5fe4e4a5ff97d23f84639dfdb4f8a42df54e70e2e5fd95284e72d8dfca931c0"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_129.jpg",
+      "size_bytes": 8347,
+      "sha256": "5ce5f17864b830ec3299b909564972f6f89c05897839075880cb28d02feb6d83"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_130.jpg",
+      "size_bytes": 33797,
+      "sha256": "bc8ef15d26118625a21deab3d33cc9f5c71c19b9fdfe36a89a088a66566de3ac"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_131.jpg",
+      "size_bytes": 8172,
+      "sha256": "4358db6b0e4f6fffa4a4183b116d179c5971a2b4e1b1b5f2ef49055b24b9e47b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_132.jpg",
+      "size_bytes": 3898,
+      "sha256": "862811cfec3f05d8fb78f1eb1c1e21ee213ee318e8aeb244597500feb04bd17e"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_133.jpg",
+      "size_bytes": 2902,
+      "sha256": "79084527940eef072e8dca10f01e06000bcb0ce8e285a8f452d49528f1e79e7c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_134.jpg",
+      "size_bytes": 4471,
+      "sha256": "baa9099255dcfa54fa62b0cd2f875b7b458f86f0a50caea771c73fab8e4380ea"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_135.jpg",
+      "size_bytes": 13683,
+      "sha256": "858618dde1b45aa5161d731332d98bbb4e22fc2043705090c83f43dd3635d8bd"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_136.jpg",
+      "size_bytes": 15003,
+      "sha256": "331da41ff092a19b42367ba821907f834ee0e24c37a3c1093f69d44c6a2a0554"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_137.jpg",
+      "size_bytes": 14099,
+      "sha256": "42b01efe8da455edf1acd80e0cdb76c872b32b00780b32cd2e5772a55e4838f0"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_138.jpg",
+      "size_bytes": 3620,
+      "sha256": "b0ed72ab11815f3d11e08a1f2c46a6ab3e2be20fea31a0934e9a8a5b84f0e4e2"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_139.jpg",
+      "size_bytes": 10758,
+      "sha256": "460197fe5d3e623d7f6f6474ba6b8416fafba979274d4e5e2be2f9ccb9293674"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_140.jpg",
+      "size_bytes": 3091,
+      "sha256": "797416a79af7f7012c105471a70b1fbe66c232dd536c509c0b2a488801cdf143"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_141.jpg",
+      "size_bytes": 5074,
+      "sha256": "034eaa62e1f09e0b13ed1ca62b759a9384e490e420e476167beb0494a3b6efc3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_142.jpg",
+      "size_bytes": 7286,
+      "sha256": "cb7ebdf17f2b2f0c58e2d01c4beb1dedd449934ca96bbc0cd15cc9a0ddd59d34"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_143.jpg",
+      "size_bytes": 5035,
+      "sha256": "56d305ed4c786c186244b9e0cbe0d619d50f817cf37c9a2bfdb90cd806346733"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_144.jpg",
+      "size_bytes": 4765,
+      "sha256": "5e43733d212fc2f17290053e696a10007ca5b2b53046248558c4fc3ea58c630f"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_145.jpg",
+      "size_bytes": 3043,
+      "sha256": "c0da6800513a04ad832aac627ee574813ad70b5886c6da5d33aec39c5b074491"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_146.jpg",
+      "size_bytes": 5950,
+      "sha256": "a30d6aa818fa1cc371d1828acfc3d54203f9a4f039142adb7936618ded5ce79b"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_147.jpg",
+      "size_bytes": 2689,
+      "sha256": "4bbf262eb0d2b526b00ac079e6c3bd028d9b7986a269235b62ae2c3134410d31"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_148.jpg",
+      "size_bytes": 6253,
+      "sha256": "f8d8e1ad3b63f43a144ce1f8c9a8f173266741d0395fc27ab78e708b06734422"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_149.jpg",
+      "size_bytes": 7990,
+      "sha256": "3d1d5606974eecc890c25070039f5231aa2f4626fe7679f9260a4faf50c2527c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_150.jpg",
+      "size_bytes": 3939,
+      "sha256": "f6c6755c1f306d291d0a9a5304077f84e9d32c02c8ee60b1d6eff92b0cf4cb64"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_151.jpg",
+      "size_bytes": 4275,
+      "sha256": "b378b6bb3c2a794dee6877465aebcc8742c5bae09e9570faf03a5992d09f6054"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_152.jpg",
+      "size_bytes": 4686,
+      "sha256": "9b7320cfb4d7fee45f5a26fa087ebe3081d4796c3428b38ad1c8bf0ca6c12575"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_153.jpg",
+      "size_bytes": 5209,
+      "sha256": "6516169dd75e5172f6e3809b0c430b80cfa73c220d9af250f6f3f8ca2e631619"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_154.jpg",
+      "size_bytes": 12293,
+      "sha256": "d9e75c6080e89b8d6eb1932b2782e8364859ab8dc6fe587999424b2b2b13fabc"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_155.jpg",
+      "size_bytes": 6012,
+      "sha256": "bc1028aa879d92bc15f2e6af52b3e64c9211ee6e9fdf48e7f0d8e8c2ce47ef71"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_156.jpg",
+      "size_bytes": 9070,
+      "sha256": "40632ba362453d4b4fdc5b098b33c9b0b31dc7bd0832f9c98c5adc11baf445dc"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_157.jpg",
+      "size_bytes": 7373,
+      "sha256": "90673d49197bc46d7de122007f2997740308db506f2a6a9018dd4e921df1a5f6"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_158.jpg",
+      "size_bytes": 16543,
+      "sha256": "6132b8acc72fd73da4f455c94e2a05e2282ea6da625b4ee382754972e19e405a"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_159.jpg",
+      "size_bytes": 5960,
+      "sha256": "9c0c58378c69172e4101d28a5bb0c51a46b788ecf739d675868098d9921bdddb"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_160.jpg",
+      "size_bytes": 4130,
+      "sha256": "a9c2258bc56e5980e4585aed2201901ea8064d9180890a59ede5436de2bf87af"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_161.jpg",
+      "size_bytes": 4235,
+      "sha256": "79597ffe8097967281ff152d81566b8292cc76d50833a79967d609cdea02505c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_162.jpg",
+      "size_bytes": 2613,
+      "sha256": "0ce7782ced7d97f3e63b960719669244588c5fef0c2e2c7e0c15c9151a35f993"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_163.jpg",
+      "size_bytes": 10156,
+      "sha256": "5ae7919290903650e35604ced7ff774768219fe28f50b6b72e19993c52206c02"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_164.jpg",
+      "size_bytes": 15619,
+      "sha256": "ea5d3797b121eac590c68c0c00132fbc74a633e456bc69e16bef50b197e8048c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_165.jpg",
+      "size_bytes": 4254,
+      "sha256": "a920736496b41d0bb1ed5cd78ccffec0989fd84981b2bd5d4da253913d916086"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_166.jpg",
+      "size_bytes": 4159,
+      "sha256": "2047db0c5b1614c451b1da0440ce9e798f840e34eb74d42c2e387b2d768fdde3"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_167.jpg",
+      "size_bytes": 4817,
+      "sha256": "d1f58db9fb1fded227ea3a430a48b739a0dea88697c64d8f6152a1ae75fd67a9"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_168.jpg",
+      "size_bytes": 4549,
+      "sha256": "f23d5a5045fa7ee4ce11fc2f31f9ad97404d5366dda5bb6fb84f5e92ae252b1c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_169.jpg",
+      "size_bytes": 6185,
+      "sha256": "1d0fd1c32531e0bef230d76eee6b32fe4e0c4305bd13fddc7df70f34958d1108"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_170.jpg",
+      "size_bytes": 3409,
+      "sha256": "f4fc59d1013a420a0b7e08912f5cdf7b70d354a8de818f5882d53290fea40925"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_171.jpg",
+      "size_bytes": 4931,
+      "sha256": "a3303f405d37dc04a027d0d4550b54e2f27ece05f56556e5dc7a91864626fe70"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_172.jpg",
+      "size_bytes": 4176,
+      "sha256": "1673f6493e0d6b76b5d3e20bae5c735762272df5dddc95296a2aa0862c0a4788"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_173.jpg",
+      "size_bytes": 6176,
+      "sha256": "0c3fb6f975b8bd7747e100080c7d3792ef24ff29ee8adb115d1bca6add7ff913"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_174.jpg",
+      "size_bytes": 17295,
+      "sha256": "97d9553d7d760d349cdfbe6cfdc672804117c8f865a389dd1a2c106d39937545"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_175.jpg",
+      "size_bytes": 6462,
+      "sha256": "97c30ac3e71539b046b66fccde6407f3e5367169a25042a9c071de5cee88f235"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_176.jpg",
+      "size_bytes": 5531,
+      "sha256": "6e10aeccae4d6f61e69aade7be2c74d5311ce63e4bd04260a094350b80b67a20"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_177.jpg",
+      "size_bytes": 2790,
+      "sha256": "8db97394fe66d4075f09efef4116b3fa1c8e0739a2a584c99d9a3a14ca843bf1"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_178.jpg",
+      "size_bytes": 4664,
+      "sha256": "eb71a483ef59a3dd4260575b37589d8d4e5b1355251602eca80c2f77f1f77a91"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_179.jpg",
+      "size_bytes": 7294,
+      "sha256": "e28fe3d9f00b871506f09580ae44c02162fd5627dbe99e1bdae5f2c507759f05"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_180.jpg",
+      "size_bytes": 3043,
+      "sha256": "86922c7a479f9c37318877d334e588b8017ad219a0d3bcdbadda36a3f7783482"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_181.jpg",
+      "size_bytes": 2882,
+      "sha256": "69a5b277e431911f5a04252a3323fb046b58e07c52908457becf190e16409450"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_182.jpg",
+      "size_bytes": 3587,
+      "sha256": "2a7e0fd723935b18f329d385489b0aceb319d3fadcd39c115dd6920d657e1724"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_183.jpg",
+      "size_bytes": 7083,
+      "sha256": "b8e9d17e7dd9cece66be872d7e9a29cdfae6e642c9766265edc65f33b3f91327"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_184.jpg",
+      "size_bytes": 8261,
+      "sha256": "080ccc633c9be5edf53d2be62e94757b829359f0dd3239107f38076e01ba9e93"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_185.jpg",
+      "size_bytes": 8435,
+      "sha256": "dc8cbca58783bc55b690d3cbb8fcc4815cdff088628e2c014d64cfc058b5953c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_186.jpg",
+      "size_bytes": 6564,
+      "sha256": "ea73ee5bb9c7a0d592f40542fed3eec9eaa3e80bbde83e097411bedff41c72ad"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_187.jpg",
+      "size_bytes": 3932,
+      "sha256": "076fa9c61664fd5e3c1c5b77828672b55c95e457af953b750405fbeabb95663c"
+    },
+    {
+      "path": "review/annotation_sets/e1_roles/crops/r/img_188.jpg",
+      "size_bytes": 12799,
+      "sha256": "da132310ffdf20d1f63228a5a322f9762baf459caee54ea04e693ad15bdb04fd"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_001.jpg",
+      "size_bytes": 95056,
+      "sha256": "75f7701d58006e61375a03a05076a157c32e4f6b2b8a5c866e902163728860ee"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_002.jpg",
+      "size_bytes": 140792,
+      "sha256": "52d4eea51ef1647654b8130dc46d78dd82e8c819c8d69d9c3d8fb8c5e550ff7d"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_003.jpg",
+      "size_bytes": 143376,
+      "sha256": "fb609330c330cc5414fcf9d939702681e541676b271d75a2585c8a043182e5c5"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_004.jpg",
+      "size_bytes": 143230,
+      "sha256": "ad77aeeb0dfa9e8f4d3ff1e6eee55a759b937219cc863ce1947dc0aa6c430e33"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_005.jpg",
+      "size_bytes": 107225,
+      "sha256": "2ee6aef32bbb852ae13e5539eff2b118d47d71a48fae99e5495bc7d34f1e3ce8"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_006.jpg",
+      "size_bytes": 101891,
+      "sha256": "9f0cdb4d29cd5a9fcbf00a089227016b3c6e3bb1cfe299e6cbcf5047a12f5cc0"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_007.jpg",
+      "size_bytes": 105735,
+      "sha256": "01738df84f8611fda93e50fbdac88076ba1290d21fcba336717846c9a130f973"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_008.jpg",
+      "size_bytes": 125655,
+      "sha256": "7e5d4b494ac713c416053a80c65a88c76d097b13bd0ec652d726ff386e043118"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_009.jpg",
+      "size_bytes": 106950,
+      "sha256": "970f3d7228b0ef4f98590918aaacac302daea3ceaf8b3ec955b4f419ffdb189f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_010.jpg",
+      "size_bytes": 120585,
+      "sha256": "64d81c71c0cf29f95e85a8fec2fb557e31136839c100c44971d2cf589067f7cc"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_011.jpg",
+      "size_bytes": 108967,
+      "sha256": "727e470007f4997bd2d22653f4ab6df7f3846f03892e757eeb047a97fca26cef"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_012.jpg",
+      "size_bytes": 116141,
+      "sha256": "f7c988547ac55944d59c5f5a7696a89fc08997d559233a48ff655cb15fd6a04e"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_013.jpg",
+      "size_bytes": 103863,
+      "sha256": "1ed95e83cebe13950e39e895b155e9927554360c90e0f17ed54887c177a74147"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_014.jpg",
+      "size_bytes": 137058,
+      "sha256": "708ea5da4969df39c1c213534ed0c52028e3c460177b05251bf467367ff7633c"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_015.jpg",
+      "size_bytes": 101123,
+      "sha256": "a2de99e367a1e9711a3797106836f330132494b985b22ede7a376836f705634a"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_016.jpg",
+      "size_bytes": 99105,
+      "sha256": "7939ed283160e2f3bae15e0faa086ef1a0dec4de16c62bacae305bc92d584176"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_017.jpg",
+      "size_bytes": 85910,
+      "sha256": "feaf1d736985279d4873b3f5689cc00ba01836d9b1c24afb8eb67ab6735bc519"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_018.jpg",
+      "size_bytes": 107983,
+      "sha256": "3aa2c303c299de13f7fa5759a18da2f965b1f61753f019bd3b675dfb8e293723"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_019.jpg",
+      "size_bytes": 108447,
+      "sha256": "1d09c39b96742772482988d9511629e645f2be5a12913e4c4784d13e58e17b59"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_020.jpg",
+      "size_bytes": 89889,
+      "sha256": "dc85764662d5557c05ccc68e5ff7c479ece8da6c49d8a1fae8b244c0e75e0e11"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_021.jpg",
+      "size_bytes": 123229,
+      "sha256": "19067ccf159408e83d4a84c50e0326d3e81071b1dbe9c3c56f56ee5433bc4a34"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_022.jpg",
+      "size_bytes": 131255,
+      "sha256": "cc6bd1e14e48d9a1812ec7b883ffa8368dbc768d04c215eec1d9dcf5ce8427ac"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_023.jpg",
+      "size_bytes": 113810,
+      "sha256": "d0d2cc20e06e22ba8d211c0c1365e6173318c433212a155b365b74c53c573f02"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_024.jpg",
+      "size_bytes": 91832,
+      "sha256": "be1f7d529729641204e281352a77d99608e971a7e586d502266ebb17f3d62f3d"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_025.jpg",
+      "size_bytes": 96152,
+      "sha256": "698f731170e03a085065005706cb543ba446f8d1a65f5baca61766cef02f101c"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_026.jpg",
+      "size_bytes": 111638,
+      "sha256": "ba6660cdc2e8fb65631e968452ecb95181617139734951d17df6893cf0d3c203"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_027.jpg",
+      "size_bytes": 124887,
+      "sha256": "217817f1e3742990457abf7bb7fac49a3c6d28b1c3236760f23f9f94af325584"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_028.jpg",
+      "size_bytes": 86561,
+      "sha256": "9b47e7793c7eebb4061fe952c18def0e408f19a970ee530b96a28e8b37718cde"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_029.jpg",
+      "size_bytes": 94398,
+      "sha256": "927446580f99c10b8abf61a5d129422a0aee92c57a023ac80dd14b12ea89d429"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_030.jpg",
+      "size_bytes": 140850,
+      "sha256": "f570dfd19c8406ae185012f5a7ee48c25716d405c1163ad297ee54aab591460f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_031.jpg",
+      "size_bytes": 153298,
+      "sha256": "9da701fc6c794dd66ef2cd8a83ed3608dade984f3ccf9cd26ca71a6d0497b8bf"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_032.jpg",
+      "size_bytes": 135562,
+      "sha256": "d3994792bafb927afb6d8ffb570ca84a83159752b5d30059b29b9057795edaf6"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_033.jpg",
+      "size_bytes": 112121,
+      "sha256": "7a882e64e5665361ecc1dd4be135456bb9270279998a411beb5b99845c7576fb"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_034.jpg",
+      "size_bytes": 121620,
+      "sha256": "da5288bbddb6d2d9530ff9521eb20a9ed5cbdff5a70b5a883eb9515f071d2af2"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_035.jpg",
+      "size_bytes": 117021,
+      "sha256": "a4659cc99b90fe1244ec00c830937421368972a440754cf507167b7d6b0d8e7e"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_036.jpg",
+      "size_bytes": 103200,
+      "sha256": "acc515a881316010a31a9c99791850db5972905a0b6a2f91d9d617b5d9bf5f09"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_037.jpg",
+      "size_bytes": 124090,
+      "sha256": "e77c343378fc9558ecf51c7fa29a100aa5c5155ca1b03f3f2578e8ba2acd8033"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_038.jpg",
+      "size_bytes": 118561,
+      "sha256": "aec33baae99f68744e2063ad69b79c79f44f1d1208615bf12f3f12a4d0756329"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_039.jpg",
+      "size_bytes": 118140,
+      "sha256": "68884a43da2f708e9539c51db1254cc69e32540dcae39a7452a90948aea7de1f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_040.jpg",
+      "size_bytes": 97539,
+      "sha256": "6255887fbe89f788b2880d20444f398b5fb84b89fe2747b7cf0d8f3ea8cd63a4"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_041.jpg",
+      "size_bytes": 90411,
+      "sha256": "c57b0cc837c1c350d5c20d3f7def252afa726429d12e75500e86fe9762893cc4"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_042.jpg",
+      "size_bytes": 122883,
+      "sha256": "503bac83e1f7c371d3321beb8850b96e25444325913d780d85fde3ecef4d7537"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_043.jpg",
+      "size_bytes": 92626,
+      "sha256": "7e4c4c84a54efc160b94b52e803f9488672dec5781e69815aa430e4bfd976ab5"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_044.jpg",
+      "size_bytes": 130143,
+      "sha256": "98e98b02c3119de99b089d391b95a0dab0eab49161f36f703064c3ede363bb9e"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_045.jpg",
+      "size_bytes": 99511,
+      "sha256": "ee6c8292d038fe2d39ef78145caa746640d4c235b6d521902c08ab19c6051f53"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_046.jpg",
+      "size_bytes": 114100,
+      "sha256": "af7b74b3f7c67234b89b0dec8e57d2b88a0417cf18d46889bcfdbb0b0dd06c1a"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_047.jpg",
+      "size_bytes": 89087,
+      "sha256": "e1171fb7606f8c8e5c943d91eaa7136136e3ea649e7888615001c6d2d63bbdd8"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_048.jpg",
+      "size_bytes": 110654,
+      "sha256": "782389ea1e4a1414b371664773b23cfd69699d36b60505c4a044bccbd64f7c2f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_049.jpg",
+      "size_bytes": 93262,
+      "sha256": "6dbd3770bab0cf75529085889540bb1b184f76bc16500e33b696186ecfc8c687"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_050.jpg",
+      "size_bytes": 90800,
+      "sha256": "c2de8e9efff176a0ef6c080fd3d92079d261959a195b6fd7145498c87e233d2b"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_051.jpg",
+      "size_bytes": 100539,
+      "sha256": "be1054e65c30b934282bd1a9e2faec1c825a71d5fbbba6b35558c42ac6beb906"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_052.jpg",
+      "size_bytes": 111786,
+      "sha256": "c68202ecf0b2e01812222f90ea1059d05370c650a01c1cb9a1f0dc26ea55b863"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_053.jpg",
+      "size_bytes": 132768,
+      "sha256": "b693ce50c89269691d691cb549f6a2232557560bbd93c076b4a780f64653309f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_054.jpg",
+      "size_bytes": 88120,
+      "sha256": "5aa084f248d144bf6f298e8b8dc56e4dd870d4128d32bdfef49f081f6abae29f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_055.jpg",
+      "size_bytes": 129904,
+      "sha256": "76664dedd61389352db5c52d263aa64a64f449990e3c594e77e35fac72f945d4"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_056.jpg",
+      "size_bytes": 104429,
+      "sha256": "00f0859c92b65964f54988640b58f15aee0c8e2d04b6f58b4afa2ec92931031f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_057.jpg",
+      "size_bytes": 98495,
+      "sha256": "ab72934c10e63eb74ea2193fa445ac87fe309344b76dcdfdf3558c924a38910c"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_058.jpg",
+      "size_bytes": 87390,
+      "sha256": "623338790841215b4cdc4e7274e574bdd7c9c11a335d3b5f7f176e45c3f0fc3f"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_059.jpg",
+      "size_bytes": 102397,
+      "sha256": "72e7f17d0b34d53fbda514f43c55a42ea0d5c91a2f5fdee2d673cfa02e131590"
+    },
+    {
+      "path": "review/annotation_sets/live_v2_shared_60/crops/r/person_060.jpg",
+      "size_bytes": 99387,
+      "sha256": "1a1051c1300a02ba99fa299971431b27511a57ff2bd22fcc01ce0706dbd3cbd9"
+    }
+  ]
+}

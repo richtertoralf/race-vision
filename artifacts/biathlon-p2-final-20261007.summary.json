@@ -18,7 +18,7 @@
     "path": "artifacts/biathlon-p2-final-20261007.manifest.json",
     "size_bytes": 21951744,
     "sha256": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
-    "location": "Local original; not included in this PR"
+    "location": "Git LFS: artifacts/biathlon-p2-final-20261007.manifest.json"
   },
   "independent_external_backup_verified": false
 }

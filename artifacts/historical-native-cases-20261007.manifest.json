@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "archive": {
+    "path": "artifacts/historical-native-cases-20261007.tar.zst",
+    "size_bytes": 993816728,
+    "sha256": "5aa10cab8f95ae7a6bdd6ef98b32601b10b9cc673285c9b037250aae35d19337"
+  },
+  "files": [
+    {
+      "path": "experiments/historical-reference/biathlon/source_0020.mkv",
+      "size_bytes": 180094831,
+      "sha256": "fc2abdeb472afa27a10e0b6393585aa6e5c2dca3d9c5f13a155dc75a2a4dbedd"
+    },
+    {
+      "path": "experiments/historical-reference/biathlon/source_0021.mkv",
+      "size_bytes": 183530938,
+      "sha256": "14b49245604bea77680d78bf9ecf48cb3f9fe0e6f2b8d7312cdaf25fcd89e61d"
+    },
+    {
+      "path": "experiments/historical-reference/biathlon/source_0022.mkv",
+      "size_bytes": 180006851,
+      "sha256": "192eba2c09fc77526a3afc2e25dd69700ad2b39123a89734c1b41241fcafb843"
+    },
+    {
+      "path": "experiments/historical-reference/biathlon/source_0023.mkv",
+      "size_bytes": 180093122,
+      "sha256": "9dc905906eba883f34b17db18f55af1c728c060da26f203d3d0380698bd8f00a"
+    },
+    {
+      "path": "experiments/historical-reference/biathlon/source_0039.mkv",
+      "size_bytes": 180092949,
+      "sha256": "d1423ef7e4d6a611d76444647095122b25b4a1123c1bdd357a0ad4fbf7d4a6b6"
+    },
+    {
+      "path": "experiments/historical-reference/live-v2/source_0009.mkv",
+      "size_bytes": 156202569,
+      "sha256": "1d071b87080eb4d0bdc6796626990f5f82d5cefad29d842a3e29975d72e192b4"
+    },
+    {
+      "path": "experiments/historical-reference/selection.json",
+      "size_bytes": 4236,
+      "sha256": "2d9b0020008c99412fe68ef4fc092b734b59f0397586ea57f530896af953d9a2"
+    },
+    {
+      "path": "experiments/historical-reference/biathlon/native_reconstruction.json",
+      "size_bytes": 2454,
+      "sha256": "634538974cd30cca0e003574bba3782a3a500c8cdab4f323cad402da8c7ecf82"
+    }
+  ]
+}

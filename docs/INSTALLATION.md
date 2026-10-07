@@ -222,9 +222,14 @@ sudo race-vision --upgrade --source ~/race-vision # aus einem Checkout (auch ein
 `race-vision --upgrade` ruft `/opt/race-vision/upgrade.sh` auf – dieselbe
 Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
 
-1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`), Versionen
-   vergleichen: gleiche Version → „Bereits aktuell“; ein Remote-Downgrade wird
-   verweigert.
+1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`), Version und
+   Git-Commit vergleichen: Nur gleiche Version und gleicher bekannter,
+   unveränderter Commit → „Bereits aktuell“. Ein anderer Commit wird auch
+   bei gleicher Version installiert. Der Branchname ist Herkunftsinformation,
+   keine zusätzliche Versionsnummer. Neue `BUILD`-Dateien speichern den
+   vollständigen Commit; alte Kurz-Commits werden weiterhin erkannt. Bei
+   unbekannter Herkunft oder lokalen Änderungen wird neu installiert.
+   Ein Remote-Downgrade der Versionsnummer wird weiterhin verweigert.
 2. System-Python prüfen (wie bei der Installation), dann die neue Laufzeit
    neben der alten bauen (`/opt/race-vision.upgrade-…`). Sind
    `requirements.txt` und `requirements-ocr.txt` unverändert und gehört die

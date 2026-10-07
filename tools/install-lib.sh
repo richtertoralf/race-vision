@@ -84,6 +84,32 @@ rv_version_is_newer() {
   return 1
 }
 
+# Only a known, clean revision can make a same-version upgrade a no-op.
+# Older BUILD files contain an abbreviated commit; new ones store the full SHA.
+rv_same_revision() {
+  python3 - "$1" "$2" <<'PY'
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+try:
+    build = json.loads((Path(sys.argv[1]) / "BUILD").read_text())
+    commit = build.get("commit", "")
+    source = sys.argv[2]
+    head = subprocess.check_output(["git", "-C", source, "rev-parse", "HEAD"], stderr=subprocess.DEVNULL,
+                                   text=True).strip()
+    dirty = subprocess.check_output(["git", "-C", source, "status", "--porcelain", "--untracked-files=no"],
+                                    stderr=subprocess.DEVNULL, text=True).strip()
+    matches = (isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{7,40}", commit)
+               and head.startswith(commit) and build.get("dirty") is False and not dirty)
+except (OSError, ValueError, subprocess.CalledProcessError, AttributeError, TypeError):
+    matches = False
+sys.exit(0 if matches else 1)
+PY
+}
+
 rv_python_version() {
   "${1:-python3}" -c 'import sys; print("%d.%d" % sys.version_info[:2])'
 }
@@ -148,7 +174,7 @@ rv_copy_runtime() {
     tar --exclude='__pycache__' --exclude='*.pyc' --exclude='test_*.py' \
       -C "$source_dir" -cf - "$item" | tar -C "$target" -xf -
   done
-  commit=$(git -C "$source_dir" rev-parse --short HEAD 2>/dev/null || true)
+  commit=$(git -C "$source_dir" rev-parse HEAD 2>/dev/null || true)
   branch=$(git -C "$source_dir" branch --show-current 2>/dev/null || true)
   dirty=false
   if [ -n "$(git -C "$source_dir" status --porcelain --untracked-files=no 2>/dev/null || true)" ]; then

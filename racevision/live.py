@@ -481,6 +481,7 @@ class LiveService:
         threading.Thread(target=self._ticker, name="ticker", daemon=True).start()
 
         backoff = 1.0
+        last_source_warning = None
         while not self.stop.is_set():
             try:
                 info = self.source.probe()
@@ -488,14 +489,29 @@ class LiveService:
                 message = str(exc).strip().splitlines()[-1] if str(exc).strip() else "unreachable"
                 with self.state.lock:
                     self.state.source_status.update(connected=False, state="unreachable", error=message)
-                log.warning("source %s not available (%s); retrying in %.0f s",
-                            redact(config.source.url), message, backoff)
+                now = time.monotonic()
+                if backoff < 30.0 or last_source_warning is None:
+                    log.warning("source %s not available (%s); retrying in %.0f s",
+                                redact(config.source.url), message, backoff)
+                    last_source_warning = now
+                elif now - last_source_warning >= 300.0:
+                    log.warning("source still unavailable %s (%s); retrying in %.0f s",
+                                redact(config.source.url), message, backoff)
+                    last_source_warning = now
+                else:
+                    log.debug("source %s not available (%s); retrying in %.0f s",
+                              redact(config.source.url), message, backoff)
                 self.stop.wait(backoff)
                 backoff = min(backoff * 2, 30.0)
                 continue
             backoff = 1.0
-            self.run_once(info)
+            last_source_warning = None
+            log.info("source connected %s", redact(config.source.url))
+            reason = self.run_once(info)
             if not self.stop.is_set():
+                if not reason.startswith("analysis error:"):
+                    log.warning("source lost %s (%s)", redact(config.source.url), reason)
+                    last_source_warning = time.monotonic()
                 with self.state.lock:
                     self.state.source_status["reconnects"] += 1
                 self.stop.wait(1.0)

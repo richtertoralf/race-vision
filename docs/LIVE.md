@@ -280,6 +280,18 @@ Der Name `captured_at` bleibt aus PR #15; der Auftrag nannte dieselbe Größe
 
 ## Überlast, Fehler und Wiederanlauf
 
+Bei nicht erreichbarer Quelle bleiben die Retry-Pausen unverändert bei
+1, 2, 4, 8, 16 und danach dauerhaft 30 Sekunden. Der erste Fehler und die
+frühen Backoff-Schritte erscheinen als WARNING. Im 30-Sekunden-Dauerretry
+erscheint höchstens alle fünf Minuten eine WARNING `source still unavailable ...`;
+die übrigen Versuche stehen auf DEBUG. Die Drosselung nutzt die monotone Uhr
+und betrifft nur Logs: `source.state`, `source.error` und `source.connected`
+werden bei jedem fehlgeschlagenen Versuch weiterhin aktualisiert.
+Ein erfolgreicher Probe meldet einmal INFO `source connected ...`, ein
+anschließendes Streamende einmal WARNING `source lost ...`. Dienststopp und
+Analysefehler erzeugen keine solche Verlustmeldung. Nach einer Verbindung
+beginnt die Log-Drosselung beim nächsten Ausfall neu.
+
 | Situation | Verhalten | Sichtbar in | Geprüft |
 |---|---|---|---|
 | RTSP nicht erreichbar (Pfad ohne Publisher, Host weg) | `probe` (ffprobe, 15 s) scheitert → `source.state = unreachable` mit Fehlertext; neuer Versuch nach 1, 2, 4, 8, 16, 30, 30 … s; der Dienst läuft weiter | Status, Journal | *gemessen*: MediaMTX 404, Wiederholungen bis 30 s |

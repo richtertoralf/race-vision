@@ -1,5 +1,13 @@
 # Race Vision
 
+![Computer Vision](https://img.shields.io/badge/Computer_Vision-526EAF?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/Hugging_Face-Transformers-FFD21E?style=flat-square)
+![docTR](https://img.shields.io/badge/OCR-docTR-00897B?style=flat-square)
+
+**ML-Modelle und Technologien:** RT-DETRv2 erkennt Personen über PyTorch und Hugging Face Transformers; ein eigener ByteTrack-basierter Tracker verfolgt sie durch das Video. Der docTR-basierte Leser liest Startnummern, während SigLIP2 optional die visuelle Rolleneinschätzung ergänzt. Die Modellinferenz läuft derzeit auf der CPU. Details zu Modellen und Lizenzen: [THIRD_PARTY.md](THIRD_PARTY.md).
+
 **0.1.3 Field Baseline:** freigegeben für betreute Live-Beobachtung,
 Monitoring, Datensammlung, API-Konsum und spätere Auswertung. Der normale
 Livepfad verwendet jetzt den schnellen V7-basierten Leser; Tracking,

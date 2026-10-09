@@ -1,5 +1,6 @@
 # Race Vision
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 ![Computer Vision](https://img.shields.io/badge/Computer_Vision-526EAF?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
@@ -282,3 +283,9 @@ Die wichtigsten:
 - [Holdout v1: Befunde und Review](docs/HOLDOUT_V1.md)
 - [Review-Anwendung](review/README.md)
 - [Modelle und Lizenzen](THIRD_PARTY.md)
+
+## Lizenz
+
+Copyright 2026 Toralf Richter.
+
+Der eigene Code und die eigene Dokumentation sind unter der [Apache License 2.0](LICENSE) veröffentlicht. Eigene Videoaufnahmen dürfen ebenfalls unter dieser Lizenz verwendet werden. Fremdkomponenten, Modellgewichte und fremde Videoquellen behalten ihre jeweiligen Lizenzen und Nutzungsbedingungen; siehe [THIRD_PARTY.md](THIRD_PARTY.md).

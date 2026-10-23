@@ -9,6 +9,17 @@
 
 **ML-Modelle und Technologien:** RT-DETRv2 erkennt Personen über PyTorch und Hugging Face Transformers; ein eigener ByteTrack-basierter Tracker verfolgt sie durch das Video. Der docTR-basierte Leser liest Startnummern, während SigLIP2 optional die visuelle Rolleneinschätzung ergänzt. Die Modellinferenz läuft derzeit auf der CPU. Details zu Modellen und Lizenzen: [THIRD_PARTY.md](THIRD_PARTY.md).
 
+**0.1.4 – Live-Monitor und Betriebsstatus:** Der vorhandene Livedienst bietet
+unter `/monitor` eine kompakte Browseransicht mit analysiertem Bild,
+BIB-Historie und nachvollziehbaren Korrekturen, Auslastung und wirksamer
+Streamkonfiguration. `race-vision --status` zeigt Dienstzustand und geprüfte
+Browser-URLs über die passenden LAN-/VPN-Adressen. Der Monitor ist bereits
+beim Modellstart und ohne Videoquelle erreichbar; Wiederanlauf und die
+Erinnerung an den manuellen Autostart-Schritt sind getestet. Keine Änderung
+der Erkennungsmodelle oder der fachlichen BIB-Regeln.
+Einrichtung und Grenzen: [Livebetrieb](docs/LIVE.md#browseransicht-am-livedienst)
+und [Betriebsstatus](docs/INSTALLATION.md#status-auf-einem-headless-server).
+
 **0.1.3 Field Baseline:** freigegeben für betreute Live-Beobachtung,
 Monitoring, Datensammlung, API-Konsum und spätere Auswertung. Der normale
 Livepfad verwendet jetzt den schnellen V7-basierten Leser; Tracking,
@@ -32,8 +43,8 @@ einen laufenden RTSP-Stream (etwa von MediaMTX) dauerhaft mit demselben Code
 und gibt Ereignisse und Zustand über eine REST-API und einen
 Monitoring-Stream aus ([docs/LIVE.md](docs/LIVE.md)).
 
-Für den betreuten Field-Betrieb sind optionale Streamprofile
-`start`/`course01`/`finish` und eine kompakte Monitoransicht vorbereitet.
+Für den betreuten Field-Betrieb stehen optionale Streamprofile
+`start`/`course01`/`finish` und die kompakte Monitoransicht zur Verfügung.
 Konfiguration, Start/Stop und Grenzen:
 [Field-Baseline](docs/INSTALLATION.md#field-baseline-eine-quelle-beobachten).
 Streamprofile ändern keine Erkennungsregeln; die Rohaufzeichnung übernimmt LPE/MediaMTX.
@@ -201,6 +212,7 @@ sudo editor /etc/race-vision/race-vision.yml   # Quelle, Monitoring-Ziel eintrag
 sudo race-vision check                         # Konfiguration prüfen (wie nginx -t)
 sudo systemctl enable --now race-vision        # einmal aktivieren: startet ab jetzt auch beim Booten
 systemctl status race-vision
+race-vision --status                          # Quelle, Betrieb und geprüfte Browser-URLs im LAN/VPN
 journalctl -u race-vision -f
 
 curl http://127.0.0.1:8780/api/v1/status

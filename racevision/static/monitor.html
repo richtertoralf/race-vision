@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Race Vision · Live-Monitor</title>
+  <link rel="stylesheet" href="/monitor/monitor.css">
+  <script defer src="/monitor/monitor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="eyebrow">RACE VISION</span><h1>Live-Monitor</h1><span id="version" class="muted">v—</span></div>
+    <div id="connection" role="status">Verbindung zum Dienst wird aufgebaut …</div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="Analysiertes Livebild">
+      <div class="video-space"><div class="image-wrap">
+        <img id="frame" alt="Analysierter Stream mit Personenboxen und Startnummern" hidden>
+        <p id="image-message">Warte auf Stream</p>
+      </div></div>
+      <p id="image-age" class="muted">Noch kein Bild</p>
+      <div class="legend">
+        <span>Box = Tracking:</span><span class="provisional">● provisional</span><span class="confirmed">● confirmed</span>
+        <span>Beschriftung = BIB:</span><span class="no_attempt">● kein Versuch</span><span class="no_reading">● keine Ziffernlesung</span>
+        <span class="unresolved">● unresolved</span><span class="plausible">● plausible</span>
+      </div>
+      <p class="muted state-note">Tracking-confirmed ist keine BIB-Bestätigung. Plausible ist eine Modellregel, keine verifizierte Identität.</p>
+    </section>
+    <section class="status-panel" aria-label="Betrieb und Rechnerauslastung">
+      <dl id="metrics" aria-label="Dienst und Analyse"></dl>
+      <dl id="resources" aria-label="Rechnerauslastung"></dl>
+      <p class="muted capacity-note">Prozess-CPU: 100 % je logischem Kern; RAM: residenter Speicher, ohne Decoder-Kindprozesse.</p>
+      <p id="source-error" class="notice" hidden></p>
+    </section>
+    <section class="configuration" aria-label="Wirksame Streamkonfiguration">
+      <h2 id="config-summary">Wirksame Konfiguration</h2>
+      <dl id="configuration" aria-label="Wirksame Konfiguration"></dl>
+    </section>
+    <section class="history" aria-label="Chronologische Beobachtungen">
+      <div class="history-head"><div><h2>BIB-Beobachtungen</h2><p class="muted">In Erkennungsreihenfolge, auch nach Trackende.</p></div>
+        <button id="export" type="button">JSON exportieren</button></div>
+      <p class="muted">Zeit = UTC der Meldung · Bild / bekannt = Mediensekunden des jeweiligen Laufs. OCR-Score ist keine Richtigkeitswahrscheinlichkeit.</p>
+      <p id="history-notice" class="notice" role="status" hidden></p>
+      <p id="event-error" class="notice" role="status" hidden></p>
+      <nav class="pages" aria-label="Historienseiten">
+        <button id="previous" type="button">← Ältere</button><span id="page-count">0 Beobachtungen</span>
+        <button id="next" type="button">Neuere →</button><label><input id="follow" type="checkbox" checked> Live folgen</label>
+      </nav>
+      <ol id="observations"><li class="empty">Noch keine BIB-Beobachtungen. Die Liste bleibt bei Quellenabbrüchen erhalten.</li></ol>
+    </section>
+  </main>
+</body>
+</html>

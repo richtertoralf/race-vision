@@ -20,6 +20,7 @@ import subprocess
 import threading
 import time
 from dataclasses import dataclass, field
+from io import BytesIO
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -29,7 +30,8 @@ from .scene import Scene, foot_point
 
 log = logging.getLogger("racevision.monitor")
 
-STATUS_COLORS = {"plausible": (40, 200, 90), "unresolved": (235, 55, 55), "no_reading": (150, 150, 150),
+TRACK_COLORS = {"provisional": (255, 190, 45), "confirmed": (60, 190, 255)}
+STATUS_COLORS = {"plausible": (40, 200, 90), "unresolved": (235, 55, 55), "no_reading": (180, 130, 225),
                  "no_attempt": (150, 150, 150)}
 STATUS_MARK = {"plausible": "✓", "unresolved": "?"}
 
@@ -222,7 +224,7 @@ def render(image: np.ndarray, labels: list[TrackLabel], header: str, width: int,
     boxes = [tuple(v*scale for v in label.bbox) for label in labels]
     # Draw all geometry before all labels, so later boxes cannot cross text.
     for label in labels:
-        color = STATUS_COLORS.get(label.status, (110,110,110))
+        color = TRACK_COLORS.get(label.lifecycle, (110,110,110))
         coords = tuple(v*scale for v in label.bbox)
         if coords[2] > coords[0] and coords[3] > coords[1]:
             draw.rectangle(coords, outline=color, width=2)
@@ -268,8 +270,9 @@ class MonitorPublisher:
         self.background_opacity = 0.55
         self.font_size = 16
         self._cond = threading.Condition()
-        self._pending: tuple[np.ndarray, list[TrackLabel], str] | None = None
+        self._pending: tuple[np.ndarray, list[TrackLabel], str, str | None, float | None] | None = None
         self._picture: np.ndarray | None = None
+        self._snapshot: tuple[bytes, str | None, float | None, float] | None = None
         self._stop = threading.Event()
         self.offered = 0           # frames handed over by the analysis
         self.dropped = 0           # replaced before they were rendered
@@ -283,13 +286,19 @@ class MonitorPublisher:
 
     # -- analysis side (never blocks) ----------------------------------------
 
-    def offer(self, image: np.ndarray, labels: list[TrackLabel], header: str) -> None:
+    def offer(self, image: np.ndarray, labels: list[TrackLabel], header: str,
+              run_id: str | None = None, media_time: float | None = None) -> None:
         with self._cond:
             if self._pending is not None:
                 self.dropped += 1
-            self._pending = (image, labels, header)
+            self._pending = (image, labels, header, run_id, media_time)
             self.offered += 1
             self._cond.notify_all()
+
+    def snapshot(self):
+        """The latest rendered frame, encoded once for all browser clients."""
+        with self._cond:
+            return self._snapshot
 
     # -- threads -------------------------------------------------------------
 
@@ -317,15 +326,18 @@ class MonitorPublisher:
                 item, self._pending = self._pending, None
             if item is None:
                 continue
-            image, labels, header = item
+            image, labels, header, run_id, media_time = item
             try:
                 picture = render(image, labels, header, self.width, self.scene, self.details,
                                  self.background_opacity, self.font_size)
+                encoded = BytesIO()
+                Image.fromarray(picture).save(encoded, format="JPEG", quality=85)
             except Exception as exc:  # pragma: no cover - a drawing error must not stop monitoring
                 log.warning("monitor: render failed: %s", exc)
                 continue
             with self._cond:
                 self._picture = picture
+                self._snapshot = (encoded.getvalue(), run_id, media_time, time.time())
                 self.rendered += 1
 
     def _command(self, width: int, height: int) -> list[str]:

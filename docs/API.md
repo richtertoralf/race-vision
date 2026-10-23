@@ -66,6 +66,15 @@ Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
 | `GET /api/v1/events?since=<cursor>&limit=` | Ereignisse in Wissensreihenfolge |
 | `GET /api/v1/lookup?media_time=&known_at=&run_id=` | Time Machine: wer war zur Medienzeit da, was war zum Wissenszeitpunkt bekannt |
 | `GET /api/v1/telemetry?seconds=` | Telemetriezeilen der letzten Sekunden (höchstens 3600) |
+| `GET /api/v1/monitor/frame.jpg` | letztes gerendertes Monitorbild des aktuell verbundenen Laufs als JPEG; 503, wenn Monitoring aus ist, kein Bild vorliegt oder die Quelle getrennt ist |
+
+`/monitor` (auch `/`) liefert den Browsermonitor, statische Dateien liegen
+unter `/monitor/monitor.css` und `/monitor/monitor.js`. Alle Antworten haben
+`Cache-Control: no-store`. Die Bildantwort trägt `X-Race-Vision-Run`,
+`X-Race-Vision-Media-Time` und `X-Race-Vision-Rendered-At` (UTC-Unixsekunden
+des Renderns). Das Bild stammt vom vorhandenen Monitor-Renderer, nicht von
+einer weiteren RTSP-Verbindung. Der Browser prüft zusätzlich Run und Bildalter.
+Bedienung, Konfiguration und Historiengrenzen: [Livebetrieb](LIVE.md#browseransicht-am-livedienst).
 
 Ohne `run_id` gilt der aktuelle Lauf. Fehler: HTTP 400 (ungültiger
 Parameter) oder 404 (unbekannter Endpunkt, unbekannter oder nicht mehr
@@ -300,6 +309,27 @@ Leaders liegt – die Nummer gilt dann nur über die Track-Identität.
 als `***`; `null`, wenn Monitoring aus ist), `publish_url_derived` sagt, ob
 sie nach `publish_url: auto` aus `source.url` abgeleitet ist
 ([INSTALLATION.md](INSTALLATION.md#race-visionyml)).
+
+Zusätzliche Statusfelder für den lokalen Browsermonitor:
+
+| Feld | Bedeutung |
+|---|---|
+| `profile` | bereits wirksam ausgewähltes Profil, sonst `null` |
+| `configuration.path`, `api`, `analysis`, `bib`, `scene`, `storage` | im Prozess wirksamer Dateipfad und Einstellungen nach Profil-/CLI-Auflösung; keine Kopie unmaskierter Quell- oder Profil-URLs |
+| `pipeline.reader` | Klassenname des tatsächlich geladenen BIB-Lesers, sonst `null` |
+| `bib_counts.readings`, `plausible_tracks`, `scope` | Zahlenlesungen und plausible Track-Nummern der gehaltenen Tracks des aktuellen Laufs, mit explizitem Geltungsbereich |
+| `source.url` | tatsächliche Quelladresse nach Profilauflösung, Passwort und Authentifizierungswerte in Queryparametern maskiert |
+| `source.server`, `source.port`, `source.stream`, `source.rtsp_transport` | effektiver Host, Port (Standard 554), Pfad und RTSP-Transport |
+| `source.last_connected_at` | UTC des letzten erfolgreichen Probe-/Laufstarts, vor der ersten Verbindung `null`; bleibt nach Abbruch erhalten |
+| `resources.sampled_at` | UTC-Unixsekunden der letzten Linux-Auslastungsmessung, auch ohne Stream |
+| `resources.host.cpu_percent` | Gesamt-CPU 0–100 %, Delta seit dem vorigen Sekundentakt; erste Messung `null` |
+| `resources.host.memory_used_bytes`, `memory_total_bytes`, `memory_percent` | RAM: Gesamt minus `MemAvailable`, in Bytes und Prozent |
+| `resources.host.cpu_temperature_c` | optionaler erkennbarer CPU-Thermalsensor in °C, sonst `null` |
+| `resources.process.pid`, `cpu_percent`, `memory_rss_bytes`, `memory_percent` | Race-Vision-Prozess mit allen Threads: 100 % CPU je logischem Kern; RAM als RSS und Anteil am Rechner-RAM; ohne Kindprozesse |
+
+Fehlende Linux-Werte bleiben `null`. Derselbe `resources`-Snapshot steht in
+Telemetriezeilen laufender Läufe; es gibt keinen weiteren Polling-/Messdienst.
+Die API wird bereits vor Modellladen und Quellenprobe gestartet.
 
 `GET /api/v1/telemetry?seconds=1` (echte Zeile aus dem dritten Livelauf;
 `follow_up`-Rückstand 130,9 s: ein Nachfass-Auftrag wartet hinter der Basis):

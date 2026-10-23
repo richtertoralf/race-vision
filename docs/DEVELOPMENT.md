@@ -52,6 +52,20 @@ Auswertung beruht, werden deshalb als Archiv unter `artifacts/` gesichert
 
 ## Tests
 
+Headless-Status (lokale HTTP-Testports nötig, ohne Kamerastream oder Modelle):
+
+```bash
+.venv/bin/python -B -m unittest -v racevision.test_operator_status
+```
+
+Prüft mehrere LAN-/VPN-Adressen, gesperrte bzw. Loopback-/Einzel-IP-Bindung,
+abweichende API-/Review-Ports, gestoppte/deaktivierte/nicht erreichbare Dienste,
+fremde Server auf einem erwarteten Port, fehlende Routen, Review-Prozessaufruf,
+Konfigurationsvorrang, Zähler älterer APIs, Passwortmaskierung und CLI-Weitergabe.
+Die HTTP-Probes werden durch einen echten lokalen Attrappenserver ergänzt.
+`test_live_monitor.TestEffectiveMonitorStatus` sichert die im laufenden Dienst
+gemeldeten Konfigurationsfelder und den Geltungsbereich der BIB-Zähler ab.
+
 Kern (Pipeline, Tracking, Lifecycle, Rollen, M3, Verträge):
 
 ```bash
@@ -80,6 +94,54 @@ auf einem Rechner mit installiertem Dienst prüft `check` die Rechte dieses
 Kontos und meldet das Testverzeichnis als nicht schreibbar.
 Den realen Livebetrieb gegen MediaMTX beschreibt
 [LIVE_TEST_V1.md](LIVE_TEST_V1.md).
+
+Gezielter RTSP-Wiederanlauftest mit `ffmpeg`, `ffprobe` und MediaMTX ab 1.21.2
+im `PATH` (bei fehlenden Programmen übersprungen):
+
+```bash
+.venv/bin/python -B -m unittest -v racevision.test_rtsp_reconnect
+```
+
+Startet eine isolierte MediaMTX-Instanz und einen synthetischen Publisher auf
+lokalen Testports, ohne installierte Dienste zu verändern. Prüft fehlendes
+`course-live` beim Dienststart, späteren Analysebeginn, Publisher-Abbruch,
+TCP-Stillstand und MediaMTX-Neustart mit anschließender Wiederaufnahme im
+selben Dienstprozess. Die API bleibt während des Wartens erreichbar; jede
+Verbindung bekommt eine neue `run_id`. Detektor als Attrappe, kein OCR-Modell;
+kein Qualitäts- oder Übernachttest. Dauer etwa ein bis zwei Minuten,
+temporäre Dateien unter `debug/`. In einer Sandbox müssen lokale Testports
+erlaubt sein. Die Unit wird zusätzlich durch `TestStartupExitCodes` in
+`test_live_check` geprüft; der RTSP-Test startet selbst keine systemd-Unit.
+
+Browsermonitor und HTTP-Bilder (keine Modelle; lokale Testports nötig):
+
+```bash
+.venv/bin/python -B -m unittest -v racevision.test_live_monitor racevision.test_resources
+# Optional mit einer bereits vorhandenen Playwright-Installation, ohne Neuinstallation:
+PLAYWRIGHT_MODULE=/pfad/zu/node_modules/@playwright/test \
+  .venv/bin/python -B -m unittest -v racevision.test_live_monitor
+```
+
+Ohne `PLAYWRIGHT_MODULE` wird nur der Chromium-Test übersprungen. Dieser
+prüft Warten ohne Quelle, Cursor-Pagination, späte Lesung nach Trackende,
+Leader-Korrektur, Quellen-/API-Abbruch, alte Run-Bilder, Bildalter,
+Wiederverbindung, Historienlücke, neue Epoche, Export und mobiles Layout.
+Er verwendet API-Fixtures mit ausdrücklich synthetischen Beobachtungen;
+kein Genauigkeitsnachweis. Screenshots und Export unter
+`debug/browser-monitor/`. Der Chromium-Test rendert außerdem 1920 × 1080
+und 1366 × 768 jeweils mit Bild und im Wartezustand bei 300 Historieneinträgen.
+Er prüft Fenstergrenzen aller wesentlichen Bereiche und Werte, dauerhaft
+sichtbare Quelladresse/Transport, 16:9-Geometrie und dass ausschließlich die
+Historienliste scrollt. Nachweise: `desktop-<Breite>x<Höhe>-live.png`,
+`desktop-<Breite>x<Höhe>-waiting.png` und `layout-results.json` in diesem
+Verzeichnis. Die Python-Tests prüfen außerdem echte HTTP-Antworten,
+die Trennung von Tracking-/BIB-Farben und dass ein Renderer sowohl
+RTSP-Picture als auch JPEG liefert. Reale RTSP-Wiederaufnahme bleibt der
+separate Test `test_rtsp_reconnect` oben. Zusätzliche Tests sichern den
+HTTP-Zugriff während blockiertem Modellladen, Bereinigung nach Modellfehler,
+Profilvorrang, maskierte IPv6-URLs und Standardport, letzte erfolgreiche
+Verbindung, Auslastung vor dem ersten Lauf sowie CPU-Deltas, RSS,
+Rechner-RAM und fehlende/ungeeignete Temperatursensoren ab.
 
 Review-Anwendung und Review-Werkzeuge:
 

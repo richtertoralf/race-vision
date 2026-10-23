@@ -14,6 +14,13 @@ Evaluationsmaterial, keine Eingabe der Pipeline.
 | `/annotate` | BIB-Boxen auf M3-Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
 | `/holdout-review` | verblindeter Review einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
 
+**Live-Monitor:** Der Link in der Videosichtung öffnet den vorhandenen
+Livedienst auf demselben Rechner am Standardport 8780 (`/monitor`). Bei
+abweichendem API-Port die Adresse direkt öffnen. Er zeigt tatsächlich
+analysierte Bilder und BIB-Ereignisse aus der Live-API; der Review-Server
+bleibt für Offline-Daten zuständig. Einrichtung und Grenzen stehen im
+[Livebetrieb](../docs/LIVE.md#browseransicht-am-livedienst).
+
 ---
 
 ## Start
@@ -174,9 +181,8 @@ vier unten genannten.
 Liegt zu einem Lauf eine M3a-Ausgabe vor, zeigt die Oberfläche zusätzlich an,
 welche Tracks race-vision für einen späteren Leseversuch ausgewählt hat.
 
-**Was das nicht ist.** BIB Localization und BIB Recognition gibt es in der Pipeline noch nicht.
-Es gibt keine erkannte Startnummer, keine Erkennungssicherheit und nichts, was
-sich in eine umrechnen ließe. Was hier steht, ist die *Eignung*: war die Person
+**Einordnung dieser Ansicht.** Die M3a-Kandidatenansicht zeigt keine gelesene
+Startnummer und keine OCR-Sicherheit. Was hier steht, ist die *Eignung*: war die Person
 groß und vollständig genug im Bild, und wie brauchbar ist der gewählte
 Ausschnitt (Größe × Qualität × Schärfe). Der Wert heißt deshalb überall
 **M3a-Score** und nirgends BIB-Confidence. Einzelheiten:
@@ -255,8 +261,9 @@ Jeder aufbereitete M3a-Datensatz führt ein Feld `recognition`. Es ist heute
 immer `null`, weil nichts es füllt. Die bisherigen Platzhalterbegriffe
 `track_id`, `source_pts`, `bib` und `evidence` in `bibresults.py` sind keine
 implementierte OCR-Schnittstelle und kein festgelegtes öffentliches Schema.
-Eine spätere Anzeige echter BIB-Ergebnisse braucht einen eigenen Adapter für
-deren fachlichen Datenvertrag.
+Diese Platzhalter gehören nur zur M3a-Ansicht. Tatsächliche gespeicherte
+BIB-Läufe zeigt `/e2e`; aktuelle Lesungen, technische Plausibilität und
+Korrekturen zeigt der oben verlinkte Live-Monitor aus der bestehenden REST-API.
 
 Welche Ergebnisse der Kern künftig liefert und was Consumer entscheiden,
 steht in [`../docs/PIPELINE.md`](../docs/PIPELINE.md#verantwortung-der-ausgabe).

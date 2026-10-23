@@ -31,7 +31,9 @@ import sys
 import threading
 import time
 from collections import deque
+from dataclasses import asdict
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from .bib_flow import BibFlow
 from .bib_attribution import TorsoAttributor
@@ -39,6 +41,7 @@ from .bib_track import PLAUSIBLE, UNRESOLVED, Aggregation
 from .live_config import AUTO, ConfigError, LiveConfig, load, monitoring_url, redact
 from .live_state import EventLog, LiveState, utc_now
 from .moments import CapturePolicy, MomentStore
+from .resources import ResourceUsage
 from .scene import Scene
 from .scheduler import Scheduler
 from .stream import LatestFrame, StreamSource, frames_from
@@ -160,6 +163,8 @@ class LiveService:
         self._job_service: dict[int, float] = {}
         self._rates: deque[tuple[float, int, int, int, int]] = deque(maxlen=11)
         self.worker_state = "idle"
+        self.resource_usage = ResourceUsage()
+        self.resource_status = self.resource_usage.sample()
 
     # -- event / job records ---------------------------------------------------
 
@@ -177,9 +182,21 @@ class LiveService:
 
     # -- status (API) --------------------------------------------------------------
 
+    def monitor_frame(self):
+        """Expose only a rendered frame of the currently connected run."""
+        snapshot = self.monitor.snapshot() if self.monitor is not None else None
+        if (snapshot is None or not self.state.source_status["connected"]
+                or snapshot[1] != self.state.current_run):
+            return None
+        return snapshot
+
     def status(self) -> dict:
         slot, run = self.slot, self.state.runs.get(self.state.current_run or "")
+        address = urlsplit(self.config.source.url)
+        views = [view for (run_id, _), view in self.state.tracks.items() if run_id == self.state.current_run]
         source = {"id": self.config.source.id, "url": redact(self.config.source.url),
+                  "server": address.hostname, "port": address.port or 554,
+                  "stream": unquote(address.path.lstrip("/")), "rtsp_transport": self.config.source.rtsp_transport,
                   **self.state.source_status, "run_id": self.state.current_run,
                   "width": run.width if run else None, "height": run.height if run else None,
                   "live_edge": None if slot is None or slot.edge is None else round(slot.edge, 3),
@@ -187,9 +204,18 @@ class LiveService:
         return {
             "service": "race-vision", **{k: v for k, v in self.version.items()},
             "profile": self.config.profile or None,
+            "configuration": {"path": str(Path(self.config.path).resolve()) if self.config.path else None,
+                              "api": asdict(self.config.api), "analysis": asdict(self.config.analysis),
+                              "bib": asdict(self.config.bib), "scene": asdict(self.config.scene),
+                              "storage": asdict(self.config.storage)},
+            "bib_counts": {"scope": "retained tracks of current run",
+                           "readings": sum(len(view.readings) for view in views),
+                           "plausible_tracks": sum((view.bib or {}).get("status") == PLAUSIBLE for view in views)},
+            "resources": self.resource_status,
             "started_at": utc_now(self.state.started_wall), "now": utc_now(),
             "pipeline": {"running": not self.stop.is_set(), "analysis_frames": self.analysed_frames,
                          "extractor": self.config.bib.extractor if self.extractor is not None else "none",
+                         "reader": type(self.extractor).__name__ if self.extractor is not None else None,
                          "worker": self.worker_state},
             "source": source,
             "monitoring": {"enabled": self.config.monitoring.enabled,
@@ -219,6 +245,7 @@ class LiveService:
         submitted_rate = (submitted - first[4]) / span
         row = {
             "time": utc_now(), "run_id": self.run_id, "live_edge": None if edge is None else round(edge, 3),
+            "resources": self.resource_status,
             "source": {"connected": bool(self.state.source_status.get("connected")),
                        "frames_received": slot.received if slot else 0,
                        "fps_received": round((slot.received - first[1]) / span, 2) if slot else 0.0,
@@ -261,7 +288,9 @@ class LiveService:
         last_log = 0.0
         while not self.stop.wait(1.0):
             try:
+                resources = self.resource_usage.sample()
                 with self.state.lock:
+                    self.resource_status = resources
                     if self.run_id is None:
                         continue
                     row = self.telemetry_row()
@@ -421,12 +450,13 @@ class LiveService:
                     labels = self._labels(observations, frame.timestamp) if self.monitor is not None else None
                     header = self._header() if self.monitor is not None else None
                 if self.monitor is not None:
-                    self.monitor.offer(frame.image, labels, header)
+                    self.monitor.offer(frame.image, labels, header, self.run_id, frame.timestamp)
             reason = slot.error or ("stopped" if self.stop.is_set() else "end of stream")
         except Exception as exc:
             reason = f"analysis error: {type(exc).__name__}: {exc}"
             log.exception("analysis failed")
         finally:
+            reason = reason.replace(self.config.source.url, redact(self.config.source.url))
             slot.close("stopped")
             run_stop.set()
             if worker is not None:
@@ -457,15 +487,10 @@ class LiveService:
         from .live_api import LiveApi, serve
 
         config = self.config
-        if self.detector is None:
-            log.info("loading detector ...")
-            self.detector, self.tracker_factory = default_tracking(config.analysis.device, config.analysis.threads)
-        if self.extractor is None and config.bib.extractor != "none":
-            log.info("loading extractor %s ...", config.bib.extractor)
-            self.extractor = build_extractor(config.bib.extractor)
         self.storage.mkdir(parents=True, exist_ok=True)
         if config.api.enabled:
-            self.api_server = serve(LiveApi(self.state, self.status), config.api.listen, config.api.port)
+            self.api_server = serve(LiveApi(self.state, self.status, self.monitor_frame),
+                                    config.api.listen, config.api.port)
             log.info("API on http://%s:%d/api/v1/status", config.api.listen, config.api.port)
         if config.monitoring.enabled:
             from .monitor import MonitorPublisher
@@ -479,7 +504,25 @@ class LiveService:
             self.monitor.start()
             log.info("monitoring to %s", redact(target))
         threading.Thread(target=self._ticker, name="ticker", daemon=True).start()
+        try:
+            if self.detector is None:
+                log.info("loading detector ...")
+                self.detector, self.tracker_factory = default_tracking(config.analysis.device, config.analysis.threads)
+            if self.extractor is None and config.bib.extractor != "none":
+                log.info("loading extractor %s ...", config.bib.extractor)
+                self.extractor = build_extractor(config.bib.extractor)
+            self._source_loop()
+        finally:
+            self.stop.set()
+            if self.monitor is not None:
+                self.monitor.stop()
+            if self.api_server is not None:
+                self.api_server.shutdown()
+                self.api_server.server_close()
+        return 0
 
+    def _source_loop(self) -> None:
+        config = self.config
         backoff = 1.0
         last_source_warning = None
         while not self.stop.is_set():
@@ -487,6 +530,7 @@ class LiveService:
                 info = self.source.probe()
             except VideoError as exc:
                 message = str(exc).strip().splitlines()[-1] if str(exc).strip() else "unreachable"
+                message = message.replace(config.source.url, redact(config.source.url))
                 with self.state.lock:
                     self.state.source_status.update(connected=False, state="unreachable", error=message)
                 now = time.monotonic()
@@ -515,11 +559,6 @@ class LiveService:
                 with self.state.lock:
                     self.state.source_status["reconnects"] += 1
                 self.stop.wait(1.0)
-        if self.monitor is not None:
-            self.monitor.stop()
-        if self.api_server is not None:
-            self.api_server.shutdown()
-        return 0
 
 
 # -- entry -----------------------------------------------------------------------------

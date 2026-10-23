@@ -59,12 +59,24 @@ class TestInstallLifecycle(unittest.TestCase):
 
         out = self.run_script(ROOT / "install.sh")
         self.assertIn("Konfiguration angelegt", out)
-        for path in (opt / "VERSION", opt / "BUILD", opt / "racevision/live.py", etc / "race-vision.yml",
+        self.assertIn("WICHTIG: DIENST UND AUTOSTART SIND NOCH NICHT AKTIVIERT", out)
+        self.assertIn("Nach einem Rechnerneustart startet Race Vision noch NICHT automatisch.", out)
+        self.assertIn("sudo systemctl enable --now race-vision.service", out)
+        self.assertIn("race-vision --status", out)
+        self.assertIn("Autostart: enabled", out)
+        self.assertIn("Ohne Schritt 3 bleibt der Autostart deaktiviert.", out)
+        self.assertNotIn("[test] systemctl enable", out)
+        self.assertNotIn("[test] systemctl start", out)
+        for path in (opt / "VERSION", opt / "BUILD", opt / "racevision/live.py",
+                     opt / "racevision/operator_status.py",
+                     opt / "racevision/static/monitor.html", opt / "racevision/static/monitor.js",
+                     opt / "racevision/static/monitor.css", etc / "race-vision.yml",
                      etc / ".managed-by-race-vision", state / "runs", unit):
             self.assertTrue(path.exists(), path)
         self.assertTrue(cli.is_symlink())
         self.assertEqual(list(opt.glob("racevision/test_*.py")), [])      # no tests in the runtime
         self.assertIn(f"race-vision {installed_version} (commit", self.run_script(cli, "--version"))
+        self.assertIn("--status", self.run_script(cli, "--help"))
 
         # A second install never overwrites.
         self.assertIn("existiert bereits", self.run_script(ROOT / "install.sh", ok=False))

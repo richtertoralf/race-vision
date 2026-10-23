@@ -1419,3 +1419,11 @@ gtEl("gt-note").addEventListener("change", () => {
 
 el("player").addEventListener("timeupdate", () => refreshActive());
 el("player").addEventListener("seeked", () => refreshActive(true));
+// The installed live service serves its own monitor; the review stays an offline tool.
+const liveMonitorLink = document.getElementById("live-monitor");
+const liveMonitorUrl = new URL(window.location.href);
+liveMonitorUrl.port = "8780";
+liveMonitorUrl.pathname = "/monitor";
+liveMonitorUrl.search = "";
+liveMonitorUrl.hash = "";
+liveMonitorLink.href = liveMonitorUrl.href;

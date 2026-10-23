@@ -179,6 +179,9 @@ class TestStartupExitCodes(unittest.TestCase):
         unit = (ROOT / "systemd" / "race-vision.service").read_text()
         self.assertIn(f"RestartPreventExitStatus={EXIT_CONFIG}", unit)
         self.assertIn("Restart=on-failure", unit)
+        self.assertIn("RestartSec=5", unit)
+        # An absent publisher must reach the service's retry loop, without a preflight gate.
+        self.assertNotIn("ExecStartPre=", unit)
         self.assertNotIn("mediamtx.service\n", unit.replace("# Kein After=mediamtx.service", ""))
 
 

@@ -121,7 +121,7 @@ class TestCompetitionMonitor(unittest.TestCase):
     def test_status_colors_and_dense_edge_rendering_in_both_modes(self):
         import numpy as np
         from .monitor import render,STATUS_COLORS
-        self.assertEqual(STATUS_COLORS['no_attempt'],STATUS_COLORS['no_reading'])
+        self.assertNotEqual(STATUS_COLORS['no_attempt'],STATUS_COLORS['no_reading'])
         self.assertNotEqual(STATUS_COLORS['unresolved'],STATUS_COLORS['plausible'])
         image=np.full((540,960,3),180,dtype=np.uint8)
         boxes=[(-20,-20,200,400),(750,-30,980,350),(-20,400,130,600),

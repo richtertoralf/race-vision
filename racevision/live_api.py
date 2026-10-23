@@ -12,6 +12,7 @@ import json
 import logging
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
@@ -19,6 +20,11 @@ from .live_state import LiveState
 
 log = logging.getLogger("racevision.api")
 API_VERSION = "1"
+STATIC = Path(__file__).resolve().parent / "static"
+MONITOR_FILES = {"/": ("monitor.html", "text/html; charset=utf-8"),
+                 "/monitor": ("monitor.html", "text/html; charset=utf-8"),
+                 "/monitor/monitor.css": ("monitor.css", "text/css; charset=utf-8"),
+                 "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8")}
 
 
 class ApiError(Exception):
@@ -51,9 +57,10 @@ def _number(query: dict, name: str, cast=float, default=None, minimum=None, maxi
 class LiveApi:
     """Routes over a ``LiveState``; ``status_extra`` adds service facts (source, workers, monitoring)."""
 
-    def __init__(self, state: LiveState, status_extra: Callable[[], dict]) -> None:
+    def __init__(self, state: LiveState, status_extra: Callable[[], dict], monitor_frame=None) -> None:
         self.state = state
         self.status_extra = status_extra
+        self.monitor_frame = monitor_frame
 
     def handle(self, path: str, query: dict) -> dict:
         parts = [p for p in path.split("/") if p]
@@ -107,6 +114,23 @@ def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
 
         def do_GET(self):  # noqa: N802 - http.server naming
             url = urlsplit(self.path)
+            if url.path in MONITOR_FILES:
+                filename, content_type = MONITOR_FILES[url.path]
+                self.send_body((STATIC / filename).read_bytes(), content_type)
+                return
+            if url.path == "/api/v1/monitor/frame.jpg":
+                with api.state.lock:
+                    snapshot = api.monitor_frame() if api.monitor_frame is not None else None
+                if snapshot is not None:
+                    data, run_id, media_time, rendered_at = snapshot
+                    self.send_body(data, "image/jpeg", headers={
+                        "X-Race-Vision-Run": run_id or "",
+                        "X-Race-Vision-Media-Time": str(media_time),
+                        "X-Race-Vision-Rendered-At": str(rendered_at)})
+                else:
+                    self.send_body(b'{"error":"no current monitor frame; enable monitoring and wait for source"}',
+                                   "application/json", status=503)
+                return
             # Serialise under the state lock: the answer may share lists with the live state.
             with api.state.lock:
                 try:
@@ -117,12 +141,21 @@ def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
                     log.exception("api: %s failed", url.path)
                     body, status = {"error": f"internal error: {type(exc).__name__}"}, 500
                 data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            self.send_body(data, "application/json; charset=utf-8", status)
+
+        def send_body(self, data, content_type, status=200, headers=None):
             self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            for name, value in (headers or {}).items():
+                self.send_header(name, value)
             self.end_headers()
-            self.wfile.write(data)
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # A browser may navigate away during a response.
 
         def log_message(self, fmt, *args):
             log.debug("api: " + fmt, *args)

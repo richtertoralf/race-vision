@@ -86,7 +86,10 @@ Status/API: `http://127.0.0.1:8780/api/v1/status`, Tracks unter `/api/v1/tracks`
 Nummern unter `/api/v1/bibs`, Änderungen über `/api/v1/events?since=<cursor>`.
 Vertrag und weitere Endpunkte: [API](API.md). Der Monitoring-Stream wird an
 die wirksame `monitor_url` publiziert. MediaMTX muss diesen Pfad zulassen;
-Viewer/WebRTC/HLS werden dort bereitgestellt, nicht durch Race Vision.
+WebRTC/HLS werden dort bereitgestellt. Der integrierte Browsermonitor am
+API-Server ist unter `http://127.0.0.1:8780/monitor` erreichbar und benötigt
+keinen zusätzlichen MediaMTX-Player; Einrichtung und Historiengrenzen stehen
+im [Livebetrieb](LIVE.md#browseransicht-am-livedienst).
 Beispiel bei entsprechendem MediaMTX-WebRTC-Port:
 `http://127.0.0.1:8889/finish-racevision/`.
 
@@ -188,7 +191,11 @@ curl http://127.0.0.1:8780/api/v1/status       # antwortet die API?
 
 Installieren → Konfiguration anpassen → prüfen → Dienst **einmal**
 aktivieren. `enable --now` startet ihn sofort und von da an bei jedem
-Systemstart. Nach jeder späteren Änderung an `race-vision.yml`:
+Systemstart. Der Installer erinnert am Ende mit einem hervorgehobenen
+`WICHTIG`-Block daran, dass Dienst und Autostart noch nicht aktiviert sind.
+Er zeigt den Aktivierungsbefehl und die Kontrolle mit `race-vision --status`;
+danach werden `Dienst: active (running)` und `Autostart: enabled` erwartet.
+Nach jeder späteren Änderung an `race-vision.yml`:
 
 ```bash
 sudo race-vision check && sudo systemctl restart race-vision
@@ -265,8 +272,85 @@ MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
 |---|---|
 | `race-vision --version` | installierte Version und Herkunft, z. B. `race-vision 0.1.0 (commit 3273425, branch main, install.sh 2026-…)`; im Checkout `(checkout, commit …)` |
 | `race-vision --upgrade [--source PFAD]` | Upgrade wie oben |
+| `race-vision --status [--config PFAD]` | rein lesende Dienst-, Quellen- und Browserübersicht mit automatisch ermittelten IPv4-Adressen; auch `race-vision status` |
 | `race-vision check [--config PFAD] [--config-only]` | Konfigurationstest, siehe [unten](#konfiguration-prüfen) |
 | `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf); ungültige Konfiguration → Exit-Code 2 |
+
+### Status auf einem headless Server
+
+```bash
+race-vision --status
+# Im Checkout, auch vor Installation dieser CLI-Erweiterung:
+./race-vision --status
+```
+
+Die Ausgabe gliedert sich in Installation/Dienst, Kamera/Analyse,
+wirksame Konfiguration und Browseransichten. Sie liest systemd, die vorhandene
+Status-API und bei ausreichenden Rechten die Betreiberdatei. Sie lädt keine
+Modelle, probiert keinen Kamerastream und startet oder verändert keinen Dienst.
+Ein fehlendes `course-live` wird als `WAITING_FOR_SOURCE` ausgegeben; der
+Statusbefehl funktioniert dabei ohne Kamera. Autostart (`enabled`/`disabled`)
+und aktueller Dienstzustand (`active`/`inactive`/`failed`) stehen getrennt.
+
+Vorhandene Browserseiten werden anhand lauschender Ports und tatsächlicher
+HTTP-Antworten ermittelt. `ip -j -4 address show up` liefert aktive
+IPv4-Adressen einschließlich mehrerer LAN-Schnittstellen und VPN, `ss -H -ltn`
+die aktuellen Bind-Adressen. Loopback, Link-Local, heruntergefahrene Interfaces
+und erkennbare interne Container-Bridges werden nicht als Netzadressen beworben.
+Die Review-Anwendung wird zusätzlich über ihren Prozessaufruf erkannt, auch mit
+anderem `--host`/`--port`. Ein fremder Webserver auf Port 8770 gilt nicht als Review.
+Fehlen Netzwerkdaten oder lässt sich eine Adresse nicht per HTTP prüfen, werden
+keine scheinbar erreichbaren Netz-URLs erfunden.
+
+Beispieladressen aus Dokumentationsnetzen, keine Produkteinstellung:
+
+```text
+Browseransichten
+  Dashboard: nicht implementiert (Status/Telemetrie im Live-Monitor)
+  Status/API: aktiv
+    http://192.0.2.10:8780/api/v1/status  [eth0]
+    http://198.51.100.10:8780/api/v1/status  [wg0]
+  Live-Monitor: aktiv
+    http://192.0.2.10:8780/monitor  [eth0]
+    http://198.51.100.10:8780/monitor  [wg0]
+    Browserseite bleibt aktiv; Livebild und RTSP-Publish sind deaktiviert.
+  Review: nicht gestartet
+```
+
+Bindet ein Dienst ausschließlich an Loopback, steht ausdrücklich **nur
+Loopback; vom entfernten Browser nicht erreichbar** vor seiner lokalen
+Diagnose-URL. Bei Bindung an genau eine Server-IP erscheint nur diese Adresse;
+bei `0.0.0.0` werden die geprüften passenden Serveradressen ausgegeben. Die
+Prüfung erfolgt vom Server aus: Firewall und LAN-/VPN-Zugang des Browserrechners
+müssen den Zugriff ebenfalls erlauben. Für einen gestoppten Dienst oder eine
+nicht vorhandene Route wird keine anklickbare Netz-URL angezeigt.
+
+Tatsächliche Routen: Live-Monitor `/monitor` (Alias `/`), Status-API
+`/api/v1/status`; beim separat laufenden Review-Server Videosichtung `/`,
+BIB-Lauf-Review `/e2e`, Annotation `/annotate`, Holdout-Review `/holdout-review`.
+Ein separates Dashboard ist nicht implementiert. Review gehört nicht zur
+installierten Analyselaufzeit und läuft unabhängig davon. Der Befehl meldet
+`aktiv`, `deaktiviert`, `nicht gestartet`, `nicht erreichbar` und
+`nicht implementiert` entsprechend dem feststellbaren Zustand.
+
+Die laufende API ist maßgeblich für Profil, Quelle und Einstellungen;
+Dateiänderungen seit dem Dienststart werden nicht als aktive Werte ausgegeben.
+Der aktive `--config`-Pfad kommt aus Prozess/systemd bzw. API.
+`--status --config PFAD` dient als Fallback für Dateicheck und Discovery, wenn
+kein aktiver Pfad gemeldet wird. Zugangsdaten in ausgegebenen URLs werden
+maskiert. Ist die Betreiberdatei für den Aufrufer nicht lesbar, steht dort
+`nicht geprüft`; die API- und Browserabfrage funktioniert trotzdem ohne sudo.
+Ein `OK` beim Dateicheck bezeichnet nur YAML/Schema und ersetzt weder
+`race-vision check` noch eine Netzwerk-/Modellprüfung.
+
+BIB-Lesungen und plausible Track-Nummern sind getrennte Zähler über die noch
+gehaltenen Tracks des aktuellen Laufs. Sie sind kein Wettkampf-Gesamtzähler
+und keine verifizierten Teilnehmeridentitäten. Alte Telemetrie eines
+getrennten Laufs wird nicht als aktuelle Geschwindigkeit ausgegeben.
+Bei älteren laufenden APIs werden fehlende Felder als nicht gemeldet
+gekennzeichnet; BIB-Zähler können aus der vorhandenen Track-API kommen.
+Rückgabe: 0, wenn Dienstzustand oder Live-API ermittelt wurde (auch wartend
+oder gestoppt); 1, wenn beides nicht feststellbar ist; 2 bei falschem Aufruf.
 
 ## Konfiguration prüfen
 

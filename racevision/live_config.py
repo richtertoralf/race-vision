@@ -113,13 +113,17 @@ SECTIONS = {
 
 
 def redact(url: str) -> str:
-    """A URL without its password, for logs and the API."""
+    """Mask URL passwords and authentication query values for logs and the API."""
     if not url:
         return url
+    url = re.sub(r"([?&](?:password|pass|token|access_token|secret|api_key)=)[^&#]*", r"\1***", url,
+                 flags=re.IGNORECASE)
     parts = urlsplit(url)
     if parts.password is None:
         return url
     host = parts.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
     if parts.port:
         host += f":{parts.port}"
     return urlunsplit((parts.scheme, f"{parts.username}:***@{host}", parts.path, parts.query, parts.fragment))

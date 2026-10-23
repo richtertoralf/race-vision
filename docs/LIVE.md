@@ -280,6 +280,32 @@ Der Name `captured_at` bleibt aus PR #15; der Auftrag nannte dieselbe Größe
 
 ## Überlast, Fehler und Wiederanlauf
 
+### Start vor Verfügbarkeit der Quelle
+
+Der Dienst kann am Vorabend starten, auch wenn der konfigurierte MediaMTX-Pfad
+(etwa `course-live`) noch keinen Publisher hat oder der RTSP-Server noch nicht
+erreichbar ist. Maßgeblich ist die effektive Quell-URL: Ein ausgewähltes Profil
+überschreibt `source.url`. Die Quelle wird ohne Versuchslimit erneut geprüft;
+nach ihrer Wiederkehr beginnt die Analyse automatisch. Zur Retry-Pause kommen
+die Zeit für Probe und Decoderstart hinzu.
+
+Während des Wartens antwortet die API: `pipeline.running = true`,
+`source.connected = false`, `source.state = unreachable` und `source.error`
+enthält den letzten Probe-Fehler. Nach einem Laufende steht zunächst
+`disconnected`, nach dem nächsten fehlgeschlagenen Probe `unreachable`.
+`connected` bedeutet, dass Probe und Laufstart erfolgreich waren; tatsächliche
+Bildverarbeitung ist an `source.frames_received`, `source.last_frame_at` und
+`pipeline.analysis_frames` erkennbar. Bei jeder Neuverbindung entsteht eine
+neue `run_id`; die zuletzt beendete bleibt während des Wartens im Status stehen.
+
+Eine fehlende Quelle benötigt keinen systemd-Neustart. Die Unit hat keinen
+Netzwerk-Preflight und keine Abhängigkeit von einem lokalen MediaMTX-Dienst.
+`Restart=on-failure` mit `RestartSec=5` fängt Prozessfehler ab;
+`RestartPreventExitStatus=2` sperrt Wiederholungen bei Konfigurationsfehlern.
+`race-vision check` ist eine separate Diagnose, keine Startbedingung der Unit.
+
+### Meldungen und Fehlerfälle
+
 Bei nicht erreichbarer Quelle bleiben die Retry-Pausen unverändert bei
 1, 2, 4, 8, 16 und danach dauerhaft 30 Sekunden. Der erste Fehler und die
 frühen Backoff-Schritte erscheinen als WARNING. Im 30-Sekunden-Dauerretry
@@ -297,7 +323,7 @@ beginnt die Log-Drosselung beim nächsten Ausfall neu.
 | RTSP nicht erreichbar (Pfad ohne Publisher, Host weg) | `probe` (ffprobe, 15 s) scheitert → `source.state = unreachable` mit Fehlertext; neuer Versuch nach 1, 2, 4, 8, 16, 30, 30 … s; der Dienst läuft weiter | Status, Journal | *gemessen*: MediaMTX 404, Wiederholungen bis 30 s |
 | RTSP-Abbruch (Publisher beendet) | Leser endet, Lauf endet (`run_ended`, Grund `end of stream`), Tracks werden abgeschlossen, wartende Aufträge `skipped: run_ended`; danach wie oben | Ereignisse, `jobs.jsonl` | *gemessen* |
 | Stream steht (TCP offen, keine Daten) | ffmpeg-Socket-Zeitlimit 10 s → Lauf endet; Grund wird ebenfalls als `end of stream` protokolliert | wie oben | *gemessen* im Handtest: Ende nach 10,4 s |
-| MediaMTX-Neustart | erwartet wie Abbruch plus „nicht erreichbar“, bis MediaMTX wieder da ist | – | **ungetestet** (gemeinsamer MediaMTX nicht neu gestartet) |
+| MediaMTX-Neustart | Lauf endet; erneute Probes, bis Server und Publisher wieder verfügbar sind, dann neuer Lauf | Status, `run_ended`, `run_started` | Integrationstest mit isolierter Instanz (`test_rtsp_reconnect`); gemeinsamer MediaMTX nicht neu gestartet |
 | Wiederkehr der Quelle | nächster erfolgreicher `probe` → neuer Lauf, neue `run_id`, Track-IDs von vorn | `run_started` | *gemessen* |
 | Leser wirft eine Ausnahme | Auftrag `skipped: extractor_error: <Typ>`, nächster Auftrag | `jobs.jsonl`, Journal | *gemessen* im Handtest (7 von 14 Aufträgen) |
 | Extraktion überlastet | aussichtsreichste Momente zuerst, je Track höchstens 2 wartend (`superseded`), ältere als die längste Consumer-Verzögerung `stale`; die Schlange bleibt kurz ([OVERLOAD_V1.md](OVERLOAD_V1.md)) | `jobs.age_at_start_s`, `backlog_s`, `load`, Ausgänge | *gemessen* 2026-09-27: vorher Rückstand bis 666 wartend/300 s; mit der Regel höchstens 30 wartend, ausgewertete Momente im Median 3–5 s alt; `superseded` und `stale` live aufgetreten |
@@ -347,6 +373,149 @@ wie bei ffmpeg gibt es bewusst nicht: Die Analyse hängt nie zurück, sie lässt
 Bilder aus; Rückstand gibt es nur in der Extraktion.
 
 ## Monitoring-Stream
+
+### Browseransicht am Livedienst
+
+`http://127.0.0.1:8780/monitor` (auch `/`) zeigt das analysierte Livebild und
+rechts die chronologischen BIB-Ereignisse. Der API-Port ist über `api.port`
+konfigurierbar. Die Review-Startseite verlinkt auf den Livedienst desselben
+Rechners am Standardport 8780; bei abweichendem API-Port die Adresse direkt
+öffnen. Die Review-Anwendung muss für den Live-Monitor nicht laufen und wird
+auch nicht mit dem Dienst installiert.
+
+Der Browser aktualisiert Bild, Status und Ereignisse ungefähr einmal pro
+Sekunde; das HTTP-Bild ist stets der letzte vorhandene Analyseframe. Die
+Analyse- und RTSP-Publishraten bleiben über die bestehenden Einstellungen
+bestimmt.
+
+Die API startet vor dem Laden der Erkennungsmodelle und vor dem ersten
+RTSP-Verbindungsversuch. Die Oberfläche zeigt bereits dann „Warte auf Stream“;
+weder eine aktive Quelle noch eine erfolgreiche Modellinitialisierung sind
+Voraussetzung für den ersten HTTP-Zugriff. Ein Modellfehler beendet den
+Prozess weiterhin als Laufzeitfehler für systemd; der früh gestartete
+API-Server wird dabei geschlossen. Nach erfolgreichem Modellstart laufen
+die vorhandenen, unbegrenzten RTSP-Retries weiter.
+
+Unter dem Bild stehen Rechner-CPU und -RAM sowie CPU/RAM des Race-Vision-
+Prozesses. Der vorhandene Sekundenticker liest dafür `/proc/stat`,
+`/proc/meminfo`, `/proc/self/statm` und die CPU-Zeit des eigenen Prozesses;
+die Messung läuft auch ohne Quelle. Rechner-CPU bedeutet Anteil an der
+Gesamtkapazität (0–100 %), Prozess-CPU 100 % je ausgelastetem logischem Kern,
+also gegebenenfalls mehr als 100 %. Prozess-RAM ist RSS, Kindprozesse wie
+ffmpeg sind nicht darin enthalten. Rechner-RAM ist Gesamt minus
+`MemAvailable`, also unter Berücksichtigung zurückgewinnbarer Caches.
+Ein eindeutig als CPU-Sensor erkennbarer Linux-Thermalsensor wird zusätzlich
+angezeigt; ohne Sensor bleibt die optionale Temperatur weg. Fehlende Werte
+erscheinen als „—“, veraltete Messwerte als solche, niemals als erfundene Null.
+Es sind keine zusätzlichen Pakete, Agenten oder Messdienste erforderlich.
+
+Der dauerhaft sichtbare Bereich **Wirksame Konfiguration** zeigt nur lesend das
+ausgewählte Profil (oder direkte Quellkonfiguration), den tatsächlich
+verwendeten Pfad, die RTSP-Quelladresse mit Server und Port, Transport,
+Verbindungsstatus, letzte erfolgreiche Verbindung (UTC) und Version.
+Die Werte stammen aus dem aufgelösten `LiveConfig` des laufenden Dienstes;
+Profil- und CLI-Vorrang sind bereits angewendet. Es wird keine YAML-Datei im
+Browser neu interpretiert. Die Anzeige maskiert Benutzername und Passwort;
+die bestehende API maskiert das Passwort. Bei einer URL ohne expliziten Port
+zeigt der Monitor den tatsächlich verwendeten RTSP-Standardport 554 an.
+„Letzte Verbindung“ ist der Zeitpunkt des letzten erfolgreichen Probe-/
+Laufstarts, keine Garantie für einen bereits analysierten Frame; der Wert
+bleibt beim Abbruch erhalten und wird nach Wiederverbindung aktualisiert.
+Vor der ersten erfolgreichen Verbindung steht „Noch keine Verbindung“.
+
+**Kompaktes Desktoplayout.** Ab 1.000 CSS-Pixeln Fensterbreite ist die Seite
+auf die verfügbare Fensterhöhe begrenzt: schmale Kopfzeile mit Version und
+Verbindungsstatus, links das höhenbegrenzte 16:9-Bild samt Legende, rechts
+die BIB-Historie. Analyse-/Rechnerwerte und die Streamkonfiguration stehen
+darunter. Quelladresse, Stream und Transport sind ohne Aufklappen sichtbar.
+Bei vielen Beobachtungen scrollt nur die Historienliste; Bild und wesentliche
+Statuswerte werden nicht aus dem Fenster gedrängt. Das gilt auch während des
+Wartens auf die Quelle. Auf schmalen Mobilfenstern ordnen sich die Bereiche
+untereinander an; dort bleibt vertikales Seitenscrollen möglich.
+Die Änderung betrifft HTML/CSS und Darstellung, nicht Medien- oder
+Erkennungsverarbeitung. Die vorhandene Ansicht bleibt `/monitor`; eine
+separate Dashboard-Route wird nicht eingeführt.
+
+Bestandsaufnahme und kleinste Erweiterung des bisherigen Standes 0.1.3:
+
+| Wunsch | Bereits vorhanden / wiederverwendet | Ergänzt |
+|---|---|---|
+| Analysiertes Livebild | `LiveService._labels`, ein Monitor-Renderer auf den tatsächlich analysierten Bildern; RTSP-Publisher nach MediaMTX | HTTP-JPEG desselben gerenderten Bildes und Browserseite am vorhandenen API-Server; keine zweite Dekodierung oder Inferenz |
+| Personenboxen, BIB und Farben | Personenboxen, Track-ID, BIB-Leader, BIB-Farben und Detailinformationen | Boxfarbe für tatsächlichen Tracking-Lifecycle getrennt von der BIB-Farbe der Beschriftung; `no_attempt` und `no_reading` unterscheidbar, Legende |
+| Beobachtungen nach Bildaustritt | `bib_reading`, `bib_candidates_changed`, `bib_plausible`, Late Binding und Trackdetails; beendete Tracks 15 min gehalten | Seitliche Ereignisliste, die nach Trackende und Quellenabbrüchen bestehen bleibt; Seiten mit 50 Einträgen, Live-Folgen und JSON-Export |
+| Zeitpunkt, Qualität, Korrekturen | UTC `recorded_at`, Bildzeit `media_time`, Wissenszeit `known_at`, Track/Run, OCR-Score, Bildzahl, Stütze und unveränderliche Änderungsereignisse | Anzeige dieser Fakten, sichtbare Leader-/Statusänderungen; keine Umrechnung in angebliche Richtigkeitswahrscheinlichkeit |
+| Stream und Leistung | Status-API, Telemetrie, Reconnect-Zähler, Laufende mit Grund | Gemeinsame Anzeige von Quellzustand, Analyse-/Quellrate, Analyseabstand, OCR-Rückstand, wartenden Aufträgen und Verbindungsenden |
+| Offline-Review | Videosichtung, M3a-Kandidatenansicht, `/e2e` für gespeicherte BIB-Läufe | Link zum Livedienst; kein Umbau der Offline-Ansichten in eine zweite Live-Pipeline |
+
+**Betreiberstart.** In der installierten `/etc/race-vision/race-vision.yml`
+die vorhandenen Einträge anpassen (übrige Einstellungen beibehalten):
+
+```yaml
+profile: ""                       # ein Profil würde source.url überschreiben
+source:
+  id: course01
+  url: rtsp://127.0.0.1:8554/course-live
+  rtsp_transport: tcp
+monitoring:
+  enabled: true
+  publish_url: auto               # course-live → course-racevision
+api:
+  enabled: true
+  listen: 127.0.0.1               # Browser auf demselben Rechner
+  port: 8780
+```
+
+MediaMTX darf entfernt stehen: dann die Quelladresse entsprechend ändern.
+Das Monitoring bleibt der vorhandene RTSP-Publisher; MediaMTX muss das
+Publizieren des abgeleiteten Pfads erlauben. Ein Publish-Fehler blockiert
+das lokale HTTP-Bild und die Analyse nicht. Für das Browserbild sind weder
+HLS/WebRTC-Konfiguration noch Browser-RTSP-Plugins erforderlich.
+
+```bash
+sudo race-vision check --config-only
+sudo systemctl restart race-vision
+journalctl -u race-vision -f
+# Danach im lokalen Browser: http://127.0.0.1:8780/monitor
+```
+
+Der Dienst darf bereits am Vorabend laufen: bei fehlendem `course-live`
+bleibt die Browserseite mit „Warte auf Stream“ und Fehlertext erreichbar.
+Bei Wiederkehr startet die Analyse automatisch. Nach Unterbrechungen bleibt
+die Liste erhalten, eine neue Verbindung erhält eine neue `run_id`.
+Tracking-IDs sind nur innerhalb eines Laufs eindeutig. Die Box ist gelb für
+`provisional`, blau für `confirmed`; die BIB-Beschriftung ist grau für
+`no_attempt`, violett für `no_reading`, rot für `unresolved` und grün für
+`plausible`. `confirmed` sagt nichts über die Nummer aus; `plausible` ist
+keine menschlich verifizierte Identität.
+
+**Zeiten und Rückstand.** Die Liste folgt der Ereignisreihenfolge, nicht der
+Bildzeit: eine verspätete Lesung über eine bereits verschwundene Person kommt
+später hinzu. UTC ist der Zeitpunkt der Meldung, keine vermessene
+Kamera-Aufnahmezeit. Bild-/Wissenszeiten sind Mediensekunden des jeweiligen
+Laufs. Analyseabstand ist die Differenz zur Live-Kante; OCR-Rückstand ist das
+Alter des ältesten wartenden Auftrags, keine geschätzte Restdauer. Während
+des Wartens werden alte Telemetrieraten nicht als aktuelle Leistung angezeigt.
+Bildalter wird separat angezeigt; bei Quellen-/API-Ausfall, einem alten
+Run-Bild oder mehr als zehn Sekunden ohne neues Renderbild wird das Bild
+ausgeblendet. Ein stehengebliebenes Bild gilt damit nicht als Live-Nachweis.
+
+**Historiengrenzen.** Die Browserseite liest den vorhandenen Ereignis-Cursor
+mit Pagination, dedupliziert Meldungen und setzt nach API-Abbrüchen fort.
+Quellenabbrüche löschen die Browserliste nicht. Ein Dienstneustart erzeugt
+eine neue Epoche; bereits empfangene Browsermeldungen bleiben mit ihrer
+Herkunft erhalten. Die API hält 100.000 Ereignisse, der Browser höchstens
+100.000 angezeigte BIB-/Laufende-Einträge. Speicherlücken und Begrenzungen
+werden ausdrücklich gemeldet. Beim Neuladen der Seite wird die noch
+verfügbare API-Historie neu eingelesen; Browserdaten werden nicht dauerhaft
+gespeichert. Der JSON-Export sichert die empfangenen Meldungen einschließlich
+Lückenhinweisen. Vollständige, dauerhafte Ereignisse stehen weiterhin in
+`<storage.dir>/runs/<run_id>/events.jsonl`; eine Archivansicht über mehrere
+Dienstneustarts ist nicht Bestandteil dieser kleinen Erweiterung.
+
+API und Browsermonitor haben dieselbe Bind-Adresse und keine Anmeldung.
+Für einen anderen Rechner im vertrauenswürdigen Netz `api.listen` passend
+setzen und `http://<Race-Vision-Rechner>:8780/monitor` öffnen
+([Installation](INSTALLATION.md#ports-und-netz)).
 
 ### Bestandsaufnahme und Wettkampfansicht, 2026-10-07
 
@@ -411,8 +580,10 @@ ist höchstens Folgearbeit, hier nicht implementiert. Streamprofile sind unverä
   eigene Dekodierung. Bei ~1 analysiertem Bild/s ruckelt der Stream sichtbar.
 - **Inhalt**, nur vorhandener Zustand: Personenbox und permanente technische
   Track-ID `T<id>`. Standard: `T4039  84 ✓`, `T4906  3 ?` oder `T12  —`.
-  Grau = `no_attempt`/`no_reading` (keine Ziffernlesung), rot = `unresolved`,
-  grün = `plausible`. Das Häkchen ist keine verifizierte richtige BIB;
+  BIB-Beschriftung: grau = `no_attempt`, violett = `no_reading`
+  (keine Ziffernlesung), rot = `unresolved`, grün = `plausible`.
+  Boxfarbe: gelb = Tracking-`provisional`, blau = Tracking-`confirmed`.
+  Das Häkchen ist keine verifizierte richtige BIB;
   Track-`confirmed` wird nicht als BIB-Bestätigung ausgegeben.
 - **Kompakte Zusatzzeile:** `OCR 16/15` bedeutet ausgeführte eigene
   Versuche / zugeordnete Ziffernlesungen. Lesungen sind keine Anzahl erfolgreicher Jobs und können

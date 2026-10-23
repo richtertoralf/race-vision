@@ -177,7 +177,7 @@ class LiveState:
         self.tracks: dict[tuple[str, int], TrackView] = {}
         self.telemetry: deque[dict] = deque(maxlen=telemetry_rows)
         self.source_status: dict = {"connected": False, "state": "starting", "error": None,
-                                    "reconnects": 0, "last_frame_at": None}
+                                    "reconnects": 0, "last_frame_at": None, "last_connected_at": None}
         self.started_wall = time.time()
 
     # -- runs --------------------------------------------------------------
@@ -186,7 +186,8 @@ class LiveState:
         run = RunView(run_id, self.source_id, time.time(), width, height, source_fps)
         self.runs[run_id] = run
         self.current_run = run_id
-        self.source_status.update(connected=True, state="connected", error=None)
+        self.source_status.update(connected=True, state="connected", error=None,
+                                  last_connected_at=utc_now(run.started_wall))
         self.events.emit("run_started", source_id=self.source_id, run_id=run_id, track_id=None,
                          media_time=None, known_at=None, width=width, height=height,
                          source_fps=round(source_fps, 3))

@@ -553,6 +553,11 @@ class TestSourceRetryLogging(unittest.TestCase):
         _, _, records = self.serve_script([object()], ["analysis error: ValueError: bad frame"])
         self.assertFalse(any(r.getMessage().startswith("source lost ") for r in records))
 
+    def test_probe_errors_mask_credentials_in_logs_and_source_status(self):
+        _, states, records = self.serve_script(["cannot read rtsp://user:secret@localhost/cam"])
+        self.assertNotIn("secret", str(states))
+        self.assertNotIn("secret", str([r.getMessage() for r in records]))
+
 
 if __name__ == "__main__":
     unittest.main()

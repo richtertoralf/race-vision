@@ -95,7 +95,12 @@ Die Bildstimmenregel zeigt das Risiko eines Vergleichs allein am alten
 Meldungszeitpunkt: Dort ist 3221 noch offen, später reichen zwei falsche volle
 Lesungen gegen eine richtige 322 zur Freigabe. Das ist keine erfolgreiche
 Beseitigung des zugrundeliegenden Fehlermusters. Die visuelle Referenz bleibt
-an ihren dokumentierten Einzelbildern verankert.
+an ihren dokumentierten Einzelbildern verankert. Zusätzlich wurde die spätere
+T1082-Lesung bei Medienzeit 1399,750 / Wissenszeit 1400,464 s aus dem archivierten
+Video extrahiert und visuell geprüft: gedruckte BIB **322**, gemeldete **3221**.
+Dieser [zusätzliche Bildbeleg](../review/linda_results/20261025-rule-comparison/supplemental-visual-review.json)
+bestätigt den späteren Fehler der Bildstimmenregel. Er verändert nicht die
+ursprüngliche 80er-Referenz oder deren Zählwerte.
 
 ## Kurze Sichtfenster, Kosten und Aussagegrenze
 

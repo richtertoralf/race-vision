@@ -1,0 +1,571 @@
+{
+  "created_wall": 1791276267.127839,
+  "source_identity": "operator OBS stream finish-live; original OBS video unavailable",
+  "scope": "external stream-copy segments and model weights; retained at listed local example paths; media is not duplicated in raw-data archive",
+  "files": [
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/doctr/models/db_mobilenet_v3_large-21748dd0.pt",
+      "size_bytes": 16991778,
+      "sha256": "21748dd02c0e40475d9ea53e72817c4f08ba90adea5231d0dc2c1a65d7d6b4e1",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/doctr/models/db_resnet50-79bd7d70.pt",
+      "size_bytes": 102021912,
+      "sha256": "79bd7d702506703b89cf11afa42d12aebf5cf25c3618e6ffd5f85772240ca483",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/doctr/models/parseq-56125471.pt",
+      "size_bytes": 95457349,
+      "sha256": "56125471b17e660253c4179c3fbf3c906c34606d898148895dbb84db257d98ba",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/huggingface/hub/models--PekingU--rtdetr_v2_r18vd/snapshots/5650961749fa93567c0d46fc7f43ea4f9e914107/config.json",
+      "size_bytes": 5437,
+      "sha256": "ed051ec77cb41c5d9d5e3af21a979b1e890599dfd68434d7636ff82ded4c1527",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/huggingface/hub/models--PekingU--rtdetr_v2_r18vd/snapshots/5650961749fa93567c0d46fc7f43ea4f9e914107/model.safetensors",
+      "size_bytes": 80904640,
+      "sha256": "d18309d0d7ea57048138885c4c6ecfcb1e24506fc6153b94ad484f8ab62c7115",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0000.mkv",
+      "size_bytes": 156262997,
+      "sha256": "beffd42167c111275f56b4e3b8db1695febc2d348b8c4c4ad5276f3773b09ac4",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0001.mkv",
+      "size_bytes": 156246602,
+      "sha256": "f46eee3d8fac19b262f16e904e6a3e8e9e55894738d4150c61f893f3e607a4fb",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0002.mkv",
+      "size_bytes": 156172776,
+      "sha256": "07d90b3649bec7b3923efc8db66110c6e892de8a1cf797fcf1685bc682b408e6",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0003.mkv",
+      "size_bytes": 156215931,
+      "sha256": "ea95693ac2e064de7d9e084ea850fb9453451c1bf5c02b5694665c7be29ef054",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0004.mkv",
+      "size_bytes": 156219151,
+      "sha256": "9f1c8daae55f0417f6a76c2464a2e2491668258489eecd37b0b5d790d4733699",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0005.mkv",
+      "size_bytes": 156210787,
+      "sha256": "46e65883aefb4bccd14f1dbff49b0fac17467d513d98ea9f9d20a39e203486cf",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0006.mkv",
+      "size_bytes": 158817993,
+      "sha256": "025caa85e1d8d5a96a32c6aeab8230ee8da37cc7a44dcd31d51ded8f2261f5e3",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0007.mkv",
+      "size_bytes": 156217903,
+      "sha256": "8432741d2b59f7b47a2d53c112e2a357c1b7e9baaa4690f654bbafa0008bc519",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0008.mkv",
+      "size_bytes": 156218029,
+      "sha256": "2f50716cb9e384a723fe8664d22ca76ffd0e819eb2d883ee308f87be69b0ebb0",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0009.mkv",
+      "size_bytes": 156212380,
+      "sha256": "1264d7fea5c863e80c7cf3ed0faa462f7448e6d9951040cbe0135b26b505ebed",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0010.mkv",
+      "size_bytes": 156219678,
+      "sha256": "d75189e32560c5b712a60d702cbb41ce60d6e4c5c968336b4dccde47561a38bb",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0011.mkv",
+      "size_bytes": 156218176,
+      "sha256": "5422247579185d5aa1dc5cf220cbb2981f8ca58eb9d7f00c05c29328be03fbe4",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0012.mkv",
+      "size_bytes": 156205708,
+      "sha256": "bdaa1d3a4523549659556aa8d2718e1231152bca2e77dc1c00074e3a6665f224",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0013.mkv",
+      "size_bytes": 156212313,
+      "sha256": "ac31b50e7a1552da6c7c10d360a0dcfedd51b2e3105bda4fbaa5ca7fe56bf5cf",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0014.mkv",
+      "size_bytes": 156227533,
+      "sha256": "236289d721f19b3701a020ca5401c157e8328c8864c2cd3d6bc8cc216e8fa595",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0015.mkv",
+      "size_bytes": 156245483,
+      "sha256": "2ade16fc784cd6d366a528e4b83ea259a959b030730f695368b5894e182e1dda",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0016.mkv",
+      "size_bytes": 156173478,
+      "sha256": "defed1e228900ed2c3f0bce4ebd4d488a8d7fab440448dac49f5dd130dd7c212",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0017.mkv",
+      "size_bytes": 156228412,
+      "sha256": "7d17c18215576a95e8a964159fa53a8d145d91bccfbaad4718837520bac3391d",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0018.mkv",
+      "size_bytes": 156205484,
+      "sha256": "6bd78499c0db3573727d77a76ade85123018fcc1be6efd013cb36ba50e517577",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0019.mkv",
+      "size_bytes": 156212404,
+      "sha256": "d8c163fc51d3dfb18b151fe58da373271e5cb6598b16e893a8f189597812e756",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0020.mkv",
+      "size_bytes": 156236044,
+      "sha256": "2e4fb2db290c6baea309737ac33fc316937d84b9eaefab00d8172c0370426ca9",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0021.mkv",
+      "size_bytes": 156194107,
+      "sha256": "c45a8b2bc2688ecf619cc643bb1043f391934d6ed21ff18a301ddf16984f6f69",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0022.mkv",
+      "size_bytes": 156240818,
+      "sha256": "e60f1eefbd50afd21e6af19736930dc6d7609fd8281fa449dbc390e1d1540fd5",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0023.mkv",
+      "size_bytes": 156215042,
+      "sha256": "1e980471025566e481cd688830b59fdf826c17b61f851d114e2e153e0483016c",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0024.mkv",
+      "size_bytes": 156200572,
+      "sha256": "a58ceeca328547028b4343de43dd7410288a5db1ea46a12d9e2e30b37b9efcac",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0025.mkv",
+      "size_bytes": 156205208,
+      "sha256": "d9078d7d7d7540acd35602f430aee274eef8de54dee28889cd24cdab392211d4",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0026.mkv",
+      "size_bytes": 156223879,
+      "sha256": "71443adf06cd0e4c23042a8233ae9a223fdeaaf930187703cab210326444ea35",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0027.mkv",
+      "size_bytes": 156218467,
+      "sha256": "6c21372c179a116bac53a1f2fb122f97aff3eb90b430e38b4baad096a615f27b",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0028.mkv",
+      "size_bytes": 156277093,
+      "sha256": "3f3f4712b5bdcc6050e1db99ab3fab686a936903cf77358ad38a07d1a3325497",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0029.mkv",
+      "size_bytes": 156136430,
+      "sha256": "855348e9aec72a84a6f3cc742a1538347be49406a5d4129c7dc49ae348b0bfe3",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0030.mkv",
+      "size_bytes": 156225612,
+      "sha256": "f5804897aad5e88e28e658c78144b7acf8f2b45e54c946e3980fe99966b1736d",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0031.mkv",
+      "size_bytes": 156228941,
+      "sha256": "38262133e8c6a41e9fbcf8c328998c383accdbf75c881593ba09ffdd9e15d79b",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0032.mkv",
+      "size_bytes": 156194170,
+      "sha256": "d133ea28ece4b2ca67e9ed84fdabb656922950bfc61b6f07566e677f357b7de9",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0033.mkv",
+      "size_bytes": 156218261,
+      "sha256": "2e88f4e5d39a8dcf304eb5f619730f9b63260268460d5df40967e150267221e4",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0034.mkv",
+      "size_bytes": 156217815,
+      "sha256": "677fd85f51a639156229b45bad6b46440b0da0d0d0eb8620ae640f6cc8255ad8",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0035.mkv",
+      "size_bytes": 156208935,
+      "sha256": "b1a552633be1ac1481754659ac5143b885bf6731ab94dbe0c0d3d5feaea3ca03",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0036.mkv",
+      "size_bytes": 156219813,
+      "sha256": "b926efb76c0473f3b279faa1f98e2fbc1525e88b2fb6c2bfd8f1d09a35fcd4df",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0037.mkv",
+      "size_bytes": 156236279,
+      "sha256": "19eb989c30af888ef52c998d8e783f8002dec999c46b6c36f43f49c5f66e1532",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0038.mkv",
+      "size_bytes": 156194981,
+      "sha256": "817173b7a239e642a671eeddb7a8df8a8c3db14e91e5c48930e5cd73d3b8fa00",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0039.mkv",
+      "size_bytes": 156213805,
+      "sha256": "8503797d7b53fb9472b4de0e6e21f0fc840764979e9c8f5bb76a6af5f59edee2",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0040.mkv",
+      "size_bytes": 156210623,
+      "sha256": "2ee5fdf31224df6a5e444bd19c2069e86c667bb1bd5db8538bb50319d22a8b4c",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0041.mkv",
+      "size_bytes": 156279058,
+      "sha256": "facd6b701aa7bc6a700858ddc5a57fec4e25cffd245f29713f2972723db4f4f9",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0042.mkv",
+      "size_bytes": 156152254,
+      "sha256": "23a65a80ffce8db9158f1dd33beff6c1c1bfa90e85bbb5265ba0091694ef3f88",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0043.mkv",
+      "size_bytes": 156237350,
+      "sha256": "cf0fd7ecbcf19bb41a18fdffb441882e3f307e9a39ad0da38ff3bfd78ca73dd2",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0044.mkv",
+      "size_bytes": 156188342,
+      "sha256": "728b4de03b539a8b353cace1e235bb20907229f00e23856848362a9f921b9824",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0045.mkv",
+      "size_bytes": 156221384,
+      "sha256": "60a71352311d607eb2679bd8d336c22a43e792fb3bacab5b47eddaeb01f87945",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0046.mkv",
+      "size_bytes": 156208033,
+      "sha256": "3b54fa9add64aaa656d5f863eef73e1b577a20fe219a49f8a7b7997da8d5fcfe",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0047.mkv",
+      "size_bytes": 156226747,
+      "sha256": "c93eba67182346cdeb561c141989990fa215e474745022db26184a101a2c1750",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0048.mkv",
+      "size_bytes": 156206569,
+      "sha256": "efef9280241ad537aff4b50832a273c5ba5c75b39ee13c91948f9caf066ffc3f",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0049.mkv",
+      "size_bytes": 156212121,
+      "sha256": "5f943d8ea5d478b0a190ada2ec374c6e1cc5fdf29cc0a9856e95df888839e445",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0050.mkv",
+      "size_bytes": 156267467,
+      "sha256": "471ff8ebb3101963cf94eb97e80af947ac30a77b04edd9ed0b24021f15b2ce94",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0051.mkv",
+      "size_bytes": 156178972,
+      "sha256": "18a0c3994bdaed4e75cf8bc646a1abd5bdacdc3964a21a91f27b387ebcb682cb",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0052.mkv",
+      "size_bytes": 156220571,
+      "sha256": "a4204a1a2cafc67da86df59b70e9e5373789a2af16f0e3383b5b5207bb102cc0",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0053.mkv",
+      "size_bytes": 156246195,
+      "sha256": "c2723a231cd72f77305ca21565cecfb1f70bfc26420f8c342ebfec92fb73dbb1",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0054.mkv",
+      "size_bytes": 156205506,
+      "sha256": "c504913551fc4baf3602303ca0e0ac09c7fbc77b81641099affb0713f2686e94",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0055.mkv",
+      "size_bytes": 156172288,
+      "sha256": "9c09ef13173fbe2d49a54c47a9cd2d87646914e8a8a329c224b2a84d729cbba6",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0056.mkv",
+      "size_bytes": 156221699,
+      "sha256": "9258bd50cb8fb8c45d02f6bcbd6d9f0781d1ce9446e324edd085a4c3b4bea66e",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0057.mkv",
+      "size_bytes": 156217875,
+      "sha256": "c2501b47f7efe842a87b6c7a74a0d0abaf0716977b9cecdc841c37c367674fbd",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0058.mkv",
+      "size_bytes": 156218797,
+      "sha256": "b4e9e667673ed3926e6289d7b0e9a31f480df85c7da3a855f35731d2d5596ae0",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0059.mkv",
+      "size_bytes": 156210891,
+      "sha256": "50e0c1081164b28abafef3996f12d421bc67e84f28f9f94e06917773df38f866",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0060.mkv",
+      "size_bytes": 156209500,
+      "sha256": "577e7a28573d86e9810f486697b2782de1a41324bb03c2d877bfe77274f8897c",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0061.mkv",
+      "size_bytes": 156211862,
+      "sha256": "2620b7af7dfa1a2373d1e7cb828d5dc175c8159e2ddbb3ebb1c453d9d1957c54",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0062.mkv",
+      "size_bytes": 156232589,
+      "sha256": "d849f7cf901666bd9bdf728c82165218fc15d2b3463435ea27aeee5c21e3fee5",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0063.mkv",
+      "size_bytes": 156259717,
+      "sha256": "5e18a111815e4caa105bc44eeb44070425e0963c4fccde285b0342e932b11cad",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0064.mkv",
+      "size_bytes": 156167997,
+      "sha256": "b2c05b27973d9c23c30080ec79bbea0b97209939a1b6c7fec45ae777f83c3e57",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0065.mkv",
+      "size_bytes": 156212108,
+      "sha256": "27d17685eda34052e37f523b7cbad2f29860aadebb1476abdb8bed0d60b13dda",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0066.mkv",
+      "size_bytes": 156226552,
+      "sha256": "b43ebd27d6b0941ebcbc2ad152aa606034ec5f0b08de71a9ed49e2c578722381",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0067.mkv",
+      "size_bytes": 156212630,
+      "sha256": "bbb2302b6e334e5b24515cf21bd1beeee5ae82f331c4c6dfa296b5b64986725f",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0068.mkv",
+      "size_bytes": 156196291,
+      "sha256": "3c72a68f1dbe9ab496abe409f8e6cb530b21e040e7ce3298ffd9aeb470dfd7ce",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0069.mkv",
+      "size_bytes": 156219460,
+      "sha256": "c423ea82f0242bfb10df3267bab863228de84fb0edfb8a5e13ce77798aac6018",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0070.mkv",
+      "size_bytes": 156209485,
+      "sha256": "63b8cbdc44ca0ad59c0c5f3f1576ce62d0de9fef44d48e6ec034505e72097d8b",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0071.mkv",
+      "size_bytes": 156214887,
+      "sha256": "078a88e1c5369df163b5b3e8598a6b43e96a2645dc52c18bc0b6f0926b47ab31",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0072.mkv",
+      "size_bytes": 156217059,
+      "sha256": "716029dd32aff107a424f8266979b1fe7c8fa4546625c45e92b4cb256535a921",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0073.mkv",
+      "size_bytes": 156252367,
+      "sha256": "3a240d1e1fabc31b8949e4be488d67c327c391d2881c4d6fc9bc7e605ec21e2f",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0074.mkv",
+      "size_bytes": 156199667,
+      "sha256": "3a1bd65030654128e072bf1ea2181034af03cd5b2b89ef52b9f2804b2ddcdd38",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0075.mkv",
+      "size_bytes": 156250817,
+      "sha256": "6727cd42ee8a724768dccec887599410296b10b0eeec95396d4e92e724be2bca",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0076.mkv",
+      "size_bytes": 156213085,
+      "sha256": "0b772a827108e1b7e4f4b6e0f732bf9a873fd2a0ee9a40c2b8400d6ddaf39cc5",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0077.mkv",
+      "size_bytes": 156188098,
+      "sha256": "fc54e937ad7fdb94f71efa48fd70c787cd03536f5e1c740f1ed15aab6ced054d",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0078.mkv",
+      "size_bytes": 156196122,
+      "sha256": "1c314855e4202535c43610e8a5b89a75a0992096e144359975ee082dad59be04",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/comparison_recordings/source_0079.mkv",
+      "size_bytes": 115129608,
+      "sha256": "398f52074eb66bf1e9942361ad8adae1dc43d47112fad4e5cc116d8f93335017",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0000.mkv",
+      "size_bytes": 156329285,
+      "sha256": "1dc9b0b9fe21d128e8201e41fc5a29740c145a91c13f77eb9003e0aad3ab7d66",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0001.mkv",
+      "size_bytes": 156204424,
+      "sha256": "5c206b3117f8106d460eb38e54b6a2f9c20c1bc55dbfbd111d54381167569c32",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0002.mkv",
+      "size_bytes": 156171427,
+      "sha256": "3ada6cebeac348380e211fdb66780d5905b9dab1b82440077280b26b3f5ec75c",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0003.mkv",
+      "size_bytes": 156268260,
+      "sha256": "7a2451c9daa987202a91b67e1077a2fbbeaa9f0415a22252d308ab8fa3a02a66",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0004.mkv",
+      "size_bytes": 156158804,
+      "sha256": "7e37d80a6a67f2fc1b98ab51646b5863210a1eb0a10d64373ab83255375729fb",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0005.mkv",
+      "size_bytes": 156229837,
+      "sha256": "15bd9af73ba2defba0f3fb2b457f3650eb888269e3389138ba94123f88daf6e3",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0006.mkv",
+      "size_bytes": 156193783,
+      "sha256": "56ceded412c4b3c6e2f585991340f98d497ed74d1bfeafaadd0c1ce3ae426afe",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0008.mkv",
+      "size_bytes": 156255573,
+      "sha256": "4bd00ad2fbb22e51b4be35b84b6bfbbf4a4ea740717209f4d20096b0f4ab1d69",
+      "archived": false
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/recordings/source_0009.mkv",
+      "size_bytes": 156202569,
+      "sha256": "1d071b87080eb4d0bdc6796626990f5f82d5cefad29d842a3e29975d72e192b4",
+      "archived": false
+    }
+  ]
+}

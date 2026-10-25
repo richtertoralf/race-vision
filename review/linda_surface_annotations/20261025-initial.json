@@ -1,0 +1,553 @@
+{
+  "schema": "racevision.linda_surface_reference/1",
+  "selection": "predeclared diagnostic 12 positives and all 9 non-bib sources; not independent test",
+  "source_cases_sha256": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d",
+  "cases": [
+    {
+      "case_id": "V033",
+      "track_id": 152,
+      "media_time": 108.994,
+      "image": "V033-crop.jpg",
+      "image_sha256": "8280749021f74b905fe62daef207e7100ef65f0e37034734935c517ee4787f83",
+      "frame_image": "V033-frame.jpg",
+      "frame_sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac",
+      "crop_origin": [
+        539,
+        183
+      ],
+      "width": 157,
+      "height": 330,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          54,
+          147,
+          108,
+          180
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V048",
+      "track_id": 1222,
+      "media_time": 1438.803,
+      "image": "V048-crop.jpg",
+      "image_sha256": "30f36a9c197fb1e5bd1ffc77ed2e4d726ecdf07e0cd57547e0ab582fd84ac8ee",
+      "frame_image": "V048-frame.jpg",
+      "frame_sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109",
+      "crop_origin": [
+        704,
+        138
+      ],
+      "width": 192,
+      "height": 434,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          56,
+          183,
+          122,
+          228
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V050",
+      "track_id": 1031,
+      "media_time": 1392.306,
+      "image": "V050-crop.jpg",
+      "image_sha256": "20d61f43c7eb2e73577a4a3c7382966f59bc24bc510a854819b020f7570100b1",
+      "frame_image": "V050-frame.jpg",
+      "frame_sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e",
+      "crop_origin": [
+        626,
+        144
+      ],
+      "width": 141,
+      "height": 300,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          54,
+          152,
+          101,
+          189
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V051",
+      "track_id": 1082,
+      "media_time": 1399.206,
+      "image": "V051-crop.jpg",
+      "image_sha256": "517f193be32fafb0a21696da09a92dca2f557ad8f852063a7e8eca9ef714d08b",
+      "frame_image": "V051-frame.jpg",
+      "frame_sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7",
+      "crop_origin": [
+        697,
+        108
+      ],
+      "width": 197,
+      "height": 468,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          58,
+          185,
+          111,
+          225
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V052",
+      "track_id": 1060,
+      "media_time": 1389.553,
+      "image": "V052-crop.jpg",
+      "image_sha256": "4f8de19118fe574170d35fcec41d1f271fa9e46b8f97eff0c933210ad3b0ea7c",
+      "frame_image": "V052-frame.jpg",
+      "frame_sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5",
+      "crop_origin": [
+        633,
+        164
+      ],
+      "width": 177,
+      "height": 409,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          71,
+          181,
+          128,
+          218
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V054",
+      "track_id": 3625,
+      "media_time": 5330.646,
+      "image": "V054-crop.jpg",
+      "image_sha256": "c6814f6e2f5a992c771a6be7334599c1cb20b9d87a78ec711dbbad03e437990c",
+      "frame_image": "V054-frame.jpg",
+      "frame_sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794",
+      "crop_origin": [
+        522,
+        19
+      ],
+      "width": 202,
+      "height": 459,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          72,
+          201,
+          122,
+          228
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V057",
+      "track_id": 566,
+      "media_time": 691.759,
+      "image": "V057-crop.jpg",
+      "image_sha256": "d3f8901c627e69d4b8ac1ac3f8525b552a66738fdf633f841b207e360a9076c1",
+      "frame_image": "V057-frame.jpg",
+      "frame_sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c",
+      "crop_origin": [
+        650,
+        145
+      ],
+      "width": 133,
+      "height": 258,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          41,
+          108,
+          76,
+          140
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V058",
+      "track_id": 615,
+      "media_time": 729.511,
+      "image": "V058-crop.jpg",
+      "image_sha256": "1fbdf7f1618afb11cee5447e998353124959470a7178e088d645e37f3e0e05d1",
+      "frame_image": "V058-frame.jpg",
+      "frame_sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4",
+      "crop_origin": [
+        414,
+        174
+      ],
+      "width": 176,
+      "height": 342,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          56,
+          139,
+          111,
+          182
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V059",
+      "track_id": 1026,
+      "media_time": 1382.381,
+      "image": "V059-crop.jpg",
+      "image_sha256": "b085ba5db479e5daa19d2a3355e6ce242af3bf7e21c01ee68d6401e23da8e6d1",
+      "frame_image": "V059-frame.jpg",
+      "frame_sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778",
+      "crop_origin": [
+        335,
+        15
+      ],
+      "width": 323,
+      "height": 705,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          148,
+          436,
+          302,
+          530
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V060",
+      "track_id": 1073,
+      "media_time": 1396.963,
+      "image": "V060-crop.jpg",
+      "image_sha256": "47f1c1f7fed3be1631c46cf95d225fae888ac26d3665de190609942de7260f4c",
+      "frame_image": "V060-frame.jpg",
+      "frame_sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c",
+      "crop_origin": [
+        689,
+        129
+      ],
+      "width": 192,
+      "height": 448,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          64,
+          176,
+          120,
+          217
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V061",
+      "track_id": 1243,
+      "media_time": 1449.17,
+      "image": "V061-crop.jpg",
+      "image_sha256": "eaf0938d90071a00e59c914d104509b1356d5a98a871de6d850a0829c61b7c63",
+      "frame_image": "V061-frame.jpg",
+      "frame_sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2",
+      "crop_origin": [
+        893,
+        132
+      ],
+      "width": 178,
+      "height": 392,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          62,
+          162,
+          116,
+          199
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V062",
+      "track_id": 1763,
+      "media_time": 2227.926,
+      "image": "V062-crop.jpg",
+      "image_sha256": "9eae67804916149d0f5a0cb9256e15e917d5298b3b6bd36219bd8858efab5492",
+      "frame_image": "V062-frame.jpg",
+      "frame_sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece",
+      "crop_origin": [
+        661,
+        23
+      ],
+      "width": 203,
+      "height": 474,
+      "state": "target_bib_visible",
+      "boxes": [
+        [
+          81,
+          206,
+          138,
+          247
+        ]
+      ],
+      "annotation_scope": "target_visible_bib_only; other potential surfaces not exhaustively annotated",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": "approximate visible surface; folds and occlusion included",
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V012",
+      "track_id": 989,
+      "media_time": 1332.486,
+      "image": "V012-crop.jpg",
+      "image_sha256": "007d5093c51977e0c4f55b7e640b9405a058b9cb3b0124584d71a36c3f6cc252",
+      "frame_image": "V012-frame.jpg",
+      "frame_sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667",
+      "crop_origin": [
+        1193,
+        102
+      ],
+      "width": 84,
+      "height": 151,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V015",
+      "track_id": 3187,
+      "media_time": 4450.568,
+      "image": "V015-crop.jpg",
+      "image_sha256": "57e53b3f2c00b70f3b2fce5a4a0fdf095d7c7d61cd4cbcdf4598d56120b9e6bd",
+      "frame_image": "V015-frame.jpg",
+      "frame_sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e",
+      "crop_origin": [
+        178,
+        19
+      ],
+      "width": 167,
+      "height": 582,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V026",
+      "track_id": 2729,
+      "media_time": 3420.498,
+      "image": "V026-crop.jpg",
+      "image_sha256": "51679ea88afeaaa4b098543c27d468959df47845e3c787dad79cff43f7723480",
+      "frame_image": "V026-frame.jpg",
+      "frame_sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f",
+      "crop_origin": [
+        1216,
+        100
+      ],
+      "width": 64,
+      "height": 160,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V035",
+      "track_id": 3361,
+      "media_time": 4906.327,
+      "image": "V035-crop.jpg",
+      "image_sha256": "ac7b72ff432a3d52abe688577ec5109f0129371857702f058c8e4188c5fc2202",
+      "frame_image": "V035-frame.jpg",
+      "frame_sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e",
+      "crop_origin": [
+        551,
+        51
+      ],
+      "width": 184,
+      "height": 590,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V037",
+      "track_id": 3135,
+      "media_time": 4334.428,
+      "image": "V037-crop.jpg",
+      "image_sha256": "efe69fc84e7b52cf27d411778304ed50f471aae0b5a0be101630e52f7c686723",
+      "frame_image": "V037-frame.jpg",
+      "frame_sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f",
+      "crop_origin": [
+        886,
+        47
+      ],
+      "width": 173,
+      "height": 427,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V038",
+      "track_id": 970,
+      "media_time": 1324.974,
+      "image": "V038-crop.jpg",
+      "image_sha256": "28e81df5d2f5bc290b5ee9b822a8e1cd09465f4d8290a1601fa42dfa8d8b5f9e",
+      "frame_image": "V038-frame.jpg",
+      "frame_sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c",
+      "crop_origin": [
+        1088,
+        88
+      ],
+      "width": 93,
+      "height": 173,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V041",
+      "track_id": 241,
+      "media_time": 175.094,
+      "image": "V041-crop.jpg",
+      "image_sha256": "90ebef3c3da03afece7b10999d69e0ccaec2d045abefbe832b44906ad0b43d40",
+      "frame_image": "V041-frame.jpg",
+      "frame_sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed",
+      "crop_origin": [
+        0,
+        221
+      ],
+      "width": 180,
+      "height": 499,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V047",
+      "track_id": 1039,
+      "media_time": 1380.614,
+      "image": "V047-crop.jpg",
+      "image_sha256": "d3e6cf53e2022d68cd220010f9b0f9e8e0537792920114bcd6e16e1334bad951",
+      "frame_image": "V047-frame.jpg",
+      "frame_sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b",
+      "crop_origin": [
+        343,
+        74
+      ],
+      "width": 191,
+      "height": 367,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    },
+    {
+      "case_id": "V049",
+      "track_id": 3696,
+      "media_time": 5450.083,
+      "image": "V049-crop.jpg",
+      "image_sha256": "35dcfc083f7011a1cfa17f0e107fb44089a6b61e411207b99180c3bae8faef24",
+      "frame_image": "V049-frame.jpg",
+      "frame_sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3",
+      "crop_origin": [
+        925,
+        66
+      ],
+      "width": 112,
+      "height": 206,
+      "state": "no_bib_visible",
+      "boxes": [],
+      "annotation_scope": "whole_crop_no_visible_bib",
+      "reviewer": "assistant_visual_review",
+      "review_status": "visually_reviewed_before_detector_predictions",
+      "boundary_precision": null,
+      "owner_status": "not_independently_validated"
+    }
+  ]
+}

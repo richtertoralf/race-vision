@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "archive": {
+    "path": "artifacts/field-v7-regression-20261007.tar.gz",
+    "size": 2633113,
+    "sha256": "a948736b40064f5d24b86251b189b7351cd7d51fd9d7f3fc0720b1def7411e36"
+  },
+  "private_source_videos_included": false,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size": 11752,
+      "sha256": "2e5a4cf01da2b80dfed632846408089b03d99fa608a2b3b949ab4fda8840d890"
+    },
+    {
+      "path": "archive.py",
+      "size": 3238,
+      "sha256": "3f47ebda02e926db65802422312d2b412019b5ef50d52267cf6ef24455e43465"
+    },
+    {
+      "path": "archive_receipt.json",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "biathlon_new/observations.jsonl",
+      "size": 456869,
+      "sha256": "da59c7325d685f26ab04eae9e56ef3b8377818517aeb9c11caadce8ecce8b3b4"
+    },
+    {
+      "path": "biathlon_new/result.json",
+      "size": 1589,
+      "sha256": "6392790f23a2f939965ddcd41fde8be486ba8bda6a6352c7a4f86e73888267f9"
+    },
+    {
+      "path": "biathlon_new/service.log",
+      "size": 1168,
+      "sha256": "8fa7b9545cb5eb392c2d3aa3322644d41f69f2c26cfbb0b24f53f269285e4d79"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/attempts.jsonl",
+      "size": 425950,
+      "sha256": "c2f0dcb3135fd3b799917290cd394179ef4cfd43bb9fdd033590bc668c4b96d7"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/events.jsonl",
+      "size": 202096,
+      "sha256": "2560d814640e33a92a9ae53191dbc65c600620c35e3b8530b4b6080fb30cd91a"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/jobs.jsonl",
+      "size": 147434,
+      "sha256": "4665d8afa9ca4ded4f9602177850c5ebcf0ed5e33149142e784de896e837eb5a"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/run.json",
+      "size": 439,
+      "sha256": "40583d671a7feaf07f696e22628409b65066c1b11200bfc062784c18a4608583"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/telemetry.jsonl",
+      "size": 104549,
+      "sha256": "a419ab8c905ef6dd877a92a4b2352ff00497edc0ef859507c4deababd1638914"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/tracks.jsonl",
+      "size": 427534,
+      "sha256": "8e7f0c6b512bb06fef0f3bc1d7391bc5e2d01bc1279213e0904da50dbffe9479"
+    },
+    {
+      "path": "biathlon_new/storage/runs/biathlon-new-20261007T145114/tracks_final.jsonl",
+      "size": 134335,
+      "sha256": "8b9ccc5c9757fbf6ebd7ffbbd70a9331296985e35a34f5e7f8889edb18ef8ac2"
+    },
+    {
+      "path": "biathlon_new.console.log",
+      "size": 259,
+      "sha256": "734fc0c5d39f54e0c36f878b67e4ecce3b66670dc4dc0511c77a2c28f827341c"
+    },
+    {
+      "path": "biathlon_old/observations.jsonl",
+      "size": 352704,
+      "sha256": "d58b752eeaa2338e315c41a27b42507c223d6bda8812f50529599f0b4c92efd3"
+    },
+    {
+      "path": "biathlon_old/result.json",
+      "size": 1437,
+      "sha256": "662b1e2c255fdf36ebb417584c51cb9b8cc8ae9df6239dff2f4aba2793cc36d7"
+    },
+    {
+      "path": "biathlon_old/service.log",
+      "size": 1347,
+      "sha256": "524e51e6957b5d1dc7121b1c93d6304616adac53f090717d5eb7b49ee4f8f082"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/attempts.jsonl",
+      "size": 40745,
+      "sha256": "43c4d6e4cf6cb30d396099cce855ba7f188293cb28369897a025eba4e4eddb55"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/events.jsonl",
+      "size": 123320,
+      "sha256": "549f17aaa7a1b2c19a80f1dd3c8af370d06c0e590a816da71be9c3f036fed17e"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/jobs.jsonl",
+      "size": 126781,
+      "sha256": "464e7e81eb6bd6dad3d5e212450677fe188c613d0bd1434e15389ea01e6344bf"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/run.json",
+      "size": 439,
+      "sha256": "2668f5d2c3ce9cbac603131568e53893323f50610db2e13112c905fdbcb2b1e4"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/telemetry.jsonl",
+      "size": 108250,
+      "sha256": "615439b19bf163603f3b614abc2f1f66048db98645e4531d1d68dc5b6f04ba23"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/tracks.jsonl",
+      "size": 362843,
+      "sha256": "05e78d2b7f2c21aee8346ee1a23d1250940013d50afd4e9e455b663944e12a25"
+    },
+    {
+      "path": "biathlon_old/storage/runs/biathlon-old-20261007T144839/tracks_final.jsonl",
+      "size": 79668,
+      "sha256": "fd6eeca5cf97f708faf0b9b13d887274a9ab342968d1b6ff2c044b8f2c52fab1"
+    },
+    {
+      "path": "biathlon_old.console.log",
+      "size": 258,
+      "sha256": "059de177f2a299fe3eb51b27d1c7d6b1b1719e547db8d41b45d416dbca123255"
+    },
+    {
+      "path": "code_snapshot/VERSION",
+      "size": 6,
+      "sha256": "297b50f08386d3521f8fdaf2f78eb8d9d0acdf452d2e61596905fba37208c792"
+    },
+    {
+      "path": "code_snapshot/config/race-vision.yml",
+      "size": 6153,
+      "sha256": "cf395827b5972c38affefd82f0db174216978d4ab846ff65849e3e6af334c19f"
+    },
+    {
+      "path": "code_snapshot/old_doctr_reader.py",
+      "size": 2252,
+      "sha256": "8768ea58f25aaaaf01a2cd1b5509c6f0fe058d87efd9da2ba686700aefe080b1"
+    },
+    {
+      "path": "code_snapshot/racevision/bib_attribution.py",
+      "size": 7128,
+      "sha256": "d080ad5751b25ce4a9c30a11b835f50d66c5f51b64e0b8056cb341324aee8b20"
+    },
+    {
+      "path": "code_snapshot/racevision/bib_evidence.py",
+      "size": 7521,
+      "sha256": "0167ddad87291403c57923afdacf9d197c4c546cf521f503f6260e19a189ddb1"
+    },
+    {
+      "path": "code_snapshot/racevision/bib_flow.py",
+      "size": 9917,
+      "sha256": "977f3bbc210c07d63c5dfdbec1b90f37c09723c99e84e6f5222cb55f1a185df1"
+    },
+    {
+      "path": "code_snapshot/racevision/bib_track.py",
+      "size": 10770,
+      "sha256": "775f722ea7e86e1b5ecda77eb300d806ff0b018d43b12c605f93d94f2145bced"
+    },
+    {
+      "path": "code_snapshot/racevision/detection.py",
+      "size": 5702,
+      "sha256": "dee2fcacdfc5ad77809441f7245693c04efed5f655b67d86c387e61457ae5b7b"
+    },
+    {
+      "path": "code_snapshot/racevision/doctr_reader.py",
+      "size": 3801,
+      "sha256": "d7ce40b004f463cec98755e3807307d3444c2d7a46a6a2581b1b268d95cfd52c"
+    },
+    {
+      "path": "code_snapshot/racevision/live.py",
+      "size": 28930,
+      "sha256": "3c9d0d66d1a1420bb460eaac57ebb0b5869271a007c5796f74b9c163d47a5afd"
+    },
+    {
+      "path": "code_snapshot/racevision/live_check.py",
+      "size": 16636,
+      "sha256": "1f232f146e1d681b5b5f647ca90b9d08bfab280243aedef29070a6908a23cc2c"
+    },
+    {
+      "path": "code_snapshot/racevision/live_config.py",
+      "size": 12785,
+      "sha256": "39683daa371b63da51ccba302d4c579282768a3123a67e9f7970500d33249c66"
+    },
+    {
+      "path": "code_snapshot/racevision/moments.py",
+      "size": 7471,
+      "sha256": "f1633d2ef723e8c44ccecbfd5278fbca77468e7eaab7917aeb8f2de639c57d3d"
+    },
+    {
+      "path": "code_snapshot/racevision/monitor.py",
+      "size": 19847,
+      "sha256": "6ac87c4574592c0c2de2a289672a4b36c61ffe8244c7976d95875288b99db079"
+    },
+    {
+      "path": "code_snapshot/racevision/pipeline.py",
+      "size": 13096,
+      "sha256": "43ba5676b76add727a7f052769e37190f6eb81f07a31dd6c10d8ce382f0cb8c3"
+    },
+    {
+      "path": "code_snapshot/racevision/scheduler.py",
+      "size": 7985,
+      "sha256": "c1400520bbae806dddfa24573ec0651e3293976f36d0ae37baea14cd7a1a3a45"
+    },
+    {
+      "path": "code_snapshot/racevision/test_doctr_reader.py",
+      "size": 2713,
+      "sha256": "3b586bf1092fe988c9ffac1e7fe72fae2802ef4fb82adbe4d09e10a66641717e"
+    },
+    {
+      "path": "code_snapshot/racevision/test_field_baseline.py",
+      "size": 7238,
+      "sha256": "5726cbf094a25b00f8334b3f003ebe7079c324810e619855392e414dda60bafe"
+    },
+    {
+      "path": "code_snapshot/racevision/test_monitor.py",
+      "size": 7748,
+      "sha256": "7ababcb79ea009b1a8a224419231d358b914894cafcee5c3df422fbb18d69b16"
+    },
+    {
+      "path": "code_snapshot/racevision/tracking/__init__.py",
+      "size": 456,
+      "sha256": "9eadf4cf82cea89b0fc076847955a52079da6c934fa696b602674e3dba289379"
+    },
+    {
+      "path": "code_snapshot/racevision/tracking/bytetrack.py",
+      "size": 17994,
+      "sha256": "bd76d47dc6c74255f9e6bc6a730ba7df38624b37f8ea07515b16d51d6c77da66"
+    },
+    {
+      "path": "code_snapshot/racevision/tracking/kalman.py",
+      "size": 7005,
+      "sha256": "7f99f8e083863f97baf1e098982ef4896e8e2a4207e24a77c9a862a631502193"
+    },
+    {
+      "path": "code_snapshot/racevision/tracking/lifecycle.py",
+      "size": 5076,
+      "sha256": "16605ad0ee9d41ef30f128384555d9db185e58f8363f8163db5fe19af927ad29"
+    },
+    {
+      "path": "code_snapshot/racevision/tracking/matching.py",
+      "size": 2454,
+      "sha256": "0fea162f618b3d1235d300286f8668bb07fe57c64eb118f11d8dda1bf6bba0a6"
+    },
+    {
+      "path": "code_snapshot/runtime.diff",
+      "size": 34369,
+      "sha256": "955801ffcb354b139e673b2ae28ae82cc3af0759eff8d21731ba01262651f951"
+    },
+    {
+      "path": "cross_new/observations.jsonl",
+      "size": 454774,
+      "sha256": "bdddd8c9b6d26521515dc950a7a38ba06ceca2b2a4d0a3f3f2ffe0bf8e9c9020"
+    },
+    {
+      "path": "cross_new/result.json",
+      "size": 1567,
+      "sha256": "743c8abece9526ff51eab702f2906a6ee3a0476a084112e2be9a2775bbde86be"
+    },
+    {
+      "path": "cross_new/service.log",
+      "size": 1489,
+      "sha256": "b6ac302a59a8bc54caa30a577abfbc68da54ae2bf8330751047994b8632482e5"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/attempts.jsonl",
+      "size": 581714,
+      "sha256": "180fd0ce911867b64541b3fcf3213dc3b2d968d1b9a31114b70ccda18d2f8395"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/events.jsonl",
+      "size": 246247,
+      "sha256": "77f74d847f8418f943df15841f84ea1b225f3f990d41b7d62644a70de9f2474b"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/jobs.jsonl",
+      "size": 201982,
+      "sha256": "6906f866df7bb5565e4c68fb88c3f39d76a0713634271c5331631a66ce60024c"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/run.json",
+      "size": 429,
+      "sha256": "8c8291b09ff5bf5e204744d52f07e36ad1d9517a74a4e179f690761e3b1f419f"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/telemetry.jsonl",
+      "size": 154972,
+      "sha256": "bd4739b919c5d8f4fce7afb6753c3291488fffbbb54599693b50f251fc7bdc31"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/tracks.jsonl",
+      "size": 330299,
+      "sha256": "58b10ca71dac825c08dac3607e3a376b56539619ff71798f26fc8fc52b2e97ad"
+    },
+    {
+      "path": "cross_new/storage/runs/cross-new-20261007T144524/tracks_final.jsonl",
+      "size": 151700,
+      "sha256": "00152f79ac92600578ebaa72ff01ec0cfb9e5f40467966878764e01bbec5e709"
+    },
+    {
+      "path": "cross_new.console.log",
+      "size": 255,
+      "sha256": "8741dbd87bbbb5c0738d829d38e94d901b7f03093a4a06f24c6c5c2f2fc9fc99"
+    },
+    {
+      "path": "cross_old/observations.jsonl",
+      "size": 340452,
+      "sha256": "3e80ebb6e3b736e09244acf1b08068aa0c8642ff14b05e41c9bf1c33e26e67ea"
+    },
+    {
+      "path": "cross_old/result.json",
+      "size": 1417,
+      "sha256": "5bea536a82c072da382195dd7ae4e307d1696fa1660c20eeca704ba49d67798f"
+    },
+    {
+      "path": "cross_old/service.log",
+      "size": 1497,
+      "sha256": "ef3805d97517402131ddf4c170d7856df3039ae70ae25f82d16e29d31bbfbdb8"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/attempts.jsonl",
+      "size": 53936,
+      "sha256": "265426a9b188b92075b6828d4cb259697326c8ea537494057ce25c27d5fdcad8"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/events.jsonl",
+      "size": 110505,
+      "sha256": "d42c802efa9a40c55414576a684e3e3d3ef842b754718bc3ee0ccfb6f3d18442"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/jobs.jsonl",
+      "size": 166414,
+      "sha256": "af6f11f2669a2cef25b002a9cfce78b4e126d1b28706bca2efdb0a18ad5d6e65"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/run.json",
+      "size": 429,
+      "sha256": "75cd984177ce75db2183c71e90ec4806523f85967d361f73261868590831a54f"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/telemetry.jsonl",
+      "size": 158989,
+      "sha256": "6d371ba63ab1ff7eaebcaad8f91ab170ccc8b9ffc360c1611c5a2c9fe0c1e113"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/tracks.jsonl",
+      "size": 283735,
+      "sha256": "e60fcd14b4f78ac9c297531b095c3babd7a95d62048cf6cd7c13d715a3ca61f7"
+    },
+    {
+      "path": "cross_old/storage/runs/cross-old-20261007T144212/tracks_final.jsonl",
+      "size": 71122,
+      "sha256": "d4818ddfa61f54ac6a179325ddb2fc4a9fd574f49d6bfd609a93ada4f083a951"
+    },
+    {
+      "path": "cross_old.console.log",
+      "size": 255,
+      "sha256": "dd9d51d56d4fd9a0689966bc16276251e3afb7adb96cd9a52d6a687f071aba21"
+    },
+    {
+      "path": "deployment_unchanged.json",
+      "size": 499,
+      "sha256": "20803b904e6a59561469ed17c348588984b10ac6b37d39831cd95b0a60f46214"
+    },
+    {
+      "path": "evaluate.py",
+      "size": 5016,
+      "sha256": "92b81893109d07f5298ed676cc9e0348e6fb7db4fa51c055d5df609a99ab4bb1"
+    },
+    {
+      "path": "evaluation.json",
+      "size": 54815,
+      "sha256": "6dea5dfaf64c91fad682a3fc51619087e2116f2a3a0ac2faced5db850932c9df"
+    },
+    {
+      "path": "evaluation_summary.json",
+      "size": 3731,
+      "sha256": "1faa6a95745c76f6b77b2cddb0ccd0221734244e9be424937fa044f817371021"
+    },
+    {
+      "path": "external_sources.json",
+      "size": 1237,
+      "sha256": "b3846b48547d0c1e074ce5be1cecfe0e24ae539a2fe467132ecaa131efdf5eca"
+    },
+    {
+      "path": "frozen_reference/annotation_index.json",
+      "size": 84229,
+      "sha256": "34b1f1b03711ddf1d9335855c0edae60df45f1b1d23e2e670b2acb90c3d6d8e0"
+    },
+    {
+      "path": "frozen_reference/classification.json",
+      "size": 12175,
+      "sha256": "f8e8936a7a74c50be6fd39ce8885dbf016d34e97efd6452b58248d09ae18b985"
+    },
+    {
+      "path": "frozen_reference/ground_truth.json",
+      "size": 49166,
+      "sha256": "07b40b3f4f9b191abae1bd75bb2810ddf9d3db1ee1d8a16874d67de2597eb86b"
+    },
+    {
+      "path": "frozen_reference/worklist.json",
+      "size": 23475,
+      "sha256": "92dacc9a5bee86adad916de35a03ab31f2a021caf8371bb4c021af5ad84b7a6f"
+    },
+    {
+      "path": "recognition_scope.json",
+      "size": 1997,
+      "sha256": "9360f233cd20a453806b6710ef0d79ba023e0210e1ea5aefd04aad75f8df4575"
+    },
+    {
+      "path": "replay.py",
+      "size": 3466,
+      "sha256": "b06c5b72e435c4da9fd7ef02c9e39f8a779c4337bf343c3ee019f2dc4c9704c6"
+    },
+    {
+      "path": "run_suite.py",
+      "size": 627,
+      "sha256": "85ce2dd506a442c11c8abded7e407917f080606832bc4170666ac3803509afae"
+    },
+    {
+      "path": "scope.md",
+      "size": 991,
+      "sha256": "c75a166064ffa81fc8a637adc83a94c486d16a1bd05cc8a34ecf64196fd4128a"
+    },
+    {
+      "path": "smoke/config.yml",
+      "size": 959,
+      "sha256": "ca2fd612e27af978c5f673429c8b1ea3c45b93e2a7f0bf3b3337280e8a257cd8"
+    },
+    {
+      "path": "smoke/console.log",
+      "size": 72,
+      "sha256": "addb4ff094d5efeb4c7458b310db19087a8d9d2fa5dd3dd660d9dce98417d557"
+    },
+    {
+      "path": "smoke/drive.py",
+      "size": 1949,
+      "sha256": "6424ca4ca679385116e18871e9057e1159acca262839588831c18051956586f7"
+    },
+    {
+      "path": "smoke/result.json",
+      "size": 51918,
+      "sha256": "44868ef45f7056b2ca9d233d86441ccde023c13128cedbe11f5b7e176eeb4f09"
+    },
+    {
+      "path": "smoke/runner.py",
+      "size": 885,
+      "sha256": "e3efa912f38976f68e5db427f7bd51feab6c0bfdc8a99341cc5231709fecfc74"
+    },
+    {
+      "path": "smoke/service.log",
+      "size": 1685,
+      "sha256": "5d6c316dab228011788a47c0d2902e80e71434579da4a2dbe253f3c92ff74cbd"
+    },
+    {
+      "path": "smoke_replay/config.yml",
+      "size": 986,
+      "sha256": "9e8ecd18f3d0f5900a00521d7b6d939dabddab571da6fbe16cce73400b1d047f"
+    },
+    {
+      "path": "smoke_replay/console.log",
+      "size": 73,
+      "sha256": "e1e64ab6f8905829b9771a333319a9d7a01ac5816ebaa9858fa5a5ae413d10e7"
+    },
+    {
+      "path": "smoke_replay/details.png",
+      "size": 722009,
+      "sha256": "a3f9c360413b5fbc241ca242a0d2fe141f84d3cd4b907b3bcbbeb2812a14dc02"
+    },
+    {
+      "path": "smoke_replay/drive.py",
+      "size": 2395,
+      "sha256": "72018a37a5d832e2baf695f4906536d0db547dd8d5df9b93fbd047fdfc4cd4d6"
+    },
+    {
+      "path": "smoke_replay/normal.png",
+      "size": 715206,
+      "sha256": "3e572fb2e6702133793040357798dd41716b6023708a0f7b0ac4ed67fb4769df"
+    },
+    {
+      "path": "smoke_replay/publisher.log",
+      "size": 101,
+      "sha256": "ea24f239405c6d958ad66ee0d4aabe4374a0d7df3095fba5f168f6cd4be88e61"
+    },
+    {
+      "path": "smoke_replay/result.json",
+      "size": 93415,
+      "sha256": "e02a56d010bab3efe0edeb27f78e0cb2e5258882ea94889fc51d264ccda14a77"
+    },
+    {
+      "path": "smoke_replay/runner.py",
+      "size": 892,
+      "sha256": "9b3a0bd2d15198c686b1e219811c4fb4a985fec3491c9aa111e08e4a5bce3286"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/attempts.jsonl",
+      "size": 45988,
+      "sha256": "de4a31084050d6fb736eecb0f794ed1188bd99361e4211def6050e76640c28e9"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/events.jsonl",
+      "size": 21599,
+      "sha256": "1b8aaf2981ed79bb96992b7ac9961d4cacb33a5d6ed2f09508c76147b8c9eca4"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/jobs.jsonl",
+      "size": 16271,
+      "sha256": "5326237bb2f6334c7d26ba377868c4932ca9e013fb381f28db63cee55eff1d8d"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/run.json",
+      "size": 453,
+      "sha256": "0a90a4d1cdf6679e6f815bae2dab6e7d3b42d3927a2a2d151e032c4a20d18963"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/telemetry.jsonl",
+      "size": 17711,
+      "sha256": "d854a5044d281e66f6dae06dcea9400915cca9389c3347e2769eaafb23308a01"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/tracks.jsonl",
+      "size": 31501,
+      "sha256": "f3ff7a7d2728dae6e1940ad029167f980a9f2ab69be2a3b9a7612811b37ab6ac"
+    },
+    {
+      "path": "smoke_replay/runs/20261007T145656-8a0df4/tracks_final.jsonl",
+      "size": 13291,
+      "sha256": "ead4eee3b1ba516c30a5075e511eef79cfc8eea1ca394b8b93f4bb272862ef9e"
+    },
+    {
+      "path": "smoke_replay/service.log",
+      "size": 1051,
+      "sha256": "4ea4ba707626e3c78ac1461eb7ce427d4839a6155c9a828276a24e9faf7b048f"
+    },
+    {
+      "path": "smoke_replay/snapshot.json",
+      "size": 3963,
+      "sha256": "8e9c9b2c0496f50c2c32a334f71b71fd861473f94dd411f59fdb276e6133074c"
+    },
+    {
+      "path": "tests.log",
+      "size": 42776,
+      "sha256": "da61151a05255d01cd13fc549a24dadf81603a868f19f7a00aba1be7edad23db"
+    },
+    {
+      "path": "verify_scope.py",
+      "size": 759,
+      "sha256": "52920d2b6caeeb71af293fd00742441e5dc726433b44ac2deadef4c803b9af77"
+    }
+  ]
+}

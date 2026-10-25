@@ -63,6 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True)
     parser.add_argument("--ref", action="append", required=True)
+    parser.add_argument("--path-prefix", action="append", help="Limit this pass to newly added payload paths")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--max-object-bytes", type=int, default=5*1024*1024)
     parser.add_argument("--max-total-bytes", type=int, default=20*1024*1024)
@@ -71,6 +72,9 @@ def main():
         parser.error("output must be a new directory")
     args.out.mkdir(parents=True)
     commits, objects = inventory(args.ref)
+    if args.path_prefix:
+        objects = [r for r in objects if any(ref["path"].startswith(prefix)
+            for ref in r["references"] for prefix in args.path_prefix)]
     common = Path(git("rev-parse", "--git-common-dir").decode().strip()).resolve()
     for row in objects:
         oid = row["oid"]
@@ -123,6 +127,7 @@ def main():
     receipt = {"schema": "racevision.experiment_storage_audit/1",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(), "repository": args.repo,
         "refs": commits, "audit_code_sha256": sha256(Path(__file__)),
+        "path_prefix_scope": args.path_prefix,
         "limits": {"max_single_full_download_bytes": args.max_object_bytes,
                    "max_total_full_download_bytes": args.max_total_bytes,
                    "large_object_probe_bytes": 1024},

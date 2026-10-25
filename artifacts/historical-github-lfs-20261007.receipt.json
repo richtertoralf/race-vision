@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-10-07T22:14:32.244265+00:00",
+  "repository": "https://github.com/richtertoralf/race-vision",
+  "branch": "experiment/biathlon-forensics-annotations-20261007",
+  "verified_commit": "62d1392eb74ab550c2b88a2a44bfade2e86d7ca0",
+  "verification_method": "Fresh HTTPS clone with smudge disabled, initially empty dedicated LFS storage, git lfs fetch from origin, every downloaded object hashed and compared with Git pointer and local source",
+  "downloaded_object_count": 6,
+  "total_bytes": 2220308345,
+  "independent_remote_copy_verified": true,
+  "complete_historical_video_backup": false,
+  "biathlon_native_segments_preserved": 5,
+  "biathlon_native_segments_in_original_inventory": 53,
+  "all_local_originals_retained": true,
+  "files": [
+    {
+      "path": "artifacts/biathlon-p2-final-20261007.tar.zst",
+      "size_bytes": 1132232981,
+      "sha256": "9edb070aefd7757d35de1b386f3dae66adc34d1fe828e07282cd4c0bcd7728cb",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    },
+    {
+      "path": "artifacts/biathlon-p2-final-20261007.manifest.json",
+      "size_bytes": 21951744,
+      "sha256": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    },
+    {
+      "path": "artifacts/biathlon-forensic-p2-20261006.tar.gz",
+      "size_bytes": 28509104,
+      "sha256": "bcf1a4ac0ad2f2c4eaf66dea557be29cd61cff21914162bddbbbd63fc6750c82",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    },
+    {
+      "path": "artifacts/field-v7-regression-20261007.tar.gz",
+      "size_bytes": 2633113,
+      "sha256": "a948736b40064f5d24b86251b189b7351cd7d51fd9d7f3fc0720b1def7411e36",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    },
+    {
+      "path": "artifacts/historical-annotation-images-20261007.tar.zst",
+      "size_bytes": 41164675,
+      "sha256": "5605c479dbac141dcc2afe12b383288aabb6e5db12648a42b2774373a924c0e2",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    },
+    {
+      "path": "artifacts/historical-native-cases-20261007.tar.zst",
+      "size_bytes": 993816728,
+      "sha256": "5aa10cab8f95ae7a6bdd6ef98b32601b10b9cc673285c9b037250aae35d19337",
+      "downloaded_from_github": true,
+      "matches_local_original": true
+    }
+  ]
+}

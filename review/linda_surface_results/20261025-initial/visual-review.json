@@ -1,0 +1,22 @@
+{
+  "reviewer": "assistant_visual_review",
+  "scope": "Supplemental review after inference; original reference surfaces were frozen before inference. Not independent operator labels.",
+  "cases": [
+    {
+      "case_id": "V033",
+      "finding": "Visible bib 13 in both crops. Full-person detector misses at .10; tighter crop predicts digit area."
+    },
+    {
+      "case_id": "V049",
+      "finding": "Tight-crop prediction encloses car front/license region, not a bib. Full crop predicts car front and ground/slivers."
+    },
+    {
+      "case_id": "V035",
+      "finding": "Prediction at lower trouser leg and ground, no bib."
+    },
+    {
+      "case_id": "V047",
+      "finding": "Extremely thin box at lower crop border/ground, no bib."
+    }
+  ]
+}

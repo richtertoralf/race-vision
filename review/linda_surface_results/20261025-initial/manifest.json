@@ -1,0 +1,40 @@
+{
+  "schema": "racevision.linda_surface_probe/1",
+  "source_reference_sha256": "acca3169e888629b635ddf323ce6fe4b18518ed5619cbc01833e6c576d28c81f",
+  "source_cases_sha256": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d",
+  "code_sha256": "ae91b6d80ae38d7b94b381b963ce2f45d353837907ee4380712992f258dcffa2",
+  "code_commit": "2ca60c4ebee774a513843396d0d09d47a8fc53d0",
+  "producer": {
+    "name": "rtdetr_bib_localizer",
+    "version": "1",
+    "model": "review/bib_runs/feasibility_v1/best",
+    "weights_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+    "settings": {
+      "min_score": 0.01,
+      "input_size": {
+        "height": 640,
+        "width": 640
+      }
+    }
+  },
+  "python": "3.14.4",
+  "torch": "2.12.1+cpu",
+  "opencv": "5.0.0",
+  "cpu_threads": 2,
+  "checkpoint_files": {
+    "config.json": "a50fb20cdaedfa8a1170cee7cb762643780cf611adc7db6c4b3afadba764c3d4",
+    "preprocessor_config.json": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+    "model.safetensors": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc"
+  },
+  "load_wall_s": 0.3513535379897803,
+  "operating_point": {
+    "localizer_min_score": 0.1,
+    "target_iou": [
+      0.5,
+      0.3
+    ],
+    "text_region_coverage": 0.5,
+    "contours": "Canny 50/150, polygon epsilon .03, area>=16, h>=4, aspect .5..6, rectangle fill>=.65"
+  },
+  "scope": "Selected diagnostic visual references, not an independent or representative accuracy estimate. No OCR rerun, owner proof or live decision changes."
+}

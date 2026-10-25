@@ -1,0 +1,930 @@
+{
+  "schema": "racevision.experiment_storage_audit/1",
+  "checked_at_utc": "2026-10-25T21:59:48.897117+00:00",
+  "repository": "richtertoralf/race-vision",
+  "refs": {
+    "origin/main": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+    "origin/pr-36": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+    "fix/linda-exact-number-evidence": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+    "experiment/linda-bib-surfaces": "28c45177da32419e29c3b81450c4f506fb3e85db",
+    "experiment/linda-bib-detector-comparison": "593c61b40cb8247a28032cd5dc0400e55a5004c2"
+  },
+  "audit_code_sha256": "1fc6ccbab18d0afb69e92bbc5805613f983c8b312eba91b441b6798e83e5e50d",
+  "limits": {
+    "max_single_full_download_bytes": 5242880,
+    "max_total_full_download_bytes": 20971520,
+    "large_object_probe_bytes": 1024
+  },
+  "read_bytes_from_remote": 10260456,
+  "objects": [
+    {
+      "oid": "4fc5b39054ba88fb2d371cd0fd943a90ec8425a577f3e17074681ad0b3aab1a0",
+      "size": 387620,
+      "references": [
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/linda-surface-probe-20261025-initial.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/linda-surface-probe-20261025-initial.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 387620,
+        "content_length": "387620",
+        "content_range": null,
+        "sha256": "4fc5b39054ba88fb2d371cd0fd943a90ec8425a577f3e17074681ad0b3aab1a0",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "1d31b898e01d7bbcbb87ee8ea7435cc38b4c78ff967cb371a233ae33d056e9ad",
+      "size": 532678,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/temporal-bib-v1-run.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/temporal-bib-v1-run.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/temporal-bib-v1-run.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/temporal-bib-v1-run.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/temporal-bib-v1-run.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 532678,
+        "content_length": "532678",
+        "content_range": null,
+        "sha256": "1d31b898e01d7bbcbb87ee8ea7435cc38b4c78ff967cb371a233ae33d056e9ad",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "a1809c1abc486eecdfcb5447dfaa5fe361692acb202377ac45ad1f0a18b3ac37",
+      "size": 717570,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 717570,
+        "content_length": "717570",
+        "content_range": null,
+        "sha256": "a1809c1abc486eecdfcb5447dfaa5fe361692acb202377ac45ad1f0a18b3ac37",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "ed8a7e0f1299e3a9c862bb744c86a1493847047471d93cc3f1cbae8a0440c931",
+      "size": 2169843,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/e2e-crosslauf-0931-v1.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/e2e-crosslauf-0931-v1.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/e2e-crosslauf-0931-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/e2e-crosslauf-0931-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/e2e-crosslauf-0931-v1.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 2169843,
+        "content_length": "2169843",
+        "content_range": null,
+        "sha256": "ed8a7e0f1299e3a9c862bb744c86a1493847047471d93cc3f1cbae8a0440c931",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "a948736b40064f5d24b86251b189b7351cd7d51fd9d7f3fc0720b1def7411e36",
+      "size": 2633113,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/field-v7-regression-20261007.tar.gz"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 2633113,
+        "content_length": "2633113",
+        "content_range": null,
+        "sha256": "a948736b40064f5d24b86251b189b7351cd7d51fd9d7f3fc0720b1def7411e36",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "7a3986473dd4dc7625ee5cff570bbed8d88f9d2232918d9f3d3e4d627f0f2d5a",
+      "size": 3800176,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/bib-dataset-v1.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/bib-dataset-v1.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/bib-dataset-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/bib-dataset-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/bib-dataset-v1.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 3800176,
+        "content_length": "3800176",
+        "content_range": null,
+        "sha256": "7a3986473dd4dc7625ee5cff570bbed8d88f9d2232918d9f3d3e4d627f0f2d5a",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "c2baa76db23db8c73799f60f873e635a42928d01b9133507e85e6707ad18ec8f",
+      "size": 6388745,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/holdout-v1-bibs-crops.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/holdout-v1-bibs-crops.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/holdout-v1-bibs-crops.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/holdout-v1-bibs-crops.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/holdout-v1-bibs-crops.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/6388745"
+      }
+    },
+    {
+      "oid": "128171982838b8b4aebe0d4f7b123a0e83d487d95ee2cb4a22191850cb477ce6",
+      "size": 7178510,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/holdout-v1-bibs-dev2-crops.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/holdout-v1-bibs-dev2-crops.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/holdout-v1-bibs-dev2-crops.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/holdout-v1-bibs-dev2-crops.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/holdout-v1-bibs-dev2-crops.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/7178510"
+      }
+    },
+    {
+      "oid": "2164ad31f2212b0081c149b5d10e8bf1868d14d34dfc90ca53f83895ef8a7aeb",
+      "size": 20274073,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/holdout-v1-review-frames.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/holdout-v1-review-frames.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/holdout-v1-review-frames.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/holdout-v1-review-frames.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/holdout-v1-review-frames.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/20274073"
+      }
+    },
+    {
+      "oid": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
+      "size": 21951744,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/biathlon-p2-final-20261007.manifest.json"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/21951744"
+      }
+    },
+    {
+      "oid": "bcf1a4ac0ad2f2c4eaf66dea557be29cd61cff21914162bddbbbd63fc6750c82",
+      "size": 28509104,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/biathlon-forensic-p2-20261006.tar.gz"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/28509104"
+      }
+    },
+    {
+      "oid": "412375cbbbcb7b55c83f3d1a6ba11d37fe73d11c571dbb4661bf689c3b1d001b",
+      "size": 36771302,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/ski-ocr-review-20261006-01.tar.gz"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/ski-ocr-review-20261006-01.tar.gz"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/ski-ocr-review-20261006-01.tar.gz"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/ski-ocr-review-20261006-01.tar.gz"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/ski-ocr-review-20261006-01.tar.gz"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/36771302"
+      }
+    },
+    {
+      "oid": "5605c479dbac141dcc2afe12b383288aabb6e5db12648a42b2774373a924c0e2",
+      "size": 41164675,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/historical-annotation-images-20261007.tar.zst"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/41164675"
+      }
+    },
+    {
+      "oid": "a1aae27fd9b407436e38b9e6aefb56a9e137827dd18418d7e28f3b8e8f952173",
+      "size": 46584369,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/holdout-v1-run.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/holdout-v1-run.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/holdout-v1-run.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/holdout-v1-run.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/holdout-v1-run.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/46584369"
+      }
+    },
+    {
+      "oid": "68ff789872884346b03580654ba207a5a7dba7e749a9e118f7b4fdcbcdcc559e",
+      "size": 56363462,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/experiment-e0-v1.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/experiment-e0-v1.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/experiment-e0-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/experiment-e0-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/experiment-e0-v1.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/56363462"
+      }
+    },
+    {
+      "oid": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+      "size": 80498888,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "review/bib_runs/feasibility_v1/best/model.safetensors"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "review/bib_runs/feasibility_v1/best/model.safetensors"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "review/bib_runs/feasibility_v1/best/model.safetensors"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "review/bib_runs/feasibility_v1/best/model.safetensors"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "review/bib_runs/feasibility_v1/best/model.safetensors"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/80498888"
+      }
+    },
+    {
+      "oid": "08ee95e33db2f9300c028d2a0a39550c1dad5f6e6f7845fe03b6fbb1e12b2ac5",
+      "size": 138869715,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/experiment-e1-v1.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/experiment-e1-v1.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/experiment-e1-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/experiment-e1-v1.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/experiment-e1-v1.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/138869715"
+      }
+    },
+    {
+      "oid": "6caabd6d90ed2aee7490dac4aa8261486b8ed51158d7930d073522949d794a90",
+      "size": 150789108,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/experiment-e1-v2.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/experiment-e1-v2.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/experiment-e1-v2.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/experiment-e1-v2.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/experiment-e1-v2.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/150789108"
+      }
+    },
+    {
+      "oid": "b4acaf7884c49a4afe935fa8e7c22cfe5791a574b655db09177a9c7979a23d7e",
+      "size": 175103064,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/live-test-v2-20261006.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/live-test-v2-20261006.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/live-test-v2-20261006.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/live-test-v2-20261006.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/live-test-v2-20261006.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/175103064"
+      }
+    },
+    {
+      "oid": "4a013ac27cfb659ef5f081ca820d272bb7d22563b4d517e82db6b527aff6b923",
+      "size": 250872630,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "artifacts/ski-start-20261006.tar.zst"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/ski-start-20261006.tar.zst"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "artifacts/ski-start-20261006.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "artifacts/ski-start-20261006.tar.zst"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "artifacts/ski-start-20261006.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/250872630"
+      }
+    },
+    {
+      "oid": "4dcf8590bd52c11c00721aa730083bb5336cbc04111f574a24050ff9ec90c8a0",
+      "size": 257791761,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "crosslauf/finish-live/2026-09-19_09-31-03-941466.mp4"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/257791761"
+      }
+    },
+    {
+      "oid": "5aa10cab8f95ae7a6bdd6ef98b32601b10b9cc673285c9b037250aae35d19337",
+      "size": 993816728,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/historical-native-cases-20261007.tar.zst"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/993816728"
+      }
+    },
+    {
+      "oid": "9edb070aefd7757d35de1b386f3dae66adc34d1fe828e07282cd4c0bcd7728cb",
+      "size": 1132232981,
+      "references": [
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "artifacts/biathlon-p2-final-20261007.tar.zst"
+        }
+      ],
+      "local_object_present": false,
+      "local_sha256_matches": null,
+      "local_size_matches": null,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/1132232981"
+      }
+    },
+    {
+      "oid": "82df45ef2473e8c1cfb61f541cc83809bdd1a002763dd735863eb39b261b30d9",
+      "size": 1325784009,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "youtube/53. Herbstcross-Lauf Sayda 2026 \uff5c Zieleinl\u00e4ufe & Ergebnisse-rjSVceWVi1w.mp4"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "youtube/53. Herbstcross-Lauf Sayda 2026 \uff5c Zieleinl\u00e4ufe & Ergebnisse-rjSVceWVi1w.mp4"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "youtube/53. Herbstcross-Lauf Sayda 2026 \uff5c Zieleinl\u00e4ufe & Ergebnisse-rjSVceWVi1w.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "youtube/53. Herbstcross-Lauf Sayda 2026 \uff5c Zieleinl\u00e4ufe & Ergebnisse-rjSVceWVi1w.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "youtube/53. Herbstcross-Lauf Sayda 2026 \uff5c Zieleinl\u00e4ufe & Ergebnisse-rjSVceWVi1w.mp4"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/1325784009"
+      }
+    },
+    {
+      "oid": "56895b50da199b4c5ac616cb8508c184e9407c0f19b04c691de13d04308e48d2",
+      "size": 1819308470,
+      "references": [
+        {
+          "ref": "origin/main",
+          "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+          "path": "rollski/finish-live/2026-09-13_08-38-04-673392.mp4"
+        },
+        {
+          "ref": "origin/pr-36",
+          "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+          "path": "rollski/finish-live/2026-09-13_08-38-04-673392.mp4"
+        },
+        {
+          "ref": "fix/linda-exact-number-evidence",
+          "commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+          "path": "rollski/finish-live/2026-09-13_08-38-04-673392.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-surfaces",
+          "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+          "path": "rollski/finish-live/2026-09-13_08-38-04-673392.mp4"
+        },
+        {
+          "ref": "experiment/linda-bib-detector-comparison",
+          "commit": "593c61b40cb8247a28032cd5dc0400e55a5004c2",
+          "path": "rollski/finish-live/2026-09-13_08-38-04-673392.mp4"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "range_probe_only",
+        "http_status": 206,
+        "bytes_read": 1024,
+        "content_length": "1024",
+        "content_range": "bytes 0-1023/1819308470"
+      }
+    }
+  ],
+  "proof_semantics": "Full fresh downloads verify SHA-256. Range probes verify only current HTTP access, not entire payload integrity. Local cache hashes do not prove external backup. Historical receipts remain separate evidence."
+}

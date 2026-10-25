@@ -128,6 +128,40 @@ Pose-/Segmentierungsstufen oder schwerere Pakete wurden nicht installiert.
 #43 kann die belegten Kennzeichen-/Überlappungsfälle räumlich untersuchen;
 bloße Detektion reicht dafür nicht aus.
 
+### Konkrete Vorlage für den nächsten Modellversuch
+
+Empfohlen wird als begrenzter nächster Vergleich
+[`RunnerBibTagger/models/bib_detector.onnx`](https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/models/bib_detector.onnx),
+Revision `aa8a40af9ba5dfa05dfc09187c7502a9f69df7be`, Git-Blob-ID
+`a6ac856f006448fcd36e2c4beb7b9e4282a99cd9`, 37.928.199 Bytes laut
+Quellbaum. Diese Git-Objekt-ID ist **kein** SHA-256 der noch nicht geladenen
+Gewichte. Das Projekt enthält bereits BIB-spezifische ONNX-Ausgabe,
+Letterboxing und NMS; es wird keine neue Personendetektion oder OCR benötigt.
+
+- Zunächst isoliert offline, keine Produktivabhängigkeit: vorhandenes
+  OpenCV-DNN als erster Laufzeitversuch. Dessen Kompatibilität mit diesem
+  Export ist noch nicht gemessen. Falls es den Export nicht unterstützt,
+  wäre CPU-ONNX Runtime eine gesondert ausgewiesene zusätzliche Abhängigkeit;
+  im aktuellen venv ist sie nicht installiert.
+- Derselbe eingefrorene 21er-Diagnosesatz, ergänzte unabhängig ausgewählte
+  und gesichtete Fälle vor einer Qualitätsentscheidung. Originale bleiben
+  unverändert. Eigene Scores nicht mit RT-DETR-Scores gleichsetzen.
+- CPU-Zielhypothese: unter 0,10 s Wandzeit pro Crop bei einem Thread;
+  Ladezeit, RSS und negative Flächen getrennt protokollieren. Das ist eine
+  Vergleichsgrenze, **kein** behaupteter Vorteil dieses ungemessenen Modells.
+- [Projektcode MIT](https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/LICENSE).
+  Gewichts-/YOLO-Basiskette und die in #39 dokumentierten Roboflow-Datenangaben
+  sind separat zuzuordnen. GPL/AGPL wären im privaten Offline-Eigenbetrieb
+  kein pauschaler Ausschluss; unvollständige Datenangaben sind auch keine
+  erfundene generelle Sperre separat lizenzierter Gewichte. Nutzung nur im
+  tatsächlich gedeckten Umfang, keine Produktions-/Weitergabefreigabe aus
+  dem MIT-Codeetikett ableiten.
+
+Die Vorlage ist noch keine Zustimmung zur Übernahme. Der ursprüngliche
+Entwicklungsauftrag verlangt eine vorherige Entscheidung bei neuen
+KI-Modellen oder ungeklärter Lizenzkette. Bis dahin werden diese Gewichte
+nicht installiert und keine neue Laufzeit eingebunden.
+
 ## Reproduktion
 
 ```bash

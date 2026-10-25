@@ -71,3 +71,9 @@ die temporale BIB-Studie ([#5](https://github.com/richtertoralf/race-vision/issu
 erste Ergebnisse in [TEMPORAL_BIB_V1.md](TEMPORAL_BIB_V1.md) und
 [DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md)).
 Ein Issue beschreibt eine Aufgabe, keinen implementierten Stand.
+
+## Linda-Folgearbeiten
+
+| Thema | Primärer Ort |
+|---|---|
+| Kausaler Replay, Quellenmanifest und Referenzgrenzen (#40) | [LINDA_OFFLINE_BENCHMARK.md](LINDA_OFFLINE_BENCHMARK.md) |

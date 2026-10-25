@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from racevision.bib_track import Aggregation, ExactAggregation, NumberReading, PLAUSIBLE
+from review.linda_aggregation_rules import policies as comparison_policies
 
 
 def digest(data: bytes) -> str:
@@ -228,13 +229,15 @@ def main(argv=None) -> int:
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--labels", type=Path)
     parser.add_argument("--episodes", type=Path, help="Optional reviewed split manifest")
+    parser.add_argument("--compare-simple-rules", action="store_true", help="Include the predeclared offline evidence alternatives")
     args = parser.parse_args(argv)
     if bool(args.cases) != bool(args.labels):
         parser.error("--cases and --labels must be provided together")
     if args.out.exists():
         parser.error("output path already exists; choose a new experiment directory")
     events, tracks, manifest = load_run(args.archive, args.run_id)
-    policies = {"v3": Aggregation(), "exact_v4_experimental": ExactAggregation()}
+    policies = comparison_policies() if args.compare_simple_rules else {
+        "v3": Aggregation(), "exact_v4_experimental": ExactAggregation()}
     results = {name: replay(events, tracks, rule) for name, rule in policies.items()}
     baseline = results["v3"]
     mismatches = [r for r in baseline["historical_declarations"] if not r["matches"]]
@@ -268,7 +271,8 @@ def main(argv=None) -> int:
     repo = Path(__file__).resolve().parents[1]
     manifest.update({"schema": "racevision.linda_replay/1", "code_commit": commit,
                      "code_hashes": {name: digest((repo / name).read_bytes()) for name in
-                                     ("review/linda_replay.py", "racevision/bib_track.py")},
+                                     ("review/linda_replay.py", "racevision/bib_track.py",
+                                      "review/linda_aggregation_rules.py")},
                      "python": platform.python_version(), "platform": platform.platform(),
                      "input_hashes": input_hashes,
                      "policies": {k: v["producer"] for k, v in results.items()},

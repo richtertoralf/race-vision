@@ -44,6 +44,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Bewertung von Localizer-Modellen: Rolle der Datensätze, Trennung dev/test, Zuordnung Zielperson/andere Person, Kennzahlen, Testbuch | [BIB_EVALUATION.md](BIB_EVALUATION.md) |
 | Kausaler Linda-Replay, Quellenmanifest und Referenzgrenzen (#40) | [LINDA_OFFLINE_BENCHMARK.md](LINDA_OFFLINE_BENCHMARK.md) |
 | Exakte Evidenz: Offline-Regelversuch, vermiedene Konflikte und Regressionen (#41) | [LINDA_AGGREGATION_EXPERIMENT.md](LINDA_AGGREGATION_EXPERIMENT.md) |
+| Zweiter Linda-Regelvergleich: exakte Scores, Bildstimmen, zeitgerichtete Teilablesungen, Regressionen und Übergang zu #42 | [LINDA_AGGREGATION_COMPARISON.md](LINDA_AGGREGATION_COMPARISON.md) |
 | Baseline `feasibility_v1` gegen `holdout-v1-bibs` (dev): Zahlen, Fehlerbilder, korrigierte Annahmen | [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md) |
 | OCR-Architekturversuch (docTR) und Zielbild der Stufen Lokalisieren → Zuordnen → Lesen → Track-Entscheidung | [OCR_PROBE_V1.md](OCR_PROBE_V1.md) |
 | End-to-End-Lauf Crosslauf v1: ganze Szene, Late Binding, Time Machine, Zieleinläufe als Population, Ursachen, Regeln v2/v3 | [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) |

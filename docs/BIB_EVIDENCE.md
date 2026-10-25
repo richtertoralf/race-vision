@@ -107,6 +107,7 @@ Implementiert in `racevision/bib_attribution.py` und `racevision/bib_track.py`:
 | `NumberReading` | eine einem Track zugeordnete Zahlenlesung: Nummer, Score, Medienzeit, `known_at`, Anfrage-Track, Grund, Verfahren, Region |
 | `TrackBibState` | Stand eines Tracks **zu einer Wissenszeit** `as_of`: Versuche mit und ohne Evidenz, Nummernkandidaten mit Stütze (Bilder, Scoresumme, erste/letzte/beste Medienzeit, erste Wissenszeit, Teilnummer-Beziehung), führende Nummer, Status `no_attempt` / `no_reading` / `unresolved` / `plausible` |
 | `Aggregation` | Regel v3, die den Stand aus den bis `as_of` bekannten Lesungen berechnet (reine Funktion); Teilnummern stützen eine längere Nummer nur, wenn diese mindestens so oft gelesen wurde, und zählen dann als weiteres Bild dieser Nummer; `timeline` liefert jeden Wechsel von Führung oder Status |
+| `ExactAggregation` | Experimentelle Offline-Regel `4-experimental`: nur exakte vollständige Lesungen stützen sich; konkurrierende enthaltene Zahlen bleiben Widerspruch. Noch kein Live-Standard; Verluste korrekter Bestätigungen sind im [Linda-Regelvergleich](LINDA_AGGREGATION_EXPERIMENT.md) dokumentiert. |
 | `Scene`, `zone_events` (`racevision/scene.py`) | Szenenwissen eines Kamerastandorts: Zonen (Polygon) und Linien in Bildkoordinaten; je Track Ereignisse „Zone betreten/verlassen“ und „Linie gequert“ (mit Richtung) aus dem Fußpunkt der Personenbox. Werden wie Evidenz an den Track gehängt; kein Track wird dadurch gefiltert |
 | `Presence`, `lookup` | Anwesenheit eines Tracks (erste/letzte Sichtung, aus dem Tracking) und die Time-Machine-Abfrage „welche Tracks zu Medienzeit *m*, Wissensstand *k*“ |
 
@@ -440,6 +441,13 @@ ein künftiger Leser sie, gehört sie optional an die Lesung
 Implementierung, keine Architekturänderung. Im Crosslauf-Lauf erklärte dieses
 Muster nur wenige Fehlschläge ([E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md)),
 daher ist es nicht gebaut.
+
+Linda hat nachgewiesen, dass dieses v3-Teilnummernverfahren auch falsche
+zusätzliche Ziffern bestätigen kann. `ExactAggregation` verhindert die
+untersuchten Konflikte, verwirft aber zugleich richtige Freigaben; deshalb
+bleibt sie zunächst offline. Der bestehende Live-Standard wird durch ihre
+Verfügbarkeit nicht geändert. Sie beweist weder die BIB-Objektklasse noch
+die Zugehörigkeit zur Person.
 
 ## Herkunft
 

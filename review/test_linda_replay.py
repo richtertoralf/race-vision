@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from review.linda_replay import diagnostic_cases, load_run, plan_episodes, replay, validate_splits
+from review.linda_replay import compare_declarations, diagnostic_cases, load_run, plan_episodes, replay, validate_splits
 from racevision.bib_track import Aggregation
 
 
@@ -18,6 +18,17 @@ def reading(sequence, number, media_time, known_at):
 
 
 class TestReplay(unittest.TestCase):
+    def test_comparison_uses_first_announcement_and_retains_unreviewed_changes(self):
+        old = {"replayed_declarations": [dict(track_id=1, leader="81", known_at=10),
+                                         dict(track_id=1, leader="82", known_at=11),
+                                         dict(track_id=1, leader="81", known_at=12)]}
+        new = {"replayed_declarations": [dict(track_id=1, leader="81", known_at=15),
+                                         dict(track_id=2, leader="7", known_at=16)]}
+        rows = compare_declarations(old, new)
+        self.assertEqual([r["change"] for r in rows], ["retained", "removed", "added"])
+        self.assertEqual(rows[0]["delay_s"], 5)
+        self.assertTrue(all(r["visual_truth"] == "not_inferred" for r in rows))
+
     def test_job_boundary_and_last_plausible_leader_match_live_emission(self):
         events = [reading(1, "9", 1, 3), reading(2, "9", 2, 4),
                   dict(sequence=3, type="bib_candidates_changed", track_id=1, media_time=2, known_at=4),

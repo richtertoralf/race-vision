@@ -4,7 +4,7 @@ import unittest
 
 from .bib_attribution import AMBIGUOUS, NO_PERSON, OTHER_PERSON, QUERY_PERSON, STATIC_TEXT, PersonBox, TorsoAttributor
 from .bib_evidence import BibAttempt, BibEvidence, Producer, TextHypothesis
-from .bib_track import NO_ATTEMPT, NO_READING, PLAUSIBLE, UNRESOLVED, Aggregation, NumberReading, Presence, lookup
+from .bib_track import NO_ATTEMPT, NO_READING, PLAUSIBLE, UNRESOLVED, Aggregation, ExactAggregation, NumberReading, Presence, lookup
 from .context import FrameContext
 
 PRODUCER = Producer("fake", "1")
@@ -139,6 +139,58 @@ class TestTrackEvidence(unittest.TestCase):
         after, = lookup(5.0, 25.0, presences, agg, readings, attempts)
         self.assertEqual((after["track_id"], after["leader"], after["status"], after["projected"]), (1, "81", PLAUSIBLE, True))
         self.assertEqual(lookup(35.0, 25.0, presences, agg, readings, attempts)[0]["leader"], None)
+
+
+class TestExactEvidence(unittest.TestCase):
+    def state(self, readings, as_of=100.0):
+        return ExactAggregation().state(1, readings, [(r.known_at, True) for r in readings], as_of)
+
+    def test_partial_cannot_confirm_extra_digit(self):
+        for full, partial in (("3221", "322"), ("2121", "212")):
+            with self.subTest(full=full):
+                rows = [reading(full, 1), reading(partial, 2)]
+                self.assertEqual(self.state(rows).status, UNRESOLVED)
+                self.assertEqual({c.number: c.frames for c in self.state(rows).candidates}, {full: 1, partial: 1})
+                self.assertEqual(Aggregation().state(1, rows, [(4, True)], 100).status, PLAUSIBLE)
+
+    def test_linda_07_507_conflict_stays_open(self):
+        rows = [reading("07", 1, .999), reading("971", 2, .9322),
+                reading("507", 3, .9983), reading("07", 4, .9997)]
+        self.assertEqual((self.state(rows).leader, self.state(rows).status), ("07", UNRESOLVED))
+        self.assertEqual(Aggregation().state(1, rows, [(6, True)], 100).status, PLAUSIBLE)
+
+    def test_two_extra_digit_frames_do_not_overrule_one_complete_frame(self):
+        rows = [reading("3221", 1, .99), reading("322", 2, .9), reading("3221", 3, .99)]
+        self.assertEqual(self.state(rows).status, UNRESOLVED)
+
+    def test_brief_one_and_two_digit_bibs_are_allowed(self):
+        for number in ("7", "13", "07", "513"):
+            with self.subTest(number=number):
+                rows = [reading(number, 1), reading(number, 1.03)]
+                state = self.state(rows)
+                self.assertEqual((state.leader, state.status), (number, PLAUSIBLE))
+        # Leading zero is not universally invalid: no event-specific rule here.
+
+    def test_duplicate_hypotheses_in_one_frame_cannot_inflate_support(self):
+        rows = [reading("81", 1) for _ in range(10)] + [reading("82", 2)]
+        state = self.state(rows)
+        self.assertIsNone(state.leader)
+        self.assertEqual({c.number: (c.frames, c.support) for c in state.candidates},
+                         {"81": (1, .9), "82": (1, .9)})
+
+    def test_later_exact_support_does_not_change_earlier_snapshot(self):
+        rows = [reading("2121", 1, .8), reading("212", 2)]
+        before = self.state(rows, as_of=4).to_dict()
+        rows += [reading("212", 3), reading("212", 4)]
+        self.assertEqual(self.state(rows, as_of=4).to_dict(), before)
+        after = self.state(rows)
+        self.assertEqual((after.leader, after.status), ("212", PLAUSIBLE))
+
+    def test_no_attempt_and_no_reading_contract_is_preserved(self):
+        self.assertEqual(ExactAggregation().state(1, [], [], 0).status, NO_ATTEMPT)
+        self.assertEqual(ExactAggregation().state(1, [], [(0, False)], 0).status, NO_READING)
+        self.assertEqual(Aggregation().producer.version, "3")
+        self.assertEqual(ExactAggregation().producer.version, "4-experimental")
 
 
 if __name__ == "__main__":

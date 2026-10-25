@@ -18,7 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from racevision.bib_track import Aggregation, NumberReading, PLAUSIBLE
+from racevision.bib_track import Aggregation, ExactAggregation, NumberReading, PLAUSIBLE
+from review.linda_aggregation_rules import policies as comparison_policies
 
 
 def digest(data: bytes) -> str:
@@ -200,6 +201,26 @@ def write_csv(path: Path, rows: list[dict]) -> None:
                              for k, v in row.items()})
 
 
+def compare_declarations(baseline: dict, candidate: dict) -> list[dict]:
+    """Compare first emitted track/BIB pairs, without attaching visual truth."""
+    def firsts(result):
+        out = {}
+        for row in result["replayed_declarations"]:
+            out.setdefault((row["track_id"], row["leader"]), row)
+        return out
+    old, new = firsts(baseline), firsts(candidate)
+    rows = []
+    for track, bib in sorted(old.keys() | new.keys()):
+        a, b = old.get((track, bib)), new.get((track, bib))
+        rows.append({"track_id": track, "bib": bib,
+                     "baseline_known_at": None if a is None else a["known_at"],
+                     "candidate_known_at": None if b is None else b["known_at"],
+                     "delay_s": None if a is None or b is None else round(b["known_at"] - a["known_at"], 6),
+                     "change": "added" if a is None else "removed" if b is None else "retained",
+                     "visual_truth": "not_inferred"})
+    return rows
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
@@ -208,13 +229,15 @@ def main(argv=None) -> int:
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--labels", type=Path)
     parser.add_argument("--episodes", type=Path, help="Optional reviewed split manifest")
+    parser.add_argument("--compare-simple-rules", action="store_true", help="Include the predeclared offline evidence alternatives")
     args = parser.parse_args(argv)
     if bool(args.cases) != bool(args.labels):
         parser.error("--cases and --labels must be provided together")
     if args.out.exists():
         parser.error("output path already exists; choose a new experiment directory")
     events, tracks, manifest = load_run(args.archive, args.run_id)
-    policies = {"v3": Aggregation()}
+    policies = comparison_policies() if args.compare_simple_rules else {
+        "v3": Aggregation(), "exact_v4_experimental": ExactAggregation()}
     results = {name: replay(events, tracks, rule) for name, rule in policies.items()}
     baseline = results["v3"]
     mismatches = [r for r in baseline["historical_declarations"] if not r["matches"]]
@@ -248,7 +271,8 @@ def main(argv=None) -> int:
     repo = Path(__file__).resolve().parents[1]
     manifest.update({"schema": "racevision.linda_replay/1", "code_commit": commit,
                      "code_hashes": {name: digest((repo / name).read_bytes()) for name in
-                                     ("review/linda_replay.py", "racevision/bib_track.py")},
+                                     ("review/linda_replay.py", "racevision/bib_track.py",
+                                      "review/linda_aggregation_rules.py")},
                      "python": platform.python_version(), "platform": platform.platform(),
                      "input_hashes": input_hashes,
                      "policies": {k: v["producer"] for k, v in results.items()},
@@ -274,6 +298,15 @@ def main(argv=None) -> int:
         write_csv(args.out / f"{name}-historical-checks.csv", result["historical_declarations"])
         if name in diagnostics:
             write_csv(args.out / f"{name}-diagnostics.csv", diagnostics[name])
+        if name != "v3":
+            write_csv(args.out / f"{name}-declaration-comparison.csv", compare_declarations(baseline, result))
+            if name in diagnostics:
+                old = {r["case_id"]: r for r in diagnostics["v3"]}
+                write_csv(args.out / f"{name}-diagnostic-comparison.csv", [
+                    {**row, "baseline_leader": old[row["case_id"]]["leader"],
+                     "baseline_status": old[row["case_id"]]["status"],
+                     "baseline_sampled_number_plausible": old[row["case_id"]]["sampled_number_plausible"]}
+                    for row in diagnostics[name]])
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 2 if split_errors else 0
 

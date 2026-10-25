@@ -1,0 +1,59 @@
+{
+  "run_id": "20261025T083027-38df8f",
+  "reading_producers": [
+    "doctr_v7"
+  ],
+  "model_weights_sha256": null,
+  "model_provenance_limit": "Event readings identify the producer, not a verified weight file hash.",
+  "members": {
+    "events.jsonl": {
+      "sha256": "fd396bf43867eb292e5fa7bdd09f162bb5d5f7fb7a92d30c739eee2fcc4efc58",
+      "bytes": 3400553
+    },
+    "tracks_final.jsonl": {
+      "sha256": "e320353762776b02f657afb84c584304e543ec6eba1ff4505e0860b0c0bd7543",
+      "bytes": 2419870
+    }
+  },
+  "schema": "racevision.linda_replay/1",
+  "code_commit": "0587a852e6b080ab7ad8d85b1d536fd3e7c7bdee",
+  "code_hashes": {
+    "review/linda_replay.py": "01ecb342b15fd45d302b5a97f4937bd3159be514083fae5cfccf52d2eadf3af8",
+    "racevision/bib_track.py": "c6872dcf9e7aec3513b295c57637dc57484559ee14927da4f97c962a49fff80b"
+  },
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+  "input_hashes": {
+    "cases": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d",
+    "labels": "69ada0479a1dd6cee1b2f957cf88723b42d9c5b532e9a66a2ba6e1ac705437ff"
+  },
+  "policies": {
+    "v3": {
+      "name": "track_evidence",
+      "version": "3",
+      "model": null,
+      "weights_sha256": null,
+      "settings": {
+        "min_score": 0.5,
+        "min_frames": 2,
+        "margin": 2.0,
+        "min_separation": 0.0
+      }
+    },
+    "exact_v4_experimental": {
+      "name": "track_evidence",
+      "version": "4-experimental",
+      "model": null,
+      "weights_sha256": null,
+      "settings": {
+        "min_score": 0.5,
+        "min_frames": 2,
+        "margin": 2.0,
+        "min_separation": 0.0,
+        "support": "max_exact_score_per_media_frame",
+        "substring_frame_advantage": 2
+      }
+    }
+  },
+  "time_basis": "run-local media seconds / known_at; no UTC inference"
+}

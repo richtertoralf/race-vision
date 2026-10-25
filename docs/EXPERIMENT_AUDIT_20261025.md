@@ -111,10 +111,32 @@ Drei neue unveränderliche Pakete, zusammen rund 19 MB komprimiert:
   enthaltenen Originalbilder ausdrücklich. Die übrigen Diagnosebilder und
   die zwölf gesamten Linda-Videos sind nicht Bestandteil dieser Auswahl.
 
-Vor Veröffentlichung wurden alle neuen Archiv- und Mitgliedshashes gegen
-die lokalen Paketdateien geprüft. Externer Rücklese-/Reproduktionsnachweis
-wird im Abschluss dieses Audits separat versioniert; lokal gepackte Daten
-werden bis dahin nicht als extern wiederhergestellt bezeichnet.
+Alle drei Pakete wurden anschließend vollständig und frisch aus GitHub
+zurückgeladen: **19.023.558 Bytes**, alle drei Archiv-SHA-256 passend.
+[Download-Receipt](../artifacts/experiment-audit-20261025/new-packages-lfs-receipt.json)
+und [Restore](../artifacts/experiment-audit-20261025/new-packages-restore-checks.json)
+belegen **1455 / 1455** deklarierte Dateien mit passenden Hashes.
+Die bereits vorhandenen großen historischen Payloads wurden nicht erneut
+hochgeladen: ihre schon bestätigten LFS-Identitäten werden zusätzlich in
+main referenziert.
+
+Aus diesem Wiederherstellungsordner wurden zwei konkrete Reproduktionen
+ausgeführt, getrennt von den ursprünglichen Arbeitskopien:
+
+- [PR50-Replay](../artifacts/experiment-audit-20261025/restored-linda-replay-verification.json):
+  archivierter Quellstand, frisch geladene Run-/Fall-/Labeldateien; Ereignis-
+  und Meldungszahlen **aller fünf Regeln**, feste visuelle Prüfzustände und
+  Verzögerungsvergleiche stimmen mit dem bewerteten Original überein.
+- [PR51-Flächenprobe](../artifacts/experiment-audit-20261025/restored-linda-surface-verification.json):
+  archivierter Quellstand, frisch geladene identische Bildinputs/Annotationen;
+  alle Qualitätszählwerte der vier Methoden-/Cropkombinationen stimmen.
+  Der verwendete Checkpoint wurde aus der hashgleichen lokalen Kopie
+  eingesetzt; sein vollständiger 80-MB-Remote-Download wurde nicht wiederholt.
+
+Beide Prüfungen nutzten die vorhandene Python-Umgebung; ein Neuaufbau sämtlicher
+Abhängigkeiten aus einer leeren Umgebung ist damit nicht behauptet. Laufzeiten
+sind neue Messungen und müssen nicht identisch sein. Die neu erzeugten
+Prüfprotokolle bleiben vom ursprünglichen Versuch getrennt.
 
 ## Nur teilweise gesichert / fehlende Voraussetzungen
 
@@ -189,6 +211,7 @@ wurden aus rohen `git cat-file`-Blobs erzeugt, ohne weitere LFS-Nachladung.
 
 ```bash
 # Kleine Datenpakete bewusst wählen; kein pauschales git lfs pull nötig.
+# Für einen neuen reinen Code-/Doku-Clone vorab GIT_LFS_SKIP_SMUDGE=1 setzen.
 git lfs pull --include 'artifacts/experiment-code-snapshots-20261025.tar.zst,artifacts/linda-reference-data-20261025.tar.zst,artifacts/linda-reference-images-20261025.tar.zst'
 python3 review/archive_artifacts.py check artifacts/experiment-code-snapshots-20261025.manifest.json
 python3 review/archive_artifacts.py check artifacts/linda-reference-data-20261025.manifest.json

@@ -15,7 +15,7 @@ import numpy as np
 
 from .bib_evidence import BibAttempt, BibEvidence, Producer, TextHypothesis
 from .bib_flow import BibFlow
-from .bib_track import Aggregation
+from .bib_track import Aggregation, ExactAggregation
 from .context import FrameContext, SourceContext
 from .detection import Detection
 from .live_api import ApiError, LiveApi
@@ -140,6 +140,26 @@ class TestLiveState(unittest.TestCase):
 
     def types(self):
         return [e["type"] for e in self.state.events.since(None)["events"]]
+
+    def test_experimental_exact_rule_can_share_flow_and_published_state(self):
+        state = LiveState("cam", ExactAggregation(), None, EventLog(epoch="e"))
+        state.start_run("r1", 1280, 720, 25.0)
+        flow = BibFlow(CapturePolicy(), MomentStore(), Scheduler(), aggregation=state.aggregation)
+        for index, text in enumerate(("2121", "212", "212", "212")):
+            t = 20.0 + index
+            box = (100, 200, 200, 480)
+            state.observe("r1", t, [observation(7, t, box)], edge=t)
+            flow.capture(t, [(7, box, frame_context(t))])
+            job = flow.scheduler.next(t + .1)
+            self.assertIsNotNone(job)
+            state.bib_applied("r1", flow.apply(job, reading_attempt(job, text=text), t + .2), t + .2)
+            if index < 3:
+                self.assertNotIn(7, flow.plausible)
+                self.assertNotIn("bib_plausible", [e["type"] for e in state.events.since(None)["events"]])
+        declarations = [e for e in state.events.since(None)["events"] if e["type"] == "bib_plausible"]
+        self.assertEqual([e["bib"] for e in declarations], ["212"])
+        self.assertIn(7, flow.plausible)
+        self.assertEqual(state.track_detail(7)["bib"]["leader"], "212")
 
     def test_late_binding_after_track_end_keeps_both_time_axes(self):
         state = self.state

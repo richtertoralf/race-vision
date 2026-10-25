@@ -127,6 +127,28 @@ class Aggregation:
                 count, last = count + 1, t
         return count
 
+    def _score_sum(self, rows: list[NumberReading]) -> float:
+        return sum(r.score for r in rows)
+
+    def _support_candidates(self, candidates: list[NumberCandidate],
+                            by_number: dict[str, list[NumberReading]]) -> list[NumberCandidate]:
+        """Apply v3 partial support and return eligible leaders in ranked order."""
+        for candidate in candidates:
+            candidate.partial_of = sorted(c.number for c in candidates
+                                          if len(c.number) > len(candidate.number) and candidate.number in c.number
+                                          and c.frames >= candidate.frames)
+        own_times = {number: {r.media_time for r in rows} for number, rows in by_number.items()}
+        for candidate in candidates:
+            partials = [c for c in candidates if c.partial_of == [candidate.number]]
+            candidate.support = candidate.score_sum + sum(c.score_sum for c in partials)
+            candidate.frames = self._separated(own_times[candidate.number].union(*(own_times[c.number] for c in partials)))
+        candidates.sort(key=lambda c: (-c.support, c.number))
+        return [c for c in candidates if not c.partial_of] or candidates
+
+    def _plausible(self, leader: NumberCandidate, full: list[NumberCandidate]) -> bool:
+        return leader.frames >= self.min_frames and \
+            leader.support >= self.margin * max((c.support for c in full[1:]), default=0.0)
+
     def state(self, track_id: int, readings: list[NumberReading], attempts: list[tuple[float, bool]],
               as_of: float) -> TrackBibState:
         """``attempts``: (known_at, had_evidence) of every attempt for this track."""
@@ -139,21 +161,11 @@ class Aggregation:
         for number, rows in by_number.items():
             best = max(rows, key=lambda r: r.score)
             candidates.append(NumberCandidate(
-                number=number, frames=self._separated({r.media_time for r in rows}), score_sum=sum(r.score for r in rows),
+                number=number, frames=self._separated({r.media_time for r in rows}), score_sum=self._score_sum(rows),
                 best_score=best.score, best_media_time=best.media_time,
                 first_media_time=min(r.media_time for r in rows), last_media_time=max(r.media_time for r in rows),
                 first_known_at=min(r.known_at for r in rows)))
-        for candidate in candidates:
-            candidate.partial_of = sorted(c.number for c in candidates
-                                          if len(c.number) > len(candidate.number) and candidate.number in c.number
-                                          and c.frames >= candidate.frames)
-        own_times = {number: {r.media_time for r in rows} for number, rows in by_number.items()}
-        for candidate in candidates:
-            partials = [c for c in candidates if c.partial_of == [candidate.number]]
-            candidate.support = candidate.score_sum + sum(c.score_sum for c in partials)
-            candidate.frames = self._separated(own_times[candidate.number].union(*(own_times[c.number] for c in partials)))
-        candidates.sort(key=lambda c: (-c.support, c.number))
-        full = [c for c in candidates if not c.partial_of] or candidates
+        full = self._support_candidates(candidates, by_number)
         leader = full[0] if full else None
         if leader is not None and len(full) > 1 and full[1].support == leader.support:
             leader = None
@@ -161,8 +173,7 @@ class Aggregation:
             status = NO_ATTEMPT
         elif not candidates:
             status = NO_READING
-        elif leader is not None and leader.frames >= self.min_frames and \
-                leader.support >= self.margin * max((c.support for c in full[1:]), default=0.0):
+        elif leader is not None and self._plausible(leader, full):
             status = PLAUSIBLE
         else:
             status = UNRESOLVED
@@ -193,6 +204,46 @@ class Aggregation:
                                 "readings": state.readings, "candidates": candidates})
                 previous = key
         return changes
+
+
+@dataclass(frozen=True)
+class ExactAggregation(Aggregation):
+    """Offline candidate v4: exact frames only, substring conflicts remain rivals.
+
+    This is not the live default. A substring rival needs at least two extra
+    exact frames to be overcome; score alone must not choose a length at a
+    two-versus-one boundary. This is a conservative development hypothesis,
+    not proof that the source is a bib or that the owner is correct.
+    """
+
+    @property
+    def producer(self) -> Producer:
+        return Producer(NAME, "4-experimental", settings={
+            "min_score": self.min_score, "min_frames": self.min_frames,
+            "margin": self.margin, "min_separation": self.min_separation,
+            "support": "max_exact_score_per_media_frame", "substring_frame_advantage": 2})
+
+    def _score_sum(self, rows: list[NumberReading]) -> float:
+        scores = {}
+        for row in rows:
+            scores[row.media_time] = max(scores.get(row.media_time, 0.0), row.score)
+        return sum(scores.values())
+
+    def _support_candidates(self, candidates: list[NumberCandidate],
+                            by_number: dict[str, list[NumberReading]]) -> list[NumberCandidate]:
+        for candidate in candidates:
+            # Descriptive relationship only: never borrow a frame or score.
+            candidate.partial_of = sorted(c.number for c in candidates
+                                          if len(c.number) > len(candidate.number) and candidate.number in c.number)
+            candidate.support = candidate.score_sum
+        candidates.sort(key=lambda c: (-c.support, c.number))
+        return candidates
+
+    def _plausible(self, leader: NumberCandidate, full: list[NumberCandidate]) -> bool:
+        if not super()._plausible(leader, full):
+            return False
+        return all(leader.frames >= other.frames + 2 for other in full[1:]
+                   if leader.number in other.number or other.number in leader.number)
 
 
 @dataclass(frozen=True)

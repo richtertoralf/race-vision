@@ -1,14 +1,31 @@
 # Fremdkomponenten und Lizenzen
 
-`race-vision` soll auch kommerziell einsetzbar sein. Deshalb gilt für jede
-Komponente:
+## Auswahlgrundsatz seit 2026-10-25
 
-* keine AGPL,
-* keine Lizenz, die eine kommerzielle Zusatzlizenz erzwingt,
-* keine Lizenz, die den übrigen Code unter Copyleft zieht.
+Aktueller Einsatz: privates Repository, Eigenbetrieb auf eigenen Computern/VMs,
+möglicher kommerzieller Sportveranstaltungsbetrieb, derzeit keine Weitergabe.
+Eine spätere Veröffentlichung bleibt möglich. Technische Eignung und belegte
+Erkennungsqualität haben Priorität. MIT/BSD/Apache werden bevorzugt, GPL,
+LGPL, AGPL und eigene Modelllizenzen aber nicht pauschal ausgeschlossen.
 
-Bevorzugt sind MIT, BSD und Apache-2.0. Wo eine Lizenz nicht eindeutig geeignet
-ist, wird die Komponente nicht verwendet.
+Jedes konkrete Artefakt wird eingeordnet: (1) ohne wesentliche zusätzliche
+Einschränkungen nutzbar, (2) unter benannten Bedingungen nutzbar, (3) nur für
+bereits lizenzierte Experimente bei offenen weiteren Fragen oder (4) Rechte
+ungeklärt / konkreter Einsatz ausgeschlossen. Code, Gewichte, Trainingsdaten
+und wesentliche Abhängigkeiten sind getrennt zu betrachten.
+
+Kommerzielle Nutzung allein erzwingt bei GPL/AGPL keine kostenpflichtige
+Lizenz. Bei Weitergabe sind die jeweiligen Quellcode-/Lizenzpflichten zu
+prüfen; bei relevanten modifizierten AGPL-Versionen zusätzlich §13 für
+Netzwerknutzer. Ein privates Repository hebt diese Pflichten nicht auf.
+Non-Commercial-Modellklauseln können dagegen auch Eigenbetrieb bei bezahlten
+Veranstaltungen betreffen. Neue Modelle und schwere Abhängigkeiten werden
+weiterhin erst nach begründeter Komponentenentscheidung übernommen.
+
+Die [Linda-Recherche](docs/BIB_OPEN_SOURCE_20261025.md) enthält die
+szenariobezogene Gegenüberstellung, Primärquellen und offenen Fragen. Diese
+Regel ersetzt die frühere pauschale Copyleft-Ausschlussregel; sie ist keine
+rückwirkende Freigabe ungeprüfter Gewichte oder Daten.
 
 Geprüft am 2026-09-20 (M1), erneut geprüft am 2026-09-20 für M2 und für M3a.
 Am 2026-09-23 nachgetragen: BIB-Localizer `feasibility_v1` und der
@@ -18,16 +35,17 @@ optionaler Leser samt mitgezogener Pakete und `PyYAML`.
 
 ---
 
-## Ausdrücklich nicht verwendet
+## Bisher nicht eingebundene Kandidaten
 
-| Komponente | Lizenz | Grund |
+| Komponente | Lizenz / Stand | Einordnung |
 |---|---|---|
-| Ultralytics / Ultralytics YOLO (YOLOv5, YOLOv8, YOLO11, …) | AGPL-3.0 oder kostenpflichtige Enterprise-Lizenz | Erzwingt für den kommerziellen Einsatz entweder die Offenlegung des Gesamtsystems oder eine gekaufte Lizenz. |
-| `supervision`, `boxmot` und ähnliche Sammelpakete | teils MIT, ziehen aber Ultralytics als Standarddetektor nach | Vermeidet eine versehentliche AGPL-Abhängigkeit. |
-| `yolox` (im ByteTrack-Repository als Detektor enthalten) | Apache-2.0 | Lizenzrechtlich unproblematisch, wird aber nicht benötigt — der Detektor ist RT-DETRv2. |
+| Ultralytics / Ultralytics YOLO | AGPL-3.0 oder alternative Enterprise-Lizenz | Technisch zulässiger Recherchekandidat. Konkrete Code-/Gewichtskette und Pflichten bei Eigenbetrieb, Netzwerkzugriff und späterer Weitergabe prüfen; keine pauschale Aussage zur Offenlegung des Gesamtsystems. |
+| `supervision`, `boxmot` und ähnliche Sammelpakete | Je Revision / Abhängigkeit prüfen | Derzeit nicht benötigt; eine transitive Detektorabhängigkeit muss separat bewertet werden. |
+| `yolox` im ByteTrack-Repository | Apache-2.0 | Wird nicht benötigt, vorhandener Personendetektor ist RT-DETRv2. |
 
-Auch nicht zum Ausprobieren: eine Komponente, die später ersetzt werden müsste,
-prägt in der Zwischenzeit die Schnittstellen.
+Eine neue Komponente wird erst eingebunden, wenn Nutzen, konkrete Rechte und
+Betriebskosten nachvollziehbar sind. Gedeckte isolierte Experimente sind nach
+dieser Prüfung möglich, auch bei Copyleft.
 
 ---
 
@@ -89,8 +107,8 @@ insbesondere kein `sentencepiece`.
 |---|---|---|
 | OpenAI CLIP (`openai/clip-vit-*`) | MIT (Code und Gewichte) | Wäre zulässig. SigLIP 2 ist neuer, im Zero-Shot deutlich stärker und ebenfalls Apache-2.0 — deshalb SigLIP 2. |
 | OpenCLIP mit LAION-Gewichten | MIT bzw. CC-BY-4.0 je Gewicht | Lizenz je Prüfpunkt unterschiedlich, teils uneindeutig. Nicht verwendet. |
-| Ultralytics-Klassifikatoren (YOLO-cls) | AGPL-3.0 | Ausgeschlossen, siehe oben. |
-| Pose- oder ReID-Modelle für die Rollentrennung | meist nicht-kommerziell oder AGPL | Gehören ohnehin nicht zu M2. |
+| Ultralytics-Klassifikatoren (YOLO-cls) | AGPL-3.0 | Historisch nicht gewählt; heute bei technischer Eignung szenariobezogen zu prüfen, siehe Auswahlgrundsatz. |
+| Pose- oder ReID-Modelle für die Rollentrennung | Modellabhängig | Gehören nicht zu M2; Rechte konkreter Gewichte statt ganzer Modellklassen prüfen. |
 
 ---
 
@@ -184,8 +202,8 @@ prüfen.
 
 Für die BIB-Lokalisierung und eine spätere Zifferlesung gilt das nicht: dort
 kommen Modelle und Gewichte hinzu. Deren Lizenz wird **vor** der ersten
-Verwendung geprüft und hier eingetragen — auch zum Ausprobieren nicht vorher,
-aus dem oben genannten Grund. Für `feasibility_v1` und den docTR-Smoke-Test
+Verwendung geprüft und hier eingetragen. Gedeckte isolierte Experimente sind nach Prüfung möglich;
+die experimentelle Kennzeichnung ersetzt keine Nutzungsrechte. Für `feasibility_v1` und den docTR-Smoke-Test
 ist das nachträglich geschehen (siehe oben).
 
 Mitgezogene Abhängigkeiten dieser Pakete sind MIT, BSD, ISC, Apache-2.0 oder
@@ -199,8 +217,9 @@ PSF — mit zwei Ausnahmen:
 Beide sind mittelbare Abhängigkeiten von `huggingface_hub` und nur für das
 einmalige Herunterladen der Gewichte nötig.
 
-Keine Komponente steht unter GPL, AGPL oder einer Lizenz mit kommerzieller
-Einschränkung.
+Die Tabelle beschreibt den historischen Paketstand; sie ist keine
+Ausschlussregel für künftige GPL-/AGPL-Komponenten. Der separat aufgerufene
+FFmpeg-Build und native Bibliotheken sind gesondert zu prüfen (siehe unten).
 
 ---
 

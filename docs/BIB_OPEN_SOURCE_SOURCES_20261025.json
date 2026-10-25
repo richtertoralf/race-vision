@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-25",
+  "scope": "Source-only review; no model installation or foreign code execution. No measured Linda comparison.",
+  "candidates_and_dependencies": [
+    {
+      "repository": "AmitSahoo45/biblocal",
+      "revision": "6858dedca89d0a1d432f58c7f3372b2b8b0c60c1",
+      "last_commit_at": "2026-10-18T09:40:05Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "MIT",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a2fabf1c8bf388a7dc419360b210e438b10b02c40485bc3a043b5188fbed52aa",
+          "url": "https://github.com/AmitSahoo45/biblocal/blob/6858dedca89d0a1d432f58c7f3372b2b8b0c60c1/LICENSE"
+        },
+        {
+          "path": "MODELS.md",
+          "sha256": "bc117b12617f476c4abcb46f04aef7039f605df8b4d93650f64c51741644e203",
+          "url": "https://github.com/AmitSahoo45/biblocal/blob/6858dedca89d0a1d432f58c7f3372b2b8b0c60c1/MODELS.md"
+        },
+        {
+          "path": "README.md",
+          "sha256": "e2f10350f0af117e37d60dab293fca74e142fb3d36a1d3b620bf0f01ad11f0dc",
+          "url": "https://github.com/AmitSahoo45/biblocal/blob/6858dedca89d0a1d432f58c7f3372b2b8b0c60c1/README.md"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "sha256": "1a9fa3c469b87fa6a2c8662e0c6e68acb9348559e0ff7bf5724e73dde7b10049",
+          "url": "https://github.com/AmitSahoo45/biblocal/blob/6858dedca89d0a1d432f58c7f3372b2b8b0c60c1/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "77893d7663cc73ea58c5d975e20a4f74cbf894c6a7f4977e4ede48a20b4614da",
+          "url": "https://github.com/AmitSahoo45/biblocal/blob/6858dedca89d0a1d432f58c7f3372b2b8b0c60c1/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "repository": "LeoHsiao1/pyexiv2",
+      "revision": "c4e36f708d21ce59d69e08b854f7638f160799d5",
+      "last_commit_at": "2026-09-20T15:46:08Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "GPL-3.0",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "db49b21d4f023f30f218a6bf0e08b3c790398035dacd653611bd96415362db29",
+          "url": "https://github.com/LeoHsiao1/pyexiv2/blob/c4e36f708d21ce59d69e08b854f7638f160799d5/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "c024dbb0fb4783df0f78fb36d1e0a79b29e31b32cc39d099bdd4e1cb7384a4d9",
+          "url": "https://github.com/LeoHsiao1/pyexiv2/blob/c4e36f708d21ce59d69e08b854f7638f160799d5/README.md"
+        }
+      ]
+    },
+    {
+      "repository": "PaddlePaddle/PaddleOCR",
+      "revision": "dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf",
+      "last_commit_at": "2026-09-16T03:30:53Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "Apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "63d76041f1dcb84e1dd141d45dc8dec5d86a3e357fe98bf8432ad2721c0ced90",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/README.md"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "63e8bfa19e197e47649a95dad422bcb09c1d2959367cafd40b0a7f19e4452412",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/pyproject.toml"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "d33da5c48e908fc328b48569098e52c4a9df4529a177fe09920c1ccb4531a9ef",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/requirements.txt"
+        }
+      ]
+    },
+    {
+      "repository": "RapidAI/RapidOCR",
+      "revision": "80b427d69bfc5b91a12913394875910296c6f315",
+      "last_commit_at": "2026-10-25T14:47:58Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "Apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/80b427d69bfc5b91a12913394875910296c6f315/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "7bc89a454369b04f055731f1a66266de1ba1c6627af372884f37e4bccb84e90b",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/80b427d69bfc5b91a12913394875910296c6f315/README.md"
+        }
+      ]
+    },
+    {
+      "repository": "alexcu/hermes-bib-detect",
+      "revision": "883ffcf99230ff83ca88eb8f9361ccc3e7f09bd2",
+      "last_commit_at": "2017-09-27T04:40:45Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "Apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "463830380bbccc76a7543a8d8adc579dcc6ed13f14d95ce38dccdb6ad2d07976",
+          "url": "https://github.com/alexcu/hermes-bib-detect/blob/883ffcf99230ff83ca88eb8f9361ccc3e7f09bd2/LICENSE"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "6aa38b6643e783ceeb0ab6e8eca8001459724501761f03b2cc4408cf30e425ff",
+          "url": "https://github.com/alexcu/hermes-bib-detect/blob/883ffcf99230ff83ca88eb8f9361ccc3e7f09bd2/NOTICE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "1adb1e62e3274581f625c071b942ae722ae6001f581f6f4e07de381c21450654",
+          "url": "https://github.com/alexcu/hermes-bib-detect/blob/883ffcf99230ff83ca88eb8f9361ccc3e7f09bd2/README.md"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "a00bf36d64764fe721e8aa3651d5081032a3b00ac5941ce5f3025b6fad6f5c1d",
+          "url": "https://github.com/alexcu/hermes-bib-detect/blob/883ffcf99230ff83ca88eb8f9361ccc3e7f09bd2/requirements.txt"
+        }
+      ]
+    },
+    {
+      "repository": "cbushnell/RaceBibRecognition",
+      "revision": "75836b1156d238eea959335ca13c5235c5075144",
+      "last_commit_at": "2026-03-03T00:11:08Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": null,
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "2592a56a6814d31e6e44130302ad157e35521bdbf11abbb1c99f9430616f95b6",
+          "url": "https://github.com/cbushnell/RaceBibRecognition/blob/75836b1156d238eea959335ca13c5235c5075144/README.md"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "1b83833dbdbc070a72e8dfb57e53a32b70e9cc2e1ba762ec9669d1fc6db5b217",
+          "url": "https://github.com/cbushnell/RaceBibRecognition/blob/75836b1156d238eea959335ca13c5235c5075144/pyproject.toml"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "c2ad3b5509c6cacbe005431bf6e6d89378cb45e3b5f0cd710b3bf01ff3c8ca3a",
+          "url": "https://github.com/cbushnell/RaceBibRecognition/blob/75836b1156d238eea959335ca13c5235c5075144/requirements.txt"
+        }
+      ]
+    },
+    {
+      "repository": "chbornman/RunnerBibTagger",
+      "revision": "aa8a40af9ba5dfa05dfc09187c7502a9f69df7be",
+      "last_commit_at": "2026-02-12T23:15:09Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "MIT",
+      "reviewed_files": [
+        {
+          "path": "LEARNINGS.md",
+          "sha256": "440547652fe44606fa674e8ade10738c445cef8de066887790992fa69a3f2249",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/LEARNINGS.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d0fee9dd748d290408806f69cc1fc52eeab96ca9216d59c0d792292086639531",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "35585386b9576449c7e8a388a62ed6726458140b5e0851034f2b4cd8e4c19980",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/README.md"
+        },
+        {
+          "path": "bib_tagger.py",
+          "sha256": "dd9b37ee0572ce8aeeb53a284a7f66c2c6264d3ae7ef851e5cc28c492d4d7d41",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/bib_tagger.py"
+        },
+        {
+          "path": "evaluate_detector.py",
+          "sha256": "06f7a9598d76b2d90aace9c055dac78046ceda593c1daad7637143ddd1ab9790",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/evaluate_detector.py"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "c6b88c38c5c5de378b790b0aa0be9481e24f160b0bad55f135c0ad97b8130c95",
+          "url": "https://github.com/chbornman/RunnerBibTagger/blob/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/requirements.txt"
+        }
+      ]
+    },
+    {
+      "repository": "ericBayless/bib-detector",
+      "revision": "1797a15286cedff29021939f78a7ba80eba380f9",
+      "last_commit_at": "2021-06-01T20:35:15Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "MIT",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "7670754eff557afaa3486b946468367bf516e0a2627a9a752ca76936eb745909",
+          "url": "https://github.com/ericBayless/bib-detector/blob/1797a15286cedff29021939f78a7ba80eba380f9/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "fc53f53cd362426670e097c32d3b764e7222bd1f182da5553719a80c03621af2",
+          "url": "https://github.com/ericBayless/bib-detector/blob/1797a15286cedff29021939f78a7ba80eba380f9/README.md"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "3f189579f3c75da9d53d6f922b320010816faef60443860f639781a605ff4212",
+          "url": "https://github.com/ericBayless/bib-detector/blob/1797a15286cedff29021939f78a7ba80eba380f9/requirements.txt"
+        }
+      ]
+    },
+    {
+      "repository": "gheinrich/bibnumber",
+      "revision": "370df5e6f649000899ab8a2d5d6b816a6ce1ee9b",
+      "last_commit_at": "2015-07-29T10:59:59Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": null,
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "a04ae2835146d008530e59df88a2df5cb12e0aab500494c45656b97aa847dd45",
+          "url": "https://github.com/gheinrich/bibnumber/blob/370df5e6f649000899ab8a2d5d6b816a6ce1ee9b/README.md"
+        },
+        {
+          "path": "TextDetection.cpp",
+          "sha256": "9ab7502a6935f1d4a2600bb4e12e34717361b4a7297d2de683a633f8896be1a7",
+          "url": "https://github.com/gheinrich/bibnumber/blob/370df5e6f649000899ab8a2d5d6b816a6ce1ee9b/TextDetection.cpp"
+        },
+        {
+          "path": "bibdetect.cpp",
+          "sha256": "157da73b459b89db3305913d297ba6491f4eb7cedddba4db6ab22a36ffb5c8d7",
+          "url": "https://github.com/gheinrich/bibnumber/blob/370df5e6f649000899ab8a2d5d6b816a6ce1ee9b/bibdetect.cpp"
+        },
+        {
+          "path": "bibnumber/textdetection.cpp",
+          "sha256": "7e9b842ccfb2fedb7dfc08dd9874679030731e4eb5418ce866b3b11d797d2cc8",
+          "url": "https://github.com/gheinrich/bibnumber/blob/370df5e6f649000899ab8a2d5d6b816a6ce1ee9b/bibnumber/textdetection.cpp"
+        },
+        {
+          "path": "bibnumber/train.cpp",
+          "sha256": "cd2483b734a092cb60fd89bf54ec8577820b33ad2f707338ee521eff8bbef51b",
+          "url": "https://github.com/gheinrich/bibnumber/blob/370df5e6f649000899ab8a2d5d6b816a6ce1ee9b/bibnumber/train.cpp"
+        }
+      ]
+    },
+    {
+      "repository": "karna-sumit/race-bib-detector",
+      "revision": "56da581c19d3be157a116417822b8a6780d14356",
+      "last_commit_at": "2026-08-20T06:50:39Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": null,
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "65818e030c243eb32852431d26bb4a0afc3481dd9ed2d41a31148f4065d75d9e",
+          "url": "https://github.com/karna-sumit/race-bib-detector/blob/56da581c19d3be157a116417822b8a6780d14356/README.md"
+        }
+      ]
+    },
+    {
+      "repository": "ultralytics/ultralytics",
+      "revision": "aa1f778a75a610f7dd2aa4762df1c25f6a3063d7",
+      "last_commit_at": "2026-10-25T13:52:03Z",
+      "checked_at": "2026-10-25",
+      "declared_repository_license": "AGPL-3.0",
+      "reviewed_files": [
+        {
+          "path": "LICENSE",
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+          "url": "https://github.com/ultralytics/ultralytics/blob/aa1f778a75a610f7dd2aa4762df1c25f6a3063d7/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "c2ea9cef8b2bfd9af7b50e3fd949449dedf6edec0a650c227b999cda62396840",
+          "url": "https://github.com/ultralytics/ultralytics/blob/aa1f778a75a610f7dd2aa4762df1c25f6a3063d7/README.md"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "93ddc8b7dd14943e521dd3db8d0ef80b8bb9a168db8d202bdb5e848ce53f3bd7",
+          "url": "https://github.com/ultralytics/ultralytics/blob/aa1f778a75a610f7dd2aa4762df1c25f6a3063d7/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "repository": "Faraphel/MarathonBibDetector",
+      "host": "huggingface",
+      "revision": "c2147e843aef25af1174c55a7a3caf02abad14c2",
+      "last_modified": "2026-01-14T22:50:34.000Z",
+      "checked_at": "2026-10-25",
+      "declared_model_card_license": "apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "6b42653362945c5f48ae4cd762d81c0c437a901fb91a973237737553b9c6b13e",
+          "url": "https://huggingface.co/Faraphel/MarathonBibDetector/blob/c2147e843aef25af1174c55a7a3caf02abad14c2/README.md"
+        }
+      ],
+      "weights_downloaded": false
+    }
+  ],
+  "additional_license_sources": [
+    {
+      "source": "https://github.com/RapidAI/RapidOCR/blob/v3.10.0/python/MODEL_LICENSES.md",
+      "checked_at": "2026-10-25",
+      "sha256": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+      "note": "Hash of reviewed text; mutable tag/branch must be rechecked on future research."
+    },
+    {
+      "source": "https://github.com/RapidAI/RapidOCR/blob/v3.10.0/python/rapidocr/default_models.yaml",
+      "checked_at": "2026-10-25",
+      "sha256": "90e0159dead16c21adbf000014a46043c981ae097f041d92d8b19a52c2f2ed9a",
+      "note": "Hash of reviewed text; mutable tag/branch must be rechecked on future research."
+    },
+    {
+      "source": "https://github.com/deepinsight/insightface/blob/master/README.md",
+      "checked_at": "2026-10-25",
+      "sha256": "1846967d19f2b19845b967e14715c162881e7598360e23ab6646a47c88667758",
+      "note": "Hash of reviewed text; mutable tag/branch must be rechecked on future research."
+    }
+  ]
+}

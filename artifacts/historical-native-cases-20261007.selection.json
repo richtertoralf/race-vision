@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "purpose": "Historical failure evidence from low-quality material; not the future development or quality benchmark dataset",
+  "scope": "Six complete native source segments, copied unchanged; all other historical videos remain local",
+  "biathlon_original_count": 53,
+  "biathlon_selected_count": 5,
+  "source_quality": "Historical low-quality OBS/program-stream recordings; source defects and absent video tail are retained, not repaired",
+  "cases": [
+    {
+      "archive_member": "experiments/historical-reference/biathlon/source_0020.mkv",
+      "original_path": "/home/tori/race-vision-biathlon-20261006/recordings/source_0020.mkv",
+      "sha256": "fc2abdeb472afa27a10e0b6393585aa6e5c2dca3d9c5f13a155dc75a2a4dbedd",
+      "size_bytes": 180094831,
+      "recording_segment_interval_s": [
+        4802.488,
+        5042.488
+      ],
+      "reason": "Dense start: tracks 4894/4903/4906/4916; max_pending drops and documented person mixing.",
+      "run_media_alignment": "Fingerprint-backed for selected section23 frames; other run-to-recording positions estimated, not a general synchronization guarantee"
+    },
+    {
+      "archive_member": "experiments/historical-reference/biathlon/source_0021.mkv",
+      "original_path": "/home/tori/race-vision-biathlon-20261006/recordings/source_0021.mkv",
+      "sha256": "14b49245604bea77680d78bf9ecf48cb3f9fe0e6f2b8d7312cdaf25fcd89e61d",
+      "size_bytes": 183530938,
+      "recording_segment_interval_s": [
+        5042.488,
+        5286.948
+      ],
+      "reason": "Camera section23: fingerprint-matched native frame at run media time 4289.315633.",
+      "run_media_alignment": "Fingerprint-backed for selected section23 frames; other run-to-recording positions estimated, not a general synchronization guarantee"
+    },
+    {
+      "archive_member": "experiments/historical-reference/biathlon/source_0022.mkv",
+      "original_path": "/home/tori/race-vision-biathlon-20261006/recordings/source_0022.mkv",
+      "sha256": "192eba2c09fc77526a3afc2e25dd69700ad2b39123a89734c1b41241fcafb843",
+      "size_bytes": 180006851,
+      "recording_segment_interval_s": [
+        5286.948,
+        5526.948
+      ],
+      "reason": "Field-V7 native comparison input; fingerprint-matched section23 frames at 4409.855622 and 4530.175622.",
+      "run_media_alignment": "Fingerprint-backed for selected section23 frames; other run-to-recording positions estimated, not a general synchronization guarantee"
+    },
+    {
+      "archive_member": "experiments/historical-reference/biathlon/source_0023.mkv",
+      "original_path": "/home/tori/race-vision-biathlon-20261006/recordings/source_0023.mkv",
+      "sha256": "9dc905906eba883f34b17db18f55af1c728c060da26f203d3d0380698bd8f00a",
+      "size_bytes": 180093122,
+      "recording_segment_interval_s": [
+        5526.948,
+        5766.948
+      ],
+      "reason": "Camera section23: fingerprint-matched frame at run media time 4650.375622.",
+      "run_media_alignment": "Fingerprint-backed for selected section23 frames; other run-to-recording positions estimated, not a general synchronization guarantee"
+    },
+    {
+      "archive_member": "experiments/historical-reference/biathlon/source_0039.mkv",
+      "original_path": "/home/tori/race-vision-biathlon-20261006/recordings/source_0039.mkv",
+      "sha256": "d1423ef7e4d6a611d76444647095122b25b4a1123c1bdd357a0ad4fbf7d4a6b6",
+      "size_bytes": 180092949,
+      "recording_segment_interval_s": [
+        9366.588,
+        9606.588
+      ],
+      "reason": "Later visual identity mixing: T12685, saved crops at run media times 8450.96 and 8483.48; segment selected using historical estimated alignment.",
+      "run_media_alignment": "Fingerprint-backed for selected section23 frames; other run-to-recording positions estimated, not a general synchronization guarantee"
+    },
+    {
+      "archive_member": "experiments/historical-reference/live-v2/source_0009.mkv",
+      "original_path": "/home/tori/race-vision-live-v2/recordings/source_0009.mkv",
+      "sha256": "1d071b87080eb4d0bdc6796626990f5f82d5cefad29d842a3e29975d72e192b4",
+      "size_bytes": 156202569,
+      "reason": "Exact native input referenced by Field-V7 regression external_sources.json"
+    }
+  ]
+}

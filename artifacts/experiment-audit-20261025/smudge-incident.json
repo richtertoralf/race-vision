@@ -1,0 +1,27 @@
+{
+  "trigger": "git archive unexpectedly invoked LFS smudge while preparing source-only snapshots",
+  "action": "Interrupted before full large P2 archive download. No originals or partial files removed. Replaced snapshot creation with raw git ls-tree / cat-file blob access.",
+  "completed_new_cache_objects": [
+    {
+      "oid": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
+      "size": 21951744,
+      "sha256_matches": true,
+      "new_since_initial_cache_inventory": true
+    },
+    {
+      "oid": "bcf1a4ac0ad2f2c4eaf66dea557be29cd61cff21914162bddbbbd63fc6750c82",
+      "size": 28509104,
+      "sha256_matches": true,
+      "new_since_initial_cache_inventory": true
+    }
+  ],
+  "remaining_partial_files": [
+    {
+      "file": "9edb070aefd7757d35de1b386f3dae66adc34d1fe828e07282cd4c0bcd7728cb3793987840",
+      "bytes_observed": 64022891,
+      "is_verified_backup": false
+    }
+  ],
+  "prior_partial_file_sizes_recorded": false,
+  "total_transfer_delta_not_claimed": true
+}

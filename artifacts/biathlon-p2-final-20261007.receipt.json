@@ -1,0 +1,18 @@
+{
+  "phase": "completed",
+  "at_utc": "2026-10-07T07:47:29Z",
+  "run_id": "20261006T203453-b90d7c",
+  "archive": "biathlon-p2-final-20261007.tar.zst",
+  "archive_sha256": "9edb070aefd7757d35de1b386f3dae66adc34d1fe828e07282cd4c0bcd7728cb",
+  "archive_verified_files": 70490,
+  "original_files_checked_again": 70449,
+  "post_archive_source_changes": [],
+  "test_processes_still_alive": [],
+  "git_diff_check_exit": 0,
+  "free_bytes_final": 1483702272,
+  "native_external_copy_required": true,
+  "native_tail_missing_s_approx": 987,
+  "deletion_performed": false,
+  "engine_or_configuration_changed": false,
+  "new_tests_started": false
+}

@@ -51,8 +51,16 @@ zuständige Dokument korrigieren.
 - Keine unbeauftragten Refactorings, keine Nebenbaustellen mit umbauen.
 - Erkannte Folgeaufgaben benennen, statt sie nebenbei umzusetzen.
 - Klaren Code vor cleverer oder unnötig abstrakter Lösung.
-- Messergebnisse und Rohdaten eines Laufs nicht nachträglich verändern;
-  menschliche Urteile und abgeleitete Auswertungen getrennt ablegen.
+
+## Sicherung von Untersuchungen und Experimenten
+
+Bei allen Entwicklungs-, Analyse- und Experimentierarbeiten sind die
+verbindlichen Regeln in [docs/EXPERIMENT_POLICY.md](docs/EXPERIMENT_POLICY.md)
+zu beachten. Das gilt auch für GitHub-Issues und Pull Requests.
+Frühere Ergebnisse, Fehlversuche, Testdaten und Erkenntnisse müssen erhalten
+bleiben. Vor neuen Untersuchungen den dokumentierten Stand prüfen;
+abgeschlossene Experimente mit Code, Konfiguration und referenzierten Daten
+nachvollziehbar sichern, ohne unfertige Verfahren produktiv zu aktivieren.
 
 ## Auftragsgrenze
 

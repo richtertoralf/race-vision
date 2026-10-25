@@ -1,0 +1,33 @@
+{
+  "code_sha256": "27537fab5573134147203652ddcdb9d0a87987ba6146002c194dcd0a8f9102f4",
+  "input_receipt_sha256": "8e13ffc762d57e060ac2a9e0e93dcc009fe3f04dfe77fd738298d3f578b46de8",
+  "archives": [
+    {
+      "archive": "artifacts/experiment-code-snapshots-20261025.tar.zst",
+      "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+      "archive_sha256_matches": true,
+      "declared_files": 1297,
+      "verified_files": 1297,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/linda-reference-data-20261025.tar.zst",
+      "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+      "archive_sha256_matches": true,
+      "declared_files": 55,
+      "verified_files": 55,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/linda-reference-images-20261025.tar.zst",
+      "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+      "archive_sha256_matches": true,
+      "declared_files": 103,
+      "verified_files": 103,
+      "errors": [],
+      "scope": "All declared archive files"
+    }
+  ]
+}

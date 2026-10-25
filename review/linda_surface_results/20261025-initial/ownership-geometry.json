@@ -1,0 +1,56 @@
+{
+  "source_cases_sha256": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d",
+  "scope": "Two visually checked background-number diagnostics; not a representative ownership error rate. No new attribution rule.",
+  "cases": [
+    {
+      "case_id": "V041",
+      "track_id": 241,
+      "media_time": 175.094,
+      "person_bbox": [
+        -27.4,
+        246.2,
+        155.3,
+        715.0
+      ],
+      "ocr_region": [
+        58.5,
+        332.2,
+        85.8,
+        356.1
+      ],
+      "region_area_inside_person_box_fraction": 1.0,
+      "normalized_centre": [
+        0.5448823207443897,
+        0.20893771331058017
+      ],
+      "archived_assignment": "query_person",
+      "visual_reference": "background car/license plate; not a bib on this person",
+      "whole_region_inside_box_is_owner_proof": false
+    },
+    {
+      "case_id": "V049",
+      "track_id": 3696,
+      "media_time": 5450.083,
+      "person_bbox": [
+        950.2,
+        91.8,
+        1012.0,
+        247.3
+      ],
+      "ocr_region": [
+        990.7,
+        189.4,
+        1005.2,
+        196.2
+      ],
+      "region_area_inside_person_box_fraction": 1.0,
+      "normalized_centre": [
+        0.7726537216828485,
+        0.6495176848874599
+      ],
+      "archived_assignment": "query_person",
+      "visual_reference": "background car/license plate; not a bib on this person",
+      "whole_region_inside_box_is_owner_proof": false
+    }
+  ]
+}

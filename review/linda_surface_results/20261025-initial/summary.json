@@ -1,0 +1,814 @@
+{
+  "contours/original_ocr_crop": {
+    "positive_cases": 12,
+    "target_hits_iou50": 0,
+    "target_hits_iou30": 0,
+    "negative_cases": 9,
+    "negative_cases_with_proposal": 0,
+    "negative_proposals": 0,
+    "positive_text_regions_supported": 0,
+    "negative_text_regions_supported": 0,
+    "median_wall_s": 0.0008364280220121145,
+    "max_wall_s": 0.0022274020011536777,
+    "details": [
+      {
+        "case_id": "V033",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V048",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V050",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V051",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V052",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V054",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V057",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V058",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V059",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V060",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V061",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V062",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V012",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V015",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V026",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V035",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V037",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V038",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V041",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V047",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V049",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      }
+    ]
+  },
+  "contours/person_review_crop": {
+    "positive_cases": 12,
+    "target_hits_iou50": 0,
+    "target_hits_iou30": 0,
+    "negative_cases": 9,
+    "negative_cases_with_proposal": 0,
+    "negative_proposals": 0,
+    "positive_text_regions_supported": 0,
+    "negative_text_regions_supported": 0,
+    "median_wall_s": 0.0020879599906038493,
+    "max_wall_s": 0.013874046999262646,
+    "details": [
+      {
+        "case_id": "V033",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V048",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V050",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V051",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V052",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V054",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V057",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V058",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V059",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V060",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V061",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V062",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V012",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V015",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V026",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V035",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V037",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V038",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V041",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V047",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V049",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      }
+    ]
+  },
+  "existing_localizer/original_ocr_crop": {
+    "positive_cases": 12,
+    "target_hits_iou50": 6,
+    "target_hits_iou30": 11,
+    "negative_cases": 9,
+    "negative_cases_with_proposal": 1,
+    "negative_proposals": 1,
+    "positive_text_regions_supported": 11,
+    "negative_text_regions_supported": 1,
+    "median_wall_s": 0.34282459400128573,
+    "max_wall_s": 0.35362793001695536,
+    "details": [
+      {
+        "case_id": "V033",
+        "state": "target_bib_visible",
+        "best_iou": 0.3132828974724757,
+        "target_hit_iou50": false,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V048",
+        "state": "target_bib_visible",
+        "best_iou": 0.443465252650309,
+        "target_hit_iou50": false,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V050",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V051",
+        "state": "target_bib_visible",
+        "best_iou": 0.7487407239781179,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V052",
+        "state": "target_bib_visible",
+        "best_iou": 0.7332569005122588,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V054",
+        "state": "target_bib_visible",
+        "best_iou": 0.8034456400931554,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V057",
+        "state": "target_bib_visible",
+        "best_iou": 0.3361780498111167,
+        "target_hit_iou50": false,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V058",
+        "state": "target_bib_visible",
+        "best_iou": 0.44183789498923864,
+        "target_hit_iou50": false,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V059",
+        "state": "target_bib_visible",
+        "best_iou": 0.6302541980606132,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V060",
+        "state": "target_bib_visible",
+        "best_iou": 0.7964833639625083,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V061",
+        "state": "target_bib_visible",
+        "best_iou": 0.5895363431914135,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V062",
+        "state": "target_bib_visible",
+        "best_iou": 0.48686290268316407,
+        "target_hit_iou50": false,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V012",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V015",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V026",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V035",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V037",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V038",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V041",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V047",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V049",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": true,
+        "negative_proposal_count": 1
+      }
+    ]
+  },
+  "existing_localizer/person_review_crop": {
+    "positive_cases": 12,
+    "target_hits_iou50": 11,
+    "target_hits_iou30": 11,
+    "negative_cases": 9,
+    "negative_cases_with_proposal": 3,
+    "negative_proposals": 5,
+    "positive_text_regions_supported": 11,
+    "negative_text_regions_supported": 0,
+    "median_wall_s": 0.3431837469979655,
+    "max_wall_s": 0.35623094701441005,
+    "details": [
+      {
+        "case_id": "V033",
+        "state": "target_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V048",
+        "state": "target_bib_visible",
+        "best_iou": 0.6797000791618817,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V050",
+        "state": "target_bib_visible",
+        "best_iou": 0.7205263331903341,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V051",
+        "state": "target_bib_visible",
+        "best_iou": 0.8547623636542666,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V052",
+        "state": "target_bib_visible",
+        "best_iou": 0.8100748035011881,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V054",
+        "state": "target_bib_visible",
+        "best_iou": 0.804079135137288,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V057",
+        "state": "target_bib_visible",
+        "best_iou": 0.6450930549403144,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V058",
+        "state": "target_bib_visible",
+        "best_iou": 0.6354070675102585,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V059",
+        "state": "target_bib_visible",
+        "best_iou": 0.7735286485049381,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V060",
+        "state": "target_bib_visible",
+        "best_iou": 0.7851035879455673,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V061",
+        "state": "target_bib_visible",
+        "best_iou": 0.7172920883468625,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V062",
+        "state": "target_bib_visible",
+        "best_iou": 0.6103143141378107,
+        "target_hit_iou50": true,
+        "target_hit_iou30": true,
+        "text_region_supported": true,
+        "negative_proposal_count": null
+      },
+      {
+        "case_id": "V012",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V015",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V026",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V035",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 1
+      },
+      {
+        "case_id": "V037",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V038",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V041",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 0
+      },
+      {
+        "case_id": "V047",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 1
+      },
+      {
+        "case_id": "V049",
+        "state": "no_bib_visible",
+        "best_iou": 0.0,
+        "target_hit_iou50": false,
+        "target_hit_iou30": false,
+        "text_region_supported": false,
+        "negative_proposal_count": 3
+      }
+    ]
+  }
+}

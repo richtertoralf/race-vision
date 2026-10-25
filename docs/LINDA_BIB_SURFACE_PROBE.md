@@ -106,6 +106,19 @@ Crop, aber keine überdeckende Box an ihrer früheren negativen Ziffernregion.
 Crop sitzt der falsche V049-Vorschlag unmittelbar an der Kennzeichenlesung.
 Unbekannte Personenzugehörigkeit bleibt als Unsicherheit gespeichert.
 
+### Übergabe an die räumliche Zuordnung (#43)
+
+In V041 (T241, 175,094 s) und V049 (T3696, 5450,083 s) liegt sogar die
+**gesamte** OCR-Zahlenregion innerhalb der jeweiligen Personenbox, nicht nur
+ihr Mittelpunkt. Die normierten Mittelpunkte sind ungefähr (0,545; 0,209)
+und (0,773; 0,650). Beide wurden archiviert als `query_person` zugeordnet,
+obwohl die visuelle Quelle ein Kennzeichen hinter der Person ist.
+Die [nachrechenbare Geometrie](../review/linda_surface_results/20261025-initial/ownership-geometry.json)
+zeigt: Der bloße Wechsel von Mittelpunktprüfung zu vollständigem
+Rechteckeinschluss beseitigt diese beiden Fehler nicht. Eine neue
+Track-ID oder höhere OCR-Konfidenz fügt keinen Körperbeleg hinzu.
+Es wurde keine neue Zuordnungsregel auf diese beiden Fälle zugeschnitten.
+
 ## Kosten und nächste Entscheidung
 
 CPU mit zwei Torch-Threads, ein nicht gewerteter Aufwärmaufruf:

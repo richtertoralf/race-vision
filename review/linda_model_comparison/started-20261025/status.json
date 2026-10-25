@@ -1,0 +1,56 @@
+{
+  "status": "in_progress_no_model_quality_comparison_yet",
+  "runner_artifact_metadata": {
+    "description": "Ultralytics YOLO11s model trained on data.yaml",
+    "author": "Ultralytics",
+    "date": "2025-12-04T22:43:50.692935",
+    "version": "8.3.235",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "docs": "https://docs.ultralytics.com",
+    "stride": "32",
+    "task": "detect",
+    "batch": "1",
+    "imgsz": "[640, 640]",
+    "names": "{0: 'bib'}",
+    "args": "{'batch': 1, 'half': False, 'dynamic': False, 'simplify': True, 'opset': None, 'nms': False}",
+    "channels": "3"
+  },
+  "faraphel_checkpoint_metadata": {
+    "version": "8.3.121",
+    "license": "AGPL-3.0 (https://ultralytics.com/license)",
+    "date": "2025-05-03T11:30:35.884991"
+  },
+  "license_resolution": "Both artifacts explicitly declare AGPL-3.0; isolated private offline self-use. Repository MIT / model-card Apache labels do not erase artifact conditions. No new weights redistributed.",
+  "completed": [
+    "39 model-blind grid frames extracted and surveyed",
+    "12 finish-time search windows extracted",
+    "Runner OpenCV dummy-input compatibility confirmed",
+    "Nano Ultralytics 8.3.121 dummy-input compatibility confirmed",
+    "4 synthetic geometry tests passed"
+  ],
+  "pending": [
+    "Freeze additional visual annotations and comparable pixel worklist",
+    "Execute model workers on frozen inputs",
+    "Evaluate false object classes, crop advantage and CPU/memory costs"
+  ],
+  "local_only": [
+    "downloaded weights",
+    "extracted grid and search images",
+    "isolated analysis venv"
+  ],
+  "not_claimed": [
+    "No new detector quality result",
+    "No independent test ground truth",
+    "No complete reproduction archive of this running investigation"
+  ],
+  "upstream_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/chbornman/RunnerBibTagger/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/LICENSE",
+      "sha256": "d0fee9dd748d290408806f69cc1fc52eeab96ca9216d59c0d792292086639531"
+    },
+    {
+      "url": "https://huggingface.co/Faraphel/MarathonBibDetector/raw/c2147e843aef25af1174c55a7a3caf02abad14c2/README.md",
+      "sha256": "6b42653362945c5f48ae4cd762d81c0c437a901fb91a973237737553b9c6b13e"
+    }
+  ]
+}

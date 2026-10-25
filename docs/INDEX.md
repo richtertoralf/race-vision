@@ -25,6 +25,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | M3 BIB-Kandidaten: Auswahl, Bewertung, Crop-Herkunft, Größenleiter, M3-Ausgabe, M3-Evaluation mit Labels | [BIB_CANDIDATES.md](BIB_CANDIDATES.md) |
 | BIB Localization: Smoke-Test, Training und Evaluation von `feasibility_v1`, Stand der Einbindung | [BIB_LOCALIZATION.md](BIB_LOCALIZATION.md) |
 | BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Szenen, gesicherte Momente und Scheduler; Ergebnistypen, Zeitachsen, Ausgänge, Herkunft, austauschbare Adapter, Ausgabe `bib_tracks` | [BIB_EVIDENCE.md](BIB_EVIDENCE.md) |
+| Linda: vorhandenen BIB-Localizer und Konturen auf gesichteten Flächen/Negativquellen prüfen (#42) | [LINDA_BIB_SURFACE_PROBE.md](LINDA_BIB_SURFACE_PROBE.md) |
 | Live Pipeline v1: Livedienst, Threads, Zeitmodell live, Überlast und Wiederanlauf, Telemetrie, Browsermonitor, Monitoring-Stream, Laufdaten, erster Livebetrieb | [LIVE.md](LIVE.md) |
 | Livetest v1: Aufbau zum Nachstellen, Messungen, Verlustzerlegung, Ratenversuch, Leistung je Stufe, Fehlertests | [LIVE_TEST_V1.md](LIVE_TEST_V1.md) |
 | Livetest v2: Abschlussauswertung auf der Zielhardware, echte Livezeiten, blinde Ground Truth | [LIVE_TEST_V2.md](LIVE_TEST_V2.md) |
@@ -43,7 +44,6 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | BIB-Box-Annotation (`/annotate`, Annotationssätze und Schema), Validierung, Deduplizierung, Split, COCO-Export, Datensatzzahlen, Archiv, `holdout-v1-bibs` | [BIB_DATASET.md](BIB_DATASET.md) |
 | Bewertung von Localizer-Modellen: Rolle der Datensätze, Trennung dev/test, Zuordnung Zielperson/andere Person, Kennzahlen, Testbuch | [BIB_EVALUATION.md](BIB_EVALUATION.md) |
 | Kausaler Linda-Replay, Quellenmanifest und Referenzgrenzen (#40) | [LINDA_OFFLINE_BENCHMARK.md](LINDA_OFFLINE_BENCHMARK.md) |
-| Linda: vorhandenen BIB-Localizer und Konturen auf gesichteten Flächen/Negativquellen prüfen (#42) | [LINDA_BIB_SURFACE_PROBE.md](LINDA_BIB_SURFACE_PROBE.md) |
 | Baseline `feasibility_v1` gegen `holdout-v1-bibs` (dev): Zahlen, Fehlerbilder, korrigierte Annahmen | [BIB_BASELINE_V1.md](BIB_BASELINE_V1.md) |
 | OCR-Architekturversuch (docTR) und Zielbild der Stufen Lokalisieren → Zuordnen → Lesen → Track-Entscheidung | [OCR_PROBE_V1.md](OCR_PROBE_V1.md) |
 | End-to-End-Lauf Crosslauf v1: ganze Szene, Late Binding, Time Machine, Zieleinläufe als Population, Ursachen, Regeln v2/v3 | [E2E_CROSSLAUF_V1.md](E2E_CROSSLAUF_V1.md) |

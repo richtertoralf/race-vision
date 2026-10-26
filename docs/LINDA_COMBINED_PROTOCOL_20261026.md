@@ -99,3 +99,9 @@ exakte Konkurrenz). Diese sind **nachträgliche Entwicklungsvarianten**, keine
 vorab unberührt gebliebenen unabhängigen Tests. Score/Überdeckung/Threads
 bleiben unverändert. Alte Ergebnisse und die erste Sechserrunde bleiben
 separat erhalten. Keine Produktionsänderung.
+
+Native getaktete Prüfung ergänzt vor ihrem Beginn: zusätzlich D08, damit
+kurze einstellige Passagen nicht nur unter der gemeinsamen4-Hz-Spur beurteilt
+werden. Alle drei Kandidaten Baseline, hartes Gate/exakt/eindeutig und weiches
+Gate/Anker/exakt/eindeutig laufen auf D02/D05/D08. Die Entscheidung stützt sich
+nicht auf eine einzelne günstig gewählte Variante.

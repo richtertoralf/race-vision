@@ -6,8 +6,8 @@ Konfigurationsänderung und kein neuer Versuch.
 
 **Zielanforderungen ab 2026-10-26:**
 [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md). Die historische Matrix
-beschreibt nachgewiesene Fähigkeiten; sie belegt weder die neue Drei-Lesungen-
-Rate noch 10:1-Last oder eine bestimmte Mehrpersonen-Kapazität.
+beschreibt nachgewiesene Fähigkeiten; sie belegt weder die
+Ski-Erfassungshypothese noch 10:1-Last oder eine bestimmte Mehrpersonen-Kapazität.
 
 ## Freigabeergänzung 0.1.3 (2026-10-07)
 

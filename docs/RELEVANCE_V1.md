@@ -21,7 +21,7 @@ Materialdeutung: [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) und
 [E1_V1.md](E1_V1.md#einordnung-nach-livetest-v2-2026-10-06).
 
 **Aktuelles Zielbild:** [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) ist
-der verbindliche Ort für Relevanz-, Leseraten- und Abnahmeanforderungen.
+der verbindliche Ort für Relevanz-, Bildsicherungs- und Abnahmeanforderungen.
 Dieser Bericht bewahrt die historischen Versuche und ihre Entscheidungen;
 ein fehlender BIB-Hinweis rechtfertigt weiterhin keinen endgültigen Ausschluss.
 

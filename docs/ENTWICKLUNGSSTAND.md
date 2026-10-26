@@ -12,8 +12,8 @@ Die folgenden historischen technischen Bewertungen bleiben erhalten.
 Archivierung einer abgelehnten Variante ist keine produktive Aktivierung.
 
 **Verbindliches Entwicklungsziel ab 2026-10-26:**
-[RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) definiert erfolgreiche
-Lesungen je Person, Qualitätsbedingungen und noch offene CPU-Betriebsgrenzen.
+[RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) definiert situationsabhängige
+Bildsicherung, asynchrone Auswertung, Qualität und offene CPU-Betriebsgrenzen.
 Die folgenden historischen Messwerte sind kein Nachweis dieser neuen Vorgabe.
 
 ## Gesamtbewertung 2026-10-06
@@ -131,6 +131,7 @@ direkter Fortschrittsvergleich gegeneinander gerechnet werden.
 | Vor-v2-Bestandsbewertung | Code-/Dokumentsichtung, damalige Tests; keine neue Live-Qualitätsmessung | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md); übernommene Bewertung mit Quellenhash |
 | Livetest v2 inklusive Vorläufe | Echte gemeinsame CPU-Inferenz auf Zielrechner; blind eingefrorene Betreiber-GT; drei vollständige Zyklen | [LIVE_TEST_V2.md](LIVE_TEST_V2.md); [Archivmanifest](../artifacts/live-test-v2-20261006.manifest.json), [Archiv](../artifacts/live-test-v2-20261006.tar.zst) |
 | Skilanglauf-Start, abgeschlossen | Einzelbild-OCR und Betreiberurteile; keine Track-/Crossingqualität | [SKI_START_TEST_V1.md](SKI_START_TEST_V1.md); [Rohdatenmanifest](../artifacts/ski-start-20261006.manifest.json), [Quellidentitäten](../artifacts/ski-start-20261006-sources.json); Bericht/Archiv in main, native Videos nur lokal nachgewiesen |
+| Korrektur Zielbild / Skimaterial-Eignungsprüfung, 2026-10-26 | Drei Erfassungsmomente/s nur Hypothese; Startprobe liefert keine Doppelstock-Phasenreferenz. 299 native Frame-Hashes, 72 Vorschaumomente; keine Inferenz/Qualitätsquote | [Zielbild](RECOGNITION_TARGETS.md); [Plan, Befund und Reproduktion](../review/capture_target_review_20261026/REPORT.md); kleine Nachweise in PR #58, Originale nur lokal, teilweise gesichert (#53) |
 | Biathlon v1 und P2-Abschlussforensik | Programmstream, Kameraschnitte, Anfangs-/Queue-/Identitätsfehler; kein Kamera-Qualitätsholdout | [BIATHLON_LIVE_V1.md](BIATHLON_LIVE_V1.md), [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md); [PR #36](https://github.com/richtertoralf/race-vision/pull/36), [Sicherungsnachweis](EXPERIMENT_PROVENIENZ_20261007.md), [historischer externer Restore](../artifacts/historical-github-lfs-20261007.receipt.json). Vollsammlung nicht extern gesichert. |
 | Field Baseline 0.1.3 / Field-V7-Regression | Eingefrorene Feldbaseline und verworfene Regression; getrennt von späterem Linda | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md); [Regressionsmanifest](../artifacts/field-v7-regression-20261007.manifest.json), [Quellenauswahl](../artifacts/historical-native-cases-20261007.selection.json) |
 | Linda: Teilnehmer-, Zeit- und Videoabgleich | Feldlauf, 222 Startnummern; ausgewählte visuelle Diagnostik, keine globale Erkennungsgenauigkeit | [Datenmanifest](../artifacts/linda-reference-data-20261025.manifest.json), [Bildauswahl](../artifacts/linda-reference-20261025.selection.json). Ursprünglicher Bericht/Skripte/Labels im Paket `linda-auswertung/`; Videooriginale bleiben separat lokal. |

@@ -1,0 +1,9 @@
+{
+  "trigger": "Declaration totals showed fewer outputs after direct bib-crop OCR; add unchanged-OCR exact/unique combinations to separate crop regression from evidence rule.",
+  "stage": "After first-round inference began, after initial counts26/22 and visual reference work; no thresholds or BIB literals tuned.",
+  "variants": [
+    "runner_gate_exact_unique",
+    "runner_softgate_anchored_exact_unique"
+  ],
+  "limits": "Development iteration, no untouched independent-test claim."
+}

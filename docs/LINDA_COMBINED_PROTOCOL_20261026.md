@@ -85,3 +85,17 @@ verlustfreie Vollframe-Bank bleiben mit dokumentierten Hashes als bestehende
 Quellvoraussetzung separat; keine unkontrollierte große Datenübertragung.
 Ein vollständiger Restore des Originalvideobestands wird nicht behauptet.
 Keine produktive Freigabe allein aus einer günstigen Entwicklungsstichprobe.
+
+## Datiert ergänzte zweite Kombinationsrunde
+
+Nach Sicht der ersten Meldungsanzahlen (Baseline26, Flächengate22, direkte
+Flächen-OCR deutlich weniger) und visueller Referenzarbeit, aber ohne
+Schwellen-/BIB-Wert-Anpassung, werden zwei fehlende Kombinationen ergänzt:
+`runner_gate_exact_unique` (identische Gate-OCR-Ausgaben, exakte Konkurrenz
+und Eindeutigkeit) und `runner_softgate_anchored_exact_unique` (unveränderte
+OCR-Wörter vollständig behalten, nur geometrisch gestützte Wörter als
+Objekthinweis markieren, Bestätigung über nummernspezifischen Anker und
+exakte Konkurrenz). Diese sind **nachträgliche Entwicklungsvarianten**, keine
+vorab unberührt gebliebenen unabhängigen Tests. Score/Überdeckung/Threads
+bleiben unverändert. Alte Ergebnisse und die erste Sechserrunde bleiben
+separat erhalten. Keine Produktionsänderung.

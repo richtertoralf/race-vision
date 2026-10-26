@@ -1,0 +1,215 @@
+{
+  "labels": [
+    {
+      "episode_id": "D01",
+      "track_id": 3,
+      "observed_bib": "13",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 1,
+      "observed_bib": null,
+      "state": "paper_number_unknown",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap.",
+      "note": "Front girl paper folded/partly outside frame; number not established. A reading from background child is not correct ownership even if own number unknown."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 3,
+      "observed_bib": "316",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 6,
+      "observed_bib": "312",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap.",
+      "valid_from_media_time": 1391.5,
+      "note": "First snapshot appears on another blue/white runner; later frames show312. Do not extend numeric identity before1391.5 or count whole track as a single verified person."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 8,
+      "observed_bib": "322",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 9,
+      "observed_bib": "328",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 14,
+      "observed_bib": "300",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D02",
+      "track_id": 37,
+      "observed_bib": "324",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 1,
+      "observed_bib": "209",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 2,
+      "observed_bib": "228",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 3,
+      "observed_bib": "204",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 5,
+      "observed_bib": "219",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 7,
+      "observed_bib": "201",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 8,
+      "observed_bib": "212",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 12,
+      "observed_bib": "223",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D03",
+      "track_id": 17,
+      "observed_bib": "202",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D04",
+      "track_id": 1,
+      "observed_bib": "507",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D05",
+      "track_id": 4,
+      "observed_bib": null,
+      "state": "no_bib",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D06",
+      "track_id": 3,
+      "observed_bib": null,
+      "state": "no_bib",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D06",
+      "track_id": 9,
+      "observed_bib": "114",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D07",
+      "track_id": 20,
+      "observed_bib": "203",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "D08",
+      "track_id": 13,
+      "observed_bib": "14",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    },
+    {
+      "episode_id": "I05",
+      "track_id": 1,
+      "observed_bib": "409",
+      "state": "readable_paper",
+      "reviewer": "assistant_visual_review",
+      "source_gallery": "combined-groundtruth-round1",
+      "scope": "Three visually reviewed large-body snapshots; actual declaration source regions require separate checking for overlap."
+    }
+  ],
+  "scope": "Model-output-conditioned diagnostic review of actual declared tracks, not a representative population annotation. Numbers read visually, not copied from OCR or roster."
+}

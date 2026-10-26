@@ -36,8 +36,10 @@ def exact_attempt(attempt):
 class CachedExtractor:
     def __init__(self,extractor,directory,variant):
         self.extractor=extractor;self.directory=directory;self.variant=variant
-        self.family='base' if variant=='baseline_v3' else 'gate' if 'gate' in variant else 'fallback' if 'fallback' in variant else 'crop'
+        self.family='softgate' if 'softgate' in variant else 'base' if variant=='baseline_v3' else 'gate' if 'gate' in variant else 'fallback' if 'fallback' in variant else 'crop'
         self.code_hash=sha(Path(__file__).with_name('linda_combined_components.py'))
+        if self.family=='softgate':
+            self.code_hash+=sha(Path(__file__).with_name('linda_combined_softgate.py'))
         directory.mkdir(parents=True,exist_ok=True);(directory/'images').mkdir(exist_ok=True)
         self.calls=[]
 
@@ -132,7 +134,12 @@ def main():
     import torch
     torch.set_num_threads(6)
     before_cpu,before_wall=time.process_time(),time.perf_counter()
-    extractor=CombinedExtractor(args.variant,args.runner_weights)
+    if 'softgate' in args.variant:
+        from review.linda_combined_softgate import SoftGateExtractor
+        extractor=SoftGateExtractor(args.runner_weights)
+    else:
+        mode='runner_gate_v3' if args.variant=='runner_gate_exact_unique' else args.variant
+        extractor=CombinedExtractor(mode,args.runner_weights)
     blank=BibQuery(None,1,(0,0,140,300),(0,0,140,300),np.zeros((300,140,3),np.uint8))
     for _ in range(2):extractor.extract([blank])
     cached=CachedExtractor(extractor,args.cache,args.variant)

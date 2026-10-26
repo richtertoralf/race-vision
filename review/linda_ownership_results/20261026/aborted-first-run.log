@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/529 [00:00<?, ?it/s]Loading weights: 100%|██████████| 529/529 [00:00<00:00, 8203.69it/s]
+Traceback (most recent call last):
+  File "/home/tori/race-vision-linda-zuordnung/review/linda_ownership_probe.py", line 131, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/tori/race-vision-linda-zuordnung/review/linda_ownership_probe.py", line 75, in main
+    evidence=BibEvidence(tuple(row['region']),None,claim='text' if row['cohort']=='historical_ocr_regions' else 'region')
+  File "<string>", line 7, in __init__
+  File "/home/tori/race-vision-linda-zuordnung/racevision/bib_evidence.py", line 83, in __post_init__
+    raise ValueError(f"unknown evidence claim: {self.claim}")
+ValueError: unknown evidence claim: region

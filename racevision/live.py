@@ -90,7 +90,7 @@ class RunFiles:
 
     # tracks: summary when the tracker gives a track up (BIB state as known then);
     # tracks_final: the final state, written when the track is forgotten or the run ends.
-    NAMES = ("events", "jobs", "attempts", "telemetry", "tracks", "tracks_final")
+    NAMES = ("events", "jobs", "attempts", "telemetry", "tracks", "tracks_final", "capture")
 
     def __init__(self, directory: Path, run: dict) -> None:
         directory.mkdir(parents=True, exist_ok=True)
@@ -165,6 +165,9 @@ class LiveService:
         self.worker_state = "idle"
         self.resource_usage = ResourceUsage()
         self.resource_status = self.resource_usage.sample()
+        from .workbench import Workbench
+        self.workbench = Workbench(self)
+
 
     # -- event / job records ---------------------------------------------------
 
@@ -411,18 +414,24 @@ class LiveService:
                 "source_url": redact(self.config.source.url), "started_at": utc_now(),
                 "width": info.width, "height": info.height, "source_fps": info.fps,
                 "version": self.version, "extractor": self.config.bib.extractor,
-                "scene": self.config.scene.file or None, "near_zone": self.config.scene.near_zone or None})
+                "scene": self.config.scene.file or None, "near_zone": self.config.scene.near_zone or None,
+                "capture_regions": self.workbench.active})
             self.pipeline = TrackingPipeline(self.detector, self.tracker_factory(), width=info.width,
                                              height=info.height, context=context, retain_history=False)
             self.flow = None
+            from .capture_regions import RegionEvaluator
+            self.region_observer = RegionEvaluator(self.workbench.active) if any(a['enabled'] for a in self.workbench.active['areas']) else None
+            self.workbench.raw_frame = None
+            self.workbench.live_decisions = {}
             if self.extractor is not None:
                 # A result later than the slowest consumer is too late for all of them; without any
                 # consumer delay the scheduler's own default applies.
                 delays = self.config.telemetry.consumer_delays_s
                 scheduler = Scheduler(**({"stale_after": max(delays)} if delays else {}),
                                       per_track=BASE_JOBS_PER_TRACK, order="promise")
+                regions = self.region_observer
                 self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), scheduler,
-                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation)
+                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation, regions=regions)
             self.state.start_run(context.run_id, info.width, info.height, info.fps)
         log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.config.source.url),
                  info.width, info.height, info.fps)
@@ -445,8 +454,40 @@ class LiveService:
                         persons = [(o.track_id, tuple(o.bbox), o.frame_context) for o in observations]
                         if self.flow.capture(frame.timestamp, persons, frame.image, captured_at=edge):
                             self.work.set()
+                        for tid in self.flow.identity_resets:
+                            self.state.identity_reset(self.run_id, tid, frame.timestamp, edge)
+                        self.workbench.live_decisions = {str(o.track_id): {
+                            "track_id": o.track_id, "bbox": list(o.bbox),
+                            "decision": self.flow.region_decisions.get(o.track_id),
+                        } for o in observations}
                         self.flow.store.release_older_than(edge)
                         self._drain_jobs()
+                    if self.region_observer is not None:
+                        if self.flow is None:
+                            persons = [(o.track_id, tuple(o.bbox), o.frame_context) for o in observations]
+                            decisions = self.region_observer.evaluate(frame.timestamp, persons)
+                        else:
+                            decisions = self.flow.region_decisions
+                        self.run_files.write("capture", {"media_time": frame.timestamp, "decisions": decisions,
+                                                        "avoided_base": self.flow.avoided_base if self.flow else 0})
+                        for tid, decision in decisions.items():
+                            view = self.state.tracks.get((self.run_id, tid))
+                            if view is not None:
+                                view.capture = decision
+                                for a in decision["areas"]:
+                                    if a["crossed_at"] is not None:
+                                        event = {"kind": "cross", "name": a["area_id"], "media_time": a["crossed_at"], "known_at": edge}
+                                        view.scene_events.append(event)
+                                        self.state.events.emit("line_crossed", source_id=self.config.source.id, run_id=self.run_id,
+                                                               track_id=tid, media_time=a["crossed_at"], known_at=edge,
+                                                               line=a["area_id"], origin="capture_regions")
+                        self.workbench.live_decisions = {str(o.track_id): {"track_id": o.track_id, "bbox": list(o.bbox),
+                            "decision": decisions[o.track_id], "bib": (self.state.tracks.get((self.run_id,o.track_id)).bib or {})}
+                            for o in observations}
+                    if time.monotonic() < self.workbench.preview_until and time.monotonic()-self.workbench.preview_at > .5:
+                        from .moments import encode_pixels
+                        self.workbench.raw_frame = encode_pixels(frame.image)
+                        self.workbench.preview_at = time.monotonic()
                     labels = self._labels(observations, frame.timestamp) if self.monitor is not None else None
                     header = self._header() if self.monitor is not None else None
                 if self.monitor is not None:
@@ -459,8 +500,10 @@ class LiveService:
             reason = reason.replace(self.config.source.url, redact(self.config.source.url))
             slot.close("stopped")
             run_stop.set()
+            reader.join()  # no second decoder while switching to local replay
+            self.workbench.raw_frame = None
             if worker is not None:
-                worker.join(timeout=120)
+                worker.join()  # never start another source while old OCR still owns the models
             with self.state.lock:
                 edge = slot.edge if slot.edge is not None else 0.0
                 if self.pipeline is not None:
@@ -489,7 +532,7 @@ class LiveService:
         config = self.config
         self.storage.mkdir(parents=True, exist_ok=True)
         if config.api.enabled:
-            self.api_server = serve(LiveApi(self.state, self.status, self.monitor_frame),
+            self.api_server = serve(LiveApi(self.state, self.status, self.monitor_frame, self.workbench),
                                     config.api.listen, config.api.port)
             log.info("API on http://%s:%d/api/v1/status", config.api.listen, config.api.port)
         if config.monitoring.enabled:
@@ -526,6 +569,12 @@ class LiveService:
         backoff = 1.0
         last_source_warning = None
         while not self.stop.is_set():
+            if self.workbench.pending is not None:
+                self.workbench.execute_pending()
+                continue
+            if self.workbench.paused.is_set():
+                self.stop.wait(.1)
+                continue
             try:
                 info = self.source.probe()
             except VideoError as exc:
@@ -551,6 +600,8 @@ class LiveService:
             backoff = 1.0
             last_source_warning = None
             log.info("source connected %s", redact(config.source.url))
+            if self.workbench.paused.is_set():
+                continue
             reason = self.run_once(info)
             if not self.stop.is_set():
                 if not reason.startswith("analysis error:"):
@@ -567,6 +618,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="race-vision", description="Race Vision live service")
     parser.add_argument("command", choices=("run", "check"))
     parser.add_argument("--config", default=os.environ.get("RACE_VISION_CONFIG", "/etc/race-vision/race-vision.yml"))
+    parser.add_argument("--paused", action="store_true", help="start GUI without connecting live source; select local replay in /capture")
     parser.add_argument("--profile", default=None, help="select a stream profile (overrides config profile)")
     parser.add_argument("--config-only", action="store_true",
                         help="check: only the file, local permissions and the device, no network checks")
@@ -597,6 +649,8 @@ def main(argv: list[str] | None = None) -> int:
         logging.getLogger(noisy).setLevel(logging.WARNING)
     try:
         service = LiveService(config)
+        if args.paused:
+            service.workbench.paused.set()
     except (ConfigError, OSError, ValueError) as exc:
         print(f"race-vision: configuration error: {exc} (check with: sudo race-vision check)", file=sys.stderr)
         return EXIT_CONFIG

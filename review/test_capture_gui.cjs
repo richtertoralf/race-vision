@@ -1,0 +1,24 @@
+"use strict";
+const { chromium, expect }=require(process.env.PLAYWRIGHT_MODULE);
+const base=process.argv[2];
+(async()=>{const browser=await chromium.launch({headless:true});try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/capture');await page.getByRole('button',{name:'▶ source.mp4',exact:true}).click();
+ await expect(page.locator('#sourceInfo')).toContainText('320 × 240');
+ await page.locator('#newArea').click();
+ let r=await page.locator('#overlay').boundingBox();
+ for(const[x,y]of [[.15,.15],[.85,.15],[.85,.95],[.15,.95]])await page.mouse.click(r.x+x*r.width,r.y+y*r.height);
+ await page.locator('#finishArea').click();await expect(page.locator('#areas button')).toHaveCount(1);
+ await page.locator('#directionEnabled').check();await expect(page.locator('circle[data-kind=direction]')).toHaveCount(2);
+ let handle=page.locator('circle[data-kind=direction]').nth(1);await handle.hover();await page.mouse.down();await page.mouse.move(r.x+.8*r.width,r.y+.7*r.height,{steps:4});await page.mouse.up();
+ await page.locator('#lineEnabled').check();await page.locator('#insertPoint').click();await page.mouse.click(r.x+.5*r.width,r.y+.15*r.height);await expect(page.locator('circle[data-kind=polygon]')).toHaveCount(5);
+ await page.locator('#removePoint').click();await expect(page.locator('circle[data-kind=polygon]')).toHaveCount(4);
+ await page.locator('#directionEnabled').uncheck();await page.locator('#save').click();await expect(page.locator('#notice')).toContainText('gespeichert');
+ const saved=await (await page.request.get(base+'/api/v1/capture/config?name=erfassung')).json();expect(saved.areas[0].line).toHaveLength(2);
+ await page.locator('#deleteArea').click();await expect(page.locator('#areas button')).toHaveCount(0);await page.locator('#load').click();await expect(page.locator('#areas button')).toHaveCount(1);
+ await page.setViewportSize({width:620,height:900});await page.locator('#overlay').scrollIntoViewIfNeeded();r=await page.locator('#overlay').boundingBox();const image=await page.locator('#frame').boundingBox();expect(Math.abs(r.width-image.width)).toBeLessThan(1);expect(Math.abs(r.height-image.height)).toBeLessThan(1);
+ await page.setViewportSize({width:1440,height:1000});await page.locator('#runDuration').fill('1.5');await page.locator('#start').click();await expect(page.locator('#jobStatus')).toContainText('completed',{timeout:60000});
+ await page.locator('#refreshRuns').click();await expect(page.locator('#runA option')).toHaveCount(2);const runs=await(await page.request.get(base+'/api/v1/capture/runs')).json();const a=runs.runs.find(r=>r.variant==='reference'),b=runs.runs.find(r=>r.variant==='configured');
+ await page.locator('#runA').selectOption(a.id);await page.locator('#runB').selectOption(b.id);await page.locator('#showRun').click();await expect(page.locator('#metrics')).toContainText('OCR ausgeführt');await expect(page.locator('#tracks')).toContainText('Track');
+ await page.locator('#compare').click();await expect(page.locator('#comparison')).toContainText('Keine automatische Genauigkeit');expect(errors).toEqual([]);console.log('capture editor, persistence, resize, actual decoder replay and comparison: OK');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

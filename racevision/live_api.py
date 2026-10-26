@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
@@ -23,6 +24,10 @@ API_VERSION = "1"
 STATIC = Path(__file__).resolve().parent / "static"
 MONITOR_FILES = {"/": ("monitor.html", "text/html; charset=utf-8"),
                  "/monitor": ("monitor.html", "text/html; charset=utf-8"),
+                 "/capture": ("capture.html", "text/html; charset=utf-8"),
+                 "/capture/": ("capture.html", "text/html; charset=utf-8"),
+                 "/capture/capture.js": ("capture.js", "text/javascript; charset=utf-8"),
+                 "/capture/capture.css": ("capture.css", "text/css; charset=utf-8"),
                  "/monitor/monitor.css": ("monitor.css", "text/css; charset=utf-8"),
                  "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8")}
 
@@ -57,10 +62,11 @@ def _number(query: dict, name: str, cast=float, default=None, minimum=None, maxi
 class LiveApi:
     """Routes over a ``LiveState``; ``status_extra`` adds service facts (source, workers, monitoring)."""
 
-    def __init__(self, state: LiveState, status_extra: Callable[[], dict], monitor_frame=None) -> None:
+    def __init__(self, state: LiveState, status_extra: Callable[[], dict], monitor_frame=None, workbench=None) -> None:
         self.state = state
         self.status_extra = status_extra
         self.monitor_frame = monitor_frame
+        self.workbench = workbench
 
     def handle(self, path: str, query: dict) -> dict:
         parts = [p for p in path.split("/") if p]
@@ -118,6 +124,31 @@ def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
                 filename, content_type = MONITOR_FILES[url.path]
                 self.send_body((STATIC / filename).read_bytes(), content_type)
                 return
+            if url.path.startswith("/api/v1/capture/"):
+                if api.workbench is None:
+                    self.send_body(b'{"error":"capture workbench unavailable"}', "application/json", 503)
+                    return
+                try:
+                    route=url.path.removeprefix("/api/v1/capture/")
+                    query=parse_qs(url.query)
+                    if route=="frame.jpg":
+                        data=api.workbench.preview(query.get("path",[""])[0], float(query.get("time",["0"])[0]))
+                        self.send_body(data,"image/jpeg")
+                    elif route=="live.jpg":
+                        with api.state.lock:
+                            api.workbench.preview_until=time.monotonic()+5
+                            data=api.workbench.raw_frame
+                        if data is None: raise ValueError("no live image yet")
+                        self.send_body(data,"image/jpeg")
+                    else:
+                        data=api.workbench.get(route,query)
+                        self.send_body(json.dumps(data,ensure_ascii=False,allow_nan=False).encode(),"application/json")
+                except (ValueError, KeyError, OSError, TimeoutError) as exc:
+                    self.send_body(json.dumps({"error":str(exc)}).encode(),"application/json",400)
+                except Exception as exc:
+                    log.exception("capture request failed")
+                    self.send_body(json.dumps({"error":str(exc)}).encode(),"application/json",500)
+                return
             if url.path == "/api/v1/monitor/frame.jpg":
                 with api.state.lock:
                     snapshot = api.monitor_frame() if api.monitor_frame is not None else None
@@ -142,6 +173,26 @@ def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
                     body, status = {"error": f"internal error: {type(exc).__name__}"}, 500
                 data = json.dumps(body, ensure_ascii=False).encode("utf-8")
             self.send_body(data, "application/json; charset=utf-8", status)
+
+        def do_POST(self):
+            url=urlsplit(self.path)
+            if not url.path.startswith("/api/v1/capture/") or api.workbench is None:
+                self.send_body(b'{"error":"unknown endpoint"}',"application/json",404);return
+            # Existing service is trusted-network only. Reject cross-origin browser writes.
+            origin=self.headers.get("Origin")
+            if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+                self.send_body(b'{"error":"cross-origin write rejected"}',"application/json",403);return
+            if self.headers.get("Content-Type","").split(";")[0] != "application/json":
+                self.send_body(b'{"error":"application/json required"}',"application/json",415);return
+            try:
+                length=int(self.headers.get("Content-Length","0"))
+                if not 0<length<=262144:raise ValueError("body size must be 1..262144 bytes")
+                data=json.loads(self.rfile.read(length))
+                if not isinstance(data,dict):raise ValueError("JSON object required")
+                result=api.workbench.post(url.path.removeprefix("/api/v1/capture/"),data)
+                self.send_body(json.dumps(result,ensure_ascii=False,allow_nan=False).encode(),"application/json")
+            except (ValueError,KeyError,TypeError,OSError) as exc:
+                self.send_body(json.dumps({"error":str(exc)}).encode(),"application/json",400)
 
         def send_body(self, data, content_type, status=200, headers=None):
             self.send_response(status)

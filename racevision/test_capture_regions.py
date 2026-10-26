@@ -66,6 +66,14 @@ class RegionsTest(unittest.TestCase):
         self.assertEqual(job.reason,'identity_discontinuity')
         self.assertEqual(flow.identity_resets,[1])
 
+    def test_ten_outside_tracks_do_not_receive_jobs_but_remain_attribution_context(self):
+        flow=BibFlow(CapturePolicy(),MomentStore(),Scheduler(),regions=RegionEvaluator({'version':1,'areas':[area()]}))
+        persons=[person()]+[person(.99,tid=n) for n in range(2,12)]
+        moments=flow.capture(0,persons)
+        self.assertEqual(len(moments),1)
+        self.assertEqual(len(moments[0].persons),11)
+        self.assertEqual(flow.avoided_base,10)
+
     def test_no_regions_preserves_old_flow(self):
         a=BibFlow(CapturePolicy(),MomentStore(),Scheduler())
         b=BibFlow(CapturePolicy(),MomentStore(),Scheduler(),regions=None)

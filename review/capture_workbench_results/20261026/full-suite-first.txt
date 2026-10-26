@@ -1,0 +1,240 @@
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'Service Unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+source rtsp://127.0.0.1:42107/course-live not available (rtsp://127.0.0.1:42107/course-live: Server returned 404 Not Found); retrying in 1 s
+source lost rtsp://127.0.0.1:42107/course-live (end of stream)
+source rtsp://127.0.0.1:42107/course-live not available (rtsp://127.0.0.1:42107/course-live: Server returned 404 Not Found); retrying in 1 s
+source lost rtsp://127.0.0.1:42107/course-live (end of stream)
+source rtsp://127.0.0.1:42107/course-live not available (rtsp://127.0.0.1:42107/course-live: Invalid data found when processing input); retrying in 1 s
+source lost rtsp://127.0.0.1:42107/course-live (end of stream)
+source rtsp://127.0.0.1:42107/course-live not available (rtsp://127.0.0.1:42107/course-live: Connection refused); retrying in 1 s
+======================================================================
+ERROR: test_boxes_are_in_frame_coordinates_with_provenance (racevision.test_bib_evidence.TestRtDetrLocalizer.test_boxes_are_in_frame_coordinates_with_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_bib_evidence.py", line 76, in test_boxes_are_in_frame_coordinates_with_provenance
+    localizer = RtDetrBibLocalizer(CHECKPOINT, min_score=0.01)
+  File "/home/tori/race-vision-regions/racevision/bib_localizer.py", line 30, in __init__
+    self.model = RTDetrV2ForObjectDetection.from_pretrained(checkpoint).to(device).eval()
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/tori/race-vision/.venv/lib/python3.14/site-packages/transformers/modeling_utils.py", line 4313, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tori/race-vision/.venv/lib/python3.14/site-packages/transformers/modeling_utils.py", line 4444, in _load_pretrained_model
+    file_pointer = safe_open(file, framework="pt", device=device, backend=backend)
+safetensors._safetensors_rust.SafetensorError: Error while deserializing header: header too large
+
+======================================================================
+FAIL: test_failed_environment_build_removes_this_runs_paths (racevision.test_install.TestInstallLifecycle.test_failed_environment_build_removes_this_runs_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 201, in test_failed_environment_build_removes_this_runs_paths
+    self.run_script(ROOT / "install.sh")                               # a new attempt starts clean
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 40, in run_script
+    self.assertEqual(result.returncode, 0, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Python 3.14 (unterstützt: 3.12 bis 3.14)
+
+==> Installiere Systempakete
+[test] apt-get install ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core libgl1
+MediaMTX: lokal 1.21.2 (Mindestversion 1.21.0 erfüllt)
+
+==> Lege Dienstkonto und Verzeichnisse an
+[test] chown -R root:racevision /tmp/rv-install-yz8fsbwj/root/etc/race-vision
+Konfiguration angelegt: /tmp/rv-install-yz8fsbwj/root/etc/race-vision/race-vision.yml
+[test] chown -R racevision:racevision /tmp/rv-install-yz8fsbwj/root/var/lib/race-vision
+
+==> Installiere Programm nach /tmp/rv-install-yz8fsbwj/root/opt/race-vision
+
+==> Baue Python-Umgebung (torch CPU, docTR) - das dauert einige Minuten
+Python 3.14 (unterstützt: 3.12 bis 3.14)
+/home/tori/race-vision-regions/tools/install-lib.sh: line 242: /tmp/rv-install-yz8fsbwj/root/opt/race-vision/.venv/bin/python: No such file or directory
+Abbruch: Die neue Laufzeit lässt sich nicht importieren.
+
+Abbruch: entferne die in diesem Lauf angelegten Dateien.
+
+
+======================================================================
+FAIL: test_install_upgrade_rollback_uninstall (racevision.test_install.TestInstallLifecycle.test_install_upgrade_rollback_uninstall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 60, in test_install_upgrade_rollback_uninstall
+    out = self.run_script(ROOT / "install.sh")
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 40, in run_script
+    self.assertEqual(result.returncode, 0, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Python 3.14 (unterstützt: 3.12 bis 3.14)
+
+==> Installiere Systempakete
+[test] apt-get install ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core libgl1
+MediaMTX: lokal 1.21.2 (Mindestversion 1.21.0 erfüllt)
+
+==> Lege Dienstkonto und Verzeichnisse an
+[test] chown -R root:racevision /tmp/rv-install-720hpk5w/root/etc/race-vision
+Konfiguration angelegt: /tmp/rv-install-720hpk5w/root/etc/race-vision/race-vision.yml
+[test] chown -R racevision:racevision /tmp/rv-install-720hpk5w/root/var/lib/race-vision
+
+==> Installiere Programm nach /tmp/rv-install-720hpk5w/root/opt/race-vision
+
+==> Baue Python-Umgebung (torch CPU, docTR) - das dauert einige Minuten
+Python 3.14 (unterstützt: 3.12 bis 3.14)
+/home/tori/race-vision-regions/tools/install-lib.sh: line 242: /tmp/rv-install-720hpk5w/root/opt/race-vision/.venv/bin/python: No such file or directory
+Abbruch: Die neue Laufzeit lässt sich nicht importieren.
+
+Abbruch: entferne die in diesem Lauf angelegten Dateien.
+
+
+======================================================================
+FAIL: test_same_version_new_commit_upgrades_then_identical_commit_skips (racevision.test_install.TestInstallLifecycle.test_same_version_new_commit_upgrades_then_identical_commit_skips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 152, in test_same_version_new_commit_upgrades_then_identical_commit_skips
+    self.run_script(ROOT / "install.sh")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 40, in run_script
+    self.assertEqual(result.returncode, 0, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Python 3.14 (unterstützt: 3.12 bis 3.14)
+
+==> Installiere Systempakete
+[test] apt-get install ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core libgl1
+MediaMTX: lokal 1.21.2 (Mindestversion 1.21.0 erfüllt)
+
+==> Lege Dienstkonto und Verzeichnisse an
+[test] chown -R root:racevision /tmp/rv-install-4q5f84fc/root/etc/race-vision
+Konfiguration angelegt: /tmp/rv-install-4q5f84fc/root/etc/race-vision/race-vision.yml
+[test] chown -R racevision:racevision /tmp/rv-install-4q5f84fc/root/var/lib/race-vision
+
+==> Installiere Programm nach /tmp/rv-install-4q5f84fc/root/opt/race-vision
+
+==> Baue Python-Umgebung (torch CPU, docTR) - das dauert einige Minuten
+Python 3.14 (unterstützt: 3.12 bis 3.14)
+/home/tori/race-vision-regions/tools/install-lib.sh: line 242: /tmp/rv-install-4q5f84fc/root/opt/race-vision/.venv/bin/python: No such file or directory
+Abbruch: Die neue Laufzeit lässt sich nicht importieren.
+
+Abbruch: entferne die in diesem Lauf angelegten Dateien.
+
+
+======================================================================
+FAIL: test_unsupported_python_stops_upgrade_before_staging (racevision.test_install.TestInstallLifecycle.test_unsupported_python_stops_upgrade_before_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 204, in test_unsupported_python_stops_upgrade_before_staging
+    self.run_script(ROOT / "install.sh")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tori/race-vision-regions/racevision/test_install.py", line 40, in run_script
+    self.assertEqual(result.returncode, 0, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Python 3.14 (unterstützt: 3.12 bis 3.14)
+
+==> Installiere Systempakete
+[test] apt-get install ca-certificates curl git python3 python3-venv ffmpeg fonts-dejavu-core libgl1
+MediaMTX: lokal 1.21.2 (Mindestversion 1.21.0 erfüllt)
+
+==> Lege Dienstkonto und Verzeichnisse an
+[test] chown -R root:racevision /tmp/rv-install-zvxz1nt7/root/etc/race-vision
+Konfiguration angelegt: /tmp/rv-install-zvxz1nt7/root/etc/race-vision/race-vision.yml
+[test] chown -R racevision:racevision /tmp/rv-install-zvxz1nt7/root/var/lib/race-vision
+
+==> Installiere Programm nach /tmp/rv-install-zvxz1nt7/root/opt/race-vision
+
+==> Baue Python-Umgebung (torch CPU, docTR) - das dauert einige Minuten
+Python 3.14 (unterstützt: 3.12 bis 3.14)
+/home/tori/race-vision-regions/tools/install-lib.sh: line 242: /tmp/rv-install-zvxz1nt7/root/opt/race-vision/.venv/bin/python: No such file or directory
+Abbruch: Die neue Laufzeit lässt sich nicht importieren.
+
+Abbruch: entferne die in diesem Lauf angelegten Dateien.
+
+
+======================================================================
+FAIL: test_valid_file_shows_effective_config_and_passes (racevision.test_live_check.TestCheckCommand.test_valid_file_shows_effective_config_and_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_live_check.py", line 129, in test_valid_file_shows_effective_config_and_passes
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Race Vision configuration check
+
+Configuration:
+  /tmp/tmpmvqxzmib/race-vision.yml
+
+Effective configuration (defaults applied, secrets masked):
+
+  source:
+    id: cam
+    url: rtsp://u:***@127.0.0.1:8554/cam
+    rtsp_transport: tcp
+    mediamtx_api: ''
+  analysis:
+    device: cpu
+    threads: 0
+    max_rate_hz: 10
+  scene:
+    file: ''
+    near_zone: ''
+  bib:
+    extractor: none
+  telemetry:
+    consumer_delays_s:
+    - 15
+    - 60
+  monitoring:
+    enabled: false
+    publish_url: auto
+    fps: 10
+    width: 960
+    mediamtx_api: ''
+    details: false
+    background_opacity: 0.55
+    font_size: 16
+  api:
+    enabled: true
+    listen: 0.0.0.0
+    port: 8780
+  storage:
+    dir: /tmp/tmpmvqxzmib
+  logging:
+    level: info
+  workbench:
+    video_root: ''
+  profile: ''
+
+Checks:
+  Configuration syntax     OK
+  Configuration schema     OK
+  Monitoring               OK    disabled (enabling publishes to rtsp://u:***@127.0.0.1:8554/cam-racevision (auto from source.url))
+  Model/device             OK    cpu, torch 2.12.1+cpu
+  Extractor                OK    none: tracking only, no BIB evidence
+  Scene                    OK    none (no line crossings, no near zone)
+  Configuration file       OK    readable by racevision
+  Storage permissions      FAIL  /tmp/tmpmvqxzmib not writable by racevision
+  ffmpeg                   OK    /usr/bin/ffmpeg
+  Network checks           SKIP  --config-only
+
+Configuration check FAILED
+
+ERROR storage.dir:
+  /tmp/tmpmvqxzmib not writable by racevision
+
+Service was not changed.
+
+
+======================================================================
+FAIL: test_cli_dispatch_uses_existing_venv_and_forwards_only_status_arguments (racevision.test_operator_status.TestStatusDiscovery.test_cli_dispatch_uses_existing_venv_and_forwards_only_status_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_operator_status.py", line 300, in test_cli_dispatch_uses_existing_venv_and_forwards_only_status_arguments
+    self.assertEqual(execute.call_args.args[0], str(ROOT / ".venv/bin/python"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/home/tori/race-vision/.venv/bin/python' != '/home/tori/race-vision-regions/.venv/bin/python'
+- /home/tori/race-vision/.venv/bin/python
++ /home/tori/race-vision-regions/.venv/bin/python
+?                       ++++++++
+
+
+----------------------------------------------------------------------
+Ran 356 tests in 99.205s
+
+FAILED (failures=6, errors=1)

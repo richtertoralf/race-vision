@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-26T21:45:41.393Z",
+  "source": "race-vision-ski-start-20261006/recordings/source_0000.mkv",
+  "preview_seconds": 15,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "viewports": [
+    [
+      1500,
+      1050
+    ],
+    [
+      620,
+      950
+    ]
+  ],
+  "errors": [],
+  "configuration_saved": "gui-bedienprobe",
+  "inference_started": false,
+  "scope": "editor usability on real video; no field-quality experiment"
+}

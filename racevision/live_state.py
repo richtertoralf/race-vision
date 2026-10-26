@@ -34,7 +34,7 @@ from .bib_track import PLAUSIBLE, Aggregation, NumberReading, Presence, lookup
 from .scene import Scene, line_crossing
 
 EVENT_TYPES = ("run_started", "run_ended", "track_started", "track_ended", "line_crossed",
-               "bib_reading", "bib_candidates_changed", "bib_plausible")
+               "bib_reading", "bib_candidates_changed", "bib_plausible", "track_identity_reset")
 
 
 def utc_now(wall: float | None = None) -> str:
@@ -121,6 +121,7 @@ class TrackView:
     bib_timeline: list[dict] = field(default_factory=list)
     plausible_leader: str | None = None     # leader of the last bib_plausible event
     _last: tuple[float, tuple] | None = None
+    capture: dict | None = None
 
     def presence(self) -> Presence:
         return Presence(self.track_id, self.first_seen, self.last_seen)
@@ -133,7 +134,7 @@ class TrackView:
                 "lifecycle": self.lifecycle, "role": self.role, "bbox": [round(v, 1) for v in self.bbox],
                 "bib": {"leader": bib["leader"], "status": bib["status"], "known_at": bib.get("known_at"),
                         "candidates": bib.get("candidates", [])[:3]},
-                "attempts": len(self.attempts), "readings": len(self.readings),
+                "attempts": len(self.attempts), "readings": len(self.readings), "capture": self.capture,
                 "line_crossings": [e for e in self.scene_events if e["kind"] == "cross"]}
 
 
@@ -304,6 +305,20 @@ class LiveState:
                              media_time=span[1], known_at=_r(edge), bib=state.leader, leader_evidence_span=span,
                              track_first_seen=_r(view.first_seen), track_last_seen=_r(view.last_seen),
                              track_active=not view.ended)
+
+    def identity_reset(self, run_id: str, track_id: int, media_time: float, known_at: float) -> None:
+        """Keep the reset auditable; never display old BIB state on a new evidence phase."""
+        view = self.tracks.get((run_id, track_id))
+        if view is None:
+            return
+        self.events.emit("track_identity_reset", source_id=self.source_id, run_id=run_id,
+                         track_id=track_id, media_time=media_time, known_at=known_at,
+                         previous_bib=view.bib, reason="capture continuity gap/jump")
+        view.readings.clear()
+        view.attempts.clear()
+        view.bib = None
+        view.bib_timeline.clear()
+        view.plausible_leader = None
 
     # -- retention -----------------------------------------------------------
 

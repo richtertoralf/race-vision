@@ -1,0 +1,86 @@
+{
+  "scope": "synthetic component smoke only; no field accuracy or end-to-end person correctness",
+  "version": {
+    "version": "0.1.4",
+    "commit": "153cf61",
+    "branch": "feat/capture-regions-replay",
+    "dirty": true,
+    "source": "checkout"
+  },
+  "python": "3.14.4",
+  "threads": 6,
+  "detector_model": "PekingU/rtdetr_v2_r18vd",
+  "detector_revision": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+  "font_sha256": "e1d733afbbfce842a1b43dced0c9885a76a4e67290dc7e690c4e9b76ebfc7d23",
+  "synthetic_sha256": "b93921f09beffabc935c82b2d05970823209aec41de4b3cc755cf5d709b05149",
+  "load_s": 1.6220211689942516,
+  "detection_s": 0.24388814601115882,
+  "ocr_s": 0.11451824399409816,
+  "detected_people": 0,
+  "attempt": {
+    "frame": {
+      "source": {
+        "source_id": "synthetic",
+        "run_id": "component-smoke"
+      },
+      "timestamp": 0,
+      "frame": 0,
+      "source_index": 0,
+      "width": 320,
+      "height": 240,
+      "timestamp_origin": "source_pts"
+    },
+    "track_id": 1,
+    "person_bbox": [
+      0.0,
+      0.0,
+      320.0,
+      240.0
+    ],
+    "crop_bbox": [
+      16,
+      36,
+      304,
+      204
+    ],
+    "producer": {
+      "name": "doctr_v7",
+      "version": "field_v1",
+      "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+      "weights_sha256": null,
+      "settings": {
+        "detector": "db_mobilenet_v3_large",
+        "size": 384,
+        "recognizer": "parseq",
+        "torso_x": [
+          0.05,
+          0.95
+        ],
+        "torso_y": [
+          0.15,
+          0.85
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "region": [
+          70.8,
+          87.8,
+          193.8,
+          140.2
+        ],
+        "region_score": null,
+        "claim": "text",
+        "hypotheses": [
+          {
+            "text": "507",
+            "score": 1.0
+          }
+        ]
+      }
+    ],
+    "status": "ok",
+    "known_at": null
+  }
+}

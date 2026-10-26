@@ -91,6 +91,12 @@ class LoggingConfig:
 
 
 @dataclass(frozen=True)
+class WorkbenchConfig:
+    video_root: str = ""                    # default: storage.dir/videos
+    additional_video_roots: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class LiveConfig:
     source: SourceConfig
     analysis: AnalysisConfig = field(default_factory=AnalysisConfig)
@@ -101,6 +107,7 @@ class LiveConfig:
     api: ApiConfig = field(default_factory=ApiConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
     logging: LoggingConfig = field(default_factory=LoggingConfig)
+    workbench: WorkbenchConfig = field(default_factory=WorkbenchConfig)
     path: str = ""
     profile: str = ""
 
@@ -108,7 +115,7 @@ class LiveConfig:
 SECTIONS = {
     "source": SourceConfig, "analysis": AnalysisConfig, "scene": SceneConfig, "bib": BibConfigSection,
     "telemetry": TelemetryConfig, "monitoring": MonitoringConfig, "api": ApiConfig,
-    "storage": StorageConfig, "logging": LoggingConfig,
+    "storage": StorageConfig, "logging": LoggingConfig, "workbench": WorkbenchConfig,
 }
 
 
@@ -196,6 +203,11 @@ def _section(name: str, cls, raw) -> object:
                 raise ConfigError(f"{name}.{key}: expected a number")
             value = float(value)
         elif isinstance(default, tuple):
+            if name == "workbench" and key == "additional_video_roots":
+                if not isinstance(value, list) or len(value) > 16 or not all(isinstance(v, str) and v.startswith("/") for v in value):
+                    raise ConfigError("workbench.additional_video_roots: at most 16 absolute directory paths")
+                values[key] = tuple(value)
+                continue
             if not isinstance(value, list) or not all(isinstance(v, (int, float)) for v in value):
                 raise ConfigError(f"{name}.{key}: expected a list of numbers")
             value = tuple(float(v) for v in value)

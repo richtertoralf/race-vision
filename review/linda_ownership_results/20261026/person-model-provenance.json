@@ -1,0 +1,17 @@
+{
+  "model_revision": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+  "files": [
+    {
+      "name": "config.json",
+      "size_bytes": 5437,
+      "sha256": "ed051ec77cb41c5d9d5e3af21a979b1e890599dfd68434d7636ff82ded4c1527"
+    },
+    {
+      "name": "model.safetensors",
+      "size_bytes": 80904640,
+      "sha256": "d18309d0d7ea57048138885c4c6ecfcb1e24506fc6153b94ad484f8ab62c7115"
+    }
+  ],
+  "source_code_commit": "364430f137d8885a5a1bff10fac38734352e690d",
+  "download_policy": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; existing cache only"
+}

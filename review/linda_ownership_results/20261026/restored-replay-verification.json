@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "cb9c3c60389c08cce54ff9a51879069f25bd58c02341ec431a220b464d3e1a57",
+  "fresh_restored_file_count": 75,
+  "replay_script_sha256": "6088f5c84d69f59a7a679aea11a4e998bc58bd79a8a348b762548014ef81f7fa",
+  "identical_to_original": {
+    "summary.json": true,
+    "details.json": true
+  },
+  "scope": "Actual replay from fresh remote restore, using saved person detections and Runner proposals plus exact restored images. No neural inference or environment cold rebuild. All27 decisions identical."
+}

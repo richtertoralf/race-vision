@@ -82,3 +82,4 @@ Ein Issue beschreibt eine Aufgabe, keinen implementierten Stand.
 |---|---|
 | Open-Source-Vergleich, praxisbezogene Lizenzkategorien, erste Empfehlung und erneute Recherche (#39) | [BIB_OPEN_SOURCE_20261025.md](BIB_OPEN_SOURCE_20261025.md) |
 | Isolierter Linda-Detektorvergleich: identische Crops, Nicht-BIB-Fehler, CPU/RSS und Empfehlung (#42) | [LINDA_DETECTOR_COMPARISON_20261026.md](LINDA_DETECTOR_COMPARISON_20261026.md) |
+| Linda: erste isolierte Personenzuordnungsprüfung, Objektbeleg und Mehrdeutigkeit (#43) | [LINDA_OWNERSHIP_PROBE_20261026.md](LINDA_OWNERSHIP_PROBE_20261026.md) |

@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "historical_ocr_regions": {
+      "probes": 21,
+      "paper_regions": 12,
+      "accepted_paper_regions": 12,
+      "accepted_paper_correct_owner": 11,
+      "accepted_non_bib_regions": 8,
+      "adjudicable_ownership": 14,
+      "wrong_physical_owner": 3,
+      "unassigned_or_suspended": 1
+    },
+    "manual_surface_region_no_ocr": {
+      "probes": 6,
+      "paper_regions": 5,
+      "accepted_paper_regions": 5,
+      "accepted_paper_correct_owner": 5,
+      "accepted_non_bib_regions": 1,
+      "adjudicable_ownership": 6,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 0
+    },
+    "all": {
+      "probes": 27,
+      "paper_regions": 17,
+      "accepted_paper_regions": 17,
+      "accepted_paper_correct_owner": 16,
+      "accepted_non_bib_regions": 9,
+      "adjudicable_ownership": 20,
+      "wrong_physical_owner": 3,
+      "unassigned_or_suspended": 1
+    }
+  },
+  "unique_holder": {
+    "historical_ocr_regions": {
+      "probes": 21,
+      "paper_regions": 12,
+      "accepted_paper_regions": 11,
+      "accepted_paper_correct_owner": 11,
+      "accepted_non_bib_regions": 8,
+      "adjudicable_ownership": 14,
+      "wrong_physical_owner": 2,
+      "unassigned_or_suspended": 2
+    },
+    "manual_surface_region_no_ocr": {
+      "probes": 6,
+      "paper_regions": 5,
+      "accepted_paper_regions": 5,
+      "accepted_paper_correct_owner": 5,
+      "accepted_non_bib_regions": 1,
+      "adjudicable_ownership": 6,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 0
+    },
+    "all": {
+      "probes": 27,
+      "paper_regions": 17,
+      "accepted_paper_regions": 16,
+      "accepted_paper_correct_owner": 16,
+      "accepted_non_bib_regions": 9,
+      "adjudicable_ownership": 20,
+      "wrong_physical_owner": 2,
+      "unassigned_or_suspended": 2
+    }
+  },
+  "object_support": {
+    "historical_ocr_regions": {
+      "probes": 21,
+      "paper_regions": 12,
+      "accepted_paper_regions": 11,
+      "accepted_paper_correct_owner": 11,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 14,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 10
+    },
+    "manual_surface_region_no_ocr": {
+      "probes": 6,
+      "paper_regions": 5,
+      "accepted_paper_regions": 4,
+      "accepted_paper_correct_owner": 4,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 6,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 2
+    },
+    "all": {
+      "probes": 27,
+      "paper_regions": 17,
+      "accepted_paper_regions": 15,
+      "accepted_paper_correct_owner": 15,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 20,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 12
+    }
+  },
+  "object_and_unique": {
+    "historical_ocr_regions": {
+      "probes": 21,
+      "paper_regions": 12,
+      "accepted_paper_regions": 11,
+      "accepted_paper_correct_owner": 11,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 14,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 10
+    },
+    "manual_surface_region_no_ocr": {
+      "probes": 6,
+      "paper_regions": 5,
+      "accepted_paper_regions": 4,
+      "accepted_paper_correct_owner": 4,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 6,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 2
+    },
+    "all": {
+      "probes": 27,
+      "paper_regions": 17,
+      "accepted_paper_regions": 15,
+      "accepted_paper_correct_owner": 15,
+      "accepted_non_bib_regions": 0,
+      "adjudicable_ownership": 20,
+      "wrong_physical_owner": 0,
+      "unassigned_or_suspended": 12
+    }
+  }
+}

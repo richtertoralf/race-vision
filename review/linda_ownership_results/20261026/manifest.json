@@ -1,0 +1,18 @@
+{
+  "reference_sha256": "68ddab10eb454ed53e9f89d5bf5125d9df823985a30f7cf7ed66ec09523f1f1e",
+  "worklist_sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c",
+  "runner_manifest_sha256": "ee6bf78badcfd3424cf41c0c3d38eaefc9cab4f3ac33ce7c75dfb61f8d8a0738",
+  "code_sha256": "c1b5b2650e15680227fce5513bd30945f9fb643852418847d1d2eefc4effed07",
+  "person_model": "PekingU/rtdetr_v2_r18vd",
+  "revision": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+  "person_threshold": 0.25,
+  "input_size": 640,
+  "threads": 2,
+  "person_model_load_wall_s": 0.1516694609890692,
+  "frames": 26,
+  "person_inference_median_wall_s": 0.318891690010787,
+  "rule_median_wall_s": 4.6778000250924375e-06,
+  "rule_median_cpu_s": 8.850134999995874e-06,
+  "peak_process_rss_mib": 685.42578125,
+  "limits": "Fresh per-frame detections, no historical tracker/static-text reconstruction. Synthetic frame IDs are not Race-Vision tracks. New manually located evidence is not OCR. Existing person weights/cache used offline only."
+}

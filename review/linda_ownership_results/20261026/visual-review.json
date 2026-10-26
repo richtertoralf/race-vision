@@ -1,0 +1,24 @@
+{
+  "reviewer": "assistant_visual_review",
+  "date": "2026-10-26",
+  "reviewed_fullframe_overlays": [
+    "V050",
+    "V041",
+    "V049",
+    "E06",
+    "E07",
+    "E12",
+    "E18",
+    "E20",
+    "E20-shorts69"
+  ],
+  "other_references": "Historical paper/query visual references from PR51/52 retained; matching new detections to reference body boxes is an offline reconstruction, not historical track recovery.",
+  "findings": {
+    "V050": "Foreground detection0 and background detection6 are different children. Additional detections24/25/27 duplicate background athlete. Competition remains even if those duplicates were removed; no dedup rule fitted here.",
+    "V041": "Plate lies behind clipped foreground person; sole holder4 does not prove ownership.",
+    "V049": "Plate behind red bystander; sole holder5 still wrong physical owner.",
+    "E06": "Tiny folded paper belongs to front black runner; object support0 loses true paper.",
+    "E20-shorts69": "Printed69 belongs physically to runner0 but is not a paper BIB. No object support from Runner."
+  },
+  "limits": "No new fully reviewed rear-mounted bib, no tracking/causal static-text replay, no independent reviewer."
+}

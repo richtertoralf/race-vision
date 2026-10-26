@@ -1,0 +1,387 @@
+{
+  "archive_name": "linda-ownership-probe-20261026.tar.zst",
+  "archive_sha256": "cb9c3c60389c08cce54ff9a51879069f25bd58c02341ec431a220b464d3e1a57",
+  "archive_size_bytes": 26820159,
+  "uncompressed_size_bytes": 27948199,
+  "num_files": 75,
+  "created_at": "2026-10-26T01:19:35+00:00",
+  "description": "Isolierte Personen-/Objektzuordnung: 27 Regionen auf 26 exakten Frames, neue vorhandene Personendetektionen, konservative Regeln, gespeicherte Runner-Vorschläge, Gegenbefunde und Fehlprotokoll; keine Modelle oder Originalvideos.",
+  "restore": "git lfs pull --include artifacts/linda-ownership-probe-20261026.tar.zst && zstd -dc artifacts/linda-ownership-probe-20261026.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/linda-ownership-probe-20261026/README.txt",
+      "size_bytes": 668,
+      "sha256": "9f41aeed14fc7f369d4d294ab0b827905b750b1fc5da3e9fb9c8cba282f31389"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/completed-run.log",
+      "size_bytes": 3831,
+      "sha256": "c4baf19d86ef53a6024f6004a5380d01925ba46890a00594440c4017ddf0ab6e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e.jpg",
+      "size_bytes": 427429,
+      "sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3.jpg",
+      "size_bytes": 529029,
+      "sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e.jpg",
+      "size_bytes": 493230,
+      "sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2.jpg",
+      "size_bytes": 458387,
+      "sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f.jpg",
+      "size_bytes": 425308,
+      "sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece.jpg",
+      "size_bytes": 489714,
+      "sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5.jpg",
+      "size_bytes": 442408,
+      "sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b.jpg",
+      "size_bytes": 512392,
+      "sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec.png",
+      "size_bytes": 1350663,
+      "sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794.jpg",
+      "size_bytes": 492014,
+      "sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e.jpg",
+      "size_bytes": 412725,
+      "sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac.jpg",
+      "size_bytes": 440450,
+      "sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7.jpg",
+      "size_bytes": 439391,
+      "sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c.jpg",
+      "size_bytes": 500918,
+      "sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778.jpg",
+      "size_bytes": 441474,
+      "sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f.jpg",
+      "size_bytes": 353837,
+      "sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4.png",
+      "size_bytes": 1440054,
+      "sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4.jpg",
+      "size_bytes": 485140,
+      "sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed.jpg",
+      "size_bytes": 390399,
+      "sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d.png",
+      "size_bytes": 1455667,
+      "sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c.jpg",
+      "size_bytes": 508027,
+      "sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4.png",
+      "size_bytes": 1391869,
+      "sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667.jpg",
+      "size_bytes": 495448,
+      "sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109.jpg",
+      "size_bytes": 449453,
+      "sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029.png",
+      "size_bytes": 1462239,
+      "sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/frames/fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c.jpg",
+      "size_bytes": 445610,
+      "sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E06.jpg",
+      "size_bytes": 377884,
+      "sha256": "07b2d5785ff7235ef26349b79c5e6ce3a3e73144d097f776f60899f09054e8be"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E07.jpg",
+      "size_bytes": 412350,
+      "sha256": "21bc4cf9492c95a40e1fb5ceb77bed7d000e89718553201bce1e465c94983432"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E12.jpg",
+      "size_bytes": 337656,
+      "sha256": "1d9e71436b3a2564a57b2209a80e5ef8c4f7120b0f17fa7ac9c198dfed6ffcca"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E18.jpg",
+      "size_bytes": 398690,
+      "sha256": "20c05e7e11043f94924409f4055bdffda59f1157e2e8161386b09d74e3cf4434"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E20-shorts69.jpg",
+      "size_bytes": 421307,
+      "sha256": "4a126ae0139fd27e19fb2024e6fe96e8d524b00235cea93be9916fcfea78f56f"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/E20.jpg",
+      "size_bytes": 421114,
+      "sha256": "fe2142c9175d58fedd1a155059a5d4be340ee5a6faa0f9ace8cadbdae92ab61c"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V012.jpg",
+      "size_bytes": 427546,
+      "sha256": "09eb2c4f0ee3b95ebbffacb90284820cb656b57ee0c4868dd20d00076efd4a4c"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V015.jpg",
+      "size_bytes": 374057,
+      "sha256": "427164f7d22b64c2c465f9596ef964cd9d6fdaf1669bdf09e16afd23633faf2f"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V026.jpg",
+      "size_bytes": 317083,
+      "sha256": "0566b59fd09edf84df11233668ff9bc0f070597436a539d0ee4cee163c292f1a"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V033.jpg",
+      "size_bytes": 379081,
+      "sha256": "2f795415a9073183e009f9368e2f228621f58a9017e6769753bd131ef9a325f0"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V035.jpg",
+      "size_bytes": 356998,
+      "sha256": "7e5ec3ea7bd8feba314e243e454f01c792572ba1359afe288e222f299cc9b5da"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V037.jpg",
+      "size_bytes": 366791,
+      "sha256": "df2d74b9b7742e624b4002132642e0a9e43331921b0205a861996ff7ca11ecdd"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V038.jpg",
+      "size_bytes": 438442,
+      "sha256": "3663d91562d5ef45ddff65f37701552a0230d5363b607f72188844d48430efee"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V041.jpg",
+      "size_bytes": 337443,
+      "sha256": "945f2fc138f87d780db9501f9482d449119700f3c8fefa6eef87752042df2f9e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V047.jpg",
+      "size_bytes": 444601,
+      "sha256": "b0be9e70fc834c7d4b228e2780be940ca65ba9c5e7687c0d57b306bf4efaf4bd"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V048.jpg",
+      "size_bytes": 397757,
+      "sha256": "5c7500dfe39d72c1be31026e1c86b5d65fb6d78017ec7f5d0f1c2e210f83e0d8"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V049.jpg",
+      "size_bytes": 454499,
+      "sha256": "ae8aaf8348bba679e773a7de9f182651343147f8d1e3ff7ed9cb7d61ff846de8"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V050.jpg",
+      "size_bytes": 434386,
+      "sha256": "227a056d581b04feb6643a3c865c50c9c9b9a70bd77325fd2cfee06b93495253"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V051.jpg",
+      "size_bytes": 383753,
+      "sha256": "5cd73100c2a22f44845710765887a3e8edc17fd082797192293c7ce8d7cba721"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V052.jpg",
+      "size_bytes": 386699,
+      "sha256": "6b6e351042fb8c7e97ed9afd9b2e80714eac70dbedcfcb39e55b2d53723d315f"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V054.jpg",
+      "size_bytes": 421907,
+      "sha256": "0983d1d854c039e4def2065082c9f44cee31faab076cbd2332f5ae87bb85b11a"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V057.jpg",
+      "size_bytes": 382752,
+      "sha256": "ad02e216b2935850f365b78e8a5e060e6b8bc000d687393ebdd5fb185d585535"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V058.jpg",
+      "size_bytes": 419107,
+      "sha256": "af71dc6885b1a269e67cd217ca16ba68ccf7951f4c5ee743ee9f0beb4e7902ed"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V059.jpg",
+      "size_bytes": 385692,
+      "sha256": "7901e2175a1ba1e942be02df210942148a96abc28089ff2ee4fb30f4b299ee69"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V060.jpg",
+      "size_bytes": 436935,
+      "sha256": "7e01b12d41efa2b352f17fd8516eb87009e87868988171e0521b671b5e1e3801"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V061.jpg",
+      "size_bytes": 399336,
+      "sha256": "26e030eb7908cde93a339b11e9e740903d9361d4ee1e55af430f45aa928d367b"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/V062.jpg",
+      "size_bytes": 422421,
+      "sha256": "daee3d44adae8fca1e20d25793c646500c073d9d7cee8630f4d328ccbe53e84e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/details.json",
+      "size_bytes": 19731,
+      "sha256": "04a6930ba8861bd057dee5b129067519d8487046c592333ba97ce5a057dd2335"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/frames.json",
+      "size_bytes": 92812,
+      "sha256": "fe334c09233b0047fb4b4080371b3cda851c11a3a2992bbe7b86a14e6ccad054"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/manifest.json",
+      "size_bytes": 1018,
+      "sha256": "c50d6c83fda81c850e7d765400145cd9ce809a64d5e3e3d00e9da399b9170354"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/inference/summary.json",
+      "size_bytes": 3683,
+      "sha256": "d290c55fa30dda6dc3dd86c13903b5d246198e3832fe722fcd800d8b7e08d1d9"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/aborted-first-run.log",
+      "size_bytes": 821,
+      "sha256": "58d718ad945a1ef918f3a6094a85c58105ff176c43c6cdb7c5810bbf9f38d04e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/aborted-run-preservation.json",
+      "size_bytes": 3785,
+      "sha256": "139e846fdbc4e162a9450c38a93178fcada971e4b96912c30dd4b84933b77228"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/details.json",
+      "size_bytes": 19731,
+      "sha256": "04a6930ba8861bd057dee5b129067519d8487046c592333ba97ce5a057dd2335"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/frames.json",
+      "size_bytes": 92812,
+      "sha256": "fe334c09233b0047fb4b4080371b3cda851c11a3a2992bbe7b86a14e6ccad054"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/manifest.json",
+      "size_bytes": 1018,
+      "sha256": "c50d6c83fda81c850e7d765400145cd9ce809a64d5e3e3d00e9da399b9170354"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/person-model-provenance.json",
+      "size_bytes": 549,
+      "sha256": "14dabd7453da70443ac0e6b2b544d517ca62b2629b3a1655bc3b7b4afdb0bbb9"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/reference.json",
+      "size_bytes": 21878,
+      "sha256": "68ddab10eb454ed53e9f89d5bf5125d9df823985a30f7cf7ed66ec09523f1f1e"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/summary.json",
+      "size_bytes": 3683,
+      "sha256": "d290c55fa30dda6dc3dd86c13903b5d246198e3832fe722fcd800d8b7e08d1d9"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/tests.log",
+      "size_bytes": 2870,
+      "sha256": "84cc1455f82d49f5000061d41fe56a319ae3cf81653a3eab268bd83788db528b"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/reference-results/visual-review.json",
+      "size_bytes": 1186,
+      "sha256": "407a334af52ece7f2c03e197a28805e39557501e8bb75de8b6729ef73e737c03"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/runner-results/manifest.json",
+      "size_bytes": 1768,
+      "sha256": "ee6bf78badcfd3424cf41c0c3d38eaefc9cab4f3ac33ce7c75dfb61f8d8a0738"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/runner-results/predictions.json",
+      "size_bytes": 61433,
+      "sha256": "75dc21836a15cbf186cef7746b4bbcf35e942e0a09bb6ef76fffd117a72b71e8"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/source/linda_ownership_probe.py",
+      "size_bytes": 9194,
+      "sha256": "6088f5c84d69f59a7a679aea11a4e998bc58bd79a8a348b762548014ef81f7fa"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/source/original-inference-script.py",
+      "size_bytes": 8378,
+      "sha256": "c1b5b2650e15680227fce5513bd30945f9fb643852418847d1d2eefc4effed07"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/source/test_linda_ownership_probe.py",
+      "size_bytes": 1817,
+      "sha256": "533570b1dd24559dddf913904031eaf57f7e3eb188aa87f08cfaeeec96f47ad5"
+    },
+    {
+      "path": "experiments/linda-ownership-probe-20261026/worklist.json",
+      "size_bytes": 125971,
+      "sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c"
+    }
+  ]
+}

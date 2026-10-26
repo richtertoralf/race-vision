@@ -1,0 +1,146 @@
+{
+  "selection": "First two by SHA256(linda-new-positive-v1:Bib) per contest from official finishers; excludes all previously visually identified BIBs from main, supplemental and missing-bib reviews. No OCR or detector results.",
+  "excluded_visual_bibs": [
+    "103",
+    "106",
+    "109",
+    "115",
+    "116",
+    "118",
+    "129",
+    "13",
+    "132",
+    "133",
+    "202",
+    "210",
+    "211",
+    "212",
+    "214",
+    "215",
+    "217",
+    "218",
+    "223",
+    "227",
+    "228",
+    "235",
+    "236",
+    "237",
+    "239",
+    "304",
+    "307",
+    "310",
+    "312",
+    "317",
+    "320",
+    "322",
+    "323",
+    "326",
+    "328",
+    "329",
+    "402",
+    "404",
+    "406",
+    "407",
+    "409",
+    "503",
+    "507",
+    "509",
+    "51",
+    "512",
+    "514",
+    "520",
+    "526",
+    "527",
+    "530",
+    "531",
+    "532",
+    "537",
+    "541",
+    "547",
+    "548",
+    "55",
+    "554",
+    "558",
+    "56",
+    "560",
+    "564",
+    "62",
+    "63"
+  ],
+  "source_roster_sha256": "c617bb8ddbff31e3b2c06d25439e9c6716cfab42304fab14277f6191b562cd0a",
+  "search": "Expected media = finish UTC+1 to UTC - 08:30:27.324366 -15s. Search +/-15s, frames every 2s, select first target-visible frame from left to right in time; expected time never validates identity.",
+  "cases": [
+    {
+      "bib": "325",
+      "contest": "1 km",
+      "expected_media_time": 1415.876,
+      "finish": "9:54:18,2"
+    },
+    {
+      "bib": "324",
+      "contest": "1 km",
+      "expected_media_time": 1401.676,
+      "finish": "9:54:04,0"
+    },
+    {
+      "bib": "114",
+      "contest": "10 km",
+      "expected_media_time": 5607.776,
+      "finish": "11:04:10,1"
+    },
+    {
+      "bib": "104",
+      "contest": "10 km",
+      "expected_media_time": 6398.276,
+      "finish": "11:17:20,6"
+    },
+    {
+      "bib": "232",
+      "contest": "2 km",
+      "expected_media_time": 2499.476,
+      "finish": "10:12:21,8"
+    },
+    {
+      "bib": "222",
+      "contest": "2 km",
+      "expected_media_time": 2565.676,
+      "finish": "10:13:28,0"
+    },
+    {
+      "bib": "538",
+      "contest": "5,5 km",
+      "expected_media_time": 5237.576,
+      "finish": "10:57:59,9"
+    },
+    {
+      "bib": "506",
+      "contest": "5,5 km",
+      "expected_media_time": 5022.576,
+      "finish": "10:54:24,9"
+    },
+    {
+      "bib": "403",
+      "contest": "5,5 km Walking",
+      "expected_media_time": 6270.276,
+      "finish": "11:15:12,6"
+    },
+    {
+      "bib": "401",
+      "contest": "5,5 km Walking",
+      "expected_media_time": 6484.076,
+      "finish": "11:18:46,4"
+    },
+    {
+      "bib": "4",
+      "contest": "500 m",
+      "expected_media_time": 113.876,
+      "finish": "9:32:36,2"
+    },
+    {
+      "bib": "3",
+      "contest": "500 m",
+      "expected_media_time": 118.876,
+      "finish": "9:32:41,2"
+    }
+  ]
+}

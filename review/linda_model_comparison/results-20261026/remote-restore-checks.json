@@ -1,0 +1,15 @@
+{
+  "code_sha256": "27537fab5573134147203652ddcdb9d0a87987ba6146002c194dcd0a8f9102f4",
+  "input_receipt_sha256": "0114a7f3bb806f8d431ddcb0b5579a0b8ed98513f0184d918c99b44ebca09212",
+  "archives": [
+    {
+      "archive": "artifacts/linda-detector-comparison-20261026.tar.zst",
+      "commit": "ca1aa1b8fdce25ae309de3ecb63f6e55f07dc1cb",
+      "archive_sha256_matches": true,
+      "declared_files": 171,
+      "verified_files": 171,
+      "errors": [],
+      "scope": "All declared archive files"
+    }
+  ]
+}

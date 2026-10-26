@@ -1,0 +1,48 @@
+{
+  "schema": "racevision.linda_detector_comparison/1",
+  "model": "runner_bgr_compat",
+  "worklist_sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c",
+  "weights_sha256": "6d72f0438b292ceeeab768e9c618de6277c03b82f5fb909ad7f066b1556bf9e6",
+  "code_sha256": "c5752c543afad0cea52df1450c812cea7c0c3d504268e257b5724d84ee5ed4c7",
+  "versions": {
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "opencv-python": "5.0.0.93",
+    "torch": "2.12.1+cpu",
+    "torchvision": "0.27.1+cpu",
+    "transformers": "5.17.0",
+    "ultralytics": "8.3.121",
+    "psutil": "7.2.2"
+  },
+  "python": "3.14.4",
+  "threads": 2,
+  "repeats": 3,
+  "warmups": 3,
+  "torch_threads_after_inference": null,
+  "opencv_threads": 2,
+  "logical_cpu_count": 12,
+  "system_load_average_end": [
+    1.57958984375,
+    0.951171875,
+    0.4140625
+  ],
+  "checkpoint_files_sha256": {
+    "runner-bib.onnx": "6d72f0438b292ceeeab768e9c618de6277c03b82f5fb909ad7f066b1556bf9e6"
+  },
+  "backend_import_wall_s": 6.900227162986994e-07,
+  "model_load_wall_s": 0.07787591600208543,
+  "warmup_wall_s": 0.3785911989980377,
+  "memory_mb": {
+    "common_baseline_rss": 68.95703125,
+    "backend_imported_rss": 68.95703125,
+    "model_loaded_rss": 134.08984375,
+    "after_warmup_rss": 215.9609375,
+    "peak_process_rss": 254.171875
+  },
+  "cpu_percent_semantics": "process CPU / wall * 100; 100 percent is one logical CPU",
+  "input_processing": "RT-DETR unchanged processor; Runner fixed 640 letterbox; Faraphel rect=False fixed 640 letterbox",
+  "min_score": 0.01,
+  "max_detections": 300,
+  "yolo_nms_iou": 0.5,
+  "scope": "Offline crops only. Pixel I/O and image decoding excluded from timings; model pre/postprocessing included. No OCR, owner proof, tracking or live scheduler evaluation."
+}

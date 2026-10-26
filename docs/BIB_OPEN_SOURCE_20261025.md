@@ -212,3 +212,15 @@ Wenn die Recherche erneut ausgeführt wird:
 5. Neue Revision, Quellen, Kategorieänderung und Ergebnis in derselben
    Dokumentationslinie und in #39 festhalten. Früheren Befund nicht als neuen
    unabhängigen Versuch zählen.
+
+## Nachtrag 26.10.2026: genehmigter Offline-Vergleich
+
+Die erste Recherche bleibt ein historischer Stand. Der [in #42 durchgeführte
+Vergleich](LINDA_DETECTOR_COMPARISON_20261026.md) misst nun Runner-ONNX,
+MarathonBibDetector Nano und den bisherigen Localizer auf identischen Linda-
+Crops einschließlich Nicht-BIB-Objekten und CPU/RSS. Runner ist darin der
+aussichtsreichste weitere Offline-Kandidat, mit Regressionen und Falschflächen;
+keine produktive Modellfreigabe. Beide tatsächlich geprüften neuen Artefakte
+nennen selbst AGPL-3.0. Das ergänzt die MIT-Projekt-/Apache-Modellkartenangaben,
+ohne ungeprüft Rechte an Trainingsdaten oder eine Veröffentlichung zu behaupten.
+Die gepinnten Quellen waren unverändert, daher keine erneute Vollrecherche.

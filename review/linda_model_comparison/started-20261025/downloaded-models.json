@@ -1,0 +1,18 @@
+[
+  {
+    "name": "runner-bib.onnx",
+    "source": "https://raw.githubusercontent.com/chbornman/RunnerBibTagger/aa8a40af9ba5dfa05dfc09187c7502a9f69df7be/models/bib_detector.onnx",
+    "bytes": 37928199,
+    "sha256": "6d72f0438b292ceeeab768e9c618de6277c03b82f5fb909ad7f066b1556bf9e6",
+    "source_identity_kind": "git_blob_sha1",
+    "source_identity": "a6ac856f006448fcd36e2c4beb7b9e4282a99cd9"
+  },
+  {
+    "name": "faraphel-nano.pt",
+    "source": "https://huggingface.co/Faraphel/MarathonBibDetector/resolve/c2147e843aef25af1174c55a7a3caf02abad14c2/weights/bib-detector-nano.pt",
+    "bytes": 5453395,
+    "sha256": "9550dcdc77c6e0b33f5d7f746dadff95565572146442cb4544c92264412dabb9",
+    "source_identity_kind": "sha256",
+    "source_identity": "9550dcdc77c6e0b33f5d7f746dadff95565572146442cb4544c92264412dabb9"
+  }
+]

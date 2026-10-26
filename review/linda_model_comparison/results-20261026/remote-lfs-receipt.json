@@ -1,0 +1,45 @@
+{
+  "schema": "racevision.experiment_storage_audit/1",
+  "checked_at_utc": "2026-10-26T01:05:46.605483+00:00",
+  "repository": "richtertoralf/race-vision",
+  "refs": {
+    "HEAD": "ca1aa1b8fdce25ae309de3ecb63f6e55f07dc1cb"
+  },
+  "audit_code_sha256": "ef2aa4676c2db3c71e21ec10ab6fc480138c9949b46b82c1e148bc8aefada54f",
+  "path_prefix_scope": [
+    "artifacts/linda-detector-comparison-20261026.tar.zst"
+  ],
+  "limits": {
+    "max_single_full_download_bytes": 16000000,
+    "max_total_full_download_bytes": 16000000,
+    "large_object_probe_bytes": 1024
+  },
+  "read_bytes_from_remote": 12283161,
+  "objects": [
+    {
+      "oid": "420eac626cab11a4306ea32ff0332d8dab44dfd8b4553e9746d4310deff40297",
+      "size": 12283161,
+      "references": [
+        {
+          "ref": "HEAD",
+          "commit": "ca1aa1b8fdce25ae309de3ecb63f6e55f07dc1cb",
+          "path": "artifacts/linda-detector-comparison-20261026.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 12283161,
+        "content_length": "12283161",
+        "content_range": null,
+        "sha256": "420eac626cab11a4306ea32ff0332d8dab44dfd8b4553e9746d4310deff40297",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    }
+  ],
+  "proof_semantics": "Full fresh downloads verify SHA-256. Range probes verify only current HTTP access, not entire payload integrity. Local cache hashes do not prove external backup. Historical receipts remain separate evidence."
+}

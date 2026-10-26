@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-26",
+  "reviewer": "assistant_visual_review",
+  "scope": "All 100 person/ocr crop panels for each of RT-DETR, RGB Runner, Nano inspected in saved native-threshold galleries (26 sheets). BGR control only quantitative and differences; no claim all its boxes independently inspected. No 0.01-score proposals treated as visually validated ground truth.",
+  "annotation_limits": "Single agent, approximate boxes, no independent double review. Old positive images are not exhaustively annotated.",
+  "confirmed_examples": [
+    {
+      "image_id": "V033/person",
+      "finding": "Runner detects real bib13, RT-DETR and Nano below their native threshold."
+    },
+    {
+      "image_id": "V050/person",
+      "finding": "All three miss IoU50 target. Nano proposes a different foreground person bib, not automatically a non-bib false detection."
+    },
+    {
+      "image_id": "V049/ocr",
+      "finding": "All three primary models propose the background vehicle plate; RGB Runner also proposes grille/front below plate."
+    },
+    {
+      "image_id": "E24/person",
+      "model": "runner_rgb",
+      "finding": "Proposal on reflection in left window of blue van; not its rear plate, no bib."
+    },
+    {
+      "image_id": "E29/person",
+      "model": "faraphel_nano",
+      "finding": "BIER KOENIG shirt print proposed as bib."
+    },
+    {
+      "image_id": "E29/ocr",
+      "finding": "All three primary models propose shirt lettering; RT-DETR has three proposals."
+    },
+    {
+      "image_id": "E20/person",
+      "finding": "Runner localizes real paper bib; neither Runner nor Nano proposes printed shorts69 here."
+    },
+    {
+      "image_id": "E20/ocr",
+      "finding": "RT-DETR proposes printed shorts69 and separate shirt structure, misses real folded paper. Runner localizes paper; Nano proposal has poor IoU50."
+    },
+    {
+      "image_id": "E01/person",
+      "finding": "All primary models miss folded, oblique paper. Same person E13 farther view is found by RT-DETR and Runner."
+    },
+    {
+      "image_id": "E06/person",
+      "finding": "All primary models miss folded/occluded thin paper. Number not visually established."
+    },
+    {
+      "image_id": "E11/person",
+      "finding": "All primary models miss folded/occluded paper, no numeric identity asserted."
+    },
+    {
+      "image_id": "E12/person",
+      "finding": "Runner detects near-single-digit paper; other models miss native threshold. Number intentionally unknown, no time-derived identity."
+    },
+    {
+      "image_id": "E23/ocr",
+      "finding": "RT-DETR two vehicle-plate proposals, Runner one, Nano none."
+    },
+    {
+      "image_id": "V041/person",
+      "model": "faraphel_nano",
+      "finding": "Different background vehicle plate proposed; location differs from historical OCR-region plate."
+    },
+    {
+      "image_id": "E10/person",
+      "model": "faraphel_nano",
+      "finding": "Paper only poorly localized; additional proposals on two background vehicle plates."
+    }
+  ],
+  "numeric_reference_correction": "reference-corrections.json; old frozen record retained"
+}

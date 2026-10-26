@@ -1,6 +1,7 @@
 # Linda: erste isolierte Personenzuordnungsprüfung
 
 Untersuchung zu [#43](https://github.com/richtertoralf/race-vision/issues/43),
+veröffentlicht in [PR #55](https://github.com/richtertoralf/race-vision/pull/55),
 anschließend an den [Detektorvergleich](LINDA_DETECTOR_COMPARISON_20261026.md).
 [Vorabplan](LINDA_OWNERSHIP_PROTOCOL_20261026.md),
 [Referenz](../review/linda_ownership_results/20261026/reference.json),
@@ -137,7 +138,11 @@ Schwellen- oder Entscheidungsregel. Der vollständige Inferenzstand ist
 [Archiv](../artifacts/linda-ownership-probe-20261026.manifest.json): exakte
 26 Frame-Bytes, Referenz, neue Personenboxen, gespeicherte Runner-Ausgaben,
 Entscheidungen, Visualisierungen, Modell-/Codehashes und Fehlprotokoll.
-Die neuen Modellgewichte bleiben außerhalb des Pakets. Nach Wiederherstellung
+Das 26,8-MB-Paket wurde frisch von GitHub geladen, mit passendem Archivhash
+und **75/75 Dateihashes** wiederhergestellt. Der Entscheidungs-Replay aus diesem
+Restore reproduziert alle 27 Einzelentscheidungen und sämtliche Summen exakt
+([Nachweis](../review/linda_ownership_results/20261026/restored-replay-verification.json)).
+Die Modellgewichte bleiben außerhalb des Pakets. Nach Wiederherstellung
 kann `linda_ownership_probe.py --saved-person-frames ... --frame-root ...`
 die Entscheidungen aus den erhaltenen Boxen ohne erneute neurale Inferenz
 reproduzieren; ein kompletter Neuaufbau aller Bibliotheken ist damit nicht

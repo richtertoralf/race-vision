@@ -1,0 +1,15 @@
+{
+  "code_sha256": "27537fab5573134147203652ddcdb9d0a87987ba6146002c194dcd0a8f9102f4",
+  "input_receipt_sha256": "d6de2f314b8e85d5d1b72dc68c71246a4bb76a785ed76e51dfa833dae8611659",
+  "archives": [
+    {
+      "archive": "artifacts/linda-ownership-probe-20261026.tar.zst",
+      "commit": "913eb0217fb5a004b85cb92262abb55d983d4a5d",
+      "archive_sha256_matches": true,
+      "declared_files": 75,
+      "verified_files": 75,
+      "errors": [],
+      "scope": "All declared archive files"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import uuid
 from .capture_regions import DEFAULT, RegionEvaluator, validate, number
 from .context import SourceContext
 from .bib_flow import BibFlow
+from .bib_attribution import TorsoAttributor
 from .moments import CapturePolicy, MomentStore
 from .scheduler import Scheduler
 from .pipeline import TrackingPipeline
@@ -246,8 +247,10 @@ class Workbench:
         key=uuid.uuid4().hex;path=self.root/'runs'/key;path.mkdir(parents=True)
         config=task['config'] if variant=='configured' else DEFAULT
         enabled=any(a['enabled'] for a in config['areas'])
-        flow=BibFlow(CapturePolicy(),MomentStore(),Scheduler(per_track=2,order='promise',stale_after=60),
-                     regions=RegionEvaluator(config) if enabled else None)
+        delays=self.service.config.telemetry.consumer_delays_s
+        stale_after=max(delays) if delays else 300
+        flow=BibFlow(CapturePolicy(),MomentStore(),Scheduler(per_track=2,order='promise',stale_after=stale_after),
+                     attributor=TorsoAttributor(history_s=120.0), regions=RegionEvaluator(config) if enabled else None)
         # A separate evaluator measures the reference against the same spatial definition without filtering it.
         observer=flow.regions or RegionEvaluator(task['config'])
         context=SourceContext('local-video',key)
@@ -258,6 +261,10 @@ class Workbench:
                 'source_stat':{'size':Path(task['path']).stat().st_size,'mtime_ns':Path(task['path']).stat().st_mtime_ns},
                 'analysis_hz':self.service.config.analysis.max_rate_hz,'extractor':self.service.config.bib.extractor,
                 'version':self.service.version,'analysis':asdict(self.service.config.analysis),
+                'flow_settings':{'capture':flow.policy.settings(),'stale_after':stale_after,'per_track':2,'order':'promise',
+                                 'attribution':flow.attributor.producer.to_dict(),'aggregation':flow.aggregation.producer.to_dict()},
+                'detector':{k:getattr(self.service.detector,k,None) for k in ('model_id','revision','input_size','confidence')},
+                'ocr_producer':self.service.extractor.producer.to_dict() if hasattr(self.service.extractor,'producer') else None,
                 'code_sha256':{p.name:sha256(p) for p in sorted(Path(__file__).parent.glob('*.py')) if not p.name.startswith('test_')},
                 'knowledge_time_basis':'offline media order; use available_wall_s for actual processing availability',
                 'created_at':datetime.now(timezone.utc).isoformat(),
@@ -378,7 +385,7 @@ class Workbench:
 
     def compare(self,a,b):
         a,b=self.reviewed(a),self.reviewed(b)
-        for field in ('sha256','start','duration','analysis_hz','extractor','analysis','version','code_sha256'):
+        for field in ('sha256','start','duration','analysis_hz','extractor','analysis','version','code_sha256','flow_settings','detector','ocr_producer'):
             if a[field]!=b[field]:raise ValueError(f'incomparable runs: {field} differs')
         if a['state']!='completed' or b['state']!='completed':raise ValueError('comparison requires completed runs')
         # Candidate correspondences, not automatic physical identity or correctness.

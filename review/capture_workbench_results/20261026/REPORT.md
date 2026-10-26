@@ -129,3 +129,17 @@ Qualitätsstichprobe ausgewählt. Linda/Erdmannsdorf/Oederan und Szenen mit viel
 Zuschauern, Rückläufern, Überlappungen und Stillstand sind nun nach manueller
 GUI-Auswahl prüfbar; diese fachlichen Versuche sind noch ausstehend.
 Weniger OCR im synthetischen Test ist keine belegte Verbesserung der Meldungen.
+
+### Ergänzung: abschließender Default-Abgleich und externe Sicherung
+
+Replay verwendet nun ausdrücklich dieselben 120 s Attributionshistorie und
+denselben aus der Konfiguration abgeleiteten Scheduler-Verfall wie Live.
+Diese Parameter sowie Capture-/Aggregations-/Modell-Producer sind Teil des
+Laufmanifests und der Vergleichskompatibilität. Der sequenzielle Offline-
+Zeitmodus bleibt getrennt vom Livebetrieb. [Erneute Replay-Regression](replay-final.txt).
+
+Die siebzehn zum Commit `91df700` gehörenden Nachweisdateien wurden vollständig
+von GitHub in ein separates Verzeichnis zurückgeladen und SHA-256-identisch
+geprüft: [Restore-Receipt](github-restore.json). Originalvideos sind davon
+nicht umfasst. Spätere Ergänzungen referenzieren diesen datierten Nachweis;
+das Receipt behauptet keine Sicherung bislang unveröffentlichter Bytes.

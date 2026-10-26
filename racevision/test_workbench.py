@@ -101,6 +101,8 @@ class WorkbenchTest(unittest.TestCase):
         runs=self.request('runs')['runs'];self.assertEqual(len(runs),2)
         for r in runs:self.assertEqual(r['state'],'completed',r.get('error'))
         a=next(r for r in runs if r['variant']=='reference');b=next(r for r in runs if r['variant']=='configured')
+        self.assertEqual(a['flow_settings']['stale_after'],max(self.service.config.telemetry.consumer_delays_s))
+        self.assertEqual(a['flow_settings']['attribution'],b['flow_settings']['attribution'])
         self.assertGreater(a['metrics']['ocr_executed'],0)
         self.assertEqual(b['metrics']['ocr_executed'],0)
         self.assertGreater(b['metrics']['avoided_base'],0)

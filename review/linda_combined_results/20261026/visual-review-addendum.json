@@ -1,0 +1,25 @@
+{
+  "reviewer": "assistant_visual_review",
+  "not_replacing_original_reference": "manual-track-reference-v1.json remains unchanged; these notes override any broad identity interpretation of its text.",
+  "corrections": [
+    "D02/T1 source1391.289 really contains312 in its own bounding box, but same track previously follows303; not proven spatial wrong owner. Original v1 note must not be used as that proof.",
+    "D02/T6 changes person before312 phase; D06/T3 changes child to printed-shirt adult; D07/T20 changes body before203 phase. Numerically matching source phase is not proof of a stable physical-person track.",
+    "Pre-inference D08 target hints2/3/4 are not numeric ground truth. Only1 and14 visually established in the additional passage review.",
+    "D08/T3 shows printed1 at117.772 and118.282. Baseline has five completed OCR attempts116.004..118.282, every evidence list empty. Therefore failure occurs before aggregation; no claim whether text detector or recognizer alone caused it. All8 quality and3 native variants lack plausible1."
+  ],
+  "visual_evidence": [
+    "questioned-sources.jpg: all16 distinct non-correct source moments visually rechecked",
+    "native-publication-phase.jpg: all9 native declaration publication/last-seen snapshots",
+    "single-digit-1.jpg: two positive frames"
+  ],
+  "single_digit_reference": {
+    "episode_id": "D08",
+    "track_id": 3,
+    "bib": "1",
+    "source_media_times": [
+      117.77190017700195,
+      118.28173398971558
+    ]
+  },
+  "independent_scope": "Four unconditioned windows no declarations; separately positive-screened I05/409 one correct short passage in all8. Time separation is not proof of unseen athlete identity."
+}

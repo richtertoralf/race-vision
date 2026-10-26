@@ -1,0 +1,34 @@
+[
+  {
+    "variant": "baseline_v3",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_crop_exact",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_crop_exact_unique",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_crop_v3",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_fallback_anchored_exact_unique",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_gate_exact_unique",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_gate_v3",
+    "all_declaration_tuples_identical": true
+  },
+  {
+    "variant": "runner_softgate_anchored_exact_unique",
+    "all_declaration_tuples_identical": true
+  }
+]

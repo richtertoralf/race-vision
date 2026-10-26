@@ -1,0 +1,39 @@
+test_cache_does_not_round_a_score_or_crop_boundary (review.test_linda_combined.TestJointEvidence.test_cache_does_not_round_a_score_or_crop_boundary) ... ok
+test_future_or_different_number_anchor_cannot_confirm_fallback (review.test_linda_combined.TestJointEvidence.test_future_or_different_number_anchor_cannot_confirm_fallback) ... ok
+test_mixed_track_reference_is_not_backprojected (review.test_linda_combined.TestJointEvidence.test_mixed_track_reference_is_not_backprojected) ... ok
+test_partial_cannot_be_a_second_exact_confirmation (review.test_linda_combined.TestJointEvidence.test_partial_cannot_be_a_second_exact_confirmation) ... ok
+test_partial_single_digit_is_not_a_correct_printed_bib (review.test_linda_combined.TestJointEvidence.test_partial_single_digit_is_not_a_correct_printed_bib) ... ok
+test_short_single_and_two_digit_bibs_keep_two_quick_exact_views (review.test_linda_combined.TestJointEvidence.test_short_single_and_two_digit_bibs_keep_two_quick_exact_views) ... ok
+test_false_object_proposal_is_still_not_an_owner_proof (review.test_linda_ownership_probe.TestOwnershipProbe.test_false_object_proposal_is_still_not_an_owner_proof) ... ok
+test_foreground_box_cannot_resolve_ownership_competition (review.test_linda_ownership_probe.TestOwnershipProbe.test_foreground_box_cannot_resolve_ownership_competition) ... ok
+test_lower_leg_region_is_not_silently_excluded (review.test_linda_ownership_probe.TestOwnershipProbe.test_lower_leg_region_is_not_silently_excluded) ... ok
+test_single_holder_does_not_reject_background_plate (review.test_linda_ownership_probe.TestOwnershipProbe.test_single_holder_does_not_reject_background_plate) ... ok
+test_contour_method_works_on_clean_rectangle_but_not_blank_image (review.test_linda_surface_probe.TestSurfaceProbe.test_contour_method_works_on_clean_rectangle_but_not_blank_image) ... ok
+test_low_score_proposal_does_not_pass_existing_operating_point (review.test_linda_surface_probe.TestSurfaceProbe.test_low_score_proposal_does_not_pass_existing_operating_point) ... ok
+test_positive_unannotated_regions_are_not_automatically_false (review.test_linda_surface_probe.TestSurfaceProbe.test_positive_unannotated_regions_are_not_automatically_false) ... ok
+test_text_coverage_is_not_surface_iou (review.test_linda_surface_probe.TestSurfaceProbe.test_text_coverage_is_not_surface_iou) ... ok
+test_different_numbers_at_the_same_spot_are_not_static (racevision.test_bib_track.TestAttribution.test_different_numbers_at_the_same_spot_are_not_static) ... ok
+test_front_person_wins_unless_too_close (racevision.test_bib_track.TestAttribution.test_front_person_wins_unless_too_close) ... ok
+test_no_person (racevision.test_bib_track.TestAttribution.test_no_person) ... ok
+test_number_on_shorts_of_a_cut_box_belongs_to_the_person (racevision.test_bib_track.TestAttribution.test_number_on_shorts_of_a_cut_box_belongs_to_the_person) ... ok
+test_query_and_other_person (racevision.test_bib_track.TestAttribution.test_query_and_other_person) ... ok
+test_static_history_expires_by_knowledge_time (racevision.test_bib_track.TestAttribution.test_static_history_expires_by_knowledge_time) ... ok
+test_static_text_is_causal (racevision.test_bib_track.TestAttribution.test_static_text_is_causal) ... ok
+test_a_matching_partial_reading_is_a_second_view (racevision.test_bib_track.TestTrackEvidence.test_a_matching_partial_reading_is_a_second_view) ... ok
+test_a_single_extra_digit_does_not_swallow_a_well_read_number (racevision.test_bib_track.TestTrackEvidence.test_a_single_extra_digit_does_not_swallow_a_well_read_number) ... ok
+test_close_frames_count_once_with_min_separation (racevision.test_bib_track.TestTrackEvidence.test_close_frames_count_once_with_min_separation) ... ok
+test_conflict_keeps_both_and_blocks_plausibility (racevision.test_bib_track.TestTrackEvidence.test_conflict_keeps_both_and_blocks_plausibility) ... ok
+test_low_scores_are_ignored (racevision.test_bib_track.TestTrackEvidence.test_low_scores_are_ignored) ... ok
+test_states_before_and_after_late_evidence (racevision.test_bib_track.TestTrackEvidence.test_states_before_and_after_late_evidence) ... ok
+test_time_machine_projects_late_knowledge_to_earlier_media_time (racevision.test_bib_track.TestTrackEvidence.test_time_machine_projects_late_knowledge_to_earlier_media_time) ... ok
+test_timeline_records_changes_in_knowledge_time (racevision.test_bib_track.TestTrackEvidence.test_timeline_records_changes_in_knowledge_time) ... ok
+test_attempt_serialises_and_keeps_alternatives (racevision.test_bib_evidence.TestContracts.test_attempt_serialises_and_keeps_alternatives) ... ok
+test_coordinates_round_trip (racevision.test_bib_evidence.TestContracts.test_coordinates_round_trip) ... ok
+test_empty_attempt_is_a_valid_technical_outcome (racevision.test_bib_evidence.TestContracts.test_empty_attempt_is_a_valid_technical_outcome) ... ok
+test_fake_spotter_satisfies_the_protocol (racevision.test_bib_evidence.TestContracts.test_fake_spotter_satisfies_the_protocol) ... ok
+test_invalid_values_are_rejected (racevision.test_bib_evidence.TestContracts.test_invalid_values_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.025s
+
+OK

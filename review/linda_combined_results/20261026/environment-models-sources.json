@@ -1,0 +1,88 @@
+{
+  "base_commit": "82fb5dba97b0b55c687f5fd0899087b75551dfbe",
+  "pre_inference_commits": [
+    "ac6fc5d",
+    "3511b4d"
+  ],
+  "round2_commit": "158b37d",
+  "native_driver_commit": "86e63c6",
+  "models": [
+    {
+      "path": "/home/tori/race-vision-linda-modellvergleich/debug/linda-models/runner-bib.onnx",
+      "size_bytes": 37928199,
+      "sha256": "6d72f0438b292ceeeab768e9c618de6277c03b82f5fb909ad7f066b1556bf9e6"
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/doctr/models/db_mobilenet_v3_large-21748dd0.pt",
+      "size_bytes": 16991778,
+      "sha256": "21748dd02c0e40475d9ea53e72817c4f08ba90adea5231d0dc2c1a65d7d6b4e1"
+    },
+    {
+      "path": "/home/tori/race-vision-live-v2/cache/doctr/models/parseq-56125471.pt",
+      "size_bytes": 95457349,
+      "sha256": "56125471b17e660253c4179c3fbf3c906c34606d898148895dbb84db257d98ba"
+    },
+    {
+      "path": "/home/tori/.cache/huggingface/hub/models--PekingU--rtdetr_v2_r18vd/snapshots/5650961749fa93567c0d46fc7f43ea4f9e914107/model.safetensors",
+      "size_bytes": 80904640,
+      "sha256": "d18309d0d7ea57048138885c4c6ecfcb1e24506fc6153b94ad484f8ab62c7115"
+    }
+  ],
+  "source_videos": [
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_08-30-11-822801.mp4",
+      "size_bytes": 312105277,
+      "sha256": "f13a5bf97e9c88eba7e0c17abcca66b1f8de828211d705fac2d592a1b42c1f81"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_08-50-15-492622.mp4",
+      "size_bytes": 315090137,
+      "sha256": "5f2ef3420a092c941351b1bc689934085d206a8433d7c44a376031339ad74ba2"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-00-17-131900.mp4",
+      "size_bytes": 315530748,
+      "sha256": "5690e34eaccab06d3fade4626a28487561b4e93be2e645d3ce88d910ed1f2196"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-10-18-839167.mp4",
+      "size_bytes": 315777707,
+      "sha256": "79406f40d0fcc6271ba9878bbcb9e0415e39ece2a0b07f508141dbcaf3e6dc81"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-20-20-512456.mp4",
+      "size_bytes": 315658149,
+      "sha256": "e9b6dd94bf659cc6d5768522dfd4ae8ae32c2ec70637fd2b2e2b354cf8e7d922"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-40-23-757033.mp4",
+      "size_bytes": 315844364,
+      "sha256": "563270658bd017a046c89714c0d32711c804072aef5f708fe0b48ac5cccb465a"
+    },
+    {
+      "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_10-00-27-341522.mp4",
+      "size_bytes": 317638645,
+      "sha256": "95e02a195c5ae1fe92df720f02f32991d5982a7154cce58438a012e8d7bc6f9f"
+    }
+  ],
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+  "packages_native_existing_venv": {
+    "torch": "2.12.1+cpu",
+    "torchvision": "0.27.1+cpu",
+    "python-doctr": "1.1.0",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "Pillow": "12.3.0",
+    "opencv-python": "5.0.0.93",
+    "psutil": "7.2.2",
+    "safetensors": "0.8.0"
+  },
+  "python_quality": "/opt/race-vision/.venv/bin/python",
+  "python_native": "/home/tori/race-vision-linda-modellvergleich/debug/model-venv/bin/python",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 8500GE w/ Radeon 740M Graphics\nCPU family:                              25\nModel:                                   120\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                0\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      56%\nCPU max MHz:                             5088.5200\nCPU min MHz:                             415.3900\nBogoMIPS:                                6799.98\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze\nVirtualization:                          AMD-V\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                6 MiB (6 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Mitigation; Clear CPU buffers\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "effective_threads": 6,
+  "archive_scope": "Exact executed OCR JPEG queries+cache+shared traces+all measured outputs+review galleries; original full videos and624 full PNGs remain local. No model weights redistributed.",
+  "original_independent_backup_gap": "#53 remains open; hash identities are not external backups.",
+  "license_basis": "Same Runner aa8a40af9ba5dfa05dfc09187c7502a9f69df7be ONNX and private offline use evaluated in PR52. YOLO11s AGPL metadata; no newweight/code redistribution or production integration."
+}

@@ -34,8 +34,9 @@ def exact_attempt(attempt):
 
 
 class CachedExtractor:
-    def __init__(self,extractor,directory,variant):
+    def __init__(self,extractor,directory,variant,recorded=None):
         self.extractor=extractor;self.directory=directory;self.variant=variant
+        self.recorded=recorded
         self.family='softgate' if 'softgate' in variant else 'base' if variant=='baseline_v3' else 'gate' if 'gate' in variant else 'fallback' if 'fallback' in variant else 'crop'
         self.code_hash=sha(Path(__file__).with_name('linda_combined_components.py'))
         if self.family=='softgate':
@@ -44,6 +45,15 @@ class CachedExtractor:
         self.calls=[]
 
     def evaluate(self,job):
+        if self.recorded is not None:
+            record=self.recorded[len(self.calls)]
+            row=json.loads((self.directory/(record['cache_key']+'.json')).read_text())
+            q=row['query'];moment=job.moment
+            if q['track_id']!=moment.track_id or q['frame']['timestamp']!=moment.media_time or tuple(q['crop_bbox'])!=moment.crop_bbox:
+                raise ValueError('recorded service sequence belongs to different job')
+            attempt=BibAttempt.from_dict(row['attempt'])
+            self.calls.append(record)
+            return attempt,record['decode_wall_s']+record['model_wall_s']
         start,cpu=time.perf_counter(),time.process_time();query=BibFlow.query(job)
         decode_wall,decode_cpu=time.perf_counter()-start,time.process_time()-cpu
         meta={'frame':query.frame.to_dict(),'track_id':query.track_id,'person_bbox':query.person_bbox,
@@ -103,8 +113,10 @@ def simulate(ep,trace,inputs_root,extractor,variant):
             confidence=o['confidence'],bbox=tuple(o['bbox']),frame=o['frame'],state=o['state'],
             frame_context=FrameContext.from_dict(o['frame_context'])) for o in tracked['observations']]
         state.observe(ep['episode_id'],t,observations,t)
-        pixels=np.asarray(Image.open(inputs_root/row['file']).convert('RGB'))
-        if hashlib.sha256(pixels.tobytes()).hexdigest()!=row['pixel_sha256']:raise ValueError('input bank changed')
+        pixels=None
+        if extractor.recorded is None:
+            pixels=np.asarray(Image.open(inputs_root/row['file']).convert('RGB'))
+            if hashlib.sha256(pixels.tobytes()).hexdigest()!=row['pixel_sha256']:raise ValueError('input bank changed')
         flow.capture(t,[(o.track_id,o.bbox,o.frame_context) for o in observations],pixels)
         flow.store.release_older_than(t)
         max_pending=max(max_pending,sum(scheduler.pending().values()))
@@ -126,23 +138,29 @@ def main():
     parser.add_argument('--runner-weights',type=Path)
     parser.add_argument('--cache',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--recorded-services',type=Path,help='Replay preserved attempts and exact queue service sequence without models/images')
     args=parser.parse_args()
     if args.out.exists():parser.error('output must be new')
     inputs=json.loads(args.inputs.read_text());tracking=json.loads(args.tracking.read_text())
     if tracking['inputs_sha256']!=sha(args.inputs):raise ValueError('tracking belongs to different frame bank')
     traces={r['episode_id']:r for r in tracking['episodes']}
-    import torch
-    torch.set_num_threads(6)
     before_cpu,before_wall=time.process_time(),time.perf_counter()
-    if 'softgate' in args.variant:
-        from review.linda_combined_softgate import SoftGateExtractor
-        extractor=SoftGateExtractor(args.runner_weights)
+    if args.recorded_services:
+        original=json.loads(args.recorded_services.read_text())
+        if original['variant']!=args.variant:raise ValueError('wrong recorded variant')
+        cached=CachedExtractor(None,args.cache,args.variant,original['calls'])
     else:
-        mode='runner_gate_v3' if args.variant=='runner_gate_exact_unique' else args.variant
-        extractor=CombinedExtractor(mode,args.runner_weights)
-    blank=BibQuery(None,1,(0,0,140,300),(0,0,140,300),np.zeros((300,140,3),np.uint8))
-    for _ in range(2):extractor.extract([blank])
-    cached=CachedExtractor(extractor,args.cache,args.variant)
+        import torch
+        torch.set_num_threads(6)
+        if 'softgate' in args.variant:
+            from review.linda_combined_softgate import SoftGateExtractor
+            extractor=SoftGateExtractor(args.runner_weights)
+        else:
+            mode='runner_gate_v3' if args.variant=='runner_gate_exact_unique' else args.variant
+            extractor=CombinedExtractor(mode,args.runner_weights)
+        blank=BibQuery(None,1,(0,0,140,300),(0,0,140,300),np.zeros((300,140,3),np.uint8))
+        for _ in range(2):extractor.extract([blank])
+        cached=CachedExtractor(extractor,args.cache,args.variant)
     args.out.mkdir(parents=True)
     episodes=[]
     for ep in inputs['episodes']:
@@ -151,9 +169,12 @@ def main():
         episodes.append({'episode_id':ep['episode_id'],'declarations':len(result['declarations']),
                          'pending_after_15s_drain':result['pending_after_15s_drain']})
         print(args.variant,ep['episode_id'],len(result['declarations']),flush=True)
+    if args.recorded_services and len(cached.calls)!=len(original['calls']):
+        raise ValueError('not all recorded services were consumed')
     manifest={'variant':args.variant,'inputs_sha256':sha(args.inputs),'tracking_sha256':sha(args.tracking),
         'code_sha256':sha(Path(__file__)),'components_sha256':cached.code_hash,
-        'threads':torch.get_num_threads(),'episodes':episodes,'calls':cached.calls,
+        'threads':None if args.recorded_services else torch.get_num_threads(),'episodes':episodes,'calls':cached.calls,
+        'recorded_service_replay':bool(args.recorded_services),
         'actual_new_model_queries':sum(not r['cache_hit'] for r in cached.calls),
         'cache_hits':sum(r['cache_hit'] for r in cached.calls),
         'measured_worker_cpu_s':time.process_time()-before_cpu,'measured_worker_wall_s':time.perf_counter()-before_wall,

@@ -1,0 +1,7 @@
+test_boxes_are_in_frame_coordinates_with_provenance (racevision.test_bib_evidence.TestRtDetrLocalizer.test_boxes_are_in_frame_coordinates_with_provenance) ... Loading weights:   0%|          | 0/529 [00:00<?, ?it/s]Loading weights: 100%|██████████| 529/529 [00:00<00:00, 15502.12it/s]
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.680s
+
+OK

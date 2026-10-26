@@ -105,3 +105,15 @@ vorhandenem Cache. Keine produktive Aktivierung; kein Experimentbranch gelöscht
 Externer Download-/Dateihashnachweis und daraus erneut ausgeführter
 Achtvarianten-Replay werden als separate Receipts neben dieser Datei gesichert.
 Das lokale Vorab-Receipt bleibt als eigener, schwächerer Nachweis erhalten.
+
+Die Git-Ansicht der CSV verwendet LF-Zeilenenden; die ursprüngliche
+CRLF-Ausgabe bleibt bytegleich im unveränderlichen Archiv erhalten. Zahlen
+und Urteile sind identisch.
+
+Geprüft am2026-10-26: vollständiger frischer GitHub-LFS-Download34326596Bytes,
+5495/5495 Mitglieder hashgleich, alle139 Deklarationen der8 Varianten aus
+Restore identisch. Nachweise: `external-download-receipt.json`,
+`external-restore-replay-receipt.json`, `external-replay.log` und der historische
+Aufrufquelltext `external-restore-command.py`. Das Skript legt neue Zielordner
+an; vor Wiederholung andere frische Zielnamen wählen. Es überträgt keine
+Originalvideos und installiert keine Modelle.

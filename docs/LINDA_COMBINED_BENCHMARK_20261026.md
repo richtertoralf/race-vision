@@ -265,3 +265,19 @@ Der erste Integrationstest scheiterte am noch nicht materialisierten
 LFS-Gewichtszeiger (`header too large`); nach lokalem `git lfs checkout` aus
 dem vorhandenen Cache besteht er ebenfalls, ohne Download oder Codeänderung.
 Erster Fehlschlag und erfolgreicher Folgelauf bleiben dokumentiert.
+
+### Tatsächlich geprüfter externer Restore
+
+Das neue Archiv wurde vollständig von GitHub LFS in einen getrennten Ordner
+zurückgeladen: **34.326.596 Bytes**, SHA-256
+`5dba478de8fbeabae82d360f9d96068389abd38ae8cb5888d0fc9a24db063fc1`.
+Alle **5.495 Mitglieder** gegen ihre Dateihashes geprüft. Aus diesem Restore
+alle acht Entscheidungsreplays ausgeführt: sämtliche **139 Meldungstupel**
+(Episode, Track, BIB, Medienzeit, Wissenszeit) stimmen mit den ursprünglichen
+Ausgaben überein. Keine erneute Modellinferenz behauptet.
+[Download-Receipt](../review/linda_combined_results/20261026/external-download-receipt.json),
+[Restore-/Replay-Receipt](../review/linda_combined_results/20261026/external-restore-replay-receipt.json),
+[ausgeführtes Prüfskript](../review/linda_combined_results/20261026/external-restore-command.py).
+Die ursprüngliche CSV mit CRLF bleibt im Archiv; Git-Ansicht und neuer Export
+verwenden LF ohne Änderung der Zahlen/Urteile. Die Untersuchung bleibt wegen
+der separaten Originalvideo-Voraussetzung insgesamt teilweise gesichert.

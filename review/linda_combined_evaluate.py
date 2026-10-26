@@ -64,7 +64,7 @@ def main():
     args.out.mkdir(parents=True)
     (args.out/'summary.json').write_text(json.dumps({'variants':variants,'limits':'Conditional visual declaration review; not representative event accuracy, not independent double review. Mixed identity remains unknown. Track/bib pairs are not unique physical athletes.'},indent=2)+'\n')
     with (args.out/'declarations.csv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");writer.writeheader();writer.writerows(rows)
     for name,v in variants.items():print(name,{k:v[k] for k in ['correct','false','unknown','required_extractor_cpu_s','correct_pairs_lost_vs_baseline']})
 
 

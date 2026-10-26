@@ -1,6 +1,6 @@
 # Linda: kombinierte BIB-Erkennung, 2026-10-26
 
-**Bewertet, ausschließlich offline; #41–#43.** Runner-ONNX ist weiterhin ein
+**Bewertet, ausschließlich offline; #41–#43; [PR #57](https://github.com/richtertoralf/race-vision/pull/57).** Runner-ONNX ist weiterhin ein
 vielversprechender Flächendetektor. Keine getestete Kombination rechtfertigt
 jedoch einen Wechsel des produktiven Standards oder einen unbeaufsichtigten
 Praxistest: Falschmeldungen sinken in der gemeinsamen Bildfolge, richtige

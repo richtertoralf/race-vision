@@ -8,6 +8,7 @@ __pycache__/
 # Debugartefakte des Trackers: annotierte Videos und Beobachtungsdateien.
 # Sie entstehen bei jedem Lauf neu und gehoeren nicht ins Repository.
 debug/
+review/linda_surface_results/*/predictions.json
 *.jsonl
 youtube/
 

@@ -40,6 +40,8 @@ def main():
     parser.add_argument('--reference',type=Path,required=True)
     parser.add_argument('--worklist',type=Path,required=True)
     parser.add_argument('--runner-results',type=Path,required=True)
+    parser.add_argument('--frame-root',type=Path,help='Restored frames named by SHA-256 plus original suffix')
+    parser.add_argument('--saved-person-frames',type=Path,help='Replay preserved detections without neural inference')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
     if args.out.exists():parser.error('output must be new')
@@ -51,23 +53,34 @@ def main():
         raise ValueError('incompatible saved object evidence')
     items={r['case_id']:r for r in work['images'] if r['mode']=='person'}
     saved={r['image_id']:r for r in json.loads((args.runner_results/'predictions.json').read_text())}
-    from racevision.detection import PersonDetector,DEFAULT_MODEL,DEFAULT_REVISION
-    import torch
-    torch.set_num_threads(2)
-    started=time.perf_counter();detector=PersonDetector(threads=2)
-    load_s=time.perf_counter()-started
+    if args.saved_person_frames:
+        replay=json.loads(args.saved_person_frames.read_text())
+        detector=None;load_s=0
+        DEFAULT_MODEL='PekingU/rtdetr_v2_r18vd'
+        DEFAULT_REVISION='5650961749fa93567c0d46fc7f43ea4f9e914107'
+    else:
+        replay=None
+        from racevision.detection import PersonDetector,DEFAULT_MODEL,DEFAULT_REVISION
+        import torch
+        torch.set_num_threads(2)
+        started=time.perf_counter();detector=PersonDetector(threads=2)
+        load_s=time.perf_counter()-started
     frames={};details=[];calls=[]
     for row in ref['probes']:
         path=Path(row['frame_file'])
+        if args.frame_root:path=args.frame_root/(row['frame_sha256']+path.suffix)
         if sha(path)!=row['frame_sha256']:raise ValueError('frame bytes differ')
         if row['frame_sha256'] not in frames:
-            pixels=np.asarray(Image.open(path).convert('RGB'))
-            wall,cpu=time.perf_counter(),time.process_time()
-            detected=detector.detect(pixels)
-            elapsed={'wall_s':time.perf_counter()-wall,'cpu_s':time.process_time()-cpu}
-            frames[row['frame_sha256']]={'path':str(path),'detections':[
-                {'id':n,'box':d.bbox.tolist(),'confidence':d.confidence} for n,d in enumerate(detected)],
-                'timing':elapsed}
+            if replay is not None:
+                frames[row['frame_sha256']]=replay[row['frame_sha256']]
+            else:
+                pixels=np.asarray(Image.open(path).convert('RGB'))
+                wall,cpu=time.perf_counter(),time.process_time()
+                detected=detector.detect(pixels)
+                elapsed={'wall_s':time.perf_counter()-wall,'cpu_s':time.process_time()-cpu}
+                frames[row['frame_sha256']]={'path':str(path),'detections':[
+                    {'id':n,'box':d.bbox.tolist(),'confidence':d.confidence} for n,d in enumerate(detected)],
+                    'timing':elapsed}
         frame=frames[row['frame_sha256']]
         persons=[PersonBox(d['id'],tuple(d['box'])) for d in frame['detections']]
         closest=max(persons,key=lambda p:iou(p.bbox,row['person_bbox']),default=None)
@@ -121,6 +134,7 @@ def main():
         'runner_manifest_sha256':sha(args.runner_results/'manifest.json'),'code_sha256':sha(Path(__file__)),
         'person_model':DEFAULT_MODEL,'revision':DEFAULT_REVISION,'person_threshold':.25,'input_size':640,
         'threads':2,'person_model_load_wall_s':load_s,'frames':len(frames),
+        'replayed_person_detections':replay is not None,
         'person_inference_median_wall_s':statistics.median(f['timing']['wall_s'] for f in frames.values()),
         'rule_median_wall_s':statistics.median(c['wall_s_per_combined_call'] for c in calls),
         'rule_median_cpu_s':statistics.median(c['cpu_s_per_combined_call'] for c in calls),

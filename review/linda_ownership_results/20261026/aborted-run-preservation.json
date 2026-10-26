@@ -1,0 +1,111 @@
+{
+  "failure": "Invalid analysis-only evidence claim region raised after first21 probes; no complete result JSON existed. Fixed by using existing text contract; no rule/threshold changes.",
+  "partial_overlays": [
+    {
+      "name": "V050.jpg",
+      "sha256": "227a056d581b04feb6643a3c865c50c9c9b9a70bd77325fd2cfee06b93495253",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V060.jpg",
+      "sha256": "7e01b12d41efa2b352f17fd8516eb87009e87868988171e0521b671b5e1e3801",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V038.jpg",
+      "sha256": "3663d91562d5ef45ddff65f37701552a0230d5363b607f72188844d48430efee",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V035.jpg",
+      "sha256": "7e5ec3ea7bd8feba314e243e454f01c792572ba1359afe288e222f299cc9b5da",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V054.jpg",
+      "sha256": "0983d1d854c039e4def2065082c9f44cee31faab076cbd2332f5ae87bb85b11a",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V037.jpg",
+      "sha256": "df2d74b9b7742e624b4002132642e0a9e43331921b0205a861996ff7ca11ecdd",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V026.jpg",
+      "sha256": "0566b59fd09edf84df11233668ff9bc0f070597436a539d0ee4cee163c292f1a",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V015.jpg",
+      "sha256": "427164f7d22b64c2c465f9596ef964cd9d6fdaf1669bdf09e16afd23633faf2f",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V061.jpg",
+      "sha256": "26e030eb7908cde93a339b11e9e740903d9361d4ee1e55af430f45aa928d367b",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V033.jpg",
+      "sha256": "2f795415a9073183e009f9368e2f228621f58a9017e6769753bd131ef9a325f0",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V059.jpg",
+      "sha256": "7901e2175a1ba1e942be02df210942148a96abc28089ff2ee4fb30f4b299ee69",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V062.jpg",
+      "sha256": "daee3d44adae8fca1e20d25793c646500c073d9d7cee8630f4d328ccbe53e84e",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V058.jpg",
+      "sha256": "af71dc6885b1a269e67cd217ca16ba68ccf7951f4c5ee743ee9f0beb4e7902ed",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V051.jpg",
+      "sha256": "5cd73100c2a22f44845710765887a3e8edc17fd082797192293c7ce8d7cba721",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V057.jpg",
+      "sha256": "ad02e216b2935850f365b78e8a5e060e6b8bc000d687393ebdd5fb185d585535",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V048.jpg",
+      "sha256": "5c7500dfe39d72c1be31026e1c86b5d65fb6d78017ec7f5d0f1c2e210f83e0d8",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V012.jpg",
+      "sha256": "09eb2c4f0ee3b95ebbffacb90284820cb656b57ee0c4868dd20d00076efd4a4c",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V041.jpg",
+      "sha256": "945f2fc138f87d780db9501f9482d449119700f3c8fefa6eef87752042df2f9e",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V047.jpg",
+      "sha256": "b0be9e70fc834c7d4b228e2780be940ca65ba9c5e7687c0d57b306bf4efaf4bd",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V052.jpg",
+      "sha256": "6b6e351042fb8c7e97ed9afd9b2e80714eac70dbedcfcb39e55b2d53723d315f",
+      "identical_to_completed_overlay": true
+    },
+    {
+      "name": "V049.jpg",
+      "sha256": "ae8aaf8348bba679e773a7de9f182651343147f8d1e3ff7ed9cb7d61ff846de8",
+      "identical_to_completed_overlay": true
+    }
+  ],
+  "originals_retained_locally": true
+}

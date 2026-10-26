@@ -1,0 +1,682 @@
+[
+  {
+    "probe_id": "V033",
+    "cohort": "historical_ocr_regions",
+    "media_time": 108.994,
+    "source_frame_sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac",
+    "historical_track_id": 152,
+    "query_detection_id": 0,
+    "query_match_iou": 0.8652489097819416,
+    "person_count": 9,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V048",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1438.803,
+    "source_frame_sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109",
+    "historical_track_id": 1222,
+    "query_detection_id": 0,
+    "query_match_iou": 0.9439481757358202,
+    "person_count": 29,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V050",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1392.306,
+    "source_frame_sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e",
+    "historical_track_id": 1031,
+    "query_detection_id": 6,
+    "query_match_iou": 0.8508001742978408,
+    "person_count": 29,
+    "baseline_reason": "other_person",
+    "torso_candidates": [
+      0,
+      27,
+      24,
+      25,
+      6
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 6,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": null,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V051",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1399.206,
+    "source_frame_sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7",
+    "historical_track_id": 1082,
+    "query_detection_id": 4,
+    "query_match_iou": 0.7065004949373743,
+    "person_count": 24,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      4
+    ],
+    "object_support_fraction": 0.8984675720660362,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 4,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 4,
+      "unique_holder": 4,
+      "object_support": 4,
+      "object_and_unique": 4
+    }
+  },
+  {
+    "probe_id": "V052",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1389.553,
+    "source_frame_sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5",
+    "historical_track_id": 1060,
+    "query_detection_id": 0,
+    "query_match_iou": 0.8857541814307939,
+    "person_count": 27,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.982462389715786,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V054",
+    "cohort": "historical_ocr_regions",
+    "media_time": 5330.646,
+    "source_frame_sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794",
+    "historical_track_id": 3625,
+    "query_detection_id": 0,
+    "query_match_iou": 0.865783801980027,
+    "person_count": 7,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V057",
+    "cohort": "historical_ocr_regions",
+    "media_time": 691.759,
+    "source_frame_sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c",
+    "historical_track_id": 566,
+    "query_detection_id": 1,
+    "query_match_iou": 0.9112069362388739,
+    "person_count": 19,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      1
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 1,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 1,
+      "unique_holder": 1,
+      "object_support": 1,
+      "object_and_unique": 1
+    }
+  },
+  {
+    "probe_id": "V058",
+    "cohort": "historical_ocr_regions",
+    "media_time": 729.511,
+    "source_frame_sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4",
+    "historical_track_id": 615,
+    "query_detection_id": 1,
+    "query_match_iou": 0.906429999224941,
+    "person_count": 11,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      1
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 1,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 1,
+      "unique_holder": 1,
+      "object_support": 1,
+      "object_and_unique": 1
+    }
+  },
+  {
+    "probe_id": "V059",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1382.381,
+    "source_frame_sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778",
+    "historical_track_id": 1026,
+    "query_detection_id": 0,
+    "query_match_iou": 0.7002389289834822,
+    "person_count": 17,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.9416316275570743,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V060",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1396.963,
+    "source_frame_sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c",
+    "historical_track_id": 1073,
+    "query_detection_id": 3,
+    "query_match_iou": 0.7309382629899897,
+    "person_count": 22,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      3
+    ],
+    "object_support_fraction": 0.8790141606508735,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 3,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 3,
+      "unique_holder": 3,
+      "object_support": 3,
+      "object_and_unique": 3
+    }
+  },
+  {
+    "probe_id": "V061",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1449.17,
+    "source_frame_sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2",
+    "historical_track_id": 1243,
+    "query_detection_id": 0,
+    "query_match_iou": 0.8571853775426281,
+    "person_count": 16,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.8532253636180673,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V062",
+    "cohort": "historical_ocr_regions",
+    "media_time": 2227.926,
+    "source_frame_sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece",
+    "historical_track_id": 1763,
+    "query_detection_id": 0,
+    "query_match_iou": 0.8744150531203766,
+    "person_count": 17,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 1.0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "V012",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1332.486,
+    "source_frame_sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667",
+    "historical_track_id": 989,
+    "query_detection_id": 1,
+    "query_match_iou": 0.7847592778467471,
+    "person_count": 18,
+    "baseline_reason": "ambiguous",
+    "torso_candidates": [
+      14,
+      1
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": null,
+      "unique_holder": null,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V015",
+    "cohort": "historical_ocr_regions",
+    "media_time": 4450.568,
+    "source_frame_sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e",
+    "historical_track_id": 3187,
+    "query_detection_id": 3,
+    "query_match_iou": 0.6200061765769261,
+    "person_count": 7,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      3
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 3,
+      "unique_holder": 3,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V026",
+    "cohort": "historical_ocr_regions",
+    "media_time": 3420.498,
+    "source_frame_sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f",
+    "historical_track_id": 2729,
+    "query_detection_id": 5,
+    "query_match_iou": 0.8057271587790386,
+    "person_count": 15,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      5
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 5,
+      "unique_holder": 5,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V035",
+    "cohort": "historical_ocr_regions",
+    "media_time": 4906.327,
+    "source_frame_sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e",
+    "historical_track_id": 3361,
+    "query_detection_id": 1,
+    "query_match_iou": 0.5792399748165848,
+    "person_count": 11,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      1
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 1,
+      "unique_holder": 1,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V037",
+    "cohort": "historical_ocr_regions",
+    "media_time": 4334.428,
+    "source_frame_sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f",
+    "historical_track_id": 3135,
+    "query_detection_id": 2,
+    "query_match_iou": 0.9553327374117089,
+    "person_count": 6,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      2
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 2,
+      "unique_holder": 2,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V038",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1324.974,
+    "source_frame_sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c",
+    "historical_track_id": 970,
+    "query_detection_id": 2,
+    "query_match_iou": 0.944863239048641,
+    "person_count": 25,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      2
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 2,
+      "unique_holder": 2,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V041",
+    "cohort": "historical_ocr_regions",
+    "media_time": 175.094,
+    "source_frame_sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed",
+    "historical_track_id": 241,
+    "query_detection_id": 4,
+    "query_match_iou": 0.7940752776608305,
+    "person_count": 6,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      4
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "none",
+    "expected_detection_id": null,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 4,
+      "unique_holder": 4,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V047",
+    "cohort": "historical_ocr_regions",
+    "media_time": 1380.614,
+    "source_frame_sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b",
+    "historical_track_id": 1039,
+    "query_detection_id": 2,
+    "query_match_iou": 0.8548094212516331,
+    "person_count": 18,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      2
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "unreviewed",
+    "expected_detection_id": null,
+    "ownership_adjudicable": false,
+    "decisions": {
+      "baseline": 2,
+      "unique_holder": 2,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "V049",
+    "cohort": "historical_ocr_regions",
+    "media_time": 5450.083,
+    "source_frame_sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3",
+    "historical_track_id": 3696,
+    "query_detection_id": 5,
+    "query_match_iou": 0.9318250317019715,
+    "person_count": 9,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      5
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "none",
+    "expected_detection_id": null,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 5,
+      "unique_holder": 5,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "E06",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 2568.676,
+    "source_frame_sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4",
+    "historical_track_id": null,
+    "query_detection_id": 2,
+    "query_match_iou": 0.9084987400002215,
+    "person_count": 22,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      2
+    ],
+    "object_support_fraction": 0,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 2,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 2,
+      "unique_holder": 2,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  },
+  {
+    "probe_id": "E07",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 5238.576,
+    "source_frame_sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4",
+    "historical_track_id": null,
+    "query_detection_id": 2,
+    "query_match_iou": 0.8825536321043376,
+    "person_count": 7,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      2
+    ],
+    "object_support_fraction": 0.8655091003494759,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 2,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 2,
+      "unique_holder": 2,
+      "object_support": 2,
+      "object_and_unique": 2
+    }
+  },
+  {
+    "probe_id": "E12",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 117.876,
+    "source_frame_sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec",
+    "historical_track_id": null,
+    "query_detection_id": 3,
+    "query_match_iou": 0.926401252506166,
+    "person_count": 12,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      3
+    ],
+    "object_support_fraction": 0.748253899928356,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 3,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 3,
+      "unique_holder": 3,
+      "object_support": 3,
+      "object_and_unique": 3
+    }
+  },
+  {
+    "probe_id": "E18",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 4740,
+    "source_frame_sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d",
+    "historical_track_id": null,
+    "query_detection_id": 0,
+    "query_match_iou": 0.8833442477089309,
+    "person_count": 1,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.9206013992695014,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "E20",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 5019.576,
+    "source_frame_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+    "historical_track_id": null,
+    "query_detection_id": 0,
+    "query_match_iou": 0.9670509283603371,
+    "person_count": 8,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.8351216496437528,
+    "object_is_bib_reference": true,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": 0,
+      "object_and_unique": 0
+    }
+  },
+  {
+    "probe_id": "E20-shorts69",
+    "cohort": "manual_surface_region_no_ocr",
+    "media_time": 5019.576,
+    "source_frame_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+    "historical_track_id": null,
+    "query_detection_id": 0,
+    "query_match_iou": 0.9670509283603371,
+    "person_count": 8,
+    "baseline_reason": "query_person",
+    "torso_candidates": [
+      0
+    ],
+    "object_support_fraction": 0.0,
+    "object_is_bib_reference": false,
+    "physical_owner_reference": "query_person",
+    "expected_detection_id": 0,
+    "ownership_adjudicable": true,
+    "decisions": {
+      "baseline": 0,
+      "unique_holder": 0,
+      "object_support": null,
+      "object_and_unique": null
+    }
+  }
+]

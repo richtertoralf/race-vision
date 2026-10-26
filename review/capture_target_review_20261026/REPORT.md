@@ -84,3 +84,11 @@ Verifikation: erneuter Lauf in separatem `/tmp/rv-capture-reproduction` erzeugte
 identisches Ergebnismanifest und identische sieben Bild-/Frame-Dateiprüfsummen.
 Quellhashes gegen das alte Manifest geprüft; lokale Dokumentlinks und
 `git diff --check` ohne Befund. Keine Laufzeittests der produktiven Pipeline.
+
+**Extern geprüft:** Die elf Dateien dieses Prüfbestands wurden am 2026-10-26
+vollständig aus GitHub am Commit `02eeab99791c3f27046fb93bb9f97749e98af43c`
+in ein getrenntes Verzeichnis zurückgeladen (1.739.199 Bytes); alle SHA-256
+stimmten überein. [Restore-Receipt](github-restore-receipt.json) enthält Pfade,
+Größen, Prüfsummen und den fehlgeschlagenen Raw-Transport vor erfolgreicher
+JSON/Base64-Wiederholung. Dies sichert die abgeleiteten Belege, nicht die
+Originalvideos; deren Sicherungslücke bleibt bestehen.

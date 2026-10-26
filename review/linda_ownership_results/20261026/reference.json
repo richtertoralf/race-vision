@@ -1,0 +1,663 @@
+{
+  "schema": "racevision.linda_ownership_reference/1",
+  "date": "2026-10-26",
+  "selection": "All frozen old21 plus predeclared E06/E07 overlap, E12 child/companion, E18 leg bib and E20 paper plus shorts69; no new ownership outputs used.",
+  "methods": [
+    "current TorsoAttributor with fresh existing person detections",
+    "accept only a unique torso holder",
+    "Runner RGB person-crop support >=50% of evidence region, unchanged native .25",
+    "same object support plus unique holder"
+  ],
+  "limits": "No new pose/segmentation model. Fresh per-frame detections are not historical tracked person boxes. Query-to-detection match is a reconstruction with visual review, not recovered original track identity. Unknown physical ownership excluded from ownership tallies.",
+  "reviewer": "assistant_visual_review",
+  "probes": [
+    {
+      "probe_id": "V033",
+      "model_case_id": "V033",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V033-frame.jpg",
+      "frame_sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac",
+      "person_bbox": [
+        564.3,
+        208.3,
+        671.8,
+        488.8
+      ],
+      "region": [
+        607.8,
+        340.9,
+        627.2,
+        353.6
+      ],
+      "track_id": 152,
+      "media_time": 108.994,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V048",
+      "model_case_id": "V048",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V048-frame.jpg",
+      "frame_sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109",
+      "person_bbox": [
+        729.1,
+        163.5,
+        871.9,
+        547.5
+      ],
+      "region": [
+        767.9,
+        328.5,
+        815.4,
+        353.6
+      ],
+      "track_id": 1222,
+      "media_time": 1438.803,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V050",
+      "model_case_id": "V050",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V050-frame.jpg",
+      "frame_sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e",
+      "person_bbox": [
+        651.8,
+        169.3,
+        742.4,
+        419.4
+      ],
+      "region": [
+        674.2,
+        312.6,
+        710.2,
+        332.2
+      ],
+      "track_id": 1031,
+      "media_time": 1392.306,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V051",
+      "model_case_id": "V051",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V051-frame.jpg",
+      "frame_sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7",
+      "person_bbox": [
+        722.2,
+        133.9,
+        869.3,
+        551.5
+      ],
+      "region": [
+        754.7,
+        308.5,
+        798.0,
+        335.9
+      ],
+      "track_id": 1082,
+      "media_time": 1399.206,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V052",
+      "model_case_id": "V052",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V052-frame.jpg",
+      "frame_sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5",
+      "person_bbox": [
+        658.7,
+        189.1,
+        785.1,
+        548.8
+      ],
+      "region": [
+        703.9,
+        346.9,
+        750.3,
+        375.7
+      ],
+      "track_id": 1060,
+      "media_time": 1389.553,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V054",
+      "model_case_id": "V054",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V054-frame.jpg",
+      "frame_sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794",
+      "person_bbox": [
+        547.6,
+        44.4,
+        699.2,
+        453.2
+      ],
+      "region": [
+        594.7,
+        224.9,
+        626.0,
+        243.5
+      ],
+      "track_id": 3625,
+      "media_time": 5330.646,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V057",
+      "model_case_id": "V057",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V057-frame.jpg",
+      "frame_sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c",
+      "person_bbox": [
+        675.6,
+        170.1,
+        758.5,
+        378.5
+      ],
+      "region": [
+        697.5,
+        270.2,
+        711.2,
+        279.3
+      ],
+      "track_id": 566,
+      "media_time": 691.759,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V058",
+      "model_case_id": "V058",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V058-frame.jpg",
+      "frame_sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4",
+      "person_bbox": [
+        439.8,
+        199.7,
+        565.8,
+        491.3
+      ],
+      "region": [
+        482.8,
+        325.3,
+        507.3,
+        347.7
+      ],
+      "track_id": 615,
+      "media_time": 729.511,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V059",
+      "model_case_id": "V059",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V059-frame.jpg",
+      "frame_sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778",
+      "person_bbox": [
+        360.7,
+        40.8,
+        633.3,
+        714.9
+      ],
+      "region": [
+        486.7,
+        499.9,
+        598.5,
+        555.2
+      ],
+      "track_id": 1026,
+      "media_time": 1382.381,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V060",
+      "model_case_id": "V060",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V060-frame.jpg",
+      "frame_sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c",
+      "person_bbox": [
+        714.4,
+        154.8,
+        856.1,
+        552.5
+      ],
+      "region": [
+        749.8,
+        322.6,
+        804.0,
+        350.8
+      ],
+      "track_id": 1073,
+      "media_time": 1396.963,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V061",
+      "model_case_id": "V061",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V061-frame.jpg",
+      "frame_sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2",
+      "person_bbox": [
+        918.1,
+        157.4,
+        1046.0,
+        499.0
+      ],
+      "region": [
+        955.4,
+        307.6,
+        1013.2,
+        331.2
+      ],
+      "track_id": 1243,
+      "media_time": 1449.17,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V062",
+      "model_case_id": "V062",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V062-frame.jpg",
+      "frame_sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece",
+      "person_bbox": [
+        686.1,
+        48.7,
+        839.8,
+        472.1
+      ],
+      "region": [
+        747.9,
+        229.2,
+        785.6,
+        251.5
+      ],
+      "track_id": 1763,
+      "media_time": 2227.926,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V012",
+      "model_case_id": "V012",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V012-frame.jpg",
+      "frame_sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667",
+      "person_bbox": [
+        1218.2,
+        127.1,
+        1252.2,
+        228.3
+      ],
+      "region": [
+        1219.0,
+        202.3,
+        1241.7,
+        212.6
+      ],
+      "track_id": 989,
+      "media_time": 1332.486,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V015",
+      "model_case_id": "V015",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V015-frame.jpg",
+      "frame_sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e",
+      "person_bbox": [
+        203.4,
+        44.3,
+        320.7,
+        576.7
+      ],
+      "region": [
+        209.0,
+        124.0,
+        230.5,
+        136.6
+      ],
+      "track_id": 3187,
+      "media_time": 4450.568,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V026",
+      "model_case_id": "V026",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V026-frame.jpg",
+      "frame_sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f",
+      "person_bbox": [
+        1241.9,
+        125.1,
+        1284.6,
+        235.8
+      ],
+      "region": [
+        1254.5,
+        206.6,
+        1273.0,
+        217.0
+      ],
+      "track_id": 2729,
+      "media_time": 3420.498,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V035",
+      "model_case_id": "V035",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V035-frame.jpg",
+      "frame_sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e",
+      "person_bbox": [
+        576.2,
+        76.7,
+        710.3,
+        616.8
+      ],
+      "region": [
+        634.6,
+        439.5,
+        640.5,
+        445.4
+      ],
+      "track_id": 3361,
+      "media_time": 4906.327,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V037",
+      "model_case_id": "V037",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V037-frame.jpg",
+      "frame_sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f",
+      "person_bbox": [
+        911.8,
+        72.3,
+        1034.8,
+        449.8
+      ],
+      "region": [
+        972.5,
+        359.9,
+        1028.0,
+        386.1
+      ],
+      "track_id": 3135,
+      "media_time": 4334.428,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V038",
+      "model_case_id": "V038",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V038-frame.jpg",
+      "frame_sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c",
+      "person_bbox": [
+        1113.3,
+        113.6,
+        1156.2,
+        236.3
+      ],
+      "region": [
+        1115.0,
+        157.0,
+        1140.0,
+        167.9
+      ],
+      "track_id": 970,
+      "media_time": 1324.974,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V041",
+      "model_case_id": "V041",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V041-frame.jpg",
+      "frame_sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed",
+      "person_bbox": [
+        -27.4,
+        246.2,
+        155.3,
+        715.0
+      ],
+      "region": [
+        58.5,
+        332.2,
+        85.8,
+        356.1
+      ],
+      "track_id": 241,
+      "media_time": 175.094,
+      "object_is_bib": false,
+      "physical_owner": "none",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V047",
+      "model_case_id": "V047",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V047-frame.jpg",
+      "frame_sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b",
+      "person_bbox": [
+        368.5,
+        99.7,
+        509.2,
+        416.2
+      ],
+      "region": [
+        401.1,
+        335.2,
+        409.7,
+        339.8
+      ],
+      "track_id": 1039,
+      "media_time": 1380.614,
+      "object_is_bib": false,
+      "physical_owner": "unreviewed",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "V049",
+      "model_case_id": "V049",
+      "cohort": "historical_ocr_regions",
+      "frame_file": "/home/tori/linda-auswertung/vertiefung/bilder/V049-frame.jpg",
+      "frame_sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3",
+      "person_bbox": [
+        950.2,
+        91.8,
+        1012.0,
+        247.3
+      ],
+      "region": [
+        990.7,
+        189.4,
+        1005.2,
+        196.2
+      ],
+      "track_id": 3696,
+      "media_time": 5450.083,
+      "object_is_bib": false,
+      "physical_owner": "none",
+      "notes": "Approximate historical query body box, visually reviewed paper belongs to queried athlete. Full historical person set is not archived; fresh detections are a separate offline reconstruction."
+    },
+    {
+      "probe_id": "E06",
+      "model_case_id": "E06",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-positive-search/P222-+03.png",
+      "frame_sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4",
+      "person_bbox": [
+        804,
+        108,
+        907,
+        388
+      ],
+      "region": [
+        811,
+        222,
+        857,
+        243
+      ],
+      "track_id": null,
+      "media_time": 2568.676,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Manual visible paper region is an oracle object location, not a successful OCR event or a historical Track-ID."
+    },
+    {
+      "probe_id": "E07",
+      "model_case_id": "E07",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-positive-search/P538-+01.png",
+      "frame_sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4",
+      "person_bbox": [
+        802,
+        93,
+        892,
+        316
+      ],
+      "region": [
+        820,
+        173,
+        851,
+        205
+      ],
+      "track_id": null,
+      "media_time": 5238.576,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Manual visible paper region is an oracle object location, not a successful OCR event or a historical Track-ID."
+    },
+    {
+      "probe_id": "E12",
+      "model_case_id": "E12",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-positive-search/P3--01.png",
+      "frame_sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec",
+      "person_bbox": [
+        330,
+        160,
+        471,
+        562
+      ],
+      "region": [
+        375,
+        330,
+        449,
+        379
+      ],
+      "track_id": null,
+      "media_time": 117.876,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Manual visible paper region is an oracle object location, not a successful OCR event or a historical Track-ID."
+    },
+    {
+      "probe_id": "E18",
+      "model_case_id": "E18",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-additional-pool/N033-frame.png",
+      "frame_sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d",
+      "person_bbox": [
+        628,
+        55,
+        803,
+        445
+      ],
+      "region": [
+        680,
+        223,
+        722,
+        262
+      ],
+      "track_id": null,
+      "media_time": 4740,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Manual visible paper region is an oracle object location, not a successful OCR event or a historical Track-ID."
+    },
+    {
+      "probe_id": "E20",
+      "model_case_id": "E20",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-positive-search/P506--03.png",
+      "frame_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+      "person_bbox": [
+        800,
+        49,
+        940,
+        424
+      ],
+      "region": [
+        818,
+        194,
+        858,
+        236
+      ],
+      "track_id": null,
+      "media_time": 5019.576,
+      "object_is_bib": true,
+      "physical_owner": "query_person",
+      "notes": "Manual visible paper region is an oracle object location, not a successful OCR event or a historical Track-ID."
+    },
+    {
+      "probe_id": "E20-shorts69",
+      "model_case_id": "E20",
+      "cohort": "manual_surface_region_no_ocr",
+      "frame_file": "/home/tori/race-vision-linda-modellvergleich/debug/linda-positive-search/P506--03.png",
+      "frame_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+      "person_bbox": [
+        800,
+        49,
+        940,
+        424
+      ],
+      "region": [
+        872,
+        237,
+        906,
+        270
+      ],
+      "track_id": null,
+      "media_time": 5019.576,
+      "object_is_bib": false,
+      "physical_owner": "query_person",
+      "notes": "Printed shorts69 physically belongs to runner, but is not the paper BIB. Object correctness and person ownership must remain separate."
+    }
+  ]
+}

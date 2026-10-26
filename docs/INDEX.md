@@ -10,6 +10,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Thema | Primärer Ort |
 |---|---|
 | Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
+| Verbindliches Zielbild: drei erfolgreiche BIB-Lesungen/s/Person, Relevanz, Qualitäts- und CPU-Abnahme; Zielwerte von gemessener Fähigkeit getrennt | [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
 | Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
 | Belegte Einsatzfälle, Capability Matrix, Betriebsgrenzen und Produktprioritäten, Stand 2026-10-07 | [RACE_VISION_CAPABILITY_MATRIX.md](RACE_VISION_CAPABILITY_MATRIX.md) |

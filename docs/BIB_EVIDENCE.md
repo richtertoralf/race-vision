@@ -22,6 +22,11 @@ stehen in [PIPELINE.md](PIPELINE.md).
   Worker ([LIVE.md](LIVE.md)). Nicht implementiert: mehrere Quellen oder
   Worker, eine verteilte Queue.
 
+Verbindliche fachliche Ziele und die Unterscheidung zwischen erfolgreicher
+Leserate, Versuchsdichte und bestätigter Meldung stehen in
+[RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md). Historische Frequenzversuche
+in diesem Dokument legen keinen anderen aktuellen Leistungsmaßstab fest.
+
 ## Fachliches Ziel und Grundsatz
 
 Race Vision erzeugt aus Video **zeitgestempelte BIB-Evidenz, die einer

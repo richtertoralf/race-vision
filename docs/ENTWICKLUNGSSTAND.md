@@ -11,6 +11,11 @@ verbleibende Lücken im [Sicherungsaudit](EXPERIMENT_AUDIT_20261025.md).
 Die folgenden historischen technischen Bewertungen bleiben erhalten.
 Archivierung einer abgelehnten Variante ist keine produktive Aktivierung.
 
+**Verbindliches Entwicklungsziel ab 2026-10-26:**
+[RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) definiert erfolgreiche
+Lesungen je Person, Qualitätsbedingungen und noch offene CPU-Betriebsgrenzen.
+Die folgenden historischen Messwerte sind kein Nachweis dieser neuen Vorgabe.
+
 ## Gesamtbewertung 2026-10-06
 
 **Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für

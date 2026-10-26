@@ -37,7 +37,8 @@ Skalierungen, OCR-Varianten oder Hypothesen desselben Bildes zählen höchstens
 einmal. Wiederholte Standbilder/dupliziertes Quellmaterial erzeugen keine neuen
 unabhängigen Lesungen. Echte zeitverschiedene Aufnahmen können verschiedene
 Beobachtungen sein; ihre OCR-Fehler sind trotzdem nicht statistisch unabhängig.
-Trackfragmente vervielfachen weder Personen noch die Erfolgszahl.
+Trackfragmente vervielfachen weder Personen noch die Erfolgszahl. Bloßes
+Fortschreiben einer bekannten Track-/Profilnummer ist keine neue Lesung.
 
 **Prüfdefinition der drei Lesungen:** Medienzeit und Verarbeitungs-/Wissenszeit
 getrennt erhalten. Für jede Referenzperson in jedem vollständig lesbaren,
@@ -86,6 +87,10 @@ Neue Flächendetektoren sind **Kandidaten für ein Priorisierungssignal**, kein
 freigegebenes Ausschluss-Gate. Gemessen werden müssen Gesamtgewinn einschließlich
 aller Prüfaufrufe auf den zehnfachen Nicht-BIB-Anteil, zusätzliche CPU/RAM,
 verpasste kurze Fenster, Erstlese-/Wiederprüfzeit und Fehlpriorisierung.
+Ein Signal spart erst Ressourcen, wenn seine gesamten zusätzlichen Prüf-/
+Wiederprüfkosten kleiner sind als die tatsächlich vermiedenen OCR-Kosten,
+bei erhaltener richtiger Abdeckung. Für Runner ist das bisher nicht belegt;
+PR #57 belegt Mehrkosten der getesteten Kombinationen.
 Isolierte Modellzeiten mit zwei Threads aus PR #52 dürfen nicht zu OCR-Zeiten
 anderer Eingaben/Threadzahlen addiert und als Gesamtbudget ausgegeben werden.
 Signalbudget und explizite Wiederprüfung sind offene Anforderungen, kein
@@ -102,8 +107,9 @@ jeweils angegebenen API-/Monitorbetrieb, Konkurrenz und Speichergrenzen.
 
 `N` zählt gleichzeitig lesbare Referenzpersonen; weitere verdeckte/mögliche
 BIBs bleiben zusätzliche Kandidatenlast. Mit `p` als unbekanntem Anteil
-vollständiger richtiger Lesungen pro Versuch
-ist bereits im idealisierten Mittel mindestens `3*N/p` Versuche/s erforderlich.
+vollständiger richtiger Lesungen pro Versuch gilt für getrennte Personenversuche
+mit höchstens einem zählbaren Personenerfolg je Versuch: bereits im idealisierten
+Mittel sind mindestens `3*N/p` Versuche/s erforderlich.
 Für einen sequenziellen Leser mit **angenommen konstanten** 0,14 s je Versuch:
 
 | Gleichzeitig relevante Personen `N` | Mindestversuche/s bei `p=1` | Idealisierte Belegung des sequenziellen Lesers |
@@ -113,7 +119,9 @@ Für einen sequenziellen Leser mit **angenommen konstanten** 0,14 s je Versuch:
 | 3 / 4 | 9 / 12 | Rechenbeispiel: 1,26 /1,68 s; für diesen sequenziellen Leser über Budget. |
 
 **Keine gemessenen Kapazitätsgrenzen:** 0,14 s ist aus Live-v2 ein Median,
-kein konstanter Mittelwert; `p` wurde für das neue Ziel nicht bestimmt.
+kein konstanter Mittelwert; `p` wurde für das neue Ziel nicht bestimmt. Die
+Live-v2-Zeit nutzt bereits sechs Torch-Threads; zwölf logische CPUs vervielfachen
+den Durchsatz nicht automatisch.
 Detektion, zusätzliche Flächenprüfung, Hintergrundversuche und Latenzspitzen
 fehlen im Rechenbeispiel. Andere Parallelität wird hier weder eingeführt noch
 als kostenloser Ausweg vorausgesetzt. Ein oder zwei Personen sind damit nicht

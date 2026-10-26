@@ -1,3 +1,5 @@
+> Gesicherter Versuchsbericht aus experiment/linda-bib-surfaces. In `main` werden Bericht und Belege erhalten; experimenteller Code wird dadurch nicht aktiviert. Reproduktion: [Sicherungsbericht](EXPERIMENT_AUDIT_20261025.md).
+
 # Linda: erste Flächenprüfung mit vorhandenen Komponenten
 
 Entwicklungsstand zu [#42](https://github.com/richtertoralf/race-vision/issues/42).

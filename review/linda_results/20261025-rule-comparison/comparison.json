@@ -1,0 +1,1238 @@
+{
+  "schema": "racevision.linda_rule_comparison/1",
+  "policies": {
+    "v3": {
+      "plausible_events": 186,
+      "fixed_correct": 23,
+      "fixed_false": 24,
+      "lost_correct_case_ids": [],
+      "new_correct_case_ids": [],
+      "suppressed_false_at_checkpoint_case_ids": [],
+      "new_false_at_checkpoint_case_ids": [],
+      "other_plausible_leader_not_visually_classified": 7,
+      "all_unlabelled_track_bib_pairs": {
+        "removed": 0,
+        "added": 0,
+        "delayed": 0,
+        "earlier": 0,
+        "max_delay_s": null
+      },
+      "checkpoint_cpu_s": 0.05855593200000042,
+      "baseline_correct_case_first_announcements": [
+        {
+          "case_id": "V057",
+          "track_id": 566,
+          "bib": "62",
+          "baseline_first_known_at": 692.803,
+          "candidate_first_known_at": 692.803,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V058",
+          "track_id": 615,
+          "bib": "55",
+          "baseline_first_known_at": 730.326,
+          "candidate_first_known_at": 730.326,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V059",
+          "track_id": 1026,
+          "bib": "323",
+          "baseline_first_known_at": 1382.993,
+          "candidate_first_known_at": 1382.993,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V060",
+          "track_id": 1073,
+          "bib": "328",
+          "baseline_first_known_at": 1397.608,
+          "candidate_first_known_at": 1397.608,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V061",
+          "track_id": 1243,
+          "bib": "304",
+          "baseline_first_known_at": 1449.986,
+          "candidate_first_known_at": 1449.986,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V062",
+          "track_id": 1763,
+          "bib": "237",
+          "baseline_first_known_at": 2228.775,
+          "candidate_first_known_at": 2228.775,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V063",
+          "track_id": 1830,
+          "bib": "211",
+          "baseline_first_known_at": 2261.541,
+          "candidate_first_known_at": 2261.541,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V064",
+          "track_id": 1891,
+          "bib": "228",
+          "baseline_first_known_at": 2278.365,
+          "candidate_first_known_at": 2278.365,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V065",
+          "track_id": 1918,
+          "bib": "202",
+          "baseline_first_known_at": 2289.99,
+          "candidate_first_known_at": 2289.99,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V066",
+          "track_id": 2081,
+          "bib": "214",
+          "baseline_first_known_at": 2441.581,
+          "candidate_first_known_at": 2441.581,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V067",
+          "track_id": 2596,
+          "bib": "547",
+          "baseline_first_known_at": 2981.224,
+          "candidate_first_known_at": 2981.224,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V068",
+          "track_id": 2673,
+          "bib": "409",
+          "baseline_first_known_at": 3150.557,
+          "candidate_first_known_at": 3150.557,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V069",
+          "track_id": 3308,
+          "bib": "537",
+          "baseline_first_known_at": 4817.038,
+          "candidate_first_known_at": 4817.038,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V071",
+          "track_id": 3457,
+          "bib": "532",
+          "baseline_first_known_at": 5073.247,
+          "candidate_first_known_at": 5073.247,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V072",
+          "track_id": 3516,
+          "bib": "520",
+          "baseline_first_known_at": 5203.629,
+          "candidate_first_known_at": 5203.629,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V073",
+          "track_id": 3581,
+          "bib": "527",
+          "baseline_first_known_at": 5273.884,
+          "candidate_first_known_at": 5273.884,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V074",
+          "track_id": 3675,
+          "bib": "129",
+          "baseline_first_known_at": 5425.509,
+          "candidate_first_known_at": 5425.509,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V075",
+          "track_id": 3793,
+          "bib": "115",
+          "baseline_first_known_at": 5588.384,
+          "candidate_first_known_at": 5588.384,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V076",
+          "track_id": 3835,
+          "bib": "560",
+          "baseline_first_known_at": 5695.518,
+          "candidate_first_known_at": 5695.518,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V077",
+          "track_id": 3876,
+          "bib": "106",
+          "baseline_first_known_at": 5925.861,
+          "candidate_first_known_at": 5925.861,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V078",
+          "track_id": 3900,
+          "bib": "541",
+          "baseline_first_known_at": 6014.54,
+          "candidate_first_known_at": 6014.54,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V079",
+          "track_id": 4013,
+          "bib": "132",
+          "baseline_first_known_at": 6462.172,
+          "candidate_first_known_at": 6462.172,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V080",
+          "track_id": 4049,
+          "bib": "406",
+          "baseline_first_known_at": 6515.977,
+          "candidate_first_known_at": 6515.977,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        }
+      ]
+    },
+    "exact_v4_experimental": {
+      "plausible_events": 128,
+      "fixed_correct": 13,
+      "fixed_false": 4,
+      "lost_correct_case_ids": [
+        "V057",
+        "V059",
+        "V062",
+        "V064",
+        "V067",
+        "V069",
+        "V074",
+        "V075",
+        "V077",
+        "V078"
+      ],
+      "new_correct_case_ids": [],
+      "suppressed_false_at_checkpoint_case_ids": [
+        "V003",
+        "V004",
+        "V005",
+        "V006",
+        "V008",
+        "V009",
+        "V010",
+        "V012",
+        "V013",
+        "V014",
+        "V015",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V021",
+        "V022",
+        "V023",
+        "V070"
+      ],
+      "new_false_at_checkpoint_case_ids": [],
+      "other_plausible_leader_not_visually_classified": 3,
+      "all_unlabelled_track_bib_pairs": {
+        "removed": 57,
+        "added": 0,
+        "delayed": 44,
+        "earlier": 2,
+        "max_delay_s": 4.146
+      },
+      "checkpoint_cpu_s": 0.04101281599999984,
+      "baseline_correct_case_first_announcements": [
+        {
+          "case_id": "V057",
+          "track_id": 566,
+          "bib": "62",
+          "baseline_first_known_at": 692.803,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V058",
+          "track_id": 615,
+          "bib": "55",
+          "baseline_first_known_at": 730.326,
+          "candidate_first_known_at": 730.326,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V059",
+          "track_id": 1026,
+          "bib": "323",
+          "baseline_first_known_at": 1382.993,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V060",
+          "track_id": 1073,
+          "bib": "328",
+          "baseline_first_known_at": 1397.608,
+          "candidate_first_known_at": 1397.608,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V061",
+          "track_id": 1243,
+          "bib": "304",
+          "baseline_first_known_at": 1449.986,
+          "candidate_first_known_at": 1449.986,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V062",
+          "track_id": 1763,
+          "bib": "237",
+          "baseline_first_known_at": 2228.775,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V063",
+          "track_id": 1830,
+          "bib": "211",
+          "baseline_first_known_at": 2261.541,
+          "candidate_first_known_at": 2261.541,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V064",
+          "track_id": 1891,
+          "bib": "228",
+          "baseline_first_known_at": 2278.365,
+          "candidate_first_known_at": 2280.031,
+          "delay_s": 1.666,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V065",
+          "track_id": 1918,
+          "bib": "202",
+          "baseline_first_known_at": 2289.99,
+          "candidate_first_known_at": 2289.99,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V066",
+          "track_id": 2081,
+          "bib": "214",
+          "baseline_first_known_at": 2441.581,
+          "candidate_first_known_at": 2441.581,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V067",
+          "track_id": 2596,
+          "bib": "547",
+          "baseline_first_known_at": 2981.224,
+          "candidate_first_known_at": 2981.768,
+          "delay_s": 0.544,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V068",
+          "track_id": 2673,
+          "bib": "409",
+          "baseline_first_known_at": 3150.557,
+          "candidate_first_known_at": 3150.557,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V069",
+          "track_id": 3308,
+          "bib": "537",
+          "baseline_first_known_at": 4817.038,
+          "candidate_first_known_at": 4818.125,
+          "delay_s": 1.087,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V071",
+          "track_id": 3457,
+          "bib": "532",
+          "baseline_first_known_at": 5073.247,
+          "candidate_first_known_at": 5073.247,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V072",
+          "track_id": 3516,
+          "bib": "520",
+          "baseline_first_known_at": 5203.629,
+          "candidate_first_known_at": 5203.629,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V073",
+          "track_id": 3581,
+          "bib": "527",
+          "baseline_first_known_at": 5273.884,
+          "candidate_first_known_at": 5273.884,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V074",
+          "track_id": 3675,
+          "bib": "129",
+          "baseline_first_known_at": 5425.509,
+          "candidate_first_known_at": 5426.563,
+          "delay_s": 1.054,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V075",
+          "track_id": 3793,
+          "bib": "115",
+          "baseline_first_known_at": 5588.384,
+          "candidate_first_known_at": 5589.574,
+          "delay_s": 1.19,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V076",
+          "track_id": 3835,
+          "bib": "560",
+          "baseline_first_known_at": 5695.518,
+          "candidate_first_known_at": 5695.518,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V077",
+          "track_id": 3876,
+          "bib": "106",
+          "baseline_first_known_at": 5925.861,
+          "candidate_first_known_at": 5927.119,
+          "delay_s": 1.258,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V078",
+          "track_id": 3900,
+          "bib": "541",
+          "baseline_first_known_at": 6014.54,
+          "candidate_first_known_at": 6015.321,
+          "delay_s": 0.781,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V079",
+          "track_id": 4013,
+          "bib": "132",
+          "baseline_first_known_at": 6462.172,
+          "candidate_first_known_at": 6462.172,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V080",
+          "track_id": 4049,
+          "bib": "406",
+          "baseline_first_known_at": 6515.977,
+          "candidate_first_known_at": 6515.977,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        }
+      ]
+    },
+    "exact_scores": {
+      "plausible_events": 138,
+      "fixed_correct": 16,
+      "fixed_false": 8,
+      "lost_correct_case_ids": [
+        "V057",
+        "V062",
+        "V064",
+        "V069",
+        "V074",
+        "V075",
+        "V077"
+      ],
+      "new_correct_case_ids": [],
+      "suppressed_false_at_checkpoint_case_ids": [
+        "V004",
+        "V006",
+        "V008",
+        "V012",
+        "V013",
+        "V014",
+        "V015",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V021",
+        "V022",
+        "V023",
+        "V070"
+      ],
+      "new_false_at_checkpoint_case_ids": [],
+      "other_plausible_leader_not_visually_classified": 3,
+      "all_unlabelled_track_bib_pairs": {
+        "removed": 47,
+        "added": 0,
+        "delayed": 39,
+        "earlier": 2,
+        "max_delay_s": 4.146
+      },
+      "checkpoint_cpu_s": 0.04423835200000026,
+      "baseline_correct_case_first_announcements": [
+        {
+          "case_id": "V057",
+          "track_id": 566,
+          "bib": "62",
+          "baseline_first_known_at": 692.803,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V058",
+          "track_id": 615,
+          "bib": "55",
+          "baseline_first_known_at": 730.326,
+          "candidate_first_known_at": 730.326,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V059",
+          "track_id": 1026,
+          "bib": "323",
+          "baseline_first_known_at": 1382.993,
+          "candidate_first_known_at": 1382.993,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V060",
+          "track_id": 1073,
+          "bib": "328",
+          "baseline_first_known_at": 1397.608,
+          "candidate_first_known_at": 1397.608,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V061",
+          "track_id": 1243,
+          "bib": "304",
+          "baseline_first_known_at": 1449.986,
+          "candidate_first_known_at": 1449.986,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V062",
+          "track_id": 1763,
+          "bib": "237",
+          "baseline_first_known_at": 2228.775,
+          "candidate_first_known_at": 2228.979,
+          "delay_s": 0.204,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V063",
+          "track_id": 1830,
+          "bib": "211",
+          "baseline_first_known_at": 2261.541,
+          "candidate_first_known_at": 2261.541,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V064",
+          "track_id": 1891,
+          "bib": "228",
+          "baseline_first_known_at": 2278.365,
+          "candidate_first_known_at": 2279.283,
+          "delay_s": 0.918,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V065",
+          "track_id": 1918,
+          "bib": "202",
+          "baseline_first_known_at": 2289.99,
+          "candidate_first_known_at": 2289.99,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V066",
+          "track_id": 2081,
+          "bib": "214",
+          "baseline_first_known_at": 2441.581,
+          "candidate_first_known_at": 2441.581,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V067",
+          "track_id": 2596,
+          "bib": "547",
+          "baseline_first_known_at": 2981.224,
+          "candidate_first_known_at": 2981.224,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V068",
+          "track_id": 2673,
+          "bib": "409",
+          "baseline_first_known_at": 3150.557,
+          "candidate_first_known_at": 3150.557,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V069",
+          "track_id": 3308,
+          "bib": "537",
+          "baseline_first_known_at": 4817.038,
+          "candidate_first_known_at": 4818.125,
+          "delay_s": 1.087,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V071",
+          "track_id": 3457,
+          "bib": "532",
+          "baseline_first_known_at": 5073.247,
+          "candidate_first_known_at": 5073.247,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V072",
+          "track_id": 3516,
+          "bib": "520",
+          "baseline_first_known_at": 5203.629,
+          "candidate_first_known_at": 5203.629,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V073",
+          "track_id": 3581,
+          "bib": "527",
+          "baseline_first_known_at": 5273.884,
+          "candidate_first_known_at": 5273.884,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V074",
+          "track_id": 3675,
+          "bib": "129",
+          "baseline_first_known_at": 5425.509,
+          "candidate_first_known_at": 5425.985,
+          "delay_s": 0.476,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V075",
+          "track_id": 3793,
+          "bib": "115",
+          "baseline_first_known_at": 5588.384,
+          "candidate_first_known_at": 5588.996,
+          "delay_s": 0.612,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V076",
+          "track_id": 3835,
+          "bib": "560",
+          "baseline_first_known_at": 5695.518,
+          "candidate_first_known_at": 5695.518,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V077",
+          "track_id": 3876,
+          "bib": "106",
+          "baseline_first_known_at": 5925.861,
+          "candidate_first_known_at": 5927.119,
+          "delay_s": 1.258,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V078",
+          "track_id": 3900,
+          "bib": "541",
+          "baseline_first_known_at": 6014.54,
+          "candidate_first_known_at": 6014.54,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V079",
+          "track_id": 4013,
+          "bib": "132",
+          "baseline_first_known_at": 6462.172,
+          "candidate_first_known_at": 6462.172,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V080",
+          "track_id": 4049,
+          "bib": "406",
+          "baseline_first_known_at": 6515.977,
+          "candidate_first_known_at": 6515.977,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        }
+      ]
+    },
+    "frame_votes": {
+      "plausible_events": 146,
+      "fixed_correct": 16,
+      "fixed_false": 8,
+      "lost_correct_case_ids": [
+        "V057",
+        "V062",
+        "V064",
+        "V069",
+        "V074",
+        "V075",
+        "V077"
+      ],
+      "new_correct_case_ids": [],
+      "suppressed_false_at_checkpoint_case_ids": [
+        "V004",
+        "V006",
+        "V008",
+        "V012",
+        "V013",
+        "V014",
+        "V015",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V021",
+        "V022",
+        "V023",
+        "V070"
+      ],
+      "new_false_at_checkpoint_case_ids": [],
+      "other_plausible_leader_not_visually_classified": 3,
+      "all_unlabelled_track_bib_pairs": {
+        "removed": 43,
+        "added": 4,
+        "delayed": 40,
+        "earlier": 12,
+        "max_delay_s": 3.943
+      },
+      "checkpoint_cpu_s": 0.06796243099999977,
+      "baseline_correct_case_first_announcements": [
+        {
+          "case_id": "V057",
+          "track_id": 566,
+          "bib": "62",
+          "baseline_first_known_at": 692.803,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V058",
+          "track_id": 615,
+          "bib": "55",
+          "baseline_first_known_at": 730.326,
+          "candidate_first_known_at": 730.326,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V059",
+          "track_id": 1026,
+          "bib": "323",
+          "baseline_first_known_at": 1382.993,
+          "candidate_first_known_at": 1382.993,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V060",
+          "track_id": 1073,
+          "bib": "328",
+          "baseline_first_known_at": 1397.608,
+          "candidate_first_known_at": 1397.608,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V061",
+          "track_id": 1243,
+          "bib": "304",
+          "baseline_first_known_at": 1449.986,
+          "candidate_first_known_at": 1449.986,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V062",
+          "track_id": 1763,
+          "bib": "237",
+          "baseline_first_known_at": 2228.775,
+          "candidate_first_known_at": 2228.979,
+          "delay_s": 0.204,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V063",
+          "track_id": 1830,
+          "bib": "211",
+          "baseline_first_known_at": 2261.541,
+          "candidate_first_known_at": 2261.541,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V064",
+          "track_id": 1891,
+          "bib": "228",
+          "baseline_first_known_at": 2278.365,
+          "candidate_first_known_at": 2279.283,
+          "delay_s": 0.918,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V065",
+          "track_id": 1918,
+          "bib": "202",
+          "baseline_first_known_at": 2289.99,
+          "candidate_first_known_at": 2289.99,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V066",
+          "track_id": 2081,
+          "bib": "214",
+          "baseline_first_known_at": 2441.581,
+          "candidate_first_known_at": 2441.581,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V067",
+          "track_id": 2596,
+          "bib": "547",
+          "baseline_first_known_at": 2981.224,
+          "candidate_first_known_at": 2981.224,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V068",
+          "track_id": 2673,
+          "bib": "409",
+          "baseline_first_known_at": 3150.557,
+          "candidate_first_known_at": 3149.911,
+          "delay_s": -0.646,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V069",
+          "track_id": 3308,
+          "bib": "537",
+          "baseline_first_known_at": 4817.038,
+          "candidate_first_known_at": 4817.412,
+          "delay_s": 0.374,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V071",
+          "track_id": 3457,
+          "bib": "532",
+          "baseline_first_known_at": 5073.247,
+          "candidate_first_known_at": 5073.247,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V072",
+          "track_id": 3516,
+          "bib": "520",
+          "baseline_first_known_at": 5203.629,
+          "candidate_first_known_at": 5203.629,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V073",
+          "track_id": 3581,
+          "bib": "527",
+          "baseline_first_known_at": 5273.884,
+          "candidate_first_known_at": 5273.884,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V074",
+          "track_id": 3675,
+          "bib": "129",
+          "baseline_first_known_at": 5425.509,
+          "candidate_first_known_at": 5425.985,
+          "delay_s": 0.476,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V075",
+          "track_id": 3793,
+          "bib": "115",
+          "baseline_first_known_at": 5588.384,
+          "candidate_first_known_at": 5588.996,
+          "delay_s": 0.612,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V076",
+          "track_id": 3835,
+          "bib": "560",
+          "baseline_first_known_at": 5695.518,
+          "candidate_first_known_at": 5695.518,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V077",
+          "track_id": 3876,
+          "bib": "106",
+          "baseline_first_known_at": 5925.861,
+          "candidate_first_known_at": 5926.507,
+          "delay_s": 0.646,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V078",
+          "track_id": 3900,
+          "bib": "541",
+          "baseline_first_known_at": 6014.54,
+          "candidate_first_known_at": 6014.54,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V079",
+          "track_id": 4013,
+          "bib": "132",
+          "baseline_first_known_at": 6462.172,
+          "candidate_first_known_at": 6462.172,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V080",
+          "track_id": 4049,
+          "bib": "406",
+          "baseline_first_known_at": 6515.977,
+          "candidate_first_known_at": 6515.977,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        }
+      ]
+    },
+    "earlier_fragments": {
+      "plausible_events": 172,
+      "fixed_correct": 21,
+      "fixed_false": 19,
+      "lost_correct_case_ids": [
+        "V057",
+        "V077"
+      ],
+      "new_correct_case_ids": [],
+      "suppressed_false_at_checkpoint_case_ids": [
+        "V004",
+        "V014",
+        "V018",
+        "V019",
+        "V023"
+      ],
+      "new_false_at_checkpoint_case_ids": [],
+      "other_plausible_leader_not_visually_classified": 3,
+      "all_unlabelled_track_bib_pairs": {
+        "removed": 16,
+        "added": 2,
+        "delayed": 9,
+        "earlier": 2,
+        "max_delay_s": 2.243
+      },
+      "checkpoint_cpu_s": 0.04535905299999987,
+      "baseline_correct_case_first_announcements": [
+        {
+          "case_id": "V057",
+          "track_id": 566,
+          "bib": "62",
+          "baseline_first_known_at": 692.803,
+          "candidate_first_known_at": null,
+          "delay_s": null,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V058",
+          "track_id": 615,
+          "bib": "55",
+          "baseline_first_known_at": 730.326,
+          "candidate_first_known_at": 730.326,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V059",
+          "track_id": 1026,
+          "bib": "323",
+          "baseline_first_known_at": 1382.993,
+          "candidate_first_known_at": 1382.993,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V060",
+          "track_id": 1073,
+          "bib": "328",
+          "baseline_first_known_at": 1397.608,
+          "candidate_first_known_at": 1397.608,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V061",
+          "track_id": 1243,
+          "bib": "304",
+          "baseline_first_known_at": 1449.986,
+          "candidate_first_known_at": 1449.986,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V062",
+          "track_id": 1763,
+          "bib": "237",
+          "baseline_first_known_at": 2228.775,
+          "candidate_first_known_at": 2228.775,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V063",
+          "track_id": 1830,
+          "bib": "211",
+          "baseline_first_known_at": 2261.541,
+          "candidate_first_known_at": 2261.541,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V064",
+          "track_id": 1891,
+          "bib": "228",
+          "baseline_first_known_at": 2278.365,
+          "candidate_first_known_at": 2278.365,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V065",
+          "track_id": 1918,
+          "bib": "202",
+          "baseline_first_known_at": 2289.99,
+          "candidate_first_known_at": 2289.99,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V066",
+          "track_id": 2081,
+          "bib": "214",
+          "baseline_first_known_at": 2441.581,
+          "candidate_first_known_at": 2441.581,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V067",
+          "track_id": 2596,
+          "bib": "547",
+          "baseline_first_known_at": 2981.224,
+          "candidate_first_known_at": 2980.544,
+          "delay_s": -0.68,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V068",
+          "track_id": 2673,
+          "bib": "409",
+          "baseline_first_known_at": 3150.557,
+          "candidate_first_known_at": 3150.557,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V069",
+          "track_id": 3308,
+          "bib": "537",
+          "baseline_first_known_at": 4817.038,
+          "candidate_first_known_at": 4817.038,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V071",
+          "track_id": 3457,
+          "bib": "532",
+          "baseline_first_known_at": 5073.247,
+          "candidate_first_known_at": 5073.247,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V072",
+          "track_id": 3516,
+          "bib": "520",
+          "baseline_first_known_at": 5203.629,
+          "candidate_first_known_at": 5203.629,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V073",
+          "track_id": 3581,
+          "bib": "527",
+          "baseline_first_known_at": 5273.884,
+          "candidate_first_known_at": 5273.884,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V074",
+          "track_id": 3675,
+          "bib": "129",
+          "baseline_first_known_at": 5425.509,
+          "candidate_first_known_at": 5425.509,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V075",
+          "track_id": 3793,
+          "bib": "115",
+          "baseline_first_known_at": 5588.384,
+          "candidate_first_known_at": 5588.384,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V076",
+          "track_id": 3835,
+          "bib": "560",
+          "baseline_first_known_at": 5695.518,
+          "candidate_first_known_at": 5695.518,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V077",
+          "track_id": 3876,
+          "bib": "106",
+          "baseline_first_known_at": 5925.861,
+          "candidate_first_known_at": 5927.119,
+          "delay_s": 1.258,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V078",
+          "track_id": 3900,
+          "bib": "541",
+          "baseline_first_known_at": 6014.54,
+          "candidate_first_known_at": 6014.54,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V079",
+          "track_id": 4013,
+          "bib": "132",
+          "baseline_first_known_at": 6462.172,
+          "candidate_first_known_at": 6462.172,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        },
+        {
+          "case_id": "V080",
+          "track_id": 4049,
+          "bib": "406",
+          "baseline_first_known_at": 6515.977,
+          "candidate_first_known_at": 6515.977,
+          "delay_s": 0.0,
+          "scope": "number output comparison; later frames not automatically visually verified"
+        }
+      ]
+    }
+  },
+  "report_code_sha256": "b6ca83f560d37b524b28faa3ff73b6c71671670c679f41ddf513d3b77802157a",
+  "reference_cases": {
+    "falsche_BIB_Meldung": 51,
+    "korrekt": 29
+  },
+  "quality_metrics": null,
+  "scope": "Preselected diagnostic individual readings. Fixed checkpoint counts only; later declarations and other leaders are not automatically visually verified. No independent passage or owner ground truth."
+}

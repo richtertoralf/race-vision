@@ -1,0 +1,25 @@
+{
+  "track_id": 1082,
+  "media_time": 1399.749789,
+  "known_at": 1400.464,
+  "video_file": "2026-10-25_08-50-15-492622.mp4",
+  "video_pts_s": 211.581533,
+  "video_frame_index": 6225,
+  "source_index": 41146,
+  "png_sha256": "108ae03b8aacc313c24e17fbd2feac4db73713a41838bdb9e515ef86e029d193",
+  "mapping": "existing source_index + 479 mapping; original secured pixels unavailable",
+  "crop_bbox": [
+    591,
+    104,
+    835,
+    713
+  ],
+  "case_id": "R2-T1082-later",
+  "reviewer": "assistant_visual_review",
+  "observed_bib": "322",
+  "reported_candidate": "3221",
+  "verdict": "visually_wrong_number_in_this_frame",
+  "review_scope": "Only the newly inspected frame, not the whole track; supplements but does not alter the original 80-case reference.",
+  "crop_png_sha256": "4334819a20f1137b3ef53680492d1d4b85d6371b036313587c01235f8068b467",
+  "note": "Printed bib 322 is visible on the runner in the fluorescent yellow top. The frame-vote alternative emits 3221 when this reading becomes known."
+}

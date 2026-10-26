@@ -1,0 +1,20 @@
+{
+  "scope": "Restored source snapshot and freshly downloaded original run/case/label packages; no code imported from experimental branch worktree. Existing local Python inference environment used, not rebuilt from scratch.",
+  "source_commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+  "counts_match_original_for_all_policies": {
+    "v3": true,
+    "exact_v4_experimental": true,
+    "exact_scores": true,
+    "frame_votes": true,
+    "earlier_fragments": true
+  },
+  "base_counts_match": true,
+  "stdout_log_sha256": "fd25baef4be6607e9700e680a82bd0845afbb9a1f6e69a5a471cf6bfc6b1e0e2",
+  "fixed_visual_checkpoint_and_delay_report_matches": {
+    "v3": true,
+    "exact_v4_experimental": true,
+    "exact_scores": true,
+    "frame_votes": true,
+    "earlier_fragments": true
+  }
+}

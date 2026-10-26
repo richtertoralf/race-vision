@@ -5,6 +5,12 @@ und den Zugang zu bisherigen Untersuchungen. Fachliche Details und
 Messprotokolle bleiben in ihren jeweiligen Dokumenten. Dieses Register
 ersetzt keine Messung und ändert keine Rohdaten, Annotationen oder Kriterien.
 
+**Sicherungsstand 2026-10-25:** Verbindliche Regeln stehen in
+[EXPERIMENT_POLICY.md](EXPERIMENT_POLICY.md), tatsächliche Nachweise und
+verbleibende Lücken im [Sicherungsaudit](EXPERIMENT_AUDIT_20261025.md).
+Die folgenden historischen technischen Bewertungen bleiben erhalten.
+Archivierung einer abgelehnten Variante ist keine produktive Aktivierung.
+
 ## Gesamtbewertung 2026-10-06
 
 **Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für
@@ -119,6 +125,25 @@ direkter Fortschrittsvergleich gegeneinander gerechnet werden.
 | Relevanz / OCR-Last | E1-Simulation und Orakel; zusätzlich echte isolierte Localizer-/V7-Zeiten; menschliche Rollen-/BIB-Stichprobe | [RELEVANCE_V1.md](RELEVANCE_V1.md); Ergebnisse in erweiterter E1-Archivfassung |
 | Vor-v2-Bestandsbewertung | Code-/Dokumentsichtung, damalige Tests; keine neue Live-Qualitätsmessung | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md); übernommene Bewertung mit Quellenhash |
 | Livetest v2 inklusive Vorläufe | Echte gemeinsame CPU-Inferenz auf Zielrechner; blind eingefrorene Betreiber-GT; drei vollständige Zyklen | [LIVE_TEST_V2.md](LIVE_TEST_V2.md); [Archivmanifest](../artifacts/live-test-v2-20261006.manifest.json), [Archiv](../artifacts/live-test-v2-20261006.tar.zst) |
+| Skilanglauf-Start, abgeschlossen | Einzelbild-OCR und Betreiberurteile; keine Track-/Crossingqualität | [SKI_START_TEST_V1.md](SKI_START_TEST_V1.md); [Rohdatenmanifest](../artifacts/ski-start-20261006.manifest.json), [Quellidentitäten](../artifacts/ski-start-20261006-sources.json); Bericht/Archiv in main, native Videos nur lokal nachgewiesen |
+| Biathlon v1 und P2-Abschlussforensik | Programmstream, Kameraschnitte, Anfangs-/Queue-/Identitätsfehler; kein Kamera-Qualitätsholdout | [BIATHLON_LIVE_V1.md](BIATHLON_LIVE_V1.md), [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md); [PR #36](https://github.com/richtertoralf/race-vision/pull/36), [Sicherungsnachweis](EXPERIMENT_PROVENIENZ_20261007.md), [historischer externer Restore](../artifacts/historical-github-lfs-20261007.receipt.json). Vollsammlung nicht extern gesichert. |
+| Field Baseline 0.1.3 / Field-V7-Regression | Eingefrorene Feldbaseline und verworfene Regression; getrennt von späterem Linda | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md); [Regressionsmanifest](../artifacts/field-v7-regression-20261007.manifest.json), [Quellenauswahl](../artifacts/historical-native-cases-20261007.selection.json) |
+| Linda: Teilnehmer-, Zeit- und Videoabgleich | Feldlauf, 222 Startnummern; ausgewählte visuelle Diagnostik, keine globale Erkennungsgenauigkeit | [Datenmanifest](../artifacts/linda-reference-data-20261025.manifest.json), [Bildauswahl](../artifacts/linda-reference-20261025.selection.json). Ursprünglicher Bericht/Skripte/Labels im Paket `linda-auswertung/`; Videooriginale bleiben separat lokal. |
+| Linda: Open-Source-Recherche | Quell-/Lizenzprüfung, kein Modellbenchmark | [BIB_OPEN_SOURCE_20261025.md](BIB_OPEN_SOURCE_20261025.md), [#39](https://github.com/richtertoralf/race-vision/issues/39), gemergter [PR #47](https://github.com/richtertoralf/race-vision/pull/47); Recherche bleibt Dachthema |
+| Linda: erste Offline-Grundlage | Kausaler Replay gespeicherter OCR; keine neue Inferenz | [LINDA_OFFLINE_BENCHMARK.md](LINDA_OFFLINE_BENCHMARK.md), [#40](https://github.com/richtertoralf/race-vision/issues/40), gemergter [PR #49](https://github.com/richtertoralf/race-vision/pull/49); unabhängige visuelle Durchlaufreferenz weiterhin offen |
+| Linda: verworfener exakter und zweiter Regelvergleich | Fünf Regeln, 80 gezielte Entwicklungsbelege; Tradeoffs/Regressionen erhalten | [Erster Versuch](LINDA_AGGREGATION_EXPERIMENT.md), [Vergleich](LINDA_AGGREGATION_COMPARISON.md), [#41](https://github.com/richtertoralf/race-vision/issues/41), offener [PR #50](https://github.com/richtertoralf/race-vision/pull/50); Berichte/Daten in Sicherungsstand, Code nur als [Quellsnapshot](../artifacts/experiment-code-snapshots-20261025.manifest.json), v3 unverändert |
+| Linda: erste Flächenprüfung | Bestehender Localizer/Konturen, 21 vor Inferenz gesichtete Fälle, keine neue Modellfreigabe | [Bericht](LINDA_BIB_SURFACE_PROBE.md), [#42](https://github.com/richtertoralf/race-vision/issues/42), offener [PR #51](https://github.com/richtertoralf/race-vision/pull/51); [Rohvorschläge](../artifacts/linda-surface-probe-20261025-initial.manifest.json), [exakte Referenzpixel](../artifacts/linda-reference-images-20261025.manifest.json) |
+| Linda: genehmigter Vergleich externer BIB-Detektoren | **Laufend, noch kein Qualitätsvergleich**; nur Artefaktprüfung, Auswahlplan und Dummy-Kompatibilität | [Draft-PR #52](https://github.com/richtertoralf/race-vision/pull/52), [#42](https://github.com/richtertoralf/race-vision/issues/42); Quellstand `593c61b` im Snapshot, zusätzliche Bildannotation/Worklist und Modellmessung ausstehend, neue Gewichte/Bildpool nur lokal |
+
+### Sicherungsgrad dieses Registers
+
+Die Berichte der historischen Zeilen liegen in `main`; ihre Nutzdaten haben
+unterschiedlichen Sicherungsumfang. Das [Audit](EXPERIMENT_AUDIT_20261025.md)
+trennt vollständig hashgeprüfte Wiederherstellungen, nur nachgewiesenen
+Remotezugriff, historische Restore-Receipts und rein lokale/missing Quellen.
+Ein Registerlink auf ein Archiv oder offenes PR ist allein keine Aussage,
+dass sämtliche Originalquellen extern gesichert oder alle Läufe erneut
+reproduziert wurden. Erforderliche Schritte stehen in [#53](https://github.com/richtertoralf/race-vision/issues/53).
 
 ## Nachvollziehbarkeit der Zwischenstände
 

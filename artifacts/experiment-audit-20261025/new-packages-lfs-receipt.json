@@ -1,0 +1,95 @@
+{
+  "schema": "racevision.experiment_storage_audit/1",
+  "checked_at_utc": "2026-10-25T22:26:06.770386+00:00",
+  "repository": "richtertoralf/race-vision",
+  "refs": {
+    "HEAD": "66ca5683f73178e89aa230afa38fc3fe908f5abd"
+  },
+  "audit_code_sha256": "ef2aa4676c2db3c71e21ec10ab6fc480138c9949b46b82c1e148bc8aefada54f",
+  "path_prefix_scope": [
+    "artifacts/experiment-code-snapshots-20261025.tar.zst",
+    "artifacts/linda-reference-data-20261025.tar.zst",
+    "artifacts/linda-reference-images-20261025.tar.zst"
+  ],
+  "limits": {
+    "max_single_full_download_bytes": 16777216,
+    "max_total_full_download_bytes": 20971520,
+    "large_object_probe_bytes": 1024
+  },
+  "read_bytes_from_remote": 19023558,
+  "objects": [
+    {
+      "oid": "11804fbe37cda45bcfd463db95ed1f2f74da9d5821e796559034193e36cf84b3",
+      "size": 1861197,
+      "references": [
+        {
+          "ref": "HEAD",
+          "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+          "path": "artifacts/experiment-code-snapshots-20261025.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 1861197,
+        "content_length": "1861197",
+        "content_range": null,
+        "sha256": "11804fbe37cda45bcfd463db95ed1f2f74da9d5821e796559034193e36cf84b3",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "239c3e773f92d2d7011249eb29ee9ba27f38146154910f4c05ed8e566b3b7125",
+      "size": 4615066,
+      "references": [
+        {
+          "ref": "HEAD",
+          "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+          "path": "artifacts/linda-reference-data-20261025.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 4615066,
+        "content_length": "4615066",
+        "content_range": null,
+        "sha256": "239c3e773f92d2d7011249eb29ee9ba27f38146154910f4c05ed8e566b3b7125",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    },
+    {
+      "oid": "b025d54e269f8f943275a532b189625e4b683e01545b0544c0cac062a38c9847",
+      "size": 12547295,
+      "references": [
+        {
+          "ref": "HEAD",
+          "commit": "66ca5683f73178e89aa230afa38fc3fe908f5abd",
+          "path": "artifacts/linda-reference-images-20261025.tar.zst"
+        }
+      ],
+      "local_object_present": true,
+      "local_sha256_matches": true,
+      "local_size_matches": true,
+      "remote": {
+        "level": "fresh_full_download_sha256",
+        "http_status": 200,
+        "bytes_read": 12547295,
+        "content_length": "12547295",
+        "content_range": null,
+        "sha256": "b025d54e269f8f943275a532b189625e4b683e01545b0544c0cac062a38c9847",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    }
+  ],
+  "proof_semantics": "Full fresh downloads verify SHA-256. Range probes verify only current HTTP access, not entire payload integrity. Local cache hashes do not prove external backup. Historical receipts remain separate evidence."
+}

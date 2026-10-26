@@ -1,0 +1,527 @@
+{
+  "archive_name": "linda-reference-images-20261025.tar.zst",
+  "archive_sha256": "b025d54e269f8f943275a532b189625e4b683e01545b0544c0cac062a38c9847",
+  "archive_size_bytes": 12547295,
+  "uncompressed_size_bytes": 12620013,
+  "num_files": 103,
+  "created_at": "2026-10-25T22:07:35+00:00",
+  "description": "80 frozen diagnostic person crops, exact raw frame inputs for all 21 surface references, and supplemental later T1082 evidence. Selected pixels only; full source videos and remaining original image evidence are not included.",
+  "restore": "git lfs pull --include artifacts/linda-reference-images-20261025.tar.zst && zstd -dc artifacts/linda-reference-images-20261025.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V001-crop.jpg",
+      "size_bytes": 19844,
+      "sha256": "2d8bea08aae94a122e1a9de648862a02f9a6175945f7f93a3a10970e3036487c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V002-crop.jpg",
+      "size_bytes": 37016,
+      "sha256": "8e60f6a13e5809afcf5c039d2ca4971022f979a334b1472cc37f19156ba63ab5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V003-crop.jpg",
+      "size_bytes": 16868,
+      "sha256": "d4032352c70d9c8651f85ceb82c2bb9055faf75af67490b4f66b5abf180e9652"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V004-crop.jpg",
+      "size_bytes": 16253,
+      "sha256": "473bc3738f4ce3aaec42b28cacbc2170647132b0fcab4e4e539345db36ebda4b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V005-crop.jpg",
+      "size_bytes": 33910,
+      "sha256": "0f9ab9f3eeaf988ebfdf3e8c211270561151832109fbbdaf83f375edb5909e40"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V006-crop.jpg",
+      "size_bytes": 24242,
+      "sha256": "364f32323daf0ff85b674849181e783e3ab3d2176a1506a4b1c973817590b44c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V007-crop.jpg",
+      "size_bytes": 23786,
+      "sha256": "2d9e6499f70ac9c16eaeaab05e027719b4c523013e1d32dc1e366aef57142298"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V008-crop.jpg",
+      "size_bytes": 23400,
+      "sha256": "e4f496cf7fdaf2d1e752fda2cef88896e1d17a74b8eeb32f7dc2b49a3139198c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V009-crop.jpg",
+      "size_bytes": 93234,
+      "sha256": "fe33b39e44cdd21f73d37363303e7dffdf86838b362b01af89f7e85ba0d0bcd5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V010-crop.jpg",
+      "size_bytes": 46928,
+      "sha256": "07e9534f6e51a930fd9592a3e6eafba88cdc1b12aa2d0273a18a990f00ea338f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V011-crop.jpg",
+      "size_bytes": 19588,
+      "sha256": "2e863404c8fbd56f7528a5e8d76bb285c90cc12f693ea4a7bcde0eec0fefb037"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V012-crop.jpg",
+      "size_bytes": 9097,
+      "sha256": "007d5093c51977e0c4f55b7e640b9405a058b9cb3b0124584d71a36c3f6cc252"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V012-frame.jpg",
+      "size_bytes": 495448,
+      "sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V013-crop.jpg",
+      "size_bytes": 11526,
+      "sha256": "afab15477c712a7c3756b704fae2184940a9c599343049c648a0046369732dc5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V014-crop.jpg",
+      "size_bytes": 17944,
+      "sha256": "658839a972f287da169e4efc03b22414d9228ad1b38fb2842fea5f5d79ea4105"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V015-crop.jpg",
+      "size_bytes": 41714,
+      "sha256": "57e53b3f2c00b70f3b2fce5a4a0fdf095d7c7d61cd4cbcdf4598d56120b9e6bd"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V015-frame.jpg",
+      "size_bytes": 427429,
+      "sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V016-crop.jpg",
+      "size_bytes": 17999,
+      "sha256": "37f7b9a54f3b23608757bfe9d34bf619cdc8c1ec89a09f1cf71dfbd7e1ba75b6"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V017-crop.jpg",
+      "size_bytes": 89138,
+      "sha256": "7873de2385fcdbed2a47385e704c653e5258bca0bf59ff0d089643348935b622"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V018-crop.jpg",
+      "size_bytes": 26350,
+      "sha256": "b22fe4a9a462e7a61cb401e9e9b67578f6893cd32e2a1b6114a6401e98f05fcd"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V019-crop.jpg",
+      "size_bytes": 22124,
+      "sha256": "46c39435cb70c65609ed883c2ab3ec10bb17dd691af3e3ced36bf9275002c02d"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V020-crop.jpg",
+      "size_bytes": 19066,
+      "sha256": "c2c7bd7226b8c89f3ae56421616c269b17858661e64e10cad5b267afcaa785aa"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V021-crop.jpg",
+      "size_bytes": 32149,
+      "sha256": "308ad48e94f5681b4c7c06782a8e749c714068789ca3ce11f597c172e9105ba0"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V022-crop.jpg",
+      "size_bytes": 18913,
+      "sha256": "d5a5473dd9b9c1b3903ad413aedf43998bc7f5a499d0ad9258899b97d23f69d8"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V023-crop.jpg",
+      "size_bytes": 31825,
+      "sha256": "cb6676973f1841d263acb89211f28074331208e40cd0047539c554c0e440f762"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V024-crop.jpg",
+      "size_bytes": 26336,
+      "sha256": "1daf0760c4ca13e3b7e47fb82b40725350f19c909751fdda8d94376a17429825"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V025-crop.jpg",
+      "size_bytes": 65383,
+      "sha256": "1f94d0576778327a9538919fc81961c0b842a6957d56f203b432aa29576c8745"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V026-crop.jpg",
+      "size_bytes": 6786,
+      "sha256": "51679ea88afeaaa4b098543c27d468959df47845e3c787dad79cff43f7723480"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V026-frame.jpg",
+      "size_bytes": 353837,
+      "sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V027-crop.jpg",
+      "size_bytes": 23832,
+      "sha256": "6083a571883b640238129f7f58504a9fdfe03468dd7bbc04b289438e8873267c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V028-crop.jpg",
+      "size_bytes": 59118,
+      "sha256": "ec83149d39dfa4a45f930dcb53b9bc0aeed46e20bb5e4c81c897b71e96a84154"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V029-crop.jpg",
+      "size_bytes": 41700,
+      "sha256": "08e7339f0e9e009ce17588f9a4290c1a293c06dd2a232a29ccd85bdbc361ef94"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V030-crop.jpg",
+      "size_bytes": 66848,
+      "sha256": "bbe8462bcdef92c8d41c7925d6c5d50b7131a189fc5cf8438c6b262e47e6abb2"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V031-crop.jpg",
+      "size_bytes": 77131,
+      "sha256": "7cdbbcabb46e1ea4e0dc998ed14d9ae14aa2003225b96884a5244b952eded325"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V032-crop.jpg",
+      "size_bytes": 17032,
+      "sha256": "568868ddd4c6895e9f099262b2633c66c9ad59039823cbf9be560b7d8b0f75c9"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V033-crop.jpg",
+      "size_bytes": 31618,
+      "sha256": "8280749021f74b905fe62daef207e7100ef65f0e37034734935c517ee4787f83"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V033-frame.jpg",
+      "size_bytes": 440450,
+      "sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V034-crop.jpg",
+      "size_bytes": 49791,
+      "sha256": "823f3d9852818a36879d5e0efa0ee34a9e06f05ef2e713d487a378afd241808a"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V035-crop.jpg",
+      "size_bytes": 46686,
+      "sha256": "ac7b72ff432a3d52abe688577ec5109f0129371857702f058c8e4188c5fc2202"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V035-frame.jpg",
+      "size_bytes": 412725,
+      "sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V036-crop.jpg",
+      "size_bytes": 75598,
+      "sha256": "df5bfe7bcd6034e70b900a9fc4bb0b86a96747ca2b5d2a47d38f1416b0454d1f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V037-crop.jpg",
+      "size_bytes": 26929,
+      "sha256": "efe69fc84e7b52cf27d411778304ed50f471aae0b5a0be101630e52f7c686723"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V037-frame.jpg",
+      "size_bytes": 425308,
+      "sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V038-crop.jpg",
+      "size_bytes": 9474,
+      "sha256": "28e81df5d2f5bc290b5ee9b822a8e1cd09465f4d8290a1601fa42dfa8d8b5f9e"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V038-frame.jpg",
+      "size_bytes": 508027,
+      "sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V039-crop.jpg",
+      "size_bytes": 42538,
+      "sha256": "c7880cd189314066850814a9da659da7f78e91dfac8266e1736bb52097c4ace7"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V040-crop.jpg",
+      "size_bytes": 42850,
+      "sha256": "bbc09be3a361c0c41d95bdc6fd8e107864758e4916f096c585d687be0397c613"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V041-crop.jpg",
+      "size_bytes": 27339,
+      "sha256": "90ebef3c3da03afece7b10999d69e0ccaec2d045abefbe832b44906ad0b43d40"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V041-frame.jpg",
+      "size_bytes": 390399,
+      "sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V042-crop.jpg",
+      "size_bytes": 17126,
+      "sha256": "d95b7a612039275a0ca7a91f0a7f321c9db00feb58d53932d35a587b8ebc4dfc"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V043-crop.jpg",
+      "size_bytes": 20534,
+      "sha256": "1c1fe4fa991805b26157c0f47b0fa35880077dfb06eddb3943c7426b6c6b24ab"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V044-crop.jpg",
+      "size_bytes": 38442,
+      "sha256": "c56056262125703c0bc701a947360c6930e2f351d5f412e00413e6cf1262088f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V045-crop.jpg",
+      "size_bytes": 53470,
+      "sha256": "896ab184836d98335c4bd861362bf831e0449f38b31468f2b90a7fb2e4f2ccce"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V046-crop.jpg",
+      "size_bytes": 14219,
+      "sha256": "8dfd0851576b9667d5f7e86470feab97c44a37258369084c764f22c550658604"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V047-crop.jpg",
+      "size_bytes": 37435,
+      "sha256": "d3e6cf53e2022d68cd220010f9b0f9e8e0537792920114bcd6e16e1334bad951"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V047-frame.jpg",
+      "size_bytes": 512392,
+      "sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V048-crop.jpg",
+      "size_bytes": 43789,
+      "sha256": "30f36a9c197fb1e5bd1ffc77ed2e4d726ecdf07e0cd57547e0ab582fd84ac8ee"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V048-frame.jpg",
+      "size_bytes": 449453,
+      "sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V049-crop.jpg",
+      "size_bytes": 12024,
+      "sha256": "35dcfc083f7011a1cfa17f0e107fb44089a6b61e411207b99180c3bae8faef24"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V049-frame.jpg",
+      "size_bytes": 529029,
+      "sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V050-crop.jpg",
+      "size_bytes": 23757,
+      "sha256": "20d61f43c7eb2e73577a4a3c7382966f59bc24bc510a854819b020f7570100b1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V050-frame.jpg",
+      "size_bytes": 493230,
+      "sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V051-crop.jpg",
+      "size_bytes": 45190,
+      "sha256": "517f193be32fafb0a21696da09a92dca2f557ad8f852063a7e8eca9ef714d08b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V051-frame.jpg",
+      "size_bytes": 439391,
+      "sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V052-crop.jpg",
+      "size_bytes": 35591,
+      "sha256": "4f8de19118fe574170d35fcec41d1f271fa9e46b8f97eff0c933210ad3b0ea7c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V052-frame.jpg",
+      "size_bytes": 442408,
+      "sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V053-crop.jpg",
+      "size_bytes": 14275,
+      "sha256": "6c7dff85ab453d6d84b8716c1b73040b46096b1c4b9312364da47ce217ec5123"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V054-crop.jpg",
+      "size_bytes": 56285,
+      "sha256": "c6814f6e2f5a992c771a6be7334599c1cb20b9d87a78ec711dbbad03e437990c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V054-frame.jpg",
+      "size_bytes": 492014,
+      "sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V055-crop.jpg",
+      "size_bytes": 17383,
+      "sha256": "bd38f46582e78ffce967863a346b9d8520860e5c69a77ec92007346838c5a358"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V056-crop.jpg",
+      "size_bytes": 31823,
+      "sha256": "6fad63eb82b00106ab9c460684d43a036f097130af781dd9b9f070083b484b3d"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V057-crop.jpg",
+      "size_bytes": 22566,
+      "sha256": "d3f8901c627e69d4b8ac1ac3f8525b552a66738fdf633f841b207e360a9076c1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V057-frame.jpg",
+      "size_bytes": 445610,
+      "sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V058-crop.jpg",
+      "size_bytes": 34137,
+      "sha256": "1fbdf7f1618afb11cee5447e998353124959470a7178e088d645e37f3e0e05d1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V058-frame.jpg",
+      "size_bytes": 485140,
+      "sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V059-crop.jpg",
+      "size_bytes": 97164,
+      "sha256": "b085ba5db479e5daa19d2a3355e6ce242af3bf7e21c01ee68d6401e23da8e6d1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V059-frame.jpg",
+      "size_bytes": 441474,
+      "sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V060-crop.jpg",
+      "size_bytes": 45485,
+      "sha256": "47f1c1f7fed3be1631c46cf95d225fae888ac26d3665de190609942de7260f4c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V060-frame.jpg",
+      "size_bytes": 500918,
+      "sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V061-crop.jpg",
+      "size_bytes": 31900,
+      "sha256": "eaf0938d90071a00e59c914d104509b1356d5a98a871de6d850a0829c61b7c63"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V061-frame.jpg",
+      "size_bytes": 458387,
+      "sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V062-crop.jpg",
+      "size_bytes": 56256,
+      "sha256": "9eae67804916149d0f5a0cb9256e15e917d5298b3b6bd36219bd8858efab5492"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V062-frame.jpg",
+      "size_bytes": 489714,
+      "sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V063-crop.jpg",
+      "size_bytes": 26927,
+      "sha256": "0b738df3c661f22ff702f9af0fd96d87a461ee3793af8c78966c3509c3b89c76"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V064-crop.jpg",
+      "size_bytes": 29065,
+      "sha256": "0332ebbbd4b62ffa0ecf04dc2447a52f2a52f6c5a5533d4ed7135b774176dbe3"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V065-crop.jpg",
+      "size_bytes": 42091,
+      "sha256": "21b3863c18b53c3094539a7dc9dbdfe7d8bb8aec39f23846e46defb8fce7e423"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V066-crop.jpg",
+      "size_bytes": 53826,
+      "sha256": "1e6c3fe46dda02dd6f2aa8c136af5479c56f2eea46969bf0a735768d2f1393b2"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V067-crop.jpg",
+      "size_bytes": 29572,
+      "sha256": "e8950a170dd4f548e303d65fcbd547c76097695048d4946343489edc4ca3251b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V068-crop.jpg",
+      "size_bytes": 63488,
+      "sha256": "c8917f55aab0fc767bb2bceec4f40006822856c8a1feebacfedbb2b4e7f08b85"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V069-crop.jpg",
+      "size_bytes": 36654,
+      "sha256": "66470659555308180f8ce26609d900ef558ab97df2324eb476e0b033519d4251"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V070-crop.jpg",
+      "size_bytes": 26125,
+      "sha256": "44e8cf54ff5bb680a507a026ae09261fd5dcc084823405b53ae7a6942533c7d9"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V071-crop.jpg",
+      "size_bytes": 29725,
+      "sha256": "b4a344c36fbf8413b13e42b47756fafc59cab714e042d63054750ca3f41d985f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V072-crop.jpg",
+      "size_bytes": 22447,
+      "sha256": "dff206952eacf9e9c52f9a34c71acc9fc69b6e9b8ac8e9f704edc6e502048d3b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V073-crop.jpg",
+      "size_bytes": 25862,
+      "sha256": "ed247540dfd446368e2006db842af86151f6651ed443d32062252ae7619d60d4"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V074-crop.jpg",
+      "size_bytes": 36548,
+      "sha256": "0ee28d7b5a34b8521d9d47bad2c77c32fb2b539d148aa23ba40f4d8e280c8da6"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V075-crop.jpg",
+      "size_bytes": 22015,
+      "sha256": "3fe45e4933a207ec8ddcb26b8bd9637ba8a8c5023f03eab0512fd31438d3dd89"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V076-crop.jpg",
+      "size_bytes": 15673,
+      "sha256": "025db59e99c25f84b1651ccdb3cf2c5dbdad8da3049591709bb3eabfbbf1baf3"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V077-crop.jpg",
+      "size_bytes": 14799,
+      "sha256": "23e66fd22aa9e25353619b2a46c549cbb5f5ea06bd181e6670a4ad15a3329f14"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V078-crop.jpg",
+      "size_bytes": 27123,
+      "sha256": "fa0b39817633296f70e4b05ac9f86e359ab4bbbc82baa339369b697324afb1ae"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V079-crop.jpg",
+      "size_bytes": 16955,
+      "sha256": "e4b5e9785ea76dbb1ccdd44be05c0a87176c838e2fd8393618062c688abf9f7d"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bilder/V080-crop.jpg",
+      "size_bytes": 74698,
+      "sha256": "048a560b040fe7946c81b4e17d3983b82192d7c8e97a033439be92b99e9fd03b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/supplemental-visual/T1082-later-crop.png",
+      "size_bytes": 214444,
+      "sha256": "4334819a20f1137b3ef53680492d1d4b85d6371b036313587c01235f8068b467"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/supplemental-visual/T1082-later-reference.json",
+      "size_bytes": 439,
+      "sha256": "e593ba39b9e77a43bec79e4d5c61fa0ad2d5cfcd7b4177b4d91ef0d156a5cbb3"
+    }
+  ]
+}

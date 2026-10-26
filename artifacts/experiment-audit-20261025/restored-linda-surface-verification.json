@@ -1,0 +1,14 @@
+{
+  "source_commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+  "inputs": "Freshly downloaded snapshot and reference-image/data packages",
+  "weights_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+  "weights_source": "Previously locally hash-verified checkpoint; GitHub address range-probed, no fresh full 80 MB download in this audit",
+  "environment": "Existing /opt/race-vision Python environment, not independently rebuilt",
+  "quality_counts_match_original": {
+    "contours/original_ocr_crop": true,
+    "contours/person_review_crop": true,
+    "existing_localizer/original_ocr_crop": true,
+    "existing_localizer/person_review_crop": true
+  },
+  "output_log_sha256": "b33524ee6fcdfae3abf464b15f55449dd22ae727637cee3d41d8145389afd3ba"
+}

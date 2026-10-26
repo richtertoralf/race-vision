@@ -1,0 +1,867 @@
+{
+  "archive_name": "linda-detector-comparison-20261026.tar.zst",
+  "archive_sha256": "420eac626cab11a4306ea32ff0332d8dab44dfd8b4553e9746d4310deff40297",
+  "archive_size_bytes": 12283161,
+  "uncompressed_size_bytes": 21440685,
+  "num_files": 171,
+  "created_at": "2026-10-26T01:03:39+00:00",
+  "description": "Isolierter Linda-Vergleich RT-DETR, Runner RGB/BGR und Marathon Nano: 100 identische PNG-Crops, eingefrorene Referenzen, Rohvorschläge, CPU/RSS, visuelle Galerien und Umgebungsnachweise; keine neuen Modellgewichte, keine Originalvideos.",
+  "restore": "git lfs pull --include artifacts/linda-detector-comparison-20261026.tar.zst && zstd -dc artifacts/linda-detector-comparison-20261026.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/linda-detector-comparison-20261026/README.txt",
+      "size_bytes": 519,
+      "sha256": "fdce000a81393ea9b72d28a852df89333a9cb9268fd2d9a5c7a4cbdfec2f2efe"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/cpu-20261026.json",
+      "size_bytes": 5200,
+      "sha256": "e111ee3c7e032495be96e7f12398c35c8d313437bef7f3f33691b281e82a9c63"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/download-manifest.json",
+      "size_bytes": 822,
+      "sha256": "8d43311a2e86e721b7bad42112a4c66707b36051cd998a5b3d8bcfffcf8085f3"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/environment-freeze-20261026.txt",
+      "size_bytes": 2536,
+      "sha256": "4e15893f3652384ccfcbae1d6b6f6492d3472eccae923bbe8dc84e3ee778c832"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/faraphel-card.md",
+      "size_bytes": 5618,
+      "sha256": "6b42653362945c5f48ae4cd762d81c0c437a901fb91a973237737553b9c6b13e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/kernel-20261026.txt",
+      "size_bytes": 112,
+      "sha256": "4cec83d0359ca971a2b9d1fe828f1e07148fc08c947d79d5760ba6cb1fd2b0b8"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/runner-license.txt",
+      "size_bytes": 1070,
+      "sha256": "d0fee9dd748d290408806f69cc1fc52eeab96ca9216d59c0d792292086639531"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/ultralytics-license.txt",
+      "size_bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/ultralytics-pypi.json",
+      "size_bytes": 1802863,
+      "sha256": "f523a188f6d337e6410a758584c22672e5328d6472730dfc54069661bbf0bb74"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/environment/ultralytics-wheel-license.txt",
+      "size_bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/faraphel.log",
+      "size_bytes": 109,
+      "sha256": "94963555826caeb9cce8197e6f55821e0cbd3c4ff4d9304640a442627234da16"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/index.json",
+      "size_bytes": 1060,
+      "sha256": "d7afb1c5e7562f314fd0b96ad5a7ebd044d9fe2b6da2c862cbc385ef4054df7f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-01.jpg",
+      "size_bytes": 159765,
+      "sha256": "85497c8672623ca05132c5e77f107497c44a1bd55226a78e077413ea852c1f3a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-02.jpg",
+      "size_bytes": 162979,
+      "sha256": "5d0eec082f4fabf280b2bf64e186e3566752e69ee81a0911b08b06da728abed8"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-03.jpg",
+      "size_bytes": 174972,
+      "sha256": "27109dd9980607aa7c9d754841bd03750e76d837f936c13cf70f9e7aa472bf6a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-04.jpg",
+      "size_bytes": 90964,
+      "sha256": "e43f1d8859bd1d34e5f76673b244126756c3b6dc97934944d50117a298e3270f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-05.jpg",
+      "size_bytes": 123103,
+      "sha256": "6976681f992491389d6e8be5ada4cbf3816df97d0857cb13eff375aebeabfcb1"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-06.jpg",
+      "size_bytes": 147018,
+      "sha256": "74022f056e8ad2ed1dc08481338b8eb5af1be368ce105f2c4e24fb141225868d"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-07.jpg",
+      "size_bytes": 142882,
+      "sha256": "8385625937608a1f5a16c44457a5cf9021379e37100abb93b4937c2a9313029c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-08.jpg",
+      "size_bytes": 169147,
+      "sha256": "c8938a25107801343c2e84cf0ff05792c49785ad55f773ceacd081893a5a06b5"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-09.jpg",
+      "size_bytes": 114426,
+      "sha256": "1cabafb012710c0c7f52d78cbb272ad9ade9774c59ed58a8bc767a727f75d621"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-10.jpg",
+      "size_bytes": 178844,
+      "sha256": "9d50687548dd9fd2949be52775112a7038e8f0ff4bef2ab40992745a7110a2ba"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-11.jpg",
+      "size_bytes": 170920,
+      "sha256": "d3abec1facde2d3a6f67096f4d8c502d8ee70bb0cbe53e0f1365d7665b3e699b"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-12.jpg",
+      "size_bytes": 184514,
+      "sha256": "01360999e871b4dd43154361c45616441ed6544622cc9141359d9e382ee87910"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-ocr/ocr-13.jpg",
+      "size_bytes": 78782,
+      "sha256": "1877288444212d65fb7f6e8c99e0ee3b02fbb22212834a1903603f52b7fda897"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/index.json",
+      "size_bytes": 1249,
+      "sha256": "2232af3b97834a67ace2e34f5f0cf0fa19ade20491db3555905312b5bd87ac76"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-01.jpg",
+      "size_bytes": 187548,
+      "sha256": "6d1f735b4b1ba4d564400f4e686cbb56f14128608148fe61ecd37f7e0ea158d2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-02.jpg",
+      "size_bytes": 196049,
+      "sha256": "7955a23f6876eafdd5a6b4b0ebddc90f80c433099027335ccf33440af7fc5244"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-03.jpg",
+      "size_bytes": 180331,
+      "sha256": "6ef9ad3af91095fc65ff45e87bd67756277f62aa6f7c83a53ec94e8bb343b1d5"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-04.jpg",
+      "size_bytes": 128542,
+      "sha256": "a91dd94b07948fa4dee3c69008ca7a693dd648fba729be4f151bd577ca9a464e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-05.jpg",
+      "size_bytes": 148979,
+      "sha256": "29af9abba802e8f9ce23cf096f48e35ce4a0a51c627d8d4a683087c31b2c887c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-06.jpg",
+      "size_bytes": 178348,
+      "sha256": "b26b29ebf8f7a7d6198388146a6507edff4c4e4f8f68b83c8245bea2a2c9c313"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-07.jpg",
+      "size_bytes": 195492,
+      "sha256": "7fb79cc6e08bea23c679b270402580bb817d6ec713a2f383f4ee0671ecf8b8f0"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-08.jpg",
+      "size_bytes": 203425,
+      "sha256": "1ec10337cb22bbb87d8c57f249e957ee3a5a848afea57b6604066727da4771d4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-09.jpg",
+      "size_bytes": 165761,
+      "sha256": "f0e37b9173f6905b1b34ac11d7ee3d8476aba27e674dbf1ba5ce56ea7e3fe525"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-10.jpg",
+      "size_bytes": 185402,
+      "sha256": "172d69e11326092d77827d21ade6c4f56bdbf2c7cc85d0be8197bf1936883085"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-11.jpg",
+      "size_bytes": 174866,
+      "sha256": "9be773757e7e6944987f29013b409ebfb4614072a3b031f8153b1f45f6716a82"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-12.jpg",
+      "size_bytes": 233208,
+      "sha256": "9914bd187a889bec0b8930690ce0b99f86b4adf0e1c83f23fae3ea3845e55378"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/gallery-person/person-13.jpg",
+      "size_bytes": 90365,
+      "sha256": "aba69ec9b0b8b938cb55aae5a38db3809e28551ecec6bb9c894edd6a849ea3e1"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/initial-three-model-evaluation.json",
+      "size_bytes": 346025,
+      "sha256": "42ec7d6c4852a3e8d258239419fe25fd030d70075561897fc98b7af3af4295ab"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E01-ocr.png",
+      "size_bytes": 32732,
+      "sha256": "5527cffd6d72cd55023d89dfe59b06482138f6122dae26e34326609bcc4711c1"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E01-person.png",
+      "size_bytes": 88343,
+      "sha256": "f0749ec502fd59126a3ea574e9d673126f2a40f8438ec164980e25426ba8dc81"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E02-ocr.png",
+      "size_bytes": 37121,
+      "sha256": "2682a76a37a8cec141fe706a39c13c958774f358ccdc67a74b7ff82a10f8b378"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E02-person.png",
+      "size_bytes": 94436,
+      "sha256": "248e6a6f7a98422aefb3e68161c7b88169731294b60fa062eec9728063bbbdda"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E03-ocr.png",
+      "size_bytes": 93989,
+      "sha256": "fb87c11bd996ad5f2e8bbfd3a39edac316a67801867750ba5cf8c9485381cea2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E03-person.png",
+      "size_bytes": 219551,
+      "sha256": "930b6e1176dabeaff5c8018ed495645ab225e0c3eb90fbd630439b6861269e0b"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E04-ocr.png",
+      "size_bytes": 39103,
+      "sha256": "e115f1d5a6bdabed99509a338fa86d2469c699d39775d8cb0e097cb208a7ab23"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E04-person.png",
+      "size_bytes": 105361,
+      "sha256": "f770640cad82cf9ed5a3a080407959f411fda761f86c109922303a3653d8030d"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E05-ocr.png",
+      "size_bytes": 24617,
+      "sha256": "98198a5311b998e6e0188a15db6516f1505d0d89d2abdc5a1f9d46fface6a8c4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E05-person.png",
+      "size_bytes": 71041,
+      "sha256": "82005946137330d96cbcfeb2436e82c6851ae6b99a99e13e8f8c055634b09d43"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E06-ocr.png",
+      "size_bytes": 23898,
+      "sha256": "2d84d525647dd2a68e92b513eb8e1464294f0ded3432d7c722603eae784dd872"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E06-person.png",
+      "size_bytes": 76167,
+      "sha256": "7735ad06f09fc7b94047802b7d336ba89f5d2f6bb832956a661abf056cf1f0f9"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E07-ocr.png",
+      "size_bytes": 23618,
+      "sha256": "dc32795b2372f3af95467a9f8d1d0d8ba880aced69095a4e6d1e66f3ba6ea3c8"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E07-person.png",
+      "size_bytes": 68261,
+      "sha256": "60e27e9afcf6661bf999cbb2648d441b2efd9b75f6007fb7c83c49ba385b774c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E08-ocr.png",
+      "size_bytes": 17420,
+      "sha256": "aa6346f38d76bca6e098a2f0ba8ed21546da5a3042142c3befcd21abe63b6026"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E08-person.png",
+      "size_bytes": 47566,
+      "sha256": "2abd86c10d60f5f031cb6976a04dd5373bbbe0c16085636b6ca9feb2741f3656"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E09-ocr.png",
+      "size_bytes": 39780,
+      "sha256": "092bf166b0f134928c52a92b33f3a406008d7b4de18e01cd98deffc88fd96d31"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E09-person.png",
+      "size_bytes": 106929,
+      "sha256": "d1789b5cd32f7a984f6438a88f5052b2a66f408bd680605c440d78501a1557e6"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E10-ocr.png",
+      "size_bytes": 238108,
+      "sha256": "82494e6593709744a8b8ba5c87921d0a20aa2ea383a8ac5e90bc9ce400fa6d73"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E10-person.png",
+      "size_bytes": 438089,
+      "sha256": "4b54a812ee8a2e6771d974e50ee04d24f5704a093ad82109ca4e39b10d4e1a81"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E11-ocr.png",
+      "size_bytes": 23461,
+      "sha256": "109daf62c3f73de0dee60606aed2f2c92c9782d41a715ccffcfc747d6390d467"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E11-person.png",
+      "size_bytes": 69649,
+      "sha256": "188ae5beee1756d796fb84b8f2ecd766cd41eea6e7efe102320bd9fdaef7f99e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E12-ocr.png",
+      "size_bytes": 49011,
+      "sha256": "5ab02e0bae46d1d3c26c2abd0916b31132987c10692a4e48e96a6e9ea912c579"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E12-person.png",
+      "size_bytes": 117350,
+      "sha256": "c1d569125484d2bc7a623d3298a173a56b31692e5acc4fc1bcddb5e3346b26b2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E13-ocr.png",
+      "size_bytes": 15550,
+      "sha256": "5e91f1e2c27d1a94a9f887e6edaa2424ca7b7ccb44332f01cf386de2429b7705"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E13-person.png",
+      "size_bytes": 42313,
+      "sha256": "05a4982c859280f5fada8480f00608da523c06fb51bcd766c6cd2ba16ab853d4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E14-ocr.png",
+      "size_bytes": 12263,
+      "sha256": "9a7cdd3bdb183553eaa8510045340f73d58bcdd8ae9e03928b1b206800c3de1c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E14-person.png",
+      "size_bytes": 36439,
+      "sha256": "65efec4e91bd1c16431481be167a114e9ceb7540b0bfaf17f920924fc5752bf4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E15-ocr.png",
+      "size_bytes": 16323,
+      "sha256": "c0acb8c8ab46801ae011fa01f0263a1c9b8d362e6bfe86be096f2f0a2feef49c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E15-person.png",
+      "size_bytes": 44209,
+      "sha256": "a75a1cbd5ca21e9c202a7cd5e33f54487eefeef3e863a9e56cd162defdbcd5dd"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E16-ocr.png",
+      "size_bytes": 143041,
+      "sha256": "5dfec9072910ba18636bfbec1d0f84bdaa31cba99366a319ac8fbb8315d93ce7"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E16-person.png",
+      "size_bytes": 277365,
+      "sha256": "a97dc2441834028b6d6379bdcf8fbd5841344c9a1e030319faad38be849be322"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E17-ocr.png",
+      "size_bytes": 35133,
+      "sha256": "3149616cda4065448b3ad4c553cf771443e5ab23333996b67ec0204b32e26c24"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E17-person.png",
+      "size_bytes": 94750,
+      "sha256": "e3c840cb6501351781b472e66b77595a8565acbedb455f927f09777d1276602d"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E18-ocr.png",
+      "size_bytes": 77470,
+      "sha256": "fe61ddc1dc41d6f37e1010e5f062f8384752e176db4b9210612027a24cdf9837"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E18-person.png",
+      "size_bytes": 178860,
+      "sha256": "f7ec0e55028d039d3212a7bd9a93254abedc8f7ab8abff9ee937a0129ee2730e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E19-ocr.png",
+      "size_bytes": 46516,
+      "sha256": "37dc43b05264a3d7895a729356430de50db2c5449839b2e379d0506f7d8d5062"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E19-person.png",
+      "size_bytes": 122387,
+      "sha256": "f2e130e0cfed90c3e73279b80de3739392614bcca3354095102795e7e99e672a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E20-ocr.png",
+      "size_bytes": 58398,
+      "sha256": "dee537394e7987ffac586f74af769626cf3edca565dbd5b0a684aef3e089c2c7"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E20-person.png",
+      "size_bytes": 134680,
+      "sha256": "45ad39798084152476140b9725a5636472013ea2fe9ac73aac820b5f244328ad"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E21-ocr.png",
+      "size_bytes": 61032,
+      "sha256": "ee38fee038982c67e8d9a4a40736583c71e815b18eaf195abb1665fb767acb5d"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E21-person.png",
+      "size_bytes": 143205,
+      "sha256": "968a5867f9970e7d815e2a5608a7209527fad10354915e04cee3dde046f0885a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E22-ocr.png",
+      "size_bytes": 80151,
+      "sha256": "92224cab60d63e19934c76d999ba0157197dcd46bf576312b5bd9d5bb7ddaec4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E22-person.png",
+      "size_bytes": 191436,
+      "sha256": "7733c15df9554797b40d9894109d5f9b1966503ee7ee7a7790826bcd572addcb"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E23-ocr.png",
+      "size_bytes": 47607,
+      "sha256": "927cba64a97d5359481e4e5dd772263b7c493984d7502d326a354b1cdbebe03a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E23-person.png",
+      "size_bytes": 102054,
+      "sha256": "7f9b3a766a6da5800e8984f37dda2ca3add8fcbdc25821297e84300fe9a61f9a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E24-ocr.png",
+      "size_bytes": 35131,
+      "sha256": "eef46ec30b4453f99a36d37f0ba3e8cb139ab9d9483908f94d677e1f1f266d4e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E24-person.png",
+      "size_bytes": 85827,
+      "sha256": "fd6b5399227c5c03b2eca6b468812f6d2377b971003f1e1f0f8d02609e137c6e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E25-ocr.png",
+      "size_bytes": 19520,
+      "sha256": "269c43d084f500ec8f57cd0b7064fb06f08da957aa5c88bd5b9c8250759e11d7"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E25-person.png",
+      "size_bytes": 54701,
+      "sha256": "ac086f3477011131ed58796c51201769c65ea58d3874e48b194bb62d8630e880"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E26-ocr.png",
+      "size_bytes": 9269,
+      "sha256": "ebeb33c065f761be131f04190856728855b8725c0a220e906d3712cd6b55a85c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E26-person.png",
+      "size_bytes": 24679,
+      "sha256": "1e6010f3d3d416f07b283e9edcfe751114e0f928281dd57e18193a8702e7f949"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E27-ocr.png",
+      "size_bytes": 98899,
+      "sha256": "1243debf236e3bfbf459efd3ac0745fc1bd6b7e59cf04a5f7fbc334ba8c91edb"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E27-person.png",
+      "size_bytes": 198184,
+      "sha256": "37cb68087bc7fd40e0a381f8cfd043bd1be630ecf7b2a492550a01c40e8c858e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E28-ocr.png",
+      "size_bytes": 21595,
+      "sha256": "7118c3310b9b7fdcdd1b56619aae182b3b1a2ba1b590b726070c3dbbb9d38e1e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E28-person.png",
+      "size_bytes": 54557,
+      "sha256": "858870748881944cbe37c361b3fcd8f8e961e328eec192e87034e9006d0da3bc"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E29-ocr.png",
+      "size_bytes": 89558,
+      "sha256": "b234ecca8f792e2725371b38b94bef7971f0acabc96d3cd4bf5ea353c2064725"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/E29-person.png",
+      "size_bytes": 227670,
+      "sha256": "3cd5128fab559bc4b4858b4d0371d12e74b180504b430cac747a500988e965ca"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V012-ocr.png",
+      "size_bytes": 4786,
+      "sha256": "dbe8f7c04d4b20f7c8d0469f0165215002be0ce01eae9b3cd6b6c2856223f8ce"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V012-person.png",
+      "size_bytes": 27663,
+      "sha256": "0783f54b0969dee8fd033d59c831a1905d1227eac307027de6fd6909f1d8cfb4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V015-ocr.png",
+      "size_bytes": 52557,
+      "sha256": "533eba3de67ffb5cd4c17fc689943c22f08aa49a6489ba14e49387120753de1a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V015-person.png",
+      "size_bytes": 138576,
+      "sha256": "eec3dfafde472a6a22e1fb103952ec3edbb498549657641fa04a2c1768019978"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V026-ocr.png",
+      "size_bytes": 6958,
+      "sha256": "2f8cbc2ec4a5d0d008480ac0223725f3a03f0e2a90f1a58ee96043d5d30de6db"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V026-person.png",
+      "size_bytes": 21792,
+      "sha256": "14f54ce1e3adffb6854ae1ea4086ba82de1cfc3e126c37b33960f56ba0b2738a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V033-ocr.png",
+      "size_bytes": 35824,
+      "sha256": "d50ec5befab70976eba7239670fc6119957831775920e8ea09eb2111026eafed"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V033-person.png",
+      "size_bytes": 96495,
+      "sha256": "aa138d04b5bfd7a8d56a1cda9abe275801e1fca0b5b5045b041f88a0b3a8e883"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V035-ocr.png",
+      "size_bytes": 59961,
+      "sha256": "4a04106ff6a86c4799c22f80d17240c1655b6326c35c6cecda8bc4d7ed6d4319"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V035-person.png",
+      "size_bytes": 163161,
+      "sha256": "a950a641cbfb51de2e4a52a31d863c0d1f04c64e4f3f181aeb0e438c51a5f32c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V037-ocr.png",
+      "size_bytes": 31734,
+      "sha256": "2f17c81a8755f24096bf79e5a4782309a08f17d579d81fb30e1529c8515eab5c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V037-person.png",
+      "size_bytes": 88144,
+      "sha256": "2f7ab483371635a5c0c4ec927739aa1b01069f66449540bea4a60042d97c27cf"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V038-ocr.png",
+      "size_bytes": 7184,
+      "sha256": "690877c7917d54293d2d0e4ad91abe50cb9880daf8dccf085f87ca702540bc0f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V038-person.png",
+      "size_bytes": 30215,
+      "sha256": "51aaa1d7b79b39aa4a73ac37e97e079dbd296acf112ecd4975537d74a0ca2041"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V041-ocr.png",
+      "size_bytes": 39286,
+      "sha256": "9e1703775255f26b7fd0947c456c311c1a531275318f6240b0ed7f91b2ec1501"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V041-person.png",
+      "size_bytes": 86445,
+      "sha256": "4063baa481fee3166a0e70af1aea6189de34c63e5fe5cafdef3c29d92696f425"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V047-ocr.png",
+      "size_bytes": 53192,
+      "sha256": "1ef971e28ef4c3b3536d4f87887661974173399ea46d84dadc531f2a22de785f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V047-person.png",
+      "size_bytes": 125379,
+      "sha256": "d404de0214985cd5c38383e16fb131fbed08032d77af1f703121108de94dd18d"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V048-ocr.png",
+      "size_bytes": 57517,
+      "sha256": "ba333e25bb94cfcd0bf1845cb70db8050a91789d2aea3b348580312e3324aa90"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V048-person.png",
+      "size_bytes": 140100,
+      "sha256": "ef1c64f37d66e000f4a063de038f378f5c5425eea3526c84eaf5abd8fdfcabf2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V049-ocr.png",
+      "size_bytes": 11620,
+      "sha256": "df2b93ea6557c15f01dacc2a1b0512982f24489365e6c468ab34030f8e3e3bcb"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V049-person.png",
+      "size_bytes": 38976,
+      "sha256": "d835a80f0d96952d9a4a69b71d140003e349337df1fdcca1c440bab8be0dc9ba"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V050-ocr.png",
+      "size_bytes": 28307,
+      "sha256": "5d08e6937d0be80fa22c5a0a80a097ac161fd646880eaab3f844eae2b41696b2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V050-person.png",
+      "size_bytes": 79087,
+      "sha256": "92ceec9da6f983516a392cf37c9c052a5408dda366d31eec76a65a2e4f33825a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V051-ocr.png",
+      "size_bytes": 56503,
+      "sha256": "e1bbe7501379377a3cae50b97236873a8c3a7c371164998eb8cb9b076435cc89"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V051-person.png",
+      "size_bytes": 146397,
+      "sha256": "69b78e01a61774c16a88cd6559c5efac025417429b7f89bb3e5350aca9296b54"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V052-ocr.png",
+      "size_bytes": 44098,
+      "sha256": "e540603ec6bebbedda5fbd41ee85bd3bd18c16b6ae398fe51804fa08b960d37f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V052-person.png",
+      "size_bytes": 116644,
+      "sha256": "1f18d5da443cc887650d5a7404b7555d4d36010d735c39e85ebc93e90632433b"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V054-ocr.png",
+      "size_bytes": 71923,
+      "sha256": "4bf6421ee8a060a5785d8cc61e5e52eb883f3fabddc70d932efe4d0e220377ef"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V054-person.png",
+      "size_bytes": 182286,
+      "sha256": "2b3bb8b6e51d31ea5a48b121eb6bb0748ced37a7c2faa1236bb04067e0df3ff6"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V057-ocr.png",
+      "size_bytes": 23492,
+      "sha256": "5b283b7e8f00c53effa4f9ca5d6e5758fa18c10ac24c6e2afe94eaddff34f668"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V057-person.png",
+      "size_bytes": 70065,
+      "sha256": "5a5877690bc7eabb5f91147fea4405037e0437feca752f40134d61d118e43f68"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V058-ocr.png",
+      "size_bytes": 43400,
+      "sha256": "9444de44a9ae534aa91450a5d75d5accea2621b2ead18b63d5cd79e38b90193b"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V058-person.png",
+      "size_bytes": 107973,
+      "sha256": "35265d93e88dd3df2883f97d1788143c359322ca76db89f0b15c02c03edb99ed"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V059-ocr.png",
+      "size_bytes": 163731,
+      "sha256": "f214e737505548129ed5ddc832a643a7a53e4646a08e6034aee623083de6e0ca"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V059-person.png",
+      "size_bytes": 330171,
+      "sha256": "7ea4eab931ceec6453da38f5b283c38c8fecb9317e45c5b082ca928186b2a4bd"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V060-ocr.png",
+      "size_bytes": 60757,
+      "sha256": "d6d0cdb4141a504ccbc8d07026a4b4bbfd36733979da89d3c292cd42bbd3ca46"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V060-person.png",
+      "size_bytes": 151182,
+      "sha256": "0f860fd527de8e379716508b8d86a8608ffb694f273e110c2fb833c03587136f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V061-ocr.png",
+      "size_bytes": 44163,
+      "sha256": "16645dce6b024f581f737d12147bb24e4c38af7491e8e71b1a69ed6a0157cbc6"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V061-person.png",
+      "size_bytes": 102991,
+      "sha256": "bab59c8a6592337516a3acb82d572c173c6f2c58d31d90920f78cd591e647c2a"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V062-ocr.png",
+      "size_bytes": 77242,
+      "sha256": "33bb7b6bd7fb6ab43e8dae3fe3f4eb46e0f744fd7eeb79386b538054d3a40ad2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/images/V062-person.png",
+      "size_bytes": 181836,
+      "sha256": "cc63eb700eb2f0f16654be09de144b533c4d956b0a926ed8ebc3cf2bf0c63f58"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/inputs/worklist.json",
+      "size_bytes": 125971,
+      "sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/frozen-20261026/worklist.json",
+      "size_bytes": 125971,
+      "sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/reference-20261026.json",
+      "size_bytes": 31929,
+      "sha256": "e74e620e3d4350eb1889a88e856879e551b59bf40b1226979fc03122c5819205"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/evaluation.json",
+      "size_bytes": 456755,
+      "sha256": "be2d83a079ae503a836d8fe3e1e08acde59f48433f9946b3fe15e8a806325220"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/faraphel_nano/manifest.json",
+      "size_bytes": 1759,
+      "sha256": "d054624b210c02eb78164b57a618be4051501159246457bf034c700ad4bd5739"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/reference-corrections.json",
+      "size_bytes": 703,
+      "sha256": "2bb6a5ab9a6bda22e3ba6442840d6e608de4ddc4765f4f7ee6cca5fd843d6549"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/rtdetr_reference/manifest.json",
+      "size_bytes": 1953,
+      "sha256": "f878421c5e6b7af823a210159e610657dbd7ecc7138cbfb7ae588ce0c986c9f8"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/runner_bgr_compat/manifest.json",
+      "size_bytes": 1771,
+      "sha256": "c2956e7c52a35ac87a633a52ca7c43eefd27eeb91040617a9d13c02a520c5572"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/runner_rgb/manifest.json",
+      "size_bytes": 1768,
+      "sha256": "ee6bf78badcfd3424cf41c0c3d38eaefc9cab4f3ac33ce7c75dfb61f8d8a0738"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/results-20261026/visual-review.json",
+      "size_bytes": 3098,
+      "sha256": "62a18b482201c550d6983690a591970757ee50472a6a16f9178325f41511b9e2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/started-20261025/additional-positive-plan.json",
+      "size_bytes": 2823,
+      "sha256": "230ecdb8a3e950798dd5771b0016af339cab43e71aaaf73550c6bef86dd48cc9"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/started-20261025/downloaded-models.json",
+      "size_bytes": 822,
+      "sha256": "8d43311a2e86e721b7bad42112a4c66707b36051cd998a5b3d8bcfffcf8085f3"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/started-20261025/status.json",
+      "size_bytes": 2262,
+      "sha256": "33109a2d72fd1054b1612a4f896028095ffd1bc7ec01b6da18cac7b5c5d84ccd"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/references-results/started-20261025/time-grid-selection.json",
+      "size_bytes": 11576,
+      "sha256": "4506afef0a5bbf299cfc7a4bfe751f5615acfd8d8a62e63968893595cbac0535"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/rtdetr.log",
+      "size_bytes": 271,
+      "sha256": "796a9bfb7dc76a367f8d8647d56a7f1b77c4c046023a8cb767e4ce02a2dc9848"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/runner-bgr.log",
+      "size_bytes": 255,
+      "sha256": "d490c233f340e8518b7be12d23e5f8e777252fa289d2c3af09d43316e184cb2b"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/runner-rgb.log",
+      "size_bytes": 220,
+      "sha256": "5aa11cdcf7849e3f26c840f79766c89b2845ede4c1cee6eaae63e0ab9b817c71"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/linda_detector_compare.py",
+      "size_bytes": 9855,
+      "sha256": "c5752c543afad0cea52df1450c812cea7c0c3d504268e257b5724d84ee5ed4c7"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/linda_detector_evaluate.py",
+      "size_bytes": 6563,
+      "sha256": "19c7aae2bd675161595c3312574669fb66415571e20d7bb17364412e454fbcbb"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/linda_detector_gallery.py",
+      "size_bytes": 2420,
+      "sha256": "ec5ab6287ddc2b175c8d3d249a58642600c5bde1fb0580278e8c09568490453e"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/linda_detector_inputs.py",
+      "size_bytes": 6010,
+      "sha256": "9ae36bdbcb58d646a44bc584b7e64b680500eb56bde778ca3a2a61c3d74e538f"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/test_linda_detector_compare.py",
+      "size_bytes": 1563,
+      "sha256": "ad0e409cd0f1d7f6884eae6252129875d321b90e1ffee23dcb1ea8dccc95400c"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/source/test_linda_detector_evaluate.py",
+      "size_bytes": 1973,
+      "sha256": "9543cd519ae0dbf4784d87532cd9b5c1311ac4d454d5396f48dd04f120eb93a4"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/faraphel_nano/manifest.json",
+      "size_bytes": 1759,
+      "sha256": "d054624b210c02eb78164b57a618be4051501159246457bf034c700ad4bd5739"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/faraphel_nano/predictions.json",
+      "size_bytes": 72719,
+      "sha256": "dbca0f34ed828dc324c65fc3b3d1514b019ad7b4be9b5ef1612fb4691acbb257"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/rtdetr_reference/manifest.json",
+      "size_bytes": 1953,
+      "sha256": "f878421c5e6b7af823a210159e610657dbd7ecc7138cbfb7ae588ce0c986c9f8"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/rtdetr_reference/predictions.json",
+      "size_bytes": 5608830,
+      "sha256": "9d974b64f3c9690188ae7184a8899534b820dd3e6d9b2224536370aab53fc720"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/runner_bgr_compat/manifest.json",
+      "size_bytes": 1771,
+      "sha256": "c2956e7c52a35ac87a633a52ca7c43eefd27eeb91040617a9d13c02a520c5572"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/runner_bgr_compat/predictions.json",
+      "size_bytes": 63114,
+      "sha256": "3ae294cf24583425246fb2cd1a6c9ea7c410242621578f057533e26f03da21e2"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/runner_rgb/manifest.json",
+      "size_bytes": 1768,
+      "sha256": "ee6bf78badcfd3424cf41c0c3d38eaefc9cab4f3ac33ce7c75dfb61f8d8a0738"
+    },
+    {
+      "path": "experiments/linda-detector-comparison-20261026/worker-results/runner_rgb/predictions.json",
+      "size_bytes": 61433,
+      "sha256": "75dc21836a15cbf186cef7746b4bbcf35e942e0a09bb6ef76fffd117a72b71e8"
+    }
+  ]
+}

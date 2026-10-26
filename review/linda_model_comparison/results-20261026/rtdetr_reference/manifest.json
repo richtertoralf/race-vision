@@ -1,0 +1,50 @@
+{
+  "schema": "racevision.linda_detector_comparison/1",
+  "model": "rtdetr_reference",
+  "worklist_sha256": "977d49089d8e7107fa5b0f9f33bb0e93c45eb2f338ce559bf27ccbe9fcdd8f1c",
+  "weights_sha256": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc",
+  "code_sha256": "c5752c543afad0cea52df1450c812cea7c0c3d504268e257b5724d84ee5ed4c7",
+  "versions": {
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "opencv-python": "5.0.0.93",
+    "torch": "2.12.1+cpu",
+    "torchvision": "0.27.1+cpu",
+    "transformers": "5.17.0",
+    "ultralytics": "8.3.121",
+    "psutil": "7.2.2"
+  },
+  "python": "3.14.4",
+  "threads": 2,
+  "repeats": 3,
+  "warmups": 3,
+  "torch_threads_after_inference": 2,
+  "opencv_threads": 2,
+  "logical_cpu_count": 12,
+  "system_load_average_end": [
+    1.80078125,
+    0.86181640625,
+    0.34521484375
+  ],
+  "checkpoint_files_sha256": {
+    "config.json": "a50fb20cdaedfa8a1170cee7cb762643780cf611adc7db6c4b3afadba764c3d4",
+    "preprocessor_config.json": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+    "model.safetensors": "a79f2e89218e244e951887343a608bac3ea944b26bbdb77c129acf13b07347cc"
+  },
+  "backend_import_wall_s": 0.644323198008351,
+  "model_load_wall_s": 1.3437572270049714,
+  "warmup_wall_s": 1.1027055119920988,
+  "memory_mb": {
+    "common_baseline_rss": 68.83203125,
+    "backend_imported_rss": 300.33203125,
+    "model_loaded_rss": 456.1875,
+    "after_warmup_rss": 635.0859375,
+    "peak_process_rss": 718.64453125
+  },
+  "cpu_percent_semantics": "process CPU / wall * 100; 100 percent is one logical CPU",
+  "input_processing": "RT-DETR unchanged processor; Runner fixed 640 letterbox; Faraphel rect=False fixed 640 letterbox",
+  "min_score": 0.01,
+  "max_detections": 300,
+  "yolo_nms_iou": 0.5,
+  "scope": "Offline crops only. Pixel I/O and image decoding excluded from timings; model pre/postprocessing included. No OCR, owner proof, tracking or live scheduler evaluation."
+}

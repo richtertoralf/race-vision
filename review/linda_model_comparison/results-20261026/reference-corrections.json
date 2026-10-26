@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-26",
+  "reviewer": "assistant_visual_review",
+  "phase": "after_saved_predictions_visual_check",
+  "changes": [
+    {
+      "case_id": "E07",
+      "field": "bibs[0].bib",
+      "before": "538",
+      "after": null,
+      "reason": "Search-window number was incorrectly transferred to the middle runner. Crop shows a visible paper bib, but a reliable full numeric identity is not asserted. Surface box unchanged; no detection count changes."
+    }
+  ],
+  "frozen_inputs_unchanged": true,
+  "limits": "Initial reference/worklist retained byte-for-byte. This separate correction overrides numeric identity metadata only; detector benchmark evaluates surfaces, not number identity."
+}

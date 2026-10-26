@@ -1,0 +1,24 @@
+test_decode_rejects_wrong_model_shape (review.test_linda_detector_compare.TestDetectorGeometry.test_decode_rejects_wrong_model_shape) ... ok
+test_decode_unpads_scales_and_suppresses_duplicate_boxes (review.test_linda_detector_compare.TestDetectorGeometry.test_decode_unpads_scales_and_suppresses_duplicate_boxes) ... ok
+test_degenerate_and_below_threshold_boxes_are_not_proposals (review.test_linda_detector_compare.TestDetectorGeometry.test_degenerate_and_below_threshold_boxes_are_not_proposals) ... ok
+test_letterbox_keeps_rgb_channels_and_records_padding (review.test_linda_detector_compare.TestDetectorGeometry.test_letterbox_keeps_rgb_channels_and_records_padding) ... ok
+test_one_proposal_cannot_recall_two_overlapping_people (review.test_linda_detector_evaluate.TestDetectorEvaluation.test_one_proposal_cannot_recall_two_overlapping_people) ... ok
+test_partial_neighbor_is_known_bib_but_not_full_recall_target (review.test_linda_detector_evaluate.TestDetectorEvaluation.test_partial_neighbor_is_known_bib_but_not_full_recall_target) ... ok
+test_plate_is_not_bib_and_scores_are_filtered_before_counting (review.test_linda_detector_evaluate.TestDetectorEvaluation.test_plate_is_not_bib_and_scores_are_filtered_before_counting) ... ok
+test_unannotated_positive_is_not_reported_as_non_bib (review.test_linda_detector_evaluate.TestDetectorEvaluation.test_unannotated_positive_is_not_reported_as_non_bib) ... ok
+test_contour_method_works_on_clean_rectangle_but_not_blank_image (review.test_linda_surface_probe.TestSurfaceProbe.test_contour_method_works_on_clean_rectangle_but_not_blank_image) ... ok
+test_low_score_proposal_does_not_pass_existing_operating_point (review.test_linda_surface_probe.TestSurfaceProbe.test_low_score_proposal_does_not_pass_existing_operating_point) ... ok
+test_positive_unannotated_regions_are_not_automatically_false (review.test_linda_surface_probe.TestSurfaceProbe.test_positive_unannotated_regions_are_not_automatically_false) ... ok
+test_text_coverage_is_not_surface_iou (review.test_linda_surface_probe.TestSurfaceProbe.test_text_coverage_is_not_surface_iou) ... ok
+test_attempt_serialises_and_keeps_alternatives (racevision.test_bib_evidence.TestContracts.test_attempt_serialises_and_keeps_alternatives) ... ok
+test_coordinates_round_trip (racevision.test_bib_evidence.TestContracts.test_coordinates_round_trip) ... ok
+test_empty_attempt_is_a_valid_technical_outcome (racevision.test_bib_evidence.TestContracts.test_empty_attempt_is_a_valid_technical_outcome) ... ok
+test_fake_spotter_satisfies_the_protocol (racevision.test_bib_evidence.TestContracts.test_fake_spotter_satisfies_the_protocol) ... ok
+test_invalid_values_are_rejected (racevision.test_bib_evidence.TestContracts.test_invalid_values_are_rejected) ... ok
+test_boxes_are_in_frame_coordinates_with_provenance (racevision.test_bib_evidence.TestRtDetrLocalizer.test_boxes_are_in_frame_coordinates_with_provenance) ... Loading weights:   0%|          | 0/529 [00:00<?, ?it/s]Loading weights: 100%|██████████| 529/529 [00:00<00:00, 18278.77it/s]
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.654s
+
+OK

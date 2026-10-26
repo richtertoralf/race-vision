@@ -11,11 +11,22 @@ from review.linda_pr50_rules import Aggregation as SavedAggregation,ExactAggrega
 
 
 class ExactScores(ExactAggregation):
+    @property
+    def producer(self):
+        return Producer('track_evidence','combined-exact-scores-experimental',settings={
+            'min_score':self.min_score,'min_frames':self.min_frames,'margin':self.margin,
+            'support':'max_exact_score_per_media_frame','substring_frame_advantage':0})
+
     def _plausible(self,leader,full):
         return SavedAggregation._plausible(self,leader,full)
 
 
 class AnchoredExact(ExactScores):
+    @property
+    def producer(self):
+        return replace(super().producer,version='combined-anchored-exact-experimental',
+            settings={**super().producer.settings,'required_object_anchors_per_number':1})
+
     def __init__(self,anchors):
         super().__init__()
         object.__setattr__(self,'anchors',anchors)

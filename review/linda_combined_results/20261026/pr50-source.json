@@ -1,0 +1,6 @@
+{
+  "source_commit": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+  "source_file": "racevision/bib_track.py",
+  "source_sha256": "c6872dcf9e7aec3513b295c57637dc57484559ee14927da4f97c962a49fff80b",
+  "adaptation": "Analysis-only module name and relative Producer import; full PR50 v3/ExactAggregation implementation retained. ExactScores subclass removes extra frame lead, as in evaluated PR50 round2. No productive import."
+}

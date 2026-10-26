@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-10-26T11:26:40.566578+00:00",
+  "source": "Fresh GitHub LFS full download (no local LFS cache restore)",
+  "remote_receipt": "external-download-receipt.json",
+  "archive_sha256": "5dba478de8fbeabae82d360f9d96068389abd38ae8cb5888d0fc9a24db063fc1",
+  "archive_size_bytes": 34326596,
+  "members_hash_verified": 5495,
+  "all_members_verified": true,
+  "replay_code_sha256": "39995510de1b042287df2064b7227d3f87e3e85000332809916f12948cf71b04",
+  "variants": [
+    {
+      "variant": "baseline_v3",
+      "declarations": 26,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_crop_exact",
+      "declarations": 13,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_crop_exact_unique",
+      "declarations": 13,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_crop_v3",
+      "declarations": 16,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_fallback_anchored_exact_unique",
+      "declarations": 13,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_gate_exact_unique",
+      "declarations": 18,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_gate_v3",
+      "declarations": 22,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    },
+    {
+      "variant": "runner_softgate_anchored_exact_unique",
+      "declarations": 18,
+      "all_declaration_tuples_identical": true,
+      "exit_code": 0
+    }
+  ],
+  "limits": "Decision replay from preserved attempts and exact recorded service times only; no new model inference or cold environment/full source video restore."
+}

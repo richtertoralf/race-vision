@@ -1,0 +1,16 @@
+{
+  "pull_request": "https://github.com/richtertoralf/race-vision/pull/57",
+  "state": "open_review_only_no_production_change",
+  "initial_published_result_commit": "78dd0bf27df031c4200b14a22046c2ed53ee0d30",
+  "issue_comments": {
+    "41": "https://github.com/richtertoralf/race-vision/issues/41#issuecomment-6414928855",
+    "42": "https://github.com/richtertoralf/race-vision/issues/42#issuecomment-6414929332",
+    "43": "https://github.com/richtertoralf/race-vision/issues/43#issuecomment-6414929738"
+  },
+  "issues_left_open": [
+    41,
+    42,
+    43
+  ],
+  "archive_original_video_gap": 53
+}

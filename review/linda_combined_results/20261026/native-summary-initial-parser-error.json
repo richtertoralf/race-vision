@@ -1,0 +1,384 @@
+{
+  "variants": {
+    "baseline_v3": {
+      "wall_s": 38.42347827498452,
+      "process_cpu_s": 370.824916769,
+      "child_cpu_s": 9.285892999999998,
+      "peak_process_rss_mib": 1064.671875,
+      "sampled_max_process_plus_children_rss_mib": 1275.28515625,
+      "analysed": 114,
+      "received": 1059,
+      "episodes": [
+        {
+          "episode_id": "D02",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 323,
+          "rate_skipped": 0,
+          "analysed": 30,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D02",
+          "jobs": 164,
+          "completed": 0,
+          "run_ended": 18,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D05",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 309,
+          "rate_skipped": 0,
+          "analysed": 44,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D05",
+          "jobs": 63,
+          "completed": 0,
+          "run_ended": 0,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D08",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 313,
+          "rate_skipped": 0,
+          "analysed": 40,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D08",
+          "jobs": 58,
+          "completed": 0,
+          "run_ended": 0,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        }
+      ],
+      "declarations": [
+        {
+          "episode_id": "D02",
+          "sequence": 28,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 3,
+          "media_time": 1391.663,
+          "known_at": 1392.819,
+          "bib": "316",
+          "leader_evidence_span": [
+            1391.017,
+            1391.663
+          ],
+          "track_first_seen": 1391.017,
+          "track_last_seen": 1392.037,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:58:36.144Z"
+        },
+        {
+          "episode_id": "D02",
+          "sequence": 58,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 14,
+          "media_time": 1393.193,
+          "known_at": 1394.62,
+          "bib": "300",
+          "leader_evidence_span": [
+            1392.445,
+            1393.193
+          ],
+          "track_first_seen": 1391.663,
+          "track_last_seen": 1394.042,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:58:37.963Z"
+        },
+        {
+          "episode_id": "D02",
+          "sequence": 76,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 9,
+          "media_time": 1394.858,
+          "known_at": 1395.844,
+          "bib": "328",
+          "leader_evidence_span": [
+            1394.042,
+            1394.858
+          ],
+          "track_first_seen": 1391.017,
+          "track_last_seen": 1395.334,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:58:39.187Z"
+        },
+        {
+          "episode_id": "D02",
+          "sequence": 107,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 8,
+          "media_time": 1396.66,
+          "known_at": 1398.393,
+          "bib": "322",
+          "leader_evidence_span": [
+            1396.66,
+            1396.66
+          ],
+          "track_first_seen": 1391.017,
+          "track_last_seen": 1397.577,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:58:41.729Z"
+        },
+        {
+          "episode_id": "D08",
+          "sequence": 32,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D08",
+          "track_id": 14,
+          "media_time": 119.777,
+          "known_at": 120.491,
+          "bib": "14",
+          "leader_evidence_span": [
+            119.539,
+            119.777
+          ],
+          "track_first_seen": 119.539,
+          "track_last_seen": 119.777,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:59:04.356Z"
+        }
+      ],
+      "visually_matching_source_numbers": 5,
+      "source_number_false": 0,
+      "unsafe_identity_changed_before_publication": 0
+    },
+    "runner_gate_exact_unique": {
+      "wall_s": 38.5244056310039,
+      "process_cpu_s": 412.120552366,
+      "child_cpu_s": 9.119953,
+      "peak_process_rss_mib": 1185.5234375,
+      "sampled_max_process_plus_children_rss_mib": 1370.4140625,
+      "analysed": 95,
+      "received": 1059,
+      "episodes": [
+        {
+          "episode_id": "D02",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 322,
+          "rate_skipped": 0,
+          "analysed": 31,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D02",
+          "jobs": 164,
+          "completed": 0,
+          "run_ended": 53,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D05",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 321,
+          "rate_skipped": 0,
+          "analysed": 32,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D05",
+          "jobs": 61,
+          "completed": 0,
+          "run_ended": 7,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D08",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 321,
+          "rate_skipped": 0,
+          "analysed": 32,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D08",
+          "jobs": 51,
+          "completed": 0,
+          "run_ended": 0,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        }
+      ],
+      "declarations": [
+        {
+          "episode_id": "D02",
+          "sequence": 48,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 14,
+          "media_time": 1394.824,
+          "known_at": 1395.606,
+          "bib": "300",
+          "leader_evidence_span": [
+            1394.076,
+            1394.824
+          ],
+          "track_first_seen": 1391.595,
+          "track_last_seen": 1394.824,
+          "track_active": true,
+          "recorded_at": "2026-10-26T10:59:20.722Z"
+        }
+      ],
+      "visually_matching_source_numbers": 1,
+      "source_number_false": 0,
+      "unsafe_identity_changed_before_publication": 0
+    },
+    "runner_softgate_anchored_exact_unique": {
+      "wall_s": 38.12471924899728,
+      "process_cpu_s": 414.11316707599997,
+      "child_cpu_s": 9.166361,
+      "peak_process_rss_mib": 1181.328125,
+      "sampled_max_process_plus_children_rss_mib": 1352.76953125,
+      "analysed": 93,
+      "received": 1059,
+      "episodes": [
+        {
+          "episode_id": "D02",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 323,
+          "rate_skipped": 0,
+          "analysed": 30,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D02",
+          "jobs": 167,
+          "completed": 0,
+          "run_ended": 56,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D05",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 321,
+          "rate_skipped": 0,
+          "analysed": 32,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D05",
+          "jobs": 58,
+          "completed": 0,
+          "run_ended": 6,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        },
+        {
+          "episode_id": "D08",
+          "reason": "end of offline clip",
+          "received": 353,
+          "replaced": 322,
+          "rate_skipped": 0,
+          "analysed": 31,
+          "source_fps_nominal": 29.42,
+          "analysis_cap": 10,
+          "run_id": "offline-D08",
+          "jobs": 56,
+          "completed": 0,
+          "run_ended": 0,
+          "completed_service_median_s": null,
+          "completed_service_p95_s": null,
+          "completed_wait_p95_s": null
+        }
+      ],
+      "declarations": [
+        {
+          "episode_id": "D02",
+          "sequence": 53,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 14,
+          "media_time": 1394.926,
+          "known_at": 1395.708,
+          "bib": "300",
+          "leader_evidence_span": [
+            1394.042,
+            1394.926
+          ],
+          "track_first_seen": 1391.595,
+          "track_last_seen": 1394.926,
+          "track_active": true,
+          "recorded_at": "2026-10-26T11:00:02.696Z"
+        },
+        {
+          "episode_id": "D02",
+          "sequence": 88,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D02",
+          "track_id": 9,
+          "media_time": 1396.762,
+          "known_at": 1399.787,
+          "bib": "328",
+          "leader_evidence_span": [
+            1394.926,
+            1396.762
+          ],
+          "track_first_seen": 1391.017,
+          "track_last_seen": 1397.679,
+          "track_active": true,
+          "recorded_at": "2026-10-26T11:00:06.771Z"
+        },
+        {
+          "episode_id": "D08",
+          "sequence": 31,
+          "type": "bib_plausible",
+          "source_id": "course01",
+          "run_id": "offline-D08",
+          "track_id": 6,
+          "media_time": 120.627,
+          "known_at": 123.856,
+          "bib": "14",
+          "leader_evidence_span": [
+            120.185,
+            120.627
+          ],
+          "track_first_seen": 116.004,
+          "track_last_seen": 120.627,
+          "track_active": false,
+          "recorded_at": "2026-10-26T11:00:31.511Z"
+        }
+      ],
+      "visually_matching_source_numbers": 3,
+      "source_number_false": 0,
+      "unsafe_identity_changed_before_publication": 1
+    }
+  },
+  "reviewer": "assistant_visual_review",
+  "visual_basis": "Source galleries and native-publication-phase.jpg reviewed; matching source numbers are not automatically safe person/track declarations.",
+  "identity_findings": [
+    "Softgate D02/T9: source328 on girl1396.762; track9 on cyan-jacket adult1397.679; plausible328 only published1399.787. Numeral matches source, association unsafe at publication.",
+    "Baseline D02/T9 and T14 change person after their plausible328/300 declarations; initial source and latest observed phase before publication match, later track projection unsafe.",
+    "Other eight declaration publication snapshots match source person or last-seen person; sparse sampled review does not establish continuous identity or event ground truth."
+  ],
+  "limits": "Three12s clips per variant, one run each; no RTSP/API, reset contexts, finite EOF cancellation; no population precision/recall or steady-state guarantee."
+}

@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "ab5e51d597342ad54c19351b75d9cdf9719e80e60813621b3486b087535399dd",
+  "files": [
+    {
+      "file": "racevision/live.py",
+      "sha256": "6f669e41b014c94a20c4f7ed0cee44bba68bd3f886f3244174221ff3e07cce57",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/bib_flow.py",
+      "sha256": "977f3bbc210c07d63c5dfdbec1b90f37c09723c99e84e6f5222cb55f1a185df1",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/bib_track.py",
+      "sha256": "775f722ea7e86e1b5ecda77eb300d806ff0b018d43b12c605f93d94f2145bced",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/doctr_reader.py",
+      "sha256": "041c0b102bbddaba331f459d69f23269cf749d292f9af6da5fe4c05a45a5d241",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/bib_attribution.py",
+      "sha256": "d080ad5751b25ce4a9c30a11b835f50d66c5f51b64e0b8056cb341324aee8b20",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/moments.py",
+      "sha256": "f1633d2ef723e8c44ccecbfd5278fbca77468e7eaab7917aeb8f2de639c57d3d",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/scheduler.py",
+      "sha256": "c1400520bbae806dddfa24573ec0651e3293976f36d0ae37baea14cd7a1a3a45",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/pipeline.py",
+      "sha256": "43ba5676b76add727a7f052769e37190f6eb81f07a31dd6c10d8ce382f0cb8c3",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/detection.py",
+      "sha256": "dee2fcacdfc5ad77809441f7245693c04efed5f655b67d86c387e61457ae5b7b",
+      "identical_to_current": true
+    },
+    {
+      "file": "racevision/tracking/bytetrack.py",
+      "sha256": "bd76d47dc6c74255f9e6bc6a730ba7df38624b37f8ea07515b16d51d6c77da66",
+      "identical_to_current": true
+    }
+  ]
+}

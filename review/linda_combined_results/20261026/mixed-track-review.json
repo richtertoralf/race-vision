@@ -1,0 +1,9 @@
+{
+  "reviewer": "assistant_visual_review",
+  "episode_id": "D02",
+  "frame_media_time": 1391.289,
+  "finding": "Full frame verifies red OCR region655.2,316.2,699.7,339.5 is on true312 behind foreground child303. But shared track1 was foreground303 at1391.017 and background312 by1391.289. Do not label this as a proven spatial false owner at1391.289 or a clean stable-person confirmation. Track6 also changes appearance before later312.",
+  "declaration": "baseline/gate plausible312 on track1 at1396.409 uses exact source1391.289 and earlier partial support from another person. Numerical value at last source frame correct, temporal identity unsafe; retained as ambiguous mixed-track rather than correct or false number.",
+  "evidence_image": "combined-overlap-reading-proof.png",
+  "no_historical_claim": "This is the new fixed4Hz tracking run, not the recovered original Linda tracking."
+}

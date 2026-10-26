@@ -11,6 +11,16 @@ verbleibende Lücken im [Sicherungsaudit](EXPERIMENT_AUDIT_20261025.md).
 Die folgenden historischen technischen Bewertungen bleiben erhalten.
 Archivierung einer abgelehnten Variante ist keine produktive Aktivierung.
 
+## Ergänzung 2026-10-26: kombinierter Linda-Test
+
+[Offline-Gesamtvergleich](LINDA_COMBINED_BENCHMARK_20261026.md): Runner-Gate mit
+exakter Konkurrenz/eindeutigem Halter senkt in der gemeinsamen Spur falsche
+Meldungen 6→1, verliert aber das richtige Paar 13 (passende Paare 18→17).
+Im tatsächlich getakteten Kurztest passende Quellmeldungen 5→1 bzw. 3,
+höhere CPU-/Speicherkosten und beobachtete Trackwechsel. Keine produktive
+Umstellung begründet. Frühere Bewertungen und Gegenbefunde bleiben erhalten;
+keine repräsentative Gesamtgenauigkeit. #41–#43 bleiben offen.
+
 ## Gesamtbewertung 2026-10-06
 
 **Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für
@@ -135,6 +145,8 @@ direkter Fortschrittsvergleich gegeneinander gerechnet werden.
 | Linda: erste Flächenprüfung | Bestehender Localizer/Konturen, 21 vor Inferenz gesichtete Fälle, keine neue Modellfreigabe | [Bericht](LINDA_BIB_SURFACE_PROBE.md), [#42](https://github.com/richtertoralf/race-vision/issues/42), gemergter [PR #51](https://github.com/richtertoralf/race-vision/pull/51); [Rohvorschläge](../artifacts/linda-surface-probe-20261025-initial.manifest.json), [exakte Referenzpixel](../artifacts/linda-reference-images-20261025.manifest.json) |
 | Linda: genehmigter Vergleich externer BIB-Detektoren | **Offline bewertet**, 50 Fälle/100 identische Crops; Runner aussichtsreichster Kandidat mit Gegenbefunden, keine Produktivfreigabe | [Bericht](LINDA_DETECTOR_COMPARISON_20261026.md), [PR #52](https://github.com/richtertoralf/race-vision/pull/52), [#42](https://github.com/richtertoralf/race-vision/issues/42), [Archiv](../artifacts/linda-detector-comparison-20261026.manifest.json); alte Vorbereitung `593c61b` bleibt zusätzlich erhalten |
 | Linda: erste Personenzuordnungsprüfung | 27 Regionen /26 Frames, neue Offline-Rekonstruktion; Eindeutigkeit hilft bei Konkurrenz, Objektfilter verliert eine echte Fläche; keine Produktivfreigabe | [Bericht](LINDA_OWNERSHIP_PROBE_20261026.md), [#43](https://github.com/richtertoralf/race-vision/issues/43), [PR #55](https://github.com/richtertoralf/race-vision/pull/55), [Archiv](../artifacts/linda-ownership-probe-20261026.manifest.json) |
+
+| Linda: kombinierte Flächen-/OCR-/Zuordnungs-/Track-Evidenz | 13×12s gemeinsame4-Hz-Spur,8 Varianten; zusätzlich3 native12-s-Clips/3 Varianten; numerische Quellrichtigkeit und Trackintegrität getrennt; keine Produktivfreigabe | [Bericht](LINDA_COMBINED_BENCHMARK_20261026.md), [Plan](LINDA_COMBINED_PROTOCOL_20261026.md), [PR #57](https://github.com/richtertoralf/race-vision/pull/57), [Archiv](../artifacts/linda-combined-pipeline-20261026.manifest.json); frischer externer Restore5495/5495, Entscheidungsreplay139/139 identisch; Originalvideos weiterhin lokale Voraussetzung #53 |
 
 ### Sicherungsgrad dieses Registers
 

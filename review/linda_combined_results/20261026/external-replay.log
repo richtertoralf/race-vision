@@ -1,0 +1,8 @@
+baseline_v3 26 identical
+runner_crop_exact 13 identical
+runner_crop_exact_unique 13 identical
+runner_crop_v3 16 identical
+runner_fallback_anchored_exact_unique 13 identical
+runner_gate_exact_unique 18 identical
+runner_gate_v3 22 identical
+runner_softgate_anchored_exact_unique 18 identical

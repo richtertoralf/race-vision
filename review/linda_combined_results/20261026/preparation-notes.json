@@ -1,0 +1,5 @@
+{
+  "precision_correction": "Initial shared tracking trace serialized 0.1px display boxes via Observation.to_dict. Kept initial result, then reran once with full float boxes/confidences/timestamps before any OCR comparison, avoiding crop-rounding artifacts. No productive serialization changed.",
+  "original_sources_untouched": true,
+  "full_frame_bank": "Local lossless PNGs; not an external whole-video backup."
+}

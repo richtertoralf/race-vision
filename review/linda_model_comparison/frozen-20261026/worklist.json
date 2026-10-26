@@ -1,0 +1,4791 @@
+{
+  "schema": "racevision.linda_frozen_detector_inputs/1",
+  "source_hashes": {
+    "review/linda_surface_annotations/20261025-initial.json": "acca3169e888629b635ddf323ce6fe4b18518ed5619cbc01833e6c576d28c81f",
+    "/home/tori/linda-auswertung/vertiefung/videofaelle.json": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d",
+    "review/linda_model_comparison/reference-20261026.json": "e74e620e3d4350eb1889a88e856879e551b59bf40b1226979fc03122c5819205"
+  },
+  "input_builder_sha256": "9ae36bdbcb58d646a44bc584b7e64b680500eb56bde778ca3a2a61c3d74e538f",
+  "images": [
+    {
+      "image_id": "V033/person",
+      "case_id": "V033",
+      "file": "V033-person.png",
+      "file_sha256": "aa138d04b5bfd7a8d56a1cda9abe275801e1fca0b5b5045b041f88a0b3a8e883",
+      "pixel_sha256": "588555eba63b0461a14f0cb5c51b8bea198192738fa460a1c00dd9d508da98e2",
+      "width": 157,
+      "height": 330,
+      "crop_bbox": [
+        539,
+        183,
+        696,
+        513
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-152",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 108.994,
+      "source": {
+        "file": "V033-crop.jpg",
+        "sha256": "8280749021f74b905fe62daef207e7100ef65f0e37034734935c517ee4787f83"
+      },
+      "bibs": [
+        {
+          "box": [
+            54,
+            147,
+            108,
+            180
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            593,
+            330,
+            647,
+            363
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V033/ocr",
+      "case_id": "V033",
+      "file": "V033-ocr.png",
+      "file_sha256": "d50ec5befab70976eba7239670fc6119957831775920e8ea09eb2111026eafed",
+      "pixel_sha256": "5c803feacee832cf9fa3eb02ff73a96a484e5eb52057f95e9f37da13ec83ad1e",
+      "width": 97,
+      "height": 196,
+      "crop_bbox": [
+        569,
+        250,
+        666,
+        446
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-152",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 108.994,
+      "source": {
+        "file": "V033-frame.jpg",
+        "sha256": "73d14de645c512037504e52dd0b60413f338d141bc7ecb4e4388fbec5d8c6fac"
+      },
+      "bibs": [
+        {
+          "box": [
+            24,
+            80,
+            78,
+            113
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            593,
+            330,
+            647,
+            363
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V048/person",
+      "case_id": "V048",
+      "file": "V048-person.png",
+      "file_sha256": "ef1c64f37d66e000f4a063de038f378f5c5425eea3526c84eaf5abd8fdfcabf2",
+      "pixel_sha256": "84b1e4d99f1f09053b68894dec662759044d2d4a16bf42d3a8f7f807d3a011b6",
+      "width": 192,
+      "height": 434,
+      "crop_bbox": [
+        704,
+        138,
+        896,
+        572
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1222",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1438.803,
+      "source": {
+        "file": "V048-crop.jpg",
+        "sha256": "30f36a9c197fb1e5bd1ffc77ed2e4d726ecdf07e0cd57547e0ab582fd84ac8ee"
+      },
+      "bibs": [
+        {
+          "box": [
+            56,
+            183,
+            122,
+            228
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            760,
+            321,
+            826,
+            366
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V048/ocr",
+      "case_id": "V048",
+      "file": "V048-ocr.png",
+      "file_sha256": "ba333e25bb94cfcd0bf1845cb70db8050a91789d2aea3b348580312e3324aa90",
+      "pixel_sha256": "09c63b45eb6efcfa2e11b0e694729cd89d8bbe0ca04193efbcb29220214c2d7c",
+      "width": 128,
+      "height": 268,
+      "crop_bbox": [
+        736,
+        221,
+        864,
+        489
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1222",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1438.803,
+      "source": {
+        "file": "V048-frame.jpg",
+        "sha256": "f5c06153274cee02473fa075f2ffd02ddecdaeaadb50dc2934fc2087ea2b9109"
+      },
+      "bibs": [
+        {
+          "box": [
+            24,
+            100,
+            90,
+            145
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            760,
+            321,
+            826,
+            366
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V050/person",
+      "case_id": "V050",
+      "file": "V050-person.png",
+      "file_sha256": "92ceec9da6f983516a392cf37c9c052a5408dda366d31eec76a65a2e4f33825a",
+      "pixel_sha256": "df5f63310711dd7e813cfc7b738347ae6fa874ad8fc3338457e3d22948956f41",
+      "width": 141,
+      "height": 300,
+      "crop_bbox": [
+        626,
+        144,
+        767,
+        444
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1031",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1392.306,
+      "source": {
+        "file": "V050-crop.jpg",
+        "sha256": "20d61f43c7eb2e73577a4a3c7382966f59bc24bc510a854819b020f7570100b1"
+      },
+      "bibs": [
+        {
+          "box": [
+            54,
+            152,
+            101,
+            189
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            680,
+            296,
+            727,
+            333
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V050/ocr",
+      "case_id": "V050",
+      "file": "V050-ocr.png",
+      "file_sha256": "5d08e6937d0be80fa22c5a0a80a097ac161fd646880eaab3f844eae2b41696b2",
+      "pixel_sha256": "47bb3f19402445b19848fd9ba23c2ee873f48ad85c632b393a719c69478da189",
+      "width": 81,
+      "height": 175,
+      "crop_bbox": [
+        656,
+        206,
+        737,
+        381
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1031",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1392.306,
+      "source": {
+        "file": "V050-frame.jpg",
+        "sha256": "223c096221765c6f08e66b14659940ffdb9944927e03ae1a4cbeea2e8a2d581e"
+      },
+      "bibs": [
+        {
+          "box": [
+            24,
+            90,
+            71,
+            127
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            680,
+            296,
+            727,
+            333
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V051/person",
+      "case_id": "V051",
+      "file": "V051-person.png",
+      "file_sha256": "69b78e01a61774c16a88cd6559c5efac025417429b7f89bb3e5350aca9296b54",
+      "pixel_sha256": "05ee321baee4c82e4d015253c1d4ffc5ecb0ba2a1e6c692d61acfe8a7c35db5a",
+      "width": 197,
+      "height": 468,
+      "crop_bbox": [
+        697,
+        108,
+        894,
+        576
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1082",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1399.206,
+      "source": {
+        "file": "V051-crop.jpg",
+        "sha256": "517f193be32fafb0a21696da09a92dca2f557ad8f852063a7e8eca9ef714d08b"
+      },
+      "bibs": [
+        {
+          "box": [
+            58,
+            185,
+            111,
+            225
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            755,
+            293,
+            808,
+            333
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V051/ocr",
+      "case_id": "V051",
+      "file": "V051-ocr.png",
+      "file_sha256": "e1bbe7501379377a3cae50b97236873a8c3a7c371164998eb8cb9b076435cc89",
+      "pixel_sha256": "f897abd804456028984551de6cc871bbea85c376907676b9e526546310afeda3",
+      "width": 132,
+      "height": 292,
+      "crop_bbox": [
+        729,
+        196,
+        861,
+        488
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1082",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1399.206,
+      "source": {
+        "file": "V051-frame.jpg",
+        "sha256": "957e2e9bb41ca90194f550ae44d33d4d0e6e4459f9e669e01a45b42540e262b7"
+      },
+      "bibs": [
+        {
+          "box": [
+            26,
+            97,
+            79,
+            137
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            755,
+            293,
+            808,
+            333
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V052/person",
+      "case_id": "V052",
+      "file": "V052-person.png",
+      "file_sha256": "1f18d5da443cc887650d5a7404b7555d4d36010d735c39e85ebc93e90632433b",
+      "pixel_sha256": "1de9d3619d6225537484749d1e468c1bcfcb5607eb1e9fa555802b1d1cd81478",
+      "width": 177,
+      "height": 409,
+      "crop_bbox": [
+        633,
+        164,
+        810,
+        573
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1060",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1389.553,
+      "source": {
+        "file": "V052-crop.jpg",
+        "sha256": "4f8de19118fe574170d35fcec41d1f271fa9e46b8f97eff0c933210ad3b0ea7c"
+      },
+      "bibs": [
+        {
+          "box": [
+            71,
+            181,
+            128,
+            218
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            704,
+            345,
+            761,
+            382
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V052/ocr",
+      "case_id": "V052",
+      "file": "V052-ocr.png",
+      "file_sha256": "e540603ec6bebbedda5fbd41ee85bd3bd18c16b6ae398fe51804fa08b960d37f",
+      "pixel_sha256": "45fe166502983b93153dd677508e2f8933837cccf2a4bb378c97e9af517774f0",
+      "width": 113,
+      "height": 251,
+      "crop_bbox": [
+        665,
+        243,
+        778,
+        494
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1060",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1389.553,
+      "source": {
+        "file": "V052-frame.jpg",
+        "sha256": "426e8eb42a1b81cb16f40700597115e1dce39f0de114d4af5d8863e2c52f38e5"
+      },
+      "bibs": [
+        {
+          "box": [
+            39,
+            102,
+            96,
+            139
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            704,
+            345,
+            761,
+            382
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V054/person",
+      "case_id": "V054",
+      "file": "V054-person.png",
+      "file_sha256": "2b3bb8b6e51d31ea5a48b121eb6bb0748ced37a7c2faa1236bb04067e0df3ff6",
+      "pixel_sha256": "648793ccb2b0580e63ddd450499c3b89b69d8fdcca1e5fc92eb2c124d2d7e7c1",
+      "width": 202,
+      "height": 459,
+      "crop_bbox": [
+        522,
+        19,
+        724,
+        478
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-3625",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5330.646,
+      "source": {
+        "file": "V054-crop.jpg",
+        "sha256": "c6814f6e2f5a992c771a6be7334599c1cb20b9d87a78ec711dbbad03e437990c"
+      },
+      "bibs": [
+        {
+          "box": [
+            72,
+            201,
+            122,
+            228
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            594,
+            220,
+            644,
+            247
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V054/ocr",
+      "case_id": "V054",
+      "file": "V054-ocr.png",
+      "file_sha256": "4bf6421ee8a060a5785d8cc61e5e52eb883f3fabddc70d932efe4d0e220377ef",
+      "pixel_sha256": "1d57fad3e43b63f151db98ab3e7601690843b876eb33d829253f8120caddb88c",
+      "width": 136,
+      "height": 286,
+      "crop_bbox": [
+        555,
+        105,
+        691,
+        391
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-3625",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5330.646,
+      "source": {
+        "file": "V054-frame.jpg",
+        "sha256": "566548acaf708543ca1df5c4b8a0e4b842fb16f978c4f4858660287aafd51794"
+      },
+      "bibs": [
+        {
+          "box": [
+            39,
+            115,
+            89,
+            142
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            594,
+            220,
+            644,
+            247
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V057/person",
+      "case_id": "V057",
+      "file": "V057-person.png",
+      "file_sha256": "5a5877690bc7eabb5f91147fea4405037e0437feca752f40134d61d118e43f68",
+      "pixel_sha256": "45ce0e175f4f236900b50bebd7442409426a218f2ba8550e8085256f8b6e6c6d",
+      "width": 133,
+      "height": 258,
+      "crop_bbox": [
+        650,
+        145,
+        783,
+        403
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-566",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 691.759,
+      "source": {
+        "file": "V057-crop.jpg",
+        "sha256": "d3f8901c627e69d4b8ac1ac3f8525b552a66738fdf633f841b207e360a9076c1"
+      },
+      "bibs": [
+        {
+          "box": [
+            41,
+            108,
+            76,
+            140
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            691,
+            253,
+            726,
+            285
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V057/ocr",
+      "case_id": "V057",
+      "file": "V057-ocr.png",
+      "file_sha256": "5b283b7e8f00c53effa4f9ca5d6e5758fa18c10ac24c6e2afe94eaddff34f668",
+      "pixel_sha256": "de28c9502ef0729cc29dbbe0936462864778db625ff22ade71dbe9c732c3390c",
+      "width": 75,
+      "height": 146,
+      "crop_bbox": [
+        679,
+        201,
+        754,
+        347
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-566",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 691.759,
+      "source": {
+        "file": "V057-frame.jpg",
+        "sha256": "fed099214b1a04d1a1918d78efd01968a755668f7db2f4fddf144be0fb2c341c"
+      },
+      "bibs": [
+        {
+          "box": [
+            12,
+            52,
+            47,
+            84
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            691,
+            253,
+            726,
+            285
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V058/person",
+      "case_id": "V058",
+      "file": "V058-person.png",
+      "file_sha256": "35265d93e88dd3df2883f97d1788143c359322ca76db89f0b15c02c03edb99ed",
+      "pixel_sha256": "735f2e402b17e8f29146e3a096427a35172d106acfddda1b0d0b9def98ff5b9f",
+      "width": 176,
+      "height": 342,
+      "crop_bbox": [
+        414,
+        174,
+        590,
+        516
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-615",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 729.511,
+      "source": {
+        "file": "V058-crop.jpg",
+        "sha256": "1fbdf7f1618afb11cee5447e998353124959470a7178e088d645e37f3e0e05d1"
+      },
+      "bibs": [
+        {
+          "box": [
+            56,
+            139,
+            111,
+            182
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            470,
+            313,
+            525,
+            356
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V058/ocr",
+      "case_id": "V058",
+      "file": "V058-ocr.png",
+      "file_sha256": "9444de44a9ae534aa91450a5d75d5accea2621b2ead18b63d5cd79e38b90193b",
+      "pixel_sha256": "b938c4c8ce373132986d07007b2e843c80077a607b4aa2c860f64d2eaee57415",
+      "width": 113,
+      "height": 204,
+      "crop_bbox": [
+        446,
+        243,
+        559,
+        447
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-615",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 729.511,
+      "source": {
+        "file": "V058-frame.jpg",
+        "sha256": "d1d992f88d02405ffc56e706e17c2182aa787aa77ecd7ea9d4ee53c23b6153e4"
+      },
+      "bibs": [
+        {
+          "box": [
+            24,
+            70,
+            79,
+            113
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            470,
+            313,
+            525,
+            356
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V059/person",
+      "case_id": "V059",
+      "file": "V059-person.png",
+      "file_sha256": "7ea4eab931ceec6453da38f5b283c38c8fecb9317e45c5b082ca928186b2a4bd",
+      "pixel_sha256": "a3a5f39539e9677c824bddfa5ed7c2513a1b817a8f378e2084eb00832fcbff03",
+      "width": 323,
+      "height": 705,
+      "crop_bbox": [
+        335,
+        15,
+        658,
+        720
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1026",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1382.381,
+      "source": {
+        "file": "V059-crop.jpg",
+        "sha256": "b085ba5db479e5daa19d2a3355e6ce242af3bf7e21c01ee68d6401e23da8e6d1"
+      },
+      "bibs": [
+        {
+          "box": [
+            148,
+            436,
+            302,
+            530
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            483,
+            451,
+            637,
+            545
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V059/ocr",
+      "case_id": "V059",
+      "file": "V059-ocr.png",
+      "file_sha256": "f214e737505548129ed5ddc832a643a7a53e4646a08e6034aee623083de6e0ca",
+      "pixel_sha256": "74dd2083686ca228906dc3fda5c447ae862168d351a5d4cdf688ad16b2a42076",
+      "width": 245,
+      "height": 472,
+      "crop_bbox": [
+        374,
+        141,
+        619,
+        613
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1026",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1382.381,
+      "source": {
+        "file": "V059-frame.jpg",
+        "sha256": "a57dd03fd8e86063823821d3a134f5f29a3ab238c86c12878463e1cbf8c2a778"
+      },
+      "bibs": [
+        {
+          "box": [
+            109,
+            310,
+            245,
+            404
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            483,
+            451,
+            637,
+            545
+          ],
+          "visible_fraction": 0.8831168831168831
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 0.8831168831168831
+    },
+    {
+      "image_id": "V060/person",
+      "case_id": "V060",
+      "file": "V060-person.png",
+      "file_sha256": "0f860fd527de8e379716508b8d86a8608ffb694f273e110c2fb833c03587136f",
+      "pixel_sha256": "10906c7ac0dfe25e4b2377a0869864072b42ebbe2ed65a30b8dbeba727ed683a",
+      "width": 192,
+      "height": 448,
+      "crop_bbox": [
+        689,
+        129,
+        881,
+        577
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1073",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1396.963,
+      "source": {
+        "file": "V060-crop.jpg",
+        "sha256": "47f1c1f7fed3be1631c46cf95d225fae888ac26d3665de190609942de7260f4c"
+      },
+      "bibs": [
+        {
+          "box": [
+            64,
+            176,
+            120,
+            217
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            753,
+            305,
+            809,
+            346
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V060/ocr",
+      "case_id": "V060",
+      "file": "V060-ocr.png",
+      "file_sha256": "d6d0cdb4141a504ccbc8d07026a4b4bbfd36733979da89d3c292cd42bbd3ca46",
+      "pixel_sha256": "a16995dc28f0698bffcacfb3fc1a814372c12b5df01ac7b40f341c7b3b50159c",
+      "width": 127,
+      "height": 278,
+      "crop_bbox": [
+        721,
+        214,
+        848,
+        492
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1073",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1396.963,
+      "source": {
+        "file": "V060-frame.jpg",
+        "sha256": "95ca7c92875ee048940755fe527dfe4d47b370cc9b4213878a7c3d2596d79c1c"
+      },
+      "bibs": [
+        {
+          "box": [
+            32,
+            91,
+            88,
+            132
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            753,
+            305,
+            809,
+            346
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V061/person",
+      "case_id": "V061",
+      "file": "V061-person.png",
+      "file_sha256": "bab59c8a6592337516a3acb82d572c173c6f2c58d31d90920f78cd591e647c2a",
+      "pixel_sha256": "e3fb21bb692b751fee6667c3f4ef61a50f5a1dfb097c63b063d29128d9d183c5",
+      "width": 178,
+      "height": 392,
+      "crop_bbox": [
+        893,
+        132,
+        1071,
+        524
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1243",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1449.17,
+      "source": {
+        "file": "V061-crop.jpg",
+        "sha256": "eaf0938d90071a00e59c914d104509b1356d5a98a871de6d850a0829c61b7c63"
+      },
+      "bibs": [
+        {
+          "box": [
+            62,
+            162,
+            116,
+            199
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            955,
+            294,
+            1009,
+            331
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V061/ocr",
+      "case_id": "V061",
+      "file": "V061-ocr.png",
+      "file_sha256": "16645dce6b024f581f737d12147bb24e4c38af7491e8e71b1a69ed6a0157cbc6",
+      "pixel_sha256": "9f2c5ce06d4ef71396e643b5197b5cf7a46feee3618ce60a4fe869aa0f97a562",
+      "width": 115,
+      "height": 239,
+      "crop_bbox": [
+        924,
+        208,
+        1039,
+        447
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1243",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1449.17,
+      "source": {
+        "file": "V061-frame.jpg",
+        "sha256": "2a8a48a018f198a65aed5601fb2fae7478251fad3479b2a91a5bdf16d8848eb2"
+      },
+      "bibs": [
+        {
+          "box": [
+            31,
+            86,
+            85,
+            123
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            955,
+            294,
+            1009,
+            331
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V062/person",
+      "case_id": "V062",
+      "file": "V062-person.png",
+      "file_sha256": "cc63eb700eb2f0f16654be09de144b533c4d956b0a926ed8ebc3cf2bf0c63f58",
+      "pixel_sha256": "47212106c93c19b8a08daaee3f26b16ff808a352ded9e72c63d99715bdebeda4",
+      "width": 203,
+      "height": 474,
+      "crop_bbox": [
+        661,
+        23,
+        864,
+        497
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1763",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2227.926,
+      "source": {
+        "file": "V062-crop.jpg",
+        "sha256": "9eae67804916149d0f5a0cb9256e15e917d5298b3b6bd36219bd8858efab5492"
+      },
+      "bibs": [
+        {
+          "box": [
+            81,
+            206,
+            138,
+            247
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            742,
+            229,
+            799,
+            270
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V062/ocr",
+      "case_id": "V062",
+      "file": "V062-ocr.png",
+      "file_sha256": "33bb7b6bd7fb6ab43e8dae3fe3f4eb46e0f744fd7eeb79386b538054d3a40ad2",
+      "pixel_sha256": "3a6caf83c7d47c38126a86bbe4a17df6e4ad07727fba948815d75226f825b242",
+      "width": 139,
+      "height": 296,
+      "crop_bbox": [
+        693,
+        112,
+        832,
+        408
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1763",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2227.926,
+      "source": {
+        "file": "V062-frame.jpg",
+        "sha256": "3f4a70c4b71b12407c2db3e486d3a22626f84303bb9d9f98b2ae78f204f08ece"
+      },
+      "bibs": [
+        {
+          "box": [
+            49,
+            117,
+            106,
+            158
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "historical_reference",
+          "full_frame_box": [
+            742,
+            229,
+            799,
+            270
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": false,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "V012/person",
+      "case_id": "V012",
+      "file": "V012-person.png",
+      "file_sha256": "0783f54b0969dee8fd033d59c831a1905d1227eac307027de6fd6909f1d8cfb4",
+      "pixel_sha256": "368e2c696d963e3280fbb06949bfa38c6270e6cc5ad673ad40f6fa4b9c767a1d",
+      "width": 84,
+      "height": 151,
+      "crop_bbox": [
+        1193,
+        102,
+        1277,
+        253
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-989",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1332.486,
+      "source": {
+        "file": "V012-crop.jpg",
+        "sha256": "007d5093c51977e0c4f55b7e640b9405a058b9cb3b0124584d71a36c3f6cc252"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            26.0,
+            100.30000000000001,
+            48.700000000000045,
+            110.6
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V012/ocr",
+      "case_id": "V012",
+      "file": "V012-ocr.png",
+      "file_sha256": "dbe8f7c04d4b20f7c8d0469f0165215002be0ce01eae9b3cd6b6c2856223f8ce",
+      "pixel_sha256": "d886fa39d4f9db5bf90b6de5eba728564e617a95aaadec5dc39efd2e942d9a71",
+      "width": 31,
+      "height": 71,
+      "crop_bbox": [
+        1219,
+        142,
+        1250,
+        213
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-989",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1332.486,
+      "source": {
+        "file": "V012-frame.jpg",
+        "sha256": "f30d6daf36269993f76feacac3abd1dff015a40bed525a21119af3709a8af667"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0.0,
+            60.30000000000001,
+            22.700000000000045,
+            70.6
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V015/person",
+      "case_id": "V015",
+      "file": "V015-person.png",
+      "file_sha256": "eec3dfafde472a6a22e1fb103952ec3edbb498549657641fa04a2c1768019978",
+      "pixel_sha256": "81524db545d6d763f06651929bcb8c42d63a82264cffe198d366993b03a76f12",
+      "width": 167,
+      "height": 582,
+      "crop_bbox": [
+        178,
+        19,
+        345,
+        601
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-3187",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4450.568,
+      "source": {
+        "file": "V015-crop.jpg",
+        "sha256": "57e53b3f2c00b70f3b2fce5a4a0fdf095d7c7d61cd4cbcdf4598d56120b9e6bd"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            31.0,
+            105.0,
+            52.5,
+            117.6
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V015/ocr",
+      "case_id": "V015",
+      "file": "V015-ocr.png",
+      "file_sha256": "533eba3de67ffb5cd4c17fc689943c22f08aa49a6489ba14e49387120753de1a",
+      "pixel_sha256": "b4b75b1c4bf8d48f463c0fa95eb04e077c199b5cff9d04bf7eb9bbaa18feef5f",
+      "width": 105,
+      "height": 372,
+      "crop_bbox": [
+        209,
+        124,
+        314,
+        496
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-3187",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4450.568,
+      "source": {
+        "file": "V015-frame.jpg",
+        "sha256": "0334785ab1322c9eb24e1f7f8d715d7bc05bbec1565adf67af5247fcc1606e7e"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            21.5,
+            12.599999999999994
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V026/person",
+      "case_id": "V026",
+      "file": "V026-person.png",
+      "file_sha256": "14f54ce1e3adffb6854ae1ea4086ba82de1cfc3e126c37b33960f56ba0b2738a",
+      "pixel_sha256": "a702ac784ab633d23f0781aba4ad74d5d5dc1cb391d29240b3ec217a5f5fc07b",
+      "width": 64,
+      "height": 160,
+      "crop_bbox": [
+        1216,
+        100,
+        1280,
+        260
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-2729",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 3420.498,
+      "source": {
+        "file": "V026-crop.jpg",
+        "sha256": "51679ea88afeaaa4b098543c27d468959df47845e3c787dad79cff43f7723480"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            38.5,
+            106.6,
+            57.0,
+            117.0
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V026/ocr",
+      "case_id": "V026",
+      "file": "V026-ocr.png",
+      "file_sha256": "2f8cbc2ec4a5d0d008480ac0223725f3a03f0e2a90f1a58ee96043d5d30de6db",
+      "pixel_sha256": "f1ffaa0e8e403c3bbdff7aa5d4477091ba9cff40574919178360a22969d2b25a",
+      "width": 36,
+      "height": 78,
+      "crop_bbox": [
+        1244,
+        141,
+        1280,
+        219
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-2729",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 3420.498,
+      "source": {
+        "file": "V026-frame.jpg",
+        "sha256": "b377d65988a7fd8a93071f7e38bd8152a17ceda09d006b33aa70badaf755c75f"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            10.5,
+            65.6,
+            29.0,
+            76.0
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V035/person",
+      "case_id": "V035",
+      "file": "V035-person.png",
+      "file_sha256": "a950a641cbfb51de2e4a52a31d863c0d1f04c64e4f3f181aeb0e438c51a5f32c",
+      "pixel_sha256": "007615afa0e3f7f364ab5f8bf44c1cc3b4e37d29288e278cbe62be09c2201e30",
+      "width": 184,
+      "height": 590,
+      "crop_bbox": [
+        551,
+        51,
+        735,
+        641
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-3361",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4906.327,
+      "source": {
+        "file": "V035-crop.jpg",
+        "sha256": "ac7b72ff432a3d52abe688577ec5109f0129371857702f058c8e4188c5fc2202"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            83.60000000000002,
+            388.5,
+            89.5,
+            394.4
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V035/ocr",
+      "case_id": "V035",
+      "file": "V035-ocr.png",
+      "file_sha256": "4a04106ff6a86c4799c22f80d17240c1655b6326c35c6cecda8bc4d7ed6d4319",
+      "pixel_sha256": "f2e2eb68bf606646a98074b23a13d5ce0925b20c2da9ad43881a9f8767885b5d",
+      "width": 121,
+      "height": 378,
+      "crop_bbox": [
+        582,
+        157,
+        703,
+        535
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-3361",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4906.327,
+      "source": {
+        "file": "V035-frame.jpg",
+        "sha256": "631c841c0201a9885a278091d4f82ffa6f16c54be0a5d2edd83eb9f99966870e"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            52.60000000000002,
+            282.5,
+            58.5,
+            288.4
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V037/person",
+      "case_id": "V037",
+      "file": "V037-person.png",
+      "file_sha256": "2f7ab483371635a5c0c4ec927739aa1b01069f66449540bea4a60042d97c27cf",
+      "pixel_sha256": "4cdc6d7c457d9eb39b9a44c8738715cad6e33e3581a37f3118981f09ceecc2b6",
+      "width": 173,
+      "height": 427,
+      "crop_bbox": [
+        886,
+        47,
+        1059,
+        474
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-3135",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4334.428,
+      "source": {
+        "file": "V037-crop.jpg",
+        "sha256": "efe69fc84e7b52cf27d411778304ed50f471aae0b5a0be101630e52f7c686723"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            86.5,
+            312.9,
+            142.0,
+            339.1
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V037/ocr",
+      "case_id": "V037",
+      "file": "V037-ocr.png",
+      "file_sha256": "2f17c81a8755f24096bf79e5a4782309a08f17d579d81fb30e1529c8515eab5c",
+      "pixel_sha256": "105d8c1de231deb77b265c381461cb59106d235fbc3a493ffc0bc672f55e32ff",
+      "width": 111,
+      "height": 265,
+      "crop_bbox": [
+        917,
+        128,
+        1028,
+        393
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-3135",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 4334.428,
+      "source": {
+        "file": "V037-frame.jpg",
+        "sha256": "33ad01d776133abe5585d9e7c390291bf24c523cfcd9a729a1a00ed302ee941f"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            55.5,
+            231.89999999999998,
+            111.0,
+            258.1
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V038/person",
+      "case_id": "V038",
+      "file": "V038-person.png",
+      "file_sha256": "51aaa1d7b79b39aa4a73ac37e97e079dbd296acf112ecd4975537d74a0ca2041",
+      "pixel_sha256": "ebc68532502df93ad22c1400ec171d177ce021871ffd0702a230050cd52f9ae0",
+      "width": 93,
+      "height": 173,
+      "crop_bbox": [
+        1088,
+        88,
+        1181,
+        261
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-970",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1324.974,
+      "source": {
+        "file": "V038-crop.jpg",
+        "sha256": "28e81df5d2f5bc290b5ee9b822a8e1cd09465f4d8290a1601fa42dfa8d8b5f9e"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            27.0,
+            69.0,
+            52.0,
+            79.9
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V038/ocr",
+      "case_id": "V038",
+      "file": "V038-ocr.png",
+      "file_sha256": "690877c7917d54293d2d0e4ad91abe50cb9880daf8dccf085f87ca702540bc0f",
+      "pixel_sha256": "5bfb4b0afd589d624aa714b6fe204806f1cc034d139a1af7fce492bd4f169705",
+      "width": 39,
+      "height": 85,
+      "crop_bbox": [
+        1115,
+        132,
+        1154,
+        217
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-970",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1324.974,
+      "source": {
+        "file": "V038-frame.jpg",
+        "sha256": "e0afff46a22d554a50417f1cbfd5f1145938b09e5d87d2faa1636394d5966b9c"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0.0,
+            25.0,
+            25.0,
+            35.900000000000006
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V041/person",
+      "case_id": "V041",
+      "file": "V041-person.png",
+      "file_sha256": "4063baa481fee3166a0e70af1aea6189de34c63e5fe5cafdef3c29d92696f425",
+      "pixel_sha256": "3bcbd1bae38169faa2fe9d36e57e95ebc7a7c69ed5a11548b611dbb599a00316",
+      "width": 180,
+      "height": 499,
+      "crop_bbox": [
+        0,
+        221,
+        180,
+        720
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-241",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 175.094,
+      "source": {
+        "file": "V041-crop.jpg",
+        "sha256": "90ebef3c3da03afece7b10999d69e0ccaec2d045abefbe832b44906ad0b43d40"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            58.5,
+            111.19999999999999,
+            85.8,
+            135.10000000000002
+          ],
+          "category": "plate",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V041/ocr",
+      "case_id": "V041",
+      "file": "V041-ocr.png",
+      "file_sha256": "9e1703775255f26b7fd0947c456c311c1a531275318f6240b0ed7f91b2ec1501",
+      "pixel_sha256": "8c42aa59f19cf98a9420f7b56ff5be792de0e6740995654b1aa69f82a5b4f996",
+      "width": 146,
+      "height": 328,
+      "crop_bbox": [
+        0,
+        316,
+        146,
+        644
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-241",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 175.094,
+      "source": {
+        "file": "V041-frame.jpg",
+        "sha256": "d224344a83ad593f5b3b41b44bb9cd00f0e815dd5efd64ad8df9b44e82f5ffed"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            58.5,
+            16.19999999999999,
+            85.8,
+            40.10000000000002
+          ],
+          "category": "plate",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V047/person",
+      "case_id": "V047",
+      "file": "V047-person.png",
+      "file_sha256": "d404de0214985cd5c38383e16fb131fbed08032d77af1f703121108de94dd18d",
+      "pixel_sha256": "00a9f4a6c53cd7ee6601884a35e9af74c0b92011b1f91f862de5314c9fc7c2aa",
+      "width": 191,
+      "height": 367,
+      "crop_bbox": [
+        343,
+        74,
+        534,
+        441
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-1039",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1380.614,
+      "source": {
+        "file": "V047-crop.jpg",
+        "sha256": "d3e6cf53e2022d68cd220010f9b0f9e8e0537792920114bcd6e16e1334bad951"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            58.10000000000002,
+            261.2,
+            66.69999999999999,
+            265.8
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V047/ocr",
+      "case_id": "V047",
+      "file": "V047-ocr.png",
+      "file_sha256": "1ef971e28ef4c3b3536d4f87887661974173399ea46d84dadc531f2a22de785f",
+      "pixel_sha256": "ac6d4c81baabea4658a5c36239ec24f4de3b579624ef1d55fe662fbface15f34",
+      "width": 127,
+      "height": 221,
+      "crop_bbox": [
+        375,
+        147,
+        502,
+        368
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-1039",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1380.614,
+      "source": {
+        "file": "V047-frame.jpg",
+        "sha256": "45252351715408e26126d0bbd6ea631c764b9aff1e18ee9ed32cf664e03c7c3b"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            26.100000000000023,
+            188.2,
+            34.69999999999999,
+            192.8
+          ],
+          "category": "clothing_or_body",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V049/person",
+      "case_id": "V049",
+      "file": "V049-person.png",
+      "file_sha256": "d835a80f0d96952d9a4a69b71d140003e349337df1fdcca1c440bab8be0dc9ba",
+      "pixel_sha256": "1cb62cbe0c3ebaa280fc6802520927233e028778193427700e8e76d4fe7ef20e",
+      "width": 112,
+      "height": 206,
+      "crop_bbox": [
+        925,
+        66,
+        1037,
+        272
+      ],
+      "mode": "person",
+      "subset": "old21",
+      "group_id": "old-track-3696",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5450.083,
+      "source": {
+        "file": "V049-crop.jpg",
+        "sha256": "35dcfc083f7011a1cfa17f0e107fb44089a6b61e411207b99180c3bae8faef24"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            65.70000000000005,
+            123.4,
+            80.20000000000005,
+            130.2
+          ],
+          "category": "plate",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "V049/ocr",
+      "case_id": "V049",
+      "file": "V049-ocr.png",
+      "file_sha256": "df2b93ea6557c15f01dacc2a1b0512982f24489365e6c468ab34030f8e3e3bcb",
+      "pixel_sha256": "4eba36c32b1d38ad05758d93fbd7b4931a8a2d35a4e1fd16208df8b7a3c8bda5",
+      "width": 55,
+      "height": 109,
+      "crop_bbox": [
+        953,
+        115,
+        1008,
+        224
+      ],
+      "mode": "ocr",
+      "subset": "old21",
+      "group_id": "old-track-3696",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5450.083,
+      "source": {
+        "file": "V049-frame.jpg",
+        "sha256": "10ca418334bce98e1d9a5c93198680beaa02faa35fbffb722a47e45d0a0240f3"
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            37.700000000000045,
+            74.4,
+            52.200000000000045,
+            81.19999999999999
+          ],
+          "category": "plate",
+          "note": "historical visually reviewed non-bib OCR source"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E01/person",
+      "case_id": "E01",
+      "file": "E01-person.png",
+      "file_sha256": "f0749ec502fd59126a3ea574e9d673126f2a40f8438ec164980e25426ba8dc81",
+      "pixel_sha256": "d6a2e0f1df7abf199453ce7bbcecddfd5cdc045ae7dde215edaa23935248f0b1",
+      "width": 161,
+      "height": 349,
+      "crop_bbox": [
+        758,
+        106,
+        919,
+        455
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib325",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 1412.876,
+      "source": {
+        "source_file": "linda-positive-search/P325--03.png",
+        "source_sha256": "ff330916faa51b786b8a2a8de068428c4a0392ec34c9fad9ca745feeaf05dc9c",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 225.856911
+      },
+      "bibs": [
+        {
+          "box": [
+            68,
+            149,
+            115,
+            185
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial",
+          "full_frame_box": [
+            826,
+            255,
+            873,
+            291
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E01/ocr",
+      "case_id": "E01",
+      "file": "E01-ocr.png",
+      "file_sha256": "5527cffd6d72cd55023d89dfe59b06482138f6122dae26e34326609bcc4711c1",
+      "pixel_sha256": "d7c4b71b2ad3ca29e55ab248017f22eab4d89ae2b6ae945cb7d8e6eb1bc6a630",
+      "width": 100,
+      "height": 210,
+      "crop_bbox": [
+        788,
+        175,
+        888,
+        385
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib325",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 1412.876,
+      "source": {
+        "source_file": "linda-positive-search/P325--03.png",
+        "source_sha256": "ff330916faa51b786b8a2a8de068428c4a0392ec34c9fad9ca745feeaf05dc9c",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 225.856911
+      },
+      "bibs": [
+        {
+          "box": [
+            38,
+            80,
+            85,
+            116
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial",
+          "full_frame_box": [
+            826,
+            255,
+            873,
+            291
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E02/person",
+      "case_id": "E02",
+      "file": "E02-person.png",
+      "file_sha256": "248e6a6f7a98422aefb3e68161c7b88169731294b60fa062eec9728063bbbdda",
+      "pixel_sha256": "baa080a71bf37713197ce0bd658aff3fa1c65ffbd942689fd952be7dba3eb684",
+      "width": 172,
+      "height": 347,
+      "crop_bbox": [
+        725,
+        131,
+        897,
+        478
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib324",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1402.676,
+      "source": {
+        "source_file": "linda-positive-search/P324-+01.png",
+        "source_sha256": "143848ad14dab395411f40de2745a2ac8597af0844878b173c53e0b9a475c3d8",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 215.660211
+      },
+      "bibs": [
+        {
+          "box": [
+            56,
+            138,
+            111,
+            180
+          ],
+          "owner": "query_person",
+          "bib": "324",
+          "readability": "readable",
+          "full_frame_box": [
+            781,
+            269,
+            836,
+            311
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E02/ocr",
+      "case_id": "E02",
+      "file": "E02-ocr.png",
+      "file_sha256": "2682a76a37a8cec141fe706a39c13c958774f358ccdc67a74b7ff82a10f8b378",
+      "pixel_sha256": "f552790d954dff345a8fc2666ce8ef95f4d709331b743f7eff0de7df06c9a8af",
+      "width": 109,
+      "height": 208,
+      "crop_bbox": [
+        756,
+        200,
+        865,
+        408
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib324",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1402.676,
+      "source": {
+        "source_file": "linda-positive-search/P324-+01.png",
+        "source_sha256": "143848ad14dab395411f40de2745a2ac8597af0844878b173c53e0b9a475c3d8",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 215.660211
+      },
+      "bibs": [
+        {
+          "box": [
+            25,
+            69,
+            80,
+            111
+          ],
+          "owner": "query_person",
+          "bib": "324",
+          "readability": "readable",
+          "full_frame_box": [
+            781,
+            269,
+            836,
+            311
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E03/person",
+      "case_id": "E03",
+      "file": "E03-person.png",
+      "file_sha256": "930b6e1176dabeaff5c8018ed495645ab225e0c3eb90fbd630439b6861269e0b",
+      "pixel_sha256": "4aec7d34d4f3259b31ea1532ce2e8ce68ee3dfbf1bd654aadf77fade9db4408b",
+      "width": 237,
+      "height": 621,
+      "crop_bbox": [
+        720,
+        0,
+        957,
+        621
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib114",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5608.776,
+      "source": {
+        "source_file": "linda-positive-search/P114-+01.png",
+        "source_sha256": "0da2d259e5f6da9a196d291d8a4bfaccc43fe946b5d0e61034add599b757ce9d",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 209.882067
+      },
+      "bibs": [
+        {
+          "box": [
+            51,
+            255,
+            120,
+            304
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "readable",
+          "full_frame_box": [
+            771,
+            255,
+            840,
+            304
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E03/ocr",
+      "case_id": "E03",
+      "file": "E03-ocr.png",
+      "file_sha256": "fb87c11bd996ad5f2e8bbfd3a39edac316a67801867750ba5cf8c9485381cea2",
+      "pixel_sha256": "df2d475b3959b3b40e9fb122b76dd15234db4658c4802fbef92f3082de268561",
+      "width": 168,
+      "height": 403,
+      "crop_bbox": [
+        754,
+        106,
+        922,
+        509
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib114",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5608.776,
+      "source": {
+        "source_file": "linda-positive-search/P114-+01.png",
+        "source_sha256": "0da2d259e5f6da9a196d291d8a4bfaccc43fe946b5d0e61034add599b757ce9d",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 209.882067
+      },
+      "bibs": [
+        {
+          "box": [
+            17,
+            149,
+            86,
+            198
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "readable",
+          "full_frame_box": [
+            771,
+            255,
+            840,
+            304
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E04/person",
+      "case_id": "E04",
+      "file": "E04-person.png",
+      "file_sha256": "f770640cad82cf9ed5a3a080407959f411fda761f86c109922303a3653d8030d",
+      "pixel_sha256": "e90b3e5fe032b80208d5b7268daf5a1d70d4bc201865877782071bc608bd0890",
+      "width": 166,
+      "height": 339,
+      "crop_bbox": [
+        710,
+        38,
+        876,
+        377
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib104",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 6385.276,
+      "source": {
+        "source_file": "linda-positive-search/P104--13.png",
+        "source_sha256": "0de7d1e6b18eeb35ae00ca7d953c6507486282a848a1f048468c2b5f3e036339",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 384.684222
+      },
+      "bibs": [
+        {
+          "box": [
+            48,
+            143,
+            83,
+            173
+          ],
+          "owner": "query_person",
+          "bib": "104",
+          "readability": "partial",
+          "full_frame_box": [
+            758,
+            181,
+            793,
+            211
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E04/ocr",
+      "case_id": "E04",
+      "file": "E04-ocr.png",
+      "file_sha256": "e115f1d5a6bdabed99509a338fa86d2469c699d39775d8cb0e097cb208a7ab23",
+      "pixel_sha256": "0c9a400c646d3269e3a2d1dc9aa067509d11fc46b42172a015e9cb0d45f2d048",
+      "width": 105,
+      "height": 202,
+      "crop_bbox": [
+        740,
+        106,
+        845,
+        308
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib104",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 6385.276,
+      "source": {
+        "source_file": "linda-positive-search/P104--13.png",
+        "source_sha256": "0de7d1e6b18eeb35ae00ca7d953c6507486282a848a1f048468c2b5f3e036339",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 384.684222
+      },
+      "bibs": [
+        {
+          "box": [
+            18,
+            75,
+            53,
+            105
+          ],
+          "owner": "query_person",
+          "bib": "104",
+          "readability": "partial",
+          "full_frame_box": [
+            758,
+            181,
+            793,
+            211
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E05/person",
+      "case_id": "E05",
+      "file": "E05-person.png",
+      "file_sha256": "82005946137330d96cbcfeb2436e82c6851ae6b99a99e13e8f8c055634b09d43",
+      "pixel_sha256": "92d66066c955183ee7caa7f52c9c228f6c33ba08c00004bd555eb49bee2f8fbc",
+      "width": 138,
+      "height": 272,
+      "crop_bbox": [
+        744,
+        74,
+        882,
+        346
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib232",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 2504.476,
+      "source": {
+        "source_file": "linda-positive-search/P232-+05.png",
+        "source_sha256": "87972ca946fa220fc2ee13cc52d3ba664aeee7ad50020e8a4e768aedd5a456b9",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 114.101067
+      },
+      "bibs": [
+        {
+          "box": [
+            53,
+            111,
+            84,
+            135
+          ],
+          "owner": "query_person",
+          "bib": "232",
+          "readability": "readable",
+          "full_frame_box": [
+            797,
+            185,
+            828,
+            209
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E05/ocr",
+      "case_id": "E05",
+      "file": "E05-ocr.png",
+      "file_sha256": "98198a5311b998e6e0188a15db6516f1505d0d89d2abdc5a1f9d46fface6a8c4",
+      "pixel_sha256": "2e0ccb116cbeeb7c332775018ee023d7e401afcd6f44a3c208c4e280079769c4",
+      "width": 79,
+      "height": 155,
+      "crop_bbox": [
+        773,
+        132,
+        852,
+        287
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib232",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 2504.476,
+      "source": {
+        "source_file": "linda-positive-search/P232-+05.png",
+        "source_sha256": "87972ca946fa220fc2ee13cc52d3ba664aeee7ad50020e8a4e768aedd5a456b9",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 114.101067
+      },
+      "bibs": [
+        {
+          "box": [
+            24,
+            53,
+            55,
+            77
+          ],
+          "owner": "query_person",
+          "bib": "232",
+          "readability": "readable",
+          "full_frame_box": [
+            797,
+            185,
+            828,
+            209
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E06/person",
+      "case_id": "E06",
+      "file": "E06-person.png",
+      "file_sha256": "7735ad06f09fc7b94047802b7d336ba89f5d2f6bb832956a661abf056cf1f0f9",
+      "pixel_sha256": "1c3ba82f788e88c7a714d353ff05e832fe396e258475bca53dd93d14d547fcb7",
+      "width": 153,
+      "height": 330,
+      "crop_bbox": [
+        779,
+        83,
+        932,
+        413
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "search222-black-front",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "occluded"
+      ],
+      "media_time": 2568.676,
+      "source": {
+        "source_file": "linda-positive-search/P222-+03.png",
+        "source_sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 178.306289
+      },
+      "bibs": [
+        {
+          "box": [
+            32,
+            139,
+            78,
+            160
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            811,
+            222,
+            857,
+            243
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E06/ocr",
+      "case_id": "E06",
+      "file": "E06-ocr.png",
+      "file_sha256": "2d84d525647dd2a68e92b513eb8e1464294f0ded3432d7c722603eae784dd872",
+      "pixel_sha256": "5bb23eb6c7c5a7713d0428c594b9aeac4c248ce70838f143f0bd5ca555ee2e59",
+      "width": 92,
+      "height": 196,
+      "crop_bbox": [
+        809,
+        150,
+        901,
+        346
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "search222-black-front",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "occluded"
+      ],
+      "media_time": 2568.676,
+      "source": {
+        "source_file": "linda-positive-search/P222-+03.png",
+        "source_sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 178.306289
+      },
+      "bibs": [
+        {
+          "box": [
+            2,
+            72,
+            48,
+            93
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            811,
+            222,
+            857,
+            243
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E07/person",
+      "case_id": "E07",
+      "file": "E07-person.png",
+      "file_sha256": "60e27e9afcf6661bf999cbb2648d441b2efd9b75f6007fb7c83c49ba385b774c",
+      "pixel_sha256": "aa3a874b6cd73b6ab98b5088d170826853993e310a9b61b27003e0fb392c4c55",
+      "width": 140,
+      "height": 273,
+      "crop_bbox": [
+        777,
+        68,
+        917,
+        341
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib538",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5238.576,
+      "source": {
+        "source_file": "linda-positive-search/P538-+01.png",
+        "source_sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 441.381078
+      },
+      "bibs": [
+        {
+          "box": [
+            43,
+            105,
+            74,
+            137
+          ],
+          "owner": "query_person",
+          "bib": "538",
+          "readability": "readable",
+          "full_frame_box": [
+            820,
+            173,
+            851,
+            205
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "box": [
+            0,
+            141,
+            14,
+            164
+          ],
+          "owner": "other_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            751,
+            209,
+            791,
+            232
+          ],
+          "visible_fraction": 0.35
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E07/ocr",
+      "case_id": "E07",
+      "file": "E07-ocr.png",
+      "file_sha256": "dc32795b2372f3af95467a9f8d1d0d8ba880aced69095a4e6d1e66f3ba6ea3c8",
+      "pixel_sha256": "3cc9241495313bf95a478ecc2cbc084f198ea29542645e1e3c1f5debe46e4bae",
+      "width": 81,
+      "height": 156,
+      "crop_bbox": [
+        806,
+        126,
+        887,
+        282
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib538",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5238.576,
+      "source": {
+        "source_file": "linda-positive-search/P538-+01.png",
+        "source_sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 441.381078
+      },
+      "bibs": [
+        {
+          "box": [
+            14,
+            47,
+            45,
+            79
+          ],
+          "owner": "query_person",
+          "bib": "538",
+          "readability": "readable",
+          "full_frame_box": [
+            820,
+            173,
+            851,
+            205
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E08/person",
+      "case_id": "E08",
+      "file": "E08-person.png",
+      "file_sha256": "2abd86c10d60f5f031cb6976a04dd5373bbbe0c16085636b6ca9feb2741f3656",
+      "pixel_sha256": "34c41be28d125aa983e06fa75e3eb90b4f393526b2efc70732030d13f56fb2a4",
+      "width": 128,
+      "height": 248,
+      "crop_bbox": [
+        931,
+        116,
+        1059,
+        364
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib506",
+      "window_kind": "person",
+      "tags": [
+        "oblique",
+        "small"
+      ],
+      "media_time": 5023.576,
+      "source": {
+        "source_file": "linda-positive-search/P506-+01.png",
+        "source_sha256": "7a3661fbc1f1016a2b1b9d0b4f97f8704524356bb574a0352c88c081dc3edab8",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 226.367533
+      },
+      "bibs": [
+        {
+          "box": [
+            43,
+            95,
+            75,
+            127
+          ],
+          "owner": "query_person",
+          "bib": "506",
+          "readability": "partial",
+          "full_frame_box": [
+            974,
+            211,
+            1006,
+            243
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E08/ocr",
+      "case_id": "E08",
+      "file": "E08-ocr.png",
+      "file_sha256": "aa6346f38d76bca6e098a2f0ba8ed21546da5a3042142c3befcd21abe63b6026",
+      "pixel_sha256": "be012e76164d05532ef3f68a74a25646f2c152eb74414c5e6b9d34b59e460619",
+      "width": 71,
+      "height": 139,
+      "crop_bbox": [
+        959,
+        170,
+        1030,
+        309
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib506",
+      "window_kind": "person",
+      "tags": [
+        "oblique",
+        "small"
+      ],
+      "media_time": 5023.576,
+      "source": {
+        "source_file": "linda-positive-search/P506-+01.png",
+        "source_sha256": "7a3661fbc1f1016a2b1b9d0b4f97f8704524356bb574a0352c88c081dc3edab8",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 226.367533
+      },
+      "bibs": [
+        {
+          "box": [
+            15,
+            41,
+            47,
+            73
+          ],
+          "owner": "query_person",
+          "bib": "506",
+          "readability": "partial",
+          "full_frame_box": [
+            974,
+            211,
+            1006,
+            243
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E09/person",
+      "case_id": "E09",
+      "file": "E09-person.png",
+      "file_sha256": "d1789b5cd32f7a984f6438a88f5052b2a66f408bd680605c440d78501a1557e6",
+      "pixel_sha256": "2295540d70c9a33aa8103bb71c445a235931d9070692bd7e389585d41ac61a10",
+      "width": 174,
+      "height": 402,
+      "crop_bbox": [
+        865,
+        55,
+        1039,
+        457
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib403",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 6257.276,
+      "source": {
+        "source_file": "linda-positive-search/P403--13.png",
+        "source_sha256": "cd95962371420557ab836f4fb456d8bbd90691b29eca77a4f61b699f769d0e38",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 256.684211
+      },
+      "bibs": [
+        {
+          "box": [
+            60,
+            153,
+            108,
+            186
+          ],
+          "owner": "query_person",
+          "bib": "403",
+          "readability": "readable",
+          "full_frame_box": [
+            925,
+            208,
+            973,
+            241
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E09/ocr",
+      "case_id": "E09",
+      "file": "E09-ocr.png",
+      "file_sha256": "092bf166b0f134928c52a92b33f3a406008d7b4de18e01cd98deffc88fd96d31",
+      "pixel_sha256": "a9588a5c606b153694c44324889ba04fac46e882f0a05cc7581bddb0a58550c4",
+      "width": 111,
+      "height": 247,
+      "crop_bbox": [
+        896,
+        132,
+        1007,
+        379
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib403",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 6257.276,
+      "source": {
+        "source_file": "linda-positive-search/P403--13.png",
+        "source_sha256": "cd95962371420557ab836f4fb456d8bbd90691b29eca77a4f61b699f769d0e38",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 256.684211
+      },
+      "bibs": [
+        {
+          "box": [
+            29,
+            76,
+            77,
+            109
+          ],
+          "owner": "query_person",
+          "bib": "403",
+          "readability": "readable",
+          "full_frame_box": [
+            925,
+            208,
+            973,
+            241
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E10/person",
+      "case_id": "E10",
+      "file": "E10-person.png",
+      "file_sha256": "4b54a812ee8a2e6771d974e50ee04d24f5704a093ad82109ca4e39b10d4e1a81",
+      "pixel_sha256": "7e92532707c30409f8dfbabbc9e90ca1d2dad8a74c75da54c8606ff2cb292fc0",
+      "width": 488,
+      "height": 652,
+      "crop_bbox": [
+        0,
+        68,
+        488,
+        720
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib401",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "media_time": 6471.076,
+      "source": {
+        "source_file": "linda-positive-search/P401--13.png",
+        "source_sha256": "c7fa88d40011133db1df88aaa3698a450d7523452ee8cd57f9ce94ab204bad44",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 470.472456
+      },
+      "bibs": [
+        {
+          "box": [
+            161,
+            458,
+            310,
+            570
+          ],
+          "owner": "query_person",
+          "bib": "401",
+          "readability": "readable",
+          "full_frame_box": [
+            161,
+            526,
+            310,
+            638
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            258,
+            86,
+            301
+          ],
+          "category": "plate",
+          "note": "foreground car behind person"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E10/ocr",
+      "case_id": "E10",
+      "file": "E10-ocr.png",
+      "file_sha256": "82494e6593709744a8b8ba5c87921d0a20aa2ea383a8ac5e90bc9ce400fa6d73",
+      "pixel_sha256": "3db82f7e002a22bccfe364095ee5556e7b792e1f2499174f258e01ee5e29d3f3",
+      "width": 398,
+      "height": 438,
+      "crop_bbox": [
+        42,
+        187,
+        440,
+        625
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib401",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "media_time": 6471.076,
+      "source": {
+        "source_file": "linda-positive-search/P401--13.png",
+        "source_sha256": "c7fa88d40011133db1df88aaa3698a450d7523452ee8cd57f9ce94ab204bad44",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 470.472456
+      },
+      "bibs": [
+        {
+          "box": [
+            119,
+            339,
+            268,
+            438
+          ],
+          "owner": "query_person",
+          "bib": "401",
+          "readability": "readable",
+          "full_frame_box": [
+            161,
+            526,
+            310,
+            638
+          ],
+          "visible_fraction": 0.8839285714285714
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            139,
+            44,
+            182
+          ],
+          "category": "plate",
+          "note": "foreground car behind person"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0.8839285714285714
+    },
+    {
+      "image_id": "E11/person",
+      "case_id": "E11",
+      "file": "E11-person.png",
+      "file_sha256": "188ae5beee1756d796fb84b8f2ecd766cd41eea6e7efe102320bd9fdaef7f99e",
+      "pixel_sha256": "63c4a17a56f398d4071cf90b6556c2b710bc0c6c312df0c68b9f26477dd434e8",
+      "width": 134,
+      "height": 293,
+      "crop_bbox": [
+        583,
+        132,
+        717,
+        425
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "search4-green-front",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "occluded",
+        "one_digit_unknown"
+      ],
+      "media_time": 114.876,
+      "source": {
+        "source_file": "linda-positive-search/P4-+01.png",
+        "source_sha256": "b120eaf5f96fc9b9a4ce52a5e13a2379ca1a23a9ac28426ae9fa57b99c3f6741",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 131.503178
+      },
+      "bibs": [
+        {
+          "box": [
+            33,
+            120,
+            71,
+            153
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            616,
+            252,
+            654,
+            285
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E11/ocr",
+      "case_id": "E11",
+      "file": "E11-ocr.png",
+      "file_sha256": "109daf62c3f73de0dee60606aed2f2c92c9782d41a715ccffcfc747d6390d467",
+      "pixel_sha256": "1bc89eee47d23457647558af1dcb6ffd65b87a3d1e8c6ef9c367c19574cec2bf",
+      "width": 75,
+      "height": 170,
+      "crop_bbox": [
+        612,
+        193,
+        687,
+        363
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "search4-green-front",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "occluded",
+        "one_digit_unknown"
+      ],
+      "media_time": 114.876,
+      "source": {
+        "source_file": "linda-positive-search/P4-+01.png",
+        "source_sha256": "b120eaf5f96fc9b9a4ce52a5e13a2379ca1a23a9ac28426ae9fa57b99c3f6741",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 131.503178
+      },
+      "bibs": [
+        {
+          "box": [
+            4,
+            59,
+            42,
+            92
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            616,
+            252,
+            654,
+            285
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E12/person",
+      "case_id": "E12",
+      "file": "E12-person.png",
+      "file_sha256": "c1d569125484d2bc7a623d3298a173a56b31692e5acc4fc1bcddb5e3346b26b2",
+      "pixel_sha256": "e9643a9a8e6859b2b5149154e225b17731de53bd6dab04679f6a0712bfbf7422",
+      "width": 191,
+      "height": 452,
+      "crop_bbox": [
+        305,
+        135,
+        496,
+        587
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "search3-blue-front",
+      "window_kind": "person",
+      "tags": [
+        "one_digit_unknown",
+        "folded"
+      ],
+      "media_time": 117.876,
+      "source": {
+        "source_file": "linda-positive-search/P3--01.png",
+        "source_sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 134.5282
+      },
+      "bibs": [
+        {
+          "box": [
+            70,
+            195,
+            144,
+            244
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial",
+          "full_frame_box": [
+            375,
+            330,
+            449,
+            379
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E12/ocr",
+      "case_id": "E12",
+      "file": "E12-ocr.png",
+      "file_sha256": "5ab02e0bae46d1d3c26c2abd0916b31132987c10692a4e48e96a6e9ea912c579",
+      "pixel_sha256": "c92a35f4b86a6fb0f212017cd6964ad60f65f8dedeb4e06e2c3e85e5932f3166",
+      "width": 126,
+      "height": 281,
+      "crop_bbox": [
+        337,
+        220,
+        463,
+        501
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "search3-blue-front",
+      "window_kind": "person",
+      "tags": [
+        "one_digit_unknown",
+        "folded"
+      ],
+      "media_time": 117.876,
+      "source": {
+        "source_file": "linda-positive-search/P3--01.png",
+        "source_sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 134.5282
+      },
+      "bibs": [
+        {
+          "box": [
+            38,
+            110,
+            112,
+            159
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial",
+          "full_frame_box": [
+            375,
+            330,
+            449,
+            379
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E13/person",
+      "case_id": "E13",
+      "file": "E13-person.png",
+      "file_sha256": "05a4982c859280f5fada8480f00608da523c06fb51bcd766c6cd2ba16ab853d4",
+      "pixel_sha256": "3dbf4d3a29699eb4bc3b3d42a91566bf36412cbf87c37a64091a28bc23da9bc4",
+      "width": 119,
+      "height": 246,
+      "crop_bbox": [
+        970,
+        101,
+        1089,
+        347
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib325",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 1410.876,
+      "source": {
+        "source_file": "linda-positive-search/P325--05.png",
+        "source_sha256": "f71afef63733f95307396a52c46a5f711c579c1b5d60e9b47360ebf4d4e7e472",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 223.851556
+      },
+      "bibs": [
+        {
+          "box": [
+            46,
+            107,
+            77,
+            131
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial",
+          "full_frame_box": [
+            1016,
+            208,
+            1047,
+            232
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E13/ocr",
+      "case_id": "E13",
+      "file": "E13-ocr.png",
+      "file_sha256": "5e91f1e2c27d1a94a9f887e6edaa2424ca7b7ccb44332f01cf386de2429b7705",
+      "pixel_sha256": "3ec56433f55933245950fe5c4de918410372f9254788aa9281d52d55646ecdb0",
+      "width": 62,
+      "height": 137,
+      "crop_bbox": [
+        998,
+        155,
+        1060,
+        292
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib325",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 1410.876,
+      "source": {
+        "source_file": "linda-positive-search/P325--05.png",
+        "source_sha256": "f71afef63733f95307396a52c46a5f711c579c1b5d60e9b47360ebf4d4e7e472",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 223.851556
+      },
+      "bibs": [
+        {
+          "box": [
+            18,
+            53,
+            49,
+            77
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial",
+          "full_frame_box": [
+            1016,
+            208,
+            1047,
+            232
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E14/person",
+      "case_id": "E14",
+      "file": "E14-person.png",
+      "file_sha256": "65efec4e91bd1c16431481be167a114e9ceb7540b0bfaf17f920924fc5752bf4",
+      "pixel_sha256": "b2af2945cc52941e19f664cda277ff8d6fbc0d487492bf60a24ca9de71c66d49",
+      "width": 131,
+      "height": 179,
+      "crop_bbox": [
+        1020,
+        107,
+        1151,
+        286
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib324",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 1398.676,
+      "source": {
+        "source_file": "linda-positive-search/P324--03.png",
+        "source_sha256": "51c50258d702f3a8060ea279492e88d306a4640f82cd7143cf6fca833ec188d1",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 211.649511
+      },
+      "bibs": [
+        {
+          "box": [
+            55,
+            78,
+            80,
+            100
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            1075,
+            185,
+            1100,
+            207
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E14/ocr",
+      "case_id": "E14",
+      "file": "E14-ocr.png",
+      "file_sha256": "9a7cdd3bdb183553eaa8510045340f73d58bcdd8ae9e03928b1b206800c3de1c",
+      "pixel_sha256": "7d3646256fec3c38a773e8c398de48032f58433fa010170e19554667421e1094",
+      "width": 72,
+      "height": 90,
+      "crop_bbox": [
+        1049,
+        151,
+        1121,
+        241
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib324",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 1398.676,
+      "source": {
+        "source_file": "linda-positive-search/P324--03.png",
+        "source_sha256": "51c50258d702f3a8060ea279492e88d306a4640f82cd7143cf6fca833ec188d1",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 211.649511
+      },
+      "bibs": [
+        {
+          "box": [
+            26,
+            34,
+            51,
+            56
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable",
+          "full_frame_box": [
+            1075,
+            185,
+            1100,
+            207
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E15/person",
+      "case_id": "E15",
+      "file": "E15-person.png",
+      "file_sha256": "a75a1cbd5ca21e9c202a7cd5e33f54487eefeef3e863a9e56cd162defdbcd5dd",
+      "pixel_sha256": "e6186740ca5eacf4c869a3418b37dadb552a29bf75391956f10a5b1d8187b4a6",
+      "width": 124,
+      "height": 257,
+      "crop_bbox": [
+        1023,
+        58,
+        1147,
+        315
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib114",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 5604.776,
+      "source": {
+        "source_file": "linda-positive-search/P114--03.png",
+        "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 205.9058
+      },
+      "bibs": [
+        {
+          "box": [
+            34,
+            112,
+            63,
+            133
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "partial",
+          "full_frame_box": [
+            1057,
+            170,
+            1086,
+            191
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E15/ocr",
+      "case_id": "E15",
+      "file": "E15-ocr.png",
+      "file_sha256": "c0acb8c8ab46801ae011fa01f0263a1c9b8d362e6bfe86be096f2f0a2feef49c",
+      "pixel_sha256": "c16f6bc9b11c3df4f6f10a1145c47e999604693b0feddf942816a350afd76746",
+      "width": 67,
+      "height": 144,
+      "crop_bbox": [
+        1051,
+        114,
+        1118,
+        258
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib114",
+      "window_kind": "person",
+      "tags": [
+        "small"
+      ],
+      "media_time": 5604.776,
+      "source": {
+        "source_file": "linda-positive-search/P114--03.png",
+        "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 205.9058
+      },
+      "bibs": [
+        {
+          "box": [
+            6,
+            56,
+            35,
+            77
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "partial",
+          "full_frame_box": [
+            1057,
+            170,
+            1086,
+            191
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E16/person",
+      "case_id": "E16",
+      "file": "E16-person.png",
+      "file_sha256": "a97dc2441834028b6d6379bdcf8fbd5841344c9a1e030319faad38be849be322",
+      "pixel_sha256": "ed2130bf76c10f7d428545450672f3b34401cdc0af3da042cf13e8671cc2a68b",
+      "width": 365,
+      "height": 720,
+      "crop_bbox": [
+        0,
+        0,
+        365,
+        720
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib217",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [
+        {
+          "box": [
+            16,
+            304,
+            150,
+            408
+          ],
+          "owner": "query_person",
+          "bib": "217",
+          "readability": "readable",
+          "full_frame_box": [
+            16,
+            304,
+            150,
+            408
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E16/ocr",
+      "case_id": "E16",
+      "file": "E16-ocr.png",
+      "file_sha256": "5dfec9072910ba18636bfbec1d0f84bdaa31cba99366a319ac8fbb8315d93ce7",
+      "pixel_sha256": "d52afe8a355cd0bfceb3f484d2c42996b8a4eb356a8c4557673cc8508dc53ebd",
+      "width": 306,
+      "height": 504,
+      "crop_bbox": [
+        17,
+        108,
+        323,
+        612
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib217",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [
+        {
+          "box": [
+            0,
+            196,
+            133,
+            300
+          ],
+          "owner": "query_person",
+          "bib": "217",
+          "readability": "readable",
+          "full_frame_box": [
+            16,
+            304,
+            150,
+            408
+          ],
+          "visible_fraction": 0.9925373134328358
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 0.9925373134328358
+    },
+    {
+      "image_id": "E17/person",
+      "case_id": "E17",
+      "file": "E17-person.png",
+      "file_sha256": "e3c840cb6501351781b472e66b77595a8565acbedb455f927f09777d1276602d",
+      "pixel_sha256": "54e291cdf5d0d3c65241e6f8383df9335cfca8a6d898a85e42752becb24cf3f5",
+      "width": 156,
+      "height": 363,
+      "crop_bbox": [
+        672,
+        86,
+        828,
+        449
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib219",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [
+        {
+          "box": [
+            58,
+            142,
+            108,
+            170
+          ],
+          "owner": "query_person",
+          "bib": "219",
+          "readability": "readable",
+          "full_frame_box": [
+            730,
+            228,
+            780,
+            256
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E17/ocr",
+      "case_id": "E17",
+      "file": "E17-ocr.png",
+      "file_sha256": "3149616cda4065448b3ad4c553cf771443e5ab23333996b67ec0204b32e26c24",
+      "pixel_sha256": "bb19a375078e3c89725815121f445aa84108411bb3518658fff14003e9f315f1",
+      "width": 95,
+      "height": 220,
+      "crop_bbox": [
+        702,
+        157,
+        797,
+        377
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib219",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [
+        {
+          "box": [
+            28,
+            71,
+            78,
+            99
+          ],
+          "owner": "query_person",
+          "bib": "219",
+          "readability": "readable",
+          "full_frame_box": [
+            730,
+            228,
+            780,
+            256
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E18/person",
+      "case_id": "E18",
+      "file": "E18-person.png",
+      "file_sha256": "f7ec0e55028d039d3212a7bd9a93254abedc8f7ab8abff9ee937a0129ee2730e",
+      "pixel_sha256": "e1e3b023f74e5a7e352c2630350754f38fd4c5fbf710b5bfd949c3d994489504",
+      "width": 225,
+      "height": 440,
+      "crop_bbox": [
+        603,
+        30,
+        828,
+        470
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib555",
+      "window_kind": "person",
+      "tags": [
+        "leg_position",
+        "folded"
+      ],
+      "media_time": 4740,
+      "source": {
+        "source_file": "linda-additional-pool/N033-frame.png",
+        "source_sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d",
+        "source_video": "2026-10-25_09-40-23-757033.mp4",
+        "source_video_pts_s": 544.707711
+      },
+      "bibs": [
+        {
+          "box": [
+            77,
+            193,
+            119,
+            232
+          ],
+          "owner": "query_person",
+          "bib": "555",
+          "readability": "readable",
+          "full_frame_box": [
+            680,
+            223,
+            722,
+            262
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E18/ocr",
+      "case_id": "E18",
+      "file": "E18-ocr.png",
+      "file_sha256": "fe61ddc1dc41d6f37e1010e5f062f8384752e176db4b9210612027a24cdf9837",
+      "pixel_sha256": "ab6bd3f7cdd510ba21a5497bce518484e53b5781b6b8f37ff49c13f9484e6bd6",
+      "width": 158,
+      "height": 273,
+      "crop_bbox": [
+        636,
+        113,
+        794,
+        386
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib555",
+      "window_kind": "person",
+      "tags": [
+        "leg_position",
+        "folded"
+      ],
+      "media_time": 4740,
+      "source": {
+        "source_file": "linda-additional-pool/N033-frame.png",
+        "source_sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d",
+        "source_video": "2026-10-25_09-40-23-757033.mp4",
+        "source_video_pts_s": 544.707711
+      },
+      "bibs": [
+        {
+          "box": [
+            44,
+            110,
+            86,
+            149
+          ],
+          "owner": "query_person",
+          "bib": "555",
+          "readability": "readable",
+          "full_frame_box": [
+            680,
+            223,
+            722,
+            262
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E19/person",
+      "case_id": "E19",
+      "file": "E19-person.png",
+      "file_sha256": "f2e130e0cfed90c3e73279b80de3739392614bcca3354095102795e7e99e672a",
+      "pixel_sha256": "e9bb23d9f07ca230eea468eecc0672d65a8410e4c32e24246e95ab391bfab57f",
+      "width": 176,
+      "height": 405,
+      "crop_bbox": [
+        767,
+        14,
+        943,
+        419
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib117",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 6060,
+      "source": {
+        "source_file": "linda-additional-pool/N036-frame.png",
+        "source_sha256": "deca6309c0ba7b6695463c7c8d4fe0b5b2e3ec460284625d3cdad7213c7729e2",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 59.411322
+      },
+      "bibs": [
+        {
+          "box": [
+            60,
+            169,
+            101,
+            200
+          ],
+          "owner": "query_person",
+          "bib": "117",
+          "readability": "readable",
+          "full_frame_box": [
+            827,
+            183,
+            868,
+            214
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E19/ocr",
+      "case_id": "E19",
+      "file": "E19-ocr.png",
+      "file_sha256": "37dc43b05264a3d7895a729356430de50db2c5449839b2e379d0506f7d8d5062",
+      "pixel_sha256": "3f3777a199833716fb4dc05e51a2959a116d44ce6b343d2701f8d1effd2701ff",
+      "width": 113,
+      "height": 248,
+      "crop_bbox": [
+        798,
+        92,
+        911,
+        340
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib117",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 6060,
+      "source": {
+        "source_file": "linda-additional-pool/N036-frame.png",
+        "source_sha256": "deca6309c0ba7b6695463c7c8d4fe0b5b2e3ec460284625d3cdad7213c7729e2",
+        "source_video": "2026-10-25_10-10-29-052056.mp4",
+        "source_video_pts_s": 59.411322
+      },
+      "bibs": [
+        {
+          "box": [
+            29,
+            91,
+            70,
+            122
+          ],
+          "owner": "query_person",
+          "bib": "117",
+          "readability": "readable",
+          "full_frame_box": [
+            827,
+            183,
+            868,
+            214
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E20/person",
+      "case_id": "E20",
+      "file": "E20-person.png",
+      "file_sha256": "45ad39798084152476140b9725a5636472013ea2fe9ac73aac820b5f244328ad",
+      "pixel_sha256": "6e2297a571c8e0f5667645e0336fdf1dcfb76e971fbed33c5de4977b94ce10c5",
+      "width": 190,
+      "height": 425,
+      "crop_bbox": [
+        775,
+        24,
+        965,
+        449
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bib-unknown-shorts69",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 5019.576,
+      "source": {
+        "source_file": "linda-positive-search/P506--03.png",
+        "source_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 222.356311
+      },
+      "bibs": [
+        {
+          "box": [
+            43,
+            170,
+            83,
+            212
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial",
+          "full_frame_box": [
+            818,
+            194,
+            858,
+            236
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            97,
+            213,
+            131,
+            246
+          ],
+          "category": "clothing_number",
+          "note": "69 printed on shorts, separate from paper bib"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E20/ocr",
+      "case_id": "E20",
+      "file": "E20-ocr.png",
+      "file_sha256": "dee537394e7987ffac586f74af769626cf3edca565dbd5b0a684aef3e089c2c7",
+      "pixel_sha256": "bed3346e7b6b66c0a377b32e6ac6eff5e921c65bfe1b06802b2bb63ff1e84b02",
+      "width": 126,
+      "height": 262,
+      "crop_bbox": [
+        807,
+        105,
+        933,
+        367
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bib-unknown-shorts69",
+      "window_kind": "person",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "media_time": 5019.576,
+      "source": {
+        "source_file": "linda-positive-search/P506--03.png",
+        "source_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+        "source_video": "2026-10-25_09-50-25-668300.mp4",
+        "source_video_pts_s": 222.356311
+      },
+      "bibs": [
+        {
+          "box": [
+            11,
+            89,
+            51,
+            131
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial",
+          "full_frame_box": [
+            818,
+            194,
+            858,
+            236
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            65,
+            132,
+            99,
+            165
+          ],
+          "category": "clothing_number",
+          "note": "69 printed on shorts, separate from paper bib"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 1.0
+    },
+    {
+      "image_id": "E21/person",
+      "case_id": "E21",
+      "file": "E21-person.png",
+      "file_sha256": "968a5867f9970e7d815e2a5608a7209527fad10354915e04cee3dde046f0885a",
+      "pixel_sha256": "81fa4fa791442aedd968531fc996808e321c971ec0a52205fd3efb1678d138a3",
+      "width": 189,
+      "height": 442,
+      "crop_bbox": [
+        757,
+        26,
+        946,
+        468
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bystander-green-logos",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1620,
+      "source": {
+        "source_file": "linda-additional-pool/N012-frame.png",
+        "source_sha256": "0734f2736dfa775ddfd72abf6d2998e7e010a662737ae0b45e18289e6d6521ad",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 432.951889
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            50,
+            95,
+            116,
+            131
+          ],
+          "category": "clothing_text",
+          "note": "jacket logos and sponsor lettering"
+        },
+        {
+          "box": [
+            112,
+            263,
+            130,
+            281
+          ],
+          "category": "clothing_logo",
+          "note": "shorts swoosh"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E21/ocr",
+      "case_id": "E21",
+      "file": "E21-ocr.png",
+      "file_sha256": "ee38fee038982c67e8d9a4a40736583c71e815b18eaf195abb1665fb767acb5d",
+      "pixel_sha256": "a6e711b80eef7c1b764a1cffe3900220144aade76b812594375c7a4af7e132d0",
+      "width": 126,
+      "height": 275,
+      "crop_bbox": [
+        788,
+        109,
+        914,
+        384
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bystander-green-logos",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 1620,
+      "source": {
+        "source_file": "linda-additional-pool/N012-frame.png",
+        "source_sha256": "0734f2736dfa775ddfd72abf6d2998e7e010a662737ae0b45e18289e6d6521ad",
+        "source_video": "2026-10-25_08-50-15-492622.mp4",
+        "source_video_pts_s": 432.951889
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            19,
+            12,
+            85,
+            48
+          ],
+          "category": "clothing_text",
+          "note": "jacket logos and sponsor lettering"
+        },
+        {
+          "box": [
+            81,
+            180,
+            99,
+            198
+          ],
+          "category": "clothing_logo",
+          "note": "shorts swoosh"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E22/person",
+      "case_id": "E22",
+      "file": "E22-person.png",
+      "file_sha256": "7733c15df9554797b40d9894109d5f9b1966503ee7ee7a7790826bcd572addcb",
+      "pixel_sha256": "976f0f40c92a421460692c6b4086283b48037f14585b94b75e8cb72838046f77",
+      "width": 215,
+      "height": 720,
+      "crop_bbox": [
+        1065,
+        0,
+        1280,
+        720
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bystander-poc",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person",
+        "arm_context_clipped_to_exclude_neighbor_bib"
+      ],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            163,
+            73,
+            201,
+            101
+          ],
+          "category": "clothing_text",
+          "note": "POC collar"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E22/ocr",
+      "case_id": "E22",
+      "file": "E22-ocr.png",
+      "file_sha256": "92224cab60d63e19934c76d999ba0157197dcd46bf576312b5bd9d5bb7ddaec4",
+      "pixel_sha256": "ee660ffbfde70fd8c5c0e5c6c154cae17259785968f84aab17c77960331e44c3",
+      "width": 171,
+      "height": 504,
+      "crop_bbox": [
+        1099,
+        108,
+        1270,
+        612
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bystander-poc",
+      "window_kind": "person",
+      "tags": [
+        "frame_clipped_person",
+        "arm_context_clipped_to_exclude_neighbor_bib"
+      ],
+      "media_time": 2580,
+      "source": {
+        "source_file": "linda-additional-pool/N017-frame.png",
+        "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 189.624633
+      },
+      "bibs": [],
+      "non_bib_objects": [],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E23/person",
+      "case_id": "E23",
+      "file": "E23-person.png",
+      "file_sha256": "7f9b3a766a6da5800e8984f37dda2ca3add8fcbdc25821297e84300fe9a61f9a",
+      "pixel_sha256": "4bdceb573eed49b19b0d21fd206e9483228422f3d7fef949e17640934f8a26b2",
+      "width": 193,
+      "height": 390,
+      "crop_bbox": [
+        0,
+        86,
+        193,
+        476
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "car-citroen-plate",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            243,
+            89,
+            285
+          ],
+          "category": "plate",
+          "note": "foreground vehicle plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E23/ocr",
+      "case_id": "E23",
+      "file": "E23-ocr.png",
+      "file_sha256": "927cba64a97d5359481e4e5dd772263b7c493984d7502d326a354b1cdbebe03a",
+      "pixel_sha256": "606a8950c67126a2a087b37a76e9ea4d5d4c28d91acdd5b49de8af5b1a74c415",
+      "width": 151,
+      "height": 238,
+      "crop_bbox": [
+        8,
+        162,
+        159,
+        400
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "car-citroen-plate",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            167,
+            81,
+            209
+          ],
+          "category": "plate",
+          "note": "foreground vehicle plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E24/person",
+      "case_id": "E24",
+      "file": "E24-person.png",
+      "file_sha256": "fd6b5399227c5c03b2eca6b468812f6d2377b971003f1e1f0f8d02609e137c6e",
+      "pixel_sha256": "db665303624454ffc739ce6ac17bd0afcf3843006b0e3a56ece7f47c16a37a34",
+      "width": 263,
+      "height": 265,
+      "crop_bbox": [
+        277,
+        37,
+        540,
+        302
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "car-blue-van",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            176,
+            144,
+            207,
+            160
+          ],
+          "category": "plate",
+          "note": "rear van plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E24/ocr",
+      "case_id": "E24",
+      "file": "E24-ocr.png",
+      "file_sha256": "eef46ec30b4453f99a36d37f0ba3e8cb139ab9d9483908f94d677e1f1f266d4e",
+      "pixel_sha256": "848c95fcf79621eee55fab7e538d765a6bfc29a7186c8bc70270da545746839c",
+      "width": 192,
+      "height": 150,
+      "crop_bbox": [
+        312,
+        94,
+        504,
+        244
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "car-blue-van",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            141,
+            87,
+            172,
+            103
+          ],
+          "category": "plate",
+          "note": "rear van plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E25/person",
+      "case_id": "E25",
+      "file": "E25-person.png",
+      "file_sha256": "ac086f3477011131ed58796c51201769c65ea58d3874e48b194bb62d8630e880",
+      "pixel_sha256": "227eaff101ed53ea63990ac6104f02148828712a2805434b93b32b2031aaf309",
+      "width": 222,
+      "height": 165,
+      "crop_bbox": [
+        861,
+        104,
+        1083,
+        269
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "car-audi",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 4620,
+      "source": {
+        "source_file": "linda-additional-pool/N032-frame.png",
+        "source_sha256": "819f8a5fa619a4d1dbd98f781e5846aa84f52616f354c1f4dec44433ba7105b8",
+        "source_video": "2026-10-25_09-40-23-757033.mp4",
+        "source_video_pts_s": 424.692556
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            109,
+            94,
+            159,
+            112
+          ],
+          "category": "plate",
+          "note": "background Audi plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E25/ocr",
+      "case_id": "E25",
+      "file": "E25-ocr.png",
+      "file_sha256": "269c43d084f500ec8f57cd0b7064fb06f08da957aa5c88bd5b9c8250759e11d7",
+      "pixel_sha256": "9e0e9995380113a52afcb3e9f74e2a9fcf35bc4a4fc9bde4f74032a57a482a67",
+      "width": 155,
+      "height": 80,
+      "crop_bbox": [
+        894,
+        146,
+        1049,
+        226
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "car-audi",
+      "window_kind": "object_context",
+      "tags": [],
+      "media_time": 4620,
+      "source": {
+        "source_file": "linda-additional-pool/N032-frame.png",
+        "source_sha256": "819f8a5fa619a4d1dbd98f781e5846aa84f52616f354c1f4dec44433ba7105b8",
+        "source_video": "2026-10-25_09-40-23-757033.mp4",
+        "source_video_pts_s": 424.692556
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            76,
+            52,
+            126,
+            70
+          ],
+          "category": "plate",
+          "note": "background Audi plate"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E26/person",
+      "case_id": "E26",
+      "file": "E26-person.png",
+      "file_sha256": "1e6010f3d3d416f07b283e9edcfe751114e0f928281dd57e18193a8702e7f949",
+      "pixel_sha256": "734d60e1ac4de54bd747377bfc3c1f985bb0cc5e7d5059f886d59e9c75f3b14b",
+      "width": 111,
+      "height": 177,
+      "crop_bbox": [
+        1061,
+        85,
+        1172,
+        262
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "official-reflective",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            39,
+            59,
+            75,
+            116
+          ],
+          "category": "reflective_clothing",
+          "note": "firefighter reflective strips"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E26/ocr",
+      "case_id": "E26",
+      "file": "E26-ocr.png",
+      "file_sha256": "ebeb33c065f761be131f04190856728855b8725c0a220e906d3712cd6b55a85c",
+      "pixel_sha256": "1334817205db7df6b02e262b066ec955dd43011c6d9a5cbc20eaaa9c2fd3420b",
+      "width": 54,
+      "height": 88,
+      "crop_bbox": [
+        1089,
+        129,
+        1143,
+        217
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "official-reflective",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 300,
+      "source": {
+        "source_file": "linda-additional-pool/N002-frame.png",
+        "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+        "source_video": "2026-10-25_08-30-11-822801.mp4",
+        "source_video_pts_s": 316.641256
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            11,
+            15,
+            47,
+            72
+          ],
+          "category": "reflective_clothing",
+          "note": "firefighter reflective strips"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E27/person",
+      "case_id": "E27",
+      "file": "E27-person.png",
+      "file_sha256": "37cb68087bc7fd40e0a381f8cfd043bd1be630ecf7b2a492550a01c40e8c858e",
+      "pixel_sha256": "0ae5ea342c33435acecdadc3734b1e800bd5b3c76221fc8d003bf1a8a70a2af5",
+      "width": 397,
+      "height": 393,
+      "crop_bbox": [
+        429,
+        296,
+        826,
+        689
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "empty-road",
+      "window_kind": "background_context",
+      "tags": [],
+      "media_time": 2700,
+      "source": {
+        "source_file": "linda-additional-pool/N018-frame.png",
+        "source_sha256": "5b56b0d17dda6802c69d37763809f726973d3d557ec0cba28dc187ca33e71511",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 309.605789
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            25,
+            25,
+            372,
+            368
+          ],
+          "category": "background",
+          "note": "wet road texture"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E27/ocr",
+      "case_id": "E27",
+      "file": "E27-ocr.png",
+      "file_sha256": "1243debf236e3bfbf459efd3ac0745fc1bd6b7e59cf04a5f7fbc334ba8c91edb",
+      "pixel_sha256": "f062f093e6ae66fdc77850713a76de042daa014b9048e7ea02e9bad85be0c235",
+      "width": 312,
+      "height": 240,
+      "crop_bbox": [
+        471,
+        372,
+        783,
+        612
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "empty-road",
+      "window_kind": "background_context",
+      "tags": [],
+      "media_time": 2700,
+      "source": {
+        "source_file": "linda-additional-pool/N018-frame.png",
+        "source_sha256": "5b56b0d17dda6802c69d37763809f726973d3d557ec0cba28dc187ca33e71511",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 309.605789
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            0,
+            312,
+            240
+          ],
+          "category": "background",
+          "note": "wet road texture"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E28/person",
+      "case_id": "E28",
+      "file": "E28-person.png",
+      "file_sha256": "858870748881944cbe37c361b3fcd8f8e961e328eec192e87034e9006d0da3bc",
+      "pixel_sha256": "f888d852acccf2115ede28073ab4d3aa8533c211804feee984ea754cc6a7e710",
+      "width": 142,
+      "height": 302,
+      "crop_bbox": [
+        926,
+        81,
+        1068,
+        383
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "runner-white-no-visible-bib",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2500.476,
+      "source": {
+        "source_file": "linda-positive-search/P232-+01.png",
+        "source_sha256": "10ddd32f57d457b79811452228dede8fc95d5a1780079047714eef5f7850af5c",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 110.090378
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            41,
+            154,
+            67,
+            182
+          ],
+          "category": "clothing_logo",
+          "note": "shorts lettering"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E28/ocr",
+      "case_id": "E28",
+      "file": "E28-ocr.png",
+      "file_sha256": "7118c3310b9b7fdcdd1b56619aae182b3b1a2ba1b590b726070c3dbbb9d38e1e",
+      "pixel_sha256": "ba56734add1abe1a2374e93df34695c732d977e7a78232a49409661bc7dc9294",
+      "width": 83,
+      "height": 177,
+      "crop_bbox": [
+        955,
+        143,
+        1038,
+        320
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "runner-white-no-visible-bib",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 2500.476,
+      "source": {
+        "source_file": "linda-positive-search/P232-+01.png",
+        "source_sha256": "10ddd32f57d457b79811452228dede8fc95d5a1780079047714eef5f7850af5c",
+        "source_video": "2026-10-25_09-10-18-839167.mp4",
+        "source_video_pts_s": 110.090378
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            12,
+            92,
+            38,
+            120
+          ],
+          "category": "clothing_logo",
+          "note": "shorts lettering"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E29/person",
+      "case_id": "E29",
+      "file": "E29-person.png",
+      "file_sha256": "3cd5128fab559bc4b4858b4d0371d12e74b180504b430cac747a500988e965ca",
+      "pixel_sha256": "ac683c8b2c9e627f81e44bd968c5ad7f57117a2011226b48dc279b3c1d6ba11b",
+      "width": 264,
+      "height": 651,
+      "crop_bbox": [
+        149,
+        0,
+        413,
+        651
+      ],
+      "mode": "person",
+      "subset": "extension29",
+      "group_id": "bystander-shirt",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5604.776,
+      "source": {
+        "source_file": "linda-positive-search/P114--03.png",
+        "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 205.9058
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            73,
+            129,
+            127,
+            170
+          ],
+          "category": "clothing_text",
+          "note": "printed shirt lettering"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    },
+    {
+      "image_id": "E29/ocr",
+      "case_id": "E29",
+      "file": "E29-ocr.png",
+      "file_sha256": "b234ecca8f792e2725371b38b94bef7971f0acabc96d3cd4bf5ea353c2064725",
+      "pixel_sha256": "77e0aca98b7f7077a79c2f0dc55623aec81e5084e93ebf3025dec5ea67398f05",
+      "width": 193,
+      "height": 439,
+      "crop_bbox": [
+        184,
+        93,
+        377,
+        532
+      ],
+      "mode": "ocr",
+      "subset": "extension29",
+      "group_id": "bystander-shirt",
+      "window_kind": "person",
+      "tags": [],
+      "media_time": 5604.776,
+      "source": {
+        "source_file": "linda-positive-search/P114--03.png",
+        "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+        "source_video": "2026-10-25_10-00-27-341522.mp4",
+        "source_video_pts_s": 205.9058
+      },
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            38,
+            36,
+            92,
+            77
+          ],
+          "category": "clothing_text",
+          "note": "printed shirt lettering"
+        }
+      ],
+      "complete_annotation": true,
+      "target_visible_fraction": 0
+    }
+  ],
+  "limits": "Visual assistant annotations, not independent ground truth. Old positive regions incomplete. New context-object windows are diagnostic, not person detections. No training or threshold fitting."
+}

@@ -67,3 +67,27 @@ ein pauschales Copyleft-Verbot noch eine ungeprüfte Produktionsfreigabe.
 Abhängigkeiten ausschließlich in einer separaten Analyseumgebung; bestehende
 Torch/OpenCV-Bibliotheken bevorzugen. OpenCV-DNN für ONNX zuerst prüfen;
 bei Export-Inkompatibilität CPU-ONNX Runtime gezielt statt Fremd-App.
+
+## Ergänzung 26.10.2026 vor erster Bildinferenz
+
+PR #51 ist geprüft und nach `main` übernommen; #52 baut nun direkt darauf
+einschließlich der Richtlinie aus #54 auf. Die alten Ergebnisse bleiben erhalten.
+29 ergänzende Fälle sind vor neuen Modellvorhersagen visuell annotiert:
+zwölf Zielzeit-Suchfälle (Nummer bei Unsicherheit unbekannt), drei kleinere
+Ansichten derselben Personen, vier Zeitraster-BIBs, ein BIB-/Hosenaufdruck-Paar
+und neun Negativfenster. Die drei Fahrzeug- und das Hintergrundfenster sind
+Diagnoseausschnitte, keine behaupteten Personenboxen. Gleiche Personen werden
+gruppiert, die kleine Stichprobe bleibt Entwicklungsdiagnostik.
+
+`reference-20261026.json` und die eingefrorene Worklist speichern alle 100
+Eingangscrops mit PNG- und Pixelhashes. Alte JPEG-Crops werden verlustfrei
+dekodiert übernommen. Der größere Crop und der alte/proportionale OCR-Crop
+werden für jedes Modell gleich erzeugt. Sichtflächenverlust wird ausgewiesen.
+
+Runner wird primär mit üblichem YOLO-RGB-Eingang geprüft. Da die gepinnte
+Fotoanwendung BGR-Pixel ohne RGB-Wechsel einspeist, läuft zusätzlich eine
+ausdrücklich getrennte `runner_bgr_compat`-Kontrolle. Keine nachträgliche
+Farbwahl anhand der besseren Treffer und keine gemeinsamen optimierten Scores.
+Beide neuen Gewichtsartefakte nennen selbst AGPL-3.0; die frühere pauschale
+MIT-/Apache-Kurzbeschreibung ersetzt diese Artefaktangabe nicht. Die genehmigte
+Nutzung bleibt privater, isolierter Offline-Eigenbetrieb ohne Gewichtsweitergabe.

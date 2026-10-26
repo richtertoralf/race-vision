@@ -1,0 +1,1097 @@
+{
+  "schema": "racevision.linda_additional_surfaces/1",
+  "date": "2026-10-26",
+  "selection": "Frozen time-grid and finish-time search plan from started-20261025; manual choice before model inference. 12 planned search subjects retained even with uncertain number, plus size pairs, grid positives and non-bib contexts.",
+  "limits": "Single assistant reviewer, approximate surface boxes, same event. No representative error rate, no train/test mixing or model tuning. Repeated people grouped; old/new group overlap possible. Context-object crops are diagnostic, not detected person inputs.",
+  "cases": [
+    {
+      "case_id": "E01",
+      "source_file": "linda-positive-search/P325--03.png",
+      "source_sha256": "ff330916faa51b786b8a2a8de068428c4a0392ec34c9fad9ca745feeaf05dc9c",
+      "source_video": "2026-10-25_08-50-15-492622.mp4",
+      "source_video_pts_s": 225.856911,
+      "media_time": 1412.876,
+      "person_bbox": [
+        783,
+        131,
+        894,
+        430
+      ],
+      "window_kind": "person",
+      "group_id": "bib325",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "bibs": [
+        {
+          "box": [
+            826,
+            255,
+            873,
+            291
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E02",
+      "source_file": "linda-positive-search/P324-+01.png",
+      "source_sha256": "143848ad14dab395411f40de2745a2ac8597af0844878b173c53e0b9a475c3d8",
+      "source_video": "2026-10-25_08-50-15-492622.mp4",
+      "source_video_pts_s": 215.660211,
+      "media_time": 1402.676,
+      "person_bbox": [
+        750,
+        156,
+        872,
+        453
+      ],
+      "window_kind": "person",
+      "group_id": "bib324",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            781,
+            269,
+            836,
+            311
+          ],
+          "owner": "query_person",
+          "bib": "324",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E03",
+      "source_file": "linda-positive-search/P114-+01.png",
+      "source_sha256": "0da2d259e5f6da9a196d291d8a4bfaccc43fe946b5d0e61034add599b757ce9d",
+      "source_video": "2026-10-25_10-00-27-341522.mp4",
+      "source_video_pts_s": 209.882067,
+      "media_time": 5608.776,
+      "person_bbox": [
+        745,
+        20,
+        932,
+        596
+      ],
+      "window_kind": "person",
+      "group_id": "bib114",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            771,
+            255,
+            840,
+            304
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E04",
+      "source_file": "linda-positive-search/P104--13.png",
+      "source_sha256": "0de7d1e6b18eeb35ae00ca7d953c6507486282a848a1f048468c2b5f3e036339",
+      "source_video": "2026-10-25_10-10-29-052056.mp4",
+      "source_video_pts_s": 384.684222,
+      "media_time": 6385.276,
+      "person_bbox": [
+        735,
+        63,
+        851,
+        352
+      ],
+      "window_kind": "person",
+      "group_id": "bib104",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "bibs": [
+        {
+          "box": [
+            758,
+            181,
+            793,
+            211
+          ],
+          "owner": "query_person",
+          "bib": "104",
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E05",
+      "source_file": "linda-positive-search/P232-+05.png",
+      "source_sha256": "87972ca946fa220fc2ee13cc52d3ba664aeee7ad50020e8a4e768aedd5a456b9",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 114.101067,
+      "media_time": 2504.476,
+      "person_bbox": [
+        769,
+        99,
+        857,
+        321
+      ],
+      "window_kind": "person",
+      "group_id": "bib232",
+      "tags": [
+        "small"
+      ],
+      "bibs": [
+        {
+          "box": [
+            797,
+            185,
+            828,
+            209
+          ],
+          "owner": "query_person",
+          "bib": "232",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E06",
+      "source_file": "linda-positive-search/P222-+03.png",
+      "source_sha256": "f1d022dc146f9e9d8f1d2b8ee00fb7f3a6a7a76ab4c10dd5eda2e59c9883cbc4",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 178.306289,
+      "media_time": 2568.676,
+      "person_bbox": [
+        804,
+        108,
+        907,
+        388
+      ],
+      "window_kind": "person",
+      "group_id": "search222-black-front",
+      "tags": [
+        "folded",
+        "occluded"
+      ],
+      "bibs": [
+        {
+          "box": [
+            811,
+            222,
+            857,
+            243
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E07",
+      "source_file": "linda-positive-search/P538-+01.png",
+      "source_sha256": "c52b10fc3d0f74cab50715c986f0c8b73856f66449cd22982d46f1ccd9f9adc4",
+      "source_video": "2026-10-25_09-50-25-668300.mp4",
+      "source_video_pts_s": 441.381078,
+      "media_time": 5238.576,
+      "person_bbox": [
+        802,
+        93,
+        892,
+        316
+      ],
+      "window_kind": "person",
+      "group_id": "bib538",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            820,
+            173,
+            851,
+            205
+          ],
+          "owner": "query_person",
+          "bib": "538",
+          "readability": "readable"
+        },
+        {
+          "box": [
+            751,
+            209,
+            791,
+            232
+          ],
+          "owner": "other_person",
+          "bib": null,
+          "readability": "unreadable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E08",
+      "source_file": "linda-positive-search/P506-+01.png",
+      "source_sha256": "7a3661fbc1f1016a2b1b9d0b4f97f8704524356bb574a0352c88c081dc3edab8",
+      "source_video": "2026-10-25_09-50-25-668300.mp4",
+      "source_video_pts_s": 226.367533,
+      "media_time": 5023.576,
+      "person_bbox": [
+        956,
+        141,
+        1034,
+        339
+      ],
+      "window_kind": "person",
+      "group_id": "bib506",
+      "tags": [
+        "oblique",
+        "small"
+      ],
+      "bibs": [
+        {
+          "box": [
+            974,
+            211,
+            1006,
+            243
+          ],
+          "owner": "query_person",
+          "bib": "506",
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E09",
+      "source_file": "linda-positive-search/P403--13.png",
+      "source_sha256": "cd95962371420557ab836f4fb456d8bbd90691b29eca77a4f61b699f769d0e38",
+      "source_video": "2026-10-25_10-10-29-052056.mp4",
+      "source_video_pts_s": 256.684211,
+      "media_time": 6257.276,
+      "person_bbox": [
+        890,
+        80,
+        1014,
+        432
+      ],
+      "window_kind": "person",
+      "group_id": "bib403",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            925,
+            208,
+            973,
+            241
+          ],
+          "owner": "query_person",
+          "bib": "403",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E10",
+      "source_file": "linda-positive-search/P401--13.png",
+      "source_sha256": "c7fa88d40011133db1df88aaa3698a450d7523452ee8cd57f9ce94ab204bad44",
+      "source_video": "2026-10-25_10-10-29-052056.mp4",
+      "source_video_pts_s": 470.472456,
+      "media_time": 6471.076,
+      "person_bbox": [
+        20,
+        93,
+        463,
+        720
+      ],
+      "window_kind": "person",
+      "group_id": "bib401",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "bibs": [
+        {
+          "box": [
+            161,
+            526,
+            310,
+            638
+          ],
+          "owner": "query_person",
+          "bib": "401",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            326,
+            86,
+            369
+          ],
+          "category": "plate",
+          "note": "foreground car behind person"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E11",
+      "source_file": "linda-positive-search/P4-+01.png",
+      "source_sha256": "b120eaf5f96fc9b9a4ce52a5e13a2379ca1a23a9ac28426ae9fa57b99c3f6741",
+      "source_video": "2026-10-25_08-30-11-822801.mp4",
+      "source_video_pts_s": 131.503178,
+      "media_time": 114.876,
+      "person_bbox": [
+        608,
+        157,
+        692,
+        400
+      ],
+      "window_kind": "person",
+      "group_id": "search4-green-front",
+      "tags": [
+        "folded",
+        "occluded",
+        "one_digit_unknown"
+      ],
+      "bibs": [
+        {
+          "box": [
+            616,
+            252,
+            654,
+            285
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E12",
+      "source_file": "linda-positive-search/P3--01.png",
+      "source_sha256": "4caf0930badd7c11081bf687af6bc6c59b41dc61549dbb88d2963a87305ad3ec",
+      "source_video": "2026-10-25_08-30-11-822801.mp4",
+      "source_video_pts_s": 134.5282,
+      "media_time": 117.876,
+      "person_bbox": [
+        330,
+        160,
+        471,
+        562
+      ],
+      "window_kind": "person",
+      "group_id": "search3-blue-front",
+      "tags": [
+        "one_digit_unknown",
+        "folded"
+      ],
+      "bibs": [
+        {
+          "box": [
+            375,
+            330,
+            449,
+            379
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E13",
+      "source_file": "linda-positive-search/P325--05.png",
+      "source_sha256": "f71afef63733f95307396a52c46a5f711c579c1b5d60e9b47360ebf4d4e7e472",
+      "source_video": "2026-10-25_08-50-15-492622.mp4",
+      "source_video_pts_s": 223.851556,
+      "media_time": 1410.876,
+      "person_bbox": [
+        995,
+        126,
+        1064,
+        322
+      ],
+      "window_kind": "person",
+      "group_id": "bib325",
+      "tags": [
+        "small"
+      ],
+      "bibs": [
+        {
+          "box": [
+            1016,
+            208,
+            1047,
+            232
+          ],
+          "owner": "query_person",
+          "bib": "325",
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E14",
+      "source_file": "linda-positive-search/P324--03.png",
+      "source_sha256": "51c50258d702f3a8060ea279492e88d306a4640f82cd7143cf6fca833ec188d1",
+      "source_video": "2026-10-25_08-50-15-492622.mp4",
+      "source_video_pts_s": 211.649511,
+      "media_time": 1398.676,
+      "person_bbox": [
+        1045,
+        132,
+        1126,
+        261
+      ],
+      "window_kind": "person",
+      "group_id": "bib324",
+      "tags": [
+        "small"
+      ],
+      "bibs": [
+        {
+          "box": [
+            1075,
+            185,
+            1100,
+            207
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "unreadable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E15",
+      "source_file": "linda-positive-search/P114--03.png",
+      "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+      "source_video": "2026-10-25_10-00-27-341522.mp4",
+      "source_video_pts_s": 205.9058,
+      "media_time": 5604.776,
+      "person_bbox": [
+        1048,
+        83,
+        1122,
+        290
+      ],
+      "window_kind": "person",
+      "group_id": "bib114",
+      "tags": [
+        "small"
+      ],
+      "bibs": [
+        {
+          "box": [
+            1057,
+            170,
+            1086,
+            191
+          ],
+          "owner": "query_person",
+          "bib": "114",
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E16",
+      "source_file": "linda-additional-pool/N017-frame.png",
+      "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 189.624633,
+      "media_time": 2580,
+      "person_bbox": [
+        0,
+        0,
+        340,
+        720
+      ],
+      "window_kind": "person",
+      "group_id": "bib217",
+      "tags": [
+        "frame_clipped_person"
+      ],
+      "bibs": [
+        {
+          "box": [
+            16,
+            304,
+            150,
+            408
+          ],
+          "owner": "query_person",
+          "bib": "217",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E17",
+      "source_file": "linda-additional-pool/N017-frame.png",
+      "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 189.624633,
+      "media_time": 2580,
+      "person_bbox": [
+        697,
+        111,
+        803,
+        424
+      ],
+      "window_kind": "person",
+      "group_id": "bib219",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            730,
+            228,
+            780,
+            256
+          ],
+          "owner": "query_person",
+          "bib": "219",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E18",
+      "source_file": "linda-additional-pool/N033-frame.png",
+      "source_sha256": "ddcc47c589198225f3c022519a8bfc89c71665d28a562df9b276f6ee8c97357d",
+      "source_video": "2026-10-25_09-40-23-757033.mp4",
+      "source_video_pts_s": 544.707711,
+      "media_time": 4740,
+      "person_bbox": [
+        628,
+        55,
+        803,
+        445
+      ],
+      "window_kind": "person",
+      "group_id": "bib555",
+      "tags": [
+        "leg_position",
+        "folded"
+      ],
+      "bibs": [
+        {
+          "box": [
+            680,
+            223,
+            722,
+            262
+          ],
+          "owner": "query_person",
+          "bib": "555",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E19",
+      "source_file": "linda-additional-pool/N036-frame.png",
+      "source_sha256": "deca6309c0ba7b6695463c7c8d4fe0b5b2e3ec460284625d3cdad7213c7729e2",
+      "source_video": "2026-10-25_10-10-29-052056.mp4",
+      "source_video_pts_s": 59.411322,
+      "media_time": 6060,
+      "person_bbox": [
+        792,
+        39,
+        918,
+        394
+      ],
+      "window_kind": "person",
+      "group_id": "bib117",
+      "tags": [],
+      "bibs": [
+        {
+          "box": [
+            827,
+            183,
+            868,
+            214
+          ],
+          "owner": "query_person",
+          "bib": "117",
+          "readability": "readable"
+        }
+      ],
+      "non_bib_objects": [],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E20",
+      "source_file": "linda-positive-search/P506--03.png",
+      "source_sha256": "fd4467349abea54b2297e8cacfda1d8379fe0ad9dbb5e3cdcf50ee50bfbae029",
+      "source_video": "2026-10-25_09-50-25-668300.mp4",
+      "source_video_pts_s": 222.356311,
+      "media_time": 5019.576,
+      "person_bbox": [
+        800,
+        49,
+        940,
+        424
+      ],
+      "window_kind": "person",
+      "group_id": "bib-unknown-shorts69",
+      "tags": [
+        "folded",
+        "oblique"
+      ],
+      "bibs": [
+        {
+          "box": [
+            818,
+            194,
+            858,
+            236
+          ],
+          "owner": "query_person",
+          "bib": null,
+          "readability": "partial"
+        }
+      ],
+      "non_bib_objects": [
+        {
+          "box": [
+            872,
+            237,
+            906,
+            270
+          ],
+          "category": "clothing_number",
+          "note": "69 printed on shorts, separate from paper bib"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E21",
+      "source_file": "linda-additional-pool/N012-frame.png",
+      "source_sha256": "0734f2736dfa775ddfd72abf6d2998e7e010a662737ae0b45e18289e6d6521ad",
+      "source_video": "2026-10-25_08-50-15-492622.mp4",
+      "source_video_pts_s": 432.951889,
+      "media_time": 1620,
+      "person_bbox": [
+        782,
+        51,
+        921,
+        443
+      ],
+      "window_kind": "person",
+      "group_id": "bystander-green-logos",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            807,
+            121,
+            873,
+            157
+          ],
+          "category": "clothing_text",
+          "note": "jacket logos and sponsor lettering"
+        },
+        {
+          "box": [
+            869,
+            289,
+            887,
+            307
+          ],
+          "category": "clothing_logo",
+          "note": "shorts swoosh"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E22",
+      "source_file": "linda-additional-pool/N017-frame.png",
+      "source_sha256": "7a65a72fd8a2c1133800f865f3ede97e9786c01ff4214433a0e9c79281a0edfd",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 189.624633,
+      "media_time": 2580,
+      "person_bbox": [
+        1090,
+        0,
+        1280,
+        720
+      ],
+      "window_kind": "person",
+      "group_id": "bystander-poc",
+      "tags": [
+        "frame_clipped_person",
+        "arm_context_clipped_to_exclude_neighbor_bib"
+      ],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            1228,
+            73,
+            1266,
+            101
+          ],
+          "category": "clothing_text",
+          "note": "POC collar"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E23",
+      "source_file": "linda-additional-pool/N002-frame.png",
+      "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+      "source_video": "2026-10-25_08-30-11-822801.mp4",
+      "source_video_pts_s": 316.641256,
+      "media_time": 300,
+      "person_bbox": [
+        0,
+        111,
+        168,
+        451
+      ],
+      "window_kind": "object_context",
+      "group_id": "car-citroen-plate",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            0,
+            329,
+            89,
+            371
+          ],
+          "category": "plate",
+          "note": "foreground vehicle plate"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E24",
+      "source_file": "linda-additional-pool/N002-frame.png",
+      "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+      "source_video": "2026-10-25_08-30-11-822801.mp4",
+      "source_video_pts_s": 316.641256,
+      "media_time": 300,
+      "person_bbox": [
+        302,
+        62,
+        515,
+        277
+      ],
+      "window_kind": "object_context",
+      "group_id": "car-blue-van",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            453,
+            181,
+            484,
+            197
+          ],
+          "category": "plate",
+          "note": "rear van plate"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E25",
+      "source_file": "linda-additional-pool/N032-frame.png",
+      "source_sha256": "819f8a5fa619a4d1dbd98f781e5846aa84f52616f354c1f4dec44433ba7105b8",
+      "source_video": "2026-10-25_09-40-23-757033.mp4",
+      "source_video_pts_s": 424.692556,
+      "media_time": 4620,
+      "person_bbox": [
+        886,
+        129,
+        1058,
+        244
+      ],
+      "window_kind": "object_context",
+      "group_id": "car-audi",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            970,
+            198,
+            1020,
+            216
+          ],
+          "category": "plate",
+          "note": "background Audi plate"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E26",
+      "source_file": "linda-additional-pool/N002-frame.png",
+      "source_sha256": "60ae6845f200b425b7d1985d94978ec1bf931299198f134b3d56710a3535196b",
+      "source_video": "2026-10-25_08-30-11-822801.mp4",
+      "source_video_pts_s": 316.641256,
+      "media_time": 300,
+      "person_bbox": [
+        1086,
+        110,
+        1147,
+        237
+      ],
+      "window_kind": "person",
+      "group_id": "official-reflective",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            1100,
+            144,
+            1136,
+            201
+          ],
+          "category": "reflective_clothing",
+          "note": "firefighter reflective strips"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E27",
+      "source_file": "linda-additional-pool/N018-frame.png",
+      "source_sha256": "5b56b0d17dda6802c69d37763809f726973d3d557ec0cba28dc187ca33e71511",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 309.605789,
+      "media_time": 2700,
+      "person_bbox": [
+        454,
+        321,
+        801,
+        664
+      ],
+      "window_kind": "background_context",
+      "group_id": "empty-road",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            454,
+            321,
+            801,
+            664
+          ],
+          "category": "background",
+          "note": "wet road texture"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E28",
+      "source_file": "linda-positive-search/P232-+01.png",
+      "source_sha256": "10ddd32f57d457b79811452228dede8fc95d5a1780079047714eef5f7850af5c",
+      "source_video": "2026-10-25_09-10-18-839167.mp4",
+      "source_video_pts_s": 110.090378,
+      "media_time": 2500.476,
+      "person_bbox": [
+        951,
+        106,
+        1043,
+        358
+      ],
+      "window_kind": "person",
+      "group_id": "runner-white-no-visible-bib",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            967,
+            235,
+            993,
+            263
+          ],
+          "category": "clothing_logo",
+          "note": "shorts lettering"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    },
+    {
+      "case_id": "E29",
+      "source_file": "linda-positive-search/P114--03.png",
+      "source_sha256": "a7e2d10ef0706d4db7652c01141014a738c68562f8ea23cd76b6b8e8e2fc96b2",
+      "source_video": "2026-10-25_10-00-27-341522.mp4",
+      "source_video_pts_s": 205.9058,
+      "media_time": 5604.776,
+      "person_bbox": [
+        174,
+        0,
+        388,
+        626
+      ],
+      "window_kind": "person",
+      "group_id": "bystander-shirt",
+      "tags": [],
+      "bibs": [],
+      "non_bib_objects": [
+        {
+          "box": [
+            222,
+            129,
+            276,
+            170
+          ],
+          "category": "clothing_text",
+          "note": "printed shirt lettering"
+        }
+      ],
+      "annotation_scope": "all_visible_bib_surfaces_in_both_planned_crops",
+      "reviewer": "assistant_visual_review",
+      "status": "reviewed_before_new_detector_inference",
+      "identity_note": "Search Bib/time is a locator, not identity ground truth. Unknown numbers stay null."
+    }
+  ]
+}

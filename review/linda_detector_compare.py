@@ -10,7 +10,6 @@ import json
 import os
 import platform
 import resource
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -184,6 +183,11 @@ def worker(args):
             if args.weights.is_dir() else sha256(args.weights),
         "code_sha256": sha256(Path(__file__)), "versions": versions(), "python": platform.python_version(),
         "threads": args.threads, "repeats": args.repeats, "warmups": 3,
+        "torch_threads_after_inference": torch.get_num_threads() if args.model not in ("runner_rgb", "runner_bgr_compat") else None,
+        "opencv_threads": cv2.getNumThreads(), "logical_cpu_count": os.cpu_count(),
+        "system_load_average_end": os.getloadavg(),
+        "checkpoint_files_sha256": {p.name: sha256(p) for p in args.weights.iterdir() if p.is_file()}
+            if args.weights.is_dir() else {args.weights.name: sha256(args.weights)},
         "backend_import_wall_s": backend_s, "model_load_wall_s": model_s, "warmup_wall_s": warmup_s,
         "memory_mb": {"common_baseline_rss": common_rss, "backend_imported_rss": backend_rss,
                       "model_loaded_rss": loaded_rss, "after_warmup_rss": steady_rss,

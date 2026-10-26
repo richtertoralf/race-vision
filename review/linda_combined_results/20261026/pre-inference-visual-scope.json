@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-26",
+  "reviewer": "assistant_visual_review",
+  "scope": "All13 episode contact sheets viewed before OCR/Runner predictions. Four unconditioned independent-time windows retained as mostly non-bib controls. One extra visible-paper window5880 found. D08 added before OCR to fully include single-digit passages.",
+  "known_targets": {
+    "D01": [
+      "13"
+    ],
+    "D02": [
+      "312",
+      "322"
+    ],
+    "D03": [
+      "212"
+    ],
+    "D04": [
+      "507"
+    ],
+    "D05": [],
+    "D06": [
+      "114"
+    ],
+    "D07": [
+      null
+    ],
+    "D08": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "I01": [],
+    "I02": [],
+    "I03": [],
+    "I04": [],
+    "I05": [
+      null
+    ]
+  },
+  "limits": "Contact-sheet visibility alone is not a complete number/person annotation; exact declaration adjudication and full-reference crops will be separately reviewed. Some known-target values from earlier verified frames, not official timing."
+}

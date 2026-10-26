@@ -1,0 +1,146 @@
+{
+  "schema": "racevision.linda_combined_plan/1",
+  "date": "2026-10-26",
+  "episodes": [
+    {
+      "episode_id": "D01",
+      "start": 104,
+      "end": 116,
+      "stratum": "diagnostic",
+      "purpose": "one_two_digit_bibs"
+    },
+    {
+      "episode_id": "D02",
+      "start": 1391,
+      "end": 1403,
+      "stratum": "diagnostic",
+      "purpose": "overlap_and_322_conflict"
+    },
+    {
+      "episode_id": "D03",
+      "start": 2277,
+      "end": 2289,
+      "stratum": "diagnostic",
+      "purpose": "212_conflict"
+    },
+    {
+      "episode_id": "D04",
+      "start": 3005,
+      "end": 3017,
+      "stratum": "diagnostic",
+      "purpose": "507_conflict"
+    },
+    {
+      "episode_id": "D05",
+      "start": 5445,
+      "end": 5457,
+      "stratum": "diagnostic",
+      "purpose": "background_plate"
+    },
+    {
+      "episode_id": "D06",
+      "start": 5598,
+      "end": 5610,
+      "stratum": "diagnostic",
+      "purpose": "shirt_number_and_readable_bib"
+    },
+    {
+      "episode_id": "D07",
+      "start": 2560,
+      "end": 2572,
+      "stratum": "diagnostic",
+      "purpose": "folded_occluded_bib"
+    },
+    {
+      "episode_id": "I01",
+      "start": 2760,
+      "end": 2772,
+      "stratum": "new_time_selected",
+      "purpose": "time_hash_choice_before_inference"
+    },
+    {
+      "episode_id": "I02",
+      "start": 3240,
+      "end": 3252,
+      "stratum": "new_time_selected",
+      "purpose": "time_hash_choice_before_inference"
+    },
+    {
+      "episode_id": "I03",
+      "start": 3480,
+      "end": 3492,
+      "stratum": "new_time_selected",
+      "purpose": "time_hash_choice_before_inference"
+    },
+    {
+      "episode_id": "I04",
+      "start": 4200,
+      "end": 4212,
+      "stratum": "new_time_selected",
+      "purpose": "time_hash_choice_before_inference"
+    },
+    {
+      "episode_id": "I05",
+      "start": 5880,
+      "end": 5892,
+      "stratum": "new_visible_bib_conditioned",
+      "purpose": "only unambiguous new paper-bib window in pre-inference two-frame screening of remaining hash-ordered windows; no model predictions used"
+    },
+    {
+      "episode_id": "D08",
+      "start": 116,
+      "end": 128,
+      "stratum": "diagnostic",
+      "purpose": "one-digit passages following D01; same physical groups, not additional independent people"
+    }
+  ],
+  "selection": {
+    "guard_s": 30,
+    "new_eligible_starts": [
+      360,
+      600,
+      840,
+      1080,
+      1560,
+      1800,
+      2040,
+      2760,
+      3240,
+      3480,
+      3720,
+      3960,
+      4200,
+      4680,
+      5880,
+      6120
+    ],
+    "new_hash_seed": "linda-combined-independent-v1",
+    "limits": "Time separation and model-blind selection, not proof of different physical people. No test-trained thresholds.",
+    "positive_screening_limit": "At only0 and6s per remaining window, one unambiguous paper-bib window found. No claim all12s intervals exhaustively screened or two independent positive people achieved."
+  },
+  "cadence_hz": 4,
+  "common_input": "Unchanged native RGB decoded source frames at 4Hz, frozen as lossless PNG with pixel hashes. Each variant uses identical pixels and shared genuine tracking. Original videos remain local under documented #53 gap; selected executed OCR input crops will be archived independently.",
+  "variants": [
+    "baseline_v3",
+    "runner_gate_v3",
+    "runner_crop_v3",
+    "runner_crop_exact",
+    "runner_crop_exact_unique",
+    "runner_fallback_anchored_exact_unique"
+  ],
+  "threads": 6,
+  "warmup_calls": 2,
+  "runner_score": 0.25,
+  "runner_color": "RGB",
+  "runner_max_boxes": 3,
+  "bib_crop_padding_fraction": 0.1,
+  "bib_crop_min_padding_px": 2,
+  "anchor_requirement": ">=1 matching full-number bib observation with unique owner plus exact score confirmations; raw fallback stays provisional without a number-specific anchor",
+  "stream_smoke": [
+    "D02",
+    "D05"
+  ],
+  "scope": "No productive changes; existing person/OCR weights. Fixed-input queue uses actual measured extraction service times, shared tracking. Separate actual one-slot paced run measures contention and dropped frames.",
+  "quality_clock": "Common native-frame tracing at4Hz, capture known immediately (analysis stage latency excluded), OCR single-worker queue with measured service times; 15s maximum post-window drain. Actual native-rate paced smoke separately.",
+  "pre_inference_amendment": "D08 added before OCR/Runner inference because original D01 only partly covers the one-digit passages."
+}

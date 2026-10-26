@@ -11,7 +11,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 |---|---|
 | Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
 | Verbindliches Zielbild: situationsabhängige Bildsicherung, asynchrone BIB-Auswertung, Qualitäts- und CPU-Abnahme; Zielwerte von gemessener Fähigkeit getrennt | [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) |
-| Laufender Implementierungsstand: universelle Erfassungsbereiche, WebGUI und Replay (#48) | [IMPLEMENTATION_PROGRESS_20261026_1734.md](IMPLEMENTATION_PROGRESS_20261026_1734.md) |
+| Universelle Erfassungsbereiche, Bewegungsregeln und GUI-Replay | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
 | Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
 | Belegte Einsatzfälle, Capability Matrix, Betriebsgrenzen und Produktprioritäten, Stand 2026-10-07 | [RACE_VISION_CAPABILITY_MATRIX.md](RACE_VISION_CAPABILITY_MATRIX.md) |

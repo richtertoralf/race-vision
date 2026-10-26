@@ -1,0 +1,99 @@
+{
+  "schema": "racevision.linda_replay/1",
+  "counts": {
+    "events": 10129,
+    "number_reading_events": 1083,
+    "distinct_reading_strings": 247,
+    "person_tracks": 2657,
+    "stored_plausible_events": 186,
+    "v3_historical_mismatches": 0,
+    "v3_declaration_timing_differences": [
+      {
+        "track_id": 1770,
+        "bib": "239",
+        "recorded_known_at": 2234.248,
+        "replayed_known_at": 2233.534,
+        "difference_s": -0.714
+      }
+    ]
+  },
+  "policies": {
+    "v3": {
+      "counts": {
+        "replayed_plausible_events": 186,
+        "distinct_plausible_strings": 149,
+        "ever_plausible_tracks": 157,
+        "final_plausible_tracks": 150,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.059266767,
+        "checkpoint_wall_s": 0.05927697999868542,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    },
+    "exact_v4_experimental": {
+      "counts": {
+        "replayed_plausible_events": 128,
+        "distinct_plausible_strings": 111,
+        "ever_plausible_tracks": 123,
+        "final_plausible_tracks": 116,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.04134152300000027,
+        "checkpoint_wall_s": 0.041348283004481345,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    },
+    "exact_scores": {
+      "counts": {
+        "replayed_plausible_events": 138,
+        "distinct_plausible_strings": 119,
+        "ever_plausible_tracks": 131,
+        "final_plausible_tracks": 125,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.043793694999999744,
+        "checkpoint_wall_s": 0.043800729006761685,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    },
+    "frame_votes": {
+      "counts": {
+        "replayed_plausible_events": 146,
+        "distinct_plausible_strings": 123,
+        "ever_plausible_tracks": 137,
+        "final_plausible_tracks": 128,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.06942403899999983,
+        "checkpoint_wall_s": 0.06944016701891087,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    },
+    "earlier_fragments": {
+      "counts": {
+        "replayed_plausible_events": 172,
+        "distinct_plausible_strings": 139,
+        "ever_plausible_tracks": 146,
+        "final_plausible_tracks": 136,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.0447873470000002,
+        "checkpoint_wall_s": 0.044794308982091025,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    }
+  },
+  "reference": {
+    "diagnostic_cases": 80,
+    "independent_episodes_planned": 28,
+    "split_errors": [],
+    "quality_metrics": null,
+    "reason": "Diagnostic labels cover selected individual readings. Independent visual passage/ownership reference is not established."
+  }
+}

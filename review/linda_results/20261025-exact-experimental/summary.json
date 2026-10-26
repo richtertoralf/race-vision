@@ -1,0 +1,57 @@
+{
+  "schema": "racevision.linda_replay/1",
+  "counts": {
+    "events": 10129,
+    "number_reading_events": 1083,
+    "distinct_reading_strings": 247,
+    "person_tracks": 2657,
+    "stored_plausible_events": 186,
+    "v3_historical_mismatches": 0,
+    "v3_declaration_timing_differences": [
+      {
+        "track_id": 1770,
+        "bib": "239",
+        "recorded_known_at": 2234.248,
+        "replayed_known_at": 2233.534,
+        "difference_s": -0.714
+      }
+    ]
+  },
+  "policies": {
+    "v3": {
+      "counts": {
+        "replayed_plausible_events": 186,
+        "distinct_plausible_strings": 149,
+        "ever_plausible_tracks": 157,
+        "final_plausible_tracks": 150,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.05950865499999969,
+        "checkpoint_wall_s": 0.05951866498799063,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    },
+    "exact_v4_experimental": {
+      "counts": {
+        "replayed_plausible_events": 128,
+        "distinct_plausible_strings": 111,
+        "ever_plausible_tracks": 123,
+        "final_plausible_tracks": 116,
+        "confirmed_passages": null
+      },
+      "timing": {
+        "checkpoint_cpu_s": 0.041199924999999915,
+        "checkpoint_wall_s": 0.04120732200681232,
+        "scope": "aggregation checkpoints only; excludes loading, OCR and final-state summaries"
+      }
+    }
+  },
+  "reference": {
+    "diagnostic_cases": 80,
+    "independent_episodes_planned": 28,
+    "split_errors": [],
+    "quality_metrics": null,
+    "reason": "Diagnostic labels cover selected individual readings. Independent visual passage/ownership reference is not established."
+  }
+}

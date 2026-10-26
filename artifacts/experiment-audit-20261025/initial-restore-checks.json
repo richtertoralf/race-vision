@@ -1,0 +1,60 @@
+{
+  "code_sha256": "27537fab5573134147203652ddcdb9d0a87987ba6146002c194dcd0a8f9102f4",
+  "input_receipt_sha256": "bbe3b127779eb7588b30bc85d6068661c84be5d6b94c8c964493801baf6b6cee",
+  "archives": [
+    {
+      "archive": "artifacts/linda-surface-probe-20261025-initial.tar.zst",
+      "commit": "28c45177da32419e29c3b81450c4f506fb3e85db",
+      "archive_sha256_matches": true,
+      "declared_files": 1,
+      "verified_files": 1,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/temporal-bib-v1-run.tar.zst",
+      "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+      "archive_sha256_matches": true,
+      "declared_files": 5,
+      "verified_files": 5,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/e2e-crosslauf-0931-dense-v1.tar.zst",
+      "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+      "archive_sha256_matches": true,
+      "declared_files": 5,
+      "verified_files": 5,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/e2e-crosslauf-0931-v1.tar.zst",
+      "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+      "archive_sha256_matches": true,
+      "declared_files": 11,
+      "verified_files": 11,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/field-v7-regression-20261007.tar.gz",
+      "commit": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+      "archive_sha256_matches": true,
+      "declared_files": 110,
+      "verified_files": 110,
+      "errors": [],
+      "scope": "All declared archive files"
+    },
+    {
+      "archive": "artifacts/bib-dataset-v1.tar.zst",
+      "commit": "5e5cdca1dad048b23564d22fba641dd09f532dce",
+      "archive_sha256_matches": true,
+      "declared_files": 240,
+      "verified_files": 240,
+      "errors": [],
+      "scope": "Declared images only"
+    }
+  ]
+}

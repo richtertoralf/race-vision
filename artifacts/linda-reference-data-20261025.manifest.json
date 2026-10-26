@@ -1,0 +1,287 @@
+{
+  "archive_name": "linda-reference-data-20261025.tar.zst",
+  "archive_sha256": "239c3e773f92d2d7011249eb29ee9ba27f38146154910f4c05ed8e566b3b7125",
+  "archive_size_bytes": 4615066,
+  "uncompressed_size_bytes": 15148224,
+  "num_files": 55,
+  "created_at": "2026-10-25T22:07:32+00:00",
+  "description": "Exact Linda run/config archive, original browser export, frozen analysis programs/outputs/labels and video identities; source videos and image payloads separate.",
+  "restore": "git lfs pull --include artifacts/linda-reference-data-20261025.tar.zst && zstd -dc artifacts/linda-reference-data-20261025.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung.tar.gz",
+      "size_bytes": 3771602,
+      "sha256": "aa2fe3870c849628577c84f03723da94230e7961947bbb9470d5012bd11027b2"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/abgleich.py",
+      "size_bytes": 14507,
+      "sha256": "29eda07dcb7f29403a43809fcc878646c6e0843e77603c97020363b86c2915cf"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/abruf.json",
+      "size_bytes": 238,
+      "sha256": "03651d685e8554682e359e9ae84e44a3246dad9465033a038cf2dc645beea4f1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/beobachtungen-mit-listentreffer.csv",
+      "size_bytes": 153673,
+      "sha256": "857256a5d6fb347432c95125658d9571d22d4ebadc22bfa05765fe8451032175"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/bericht-teilnehmerabgleich-v1.md",
+      "size_bytes": 4378,
+      "sha256": "44bb6fd106900cdbd53c3f01138694dc40fc34c67060e3b340ba00164f842e9e"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/bericht.md",
+      "size_bytes": 41777,
+      "sha256": "3cc420d0d4b1a0c4ae91e7dc073ed14e695a9891f2fe3d31fd4cb142c6096675"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/bericht_erstellen.py",
+      "size_bytes": 44050,
+      "sha256": "1cd5ab4c9d2a45eac2f03c2cb138dfd3c977aec3c7fdff8ed7e97cd0ddad9f9a"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/ergebnis.json",
+      "size_bytes": 3212,
+      "sha256": "67bd801643ab527a5f498ef295da20262d734b2d4b8d710e5ca8f00cf97c7423"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/gezielte_videopruefung.py",
+      "size_bytes": 4834,
+      "sha256": "64eb6dbcb8c64d67809529258c6d37da984e27730e8ace59a103a61698780545"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/nummern-ohne-listentreffer.csv",
+      "size_bytes": 7507,
+      "sha256": "ff7285807efbdbdb7a4f9f00e74fea8085ce91fe963a177e72fb62194b19e3eb"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/plausibilitaet_pruefen.py",
+      "size_bytes": 3120,
+      "sha256": "9cdb37147934b1a726db4a4bc6500cb0a46c92c0f6bbc7899d199e2dc1274c43"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/raceresult-teilnehmer.json",
+      "size_bytes": 68304,
+      "sha256": "c617bb8ddbff31e3b2c06d25439e9c6716cfab42304fab14277f6191b562cd0a"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/teilnehmer-abgleich.csv",
+      "size_bytes": 35084,
+      "sha256": "272cf0ba7941ce117fb500c8419ead68bc5d0b151f7149b27841a1d9035d328f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/teilnehmer-zeitabgleich.csv",
+      "size_bytes": 193098,
+      "sha256": "3acce451414e4ed5cf6673c0e92d33de0d78e9edd1483a3f8b587af4e59329e1"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/analyse-ausgabe.json",
+      "size_bytes": 3547,
+      "sha256": "b0f359ed77ba5baf16a417fa53fae5fc78da21edcb847a8dcfd072a1b8b9d11b"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bildnachweise.html",
+      "size_bytes": 37184,
+      "sha256": "61b028c6be3e30e5c277e6482fb8d28e2726d36e2010a5195caa1e73ddcb501c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/bildreferenzen.json",
+      "size_bytes": 3521301,
+      "sha256": "fc08173f3fbe90b347c9155a43c796c7b448e23bf4ee1f6e7d621a4a0baa076a"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/gezielte-videopruefung.log",
+      "size_bytes": 2796,
+      "sha256": "09ccc4146e1334fa2abe53ad27444ab992c004a7bc4d9724152c0d8f1bed6478"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/haeufige-nummern.csv",
+      "size_bytes": 11958,
+      "sha256": "430adb2deb6d34f592bbe2a61e8d23919eb617674db3738778461cfb208fc137"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/installierter-code.tar.gz",
+      "size_bytes": 142949,
+      "sha256": "ab5e51d597342ad54c19351b75d9cdf9719e80e60813621b3486b087535399dd"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/konfiguration-des-laufs.yml",
+      "size_bytes": 5125,
+      "sha256": "899843407dd8e4aeb7cf529c836e9992bc6b5909ee2b1260a462b01f036a24c5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/manifest.json",
+      "size_bytes": 125305,
+      "sha256": "c628faf290f8a54ee3d27310dabcbdf75cd332b9be51c49e8afc6d781ada4e9a"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/mediamtx-auffaelligkeiten.json",
+      "size_bytes": 177,
+      "sha256": "e585a7d8f17d4772a4d3787e027c44a62497cdd236a4c2cc6c7558d2df770a77"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/mediamtx-journal-status.json",
+      "size_bytes": 31,
+      "sha256": "330a2d4359175afa81a5c38664de1a4de6018d24130338acfeb9053a23561121"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/mediamtx-journal.log",
+      "size_bytes": 24774,
+      "sha256": "68737a726346a00101c06f9f6fca1120cd54367941718e6c4172ddcb468c3a39"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/meldungen-zeitabgleich.csv",
+      "size_bytes": 152869,
+      "sha256": "629cf2fac8f39eb9cb35993de7f3cf5e452d703e72a6423dc7d1931079eab60c"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/metriken.json",
+      "size_bytes": 29716,
+      "sha256": "5540ce2b7eb8ef0c362dd2c8eaf65661bed0b5ba49afffae00fa26fe37a766af"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/nichterkennung-nahe-versuche.json",
+      "size_bytes": 16021,
+      "sha256": "4088f97a87c740e6129930409377eb47d288587004a520f372cd746bb23e2022"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/nichterkennung-stichprobenplan.json",
+      "size_bytes": 7557,
+      "sha256": "1fdde04a2dbc2a9a4cbf85ca7599de614a3a4b7696c75f037e0094f44ea380be"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/nichterkennung-videofenster.json",
+      "size_bytes": 81228,
+      "sha256": "b64267b067177b0432837002c5e0535bb083c4131f537c0e1b45bca27dbb3ad4"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/nur-vorlaeufig-belege.json",
+      "size_bytes": 494924,
+      "sha256": "f6e937d8c313a9e5d208c6ea4dfa0b7f13d257f7fc9e6bc0630f92710a8f0ba9"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/plausibilitaetsbelege.json",
+      "size_bytes": 387874,
+      "sha256": "a9822fab5d07d6ba6f14fddd488e2db72fe2691d6d6845013c8044746962b2b0"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/race-vision-journal-status.json",
+      "size_bytes": 31,
+      "sha256": "330a2d4359175afa81a5c38664de1a4de6018d24130338acfeb9053a23561121"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/race-vision-journal.log",
+      "size_bytes": 55530,
+      "sha256": "21ff15419747bb5bd008ece180ea72848cadf321978b68cc4ad62731aea53731"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/stichprobenplan.json",
+      "size_bytes": 207192,
+      "sha256": "ccb6ee1202780c1d8d2187098454350a5e6d3a824982e12f1b2abf6eae4f4133"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/unabhaengige-videofenster.json",
+      "size_bytes": 37506,
+      "sha256": "7e355cf53736a3e53001c9b106a1081a056cb1c1774b9399f70408022a85a3a6"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/validierung.json",
+      "size_bytes": 379,
+      "sha256": "750e064cb668e07f53b357f3e5ceb322181c744f14ca258eed120079108de3e5"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/video-dekodierung-passthrough.json",
+      "size_bytes": 5426,
+      "sha256": "d936c9ef3eecaa5687e100bc865cebad1a5755f8794f24645298cd6726e0d470"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/video-index.json",
+      "size_bytes": 2266413,
+      "sha256": "3c181b18dba00e653f4aedd2929e221a925609929570ed9dea7f7c62077233f6"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/video-integritaet.json",
+      "size_bytes": 13520,
+      "sha256": "220fa54e442b4883d6b6c7bad86dc091aeb141c2e9f42acf61dd74aaa30d0312"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/video-pts-pruefung.json",
+      "size_bytes": 255,
+      "sha256": "e80be1197f9f8f76076882e03ff91ee93333d8184f788e6f37dd58ac79453c75"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/videofaelle.json",
+      "size_bytes": 228617,
+      "sha256": "e5c4c55412597321fac42c82fed283da83d4aad30ae4fb982e56451a7c5a0b1d"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-nichterkennungen.json",
+      "size_bytes": 6419,
+      "sha256": "123ee1994da16b692b28da9f61662bba84aaca94f5a6e827c1862e1fef0363ab"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-pruefung.csv",
+      "size_bytes": 25687,
+      "sha256": "38afcc2666eb1e439c156cff67661c97916f83ca1a753c4fc233d81ec151bd7f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-pruefung.json",
+      "size_bytes": 48005,
+      "sha256": "69ada0479a1dd6cee1b2f957cf88723b42d9c5b532e9a66a2ba6e1ac705437ff"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-unabhaengige-fenster.json",
+      "size_bytes": 1910,
+      "sha256": "8c5c492bdc3d0fdaf726f88d5f54e6c991bcee574df33015896e9239bfe6f12f"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-zusammenfassung.json",
+      "size_bytes": 1117,
+      "sha256": "577e7434d0652a09f5b02589294a1dd79032d58ff210d375c1ff05c4e23d1442"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/visuelle-zusatzfaelle.json",
+      "size_bytes": 3227,
+      "sha256": "f334ecdebe4be1d5633b4223b98d8c4961820570428185b57bc92283854d89bd"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/zeitabgleich-ausgabe.json",
+      "size_bytes": 2561,
+      "sha256": "2394bc8a748e229584f89121142bf201063f690d65a5cf2b8a3b7682b6970de7"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/zeitabgleich-ergebnis.json",
+      "size_bytes": 27193,
+      "sha256": "d796bae64d74bc54f16445d970b14e7af1a1066c693f49cf3431239b33ee70ba"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung/zusatzfaelle.json",
+      "size_bytes": 22307,
+      "sha256": "59a28e91b8d1f11d41a31789035d23e1dec6a4cfa3e668fde9d8be4edd45db78"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/vertiefung_analyse.py",
+      "size_bytes": 12630,
+      "sha256": "404145cfd157bf96682ef8ff2cf4846e02f496bdfd13b61afff8b7f7007cd649"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/video_pruefung.py",
+      "size_bytes": 5132,
+      "sha256": "4ee1d3f447d86bb961c326f35fc5cd4fb8abe9116d3488535ce1fe8202ae5bb8"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/linda-auswertung/zeitabgleich.py",
+      "size_bytes": 14954,
+      "sha256": "605b47554e158cab674e644d2d2fa6e5c1a8ca312dbec3f0cd90a12aa13ee920"
+    },
+    {
+      "path": "experiments/linda-reference-20261025/race-vision-beobachtungen.json",
+      "size_bytes": 2771493,
+      "sha256": "f7920adf57ca66b03a319f92da7aa4a5ccce01a508c256a3e5939da1f1ce465f"
+    }
+  ]
+}

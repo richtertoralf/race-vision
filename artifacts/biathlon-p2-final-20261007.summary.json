@@ -1,0 +1,26 @@
+{
+  "archive_name": "biathlon-p2-final-20261007.tar.zst",
+  "archive_sha256": "9edb070aefd7757d35de1b386f3dae66adc34d1fe828e07282cd4c0bcd7728cb",
+  "archive_size_bytes": 1132232981,
+  "num_files": 70490,
+  "uncompressed_size_bytes": 5664581943,
+  "run_id": "20261006T203453-b90d7c",
+  "created_utc": "2026-10-07T07:46:10Z",
+  "verified_members": 70490,
+  "verification_errors": [],
+  "source_originals_unchanged": true,
+  "scope": "Every non-MKV file from the final original inventory, all OCR inputs, scenes, prior forensic data, code/provenance and new final analysis. Native videos remain external originals, enumerated with SHA256 in included reference_manifest.json. Not an independent off-device backup.",
+  "native_excluded_count": 53,
+  "native_excluded_bytes": 9453114464,
+  "snapshot_index_sha256": "424657d71e34f9524a6c97e7e11bb17546c61ef644326a0e68261e96349146d0",
+  "free_bytes_after_archive": 1506463744,
+  "full_manifest": {
+    "path": "artifacts/biathlon-p2-final-20261007.manifest.json",
+    "size_bytes": 21951744,
+    "sha256": "601b6fadb632d3a901abd8b0e9ae15d344014bea6c8f3373c8a7dd6f00886991",
+    "location": "Git LFS: artifacts/biathlon-p2-final-20261007.manifest.json"
+  },
+  "independent_external_backup_verified": true,
+  "external_backup_scope": "Final P2 archive and full manifest downloaded and SHA-256 verified from GitHub LFS; complete native video collection is not backed up",
+  "verification_receipt": "artifacts/historical-github-lfs-20261007.receipt.json"
+}

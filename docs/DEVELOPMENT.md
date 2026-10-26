@@ -28,6 +28,16 @@ verwenden, laufen mit `.venv/bin/python`.
 
 ## Daten im Repository
 
+Verbindliche Sicherungs-/Abschlussregeln stehen ausschließlich in
+[EXPERIMENT_POLICY.md](EXPERIMENT_POLICY.md). Dieser Abschnitt beschreibt die
+vorhandenen Ablageorte und Werkzeuge.
+
+Für reine Quell-/Metadaten-Snapshots rohe Git-Blobs lesen oder LFS-Smudge
+ausdrücklich deaktivieren (`GIT_LFS_SKIP_SMUDGE=1`). Auch `git archive` kann
+in der vorhandenen Git-/LFS-Umgebung unerwartet Nutzdaten nachladen. Ein
+Quell-Snapshot mit LFS-Zeigern enthält nicht automatisch die referenzierten
+Video-/Modellbytes.
+
 | Ort | Inhalt | Versioniert |
 |---|---|---|
 | `crosslauf/`, `rollski/` | Aufnahmen der Entwicklungsquellen | Git LFS |

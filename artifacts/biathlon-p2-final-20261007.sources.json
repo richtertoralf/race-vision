@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "run_id": "20261006T203453-b90d7c",
+  "source_root": "/home/tori/race-vision-biathlon-20261006",
+  "scope": "Native Biathlon source identities from the frozen original inventory; not an external copy verification",
+  "file_count": 53,
+  "total_bytes": 9453114464,
+  "independent_external_backup_verified": false,
+  "files": [
+    {
+      "path": "recordings/source_0000.mkv",
+      "size": 180102999,
+      "sha256": "c3e25528a89c212c6c0dd52e752b5184b55cd765b9751942cd24ca5c01beb862"
+    },
+    {
+      "path": "recordings/source_0001.mkv",
+      "size": 180389286,
+      "sha256": "2726e1a78adf5834c205421db70c421e4024e30020a7af5d6b3f30926522a6aa"
+    },
+    {
+      "path": "recordings/source_0002.mkv",
+      "size": 180264227,
+      "sha256": "b495ce836045fa479bea57528abe4ca6acf2fa6098e9a188db5cff97bcd1484e"
+    },
+    {
+      "path": "recordings/source_0003.mkv",
+      "size": 179625567,
+      "sha256": "60befee6d77c8ce8cb3df035964226c874d7515eb46f45218f0b08c90dcdbbeb"
+    },
+    {
+      "path": "recordings/source_0004.mkv",
+      "size": 180091417,
+      "sha256": "8cf66e060a41ce6c94f532d5ce3689831e47d9eb5a8d63d4502324075cc64d13"
+    },
+    {
+      "path": "recordings/source_0005.mkv",
+      "size": 180094584,
+      "sha256": "8d610ff2a1860bc592cba5a9435d5b9f0aeef430d9582c7791481d20f0d09d74"
+    },
+    {
+      "path": "recordings/source_0006.mkv",
+      "size": 180115766,
+      "sha256": "1ae7cb77b9089f8af774997dbae136ad3211339fae39c3a46cb7a7031a7be837"
+    },
+    {
+      "path": "recordings/source_0007.mkv",
+      "size": 180229132,
+      "sha256": "67b6500763cd66de131111b53f04b7c29c6dbeec06d3c58653aad85b7528267e"
+    },
+    {
+      "path": "recordings/source_0008.mkv",
+      "size": 180393581,
+      "sha256": "403a0c86fa7c3b7c25ca87621db93c9ddbe7e6c4c28f09a7d5012bd5443757c2"
+    },
+    {
+      "path": "recordings/source_0009.mkv",
+      "size": 179678302,
+      "sha256": "017dd54992e96e9af9271bc3afd4a176a0e7333e452586e77d56284abe52c3db"
+    },
+    {
+      "path": "recordings/source_0010.mkv",
+      "size": 180409987,
+      "sha256": "4af0960cdaa4661898c9b9e75be39810f2d4b83236d94d2f3ebae1861874d732"
+    },
+    {
+      "path": "recordings/source_0011.mkv",
+      "size": 179756830,
+      "sha256": "814dae82ffeef282c8c85d24a0a186979e22f097c16d503be97fe298ce1f9fdb"
+    },
+    {
+      "path": "recordings/source_0012.mkv",
+      "size": 180097437,
+      "sha256": "529cf58e32c53fc9a75ed76b4f72f6e2074999be09779937aac8ced5674a71f9"
+    },
+    {
+      "path": "recordings/source_0013.mkv",
+      "size": 180226483,
+      "sha256": "d14d4bdc4fa978633feebb2ef2591feccfbc5e58bdf813572b39782d6d18c7a2"
+    },
+    {
+      "path": "recordings/source_0014.mkv",
+      "size": 179946009,
+      "sha256": "c2a887bc38daf0a0cd4ddf9fa124a5303e50a8158bfc4f4c9afaf6bc05172b14"
+    },
+    {
+      "path": "recordings/source_0015.mkv",
+      "size": 180280463,
+      "sha256": "24e43f63345177b6affcd1f11c35805b8bcaab258a8a03e6f374c2de6701ec79"
+    },
+    {
+      "path": "recordings/source_0016.mkv",
+      "size": 179905360,
+      "sha256": "ed7c981abe850a72a92888f5d73978a2e767f12cdac048416719fd086d74d706"
+    },
+    {
+      "path": "recordings/source_0017.mkv",
+      "size": 180099543,
+      "sha256": "8892dad5611efef9ed7e053719541d1152f3b4b367765500f4a01b35c928db6e"
+    },
+    {
+      "path": "recordings/source_0018.mkv",
+      "size": 180089563,
+      "sha256": "ec3633f0fe376f78d2065e3135cd016de97d1e4bb426a7663e47c3a74188dd71"
+    },
+    {
+      "path": "recordings/source_0019.mkv",
+      "size": 180094082,
+      "sha256": "cb69adefe6933077ef5f94f0342d0801931227b2a6dc98d9af18b85236f46ab3"
+    },
+    {
+      "path": "recordings/source_0020.mkv",
+      "size": 180094831,
+      "sha256": "fc2abdeb472afa27a10e0b6393585aa6e5c2dca3d9c5f13a155dc75a2a4dbedd"
+    },
+    {
+      "path": "recordings/source_0021.mkv",
+      "size": 183530938,
+      "sha256": "14b49245604bea77680d78bf9ecf48cb3f9fe0e6f2b8d7312cdaf25fcd89e61d"
+    },
+    {
+      "path": "recordings/source_0022.mkv",
+      "size": 180006851,
+      "sha256": "192eba2c09fc77526a3afc2e25dd69700ad2b39123a89734c1b41241fcafb843"
+    },
+    {
+      "path": "recordings/source_0023.mkv",
+      "size": 180093122,
+      "sha256": "9dc905906eba883f34b17db18f55af1c728c060da26f203d3d0380698bd8f00a"
+    },
+    {
+      "path": "recordings/source_0024.mkv",
+      "size": 180183654,
+      "sha256": "71c36d9746c19340e05670914e7cb2bce02143a641918b92dabf40c6e74ae3e8"
+    },
+    {
+      "path": "recordings/source_0025.mkv",
+      "size": 180015548,
+      "sha256": "c3b654ba1329e5b7253665d043d9cd15b3c3c8e7f88e04955e7ec8504a9fc4d5"
+    },
+    {
+      "path": "recordings/source_0026.mkv",
+      "size": 180089062,
+      "sha256": "b62e8b3543f94590d67042440a2b6b4c07bfbb60240dfcff85fee18b4560d93a"
+    },
+    {
+      "path": "recordings/source_0027.mkv",
+      "size": 180090934,
+      "sha256": "2e6dd64123f2402a66c0eb5457a1309b8f652d451ff56bab6b1d390ef56db0cb"
+    },
+    {
+      "path": "recordings/source_0028.mkv",
+      "size": 180204845,
+      "sha256": "74f4d023599e4ade1c65771f0a0d43c6a286dc04bb1076ff59ff626794edf880"
+    },
+    {
+      "path": "recordings/source_0029.mkv",
+      "size": 179981304,
+      "sha256": "00ca6f7c960b6cc85767c9ad2fbe11d9d91a151cc39d9ab525802344ebca2332"
+    },
+    {
+      "path": "recordings/source_0030.mkv",
+      "size": 180093947,
+      "sha256": "c9b6187dd3aa838bbd2050a12a5057835e0e69b043b1694e5e9195b3fe29553b"
+    },
+    {
+      "path": "recordings/source_0031.mkv",
+      "size": 180102869,
+      "sha256": "99554d21cce7aba818f281f685f120d5c4cb5d74e21a541f3461351bd3f3a61c"
+    },
+    {
+      "path": "recordings/source_0032.mkv",
+      "size": 180085183,
+      "sha256": "2ffcbb476142450e5f46127ec38956084614608abb9903920357f960f04be85f"
+    },
+    {
+      "path": "recordings/source_0033.mkv",
+      "size": 179824569,
+      "sha256": "4db10dcf3544039d1c573b8ad107ddc53468101f0c40173365fa396ef52b0541"
+    },
+    {
+      "path": "recordings/source_0034.mkv",
+      "size": 180121989,
+      "sha256": "fe555bb61c8d2dda91c5dc91a2ac1ba151fd80dd9662839c989cc4caee22da63"
+    },
+    {
+      "path": "recordings/source_0035.mkv",
+      "size": 180094785,
+      "sha256": "0565458f4d9b98156194b34d2b46da2f707d7798aae7e63a9b8cd69b495b1956"
+    },
+    {
+      "path": "recordings/source_0036.mkv",
+      "size": 180071131,
+      "sha256": "d40181d14e7423c12bd99ece6be3b138a09b0802a0f4e09f36222adee00966d6"
+    },
+    {
+      "path": "recordings/source_0037.mkv",
+      "size": 180088869,
+      "sha256": "691c4a93ea349c284f8e165ebf7f4328c16be4182075335cae6b9246a1e3ae9b"
+    },
+    {
+      "path": "recordings/source_0038.mkv",
+      "size": 180094958,
+      "sha256": "79a2beaa3b6f8f56b1193d785b511ea4d03dd67d38276d195f7e865ef4f0259a"
+    },
+    {
+      "path": "recordings/source_0039.mkv",
+      "size": 180092949,
+      "sha256": "d1423ef7e4d6a611d76444647095122b25b4a1123c1bdd357a0ad4fbf7d4a6b6"
+    },
+    {
+      "path": "recordings/source_0040.mkv",
+      "size": 180163590,
+      "sha256": "0ba28ce85231eb675f643fe40d825a0f0f67a27b370491194425031fcf3e22b6"
+    },
+    {
+      "path": "recordings/source_0041.mkv",
+      "size": 180406434,
+      "sha256": "5d259ff55a54747361338956cf1f256e92d684ce6ee098a659d5d68b9ea6d64c"
+    },
+    {
+      "path": "recordings/source_0042.mkv",
+      "size": 179711637,
+      "sha256": "5f7536326d27596823039682687da27f5513c81ecb156f97b36c56ae793671cb"
+    },
+    {
+      "path": "recordings/source_0043.mkv",
+      "size": 180110608,
+      "sha256": "0fe087b350b0daeb123b3604b3bd75aa37255950d154fbe52318f35a1b3bae64"
+    },
+    {
+      "path": "recordings/source_0044.mkv",
+      "size": 180590655,
+      "sha256": "22af7ce9920f5ef1137e84c0b82015c29ce222961f3fa8a34e703339b44ad7b5"
+    },
+    {
+      "path": "recordings/source_0045.mkv",
+      "size": 179579145,
+      "sha256": "7e9e775618ec2bfd5b517458cb276192dca2d9e20e6c13ed08809f651d383808"
+    },
+    {
+      "path": "recordings/source_0046.mkv",
+      "size": 180173621,
+      "sha256": "8d14c56f02118c1e83f48aeb10133013d075013529229f11c0975be8fc230aa4"
+    },
+    {
+      "path": "recordings/source_0047.mkv",
+      "size": 180015741,
+      "sha256": "5acb82bb6e315206fd8b25afb44ef37ec768344ce952a7f98a3b818310f9934a"
+    },
+    {
+      "path": "recordings/source_0048.mkv",
+      "size": 180096408,
+      "sha256": "ab3ab15079aa95157e22708cb08a4853ab6117bc3d94720b64a84978af744296"
+    },
+    {
+      "path": "recordings/source_0049.mkv",
+      "size": 180094468,
+      "sha256": "a1120411ee38695f29e34950bf43bfa0aaf020cd229d098beccb5e149279dd9f"
+    },
+    {
+      "path": "recordings/source_0050.mkv",
+      "size": 180097795,
+      "sha256": "b88e3899c32b806f427a9bb3c6594371477cd8319d88ac61b3bbfff723ed076c"
+    },
+    {
+      "path": "recordings/source_0051.mkv",
+      "size": 180205124,
+      "sha256": "09b86b94feea6cc04965aab93cf21ed788ee5e0dba2e2b8cfc20aa52b017c47c"
+    },
+    {
+      "path": "recordings/source_0052.mkv",
+      "size": 85016282,
+      "sha256": "da1c5f9de9076824d2258abcb66e4f5f90d802ca69030b6af96c50020dd28a82"
+    }
+  ]
+}

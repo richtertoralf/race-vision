@@ -203,7 +203,10 @@ Auswertung und Visualisierung laufen nur auf gespeicherten Vorhersagen.
 Die wiederherstellbaren 100 PNG-Crops, Rohvorschläge aller vier Läufe,
 Galerien und Umgebungs-/Lizenzmetadaten werden im
 [Vergleichsarchiv](../artifacts/linda-detector-comparison-20261026.manifest.json)
-mit Mitgliedshashes gesichert. Die neuen Gewichte werden nicht mitverteilt;
+mit Mitgliedshashes gesichert. Das 12,3-MB-Paket wurde frisch von GitHub
+geladen; Archivhash und **171/171 Dateihashes** im getrennten Restore stimmen
+([Receipt](../review/linda_model_comparison/results-20261026/remote-restore-checks.json)).
+Die neuen Gewichte werden nicht mitverteilt;
 Downloadquellen, gepinnte Revisionen und vollständige Hashes sind dokumentiert.
 Originalvideos und übrige Suchframes bleiben lokal; für den Vergleich der
 100 eingefrorenen Crops sind sie nicht erforderlich. Die größeren Lücken

@@ -13,6 +13,9 @@ verwenden, keinen pauschal verlustfreien Standard behaupten.**
   Merge `d37d9a12405b515b182a595c45eb2d31d011c9a5`; Implementierungscommits
   `3a13a954c55e78f2d286d0cd49037e3142e641fd` und
   `9c67059749c8da692a3a385af33072c397a19654`.
+- Abschlussauswertung und Nachweise: `d76a568294d63bf46d6eff333d706e2f123a3bc0`
+  auf `main`. Technische Teilissues #59–#61 abgeschlossen; #48 bleibt für die
+  manuelle Betreiberabnahme offen. Keine weiteren Funktions-PRs angelegt.
 - Nur `/monitor`; `/capture` und alte Assets entfernt, auch als Redirect.
   Bestehende interne APIs, Live-/Dateiquellen, Polygon-/Richtungseinstellungen,
   Start/Pause/Fortsetzung, automatische Personen-/BIB-Overlays, Filter,
@@ -134,5 +137,9 @@ Fehlende historische Relevanz wird nicht geschätzt; Checkbox ausschalten, um
 solche Karten zu sehen. Personenboxen nur bei vorhandenem zeitgleichem
 Analysebild; ansonsten OCR-Fläche im Original. Datei-Seek ist nicht garantiert
 bildgenau. RTSP ohne erhaltenes Bild/Aufzeichnung ist nicht rückspulbar.
+
+Drei Nachweisarchive wurden vollständig aus GitHub LFS in einen getrennten
+Speicher zurückgeladen und gegen alle Dateihashes geprüft (543, 44 und 31
+Dateien je Archiv). Dies umfasst keine Sicherung der privaten Originalvideos.
 
 [Nachweise, Rohdaten und Reproduktion](../review/consolidation_linda/20261028/README.md).

@@ -75,3 +75,6 @@ Die Skriptauswahl der Detailfälle ist gezielt; sie ist keine Qualitätsstichpro
 korrekte Bestätigungen 508/551 bei dessen strengen Regeln verloren. BIB 7 visuell
 und anhand protokollierter Lesungen belegt. Kein Nachweis einer verbesserten
 Gesamterkennungsquote. Empfehlung B im Abschlussbericht.
+
+- `linda-assessment-github-restore.json`: 8,83-MB-Linda-Nachweisarchiv aus GitHub-LFS für d76a568 vollständig zurückgeladen; alle 31 Dateihashes geprüft. Kein externes Backup der Originalvideos damit behauptet.
+- Implementierungsissues #59–#61 nach technischer Prüfung geschlossen, #48 bleibt für manuelle Betreiberabnahme offen. #58/#62 sind gemergt; ältere Experimente bleiben erhalten.

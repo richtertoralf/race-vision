@@ -274,6 +274,8 @@ class MonitorPublisher:
         self._picture: np.ndarray | None = None
         self._snapshot: tuple[bytes, str | None, float | None, float] | None = None
         self._stop = threading.Event()
+        self._enabled = True
+        self._generation = 0
         self.offered = 0           # frames handed over by the analysis
         self.dropped = 0           # replaced before they were rendered
         self.rendered = 0
@@ -286,9 +288,17 @@ class MonitorPublisher:
 
     # -- analysis side (never blocks) ----------------------------------------
 
+    def set_enabled(self, enabled: bool):
+        """Fence queued renders/publication when acquisition pauses or enters test mode."""
+        with self._cond:
+            self._enabled=enabled;self._generation+=1
+            if not enabled:self._pending=self._picture=self._snapshot=None
+            self._cond.notify_all()
+
     def offer(self, image: np.ndarray, labels: list[TrackLabel], header: str,
               run_id: str | None = None, media_time: float | None = None) -> None:
         with self._cond:
+            if not self._enabled:return
             if self._pending is not None:
                 self.dropped += 1
             self._pending = (image, labels, header, run_id, media_time)
@@ -324,6 +334,7 @@ class MonitorPublisher:
             with self._cond:
                 self._cond.wait_for(lambda: self._pending is not None or self._stop.is_set(), timeout=1.0)
                 item, self._pending = self._pending, None
+                generation=self._generation
             if item is None:
                 continue
             image, labels, header, run_id, media_time = item
@@ -336,6 +347,7 @@ class MonitorPublisher:
                 log.warning("monitor: render failed: %s", exc)
                 continue
             with self._cond:
+                if not self._enabled or generation!=self._generation:continue
                 self._picture = picture
                 self._snapshot = (encoded.getvalue(), run_id, media_time, time.time())
                 self.rendered += 1
@@ -369,6 +381,7 @@ class MonitorPublisher:
                 while not self._stop.is_set():
                     with self._cond:
                         picture = self._picture
+                    if picture is None:break
                     if picture.shape[:2] != (height, width):
                         break                       # source size changed: restart the encoder
                     proc.stdin.write(picture.tobytes())

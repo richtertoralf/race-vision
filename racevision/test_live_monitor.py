@@ -126,6 +126,33 @@ class TestLiveMonitor(unittest.TestCase):
                 self.get(path)
             self.assertEqual(error.exception.code, 404)
 
+    def test_gui_has_one_canonical_endpoint(self):
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+        opener=urllib.request.build_opener(NoRedirect)
+        for route in ('/','/monitor/'):
+            for method in ('GET','HEAD'):
+                with self.assertRaises(urllib.error.HTTPError) as caught:
+                    opener.open(urllib.request.Request(self.base+route,method=method))
+                self.assertEqual(caught.exception.code,302)
+                self.assertEqual(caught.exception.headers['Location'],'/monitor')
+                self.assertEqual(caught.exception.read(),b'');caught.exception.close()
+        for route in ('/capture', '/capture/', '/capture/capture.js', '/capture/capture.css'):
+            for method, status in (('GET', 404), ('HEAD', 405)):
+                with self.assertRaises(urllib.error.HTTPError) as caught:
+                    opener.open(urllib.request.Request(self.base + route, method=method))
+                self.assertEqual(caught.exception.code, status)
+                self.assertIsNone(caught.exception.headers.get('Location'))
+                caught.exception.close()
+        with self.get('/monitor') as response:
+            html=response.read().decode()
+        self.assertEqual(html.count('<script '),1)
+        self.assertIn('/monitor/monitor.js',html)
+        self.assertNotIn('/capture/capture',html)
+        for name in ('capture.html','capture.js','capture.css'):
+            self.assertFalse((ROOT/'racevision/static'/name).exists())
+
     def test_no_stale_frame_from_disconnected_or_previous_run(self):
         jpeg = BytesIO()
         Image.new("RGB", (64, 64), "blue").save(jpeg, "JPEG")
@@ -213,7 +240,7 @@ class TestLiveMonitor(unittest.TestCase):
                     self.assertTrue(entered.wait(timeout=5), str(errors))
                     base = f"http://127.0.0.1:{service.api_server.server_port}"
                     with urllib.request.urlopen(base + "/monitor", timeout=2) as response:
-                        self.assertIn("Warte auf Stream", response.read().decode())
+                        self.assertIn("Erfassungssteuerung", response.read().decode())
                     with urllib.request.urlopen(base + "/api/v1/status", timeout=2) as response:
                         status = json.load(response)
                     self.assertEqual(status["source"]["state"], "starting")
@@ -244,9 +271,7 @@ class TestLiveMonitor(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("PLAYWRIGHT_MODULE") and shutil.which("node"),
                          "set PLAYWRIGHT_MODULE to an existing Playwright installation")
     def test_browser_waiting_history_corrections_and_recovery(self):
-        picture = render(np.full((180, 320, 3), 80, dtype=np.uint8),
-                         [TrackLabel(1, (30, 30, 180, 170), "confirmed", "507", "plausible")],
-                         "COURSE | Testbild", 320)
+        picture = np.full((180, 320, 3), 80, dtype=np.uint8)  # Raw video; overlays are drawn only by the GUI.
         encoded = BytesIO()
         Image.fromarray(picture).save(encoded, "JPEG")
         self.service.state.start_run("r1", 320, 180, 10)

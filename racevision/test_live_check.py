@@ -123,6 +123,8 @@ class TestCheckCommand(unittest.TestCase):
         return str(path)
 
     def test_valid_file_shows_effective_config_and_passes(self):
+        # This success fixture must also be writable by an installed service account.
+        self.dir.chmod(0o777)
         path = self.write(f"source:\n  id: cam\n  url: rtsp://u:geheim@127.0.0.1:8554/cam\n"
                           f"bib:\n  extractor: none\nstorage:\n  dir: {self.dir}\n")
         code, out = check_quiet(path)

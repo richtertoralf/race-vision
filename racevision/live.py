@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import uuid
+import hashlib
 import logging
 import os
 import signal
@@ -31,7 +33,7 @@ import sys
 import threading
 import time
 from collections import deque
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -45,6 +47,7 @@ from .resources import ResourceUsage
 from .scene import Scene
 from .scheduler import Scheduler
 from .stream import LatestFrame, StreamSource, frames_from
+from .context import SourceContext
 from .video import VideoError
 
 log = logging.getLogger("racevision.live")
@@ -90,7 +93,7 @@ class RunFiles:
 
     # tracks: summary when the tracker gives a track up (BIB state as known then);
     # tracks_final: the final state, written when the track is forgotten or the run ends.
-    NAMES = ("events", "jobs", "attempts", "telemetry", "tracks", "tracks_final")
+    NAMES = ("events", "jobs", "attempts", "telemetry", "tracks", "tracks_final", "capture")
 
     def __init__(self, directory: Path, run: dict) -> None:
         directory.mkdir(parents=True, exist_ok=True)
@@ -165,6 +168,9 @@ class LiveService:
         self.worker_state = "idle"
         self.resource_usage = ResourceUsage()
         self.resource_status = self.resource_usage.sample()
+        from .workbench import Workbench
+        self.workbench = Workbench(self)
+
 
     # -- event / job records ---------------------------------------------------
 
@@ -184,6 +190,7 @@ class LiveService:
 
     def monitor_frame(self):
         """Expose only a rendered frame of the currently connected run."""
+        if self.workbench.capture_mode!='production' or not self.workbench.capture_enabled:return None
         snapshot = self.monitor.snapshot() if self.monitor is not None else None
         if (snapshot is None or not self.state.source_status["connected"]
                 or snapshot[1] != self.state.current_run):
@@ -192,9 +199,10 @@ class LiveService:
 
     def status(self) -> dict:
         slot, run = self.slot, self.state.runs.get(self.state.current_run or "")
-        address = urlsplit(self.config.source.url)
+        selected=self.workbench.selected_source
+        address = urlsplit(selected['value'])
         views = [view for (run_id, _), view in self.state.tracks.items() if run_id == self.state.current_run]
-        source = {"id": self.config.source.id, "url": redact(self.config.source.url),
+        source = {"id": selected["id"], "url": redact(selected["value"]), "kind":selected["kind"],
                   "server": address.hostname, "port": address.port or 554,
                   "stream": unquote(address.path.lstrip("/")), "rtsp_transport": self.config.source.rtsp_transport,
                   **self.state.source_status, "run_id": self.state.current_run,
@@ -318,11 +326,12 @@ class LiveService:
 
     # -- worker ------------------------------------------------------------------------
 
-    def _worker(self, run_stop: threading.Event) -> None:
+    def _worker(self, run_stop: threading.Event, generation=None) -> None:
         flow, slot, run_id = self.flow, self.slot, self.run_id
         while not run_stop.is_set():
             with self.state.lock:
-                job = flow.scheduler.next(slot.edge) if slot.edge is not None else None
+                allowed=generation is None or (generation==self.workbench.capture_generation and self.workbench.capture_enabled)
+                job = flow.scheduler.next(slot.edge) if slot.edge is not None and allowed else None
                 if job is None:
                     self.work.clear()
             if job is None:
@@ -345,13 +354,18 @@ class LiveService:
                 self.service_times.append(service)
                 self.start_ages.append(job.started_at - job.moment.media_time)
                 self._job_service[job._seq] = round(service, 3)
+                if generation is not None and (generation!=self.workbench.capture_generation or not self.workbench.capture_enabled):
+                    flow.skip(job,'capture_section_changed')
+                    self.run_files.write('attempts',{**attempt.to_dict(),'discarded':'capture_section_changed'})
+                    self._drain_jobs()
+                    continue
                 applied = flow.apply(job, attempt, edge)
                 self.state.bib_applied(run_id, applied, edge)
                 self.run_files.write("attempts", applied.attempt.to_dict())
                 self._drain_jobs()
         self.worker_state = "stopped"
 
-    # -- one run (one connection) ------------------------------------------------------
+    # -- one acquisition section ------------------------------------------------------
 
     def _labels(self, observations, t: float):
         from .monitor import TrackLabel, track_label
@@ -395,10 +409,46 @@ class LiveService:
                 row["scene_events"] = view.scene_events
             self.run_files.write("tracks", row)
 
+    def _section_frames(self, frames, context, generation):
+        for frame in frames:
+            if self.stop.is_set() or generation!=self.workbench.capture_generation or not self.workbench.capture_enabled:
+                return
+            yield replace(frame,context=context)
+
     def run_once(self, info) -> str:
+        """Keep one decoder connected across multiple immutable acquisition sections."""
+        connection, slot, reader=self.source.start(info)
+        self.slot=slot;self.workbench.connection_id=connection.run_id
+        self.workbench.view_cache=None;self.workbench.analysis_packet=None
+        frames=iter(frames_from(slot,self.config.analysis.max_rate_hz,self.stop))
+        first=True;reason='end of stream'
+        with self.state.lock:self.state.source_status.update(connected=True,state='connected',error=None)
+        try:
+            while not self.stop.is_set():
+                if not self.workbench.capture_enabled:
+                    item=slot.take(timeout=.1)
+                    if item:
+                        with self.state.lock:self.state.source_status['last_frame_at']=utc_now(item.wall)
+                    if slot.closed:break
+                    continue
+                if slot.closed and not first:break
+                with self.state.lock:
+                    generation=self.workbench.capture_generation
+                    context=connection if first else SourceContext(connection.source_id,uuid.uuid4().hex)
+                    if self.workbench.config_version is None:
+                        self.workbench.config_version=hashlib.sha256(json.dumps(self.workbench.active,sort_keys=True).encode()).hexdigest()
+                first=False
+                reason=self._run_section(info,context,slot,frames,generation)
+                if reason.startswith('analysis error:'):break
+                if slot.closed:break
+            return slot.error or reason
+        finally:
+            slot.close('stopped');frames.close();reader.join()
+            with self.state.lock:self.state.source_status.update(connected=False,state='disconnected',error=slot.error or reason)
+
+    def _run_section(self, info, context, slot, frames, generation) -> str:
         from .pipeline import TrackingPipeline
 
-        context, slot, reader = self.source.start(info)
         run_stop = threading.Event()
         with self.state.lock:
             self.slot, self.run_id = slot, context.run_id
@@ -408,33 +458,45 @@ class LiveService:
             self.start_ages.clear()
             self.run_files = RunFiles(self.storage / "runs" / context.run_id, {
                 "run_id": context.run_id, "source_id": context.source_id,
-                "source_url": redact(self.config.source.url), "started_at": utc_now(),
+                "source_url": redact(self.workbench.selected_source["value"]), "source_kind":self.workbench.selected_source["kind"], "started_at": utc_now(),
                 "width": info.width, "height": info.height, "source_fps": info.fps,
                 "version": self.version, "extractor": self.config.bib.extractor,
-                "scene": self.config.scene.file or None, "near_zone": self.config.scene.near_zone or None})
+                "scene": self.config.scene.file or None, "near_zone": self.config.scene.near_zone or None,
+                "capture_regions": self.workbench.active, "connection_id":self.workbench.connection_id,
+                "mode":self.workbench.capture_mode,"config_version":self.workbench.config_version})
             self.pipeline = TrackingPipeline(self.detector, self.tracker_factory(), width=info.width,
                                              height=info.height, context=context, retain_history=False)
             self.flow = None
+            from .capture_regions import RegionEvaluator
+            self.region_observer = RegionEvaluator(self.workbench.active) if any(a['enabled'] for a in self.workbench.active['areas']) else None
+            self.workbench.raw_frame = None
+            self.workbench.live_decisions = {}
             if self.extractor is not None:
                 # A result later than the slowest consumer is too late for all of them; without any
                 # consumer delay the scheduler's own default applies.
                 delays = self.config.telemetry.consumer_delays_s
                 scheduler = Scheduler(**({"stale_after": max(delays)} if delays else {}),
                                       per_track=BASE_JOBS_PER_TRACK, order="promise")
+                regions = self.region_observer
                 self.flow = BibFlow(CapturePolicy(near_zone=self.near_zone), MomentStore(), scheduler,
-                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation)
-            self.state.start_run(context.run_id, info.width, info.height, info.fps)
-        log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.config.source.url),
+                                    attributor=TorsoAttributor(history_s=120.0), aggregation=self.aggregation, regions=regions)
+            if self.monitor:self.monitor.set_enabled(self.workbench.capture_mode=='production')
+            self.state.source_id=context.source_id
+            self.state.start_run(context.run_id, info.width, info.height, info.fps,
+                                 mode=self.workbench.capture_mode,config_version=self.workbench.config_version,
+                                 connection_id=self.workbench.connection_id)
+        log.info("run %s started: %s %dx%d %.2f fps", context.run_id, redact(self.workbench.selected_source["value"]),
                  info.width, info.height, info.fps)
         worker = None
         if self.flow is not None:
-            worker = threading.Thread(target=self._worker, args=(run_stop,), name="worker", daemon=True)
+            worker = threading.Thread(target=self._worker, args=(run_stop,generation), name="worker", daemon=True)
             worker.start()
         reason = "stopped"
         try:
-            for frame, observations in self.pipeline.run(frames_from(slot, self.config.analysis.max_rate_hz,
-                                                                     self.stop)):
+            for frame, observations in self.pipeline.run(self._section_frames(frames,context,generation)):
                 with self.state.lock:
+                    if generation!=self.workbench.capture_generation or not self.workbench.capture_enabled:
+                        continue  # A detector call already in flight is not a new observation after pause.
                     edge = slot.edge
                     self.analysed_frames += 1
                     self.last_analysed = frame.timestamp
@@ -445,22 +507,58 @@ class LiveService:
                         persons = [(o.track_id, tuple(o.bbox), o.frame_context) for o in observations]
                         if self.flow.capture(frame.timestamp, persons, frame.image, captured_at=edge):
                             self.work.set()
+                        for tid in self.flow.identity_resets:
+                            self.state.identity_reset(self.run_id, tid, frame.timestamp, edge)
+                        self.workbench.live_decisions = {str(o.track_id): {
+                            "track_id": o.track_id, "bbox": list(o.bbox),
+                            "decision": self.flow.region_decisions.get(o.track_id),
+                        } for o in observations}
                         self.flow.store.release_older_than(edge)
                         self._drain_jobs()
+                    if self.region_observer is not None:
+                        if self.flow is None:
+                            persons = [(o.track_id, tuple(o.bbox), o.frame_context) for o in observations]
+                            decisions = self.region_observer.evaluate(frame.timestamp, persons)
+                        else:
+                            decisions = self.flow.region_decisions
+                        self.run_files.write("capture", {"media_time": frame.timestamp, "decisions": decisions,
+                                                        "avoided_base": self.flow.avoided_base if self.flow else 0})
+                        for tid, decision in decisions.items():
+                            view = self.state.tracks.get((self.run_id, tid))
+                            if view is not None:
+                                view.capture = decision
+                                for a in decision["areas"]:
+                                    if a["crossed_at"] is not None:
+                                        event = {"kind": "cross", "name": a["area_id"], "media_time": a["crossed_at"], "known_at": edge}
+                                        view.scene_events.append(event)
+                                        self.state.emit("line_crossed", source_id=self.config.source.id, run_id=self.run_id,
+                                                               track_id=tid, media_time=a["crossed_at"], known_at=edge,
+                                                               line=a["area_id"], origin="capture_regions")
+                        self.workbench.live_decisions = {str(o.track_id): {"track_id": o.track_id, "bbox": list(o.bbox),
+                            "decision": decisions[o.track_id], "bib": (self.state.tracks.get((self.run_id,o.track_id)).bib or {})}
+                            for o in observations}
+                    self.workbench.analysis_packet={'generation':generation,'frame':frame,'run_id':self.run_id,
+                        'tracks':[{'track_id':o.track_id,'bbox':list(o.bbox),
+                                   'decision':self.workbench.live_decisions.get(str(o.track_id),{}).get('decision')} for o in observations]}
+                    if time.monotonic() < self.workbench.preview_until and time.monotonic()-self.workbench.preview_at>.5:
+                        from .moments import encode_pixels
+                        self.workbench.raw_frame=encode_pixels(frame.image);self.workbench.preview_at=time.monotonic()
                     labels = self._labels(observations, frame.timestamp) if self.monitor is not None else None
                     header = self._header() if self.monitor is not None else None
-                if self.monitor is not None:
-                    self.monitor.offer(frame.image, labels, header, self.run_id, frame.timestamp)
-            reason = slot.error or ("stopped" if self.stop.is_set() else "end of stream")
+                if self.monitor is not None and self.workbench.capture_mode=='production':
+                    with self.state.lock:
+                        if generation==self.workbench.capture_generation and self.workbench.capture_enabled:
+                            self.monitor.offer(frame.image, labels, header, self.run_id, frame.timestamp)
+            reason = "capture_section_changed" if generation!=self.workbench.capture_generation else slot.error or ("stopped" if self.stop.is_set() else "end of stream")
         except Exception as exc:
             reason = f"analysis error: {type(exc).__name__}: {exc}"
             log.exception("analysis failed")
         finally:
             reason = reason.replace(self.config.source.url, redact(self.config.source.url))
-            slot.close("stopped")
             run_stop.set()
+            self.workbench.raw_frame = None
             if worker is not None:
-                worker.join(timeout=120)
+                worker.join()  # never start another source while old OCR still owns the models
             with self.state.lock:
                 edge = slot.edge if slot.edge is not None else 0.0
                 if self.pipeline is not None:
@@ -471,6 +569,7 @@ class LiveService:
                         self.flow.skip(job, "run_ended")
                     self._drain_jobs()
                 self.state.end_run(self.run_id, reason)
+                if not slot.closed:self.state.source_status.update(connected=True,state='connected',error=None)
                 for run_id, track_id in [k for k in self.state.tracks if k[0] == self.run_id]:
                     self.run_files.write("tracks_final", self.state.track_detail(track_id, run_id))
                 row = self.telemetry_row()
@@ -489,7 +588,7 @@ class LiveService:
         config = self.config
         self.storage.mkdir(parents=True, exist_ok=True)
         if config.api.enabled:
-            self.api_server = serve(LiveApi(self.state, self.status, self.monitor_frame),
+            self.api_server = serve(LiveApi(self.state, self.status, self.monitor_frame, self.workbench),
                                     config.api.listen, config.api.port)
             log.info("API on http://%s:%d/api/v1/status", config.api.listen, config.api.port)
         if config.monitoring.enabled:
@@ -526,35 +625,54 @@ class LiveService:
         backoff = 1.0
         last_source_warning = None
         while not self.stop.is_set():
+            if self.workbench.source_request is not None:
+                with self.workbench.lock:
+                    request=self.workbench.source_request;self.workbench.source_request=None
+                self.source=StreamSource(request['value'],request['id'],config.source.rtsp_transport,
+                                         kind=request['kind'],start=request.get('start',0),pts_offset=request.get('pts_offset',0))
+                if request.get('media_paused'):self.source.media_paused.set()
+                self.workbench.analysis_packet=None;self.workbench.view_cache=None
+            if self.workbench.pending is not None:
+                self.workbench.execute_pending()
+                continue
+            if self.workbench.paused.is_set():
+                self.stop.wait(.1)
+                continue
             try:
                 info = self.source.probe()
             except VideoError as exc:
                 message = str(exc).strip().splitlines()[-1] if str(exc).strip() else "unreachable"
-                message = message.replace(config.source.url, redact(config.source.url))
+                message = message.replace(self.workbench.selected_source["value"], redact(self.workbench.selected_source["value"]))
                 with self.state.lock:
                     self.state.source_status.update(connected=False, state="unreachable", error=message)
                 now = time.monotonic()
                 if backoff < 30.0 or last_source_warning is None:
                     log.warning("source %s not available (%s); retrying in %.0f s",
-                                redact(config.source.url), message, backoff)
+                                redact(self.workbench.selected_source["value"]), message, backoff)
                     last_source_warning = now
                 elif now - last_source_warning >= 300.0:
                     log.warning("source still unavailable %s (%s); retrying in %.0f s",
-                                redact(config.source.url), message, backoff)
+                                redact(self.workbench.selected_source["value"]), message, backoff)
                     last_source_warning = now
                 else:
                     log.debug("source %s not available (%s); retrying in %.0f s",
-                              redact(config.source.url), message, backoff)
+                              redact(self.workbench.selected_source["value"]), message, backoff)
                 self.stop.wait(backoff)
                 backoff = min(backoff * 2, 30.0)
                 continue
             backoff = 1.0
             last_source_warning = None
-            log.info("source connected %s", redact(config.source.url))
+            log.info("source connected %s", redact(self.workbench.selected_source["value"]))
+            if self.workbench.paused.is_set() or self.workbench.source_request is not None:
+                continue
             reason = self.run_once(info)
+            if getattr(self.source,'kind','rtsp')=='file' and self.workbench.source_request is None:
+                self.workbench.paused.set()
+                self.workbench.capture_enabled=False
+            if self.workbench.source_request is not None or self.workbench.paused.is_set():continue
             if not self.stop.is_set():
                 if not reason.startswith("analysis error:"):
-                    log.warning("source lost %s (%s)", redact(config.source.url), reason)
+                    log.warning("source lost %s (%s)", redact(self.workbench.selected_source["value"]), reason)
                     last_source_warning = time.monotonic()
                 with self.state.lock:
                     self.state.source_status["reconnects"] += 1
@@ -567,6 +685,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="race-vision", description="Race Vision live service")
     parser.add_argument("command", choices=("run", "check"))
     parser.add_argument("--config", default=os.environ.get("RACE_VISION_CONFIG", "/etc/race-vision/race-vision.yml"))
+    parser.add_argument("--paused", action="store_true", help="start GUI without connecting live source; select local replay in /monitor")
     parser.add_argument("--profile", default=None, help="select a stream profile (overrides config profile)")
     parser.add_argument("--config-only", action="store_true",
                         help="check: only the file, local permissions and the device, no network checks")
@@ -597,6 +716,8 @@ def main(argv: list[str] | None = None) -> int:
         logging.getLogger(noisy).setLevel(logging.WARNING)
     try:
         service = LiveService(config)
+        if args.paused:
+            service.workbench.paused.set()
     except (ConfigError, OSError, ValueError) as exc:
         print(f"race-vision: configuration error: {exc} (check with: sudo race-vision check)", file=sys.stderr)
         return EXIT_CONFIG

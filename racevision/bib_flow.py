@@ -62,7 +62,11 @@ class BibFlow:
     def __init__(self, policy: CapturePolicy, store: MomentStore, scheduler: Scheduler,
                  attributor: TorsoAttributor | None = None, aggregation: Aggregation | None = None,
                  window: float = 1.0, cancel_kinds: tuple[str, ...] = ("follow_up",),
-                 crop_config: BibConfig | None = None) -> None:
+                 crop_config: BibConfig | None = None, regions=None) -> None:
+        self.regions = regions
+        self.region_decisions = {}
+        self.avoided_base = 0
+        self.identity_resets = []
         self.policy = policy
         self.store = store
         self.scheduler = scheduler
@@ -96,10 +100,21 @@ class BibFlow:
         """
         captured_at = t if captured_at is None else captured_at
         boxes = tuple((track_id, box) for track_id, box, _ in persons)
+        self.identity_resets = []
+        if self.regions is not None:
+            self.region_decisions = self.regions.evaluate(t, persons)
+            for track_id in self.regions.resets:
+                self.scheduler.cancel_track(track_id, "identity_discontinuity", ("base", "follow_up"))
+                self.store.discard(track_id)
+                self.forget(track_id, t)
+                self.identity_resets.append(track_id)
         secured = []
         for track_id, bbox, frame in persons:
             purpose = self.policy.purpose(track_id, t, tuple(bbox))
             if purpose is None:
+                continue
+            if self.regions is not None and self.region_decisions[track_id]["relevance"] == "irrelevant":
+                self.avoided_base += int(purpose == "base")
                 continue
             box = crop_box(bbox, frame.width, frame.height, self.crop_config)
             if box is None:
@@ -113,6 +128,9 @@ class BibFlow:
                 person_bbox=tuple(bbox), crop_bbox=tuple(box), persons=boxes, captured_at=captured_at,
                 purpose=purpose, quality={"height_px": round(bbox[3] - bbox[1], 1),
                                           "cut_off": cut_off(bbox, frame.width, frame.height)}, pixels=pixels)
+            if self.regions is not None:
+                moment.quality["capture_allowed"] = [k for k,v in self.region_decisions.items() if v["relevance"] != "irrelevant"]
+                moment.quality["identity_epochs"] = dict(self.regions.epochs)
             secured.append(moment)
             if purpose == "base":
                 self.base_moments += 1
@@ -141,6 +159,9 @@ class BibFlow:
     def apply(self, job: Job, attempt: BibAttempt, finish: float) -> Applied:
         """Record the attempt of ``job``, known at live-edge media time ``finish``."""
         moment = job.moment
+        if self.regions is not None and moment.quality.get("identity_epochs", {}).get(moment.track_id, 0) != self.regions.epochs.get(moment.track_id, 0):
+            self.scheduler.skip(job, "identity_discontinuity")
+            return Applied(replace(attempt, evidence=(), known_at=finish))
         attempt = replace(attempt, known_at=finish)
         self.scheduler.complete(job, finish, bool(attempt.evidence))
         result = Applied(attempt)
@@ -150,6 +171,11 @@ class BibFlow:
         for assignment, evidence in zip(self.attributor.assign(attempt, persons), attempt.evidence):
             if assignment.track_id is None:
                 continue
+            if self.regions is not None:
+                if assignment.track_id not in moment.quality.get("capture_allowed", []):
+                    continue
+                if moment.quality.get("identity_epochs", {}).get(assignment.track_id, 0) != self.regions.epochs.get(assignment.track_id, 0):
+                    continue
             for h in evidence.hypotheses:
                 number = number_of(h.text)
                 if number is None or h.score < self.aggregation.min_score:

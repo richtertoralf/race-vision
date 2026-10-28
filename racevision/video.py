@@ -244,12 +244,14 @@ class FrameReader:
         cadence: float | None = None,
         context: SourceContext | None = None,
         input_args: tuple[str, ...] = (),
+        pts_offset: float = 0.0,
     ) -> None:
         _require(FFMPEG)
         self.info = info
         self.context = context
         # ffmpeg input options before '-i', e.g. RTSP transport and socket timeout for a live source.
         self.input_args = tuple(input_args)
+        self.pts_offset = float(pts_offset)
         self.start = max(0.0, float(start))
         self.duration = float(duration) if duration else None
         self.cadence = float(cadence) if cadence else 0.0
@@ -285,7 +287,7 @@ class FrameReader:
 
     def __iter__(self) -> Iterator[Frame]:
         size = self.frame_bytes
-        end = self.start + self.duration if self.duration else None
+        end = self.pts_offset + self.start + self.duration if self.duration else None
 
         proc = subprocess.Popen(
             self._command(), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -330,7 +332,7 @@ class FrameReader:
                     )
                 timestamp_origin = "source_pts"
                 if not math.isfinite(timestamp):
-                    timestamp = self.start + self.decoded / max(self.info.fps, 1e-6)
+                    timestamp = self.pts_offset + self.start + self.decoded / max(self.info.fps, 1e-6)
                     timestamp_origin = "estimated"
 
                 source_index = self.decoded

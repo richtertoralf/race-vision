@@ -1,0 +1,26 @@
+test_browser_editor_and_replay (racevision.test_workbench.WorkbenchTest.test_browser_editor_and_replay) ... ok
+test_cancel_and_restart_preserve_explicit_failure_states (racevision.test_workbench.WorkbenchTest.test_cancel_and_restart_preserve_explicit_failure_states) ... ok
+test_config_roundtrip_validation_and_origin (racevision.test_workbench.WorkbenchTest.test_config_roundtrip_validation_and_origin) ... ok
+test_live_regions_record_crossings_and_avoid_ocr (racevision.test_workbench.WorkbenchTest.test_live_regions_record_crossings_and_avoid_ocr) ... ERROR
+test_loss_review_requires_verified_reference_and_keeps_history (racevision.test_workbench.WorkbenchTest.test_loss_review_requires_verified_reference_and_keeps_history) ... ok
+test_nonzero_pts_decoder_window (racevision.test_workbench.WorkbenchTest.test_nonzero_pts_decoder_window) ... ok
+test_pair_actual_frames_no_parallel_jobs_and_persistence (racevision.test_workbench.WorkbenchTest.test_pair_actual_frames_no_parallel_jobs_and_persistence) ... ok
+
+======================================================================
+ERROR: test_live_regions_record_crossings_and_avoid_ocr (racevision.test_workbench.WorkbenchTest.test_live_regions_record_crossings_and_avoid_ocr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_workbench.py", line 145, in test_live_regions_record_crossings_and_avoid_ocr
+    reason=self.service.run_once(VideoInfo('fake',1280,720,10,0))
+  File "/home/tori/race-vision-regions/racevision/live.py", line 423, in run_once
+    self.region_observer = RegionEvaluator(self.workbench.active) if any(a['enabled'] for a in self.workbench.active['areas']) else None
+                                                                     ^^^
+  File "/home/tori/race-vision-regions/racevision/live.py", line 423, in <genexpr>
+    self.region_observer = RegionEvaluator(self.workbench.active) if any(a['enabled'] for a in self.workbench.active['areas']) else None
+                                                                         ~^^^^^^^^^^^
+KeyError: 'enabled'
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.630s
+
+FAILED (errors=1)

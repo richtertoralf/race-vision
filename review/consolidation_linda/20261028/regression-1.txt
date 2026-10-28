@@ -1,0 +1,90 @@
+Loading weights:   0%|          | 0/529 [00:00<?, ?it/s]Loading weights: 100%|██████████| 529/529 [00:00<00:00, 7862.63it/s]
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'Service Unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+source rtsp://127.0.0.1:48779/course-live not available (rtsp://127.0.0.1:48779/course-live: Server returned 404 Not Found); retrying in 1 s
+source lost rtsp://127.0.0.1:48779/course-live (end of stream)
+source rtsp://127.0.0.1:48779/course-live not available (rtsp://127.0.0.1:48779/course-live: Server returned 404 Not Found); retrying in 1 s
+source lost rtsp://127.0.0.1:48779/course-live (end of stream)
+source rtsp://127.0.0.1:48779/course-live not available (rtsp://127.0.0.1:48779/course-live: Invalid data found when processing input); retrying in 1 s
+source lost rtsp://127.0.0.1:48779/course-live (end of stream)
+source rtsp://127.0.0.1:48779/course-live not available (rtsp://127.0.0.1:48779/course-live: Connection refused); retrying in 1 s
+======================================================================
+FAIL: test_valid_file_shows_effective_config_and_passes (racevision.test_live_check.TestCheckCommand.test_valid_file_shows_effective_config_and_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-regions/racevision/test_live_check.py", line 129, in test_valid_file_shows_effective_config_and_passes
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Race Vision configuration check
+
+Configuration:
+  /tmp/tmpan1sgrnx/race-vision.yml
+
+Effective configuration (defaults applied, secrets masked):
+
+  source:
+    id: cam
+    url: rtsp://u:***@127.0.0.1:8554/cam
+    rtsp_transport: tcp
+    mediamtx_api: ''
+  analysis:
+    device: cpu
+    threads: 0
+    max_rate_hz: 10
+  scene:
+    file: ''
+    near_zone: ''
+  bib:
+    extractor: none
+  telemetry:
+    consumer_delays_s:
+    - 15
+    - 60
+  monitoring:
+    enabled: false
+    publish_url: auto
+    fps: 10
+    width: 960
+    mediamtx_api: ''
+    details: false
+    background_opacity: 0.55
+    font_size: 16
+  api:
+    enabled: true
+    listen: 0.0.0.0
+    port: 8780
+  storage:
+    dir: /tmp/tmpan1sgrnx
+  logging:
+    level: info
+  workbench:
+    video_root: ''
+    additional_video_roots: []
+  profile: ''
+
+Checks:
+  Configuration syntax     OK
+  Configuration schema     OK
+  Monitoring               OK    disabled (enabling publishes to rtsp://u:***@127.0.0.1:8554/cam-racevision (auto from source.url))
+  Model/device             OK    cpu, torch 2.12.1+cpu
+  Extractor                OK    none: tracking only, no BIB evidence
+  Scene                    OK    none (no line crossings, no near zone)
+  Configuration file       OK    readable by racevision
+  Storage permissions      FAIL  /tmp/tmpan1sgrnx not writable by racevision
+  ffmpeg                   OK    /usr/bin/ffmpeg
+  Network checks           SKIP  --config-only
+
+Configuration check FAILED
+
+ERROR storage.dir:
+  /tmp/tmpan1sgrnx not writable by racevision
+
+Service was not changed.
+
+
+----------------------------------------------------------------------
+Ran 371 tests in 179.573s
+
+FAILED (failures=1)

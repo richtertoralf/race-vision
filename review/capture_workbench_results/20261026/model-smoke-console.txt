@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/529 [00:00<?, ?it/s]Loading weights: 100%|██████████| 529/529 [00:00<00:00, 17816.72it/s]
+{"detections": 0, "ocr_evidence": 1, "detection_s": 0.24388814601115882, "ocr_s": 0.11451824399409816}

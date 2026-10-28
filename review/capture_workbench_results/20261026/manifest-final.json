@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-10-26T22:03:18.911297+00:00",
+  "scope": "final addition; initial manifest retained at original commit and in Git",
+  "files": {
+    "REPORT.md": {
+      "bytes": 8804,
+      "sha256": "016e839fc3da8763a29b4778cefd860977fd0fad8b27ee070924009786aa95e8"
+    },
+    "baseline-permissions.txt": {
+      "bytes": 2165,
+      "sha256": "e4d88409b4f13a1cf21548f97f6a39c3c595ad55960f49a779ff43bab27b2f11"
+    },
+    "editor-real-video-narrow.png": {
+      "bytes": 276013,
+      "sha256": "9a0135ff4909cf78e3462302eb415fab86f88d8549a1c3f6a981c196a65ef5bb"
+    },
+    "editor-real-video-wide.png": {
+      "bytes": 777279,
+      "sha256": "77d94a286fabbbe1d66a386f0239a27efa3e79dfce47998fdeb9855bd1ef6ca8"
+    },
+    "final-regression.txt": {
+      "bytes": 427,
+      "sha256": "815c18bb3062e86fa02bedbb7ebeb946875ab6d45e004d1ee9754eb93355093b"
+    },
+    "full-suite-first.txt": {
+      "bytes": 12755,
+      "sha256": "a9d589ba3d8e0707050507921597929e6e0a5c93f2e811b778b776142dc112d5"
+    },
+    "github-restore.json": {
+      "bytes": 2942,
+      "sha256": "10f66f20c42abff7b9004273d21d956efee3c9c599ff6577e42030362b848a09"
+    },
+    "inference-failure-regression.txt": {
+      "bytes": 96,
+      "sha256": "0ad5746d0c44f0e776317bf6929d6ee4f91fb3c824f62089b1bc27b7af0d2afd"
+    },
+    "integration-7.txt": {
+      "bytes": 97,
+      "sha256": "73afceb11c9f1bf247cd06c0b9eacf39d7d9501a8468cc08bde1889f5e1d8545"
+    },
+    "integration-first-failure.txt": {
+      "bytes": 2266,
+      "sha256": "2bda4c248d54d14d894aef842ca4aa1e7d04abeaacb25d2985e5de618fc14d07"
+    },
+    "latest-53.txt": {
+      "bytes": 99,
+      "sha256": "c69976ce88cc0e2c1f98d12cd4195f1177939604db8c23b6a02609b4e018760c"
+    },
+    "manifest.json": {
+      "bytes": 2407,
+      "sha256": "4cd42ae52b0b3b7b1252cb0bab54d61d28a9052731729cd5868da59fa7bf13d7"
+    },
+    "model-smoke/result.json": {
+      "bytes": 1920,
+      "sha256": "bf4baad33e94a5a3be3ea8c6d26df49e0e164ff6e722765f2b16dd39fe5fc805"
+    },
+    "model-smoke/synthetic.png": {
+      "bytes": 3390,
+      "sha256": "b93921f09beffabc935c82b2d05970823209aec41de4b3cc755cf5d709b05149"
+    },
+    "model-smoke-console.txt": {
+      "bytes": 251,
+      "sha256": "db38d85128bd97d27a92441317877f1d36ffd4c30873f974618a6f897099a98d"
+    },
+    "real-gui-check.json": {
+      "bytes": 434,
+      "sha256": "f9fc5bcecfe52373d56b868b0a0c261241552e2651a4252aaddf180f95cf700a"
+    },
+    "recovered-41.txt": {
+      "bytes": 247,
+      "sha256": "7d4bf701d99701aa322aa49db5d912355b57b9ae13d38fb3ce1d5cd42b757db0"
+    },
+    "regression-65.txt": {
+      "bytes": 427,
+      "sha256": "25725ac4da94fca4965b1fb012ce49c6a701dd70d50947f0a40c9ae9eea8d667"
+    },
+    "replay-final.txt": {
+      "bytes": 97,
+      "sha256": "8595dca40eb433ff881db4431d8c0cf2c680c3f7b05ed29f7dcdd994369b1935"
+    }
+  }
+}

@@ -157,6 +157,10 @@ class MomentStore:
             stock.popitem(last=False)
             self.evicted += 1
 
+    def discard(self, track_id: int) -> None:
+        """Release reserves after an observed identity discontinuity."""
+        self.released += len(self._reserve.pop(track_id, {}))
+
     def take_around(self, track_id: int, media_time: float, window: float) -> list[TrackMoment]:
         """Remove and return the reserve moments of a track within ``window`` s of ``media_time``."""
         stock = self._reserve.get(track_id)

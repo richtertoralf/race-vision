@@ -37,6 +37,7 @@ class LatestFrame:
     def __init__(self) -> None:
         self._cond = threading.Condition()
         self._item: Received | None = None
+        self._latest: Received | None = None
         self._closed = False
         self.received = 0            # frames delivered by the decoder
         self.replaced = 0            # frames overwritten before analysis took them
@@ -51,9 +52,15 @@ class LatestFrame:
             if self._item is not None:
                 self.replaced += 1
             self._item = Received(frame, wall)
+            self._latest = self._item
             self.received += 1
             self.edge, self.edge_wall = frame.timestamp, wall
             self._cond.notify_all()
+
+    def peek(self) -> Received | None:
+        """Non-consuming preview of the latest decoded frame (bounded to one image)."""
+        with self._cond:
+            return self._latest
 
     def take(self, timeout: float | None = None) -> Received | None:
         """The newest frame, waiting for one; None once closed and empty (or on timeout)."""
@@ -78,12 +85,15 @@ class LatestFrame:
 
 
 class StreamSource:
-    """Connects to one RTSP URL; each successful connection yields a run."""
+    """One decoder for an RTSP or file source, independent of acquisition sections."""
 
-    def __init__(self, url: str, source_id: str, rtsp_transport: str = "tcp", probe_timeout: float = 15.0) -> None:
+    def __init__(self, url: str, source_id: str, rtsp_transport: str = "tcp", probe_timeout: float = 15.0, *, kind: str = "rtsp", start: float = 0, pts_offset: float = 0) -> None:
         self.url = url
+        self.kind, self.start_time, self.pts_offset = kind, start, pts_offset
+        self.media_paused = threading.Event()
         self.source_id = source_id
         self.input_args = ("-rtsp_transport", rtsp_transport, "-timeout", str(SOCKET_TIMEOUT_US))
+        if kind == "file":self.input_args = ()
         self.probe_timeout = probe_timeout
 
     def probe(self) -> VideoInfo:
@@ -93,21 +103,37 @@ class StreamSource:
         """Start decoding in a thread; the slot is closed when the stream ends or fails."""
         context = SourceContext(self.source_id, f"{time.strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:6]}")
         slot = LatestFrame()
-        reader = FrameReader(info, cadence=0, context=context, input_args=self.input_args)
+        reader = FrameReader(info, cadence=0, context=context, input_args=self.input_args,
+                             start=self.start_time, pts_offset=self.pts_offset)
 
         def pump() -> None:
             error = "end of stream"
+            stream = iter(reader)
+            origin = None
+            clock = time.monotonic()
             try:
-                for frame in reader:
+                for frame in stream:
+                    if slot.closed:break
+                    if self.kind == "file":
+                        first=origin is None
+                        if first:origin=frame.timestamp
+                        while not slot.closed:
+                            if self.media_paused.is_set() and not first:
+                                paused_at=time.monotonic()
+                                while self.media_paused.is_set() and not slot.closed:time.sleep(.02)
+                                clock+=time.monotonic()-paused_at
+                            delay=clock+frame.timestamp-origin-time.monotonic()
+                            if delay<=0:break
+                            time.sleep(min(.02,delay))
+                        if slot.closed:break
                     slot.put(frame, time.time())
-                    if slot.closed:
-                        error = "stopped"
-                        break
             except VideoError as exc:
                 error = f"decoder: {str(exc).splitlines()[0]}"
             except Exception as exc:  # pragma: no cover - reported, never swallowed
                 error = f"reader: {type(exc).__name__}: {exc}"
-            slot.close(error)
+            finally:
+                stream.close()
+                slot.close(error)
 
         thread = threading.Thread(target=pump, name=f"reader-{context.run_id}", daemon=True)
         thread.start()

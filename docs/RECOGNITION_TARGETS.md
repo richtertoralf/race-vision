@@ -103,8 +103,10 @@ Wiederprüfung bei 10:1 sind einzurechnen. PR #52 belegt bessere Flächentreffer
 PR #57 jedoch Mehrkosten und verlorene richtige Meldungen der getesteten
 Kombinationen; ein kostengünstiges Relevanzsignal ist damit nicht bewiesen.
 Rollenfilter und erfolglose frühere Localizer-Vorfilter nicht ungeprüft wiederholen.
-Die drei späteren Einsatzprofile bleiben in [#48](https://github.com/richtertoralf/race-vision/issues/48);
-die Situationsziele hier implementieren noch keine Profile.
+Die ursprünglichen drei Einsatzprofile in [#48](https://github.com/richtertoralf/race-vision/issues/48)
+wurden durch Betreiberauftrag vom 2026-10-26 durch universelle Erfassungsbereiche
+mit optionalen Bewegungsregeln ersetzt: [Umsetzung](CAPTURE_REGIONS.md).
+Die Situationsziele bleiben fachliche Prüffälle, keine drei getrennten Pipelines.
 
 ## 4. Messplan und offene Betriebsgrenzen
 
@@ -207,7 +209,7 @@ Issue, kein abgeschlossener Segmentierungsversuch. Prüfstand: `main`
 | [#46](https://github.com/richtertoralf/race-vision/issues/46) | Welche situationsabhängige Erfassung, `N/D/R` und endlichen Puffer erfüllen Qualität und Kapazität zusammen? Wie schnell wird eine Laststoß-Queue wieder abgebaut? |
 
 [#44](https://github.com/richtertoralf/race-vision/issues/44) bleibt zunächst
-Schattenprofil, #48 spätere Einsatzprofile. Die [Experimentrichtlinie](EXPERIMENT_POLICY.md)
+Schattenprofil, #48 universelle Erfassungsbereiche mit bewahrtem historischem Profilentwurf. Die [Experimentrichtlinie](EXPERIMENT_POLICY.md)
 gilt unverändert. **Dieser PR korrigiert Ziele und Issue-Anforderungen und prüft
 vorhandenes Material; keine produktiven Code-, Modell-, Scheduler- oder
 Konfigurationsänderungen, keine neue Inferenz.**

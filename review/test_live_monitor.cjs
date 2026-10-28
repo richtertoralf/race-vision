@@ -36,6 +36,14 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  await page.locator('#captureResume').click();await expect(page.locator('#overlay text')).toContainText('BIB 507');
  events=[reading(1,'107',.7),changed(2,'107','unresolved'),reading(3,'507'),changed(4,'507','plausible'),event(5,'bib_plausible',{bib:'507'})];
  await expect(page.locator('#recentObservations')).toContainText('BIB 507');
+ await page.locator('[data-track-id="1"] .bibInspect').click();
+ await expect(page.locator('#bibReview')).toBeVisible();await expect(page.locator('#bibReviewCanvas')).toBeVisible();
+ await expect(page.locator('#bibReviewState')).toContainText('plausible');
+ await expect(page.locator('#bibReviewReading option')).toHaveCount(2);
+ await page.locator('#bibReviewReading').selectOption('0');await expect(page.locator('#bibReviewInfo')).toContainText('Original-Lesung 107');
+ await expect(page.locator('#bibReviewInfo')).toContainText('Personenbox dieses Bilds');
+ await page.screenshot({path:out+'/bib-inspection.png'});
+ await page.locator('#closeBibReview').click();await expect(page.locator('#workflowState')).toHaveText('Erfassung läuft');
  await page.locator('#openDiagnostics').click();
  await expect(page.locator('#session-observations')).toContainText('Korrektur 107 → 507');await expect(page.locator('#session-observations')).toContainText('OCR-Score 0.96');await expect(page.locator('#session-observations li')).toHaveCount(5);
  await expect(page.locator('#session-resources')).toContainText('174.50 %');await expect(page.locator('#session-configuration')).not.toContainText('private-user');

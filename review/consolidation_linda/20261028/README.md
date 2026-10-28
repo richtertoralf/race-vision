@@ -23,3 +23,8 @@ Der Schlüssel des damaligen isolierten lokalen Transporttests ist keine
 Voraussetzung für Modell-/GUI-Regressionen; bei Wiederholung ein neues lokales
 Testzertifikat erzeugen. Das ausschließlich lokale Live-Protokoll wird nicht
 veröffentlicht. Ungekürzte lokale Prozesslisten bleiben ebenfalls lokal.
+
+- `manual-review-tests.txt`: 22 gezielte Tests einschließlich BIB-Klickprüfung erfolgreich.
+- `manual-review-final.txt`: beide Browserprüfungen nach finaler Bilddimensionsbindung erfolgreich.
+- `github-restore.json`: 543 Dateien des GUI-Archivs vollständig aus frischem GitHub-LFS-Download geprüft.
+- `artifacts/gui-manual-review-20261028.manifest.json`: ergänzende Screenshots, Layout-/Filterbefunde und Exporte.

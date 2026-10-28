@@ -94,6 +94,24 @@ Checkbox ausgeblendet; der Zähler weist unklare/fehlende Angaben aus. Zum Prüf
 Checkbox ausschalten. Der Export enthält ergänzend die abgefragten Trackdetails
 und die im Browser beobachteten zeitbezogenen Relevanzangaben (maximal 100.000).
 
+**BIB am Original prüfen:** Rechts die BIB anklicken. Der Prüfdialog zeigt die
+ursprünglichen OCR-Lesungen mit Bildzeit und Score sowie davon getrennt den beim
+Öffnen bekannten BIB-Status und verfügbare Bestätigungszeitpunkte. Im Auswahlfeld
+zwischen früheren/späteren Lesungen desselben Tracks wechseln. **Zurück zur
+Erfassung** schließt den Dialog; die laufende Erfassung wird dadurch weder
+pausiert noch angesprungen. Für einen neueren Status die aktualisierte Karte
+erneut öffnen.
+
+Das Bild stammt aus einem bereits empfangenen Analysepaket oder wird bei Dateien
+über den bestehenden Standbildzugriff aus dem Original geladen. Orange markiert
+die protokollierte OCR-Fläche; eine grüne Personenbox erscheint nur, wenn sie
+für genau dieses Analysebild verfügbar ist. Fehlende historische Personenboxen
+werden ausdrücklich benannt und nicht aus aktuellen Positionen rekonstruiert.
+Datei-Seek ist nicht garantiert bildgenau. Bei RTSP ohne erhaltenes Analysebild
+ist ein historischer Blick ohne Originalaufzeichnung nicht möglich; die Anzeige
+meldet dies. Der Browser hält maximal 32 empfangene Analysebilder beziehungsweise
+16 MiB Base64-Daten; dies ist keine dauerhafte Videoaufzeichnung.
+
 **Offline-Vergleich:** Oben bewusst in den gleichnamigen Arbeitsbereich wechseln.
 Das Bild bleibt mittig, Auftrag und Ergebniswerkzeuge erscheinen rechts. Datei,
 Beginn, Dauer (zunächst 10–30 s) und Variante wählen; **Testlauf starten** führt

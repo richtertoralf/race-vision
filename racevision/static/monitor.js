@@ -296,7 +296,7 @@ const prefix="session-";
 const MAX_HISTORY = 100000;
 const PAGE_SIZE = 50;
 const state = { cursor: null, epoch: null, sequence: 0, history: [], leaders: new Map(),
-  page: 0, latest: null, notices: new Set(), trackSnapshots: new Map(), relevance: new Map(), unrestrictedRuns: new Map(), runContexts: new Map(), recentLimit: 30 };
+  page: 0, latest: null, notices: new Set(), trackSnapshots: new Map(), relevance: new Map(), unrestrictedRuns: new Map(), runContexts: new Map(), reviewFrames: new Map(), recentLimit: 30 };
 const el = id => document.getElementById(prefix+id);
 const value = (number, suffix = "") => Number.isFinite(number) ? `${number.toFixed(2)}${suffix}` : "—";
 const messages = { starting: "Warte auf Stream", unreachable: "Warte auf Stream", disconnected: "Stream unterbrochen · Warte auf Stream", connected: "Quelle verbunden" };
@@ -383,6 +383,7 @@ function accept(packet) {
     state.relevance.clear();
     state.unrestrictedRuns.clear();
     state.runContexts.clear();
+    state.reviewFrames.clear();
   }
   if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
     notice("Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.");
@@ -435,6 +436,16 @@ function rememberRelevance(run, id, decision) {
   if (state.relevance.size > MAX_HISTORY) state.relevance.delete(state.relevance.keys().next().value);
 }
 document.addEventListener("capture-observations", ({detail: packet}) => {
+  if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
+    state.reviewFrames.set(JSON.stringify([packet.image_run_id,Math.round(packet.image_time*1000)]),
+      {image:packet.image,tracks:packet.tracks});
+    // Reuse received analysis pictures; do not start another decoder or inference.
+    let bytes = [...state.reviewFrames.values()].reduce((sum, frame) => sum + frame.image.length, 0);
+    while (state.reviewFrames.size > 32 || bytes > 16*1024*1024) {
+      const oldest=state.reviewFrames.keys().next().value;
+      bytes-=state.reviewFrames.get(oldest).image.length; state.reviewFrames.delete(oldest);
+    }
+  }
   for (const row of packet.tracks || []) rememberRelevance(packet.image_run_id, row.track_id, row.decision);
 });
 
@@ -529,6 +540,11 @@ function renderRecent() {
     const status = row.plausible ? "plausibel" : row.status === "unresolved" ? "vorläufig (unresolved)" : row.status === "reading_only" ? "Lesung · BIB-Status noch nicht verfügbar" : row.status;
     const relevance = {relevant:"relevant", irrelevant:"irrelevant", unclear:"Relevanz unklar"}[row.relevance] || "Relevanz nicht dokumentiert";
     detail.textContent = `Track T${row.track_id} · ${status} · Bild ${value(row.time, " s")} · ${relevance}`;
+    if (row.hasReading) {
+      const inspect=document.createElement("button");inspect.className="bibInspect";
+      inspect.textContent=title.textContent;inspect.setAttribute("aria-label",`BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`);
+      inspect.onclick=()=>inspectBib(run,row);title.replaceChildren(inspect);
+    }
     item.append(title, detail);
     if (row.reading && row.reading.number !== row.decision?.leader) {
       const reading = document.createElement("small");
@@ -550,6 +566,71 @@ for (const id of ["bibFilter", "relevantOnly"]) document.getElementById(id).addE
   state.recentLimit = 30; renderRecent();
 });
 document.getElementById("recentMore").addEventListener("click", () => {state.recentLimit += 30; renderRecent();});
+
+let reviewRequest = 0;
+document.getElementById("closeBibReview").onclick=()=>document.getElementById("bibReview").close();
+document.getElementById("bibReview").addEventListener("close",()=>{++reviewRequest;});
+async function inspectBib(run, row) {
+  const dialog=document.getElementById("bibReview"),select=document.getElementById("bibReviewReading");
+  const source=structuredClone(sessionState.source), request=++reviewRequest;
+  const events=state.history.filter(e=>e.epoch===state.epoch && e.run_id===run && e.track_id===row.track_id && e.media_time>=row.resetAt);
+  let readings=events.filter(e=>e.type==="bib_reading");
+  const info=document.getElementById("bibReviewInfo"),canvas=document.getElementById("bibReviewCanvas");
+  canvas.hidden=true;select.replaceChildren();info.textContent="Lesungen werden geladen …";
+  document.getElementById("bibReviewTitle").textContent=`BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
+  const confirmations=events.filter(e=>e.type==="bib_plausible");
+  document.getElementById("bibReviewState").textContent=`${row.snapshot?.active===false?"Letzter gespeicherter":"Beim Öffnen bekannter"} BIB-Stand: ${row.decision?.leader ?? "—"} · ${row.status} · bekannt ab ${value(row.decision?.known_at," s")}. ${confirmations.length?"Bestätigung(en): "+confirmations.map(e=>`${e.bib} ab ${value(e.known_at," s")}`).join("; "):"Keine separate Bestätigung im verfügbaren Ereignisverlauf."}`;
+  if(!dialog.open)dialog.showModal();
+  if(!readings.length){
+    try{const detail=await get(`/api/v1/tracks/${row.track_id}?run_id=${encodeURIComponent(run)}`);readings=(detail.readings||[]).filter(r=>r.media_time>=row.resetAt);}
+    catch{ /* An expired track is explicit below, never replaced by current evidence. */ }
+  }
+  if(request!==reviewRequest||!dialog.open)return;
+  if(!readings.length){info.textContent="Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";return;}
+  for(const [index,reading] of readings.entries()){
+    const option=document.createElement("option");option.value=index;
+    option.textContent=`${reading.number} · Bild ${value(reading.media_time," s")} · OCR ${value(reading.score)}`;select.append(option);
+  }
+  let selected=readings.findLastIndex(r=>r.number===row.number);select.value=String(selected<0?readings.length-1:selected);
+  select.onchange=async()=>{
+    const token=++reviewRequest,reading=readings[Number(select.value)];canvas.hidden=true;info.textContent="Originalbild wird geladen …";
+    const cached=state.reviewFrames.get(JSON.stringify([run,Math.round(reading.media_time*1000)]));
+    let objectUrl=null;
+    try{
+      let imageUrl, sourceWidth, sourceHeight;
+      if(cached)imageUrl="data:image/jpeg;base64,"+cached.image;
+      else if(source.kind==="file"){
+        const metadata=await api(`info?path=${encodeURIComponent(source.value)}`);
+        sourceWidth=metadata.width;sourceHeight=metadata.height;
+        const time=reading.media_time-(source.pts_offset||0);
+        if(!Number.isFinite(time)||time<0)throw Error("Ungültiger Originalzeitpunkt.");
+        const response=await fetch(`/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`);
+        if(!response.ok)throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
+        objectUrl=URL.createObjectURL(await response.blob());imageUrl=objectUrl;
+      }else throw Error("Kein gespeichertes Analysebild dieses RTSP-Zeitpunkts vorhanden. Eine Livequelle ist nicht rückspulbar; vorhandene Aufzeichnung verwenden.");
+      const picture=new Image();picture.src=imageUrl;await picture.decode();
+      if(token!==reviewRequest||!dialog.open)return;
+      canvas.width=picture.naturalWidth;canvas.height=picture.naturalHeight;
+      const ctx=canvas.getContext("2d");ctx.drawImage(picture,0,0);
+      // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
+      const width=cached?picture.naturalWidth:(sourceWidth||picture.naturalWidth);
+      const height=cached?picture.naturalHeight:(sourceHeight||picture.naturalHeight);
+      const box=(bbox,color,label)=>{
+        if(!Array.isArray(bbox)||bbox.length!==4||!bbox.every(Number.isFinite))return;
+        const [x1,y1,x2,y2]=bbox,x=canvas.width/width,y=canvas.height/height;
+        ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.font="18px sans-serif";
+        ctx.strokeRect(x1*x,y1*y,(x2-x1)*x,(y2-y1)*y);ctx.fillText(label,x1*x,Math.max(20,y1*y-5));
+      };
+      const person=cached?.tracks?.find(t=>t.track_id===row.track_id);
+      if(person)box(person.bbox,"#5beba8",`T${row.track_id}`);
+      box(reading.region,"#ffb64d",`OCR ${reading.number} → T${row.track_id}`);
+      canvas.hidden=false;
+      info.textContent=`Original-Lesung ${reading.number} · Bild ${value(reading.media_time," s")} · bekannt ${value(reading.known_at," s")} · Zuordnung ${reading.reason||"nicht dokumentiert"}. ${cached?"Empfangenes Analysebild.":"Originaldatei am OCR-Zeitpunkt (Seek, nicht garantiert bildgenau)."} ${person?"Personenbox dieses Bilds markiert.":"Keine historische Personenbox verfügbar; nur dokumentierte OCR-Fläche markiert, sofern vorhanden."}`;
+    }catch(error){if(token===reviewRequest)info.textContent=error.message;}
+    finally{if(objectUrl)URL.revokeObjectURL(objectUrl);}
+  };
+  await select.onchange();
+}
 
 function renderHistory() {
   const list = el("observations");

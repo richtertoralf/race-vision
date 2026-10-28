@@ -1,0 +1,232 @@
+{
+  "archive_name": "gui-manual-review-20261028.tar.zst",
+  "archive_sha256": "cd25c69b8f1d0ee848d844f2a73340df43a4ce75cc72b0f155a61462a282e37b",
+  "archive_size_bytes": 2850473,
+  "uncompressed_size_bytes": 7251464,
+  "num_files": 44,
+  "created_at": "2026-10-28T19:42:31+00:00",
+  "description": "Gezielte Browserabnahme des BIB-Klickdialogs mit ursprünglichen Lesungen und Original-/Analysebild, ohne neue Linda-Inferenz.",
+  "restore": "git lfs pull --include artifacts/gui-manual-review-20261028.tar.zst && zstd -dc artifacts/gui-manual-review-20261028.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-file-none.png",
+      "size_bytes": 93847,
+      "sha256": "478af78c81550a6c3754e566997718d4b4a9594295901e5aa9b6379a63dd925b"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-file-paused.png",
+      "size_bytes": 114546,
+      "sha256": "a515a9f464b65f20c0bb665a18184d8675d1a931136aa30f984f6ffc3c0f12d6"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-file-ready.png",
+      "size_bytes": 113243,
+      "sha256": "b33868d007faeca53cbf063fb6ac47ea5b3912a71462ba681cf8a4546d8be34b"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-file-running.png",
+      "size_bytes": 101293,
+      "sha256": "ca254a46c7dd5ef44dd4f1d1f3113a2329ca063a3bb6684f2c4dac46df7ac62f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-rtsp-none.png",
+      "size_bytes": 100235,
+      "sha256": "9ac93241549133bbe97317b12adfb99063ab8c1154f03a581176237d97dfc656"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-rtsp-paused.png",
+      "size_bytes": 107554,
+      "sha256": "778a732056da3860f7f7e1f9c6407ae178dc686bc27fc621d45b771a5ea3e82c"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-rtsp-ready.png",
+      "size_bytes": 106284,
+      "sha256": "5e084d11e2cf975f55adbac9544262c633b1a968495d0c091c3f3511bce82fdf"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1366-rtsp-running.png",
+      "size_bytes": 94208,
+      "sha256": "c19f94de05d11e7231bb138cc88961700f0ef8d433d050d96a7cf2b7d85032d3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-file-none.png",
+      "size_bytes": 156460,
+      "sha256": "0605d1e4b1f488df19b9edaeb74ae00e7206104c455eb3483b7279fe1b5d6ce1"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-file-paused.png",
+      "size_bytes": 120979,
+      "sha256": "087e21583474ec9a3905fe9d8321fa4ded9f7cabf91a4d631a701cb58cf61cc3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-file-ready.png",
+      "size_bytes": 176364,
+      "sha256": "6568214db3b67ed843666a95b99479ef47c3273b4eac8eb7f2c4d8a1b6afbe58"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-file-running.png",
+      "size_bytes": 106707,
+      "sha256": "f718bba9aad999fb7848c6d80e407914d9ade900e886791cf10e44b21437bffe"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-rtsp-none.png",
+      "size_bytes": 105093,
+      "sha256": "ac7e0e05564bd8a27342cc1819f2379328ef547a75fb893e703f2613dd884bc4"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-rtsp-paused.png",
+      "size_bytes": 113700,
+      "sha256": "ed746c66c9fa100a3bf6753aa5e797fd15e4935f96a8e7e94138f135c7bddd65"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-rtsp-ready.png",
+      "size_bytes": 112417,
+      "sha256": "3626e06971c832dcb5ac5ec519ae9694c2021338a558943c444e60f985e45b52"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/1920-rtsp-running.png",
+      "size_bytes": 99561,
+      "sha256": "f11c951afff8bfd20733deedc02f990349a0108d0d939a26b73fa47d0dff2468"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/bib-filters.png",
+      "size_bytes": 93893,
+      "sha256": "ea4da4fb69f89e8e9999ba686ae2f3686e5e9971f29e6579ccacf64ecc463d80"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/bib-inspection.png",
+      "size_bytes": 124457,
+      "sha256": "47eb384c99fca79c4cef4680602b1af58881f35fa0d0e49e8febbb5666a0b948"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/filter-observations.json",
+      "size_bytes": 787651,
+      "sha256": "896843540c605df106ff69d32d6aecc0016105ad2b995066ac97c90e25360bf3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/filter-results.json",
+      "size_bytes": 1009,
+      "sha256": "bf78ad1793dd791166e8e242dd437ca1b548f2fc85a6688fae6df858f69481dc"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/layout-results.json",
+      "size_bytes": 19068,
+      "sha256": "8024b8a4fb0072739b5cada12ba3e46382e56b304c02130003629650ca82b44a"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-final/observations.json",
+      "size_bytes": 777592,
+      "sha256": "ba1126e40f480d4de8047f429e51d4a91236e762003504e920b1a4e8312b5752"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-file-none.png",
+      "size_bytes": 93847,
+      "sha256": "478af78c81550a6c3754e566997718d4b4a9594295901e5aa9b6379a63dd925b"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-file-paused.png",
+      "size_bytes": 114546,
+      "sha256": "a515a9f464b65f20c0bb665a18184d8675d1a931136aa30f984f6ffc3c0f12d6"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-file-ready.png",
+      "size_bytes": 113257,
+      "sha256": "9578519b4c1f20adb8dd259a481f0b1038e1a39ab9ec8827fa075f94819855e3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-file-running.png",
+      "size_bytes": 101293,
+      "sha256": "9f3858df33e229bb181a228954e814af2f362090218dafc2c655b460fdc2c4d3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-rtsp-none.png",
+      "size_bytes": 100235,
+      "sha256": "9ac93241549133bbe97317b12adfb99063ab8c1154f03a581176237d97dfc656"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-rtsp-paused.png",
+      "size_bytes": 107554,
+      "sha256": "778a732056da3860f7f7e1f9c6407ae178dc686bc27fc621d45b771a5ea3e82c"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-rtsp-ready.png",
+      "size_bytes": 106285,
+      "sha256": "b0c7303cb51a40dfde2417892055e0d9a2919a507e5b1610f61c1db690afc496"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1366-rtsp-running.png",
+      "size_bytes": 94209,
+      "sha256": "977ebebc3156313cb2d813c7f380c4059dc6515cc8d4357de89001da3aec4d36"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-file-none.png",
+      "size_bytes": 156460,
+      "sha256": "0605d1e4b1f488df19b9edaeb74ae00e7206104c455eb3483b7279fe1b5d6ce1"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-file-paused.png",
+      "size_bytes": 120950,
+      "sha256": "f04e63ddebdf2060c88f470af18371fb3cc5a7c932e3ac6f31b82d3b3f3a7910"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-file-ready.png",
+      "size_bytes": 176379,
+      "sha256": "dd068498218daef8b403f8e7dc45432f31cd5c41015fecbf1e3e9319a2531630"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-file-running.png",
+      "size_bytes": 106707,
+      "sha256": "f718bba9aad999fb7848c6d80e407914d9ade900e886791cf10e44b21437bffe"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-rtsp-none.png",
+      "size_bytes": 105064,
+      "sha256": "988fedb6fd0e23584e364d56b4126a2b75b12d9b599c059c105ae1877de76184"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-rtsp-paused.png",
+      "size_bytes": 113686,
+      "sha256": "dae393ae9c97876dc11e4f62ee3f7f18dc794eab44a9e59632d8c498da44b2a3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-rtsp-ready.png",
+      "size_bytes": 112430,
+      "sha256": "c3a9c521bee7b40524209ec304bd61d7da1a6559c851ea43740c7da4f9a6e9a4"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/1920-rtsp-running.png",
+      "size_bytes": 99561,
+      "sha256": "847635c7b8755c0b2bc2d77f6a99467ae83a277250e8058cec4000724a8db2d3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/bib-filters.png",
+      "size_bytes": 93773,
+      "sha256": "c4e5d23acf59f8e45c86ae0b207ee6a91f787a8df0b447abcaa4eea199ae0a10"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/bib-inspection.png",
+      "size_bytes": 123747,
+      "sha256": "2a9378c0c6ddc8071957d3bb1a1328318a7c1b6608cd236c6f98cdd84281367f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/filter-observations.json",
+      "size_bytes": 787651,
+      "sha256": "896843540c605df106ff69d32d6aecc0016105ad2b995066ac97c90e25360bf3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/filter-results.json",
+      "size_bytes": 1009,
+      "sha256": "bf78ad1793dd791166e8e242dd437ca1b548f2fc85a6688fae6df858f69481dc"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/layout-results.json",
+      "size_bytes": 19068,
+      "sha256": "8024b8a4fb0072739b5cada12ba3e46382e56b304c02130003629650ca82b44a"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/manual-review-tests/observations.json",
+      "size_bytes": 777592,
+      "sha256": "ba1126e40f480d4de8047f429e51d4a91236e762003504e920b1a4e8312b5752"
+    }
+  ]
+}

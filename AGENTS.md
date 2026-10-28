@@ -18,6 +18,7 @@ Einstiege:
 
 | Bereich | Dokument |
 |---|---|
+| Verbindliche fachliche Ziele und messbare Abnahme der BIB-Erkennung | [docs/RECOGNITION_TARGETS.md](docs/RECOGNITION_TARGETS.md) |
 | Verarbeitungsstufen, Datenverträge, Zeit und Identität | [docs/PIPELINE.md](docs/PIPELINE.md) |
 | Track Lifecycle | [docs/TRACK_LIFECYCLE.md](docs/TRACK_LIFECYCLE.md) |
 | M3 BIB-Kandidaten | [docs/BIB_CANDIDATES.md](docs/BIB_CANDIDATES.md) |

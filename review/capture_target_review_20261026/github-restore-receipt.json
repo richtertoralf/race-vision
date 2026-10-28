@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-10-26T16:33:14.410071+00:00",
+  "source": "GitHub Contents API, full base64 content decoded; no local git object/cache fallback",
+  "repository": "richtertoralf/race-vision",
+  "commit": "02eeab99791c3f27046fb93bb9f97749e98af43c",
+  "files": [
+    {
+      "path": "review/capture_target_review_20261026/PLAN.md",
+      "bytes": 1581,
+      "sha256": "127f58481d24249fbb289b1648652124080f4b62844167dc00d4a19f7828d87c"
+    },
+    {
+      "path": "review/capture_target_review_20261026/REPORT.md",
+      "bytes": 5451,
+      "sha256": "52600431710302004e0f85efe187ef2f434e73f775448e489298f22058d9b9bd"
+    },
+    {
+      "path": "review/capture_target_review_20261026/overview.jpg",
+      "bytes": 289553,
+      "sha256": "38adc41913c302c09f981e9e7f2544af487b9fed24e6656aaf3f203ce2bbcecb"
+    },
+    {
+      "path": "review/capture_target_review_20261026/probe.py",
+      "bytes": 3372,
+      "sha256": "8334d3e343ecab6b6adc98023d84f6b0c547db6b6cc7a6e995efdb3662c6212e"
+    },
+    {
+      "path": "review/capture_target_review_20261026/results.json",
+      "bytes": 3148,
+      "sha256": "b6cf7f4613c0d76b6655c8ef2cee4db13fe2e0f43e38ba122aaac793a4936465"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0000-45-47.framemd5",
+      "bytes": 8135,
+      "sha256": "9e47df5902093ccb4b07ebfc7677079e1958d5bb41eaad1c217dad9ba5b7863e"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0000-45-47.jpg",
+      "bytes": 465880,
+      "sha256": "262b5c193be3773a0b8c5ceda7518ed26c5b0c4cab6f19aaebdb210ad592da74"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0001-45-47.framemd5",
+      "bytes": 8215,
+      "sha256": "839791ae87a01e1d667fb9db7ad6f4149e5bcf963c88c2243e9b46c66c19c1a1"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0001-45-47.jpg",
+      "bytes": 458016,
+      "sha256": "dbaf8c238fe0ad8dc16a9d24a3767a1a00f35e276feface849f16ed88d895254"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0002-45-47.framemd5",
+      "bytes": 8215,
+      "sha256": "ca1e72ba970612c9f0888ff0f4b330da1183332d98796b548774bae4c38ec28d"
+    },
+    {
+      "path": "review/capture_target_review_20261026/source_0002-45-47.jpg",
+      "bytes": 487633,
+      "sha256": "0f830bb17332fbdecb692b6e4677229a2a942aef17ff2b854b37c495c87c141f"
+    }
+  ],
+  "original_videos_included": false,
+  "prior_attempt": "Raw media response via gh failed on overview.jpg with transform: short source buffer; retried all files using JSON/base64",
+  "scope": "Small derived evidence and reproduction instructions fully restored; native originals remain local-only (#53)"
+}

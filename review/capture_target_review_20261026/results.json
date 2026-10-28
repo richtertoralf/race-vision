@@ -1,0 +1,104 @@
+{
+  "code_basis": "85d49869cd818b778c37c0c1937ed95335fcc50f",
+  "script_sha256": "8334d3e343ecab6b6adc98023d84f6b0c547db6b6cc7a6e995efdb3662c6212e",
+  "pillow": "12.3.0",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "sources": [
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0000.mkv",
+      "sha256": "527e93a3deb65a6dc332dc658159617944dec272b7d27690f16ffa2233dec65d",
+      "bytes": 62549649,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "50/1"
+          }
+        ],
+        "format": {
+          "start_time": "1.500000",
+          "duration": "126.436000"
+        }
+      },
+      "native_frames_45_47": 99,
+      "unique_full_frame_hashes_45_47": 91
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0001.mkv",
+      "sha256": "0b6f897fc631d5c70d196c6bf8dcc40c7047f3ee8db79e831d2701a48d443a32",
+      "bytes": 60047779,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "50/1"
+          }
+        ],
+        "format": {
+          "start_time": "126.436000",
+          "duration": "246.436000"
+        }
+      },
+      "native_frames_45_47": 100,
+      "unique_full_frame_hashes_45_47": 93
+    },
+    {
+      "path": "/home/tori/race-vision-ski-start-20261006/recordings/source_0002.mkv",
+      "sha256": "e15d18519c264dbdff33b9a011c7b8684dbb558c7dcd99c322fa95a9f9cd3143",
+      "bytes": 60060463,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "50/1"
+          }
+        ],
+        "format": {
+          "start_time": "246.436000",
+          "duration": "366.436000"
+        }
+      },
+      "native_frames_45_47": 100,
+      "unique_full_frame_hashes_45_47": 94
+    }
+  ],
+  "outputs": {
+    "overview.jpg": {
+      "sha256": "38adc41913c302c09f981e9e7f2544af487b9fed24e6656aaf3f203ce2bbcecb",
+      "bytes": 289553
+    },
+    "source_0000-45-47.framemd5": {
+      "sha256": "9e47df5902093ccb4b07ebfc7677079e1958d5bb41eaad1c217dad9ba5b7863e",
+      "bytes": 8135
+    },
+    "source_0000-45-47.jpg": {
+      "sha256": "262b5c193be3773a0b8c5ceda7518ed26c5b0c4cab6f19aaebdb210ad592da74",
+      "bytes": 465880
+    },
+    "source_0001-45-47.framemd5": {
+      "sha256": "839791ae87a01e1d667fb9db7ad6f4149e5bcf963c88c2243e9b46c66c19c1a1",
+      "bytes": 8215
+    },
+    "source_0001-45-47.jpg": {
+      "sha256": "dbaf8c238fe0ad8dc16a9d24a3767a1a00f35e276feface849f16ed88d895254",
+      "bytes": 458016
+    },
+    "source_0002-45-47.framemd5": {
+      "sha256": "ca1e72ba970612c9f0888ff0f4b330da1183332d98796b548774bae4c38ec28d",
+      "bytes": 8215
+    },
+    "source_0002-45-47.jpg": {
+      "sha256": "0f830bb17332fbdecb692b6e4677229a2a942aef17ff2b854b37c495c87c141f",
+      "bytes": 487633
+    }
+  }
+}

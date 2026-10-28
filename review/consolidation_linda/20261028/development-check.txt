@@ -1,0 +1,1 @@
+Development 8781: common aliases, diagnostics, real Linda selection/preview; stored config and capture state unchanged

@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex visual review 2026-10-28; no independent human re-annotation",
+  "scope": "Four targeted stills only, selected to clarify existing messages; no quality rate",
+  "cases": [
+    {
+      "image": "visual-checks/bib7.jpg",
+      "bib": "7",
+      "track_id": 19,
+      "media_time": 243.259,
+      "finding": "Clearly visible 7 on child bib; OCR region matches it. Two readings at 242.987 and 243.259, plausible known at 244.031. Separate video from A/B pair."
+    },
+    {
+      "image": "visual-checks/a-only-13.jpg",
+      "bib": "13",
+      "track_id": 403,
+      "media_time": 1077.281344,
+      "finding": "Track is a distant official at right outside the polygon. No readable BIB 13 visible in this still. Exact OCR source unproven."
+    },
+    {
+      "image": "visual-checks/a-only-508.jpg",
+      "bib": "508",
+      "track_id": 451,
+      "media_time": 1189.750944,
+      "finding": "Bib 508 clearly visible on approaching runner. Confirmed in A only; B has no reading. Footpoint y=0.995855 lies below polygon lower edge near 0.986; direction matches."
+    },
+    {
+      "image": "visual-checks/a-only-551.jpg",
+      "bib": "551",
+      "track_id": 488,
+      "media_time": 1275.029356,
+      "finding": "Bib 551 clearly visible on runner. A plausible, B only unresolved single reading. Inside polygon but direction mismatch at confirmation frame, tolerance 20 degrees."
+    }
+  ]
+}

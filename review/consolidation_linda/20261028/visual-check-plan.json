@@ -1,0 +1,30 @@
+[
+  {
+    "name": "bib7",
+    "path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_08-30-05-896432.mp4",
+    "time": 243.259,
+    "track": 19,
+    "reason": "Already reported correct single-digit case; verify original frame and recorded reading/confirmation"
+  },
+  {
+    "name": "a-only-13",
+    "path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_09-30-05-865308.mp4",
+    "time": 1077.281344,
+    "track": 403,
+    "reason": "Targeted check of a missing A-only two/three-digit message; not a representative sample"
+  },
+  {
+    "name": "a-only-508",
+    "path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_09-30-05-865308.mp4",
+    "time": 1189.750944,
+    "track": 451,
+    "reason": "Targeted check of a missing A-only two/three-digit message; not a representative sample"
+  },
+  {
+    "name": "a-only-551",
+    "path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_09-30-05-865308.mp4",
+    "time": 1275.029356,
+    "track": 488,
+    "reason": "Targeted check of a missing A-only two/three-digit message; not a representative sample"
+  }
+]

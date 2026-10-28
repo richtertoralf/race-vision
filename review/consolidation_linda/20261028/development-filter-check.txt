@@ -1,0 +1,1 @@
+Development monitor: filter choices/defaults, independent controls, fixed viewport, capture configuration and state unchanged

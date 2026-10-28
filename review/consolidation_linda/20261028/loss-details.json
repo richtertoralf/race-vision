@@ -1,0 +1,2530 @@
+{
+  "reference": {
+    "last_samples": {
+      "403": {
+        "media_time": 1079.524633,
+        "track_id": 403,
+        "bbox": [
+          1241.8509419377485,
+          125.9810177560288,
+          1279.4604745839088,
+          218.6442270775936
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.09704010509816675,
+          "velocity": [
+            0.0966239976619933,
+            -0.004326118094016824
+          ],
+          "point": [
+            0.9848872720787725,
+            0.3036725376077689
+          ],
+          "epoch": 0,
+          "media_time": 1079.524633
+        },
+        "bib": {
+          "track_id": 403,
+          "as_of": 1079.525,
+          "attempts": 7,
+          "attempts_with_evidence": 2,
+          "readings": 2,
+          "candidates": [
+            {
+              "number": "13",
+              "frames": 2,
+              "score_sum": 1.1886,
+              "best_score": 0.606,
+              "best_media_time": 1077.281,
+              "first_media_time": 1076.534,
+              "last_media_time": 1077.281,
+              "first_known_at": 1076.534,
+              "partial_of": [],
+              "support": 1.1886
+            }
+          ],
+          "leader": "13",
+          "status": "plausible",
+          "first_reading": {
+            "number": "13",
+            "media_time": 1076.534,
+            "known_at": 1076.534
+          }
+        }
+      },
+      "451": {
+        "media_time": 1190.260778,
+        "track_id": 451,
+        "bbox": [
+          -19.52920413705391,
+          137.27713274266614,
+          196.85395739272576,
+          715.4468375025989
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.8399682542322513,
+          "velocity": [
+            -0.7737175520629647,
+            0.20048413265466627
+          ],
+          "point": [
+            0.06926748174049682,
+            0.9936761631980541
+          ],
+          "epoch": 0,
+          "media_time": 1190.260778
+        },
+        "bib": {
+          "track_id": 451,
+          "as_of": 1190.261,
+          "attempts": 6,
+          "attempts_with_evidence": 3,
+          "readings": 2,
+          "candidates": [
+            {
+              "number": "508",
+              "frames": 2,
+              "score_sum": 1.9994,
+              "best_score": 0.9999,
+              "best_media_time": 1189.751,
+              "first_media_time": 1189.751,
+              "last_media_time": 1190.023,
+              "first_known_at": 1190.023,
+              "partial_of": [],
+              "support": 1.9994
+            }
+          ],
+          "leader": "508",
+          "status": "plausible",
+          "first_reading": {
+            "number": "508",
+            "media_time": 1189.751,
+            "known_at": 1190.023
+          }
+        }
+      },
+      "488": {
+        "media_time": 1276.252967,
+        "track_id": 488,
+        "bbox": [
+          -37.47661411105338,
+          24.59530327975682,
+          225.79604870517073,
+          715.3034820486218
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.7344232533670524,
+          "velocity": [
+            -0.6635272280535257,
+            0.28523347734015914
+          ],
+          "point": [
+            0.0735622791383271,
+            0.9934770584008636
+          ],
+          "epoch": 0,
+          "media_time": 1276.252967
+        },
+        "bib": {
+          "track_id": 488,
+          "as_of": 1276.253,
+          "attempts": 15,
+          "attempts_with_evidence": 3,
+          "readings": 2,
+          "candidates": [
+            {
+              "number": "551",
+              "frames": 2,
+              "score_sum": 1.9981,
+              "best_score": 0.9999,
+              "best_media_time": 1274.282,
+              "first_media_time": 1274.282,
+              "last_media_time": 1275.029,
+              "first_known_at": 1274.282,
+              "partial_of": [],
+              "support": 1.9981
+            }
+          ],
+          "leader": "551",
+          "status": "plausible",
+          "first_reading": {
+            "number": "551",
+            "media_time": 1274.282,
+            "known_at": 1274.282
+          }
+        }
+      }
+    },
+    "attempts": {
+      "403": [
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1074.256322,
+            "frame": 4297,
+            "source_index": 31599,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1120.2,
+            109.0,
+            1161.6,
+            231.9
+          ],
+          "crop_bbox": [
+            1122,
+            127,
+            1159,
+            213
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1074.256
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1074.766156,
+            "frame": 4299,
+            "source_index": 31614,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1104.6,
+            106.3,
+            1147.1,
+            231.3
+          ],
+          "crop_bbox": [
+            1106,
+            125,
+            1144,
+            212
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1074.766
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1076.533589,
+            "frame": 4306,
+            "source_index": 31666,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1097.4,
+            106.1,
+            1133.9,
+            214.0
+          ],
+          "crop_bbox": [
+            1099,
+            122,
+            1132,
+            197
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                1100.9,
+                170.0,
+                1113.2,
+                179.0
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "13",
+                  "score": 0.5826
+                }
+              ]
+            },
+            {
+              "region": [
+                1104.6,
+                184.5,
+                1108.7,
+                188.4
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.6422
+                }
+              ]
+            },
+            {
+              "region": [
+                1104.8,
+                190.8,
+                1105.9,
+                191.9
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.9275
+                }
+              ]
+            },
+            {
+              "region": [
+                1104.8,
+                189.8,
+                1107.7,
+                193.1
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.5157
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1076.534
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1077.281344,
+            "frame": 4309,
+            "source_index": 31688,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1107.3,
+            105.4,
+            1147.5,
+            218.7
+          ],
+          "crop_bbox": [
+            1109,
+            122,
+            1145,
+            201
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                1109.1,
+                193.6,
+                1113.0,
+                196.3
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.9999
+                }
+              ]
+            },
+            {
+              "region": [
+                1113.0,
+                193.6,
+                1118.2,
+                197.1
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.4435
+                }
+              ]
+            },
+            {
+              "region": [
+                1116.5,
+                189.5,
+                1131.1,
+                198.5
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "13",
+                  "score": 0.606
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1077.281
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1078.267033,
+            "frame": 4313,
+            "source_index": 31717,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1161.4,
+            125.3,
+            1197.2,
+            219.8
+          ],
+          "crop_bbox": [
+            1163,
+            139,
+            1195,
+            205
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1078.267
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1078.776878,
+            "frame": 4315,
+            "source_index": 31732,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1196.3,
+            129.7,
+            1233.0,
+            220.8
+          ],
+          "crop_bbox": [
+            1198,
+            143,
+            1231,
+            207
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1078.777
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1079.524633,
+            "frame": 4318,
+            "source_index": 31754,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 403,
+          "person_bbox": [
+            1241.9,
+            126.0,
+            1279.5,
+            218.6
+          ],
+          "crop_bbox": [
+            1243,
+            139,
+            1277,
+            204
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1079.525
+        }
+      ],
+      "451": [
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1187.269767,
+            "frame": 4749,
+            "source_index": 34923,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            930.0,
+            86.8,
+            1008.2,
+            322.3
+          ],
+          "crop_bbox": [
+            933,
+            122,
+            1004,
+            286
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1187.27
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1187.7796,
+            "frame": 4751,
+            "source_index": 34938,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            868.3,
+            81.8,
+            961.9,
+            362.3
+          ],
+          "crop_bbox": [
+            873,
+            123,
+            957,
+            320
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1187.78
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1188.527344,
+            "frame": 4754,
+            "source_index": 34960,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            769.7,
+            64.1,
+            898.5,
+            435.7
+          ],
+          "crop_bbox": [
+            776,
+            119,
+            892,
+            379
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                785.2,
+                199.6,
+                796.1,
+                207.0
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "a",
+                  "score": 0.5764
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1188.527
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1189.2751,
+            "frame": 4757,
+            "source_index": 34982,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            600.7,
+            45.0,
+            807.5,
+            623.8
+          ],
+          "crop_bbox": [
+            611,
+            131,
+            797,
+            536
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1189.275
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1190.022856,
+            "frame": 4760,
+            "source_index": 35004,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            146.2,
+            38.2,
+            403.3,
+            713.8
+          ],
+          "crop_bbox": [
+            159,
+            139,
+            390,
+            612
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                221.5,
+                429.7,
+                323.8,
+                493.8
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "508",
+                  "score": 0.9996
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1190.023
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1189.750944,
+            "frame": 4759,
+            "source_index": 34996,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            352.9,
+            17.8,
+            603.5,
+            717.0
+          ],
+          "crop_bbox": [
+            365,
+            122,
+            590,
+            612
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                452.0,
+                363.2,
+                528.5,
+                410.4
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "508",
+                  "score": 0.9999
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1190.023
+        }
+      ],
+      "488": [
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1268.775378,
+            "frame": 5075,
+            "source_index": 37319,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            1216.2,
+            130.7,
+            1257.1,
+            236.7
+          ],
+          "crop_bbox": [
+            1218,
+            146,
+            1255,
+            220
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1268.775
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1269.523211,
+            "frame": 5078,
+            "source_index": 37341,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            1172.2,
+            123.1,
+            1218.5,
+            242.8
+          ],
+          "crop_bbox": [
+            1174,
+            141,
+            1216,
+            224
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1269.523
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1270.032978,
+            "frame": 5080,
+            "source_index": 37356,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            1146.2,
+            113.5,
+            1195.1,
+            240.4
+          ],
+          "crop_bbox": [
+            1148,
+            132,
+            1192,
+            221
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1270.033
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1270.780733,
+            "frame": 5083,
+            "source_index": 37378,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            1102.5,
+            107.5,
+            1159.2,
+            253.5
+          ],
+          "crop_bbox": [
+            1105,
+            129,
+            1156,
+            231
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1270.781
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1271.528478,
+            "frame": 5086,
+            "source_index": 37400,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            1056.2,
+            101.7,
+            1117.9,
+            263.7
+          ],
+          "crop_bbox": [
+            1059,
+            126,
+            1114,
+            239
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1271.528
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1272.276244,
+            "frame": 5089,
+            "source_index": 37422,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            994.0,
+            100.5,
+            1063.4,
+            282.3
+          ],
+          "crop_bbox": [
+            997,
+            127,
+            1059,
+            255
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                1001.7,
+                200.7,
+                1007.7,
+                207.3
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "-",
+                  "score": 0.6554
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1272.276
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1273.024,
+            "frame": 5092,
+            "source_index": 37444,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            927.6,
+            94.5,
+            1012.6,
+            310.6
+          ],
+          "crop_bbox": [
+            931,
+            126,
+            1008,
+            278
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1273.024
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1273.533833,
+            "frame": 5094,
+            "source_index": 37459,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            885.5,
+            98.0,
+            981.4,
+            344.3
+          ],
+          "crop_bbox": [
+            890,
+            134,
+            976,
+            307
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1273.534
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1274.281589,
+            "frame": 5097,
+            "source_index": 37481,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            788.8,
+            97.1,
+            905.0,
+            394.6
+          ],
+          "crop_bbox": [
+            794,
+            141,
+            899,
+            349
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                829.2,
+                229.8,
+                857.9,
+                245.0
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "551",
+                  "score": 0.9999
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1274.009678,
+            "frame": 5096,
+            "source_index": 37473,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            842.0,
+            96.5,
+            948.5,
+            367.2
+          ],
+          "crop_bbox": [
+            847,
+            137,
+            943,
+            326
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1273.771756,
+            "frame": 5095,
+            "source_index": 37466,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            860.0,
+            87.8,
+            954.0,
+            329.6
+          ],
+          "crop_bbox": [
+            864,
+            124,
+            949,
+            293
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1274.519511,
+            "frame": 5098,
+            "source_index": 37488,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            733.1,
+            85.8,
+            864.9,
+            423.7
+          ],
+          "crop_bbox": [
+            739,
+            136,
+            858,
+            373
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.52
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1274.757433,
+            "frame": 5099,
+            "source_index": 37495,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            695.8,
+            72.1,
+            833.6,
+            422.2
+          ],
+          "crop_bbox": [
+            702,
+            124,
+            826,
+            369
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.757
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1275.029356,
+            "frame": 5100,
+            "source_index": 37503,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            601.5,
+            67.9,
+            756.0,
+            464.0
+          ],
+          "crop_bbox": [
+            609,
+            127,
+            748,
+            404
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                668.4,
+                246.7,
+                695.8,
+                264.8
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "551",
+                  "score": 0.9982
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1275.029
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "4125c97d875d4256bccd8498c0a77ec9"
+            },
+            "timestamp": 1275.777122,
+            "frame": 5103,
+            "source_index": 37525,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            296.3,
+            32.3,
+            511.3,
+            586.6
+          ],
+          "crop_bbox": [
+            307,
+            115,
+            500,
+            503
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1275.777
+        }
+      ]
+    }
+  },
+  "configured": {
+    "last_samples": {
+      "403": {
+        "media_time": 1079.524633,
+        "track_id": 403,
+        "bbox": [
+          1241.8509419377485,
+          125.9810177560288,
+          1279.4604745839088,
+          218.6442270775936
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.09704010509816675,
+          "velocity": [
+            0.0966239976619933,
+            -0.004326118094016824
+          ],
+          "point": [
+            0.9848872720787725,
+            0.3036725376077689
+          ],
+          "epoch": 0,
+          "media_time": 1079.524633
+        },
+        "bib": {
+          "track_id": 403,
+          "as_of": 1079.525,
+          "attempts": 0,
+          "attempts_with_evidence": 0,
+          "readings": 0,
+          "candidates": [],
+          "leader": null,
+          "status": "no_attempt",
+          "first_reading": null
+        }
+      },
+      "451": {
+        "media_time": 1190.260778,
+        "track_id": 451,
+        "bbox": [
+          -19.52920413705391,
+          137.27713274266614,
+          196.85395739272576,
+          715.4468375025989
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.8399682542322513,
+          "velocity": [
+            -0.7737175520629647,
+            0.20048413265466627
+          ],
+          "point": [
+            0.06926748174049682,
+            0.9936761631980541
+          ],
+          "epoch": 0,
+          "media_time": 1190.260778
+        },
+        "bib": {
+          "track_id": 451,
+          "as_of": 1190.261,
+          "attempts": 4,
+          "attempts_with_evidence": 1,
+          "readings": 0,
+          "candidates": [],
+          "leader": null,
+          "status": "no_reading",
+          "first_reading": null
+        }
+      },
+      "488": {
+        "media_time": 1276.252967,
+        "track_id": 488,
+        "bbox": [
+          -37.47661411105338,
+          24.59530327975682,
+          225.79604870517073,
+          715.3034820486218
+        ],
+        "decision": {
+          "relevance": "irrelevant",
+          "areas": [
+            {
+              "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+              "inside": false,
+              "direction": "mismatch",
+              "intensity": "off",
+              "stationary": "off",
+              "crossed_at": null,
+              "relevance": "irrelevant"
+            }
+          ],
+          "speed": 0.7344232533670524,
+          "velocity": [
+            -0.6635272280535257,
+            0.28523347734015914
+          ],
+          "point": [
+            0.0735622791383271,
+            0.9934770584008636
+          ],
+          "epoch": 0,
+          "media_time": 1276.252967
+        },
+        "bib": {
+          "track_id": 488,
+          "as_of": 1276.253,
+          "attempts": 7,
+          "attempts_with_evidence": 1,
+          "readings": 1,
+          "candidates": [
+            {
+              "number": "551",
+              "frames": 1,
+              "score_sum": 0.9999,
+              "best_score": 0.9999,
+              "best_media_time": 1274.282,
+              "first_media_time": 1274.282,
+              "last_media_time": 1274.282,
+              "first_known_at": 1274.282,
+              "partial_of": [],
+              "support": 0.9999
+            }
+          ],
+          "leader": "551",
+          "status": "unresolved",
+          "first_reading": {
+            "number": "551",
+            "media_time": 1274.282,
+            "known_at": 1274.282
+          }
+        }
+      }
+    },
+    "attempts": {
+      "403": [],
+      "451": [
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1187.269767,
+            "frame": 4749,
+            "source_index": 34923,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            930.0,
+            86.8,
+            1008.2,
+            322.3
+          ],
+          "crop_bbox": [
+            933,
+            122,
+            1004,
+            286
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1187.27
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1187.7796,
+            "frame": 4751,
+            "source_index": 34938,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            868.3,
+            81.8,
+            961.9,
+            362.3
+          ],
+          "crop_bbox": [
+            873,
+            123,
+            957,
+            320
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1187.78
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1188.527344,
+            "frame": 4754,
+            "source_index": 34960,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            769.7,
+            64.1,
+            898.5,
+            435.7
+          ],
+          "crop_bbox": [
+            776,
+            119,
+            892,
+            379
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                785.2,
+                199.6,
+                796.1,
+                207.0
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "a",
+                  "score": 0.5764
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1188.527
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1189.2751,
+            "frame": 4757,
+            "source_index": 34982,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 451,
+          "person_bbox": [
+            600.7,
+            45.0,
+            807.5,
+            623.8
+          ],
+          "crop_bbox": [
+            611,
+            131,
+            797,
+            536
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1189.275
+        }
+      ],
+      "488": [
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1273.024,
+            "frame": 5092,
+            "source_index": 37444,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            927.6,
+            94.5,
+            1012.6,
+            310.6
+          ],
+          "crop_bbox": [
+            931,
+            126,
+            1008,
+            278
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1273.024
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1273.533833,
+            "frame": 5094,
+            "source_index": 37459,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            885.5,
+            98.0,
+            981.4,
+            344.3
+          ],
+          "crop_bbox": [
+            890,
+            134,
+            976,
+            307
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1273.534
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1274.281589,
+            "frame": 5097,
+            "source_index": 37481,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            788.8,
+            97.1,
+            905.0,
+            394.6
+          ],
+          "crop_bbox": [
+            794,
+            141,
+            899,
+            349
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [
+            {
+              "region": [
+                829.2,
+                229.8,
+                857.9,
+                245.0
+              ],
+              "region_score": null,
+              "claim": "text",
+              "hypotheses": [
+                {
+                  "text": "551",
+                  "score": 0.9999
+                }
+              ]
+            }
+          ],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1274.009678,
+            "frame": 5096,
+            "source_index": 37473,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            842.0,
+            96.5,
+            948.5,
+            367.2
+          ],
+          "crop_bbox": [
+            847,
+            137,
+            943,
+            326
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1273.771756,
+            "frame": 5095,
+            "source_index": 37466,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            860.0,
+            87.8,
+            954.0,
+            329.6
+          ],
+          "crop_bbox": [
+            864,
+            124,
+            949,
+            293
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.282
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1274.519511,
+            "frame": 5098,
+            "source_index": 37488,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            733.1,
+            85.8,
+            864.9,
+            423.7
+          ],
+          "crop_bbox": [
+            739,
+            136,
+            858,
+            373
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1274.52
+        },
+        {
+          "frame": {
+            "source": {
+              "source_id": "local-video",
+              "run_id": "dcfe0d40f9c64629bb76498b632c76a5"
+            },
+            "timestamp": 1275.267278,
+            "frame": 5101,
+            "source_index": 37510,
+            "width": 1280,
+            "height": 720,
+            "timestamp_origin": "source_pts"
+          },
+          "track_id": 488,
+          "person_bbox": [
+            531.8,
+            77.5,
+            700.4,
+            510.6
+          ],
+          "crop_bbox": [
+            540,
+            142,
+            691,
+            445
+          ],
+          "producer": {
+            "name": "doctr_v7",
+            "version": "field_v1",
+            "model": "doctr v1.1.0 db_mobilenet_v3_large+parseq",
+            "weights_sha256": null,
+            "settings": {
+              "detector": "db_mobilenet_v3_large",
+              "size": 384,
+              "recognizer": "parseq",
+              "torso_x": [
+                0.05,
+                0.95
+              ],
+              "torso_y": [
+                0.15,
+                0.85
+              ]
+            }
+          },
+          "evidence": [],
+          "status": "ok",
+          "known_at": 1275.267
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1135 @@
+{
+  "reference": "4125c97d875d4256bccd8498c0a77ec9",
+  "configured": "dcfe0d40f9c64629bb76498b632c76a5",
+  "metadata_equal": {
+    "sha256": true,
+    "source_stat": true,
+    "start": true,
+    "duration": true,
+    "source_start": true,
+    "width": true,
+    "height": true,
+    "analysis_hz": true,
+    "analysis": true,
+    "detector": true,
+    "ocr_producer": true,
+    "flow_settings": true
+  },
+  "matching_sample_geometry_and_decisions": 12240,
+  "different_sample_rows": [],
+  "source_hash_matches": true,
+  "source_path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_09-30-05-865308.mp4",
+  "code_hash_differences": [
+    "live.py",
+    "live_api.py",
+    "live_state.py",
+    "monitor.py",
+    "stream.py",
+    "workbench.py"
+  ],
+  "metrics": {
+    "reference": {
+      "classification_tracks": {
+        "inside": 347,
+        "outside": 830,
+        "irrelevant": 845,
+        "unclear": 153,
+        "relevant": 125
+      },
+      "frames": 12240,
+      "tracks": 849,
+      "ocr_executed": 8972,
+      "avoided_base": 0,
+      "wall_s": 3143.7519751170184,
+      "process_cpu_s": 17912.816915796,
+      "child_cpu_s": 641.809931,
+      "process_cpu_percent": 569.7910352781325,
+      "sampled_peak_rss_bytes": 890421248,
+      "sampled_process_tree_peak_rss_bytes": 1204248576,
+      "ocr_s": 436.2519490828854,
+      "selection_s": 9.074606915644836,
+      "pipeline": {
+        "frames": 12240,
+        "detections": 81281,
+        "suppressed": 18165,
+        "observations": 41388,
+        "video_seconds": 3059.758033,
+        "detect_seconds": 2504.255288662738,
+        "dedup_seconds": 1.3086503232480027,
+        "track_seconds": 7.443345283623785,
+        "crop_seconds": 0.0,
+        "visual_seconds": 0.0,
+        "summary_seconds": 0.22881765116471797,
+        "total_seconds": 3143.7516879739705
+      },
+      "max_queue": 7,
+      "pending_end": {
+        "base": 0,
+        "follow_up": 0
+      },
+      "job_outcomes": {
+        "no_hit": 7385,
+        "executed": 1587,
+        "cancelled": 31
+      },
+      "queue_wait_wall_s": {
+        "n": 8972,
+        "p50": 7.5909774750471115e-06,
+        "p95": 0.10747126099886373,
+        "max": 0.3539157169871032
+      },
+      "capture_to_ocr_wall_s": {
+        "n": 8972,
+        "p50": 0.04728841397445649,
+        "p95": 0.18659328896319494,
+        "max": 2.379968032008037
+      },
+      "reserve_evicted": 5188
+    },
+    "configured": {
+      "classification_tracks": {
+        "inside": 347,
+        "outside": 830,
+        "irrelevant": 845,
+        "unclear": 153,
+        "relevant": 125
+      },
+      "frames": 12240,
+      "tracks": 849,
+      "ocr_executed": 884,
+      "avoided_base": 7871,
+      "wall_s": 2718.2366490699933,
+      "process_cpu_s": 15282.284560385997,
+      "child_cpu_s": 638.5728909999999,
+      "process_cpu_percent": 562.2131750962382,
+      "sampled_peak_rss_bytes": 893902848,
+      "sampled_process_tree_peak_rss_bytes": 1179369472,
+      "ocr_s": 50.37145594024332,
+      "selection_s": 2.4609302982571535,
+      "pipeline": {
+        "frames": 12240,
+        "detections": 81281,
+        "suppressed": 18165,
+        "observations": 41388,
+        "video_seconds": 3059.758033,
+        "detect_seconds": 2472.3154405108653,
+        "dedup_seconds": 1.2689312454895116,
+        "track_seconds": 7.415894100733567,
+        "crop_seconds": 0.0,
+        "visual_seconds": 0.0,
+        "summary_seconds": 0.22475241514621302,
+        "total_seconds": 2718.2363242040155
+      },
+      "max_queue": 4,
+      "pending_end": {
+        "base": 0,
+        "follow_up": 0
+      },
+      "job_outcomes": {
+        "no_hit": 446,
+        "executed": 438,
+        "cancelled": 25
+      },
+      "queue_wait_wall_s": {
+        "n": 884,
+        "p50": 6.630027201026678e-06,
+        "p95": 0.06264626502525061,
+        "max": 0.22057253902312368
+      },
+      "capture_to_ocr_wall_s": {
+        "n": 884,
+        "p50": 0.06451749504776672,
+        "p95": 0.3988912929780781,
+        "max": 1.6865587920183316
+      },
+      "reserve_evicted": 0
+    }
+  },
+  "messages": {
+    "reference": {
+      "events": 88,
+      "distinct_track_number_pairs": 87,
+      "numbers": [
+        "0",
+        "1",
+        "101",
+        "103",
+        "104",
+        "105",
+        "106",
+        "108",
+        "109",
+        "1097",
+        "11",
+        "111",
+        "112",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "125",
+        "129",
+        "13",
+        "132",
+        "137",
+        "21",
+        "30",
+        "36",
+        "402",
+        "403",
+        "405",
+        "406",
+        "409",
+        "414",
+        "502",
+        "503",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510",
+        "512",
+        "513",
+        "514",
+        "516",
+        "517",
+        "519",
+        "520",
+        "521",
+        "522",
+        "523",
+        "526",
+        "527",
+        "528",
+        "530",
+        "531",
+        "532",
+        "533",
+        "534",
+        "536",
+        "537",
+        "54",
+        "540",
+        "541",
+        "542",
+        "543",
+        "548",
+        "551",
+        "554",
+        "5555",
+        "558",
+        "559",
+        "560",
+        "562",
+        "564",
+        "568",
+        "569",
+        "6",
+        "703"
+      ]
+    },
+    "configured": {
+      "events": 73,
+      "distinct_track_number_pairs": 73,
+      "numbers": [
+        "101",
+        "103",
+        "105",
+        "106",
+        "108",
+        "109",
+        "1097",
+        "111",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "125",
+        "129",
+        "132",
+        "17",
+        "26",
+        "30",
+        "403",
+        "404",
+        "4041",
+        "405",
+        "406",
+        "409",
+        "502",
+        "503",
+        "505",
+        "506",
+        "507",
+        "509",
+        "510",
+        "512",
+        "513",
+        "514",
+        "516",
+        "517",
+        "519",
+        "520",
+        "521",
+        "522",
+        "523",
+        "526",
+        "527",
+        "528",
+        "530",
+        "531",
+        "532",
+        "533",
+        "534",
+        "536",
+        "537",
+        "540",
+        "541",
+        "542",
+        "543",
+        "548",
+        "554",
+        "5555",
+        "558",
+        "559",
+        "560",
+        "562",
+        "564",
+        "568",
+        "569",
+        "628",
+        "703"
+      ]
+    }
+  },
+  "ocr_evidence_items": {
+    "reference": 3092,
+    "configured": 623
+  },
+  "reference_only_messages": [
+    {
+      "id": "0",
+      "track_id": 403,
+      "epoch": 0,
+      "number": "13",
+      "media_time": 1077.281344,
+      "known_at": 1077.281344,
+      "available_wall_s": 1073.5470987019944,
+      "evidence_media_times": [
+        1076.533589,
+        1077.281344
+      ]
+    },
+    {
+      "id": "2",
+      "track_id": 451,
+      "epoch": 0,
+      "number": "508",
+      "media_time": 1189.750944,
+      "known_at": 1190.022856,
+      "available_wall_s": 1198.5949141290039,
+      "evidence_media_times": [
+        1189.750944,
+        1190.022856
+      ]
+    },
+    {
+      "id": "4",
+      "track_id": 475,
+      "epoch": 0,
+      "number": "1",
+      "media_time": 1238.525756,
+      "known_at": 1238.525756,
+      "available_wall_s": 1250.473634621012,
+      "evidence_media_times": [
+        1232.271189,
+        1238.525756
+      ]
+    },
+    {
+      "id": "7",
+      "track_id": 488,
+      "epoch": 0,
+      "number": "551",
+      "media_time": 1275.029356,
+      "known_at": 1275.029356,
+      "available_wall_s": 1288.682535902015,
+      "evidence_media_times": [
+        1274.281589,
+        1275.029356
+      ]
+    },
+    {
+      "id": "10",
+      "track_id": 538,
+      "epoch": 0,
+      "number": "6",
+      "media_time": 1360.511689,
+      "known_at": 1360.511689,
+      "available_wall_s": 1384.7718881469918,
+      "evidence_media_times": [
+        1360.273767,
+        1360.511689
+      ]
+    },
+    {
+      "id": "14",
+      "track_id": 573,
+      "epoch": 0,
+      "number": "54",
+      "media_time": 1417.783822,
+      "known_at": 1417.783822,
+      "available_wall_s": 1443.406356521009,
+      "evidence_media_times": [
+        1417.273978,
+        1417.783822
+      ]
+    },
+    {
+      "id": "18",
+      "track_id": 605,
+      "epoch": 0,
+      "number": "21",
+      "media_time": 1471.010656,
+      "known_at": 1471.010656,
+      "available_wall_s": 1499.5011957979877,
+      "evidence_media_times": [
+        1471.010656
+      ]
+    },
+    {
+      "id": "24",
+      "track_id": 621,
+      "epoch": 1,
+      "number": "36",
+      "media_time": 1544.256222,
+      "known_at": 1544.256222,
+      "available_wall_s": 1574.1980277459952,
+      "evidence_media_times": [
+        1543.780367,
+        1544.256222
+      ]
+    },
+    {
+      "id": "29",
+      "track_id": 654,
+      "epoch": 0,
+      "number": "542",
+      "media_time": 1598.502667,
+      "known_at": 1598.502667,
+      "available_wall_s": 1630.6109239979996,
+      "evidence_media_times": [
+        1598.264733,
+        1598.502667
+      ]
+    },
+    {
+      "id": "30",
+      "track_id": 662,
+      "epoch": 0,
+      "number": "540",
+      "media_time": 1601.255778,
+      "known_at": 1601.255778,
+      "available_wall_s": 1634.11111906101,
+      "evidence_media_times": [
+        1601.017844,
+        1601.255778
+      ]
+    },
+    {
+      "id": "38",
+      "track_id": 712,
+      "epoch": 0,
+      "number": "1",
+      "media_time": 1680.008289,
+      "known_at": 1680.756044,
+      "available_wall_s": 1719.7745280870004,
+      "evidence_media_times": [
+        1680.008289,
+        1680.756044
+      ]
+    },
+    {
+      "id": "53",
+      "track_id": 970,
+      "epoch": 0,
+      "number": "0",
+      "media_time": 2022.278444,
+      "known_at": 2022.278444,
+      "available_wall_s": 2087.380706396012,
+      "evidence_media_times": [
+        2021.768533,
+        2022.278444
+      ]
+    },
+    {
+      "id": "58",
+      "track_id": 1005,
+      "epoch": 0,
+      "number": "137",
+      "media_time": 2179.782544,
+      "known_at": 2179.782544,
+      "available_wall_s": 2246.499626013974,
+      "evidence_media_times": [
+        2179.782544
+      ]
+    },
+    {
+      "id": "62",
+      "track_id": 1025,
+      "epoch": 0,
+      "number": "11",
+      "media_time": 2252.281078,
+      "known_at": 2252.281078,
+      "available_wall_s": 2321.4545329390094,
+      "evidence_media_times": [
+        2251.533322
+      ]
+    },
+    {
+      "id": "71",
+      "track_id": 1044,
+      "epoch": 0,
+      "number": "104",
+      "media_time": 2378.007411,
+      "known_at": 2378.007411,
+      "available_wall_s": 2447.3310162409907,
+      "evidence_media_times": [
+        2377.531567,
+        2378.007411
+      ]
+    },
+    {
+      "id": "73",
+      "track_id": 1055,
+      "epoch": 0,
+      "number": "414",
+      "media_time": 2431.270078,
+      "known_at": 2431.270078,
+      "available_wall_s": 2502.776557856996,
+      "evidence_media_times": [
+        2425.526278
+      ]
+    },
+    {
+      "id": "75",
+      "track_id": 1088,
+      "epoch": 0,
+      "number": "112",
+      "media_time": 2476.780311,
+      "known_at": 2476.780311,
+      "available_wall_s": 2554.096285786014,
+      "evidence_media_times": [
+        2476.780311
+      ]
+    },
+    {
+      "id": "78",
+      "track_id": 1122,
+      "epoch": 0,
+      "number": "11",
+      "media_time": 2668.275011,
+      "known_at": 2668.750867,
+      "available_wall_s": 2738.503233378986,
+      "evidence_media_times": [
+        2668.750867
+      ]
+    },
+    {
+      "id": "85",
+      "track_id": 1186,
+      "epoch": 0,
+      "number": "402",
+      "media_time": 2910.512056,
+      "known_at": 2910.512056,
+      "available_wall_s": 2983.5673506269814,
+      "evidence_media_times": [
+        2910.274122
+      ]
+    }
+  ],
+  "configured_only_messages": [
+    {
+      "id": "6",
+      "track_id": 538,
+      "epoch": 0,
+      "number": "26",
+      "media_time": 1361.259456,
+      "known_at": 1361.259456,
+      "available_wall_s": 1192.550304126984,
+      "evidence_media_times": [
+        1361.259456
+      ]
+    },
+    {
+      "id": "44",
+      "track_id": 994,
+      "epoch": 0,
+      "number": "628",
+      "media_time": 2095.013989,
+      "known_at": 2095.013989,
+      "available_wall_s": 1855.8430385369575,
+      "evidence_media_times": [
+        2094.776067
+      ]
+    },
+    {
+      "id": "58",
+      "track_id": 1044,
+      "epoch": 0,
+      "number": "4041",
+      "media_time": 2379.502989,
+      "known_at": 2379.7749,
+      "available_wall_s": 2113.8224620909896,
+      "evidence_media_times": [
+        2379.7749
+      ]
+    },
+    {
+      "id": "59",
+      "track_id": 1044,
+      "epoch": 0,
+      "number": "404",
+      "media_time": 2380.522656,
+      "known_at": 2380.522656,
+      "available_wall_s": 2114.5470527939615,
+      "evidence_media_times": [
+        2379.502989,
+        2380.522656
+      ]
+    },
+    {
+      "id": "62",
+      "track_id": 1088,
+      "epoch": 0,
+      "number": "17",
+      "media_time": 2479.261444,
+      "known_at": 2479.5333,
+      "available_wall_s": 2203.6034078719676,
+      "evidence_media_times": [
+        2479.5333
+      ]
+    }
+  ],
+  "selected_loss_samples": [
+    {
+      "id": "4125c97d875d4256bccd8498c0a77ec9",
+      "selected_samples": [
+        {
+          "id": "0",
+          "track_id": 403,
+          "epoch": 0,
+          "number": "13",
+          "media_time": 1077.281344,
+          "known_at": 1077.281344,
+          "available_wall_s": 1073.5470987019944,
+          "evidence_media_times": [
+            1076.533589,
+            1077.281344
+          ],
+          "sample": {
+            "media_time": 1077.281344,
+            "tracks": [
+              {
+                "track_id": 403,
+                "bbox": [
+                  1107.2947916519072,
+                  105.38582389676814,
+                  1147.4909962989575,
+                  218.74332041898447
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": false,
+                      "direction": "mismatch",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.08931794259989584,
+                  "velocity": [
+                    0.01394745464550823,
+                    -0.01280409153699747
+                  ],
+                  "point": [
+                    0.8807756984183065,
+                    0.30381016724858956
+                  ],
+                  "epoch": 0,
+                  "media_time": 1077.281344
+                },
+                "bib": {
+                  "track_id": 403,
+                  "as_of": 1077.281,
+                  "attempts": 4,
+                  "attempts_with_evidence": 2,
+                  "readings": 2,
+                  "candidates": [
+                    {
+                      "number": "13",
+                      "frames": 2,
+                      "score_sum": 1.1886,
+                      "best_score": 0.606,
+                      "best_media_time": 1077.281,
+                      "first_media_time": 1076.534,
+                      "last_media_time": 1077.281,
+                      "first_known_at": 1076.534,
+                      "partial_of": [],
+                      "support": 1.1886
+                    }
+                  ],
+                  "leader": "13",
+                  "status": "plausible",
+                  "first_reading": {
+                    "number": "13",
+                    "media_time": 1076.534,
+                    "known_at": 1076.534
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "track_id": 451,
+          "epoch": 0,
+          "number": "508",
+          "media_time": 1189.750944,
+          "known_at": 1190.022856,
+          "available_wall_s": 1198.5949141290039,
+          "evidence_media_times": [
+            1189.750944,
+            1190.022856
+          ],
+          "sample": {
+            "media_time": 1189.750944,
+            "tracks": [
+              {
+                "track_id": 451,
+                "bbox": [
+                  352.9276438807244,
+                  17.82371100713914,
+                  603.5231785272897,
+                  717.0153624216966
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": false,
+                      "direction": "match",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.543610180631103,
+                  "velocity": [
+                    -0.40395402496974886,
+                    0.31928069853567387
+                  ],
+                  "point": [
+                    0.3736136025031305,
+                    0.9958546700301342
+                  ],
+                  "epoch": 0,
+                  "media_time": 1189.750944
+                },
+                "bib": {
+                  "track_id": 451,
+                  "as_of": 1189.751,
+                  "attempts": 4,
+                  "attempts_with_evidence": 1,
+                  "readings": 0,
+                  "candidates": [],
+                  "leader": null,
+                  "status": "no_reading",
+                  "first_reading": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "7",
+          "track_id": 488,
+          "epoch": 0,
+          "number": "551",
+          "media_time": 1275.029356,
+          "known_at": 1275.029356,
+          "available_wall_s": 1288.682535902015,
+          "evidence_media_times": [
+            1274.281589,
+            1275.029356
+          ],
+          "sample": {
+            "media_time": 1275.029356,
+            "tracks": [
+              {
+                "track_id": 488,
+                "bbox": [
+                  601.4506773362674,
+                  67.85704228349852,
+                  756.003626923702,
+                  464.012811330642
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": true,
+                      "direction": "mismatch",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.329031711535302,
+                  "velocity": [
+                    -0.29492004880572315,
+                    0.13185474567891375
+                  ],
+                  "point": [
+                    0.5302555876015506,
+                    0.6444622379592251
+                  ],
+                  "epoch": 0,
+                  "media_time": 1275.029356
+                },
+                "bib": {
+                  "track_id": 488,
+                  "as_of": 1275.029,
+                  "attempts": 14,
+                  "attempts_with_evidence": 3,
+                  "readings": 2,
+                  "candidates": [
+                    {
+                      "number": "551",
+                      "frames": 2,
+                      "score_sum": 1.9981,
+                      "best_score": 0.9999,
+                      "best_media_time": 1274.282,
+                      "first_media_time": 1274.282,
+                      "last_media_time": 1275.029,
+                      "first_known_at": 1274.282,
+                      "partial_of": [],
+                      "support": 1.9981
+                    }
+                  ],
+                  "leader": "551",
+                  "status": "plausible",
+                  "first_reading": {
+                    "number": "551",
+                    "media_time": 1274.282,
+                    "known_at": 1274.282
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dcfe0d40f9c64629bb76498b632c76a5",
+      "selected_samples": [
+        {
+          "id": "0",
+          "track_id": 403,
+          "epoch": 0,
+          "number": "13",
+          "media_time": 1077.281344,
+          "known_at": 1077.281344,
+          "available_wall_s": 1073.5470987019944,
+          "evidence_media_times": [
+            1076.533589,
+            1077.281344
+          ],
+          "sample": {
+            "media_time": 1077.281344,
+            "tracks": [
+              {
+                "track_id": 403,
+                "bbox": [
+                  1107.2947916519072,
+                  105.38582389676814,
+                  1147.4909962989575,
+                  218.74332041898447
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": false,
+                      "direction": "mismatch",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.08931794259989584,
+                  "velocity": [
+                    0.01394745464550823,
+                    -0.01280409153699747
+                  ],
+                  "point": [
+                    0.8807756984183065,
+                    0.30381016724858956
+                  ],
+                  "epoch": 0,
+                  "media_time": 1077.281344
+                },
+                "bib": {
+                  "track_id": 403,
+                  "as_of": 1077.281,
+                  "attempts": 0,
+                  "attempts_with_evidence": 0,
+                  "readings": 0,
+                  "candidates": [],
+                  "leader": null,
+                  "status": "no_attempt",
+                  "first_reading": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "2",
+          "track_id": 451,
+          "epoch": 0,
+          "number": "508",
+          "media_time": 1189.750944,
+          "known_at": 1190.022856,
+          "available_wall_s": 1198.5949141290039,
+          "evidence_media_times": [
+            1189.750944,
+            1190.022856
+          ],
+          "sample": {
+            "media_time": 1189.750944,
+            "tracks": [
+              {
+                "track_id": 451,
+                "bbox": [
+                  352.9276438807244,
+                  17.82371100713914,
+                  603.5231785272897,
+                  717.0153624216966
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": false,
+                      "direction": "match",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.543610180631103,
+                  "velocity": [
+                    -0.40395402496974886,
+                    0.31928069853567387
+                  ],
+                  "point": [
+                    0.3736136025031305,
+                    0.9958546700301342
+                  ],
+                  "epoch": 0,
+                  "media_time": 1189.750944
+                },
+                "bib": {
+                  "track_id": 451,
+                  "as_of": 1189.751,
+                  "attempts": 4,
+                  "attempts_with_evidence": 1,
+                  "readings": 0,
+                  "candidates": [],
+                  "leader": null,
+                  "status": "no_reading",
+                  "first_reading": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "7",
+          "track_id": 488,
+          "epoch": 0,
+          "number": "551",
+          "media_time": 1275.029356,
+          "known_at": 1275.029356,
+          "available_wall_s": 1288.682535902015,
+          "evidence_media_times": [
+            1274.281589,
+            1275.029356
+          ],
+          "sample": {
+            "media_time": 1275.029356,
+            "tracks": [
+              {
+                "track_id": 488,
+                "bbox": [
+                  601.4506773362674,
+                  67.85704228349852,
+                  756.003626923702,
+                  464.012811330642
+                ],
+                "decision": {
+                  "relevance": "irrelevant",
+                  "areas": [
+                    {
+                      "area_id": "22ad28308a4d8a6a0eb39bad375910f7",
+                      "inside": true,
+                      "direction": "mismatch",
+                      "intensity": "off",
+                      "stationary": "off",
+                      "crossed_at": null,
+                      "relevance": "irrelevant"
+                    }
+                  ],
+                  "speed": 0.329031711535302,
+                  "velocity": [
+                    -0.29492004880572315,
+                    0.13185474567891375
+                  ],
+                  "point": [
+                    0.5302555876015506,
+                    0.6444622379592251
+                  ],
+                  "epoch": 0,
+                  "media_time": 1275.029356
+                },
+                "bib": {
+                  "track_id": 488,
+                  "as_of": 1275.029,
+                  "attempts": 6,
+                  "attempts_with_evidence": 1,
+                  "readings": 1,
+                  "candidates": [
+                    {
+                      "number": "551",
+                      "frames": 1,
+                      "score_sum": 0.9999,
+                      "best_score": 0.9999,
+                      "best_media_time": 1274.282,
+                      "first_media_time": 1274.282,
+                      "last_media_time": 1274.282,
+                      "first_known_at": 1274.282,
+                      "partial_of": [],
+                      "support": 0.9999
+                    }
+                  ],
+                  "leader": "551",
+                  "status": "unresolved",
+                  "first_reading": {
+                    "number": "551",
+                    "media_time": 1274.282,
+                    "known_at": 1274.282
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "raw_files": [
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/attempts.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/attempts.jsonl",
+      "sha256": "f2b25d9ad5f45178c29e2549b6091df1ed7c504ccbef054d4ce7cd246cdffa0e",
+      "bytes": 6240487
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/jobs.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/jobs.jsonl",
+      "sha256": "d481afc1bc90c93bad682b6d2b24be2a1148acf5b343846578b27d3ec26aa32f",
+      "bytes": 1994179
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/manifest.json",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/manifest.json",
+      "sha256": "a6677165e0e586c3f2a7d8ed338a344c08fc9dbcb4d9f26e28a0990cbdb95170",
+      "bytes": 7277
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/result.json",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/result.json",
+      "sha256": "3b951cf502272441c86332727d8dd1f6febc47bab16f16ee6e665961faa71e05",
+      "bytes": 219176
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/samples.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/samples.jsonl",
+      "sha256": "d7a6149550b85ddf124e8db62b4486781b5068b2eee86825169570e06c9bb11f",
+      "bytes": 31530598
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/4125c97d875d4256bccd8498c0a77ec9/telemetry.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/telemetry.jsonl",
+      "sha256": "89bb3afd93ac0a6702e20b2e763f01145ac35a95eafd2e9a2364b609444d0be3",
+      "bytes": 5503029
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/attempts.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/attempts.jsonl",
+      "sha256": "f24b4517ce932fb5428b81fc877ccb7c4c6695533e48ded71fd096a80a2d3aa8",
+      "bytes": 654828
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/jobs.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/jobs.jsonl",
+      "sha256": "d138fd3bb93a21c046086696e6c74988e64fcf5324ced745b3144834d6e5dd2e",
+      "bytes": 204028
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/manifest.json",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/manifest.json",
+      "sha256": "9f11194f4ad4f65508841e8366aaf43c201452d2c9e60ed9889b2a0e057b209e",
+      "bytes": 8225
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/result.json",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/result.json",
+      "sha256": "d2bb81f7e4412ea2249848f700843be9bfbd68d35fa139f18930880c68751bd1",
+      "bytes": 215830
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/samples.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/samples.jsonl",
+      "sha256": "3ffdaec441b384ce62b4059d783fe34beaf631675d08b3ad2e33ef418aeec10b",
+      "bytes": 30034988
+    },
+    {
+      "source": "/home/tori/race-vision-region-workbench/data/workbench/runs/dcfe0d40f9c64629bb76498b632c76a5/telemetry.jsonl",
+      "snapshot": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/telemetry.jsonl",
+      "sha256": "c297b4f1053e8abb36c315dcc2897c85d4541d5ace812ee8f88b532a7072cdfb",
+      "bytes": 5537949
+    }
+  ],
+  "quality_scope": "No independent quality labels in these runs; differences are not correctness judgments."
+}

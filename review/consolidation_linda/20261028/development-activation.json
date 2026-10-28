@@ -1,0 +1,156 @@
+{
+  "old_pid": 723268,
+  "new_pid": 972396,
+  "before": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_08-30-05-896432.mp4",
+      "id": "file-2a0858d484f9",
+      "start": 1416.559,
+      "pts_offset": 0.0,
+      "duration": 3601.892771,
+      "fps": 29.41822943324148
+    },
+    "source_key": "fbfdda1a83c5c3d1e0a0d178fa71b642e4668d2b563b8d98e095a2f5460cc427",
+    "connection_id": "20261028T183935-d1c4f7",
+    "connected": false,
+    "source_open": false,
+    "capture_enabled": false,
+    "mode": "test",
+    "generation": 31,
+    "config_version": "e3a2f130e4d2f4c82004574efb0ce43676f2b8da5e44b2774f2641382f7ba9a7",
+    "active": {
+      "version": 1,
+      "areas": [
+        {
+          "id": "0df9c7bb8e9e0e73001a382ae5a57c74",
+          "name": "Bereich 1",
+          "polygon": [
+            [
+              0.7296312120225694,
+              0.34644458912037035
+            ],
+            [
+              0.018398708767361112,
+              0.8306206597222222
+            ],
+            [
+              0.008507622612847222,
+              1.0
+            ],
+            [
+              0.7479688856336806,
+              1.0
+            ],
+            [
+              0.9287143283420138,
+              0.3611653645833333
+            ]
+          ],
+          "enabled": true,
+          "stationary": false,
+          "direction": [
+            [
+              0.7853912733402489,
+              0.3998674504379899
+            ],
+            [
+              0.6174954616182573,
+              0.638672775472568
+            ]
+          ],
+          "line": null,
+          "angle_tolerance": 60.0,
+          "stationary_max": 0.02,
+          "speed": null
+        }
+      ],
+      "motion_window": 1.0,
+      "min_observation": 0.2,
+      "max_gap": 1.0
+    },
+    "run_id": "20261028T183935-d1c4f7",
+    "media_paused": false,
+    "media_time": 3601.814311,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/finish-live",
+    "error": "end of stream"
+  },
+  "after": {
+    "source": {
+      "kind": "rtsp",
+      "value": "rtsp://127.0.0.1:8554/finish-live",
+      "id": "region-development",
+      "start": 0
+    },
+    "source_key": "546056eaace6d72430cddd4c20687426fb240e4a9ca3335e52b6c677af8e4dfc",
+    "connection_id": null,
+    "connected": false,
+    "source_open": false,
+    "capture_enabled": true,
+    "mode": "production",
+    "generation": 0,
+    "config_version": null,
+    "active": {
+      "version": 1,
+      "areas": [
+        {
+          "id": "0df9c7bb8e9e0e73001a382ae5a57c74",
+          "name": "Bereich 1",
+          "polygon": [
+            [
+              0.7296312120225694,
+              0.34644458912037035
+            ],
+            [
+              0.018398708767361112,
+              0.8306206597222222
+            ],
+            [
+              0.008507622612847222,
+              1.0
+            ],
+            [
+              0.7479688856336806,
+              1.0
+            ],
+            [
+              0.9287143283420138,
+              0.3611653645833333
+            ]
+          ],
+          "enabled": true,
+          "stationary": false,
+          "direction": [
+            [
+              0.7853912733402489,
+              0.3998674504379899
+            ],
+            [
+              0.6174954616182573,
+              0.638672775472568
+            ]
+          ],
+          "line": null,
+          "angle_tolerance": 60.0,
+          "stationary_max": 0.02,
+          "speed": null
+        }
+      ],
+      "motion_window": 1.0,
+      "min_observation": 0.2,
+      "max_gap": 1.0
+    },
+    "run_id": null,
+    "media_paused": false,
+    "media_time": null,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/finish-live",
+    "error": null
+  },
+  "config_result_files_unchanged": 33,
+  "production_start_ticks_unchanged": true,
+  "code": "d37d9a12405b515b182a595c45eb2d31d011c9a5"
+}

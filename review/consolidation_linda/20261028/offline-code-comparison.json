@@ -1,0 +1,7 @@
+{
+  "reference_workbench_sha256": "ca9b57723188fccc004b9196dd2f34964df8a4772e743c01bc283d12edc45401",
+  "archived_reference_source": "review/unified_gui_implementation/20261027/before-source.tar.gz:racevision/workbench.py",
+  "merged_workbench_sha256": "8625e32dd14dc10f6559368ec4e7a1a8eabc90b3ddce7f2c8eeba163ab1461de",
+  "offline_run_method_ast_identical": true,
+  "limitation": "B records a different filesystem workbench hash during GUI development; complete B filesystem snapshot not recovered. Core inference/selection modules and settings equal; all sampled geometry/decisions equal."
+}

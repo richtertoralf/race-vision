@@ -1,0 +1,167 @@
+{
+  "archive_name": "linda-existing-regions-assessment-20261028.tar.zst",
+  "archive_sha256": "cc4442ecba5b9c5b6b25476acedceb740904941ace6fa76bd46f1f4695736bd1",
+  "archive_size_bytes": 8832324,
+  "uncompressed_size_bytes": 86086996,
+  "num_files": 31,
+  "created_at": "2026-10-28T19:51:49+00:00",
+  "description": "Vorhandenes 51-Minuten-Linda-Streckenpaar ohne neue Inferenz, vier gezielte Originalstills, BIB7-Beleg, Verlustbefunde508/551 und manuelle GUI-Abnahme. Keine Originalvideos.",
+  "restore": "git lfs pull --include artifacts/linda-existing-regions-assessment-20261028.tar.zst && zstd -dc artifacts/linda-existing-regions-assessment-20261028.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "review/consolidation_linda/20261028/bib7-events.json",
+      "size_bytes": 6189,
+      "sha256": "9e7fec9f1fc963c4c5877f731645097ebe580c38d720b6a60e926fdb72e6c461"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/bib7-source.json",
+      "size_bytes": 228,
+      "sha256": "669a6430c6c460c70361aedc366e934fc9c869d62834b4aabc2c993af853d2a4"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/development-browser.json",
+      "size_bytes": 3453,
+      "sha256": "ad52d22a6a5a6da14d85d58289b5ea7e8f78b3ded33d6770e495ea972ea2d438"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/development-controls.png",
+      "size_bytes": 7455,
+      "sha256": "fd9ddc4af55fc0611daa9d4643e74cb783e8f31210c83d74e19d9958556d2601"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/development-linda-1366.png",
+      "size_bytes": 792318,
+      "sha256": "7ab00e0701b5ef2b688fda80b2b675c41aebf62ce832ed70b6a2865e573aed00"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/development-linda-1920.png",
+      "size_bytes": 1626113,
+      "sha256": "8376e9d036c122de8becc0dbecac230635a3cf39bfc52993e59a83e2f1a181fa"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/filters-development.json",
+      "size_bytes": 3555,
+      "sha256": "0b96f3227ff958235ef59c1827a6bc14cdd507ce6effeeda695dedee4afd18d1"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/development-check/filters-development.png",
+      "size_bytes": 128240,
+      "sha256": "02f163b57cad43ad45ba93216f2781dae45f5aa0464c71be714f567b6932d33a"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing-summary.json",
+      "size_bytes": 31868,
+      "sha256": "3330cdcf14bec7c47eb2c28d77cd750cc94d0bc1a3cae3b6be4f467968a3ce1f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing-summary.txt",
+      "size_bytes": 2872,
+      "sha256": "17d5cd5f68b145bef5c3cfbff66e175d4f1960e035b51815b75f61ae8fd740fb"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/attempts.jsonl",
+      "size_bytes": 6240487,
+      "sha256": "f2b25d9ad5f45178c29e2549b6091df1ed7c504ccbef054d4ce7cd246cdffa0e"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/jobs.jsonl",
+      "size_bytes": 1994179,
+      "sha256": "d481afc1bc90c93bad682b6d2b24be2a1148acf5b343846578b27d3ec26aa32f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/manifest.json",
+      "size_bytes": 7277,
+      "sha256": "a6677165e0e586c3f2a7d8ed338a344c08fc9dbcb4d9f26e28a0990cbdb95170"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/result.json",
+      "size_bytes": 219176,
+      "sha256": "3b951cf502272441c86332727d8dd1f6febc47bab16f16ee6e665961faa71e05"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/samples.jsonl",
+      "size_bytes": 31530598,
+      "sha256": "d7a6149550b85ddf124e8db62b4486781b5068b2eee86825169570e06c9bb11f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/4125c97d875d4256bccd8498c0a77ec9/telemetry.jsonl",
+      "size_bytes": 5503029,
+      "sha256": "89bb3afd93ac0a6702e20b2e763f01145ac35a95eafd2e9a2364b609444d0be3"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/attempts.jsonl",
+      "size_bytes": 654828,
+      "sha256": "f24b4517ce932fb5428b81fc877ccb7c4c6695533e48ded71fd096a80a2d3aa8"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/jobs.jsonl",
+      "size_bytes": 204028,
+      "sha256": "d138fd3bb93a21c046086696e6c74988e64fcf5324ced745b3144834d6e5dd2e"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/manifest.json",
+      "size_bytes": 8225,
+      "sha256": "9f11194f4ad4f65508841e8366aaf43c201452d2c9e60ed9889b2a0e057b209e"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/result.json",
+      "size_bytes": 215830,
+      "sha256": "d2bb81f7e4412ea2249848f700843be9bfbd68d35fa139f18930880c68751bd1"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/samples.jsonl",
+      "size_bytes": 30034988,
+      "sha256": "3ffdaec441b384ce62b4059d783fe34beaf631675d08b3ad2e33ef418aeec10b"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/existing_runs/dcfe0d40f9c64629bb76498b632c76a5/telemetry.jsonl",
+      "size_bytes": 5537949,
+      "sha256": "c297b4f1053e8abb36c315dcc2897c85d4541d5ace812ee8f88b532a7072cdfb"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/hardware.txt",
+      "size_bytes": 3865,
+      "sha256": "2e34a5cfc4274f8672cb399b6f1a7d69d093f95490a98de59ce9afc6e0569bfe"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/loss-details.json",
+      "size_bytes": 64571,
+      "sha256": "0d664232e6f3bbb811cc8150ff66a9e7aa4ffdc85fe900ead0a65e7823c9c77c"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/offline-code-comparison.json",
+      "size_bytes": 594,
+      "sha256": "357e2fe5f9c42c23f5d58a060c105b59cf0e7dde9c37e598e5b10c4a63cc2d80"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-check-plan.json",
+      "size_bytes": 1107,
+      "sha256": "fd9a83fc0139634231a784b1eafb14d65c736238cb95b13fc03ce2dc50d3d22d"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-checks.json",
+      "size_bytes": 1415,
+      "sha256": "ccb04a72980fa01f5f7ce127dfb2a678dae943cbf7eaf92e4f779e4dcd451e8d"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-checks/a-only-13.jpg",
+      "size_bytes": 352391,
+      "sha256": "e99dd751f719d0b23dd49c7f83d0bda7f8c0a833a71b0441f07e35d4d4e6a6a4"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-checks/a-only-508.jpg",
+      "size_bytes": 317561,
+      "sha256": "7f1360760d9c613a87003c30c9e2f7d2f4971487f617f606a5a6e740be77c35f"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-checks/a-only-551.jpg",
+      "size_bytes": 344250,
+      "sha256": "b9bf85976d231ec4139a91abf73cb606d649af2b668b80f29b6a2390d8361cc6"
+    },
+    {
+      "path": "review/consolidation_linda/20261028/visual-checks/bib7.jpg",
+      "size_bytes": 248357,
+      "sha256": "b434ae1abf4d7283286a36300f1ef9ea55ee7a2282e216c63d612b4ddf01a190"
+    }
+  ]
+}

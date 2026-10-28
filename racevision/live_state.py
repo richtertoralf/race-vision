@@ -151,9 +151,13 @@ class RunView:
     edge: float | None = None
     ended_wall: float | None = None
     end_reason: str | None = None
+    mode: str = "production"
+    config_version: str | None = None
+    connection_id: str | None = None
 
     def to_dict(self) -> dict:
-        return {"run_id": self.run_id, "source_id": self.source_id, "started_at": utc_now(self.started_wall),
+        return {"run_id": self.run_id, "source_id": self.source_id, "mode": self.mode,
+                "config_version": self.config_version, "connection_id": self.connection_id, "started_at": utc_now(self.started_wall),
                 "ended_at": None if self.ended_wall is None else utc_now(self.ended_wall),
                 "end_reason": self.end_reason, "width": self.width, "height": self.height,
                 "source_fps": round(self.source_fps, 3), "live_edge": _r(self.edge),
@@ -181,15 +185,26 @@ class LiveState:
                                     "reconnects": 0, "last_frame_at": None, "last_connected_at": None}
         self.started_wall = time.time()
 
+    def emit(self, kind, **fields):
+        run=self.runs.get(fields.get('run_id'))
+        if run:fields['source_id']=run.source_id
+        return self.events.emit(kind, mode=run.mode if run else 'production', **fields)
+
+    def is_production(self, run_id):
+        run=self.runs.get(run_id)
+        return run is not None and run.mode=='production'
+
     # -- runs --------------------------------------------------------------
 
-    def start_run(self, run_id: str, width: int, height: int, source_fps: float) -> None:
-        run = RunView(run_id, self.source_id, time.time(), width, height, source_fps)
+    def start_run(self, run_id: str, width: int, height: int, source_fps: float, *,
+                  mode="production", config_version=None, connection_id=None) -> None:
+        run = RunView(run_id, self.source_id, time.time(), width, height, source_fps,
+                      mode=mode, config_version=config_version, connection_id=connection_id)
         self.runs[run_id] = run
         self.current_run = run_id
         self.source_status.update(connected=True, state="connected", error=None,
                                   last_connected_at=utc_now(run.started_wall))
-        self.events.emit("run_started", source_id=self.source_id, run_id=run_id, track_id=None,
+        self.emit("run_started", source_id=self.source_id, run_id=run_id, track_id=None,
                          media_time=None, known_at=None, width=width, height=height,
                          source_fps=round(source_fps, 3))
 
@@ -199,7 +214,7 @@ class LiveState:
             return
         run.ended_wall, run.end_reason = time.time(), reason
         self.source_status.update(connected=False, state="disconnected", error=reason)
-        self.events.emit("run_ended", source_id=self.source_id, run_id=run_id, track_id=None,
+        self.emit("run_ended", source_id=self.source_id, run_id=run_id, track_id=None,
                          media_time=_r(run.edge), known_at=_r(run.edge), reason=reason)
 
     def frame_received(self, run_id: str, media_time: float, wall: float) -> None:
@@ -220,7 +235,7 @@ class LiveState:
             if view is None:
                 view = TrackView(run_id, obs.track_id, t, t, edge, obs.state, bbox)
                 self.tracks[key] = view
-                self.events.emit("track_started", source_id=self.source_id, run_id=run_id, track_id=obs.track_id,
+                self.emit("track_started", source_id=self.source_id, run_id=run_id, track_id=obs.track_id,
                                  media_time=_r(t), known_at=_r(edge), lifecycle=obs.state,
                                  bbox=[round(v, 1) for v in bbox])
             view.last_seen, view.lifecycle, view.bbox = t, obs.state, bbox
@@ -232,7 +247,7 @@ class LiveState:
                         continue
                     crossing["known_at"] = _r(edge)
                     view.scene_events.append(crossing)
-                    self.events.emit("line_crossed", source_id=self.source_id, run_id=run_id,
+                    self.emit("line_crossed", source_id=self.source_id, run_id=run_id,
                                      track_id=obs.track_id, media_time=crossing["media_time"], known_at=_r(edge),
                                      line=line.name, direction=crossing["direction"])
             view._last = point
@@ -246,7 +261,7 @@ class LiveState:
         view.lifecycle = summary.state
         view.role = summary.role if summary.assessment is not None else None
         bib = view.bib or {"leader": None, "status": "no_attempt"}
-        self.events.emit("track_ended", source_id=self.source_id, run_id=run_id, track_id=summary.track_id,
+        self.emit("track_ended", source_id=self.source_id, run_id=run_id, track_id=summary.track_id,
                          media_time=_r(view.last_seen), known_at=_r(edge), first_seen=_r(view.first_seen),
                          lifecycle=view.lifecycle, role=view.role,
                          bib={"leader": bib["leader"], "status": bib["status"]})
@@ -265,7 +280,7 @@ class LiveState:
             view = self.tracks.get((run_id, reading.track_id))
             if view is not None:
                 view.readings.append(reading)
-            self.events.emit("bib_reading", source_id=self.source_id, run_id=run_id, track_id=reading.track_id,
+            self.emit("bib_reading", source_id=self.source_id, run_id=run_id, track_id=reading.track_id,
                              media_time=_r(reading.media_time), known_at=_r(edge), number=reading.number,
                              score=round(reading.score, 4), query_track_id=reading.query_track_id,
                              reason=reading.reason, producer=reading.producer,
@@ -294,14 +309,14 @@ class LiveState:
         view.bib_timeline.append(entry)
         # media_time of a BIB state: the leader's evidence span; the state applies to the whole track
         # presence by track identity (``projected`` in the time machine).
-        self.events.emit("bib_candidates_changed", source_id=self.source_id, run_id=view.run_id,
+        self.emit("bib_candidates_changed", source_id=self.source_id, run_id=view.run_id,
                          track_id=view.track_id, media_time=None if span is None else span[1], known_at=_r(edge),
                          leader=state.leader, status=state.status, leader_evidence_span=span,
                          candidates=entry["candidates"], track_first_seen=_r(view.first_seen),
                          track_last_seen=_r(view.last_seen))
         if state.status == PLAUSIBLE and state.leader != view.plausible_leader:
             view.plausible_leader = state.leader
-            self.events.emit("bib_plausible", source_id=self.source_id, run_id=view.run_id, track_id=view.track_id,
+            self.emit("bib_plausible", source_id=self.source_id, run_id=view.run_id, track_id=view.track_id,
                              media_time=span[1], known_at=_r(edge), bib=state.leader, leader_evidence_span=span,
                              track_first_seen=_r(view.first_seen), track_last_seen=_r(view.last_seen),
                              track_active=not view.ended)
@@ -311,7 +326,7 @@ class LiveState:
         view = self.tracks.get((run_id, track_id))
         if view is None:
             return
-        self.events.emit("track_identity_reset", source_id=self.source_id, run_id=run_id,
+        self.emit("track_identity_reset", source_id=self.source_id, run_id=run_id,
                          track_id=track_id, media_time=media_time, known_at=known_at,
                          previous_bib=view.bib, reason="capture continuity gap/jump")
         view.readings.clear()

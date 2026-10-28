@@ -1,5 +1,16 @@
 # Live Pipeline v1
 
+> Aktualisierung 2026-10-28: Der vollständige Dienst besitzt eine gemeinsame
+> Oberfläche für RTSP und lokale Dateien unter `/monitor`. Alte Capture-URLs
+> leiten dorthin weiter; Diagnose und Offline-Vergleich sind Bereiche derselben GUI. Erfassungspause lässt den Decoder
+> weiterlaufen; Fortsetzung erzeugt einen neuen fachlichen Abschnitt derselben
+> Verbindung. Bedienung und aktuelle Semantik: [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md),
+> API-Vertrag: [API.md](API.md#erfassungsabschnitte-betriebsmodus-und-bediener-api).
+> Die nachfolgenden historischen Live-v1-Messungen bleiben unverändert; damalige
+> Aussagen „eine Verbindung = ein Run“ und zur separaten Monitoransicht gelten
+> für diesen früheren Stand. Modelle und fachliche BIB-Regeln sind unverändert.
+
+
 **Field Baseline 0.1.3 (2026-10-07):** `build_extractor("doctr")` erzeugt
 `FastDoctrSpotter` (V7 MobileNet@384/PARSeq, Rumpfcrop x 0,05–0,95 und
 y 0,15–0,85). Normale Detection/Tracking/Capture/Scheduler/v3 unverändert;

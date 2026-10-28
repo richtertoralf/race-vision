@@ -1,54 +1,33 @@
 <!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Race Vision · Live-Monitor</title>
-  <link rel="stylesheet" href="/monitor/monitor.css">
-  <script defer src="/monitor/monitor.js"></script>
-</head>
-<body>
-<a href="/capture" style="display:block;padding:8px 16px">Erfassungsbereiche & Video-Replay öffnen</a>
-  <header>
-    <div class="brand"><span class="eyebrow">RACE VISION</span><h1>Live-Monitor</h1><span id="version" class="muted">v—</span></div>
-    <div id="connection" role="status">Verbindung zum Dienst wird aufgebaut …</div>
-  </header>
-  <main>
-    <section class="viewer" aria-label="Analysiertes Livebild">
-      <div class="video-space"><div class="image-wrap">
-        <img id="frame" alt="Analysierter Stream mit Personenboxen und Startnummern" hidden>
-        <p id="image-message">Warte auf Stream</p>
-      </div></div>
-      <p id="image-age" class="muted">Noch kein Bild</p>
-      <div class="legend">
-        <span>Box = Tracking:</span><span class="provisional">● provisional</span><span class="confirmed">● confirmed</span>
-        <span>Beschriftung = BIB:</span><span class="no_attempt">● kein Versuch</span><span class="no_reading">● keine Ziffernlesung</span>
-        <span class="unresolved">● unresolved</span><span class="plausible">● plausible</span>
-      </div>
-      <p class="muted state-note">Tracking-confirmed ist keine BIB-Bestätigung. Plausible ist eine Modellregel, keine verifizierte Identität.</p>
-    </section>
-    <section class="status-panel" aria-label="Betrieb und Rechnerauslastung">
-      <dl id="metrics" aria-label="Dienst und Analyse"></dl>
-      <dl id="resources" aria-label="Rechnerauslastung"></dl>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Race Vision · Monitor</title><link rel="stylesheet" href="/monitor/monitor.css"></head>
+<body data-workspace="capture" data-capture-state="none">
+<header><strong>Race Vision</strong><nav aria-label="Arbeitsbereich"><button id="captureWorkspace" aria-pressed="true">Erfassung</button><button id="offlineWorkspace" aria-pressed="false">Offline-Vergleich</button><button id="openDiagnostics">Diagnose & Historie</button></nav></header>
+<section id="sessionControls" aria-label="Erfassungssteuerung"><div class="stateText"><strong id="workflowState" role="status">Keine Quelle</strong><span id="operatingBadge" hidden></span><small id="nextAction">Links eine Quelle auswählen und öffnen.</small></div><div class="primaryActions"><button id="openSource" class="primary">Quelle öffnen</button><button id="captureResume" class="primary" hidden>Erfassung starten</button><button id="capturePause" class="primary" hidden>Erfassung pausieren</button><button id="returnSession" hidden>Zur aktuellen Erfassung</button></div></section>
+<div id="notice" role="status" aria-live="polite">Quelle auswählen. Originalvideos bleiben unverändert.</div>
+<main><aside id="setupPanel" aria-label="Quelle und Bereich"><section id="sourcePanel"><h2>Videoquelle</h2><details id="sourceChooser" open><summary id="sourceSummary">Quelle auswählen</summary><label>Quelle<select id="sourceKind"><option value="file">Videodatei</option><option value="rtsp">RTSP-Kamera</option></select></label><label id="rtspField" hidden>RTSP-Adresse<input id="rtspUrl" placeholder="Leer = konfigurierte Kamera"></label><div id="filePicker"><label>Videoablage<select id="videoRoots"></select></label><details id="directoryOptions"><summary>Anderes Verzeichnis</summary><label>Videoverzeichnis <input id="directory" value="."></label><div class="row"><button id="browse">Öffnen</button><button id="up">Übergeordnet</button></div></details><p id="groupInfo" class="hint"></p><div id="files" class="files"></div><label>Ausgewählte Datei<input id="sourcePath" readonly></label><small id="sourceInfo">Lokale Originalvideos bleiben unverändert.</small></div><small id="sourceChangeHint" hidden>Für eine andere Quelle zuerst diese Quelle schließen.</small><button id="disconnectSource">Quelle schließen</button></details></section><section id="regionPanel"><h2>Erfassungsbereich</h2><p id="regionLocked" class="hint" hidden>Zum Bearbeiten die Erfassung pausieren.</p><div id="regionEditor"><div id="areas"></div><div class="row"><button id="newArea">Polygon zeichnen</button><button id="finishArea">Polygon abschließen</button></div><details id="pointOptions"><summary>Punkte bearbeiten / Bereich löschen</summary><div class="row"><button id="insertPoint">Punkt einfügen</button><button id="removePoint">Punkt entfernen</button><button id="deleteArea">Bereich löschen</button></div><p class="hint">Punkte anklicken und ziehen. Fläche ziehen verschiebt den Bereich. Zum Einfügen eine Kante anklicken. Mindestens drei Punkte pro Polygon.</p>
+</details><div id="areaForm"><label>Bereichsname<input id="areaName"></label><label><input id="areaEnabled" type="checkbox"> Bereich aktiv</label><label><input id="directionEnabled" type="checkbox"> Richtungspfeil verwenden</label><details id="advancedRules"><summary>Weitere Bewegungsregeln</summary><label>Richtungstoleranz in Grad<input id="angle" type="number" min="1" max="180" value="60"></label><label><input id="speedEnabled" type="checkbox"> Bewegungstempo begrenzen (Pfeillänge)</label><div class="row"><label>Minimum<input id="speedMin" type="number" step="0.01" min="0" max="10"></label><label>Maximum<input id="speedMax" type="number" step="0.01" min="0" max="10"></label></div><small>Bildhöhen pro Sekunde, keine km/h. Pfeilzug setzt das Intervall auf ±50 % seiner Länge pro Sekunde. Grenzen anschließend frei anpassen.</small><label><input id="stationary" type="checkbox"> Nur nahezu stillstehende Personen</label><label>Stillstandsgrenze (Bildhöhen/s)<input id="stationaryMax" type="number" min="0" max="5" step="0.005" value="0.02"></label><label><input id="lineEnabled" type="checkbox"> Optionale Passagelinie</label><small>Pfeil und Linie an ihren Endpunkten ziehen. Die Linie ist keine Lesevoraussetzung.</small></details></div>
+<details><summary>Bewegungsbeobachtung</summary><label>Fenster (s)<input id="motionWindow" type="number" min="0.1" max="10" step="0.1" value="1"></label><label>Mindestbeobachtung (s)<input id="minObservation" type="number" min="0.05" max="5" step="0.05" value="0.3"></label><label>Kontinuitätslücke (s)<input id="maxGap" type="number" min="0.1" max="10" step="0.1" value="1"></label></details><details id="templatePanel"><summary>Vorlagen speichern / laden</summary><label>Name<input id="configName" value="erfassung"></label><button id="save">Konfiguration speichern</button><label>Gespeicherte Konfiguration<select id="configs"></select></label><button id="load">Laden</button><small>Benannte Vorlage speichern oder laden. Neue Regeln werden erst mit „Erfassung starten / fortsetzen“ wirksam.</small></details></div></section><section id="modePanel"><label>Betriebsmodus<select id="operationMode"><option value="test">Test – keine Weitergabe</option><option value="production">Produktiv – Weitergabe aktiv</option></select></label><small id="modeHint">Testbeobachtungen bleiben von produktiven Ausgaben getrennt.</small></section></aside><section class="imagePanel" aria-label="Videobild und Erfassungsbereich"><div id="videoSpace"><div id="stage"><img id="frame" alt="Ausgewähltes Videobild" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'%3E%3Crect width='100%25' height='100%25' fill='%23111c2b'/%3E%3C/svg%3E"><video id="player" hidden preload="metadata" playsinline muted aria-label="Originalvideo"></video><svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Visueller Geometrieeditor"></svg></div><div id="emptyVideo">Wählen Sie links eine Videoquelle.<small>Danach „Quelle öffnen“ anklicken.</small></div></div><div class="row offlineOnly" id="archiveOverlayControls"><label>Personen-/BIB-Overlay aus Testlauf<select id="overlayRun"><option value="">Keine Analyse / nur Original</option></select></label><button id="overlayStart">Zum analysierten Abschnitt</button></div><small id="overlayStatus" role="status">Video auswählen, um vorhandene Analyseergebnisse anzuzeigen.</small><small id="archiveOverlayHint" class="offlineOnly">Overlays gehören zum ausgewählten Testlauf. Geänderte Bereiche wirken erst nach einem neuen Testlauf auf dessen Ergebnisse.</small><div id="playerControls" class="row" hidden><button id="playPause">Wiedergabe</button><label>Videoposition (s)<input id="videoSeek" type="range" min="0" max="1" step="0.001" value="0"></label></div><details id="mediaOptions"><summary>Bildschritte und genaue Position</summary><div class="row"><button id="previousFrame">−1 Bildschritt</button><button id="nextFrame">+1 Bildschritt</button><button id="useTime">Zeit als Testbeginn</button></div><label>Standbild bei Sekunde<input id="previewTime" type="number" min="0" step="0.1" value="0"></label><div class="row"><button id="preview">Standbild laden</button></div><small id="playerHint" hidden>Originaldatei direkt im Browser, ohne Umkodierung. Bildschritt ≈ 1 / mittlere Bildrate; bei variabler Bildrate nicht bildgenau. Bearbeiten hält das Video an. Ton ist stummgeschaltet.</small></details><div class="legend"><span>● relevant</span><span>● unklar</span><span>● irrelevant</span><span id="imageTime"></span></div><p id="editHint">Ohne Bereich wird das gesamte Bild erfasst.</p></section><aside id="observationPanel" aria-label="Aktuelle Beobachtungen"><h2>Aktuelle BIBs</h2><p id="recentScope" class="hint">Noch keine Erfassung.</p><dl id="essentialStatus"></dl><label>BIB-Anzeige<select id="bibFilter"><option value="read">Erkannt</option><option value="plausible">Plausibel</option><option value="all">Alle</option></select></label><label><input id="relevantOnly" type="checkbox" checked>Nur relevante Personen</label><small id="recentFilterInfo" role="status"></small><ol id="recentObservations"><li>Noch keine BIB-Beobachtungen.</li></ol><button id="recentMore" hidden>Weitere 30 anzeigen</button><small>„Plausibel“ ist eine Modellentscheidung, keine bestätigte Richtigkeit.</small></aside><aside id="offlinePanel" aria-label="Offline-Vergleich" hidden><section><h2>Optional: Offline-Vergleich</h2><div class="row"><label>Beginn (s)<input id="runStart" type="number" min="0" step="0.1" value="0"></label><label>Dauer (s, max. 3600)<input id="runDuration" type="number" min="0.1" max="3600" step="0.1" value="30"></label><label>Variante<select id="runMode"><option value="pair">A/B: Referenz + konfiguriert</option><option value="reference">A: Referenz ohne Auswahlregeln</option><option value="configured">B: konfigurierte Bereiche</option></select></label></div><div class="row"><button id="start" class="primary">Testlauf starten</button><button id="cancel">Test abbrechen</button></div><progress id="progress" max="1" value="0"></progress><p id="jobStatus">Noch kein Replay gestartet.</p><small>Eine aktive Quelle je Instanz. Ein Offline-Vergleich beendet die interaktive Quelle und führt eine getrennt gespeicherte Neuauswertung aus. Sequenzieller Offlinebetrieb ist kein Echtzeit-Kapazitätsnachweis.</small></section>
+<section><h2>Ergebnisse & Vergleich</h2><div class="row"><label>Lauf A<select id="runA"></select></label><label>Lauf B<select id="runB"></select></label><button id="refreshRuns">Läufe laden</button><button id="showRun">A ansehen</button><button id="compare">A/B vergleichen</button></div><label>Ergebnisbild <input id="resultTime" type="range" min="0" max="1" step="0.1" value="0"></label><div id="metrics"></div><div id="comparison"></div><div id="tracks"></div><h3>BIB-Meldungen visuell prüfen</h3><p>„Plausibel“ ist eine Modellentscheidung. Ohne unabhängige Sichtprüfung bleiben Meldungen unklar; es wird keine Genauigkeitsquote berechnet.</p><label>Prüfername<input id="reviewer" placeholder="Name der prüfenden Person"></label><div id="messages"></div><button id="download">Ergebnis-JSON herunterladen</button></section>
+</aside></main><dialog id="diagnosticDialog" aria-labelledby="diagnosticTitle"><div class="dialogHead"><h2 id="diagnosticTitle">Diagnose & vollständige Historie</h2><button id="closeDiagnostics" autofocus>Schließen</button></div><div class="dialogBody"><section id="diagnostics"><h2>Status, Diagnose & BIB-Historie</h2><span id="session-version"></span><p id="session-connection"></p>    <section class="status-panel" aria-label="Betrieb und Rechnerauslastung">
+      <dl id="session-metrics" aria-label="Dienst und Analyse"></dl>
+      <dl id="session-resources" aria-label="Rechnerauslastung"></dl>
       <p class="muted capacity-note">Prozess-CPU: 100 % je logischem Kern; RAM: residenter Speicher, ohne Decoder-Kindprozesse.</p>
-      <p id="source-error" class="notice" hidden></p>
+      <p id="session-source-error" class="notice" hidden></p>
     </section>
     <section class="configuration" aria-label="Wirksame Streamkonfiguration">
-      <h2 id="config-summary">Wirksame Konfiguration</h2>
-      <dl id="configuration" aria-label="Wirksame Konfiguration"></dl>
+      <h2 id="session-config-summary">Wirksame Konfiguration</h2>
+      <dl id="session-configuration" aria-label="Wirksame Konfiguration"></dl>
     </section>
     <section class="history" aria-label="Chronologische Beobachtungen">
       <div class="history-head"><div><h2>BIB-Beobachtungen</h2><p class="muted">In Erkennungsreihenfolge, auch nach Trackende.</p></div>
-        <button id="export" type="button">JSON exportieren</button></div>
+        <button id="session-export" type="button">JSON exportieren</button></div>
       <p class="muted">Zeit = UTC der Meldung · Bild / bekannt = Mediensekunden des jeweiligen Laufs. OCR-Score ist keine Richtigkeitswahrscheinlichkeit.</p>
-      <p id="history-notice" class="notice" role="status" hidden></p>
-      <p id="event-error" class="notice" role="status" hidden></p>
+      <p id="session-history-notice" class="notice" role="status" hidden></p>
+      <p id="session-event-error" class="notice" role="status" hidden></p>
       <nav class="pages" aria-label="Historienseiten">
-        <button id="previous" type="button">← Ältere</button><span id="page-count">0 Beobachtungen</span>
-        <button id="next" type="button">Neuere →</button><label><input id="follow" type="checkbox" checked> Live folgen</label>
+        <button id="session-previous" type="button">← Ältere</button><span id="session-page-count">0 Beobachtungen</span>
+        <button id="session-next" type="button">Neuere →</button><label><input id="session-follow" type="checkbox" checked> Live folgen</label>
       </nav>
-      <ol id="observations"><li class="empty">Noch keine BIB-Beobachtungen. Die Liste bleibt bei Quellenabbrüchen erhalten.</li></ol>
+      <ol id="session-observations"><li class="empty">Noch keine BIB-Beobachtungen. Die Liste bleibt bei Quellenabbrüchen erhalten.</li></ol>
     </section>
-  </main>
-</body>
-</html>
+</section><p id="sessionStatus"></p></div></dialog><script src="/monitor/monitor.js"></script></body></html>

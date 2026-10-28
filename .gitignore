@@ -25,3 +25,15 @@ review/annotation_sets/*/crops/
 # Archiv mit Pruefsummen-Manifest unter artifacts/ (Git LFS), Videos nur als Quellenliste.
 # Die entpackten Arbeitskopien hier nicht versionieren.
 experiments/
+
+# Unveränderte GUI-Untersuchungen: vollständig im LFS-Archiv gui-consolidation-20261028.
+# Berichte werden explizit versioniert; Rohbilder, Logs und JSONL nach Manifest wiederherstellen.
+/review/capture_overlay_fix/
+/review/gui_workflow/
+/review/linda_video_integration/
+/review/monitor_bib_filters/
+/review/unified_gui_implementation/
+/review/unified_gui_review/
+
+# Lokale Arbeitskopie des Abschlussnachweises; kuratierte Dateien sind versioniert.
+/review/consolidation_linda/20261028/

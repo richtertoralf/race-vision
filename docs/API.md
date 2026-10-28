@@ -42,8 +42,8 @@ Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
   trotzdem für die frühere Medienzeit desselben Tracks (Late Binding).
   `recorded_at` ist die UTC-Wanduhr des Dienstes beim Schreiben eines
   Ereignisses. Zeitmodell: [LIVE.md](LIVE.md#zeitmodell-im-livebetrieb).
-- **Identitäten.** `source_id` (aus `race-vision.yml`), `run_id` (eine
-  Verbindung zur Quelle; nach einer Neuverbindung neu), `track_id` (eindeutig
+- **Identitäten.** `source_id` (konfigurierte oder stabile GUI-Quell-ID), `run_id` (ein
+  Erfassungsabschnitt mit unveränderlichem Modus und Regelsnapshot), `track_id` (eindeutig
   nur innerhalb eines Laufs). Ein Track ist immer `(run_id, track_id)`.
 - **Keine fachliche Entscheidung.** `plausible` ist eine benannte Regel über
   die Evidenz ([BIB_EVIDENCE.md](BIB_EVIDENCE.md)), keine bestätigte
@@ -68,13 +68,55 @@ Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
 | `GET /api/v1/telemetry?seconds=` | Telemetriezeilen der letzten Sekunden (höchstens 3600) |
 | `GET /api/v1/monitor/frame.jpg` | letztes gerendertes Monitorbild des aktuell verbundenen Laufs als JPEG; 503, wenn Monitoring aus ist, kein Bild vorliegt oder die Quelle getrennt ist |
 
-`/monitor` (auch `/`) liefert den Browsermonitor, statische Dateien liegen
-unter `/monitor/monitor.css` und `/monitor/monitor.js`. Alle Antworten haben
-`Cache-Control: no-store`. Die Bildantwort trägt `X-Race-Vision-Run`,
-`X-Race-Vision-Media-Time` und `X-Race-Vision-Rendered-At` (UTC-Unixsekunden
-des Renderns). Das Bild stammt vom vorhandenen Monitor-Renderer, nicht von
-einer weiteren RTSP-Verbindung. Der Browser prüft zusätzlich Run und Bildalter.
-Bedienung, Konfiguration und Historiengrenzen: [Livebetrieb](LIVE.md#browseransicht-am-livedienst).
+`/monitor` ist der einzige reguläre GUI-Endpunkt. `/` und `/monitor/` antworten
+auf GET/HEAD mit HTTP 302 und `Location: /monitor`. `/capture`, `/capture/` und
+alte Capture-Asset-Adressen sind entfernt (GET 404, HEAD 405); keine Weiterleitung.
+Nur `monitor.html`, `monitor.css` und `monitor.js` liefern die Oberfläche.
+Die internen `/api/v1/capture/*`-Endpunkte bleiben bestehen. Bedienung:
+[Erfassungsbereiche](CAPTURE_REGIONS.md).
+`monitor/frame.jpg` bleibt der kompatible Endpunkt des optionalen externen
+Monitor-Renderers. Testmodus und Erfassungspause sperren dieses Bild. Die GUI
+verwendet stattdessen die vorhandenen Decoder-/Analysebilder über `capture/view`.
+Alle Antworten haben `Cache-Control: no-store`.
+
+### Erfassungsabschnitte, Betriebsmodus und Bediener-API
+
+`connection_id` bezeichnet die Quellverbindung, `run_id` den fachlichen Abschnitt.
+Pause/Fortsetzung können mehrere Runs derselben Verbindung erzeugen. Ein neuer
+Run beginnt auch nach Dateisprung, Quelle-/Moduswechsel oder Neuverbindung.
+`(run_id, track_id)` bleibt der Identitätsschlüssel. Medienzeit bleibt die Zeit
+der Quelle und wird bei bloßer Erfassungsfortsetzung nicht auf null gesetzt.
+Manifeste und `/runs` enthalten `mode`, `config_version` und `connection_id`.
+
+Normale Endpunkte `/runs`, `/tracks`, `/tracks/{id}`, `/bibs`, `/events` und
+`/lookup` liefern ausschließlich Produktivbeobachtungen. Ereigniscursor schreiten
+auch über ausgefilterte Testereignisse fort. Alte Testdaten werden durch einen
+späteren Produktivstart nicht nachträglich freigegeben. Status/Telemetrie bleiben
+technische Dienstinformationen; BIB-Zähler im Testmodus werden öffentlich genullt.
+
+Die gemeinsame **Bedieneransicht** darf unter `/api/v1/capture/observe/<endpoint>`
+auch Testdaten sehen. Das ist keine zusätzliche Consumer-Schnittstelle und keine
+Authentisierungsgrenze: der gesamte API-Port bleibt nur für vertrauenswürdige
+Netze vorgesehen. Ein `include_test`-Queryparameter an öffentlichen Endpunkten
+kann die Trennung nicht aufheben.
+
+| Bediener-Endpunkt unter `/api/v1/capture/` | Vertrag |
+|---|---|
+| `GET session` | Quelle, Verbindung, Erfassung, Modus, Regelversion, Medienpause, Fehler |
+| `GET view` | JPEG als Base64 und dazu passende Boxen/Tracks/BIBs; bei Erfassungspause neuestes Decoderbild ohne alte Overlays |
+| `POST source` | `{kind:"file",path,start}` oder `{kind:"rtsp",url}`; verbindet als pausierte Testerfassung und liefert `suggested_config` |
+| `POST acquisition/pause` | Sperrt neue KI-Arbeit und verspätete OCR-Veröffentlichung, Decoder bleibt verbunden |
+| `POST acquisition/resume` | `{config,mode:"test"\|"production"}`; validiert, persistiert Snapshot und beginnt neuen Abschnitt; Fehler lässt Pause bestehen |
+| `POST media` | Datei: `{paused:true\|false}` oder `{seek:Sekunden}`; keine automatische Produktivfreigabe |
+| `POST disconnect` | Beendet Quelle und Erfassung |
+
+Ein bereits laufender Modellaufruf kann nach Pause noch zurückkehren; sein
+Ergebnis wird mit Verwerfungsgrund archiviert. Der nächste Abschnitt startet
+erst nach seinem Abschluss. Vorschau und Analyse lesen nicht konkurrierend
+aus dem Decoder: `peek()` beobachtet eine begrenzte aktuelle Bildreferenz,
+`take()` gehört der Verarbeitung. Die GUI zeigt bei aktiver KI das Analysebild
+mit seinen eigenen Boxen und dem Rückstand zur Quellzeit, keine alten Boxen auf
+einem späteren Bild. Die vorhandenen Replay-Endpunkte bleiben erhalten.
 
 Ohne `run_id` gilt der aktuelle Lauf. Fehler: HTTP 400 (ungültiger
 Parameter) oder 404 (unbekannter Endpunkt, unbekannter oder nicht mehr

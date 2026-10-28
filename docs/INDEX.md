@@ -11,7 +11,9 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 |---|---|
 | Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
 | Verbindliches Zielbild: situationsabhängige Bildsicherung, asynchrone BIB-Auswertung, Qualitäts- und CPU-Abnahme; Zielwerte von gemessener Fähigkeit getrennt | [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) |
-| Universelle Erfassungsbereiche, Bewegungsregeln und GUI-Replay | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
+| Monitor: vier Bedienzustände, Erfassungsbereiche und optionaler Offline-Vergleich | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
+| Historische Konzeptprüfung: gemeinsame Live-/Datei-GUI und Erfassungspause | [Konsistenzprüfung](../review/unified_gui_review/20261027/REVIEW.md) |
+| Einheitliche Datei-/RTSP-Erfassung, automatische Overlays, Pause und Betriebsmodi (lokal implementiert) | [Implementierung und Nachweise](../review/unified_gui_implementation/20261027/REPORT.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
 | Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
 | Belegte Einsatzfälle, Capability Matrix, Betriebsgrenzen und Produktprioritäten, Stand 2026-10-07 | [RACE_VISION_CAPABILITY_MATRIX.md](RACE_VISION_CAPABILITY_MATRIX.md) |
@@ -85,3 +87,5 @@ Ein Issue beschreibt eine Aufgabe, keinen implementierten Stand.
 | Open-Source-Vergleich, praxisbezogene Lizenzkategorien, erste Empfehlung und erneute Recherche (#39) | [BIB_OPEN_SOURCE_20261025.md](BIB_OPEN_SOURCE_20261025.md) |
 | Isolierter Linda-Detektorvergleich: identische Crops, Nicht-BIB-Fehler, CPU/RSS und Empfehlung (#42) | [LINDA_DETECTOR_COMPARISON_20261026.md](LINDA_DETECTOR_COMPARISON_20261026.md) |
 | Linda: erste isolierte Personenzuordnungsprüfung, Objektbeleg und Mehrdeutigkeit (#43) | [LINDA_OWNERSHIP_PROBE_20261026.md](LINDA_OWNERSHIP_PROBE_20261026.md) |
+
+- [GUI-Abschluss und vorhandene Linda-Ergebnisse, 28.10.2026](GUI_LINDA_ABSCHLUSS_20261028.md): Konsolidierung, Regression und begrenzte Bestandsbewertung.

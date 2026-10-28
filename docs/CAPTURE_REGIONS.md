@@ -4,6 +4,118 @@ Umsetzung von #48; ersetzt drei feste Einsatzprofile. Zielstellung:
 [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md). Diese Erweiterung verbessert
 nicht automatisch OCR oder die physische Trackidentität (#41–#43).
 
+## Monitor: kompakter Bedienablauf (2026-10-28)
+
+**Einziger regulärer GUI-Endpunkt: `/monitor`.** `/` und `/monitor/` leiten
+per HTTP 302 dorthin weiter. `/capture`, `/capture/` und alte Capture-Assets
+sind entfernt, auch keine Weiterleitung mehr (GET 404, HEAD 405). Die internen
+`/api/v1/capture/*` bleiben unverändert. Es gibt nur eine HTML-/CSS-/JavaScript-Oberfläche.
+
+Die Standardansicht hat links Quelle und Bereiche, mittig das Videobild und
+rechts aktuelle BIB-Beobachtungen. Oben stehen Zustand und nächste Hauptaktion.
+Bei Desktopgrößen 1920 × 1080 und 1366 × 768 bleibt die Hauptseite ohne vertikales
+Scrollen bedienbar. Linkes/rechtes Paneel besitzen eigene Scrollbereiche; das
+Videobild bleibt sichtbar. Kleinere Fenster erhalten eine gestapelte Ansicht.
+
+| Zustand | Bedienung | Hauptaktion |
+|---|---|---|
+| Keine Quelle | Datei aus der Ablage oder RTSP-Kamera auswählen | **Quelle öffnen** |
+| Quelle bereit | Bereich zeichnen, optional Richtung wählen; Test-/Produktivmodus festlegen | **Erfassung starten** |
+| Erfassung läuft | Personenboxen, Track-IDs und BIBs beobachten; aktive Bereiche sind gesperrt | **Erfassung pausieren** |
+| Erfassung pausiert | Bereiche bearbeiten; Vorschau läuft weiter | **Erfassung fortsetzen** |
+
+Für einen ersten Dateitest:
+
+1. Links **Videodatei** wählen, Kameragruppe und Aufnahme anklicken.
+2. **Quelle öffnen**. Bei **Quelle bereit** bei Bedarf **Polygon zeichnen**, Punkte
+   im Bild setzen und **Polygon abschließen**. Ohne Bereich gilt das ganze Bild.
+3. Optional **Richtungspfeil verwenden**. Tempo, Stillstand und Passagelinie
+   stehen unter **Weitere Bewegungsregeln**, Punktoperationen unter **Punkte
+   bearbeiten / Bereich löschen**. Vorlagen lassen sich separat speichern/laden.
+4. **Test – keine Weitergabe** belassen und **Erfassung starten**. Personen-/BIB-
+   Overlays erscheinen automatisch, ohne A/B-Auftrag. Die Kopfleiste zeigt Test
+   oder Produktivbetrieb; rechts stehen aktuelle Beobachtungen aus diesem Abschnitt.
+5. Für eine Kamerakorrektur **Erfassung pausieren**, Polygon/Richtung bearbeiten,
+   **Erfassung fortsetzen**. Verbindung bleibt bestehen, Tracks und Evidenzen
+   beginnen in einem neuen Abschnitt. Speichern einer Vorlage aktiviert nichts.
+
+RTSP verwendet dieselben Schritte. Eine leere RTSP-Adresse nutzt die konfigurierte
+Kamera. Zum Quellenwechsel links die Quelldetails aufklappen und **Quelle schließen**;
+anschließend eine neue Quelle wählen/öffnen. Die Änderung eines Textfeldes darf
+beim Fortsetzen keine unbeabsichtigte Neuverbindung auslösen.
+
+**Videosteuerung:** Bei Dateien stehen **Video pausieren/fortsetzen** und der
+Positionsregler unter dem Bild. **Bildschritte und genaue Position** enthält
+Einzelbildschritte, genaue Zeit und Standbildauswahl. Medienpause ist unabhängig
+von Erfassungspause. Ein Dateisprung beginnt eine neue Evidenzphase, behält aber
+Originalmedienzeit und gewünschte Medienpause. Bild und Boxen stammen bei aktiver
+Erfassung aus demselben Analysebild; der Rückstand zur Quellzeit ist sichtbar.
+Keine Zusage einer Vollbildrate oder einer höheren OCR-Qualität.
+
+**Diagnose & Historie:** Der gleichnamige Knopf öffnet ausführliche Konfiguration,
+Ressourcen, OCR-Telemetrie, vollständige verfügbare Historie, Pagination und
+JSON-Export im Dialog. Rechte Kurzansicht und vollständige Historie verwenden
+denselben Ereignispuffer; vorhandene Trackdetails ergänzen auch Personen ohne
+OCR-Lesung. Historie im Browser/Dienst bleibt begrenzt; die dauerhaften Dateien
+liegen weiterhin unter `runs/`.
+
+**BIB-Liste filtern:** Standard ist **Erkannt** mit aktivierter Checkbox
+**Nur relevante Personen**. **Erkannt** enthält mindestens einmal gelesene
+Nummern, einschließlich vorläufiger Ergebnisse; **Plausibel** nur den aktuell
+von der bestehenden Modellregel als `plausible` bezeichneten BIB-Zustand.
+**Alle** enthält auch Tracks ohne Lesung. Für alle vorhandenen Trackkarten
+zusätzlich **Nur relevante Personen** deaktivieren. Filter ändern ausschließlich
+die Anzeige, niemals API-Daten, OCR oder BIB-Entscheidungen.
+
+Pro Track des aktuellen bzw. letzten Abschnitts erscheint eine Karte, neueste
+Erkennungs-/Statusänderungen oben. Eine neue OCR-Lesung ersetzt keinen bereits
+vorhandenen Modellentscheid; bei abweichender Nummer steht sie zusätzlich als
+**Letzte OCR-Lesung**. Ein zurückgenommener Plausibilitätsstatus verschwindet aus
+**Plausibel**. Nach einem Identitätsreset gehören frühere Lesungen nur noch zur
+Historie. Zunächst werden 30 passende Karten angezeigt; **Weitere 30 anzeigen**
+öffnet weitere, ohne die Hauptseite zu verlängern. Vollständige verfügbare
+Ereignisse bleiben unabhängig von den Filtern in **Diagnose & Historie** und im
+JSON-Export erhalten.
+
+**Zeitbezug der Relevanz:** Der Filter verwendet eine dokumentierte
+Capture-Entscheidung für denselben Bildzeitpunkt wie die angezeigte BIB-Evidenz
+(Millisekundenpräzision der Ereignis-API). Bei Tracks ohne Lesung gilt deren
+angezeigter Capture-Zeitpunkt. Spätere Positionsänderungen schreiben frühere
+Beobachtungen nicht um. Die vorhandene API liefert keine vollständige historische
+Relevanzfolge in BIB-Ereignissen: nach spätem Öffnen/Neuladen des Browsers oder
+bei nicht abgefragten Bildmomenten kann dieser Nachweis fehlen. Dann steht
+**Relevanz nicht dokumentiert**, ohne Schätzung anhand des heutigen Bereichs.
+Ohne aktivierte Bereiche gilt die dokumentierte Regel „gesamtes Bild relevant“;
+die GUI verwendet sie erst, wenn die vorhandenen Laufmetadaten die gespeicherte
+Konfigurationsversion und Quelle dem betreffenden Abschnitt zuordnen. Ein noch alter Run in einer Fortsetzen-Antwort
+genügt dafür nicht.
+Unklare, irrelevante und nicht dokumentierte Beobachtungen werden mit aktiver
+Checkbox ausgeblendet; der Zähler weist unklare/fehlende Angaben aus. Zum Prüfen
+Checkbox ausschalten. Der Export enthält ergänzend die abgefragten Trackdetails
+und die im Browser beobachteten zeitbezogenen Relevanzangaben (maximal 100.000).
+
+**Offline-Vergleich:** Oben bewusst in den gleichnamigen Arbeitsbereich wechseln.
+Das Bild bleibt mittig, Auftrag und Ergebniswerkzeuge erscheinen rechts. Datei,
+Beginn, Dauer (zunächst 10–30 s) und Variante wählen; **Testlauf starten** führt
+A/B seriell mit denselben Modellen aus und beendet dazu die interaktive Quelle.
+Läufe auswählen, **A ansehen** bzw. **A/B vergleichen** verwenden. Gespeicherte
+Boxen sind zeitgebunden an den gewählten Lauf. Sichturteile und Ergebnisexport
+bleiben verfügbar. **Erfassung** kehrt zum Standardbetrieb zurück; bei noch
+verbundener Quelle auch zu deren aktuellem Bild. Historische Ergebnisse werden
+nie als aktuelle Tracks ausgegeben. „Plausibel“ ist weiterhin kein Sichtbeweis.
+
+**Betriebsmodus und Persistenz:** Quellöffnung startet als pausierte Testerfassung.
+Erst die bewusste Wahl **Produktiv – Weitergabe aktiv** und Start/Fortsetzen gibt
+Beobachtungen dieses neuen Abschnitts frei. Alte Testdaten bleiben Testdaten.
+Abschnittsmanifeste enthalten Modus, Quelle, Verbindungs-ID, Regelsnapshot und
+SHA-256-Regelversion. Benutzte Fassungen unter `workbench/config-versions/` bleiben
+unverändert, `source-configs/` enthält die Vorlage je Quelle. Benannte Vorlagen
+bleiben austauschbar. Der API-Port besitzt weiterhin keine Authentisierung und
+gehört in ein vertrauenswürdiges Netz.
+
+Implementierung und Nachweise der Vereinfachung:
+[GUI-Arbeitsablauf](../review/gui_workflow/20261028/REPORT.md).
+
 ## Regelvertrag (implementierter Kern)
 
 Konfiguration Version 1 enthält mehrere `areas`. Geometrie ist normiert auf
@@ -41,7 +153,11 @@ racevision.test_live -q`: 45 Tests bestanden, 2026-10-26. Keine Qualitäts- oder
 CPU-Aussage aus diesen Tests. GUI, Liveanbindung und Replay sind beim ersten
 Commit noch in Bearbeitung; spätere Abschnitte dokumentieren deren Abnahme.
 
-## Bedienbare Anwendung (Implementierungsstand 2026-10-26)
+## Historischer Implementierungsstand 2026-10-26
+
+Die damaligen Schaltflächen „Live fortsetzen“ und „Für Livebetrieb aktivieren“
+wurden am 27.10. durch die gemeinsame Erfassungssteuerung oben ersetzt. Der
+folgende Abschnitt dokumentiert den vorherigen Stand und seine Tests.
 
 `/capture` und `/capture/` gehören zum vorhandenen HTTP-Server; der Monitor
 verlinkt den Editor. Polygone einzeichnen und abschließen, Punkte ziehen,
@@ -98,10 +214,14 @@ race-vision run --paused --config /pfad/zur/entwicklung.yml
 `--paused` startet die Oberfläche und vorhandenen Modelle, ohne den Live-Stream
 zu verbinden. Standardmäßig sind nur Videos unter `storage.dir/videos` sichtbar;
 weitere Wurzeln müssen explizit konfiguriert werden. Die GUI zeigt eine Auswahl
-der freigegebenen Videoablagen. Auf diesem Entwicklungsrechner liegen Linda-
-Originale unter `/var/lib/mediamtx/recordings/course-live/`, Datum 2026-10-25.
-Streamnamen sind keine Erkennungsprofile; vorhandene `finish-live`-/`start-live`-
-Ordner können genauso ausgewählt werden. Originalvideos werden ausschließlich gelesen.
+der freigegebenen Videoablagen. Lokal auf dem Entwicklungsrechner sind seit
+2026-10-27 die 37 übertragenen Linda-Originaldateien unter
+`/home/tori/race-vision-linda-videos/` die erste Ablage. Die vier Ordner
+`start-live`, `course-live`, `finish-live`, `master-program` werden mit ihrer
+Bedeutung beschriftet. Die ältere separate Streckenablage unter
+`/var/lib/mediamtx/recordings/course-live/` bleibt erhalten; sie ist nicht
+dieser vollständige LPE-Bestand. Streamnamen sind keine Erkennungsprofile.
+Originalvideos werden ausschließlich gelesen.
 
 Die bestehende API hat keine Anmeldung und gehört ins vertrauenswürdige Netz.
 Schreibzugriffe benötigen JSON und weisen fremde Browser-Origins ab. Pfade,
@@ -115,6 +235,8 @@ Unter `/api/v1/capture/`:
 - GET `status`, `files?path=…`, `info?path=…`, `frame.jpg?path=…&time=…`,
   `live.jpg`, `config?name=…`, `runs`, `result?id=…`, `sample?id=…&time=…`,
   `compare?a=…&b=…`.
+- GET/HEAD `video?path=…`: unveränderte Originaldatei, Byte-Range/206 zum
+  direkten Abspielen und Springen; ungültige Bereiche liefern 416.
 - POST `config` (`name`, `config`), `activate` (`config`), `pause`, `resume`,
   `start` (`path`, `config`, `mode=reference|configured|pair`, `start`, `duration`),
   `cancel`, `review` und `review_loss` (Prüfer, Sichtbeleg und Urteil erforderlich).
@@ -170,3 +292,72 @@ enthalten Browserbilder, Testausgaben einschließlich Fehlschlägen, Modell-Smok
 Befunde und Reproduktionswege. Issues #59/#60/#61, Implementierung PR #62;
 Grundlage ist der korrigierte Zielstand aus PR #58. Das laufende Arbeitsprotokoll
 ist auf Betreiberwunsch ausschließlich lokal und kein GitHub-Livedokument.
+
+
+## Direkte Originalvideowiedergabe (lokaler Entwicklungsstand 2026-10-27)
+
+Videoablage und Aufnahmegruppe wählen, dann eine Datei anklicken. Die Liste zeigt
+Auflösung, Dauer, Codec und Segmentwarnungen. Ein erstes Standbild erscheint im
+vorhandenen Editor. **Wiedergabe** startet das native Browservideo, **Pause**
+hält es an; die Zeitleiste springt innerhalb derselben Datei. Eingabe einer
+Sekunde und **Standbild laden** bleibt als gezielte JPEG-Vorschau verfügbar.
+**Zeit als Testbeginn** übernimmt die gezeigte Position in den Replay-Auftrag.
+Bildschritte sind ±1/mittlere Bildrate, bei variabler Bildrate ausdrücklich
+keine Garantie des unmittelbar benachbarten Quellframes. Zeichnen/Ziehen im
+Editor pausiert das Video; normierte Bereiche bleiben beim Quellenwechsel
+zur bewussten Wiederverwendung erhalten. Speichern aktiviert keine Live-Regel.
+
+Der Browser erhält die Originalbytes in begrenzten Blöcken über denselben
+HTTP-Server; kein vollständiges Einlesen in RAM, keine Videokopie und kein
+serverseitiger Dauertranscoder. Beim Quellenwechsel, Wechsel zu Live-/Ergebnis-
+standbildern oder Schließen der Seite wird der Browserplayer angehalten und
+seine Quelle freigegeben. Ein ausdrücklich gestarteter Replay-Auftrag bleibt
+als gespeicherter Auftrag bestehen; **Test abbrechen** beendet ihn kontrolliert.
+
+Leere/videolose Segmente erscheinen als **Nur Ton / keine Videobilder** und
+können keinen Replay starten. Auch eine deklarierte H.264-Spur kann leer sein:
+bei fehlender mittlerer Bildrate wird die Zahl der Videopakete geprüft.
+Beschädigte/unlesbare Dateien erhalten einen Fehlerstatus. Überhang der
+Ton-/Containerdauer gegenüber der Videospur wird als Warnung angezeigt;
+das ist kein vollständiger Nachweis sämtlicher innerer Bildlücken. Es werden
+keine Segmente zusammengefügt oder gemeinsame Kamera-Startzeiten angenommen.
+
+Browserunterstützung des Originalcodecs bleibt erforderlich. Bei einem
+Wiedergabefehler zeigt die GUI einen Hinweis auf Datei/Codec/Segment und die
+vorhandene Standbildmöglichkeit; es startet keine automatische Umkodierung.
+`info` enthält `status`, `warning`, `video_codec`, Audioangaben, FPS und getrennte
+Container-/Videodauern. Der begrenzte Metadaten-Cache wird über Pfad, Größe und
+Änderungszeit invalidiert. Bildanforderungen ohne verfügbares Videobild liefern
+eine erklärende Fehlermeldung.
+
+Nachweise und Grenzen: [Linda-Integrationsprüfung](../review/linda_video_integration/20261027/REPORT.md).
+Die Änderungen dieses Schritts sind auf ausdrücklichen Auftrag **nur lokal**;
+keine GitHub-Veröffentlichung, keine Modell- oder Produktivkonfigurationsänderung.
+
+
+## Wiedergabe-Overlays (Korrektur vom 2026-10-27)
+
+Die native Videowiedergabe fragt vorhandene `sample`-Daten des ausgewählten
+Laufs ab und zeichnet Personenboxen, Track-IDs, Bewegungsvektoren und gespeicherte
+BIBs im bestehenden SVG-Editor. Vorläufige und plausible BIBs sind beschriftet.
+Es werden keine Modelle geladen und keine neue Inferenz oder zweite Pipeline
+für die Anzeige gestartet. Die Auswahl berücksichtigt Dateipfad und Dateigröße;
+sie ersetzt keinen erneuten kryptografischen Identitätsnachweis veränderter
+Quelldateien. Die Testoriginale bleiben unverändert.
+
+Zeitbasis ist Videozeit plus gespeicherter `source_start`. Die Anzeige verwendet
+das nächste vorhandene Analysebild, ohne Boxen zu interpolieren. Maximale
+Zeitabweichung: eine Analyseperiode, höchstens 0,5 s. Außerhalb des Laufintervalls,
+bei größeren Datenlücken oder noch ungeladenem Videobild werden Boxen entfernt.
+Lauf-ID und Analysebildzeit bleiben sichtbar. BIBs stammen aus dem damaligen
+Trackzustand, nicht aus einer nachträglich über den gesamten Track verteilten
+Endentscheidung. Verspätete Antworten dürfen nicht auf eine andere Datei,
+einen anderen Lauf oder eine andere Position angewendet werden.
+
+Höchstens eine Overlay-Abfrage gleichzeitig, maximal fünf pro Sekunde und
+nicht häufiger als die Analyserate. Ein pausiertes abgeschlossenes Analysebild
+wird wiederverwendet. Der vorhandene Endpunkt liest die JSONL-Datei; bei großen
+Läufen kann das die Anzeige verzögern. Fehlende rechtzeitige Daten werden als
+Lücke dargestellt. Kein Kapazitätsnachweis für beliebig große Archive.
+
+Ursache, Tests und Grenzen: [Overlay-Korrektur](../review/capture_overlay_fix/20261027/REPORT.md).

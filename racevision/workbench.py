@@ -5,7 +5,11 @@ from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
 import hashlib
+import base64
+from urllib.parse import urlsplit
 import json
+import math
+from fractions import Fraction
 import os
 from pathlib import Path
 import re
@@ -71,11 +75,21 @@ class Workbench:
         self.videos=Path(service.config.workbench.video_root or service.storage/'videos').resolve()
         self.video_roots=list(dict.fromkeys([self.videos, *(Path(p).resolve() for p in service.config.workbench.additional_video_roots)]))
         self.lock=threading.RLock()
+        self.info_cache={}
         self.paused=threading.Event()
         self.cancel=threading.Event()
         self.pending=None
         self.busy=False
         self.current=None
+        self.capture_enabled=True  # Preserve unattended legacy startup; GUI source opening starts paused.
+        self.capture_generation=0
+        self.capture_mode='production'
+        self.connection_id=None
+        self.source_request=None
+        self.selected_source={'kind':'rtsp','value':service.config.source.url,'id':service.config.source.id,'start':0}
+        self.analysis_packet=None
+        self.view_cache=None
+        self.config_version=None
         self.active=validate(read_json(self.root/'active.json',DEFAULT))
         self.raw_frame=None
         self.preview_until=0
@@ -111,22 +125,188 @@ class Workbench:
                     'ready':self.service.detector is not None,'busy':self.busy,
                     'configs':[p.stem for p in sorted((self.root/'configs').glob('*.json'))]}
 
+    def source_key(self):
+        return hashlib.sha256((self.selected_source['kind']+':'+self.selected_source['value']).encode()).hexdigest()
+
+    def session_status(self):
+        from .live_config import redact
+        slot=self.service.slot
+        source={**self.selected_source,'value':redact(self.selected_source['value'])}
+        return {'source':source,'source_key':self.source_key(),'connection_id':self.connection_id,
+                'connected':bool(slot and not slot.closed),'source_open':not self.paused.is_set() and not self.busy,'capture_enabled':self.capture_enabled,
+                'mode':self.capture_mode,'generation':self.capture_generation,'config_version':self.config_version,
+                'active':self.active,'run_id':self.service.run_id,
+                'media_paused':bool(getattr(self.service.source,'media_paused',None) and self.service.source.media_paused.is_set()),
+                'media_time':slot.edge if slot else None,'busy':self.busy,'pending_source':self.source_request is not None,
+                'configured_live_url':redact(self.service.config.source.url),
+                'error':self.service.state.source_status.get('error')}
+
+    def view(self):
+        from .moments import encode_pixels
+        with self.service.state.lock:
+            session=self.session_status();slot=self.service.slot
+            latest=slot.peek() if slot and not slot.closed and not self.source_request and hasattr(slot,'peek') else None
+            if latest and latest.frame.context.source_id!=self.selected_source['id']:latest=None
+            packet=self.analysis_packet if self.capture_enabled and slot and not slot.closed and not self.source_request else None
+            if packet and packet['generation']==self.capture_generation:
+                frame=packet['frame'];run_id=packet['run_id'];tracks=[]
+                for row in packet['tracks']:
+                    view=self.service.state.tracks.get((run_id,row['track_id']))
+                    tracks.append({**row,'bib':view.summary()['bib'] if view else None})
+            elif latest:
+                frame=latest.frame;run_id=None;tracks=[]
+            else:return {**session,'image':None,'tracks':[]}
+            key=(self.connection_id,frame.timestamp,id(frame.image))
+            cached=self.view_cache
+        if not cached or cached[0]!=key:
+            cached=(key,base64.b64encode(encode_pixels(frame.image)).decode())
+            self.view_cache=cached
+        return {**session,'image':cached[1],'width':frame.image.shape[1],'height':frame.image.shape[0],
+                'image_time':frame.timestamp,'image_position':frame.timestamp-self.selected_source.get('pts_offset',0),'image_run_id':run_id,'tracks':tracks,
+                'image_kind':'analysis' if run_id else 'preview'}
+
+    def session_command(self,route,data):
+        from .live_config import redact
+        # One source and model owner. Offline comparison cannot be mutated mid-run.
+        if self.busy or self.pending:raise ValueError('Wait for the offline comparison, or cancel it explicitly')
+        if route=='source':
+            kind=data.get('kind','rtsp')
+            if kind=='file':
+                value=str(self.path(data['path']));info=self.info(value)
+                if info['status']!='video':raise ValueError('No usable video stream')
+                start=number(data.get('start',0),0,max(0,info['duration']-.001),'start')
+                offset=info['start_time']
+            elif kind=='rtsp':
+                value=str(data.get('url') or self.service.config.source.url).strip()
+                if urlsplit(value).scheme not in ('rtsp','rtsps') or not urlsplit(value).hostname:raise ValueError('Expected an RTSP source URL')
+                start=offset=0
+            else:raise ValueError('source kind: rtsp or file')
+            source_id=data.get('id') or (self.service.config.source.id if kind=='rtsp' and value==self.service.config.source.url else ('file-' if kind=='file' else 'camera-')+hashlib.sha256(value.encode()).hexdigest()[:12])
+            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}',source_id):raise ValueError('Invalid source id')
+            selected={'kind':kind,'value':value,'id':source_id,'start':start,'pts_offset':offset}
+            if kind=='file':selected.update(duration=info['duration'],fps=info['fps'])
+            with self.service.state.lock:
+                self.capture_enabled=False;self.capture_generation+=1;
+                if self.service.monitor:self.service.monitor.set_enabled(False)
+                self.capture_mode='test';self.analysis_packet=None
+                self.selected_source=selected;self.source_request=dict(selected);self.paused.clear()
+                if self.service.slot:self.service.slot.close('operator changed source')
+            saved=read_json(self.root/'source-configs'/f'{self.source_key()}.json',{})
+            with self.service.state.lock:
+                self.active=validate(saved.get('config',DEFAULT));self.config_version=None
+            return {**self.session_status(),'suggested_config':self.active}
+        if route=='disconnect':
+            with self.service.state.lock:
+                self.capture_enabled=False;self.capture_generation+=1;
+                if self.service.monitor:self.service.monitor.set_enabled(False)
+                self.analysis_packet=None;self.paused.set();self.source_request=None
+                if self.service.slot:self.service.slot.close('operator disconnected source')
+            return self.session_status()
+        if route=='acquisition/pause':
+            with self.service.state.lock:
+                self.capture_enabled=False;self.capture_generation+=1;
+                if self.service.monitor:self.service.monitor.set_enabled(False)
+                self.analysis_packet=None
+            self.service.work.set()
+            return self.session_status()
+        if route=='acquisition/resume':
+            config=validate(data['config']);mode=data.get('mode','test')
+            if mode not in ('test','production'):raise ValueError('mode: test or production')
+            if self.capture_enabled and self.service.slot and not self.service.slot.closed:raise ValueError('Pause acquisition before changing its configuration')
+            if not self.source_request and (not self.service.slot or self.service.slot.closed):raise ValueError('Open a source before starting acquisition')
+            version=hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest()
+            snapshot={'version':version,'source_key':self.source_key(),'config':config,'created_at':datetime.now(timezone.utc).isoformat()}
+            version_path=self.root/'config-versions'/f'{version}.json'
+            if not version_path.exists():atomic_json(version_path,snapshot)
+            atomic_json(self.root/'source-configs'/f'{self.source_key()}.json',snapshot)
+            atomic_json(self.root/'active.json',config)
+            with self.service.state.lock:
+                self.active=config;self.capture_mode=mode;self.config_version=version
+                self.capture_generation+=1;self.capture_enabled=True;self.analysis_packet=None
+            return self.session_status()
+        if route=='media':
+            if self.selected_source['kind']!='file':raise ValueError('Media pause/seek is only available for a file')
+            if 'seek' in data:
+                info=self.info(self.selected_source['value']);target=number(data['seek'],0,max(0,info['duration']-.001),'seek')
+                with self.service.state.lock:
+                    self.capture_generation+=1;self.analysis_packet=None
+                    self.selected_source={**self.selected_source,'start':target}
+                    self.source_request={**self.selected_source,'media_paused':self.service.source.media_paused.is_set()}
+                    if self.service.slot:self.service.slot.close('file seek')
+                return self.session_status()
+            if not isinstance(data.get('paused'),bool):raise ValueError('paused must be boolean')
+            if data['paused']:self.service.source.media_paused.set()
+            else:self.service.source.media_paused.clear()
+            return self.session_status()
+        raise ValueError('Unknown session command')
+
     def info(self,value):
-        path=self.path(value);info=probe_video(str(path),timeout=15)
-        raw=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=start_time,duration',
-                                                '-of','json',str(path)],timeout=15))['format']
-        origin=float(raw.get('start_time',0))
-        # Container durations often include the absolute PTS origin.
-        duration=max(0,info.duration-origin) if origin>0 else info.duration
-        return {**asdict(info),'start_time':origin,'duration':duration,'bytes':path.stat().st_size}
+        path=self.path(value);stat=path.stat();key=(str(path),stat.st_size,stat.st_mtime_ns)
+        with self.lock:
+            if key in self.info_cache:return dict(self.info_cache[key])
+        def numeric(value, default=0):
+            try:
+                n=float(Fraction(str(value)))
+                return n if math.isfinite(n) else default
+            except (ValueError,ZeroDivisionError):return default
+        result={'path':str(path),'bytes':stat.st_size,'width':0,'height':0,'fps':0,
+                'duration':0,'start_time':0,'video_duration':0,'audio':[],
+                'video_codec':None,'status':'invalid','warning':''}
+        try:
+            run=subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],
+                               capture_output=True,text=True,timeout=15,check=True)
+            raw=json.loads(run.stdout);fmt=raw.get('format',{});streams=raw.get('streams',[])
+            videos=[v for v in streams if v.get('codec_type')=='video' and not v.get('disposition',{}).get('attached_pic')]
+            audios=[a for a in streams if a.get('codec_type')=='audio']
+            origin=numeric(fmt.get('start_time'))
+            duration=numeric(fmt.get('duration'))
+            # Matroska duration can be an absolute end PTS; MP4 duration is a span.
+            if 'matroska' in fmt.get('format_name',''):duration=max(0,duration-origin)
+            result.update(start_time=origin,duration=duration,
+                          audio=[{'codec':a.get('codec_name'),'channels':a.get('channels')} for a in audios])
+            v=videos[0] if videos else None
+            if v:
+                fps=numeric(v.get('avg_frame_rate'));has_frames=True
+                # MediaMTX may leave a video header even in an audio-only fragment.
+                if fps<=0:
+                    packets=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-count_packets',
+                                            '-show_entries','stream=nb_read_packets','-of','json',str(path)],
+                                           capture_output=True,text=True,timeout=15,check=True)
+                    has_frames=any(numeric(x.get('nb_read_packets'))>0 for x in json.loads(packets.stdout).get('streams',[]))
+                result.update(width=v.get('width',0),height=v.get('height',0),fps=fps or numeric(v.get('r_frame_rate')),
+                              video_codec=v.get('codec_name'),video_start_time=numeric(v.get('start_time'),origin),
+                              video_duration=numeric(v.get('duration'),duration))
+                if has_frames and result['width']>0 and result['height']>0:
+                    result['status']='video'
+                    video_end=result['video_start_time']-origin+result['video_duration']
+                    if duration-video_end>1:result['warning']='Ton/Container läuft länger als die Videospur; das Segment kann Bildlücken enthalten.'
+                else:result.update(status='audio_only' if audios else 'no_video',warning='Keine Videopakete; nur Ton bzw. leere Videospur.')
+            else:result.update(status='audio_only' if audios else 'no_video',warning='Keine Videospur vorhanden.')
+        except (subprocess.SubprocessError,ValueError) as exc:
+            result['warning']='Datei nicht prüfbar: '+str(exc)
+        with self.lock:
+            if len(self.info_cache)>=128:self.info_cache.pop(next(iter(self.info_cache)))
+            self.info_cache[key]=dict(result)
+        return result
 
     def preview(self,value,seconds):
         path=self.path(value);seconds=number(seconds,0,10**7,'preview time')
-        return subprocess.check_output(['ffmpeg','-v','error','-ss',str(seconds),'-i',str(path),'-frames:v','1',
+        if self.info(str(path))['status']!='video':raise ValueError('No usable video stream in this segment')
+        data=subprocess.check_output(['ffmpeg','-v','error','-ss',str(seconds),'-i',str(path),'-frames:v','1',
                                         '-vf','scale=1280:-2','-f','image2pipe','-vcodec','mjpeg','-'],timeout=30)
+        if not data:raise ValueError('No video frame at the requested time; select another time or segment')
+        return data
 
     def get(self,route,query):
         arg=lambda k,d='':query.get(k,[d])[0]
+        if route=='session':return self.session_status()
+        if route=='source-config':
+            key=hashlib.sha256(('file:'+str(self.path(arg('path')))).encode()).hexdigest()
+            return read_json(self.root/'source-configs'/f'{key}.json',{}).get('config',DEFAULT)
+        if route=='view':return self.view()
+        if route.startswith('observe/'):
+            from .live_api import LiveApi
+            return LiveApi(self.service.state,self.service.status).handle('/api/v1/'+route.removeprefix('observe/'),query,include_test=True)
         if route=='status':return self.status()
         if route=='files':
             p=self.path(arg('path'),True)
@@ -166,9 +346,14 @@ class Workbench:
 
     def post(self,route,data):
         with self.lock:
+            if route in ('source','disconnect','acquisition/pause','acquisition/resume','media'):return self.session_command(route,data)
             if route=='config':
                 config=validate(data['config']);name=self.config_name(data['name'])
                 atomic_json(self.root/'configs'/f'{name}.json',config)
+                key=hashlib.sha256(('file:'+str(self.path(data['path']))).encode()).hexdigest() if data.get('path') else self.source_key()
+                saved={'source_key':key,'config':config}
+                atomic_json(self.root/'config-sources'/f'{name}.json',saved)
+                atomic_json(self.root/'source-configs'/f'{key}.json',saved)
                 return {'saved':name,'config':config}
             if route=='activate':
                 if self.busy or self.pending or (self.current and self.current.get('state')=='running'):raise ValueError('wait for replay completion')
@@ -187,11 +372,15 @@ class Workbench:
             if route=='start':
                 if self.busy or self.pending or (self.current and self.current.get('state') in ('running','queued')):raise ValueError('only one replay at a time')
                 path=self.path(data['path']);config=validate(data['config'])
+                if self.info(str(path))['status']!='video':raise ValueError('No usable video stream in this segment')
                 mode=data.get('mode','configured')
                 if mode not in ('reference','configured','pair'):raise ValueError('mode: reference, configured, pair')
                 start=number(data.get('start',0),0,10**7,'start')
                 duration=number(data.get('duration',30),.1,3600,'duration')
                 self.cancel.clear();self.paused.set()
+                with self.service.state.lock:
+                    self.capture_enabled=False;self.capture_generation+=1;self.analysis_packet=None
+                    if self.service.monitor:self.service.monitor.set_enabled(False)
                 self.pending={'path':str(path),'config':config,'mode':mode,'start':start,'duration':duration}
                 self.current={'state':'queued','progress':0,'message':'Livequelle beenden / Modelle bereitstellen'}
                 if self.service.slot:self.service.slot.close('switch to local replay')
@@ -229,6 +418,7 @@ class Workbench:
         if not task:return
         try:
             info=self.info(task['path'])
+            if info['status']!='video':raise ValueError('No usable video stream in this segment')
             if task['start']>=info['duration'] and info['duration']>0:raise ValueError('start beyond end of video')
             digest=sha256(task['path']);pair=uuid.uuid4().hex
             variants=['reference','configured'] if task['mode']=='pair' else [task['mode']]

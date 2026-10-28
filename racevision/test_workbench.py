@@ -64,6 +64,51 @@ class WorkbenchTest(unittest.TestCase):
         req=Request(self.base+'/api/v1/capture/'+route,data=json.dumps(data).encode() if data is not None else None,
                     headers=headers or ({'Content-Type':'application/json'} if data is not None else {}))
         with urlopen(req,timeout=30) as f:return json.load(f)
+    def test_native_video_ranges_head_and_path_allowlist(self):
+        data=self.video.read_bytes();url=self.base+'/api/v1/capture/video?path=source.mp4'
+        for headers,expected,status in [({},data,200),({'Range':'bytes=10-29'},data[10:30],206),
+                                        ({'Range':'bytes=100-'},data[100:],206),({'Range':'bytes=-20'},data[-20:],206)]:
+            with urlopen(Request(url,headers=headers)) as response:
+                self.assertEqual(response.status,status);self.assertEqual(response.read(),expected)
+                self.assertEqual(response.headers['Accept-Ranges'],'bytes')
+                self.assertEqual(int(response.headers['Content-Length']),len(expected))
+                if status==206:self.assertTrue(response.headers['Content-Range'].endswith('/'+str(len(data))))
+        with urlopen(Request(url,method='HEAD',headers={'Range':'bytes=0-1'})) as response:
+            self.assertEqual(response.status,200);self.assertEqual(response.read(),b'')
+            self.assertEqual(int(response.headers['Content-Length']),len(data))
+        for value in ['bytes=999999999-','bytes=10-2','bytes=-0','bytes=0-1,3-4','bytes=-']:
+            with self.assertRaises(HTTPError) as caught:urlopen(Request(url,headers={'Range':value}))
+            self.assertEqual(caught.exception.code,416);caught.exception.close()
+        (self.root/'escape.mp4').symlink_to('/etc/passwd')
+        for value in ['../outside.mp4','/etc/passwd','escape.mp4']:
+            with self.assertRaises(HTTPError) as caught:urlopen(self.base+'/api/v1/capture/video?path='+value)
+            self.assertEqual(caught.exception.code,400);caught.exception.close()
+        self.assertEqual(self.video.read_bytes(),data)
+
+    def test_metadata_audio_only_corrupt_and_cache_invalidation(self):
+        info=self.w.info('source.mp4');self.assertEqual(info['status'],'video')
+        self.assertEqual(info['video_codec'],'h264');self.assertAlmostEqual(info['duration'],2,places=1)
+        self.assertEqual(info['audio'],[])
+        p=self.root/'audio.mp4'
+        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','sine=duration=1','-c:a','aac',str(p)],check=True)
+        audio=self.w.info(str(p));self.assertEqual(audio['status'],'audio_only');self.assertEqual(audio['audio'][0]['codec'],'aac')
+        with self.assertRaises(ValueError):self.w.preview(str(p),0)
+        with self.assertRaises(ValueError):self.w.post('start',{'path':str(p),'config':{'version':1,'areas':[]}})
+        p.write_bytes(b'broken mp4')
+        self.assertEqual(self.w.info(str(p))['status'],'invalid')
+        p.write_bytes(self.video.read_bytes())
+        self.assertEqual(self.w.info(str(p))['status'],'video')
+
+    def test_empty_declared_video_track_is_not_a_usable_video(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        probe={'streams':[{'codec_type':'audio','codec_name':'aac','channels':2},
+                          {'codec_type':'video','codec_name':'h264','width':1280,'height':720,'avg_frame_rate':'0/0'}],
+               'format':{'duration':'17','start_time':'0','format_name':'mov,mp4'}}
+        outputs=[SimpleNamespace(stdout=json.dumps(probe)),SimpleNamespace(stdout='{"streams":[{"nb_read_packets":"N/A"}]}')]
+        with patch('racevision.workbench.subprocess.run',side_effect=outputs):
+            self.assertEqual(self.w.info('source.mp4')['status'],'audio_only')
+
     def test_config_roundtrip_validation_and_origin(self):
         c={'version':1,'areas':[area()]}
         saved=self.request('config',{'name':'test','config':c})
@@ -88,7 +133,7 @@ class WorkbenchTest(unittest.TestCase):
             self.assertIsNone(listing['parent'])
             self.assertEqual(listing['entries'][0]['path'],str(p))
             with self.assertRaises(ValueError):w.path('/etc/passwd')
-        with urlopen(self.base+'/capture/') as f:self.assertEqual(f.status,200)
+        with urlopen(self.base+'/monitor') as f:self.assertEqual(f.status,200)
 
     def test_pair_actual_frames_no_parallel_jobs_and_persistence(self):
         digest=self.video.read_bytes()
@@ -180,6 +225,7 @@ class WorkbenchTest(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get('PLAYWRIGHT_MODULE'),'existing Playwright installation required')
     def test_browser_editor_and_replay(self):
+        (self.root/'other.mp4').write_bytes(self.video.read_bytes())
         stop=threading.Event()
         def work():
             while not stop.wait(.02):

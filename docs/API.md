@@ -109,6 +109,7 @@ kann die Trennung nicht aufheben.
 | `POST acquisition/resume` | `{config,mode:"test"\|"production"}`; validiert, persistiert Snapshot und beginnt neuen Abschnitt; Fehler lässt Pause bestehen |
 | `POST media` | Datei: `{paused:true\|false}` oder `{seek:Sekunden}`; keine automatische Produktivfreigabe |
 | `POST disconnect` | Beendet Quelle und Erfassung |
+| `POST config/delete` | `{name}`; entfernt ausschließlich die benannte Vorlage und ihre Namenszuordnung. Aktive Regeln, quellbezogene Einstellungen, unveränderliche Konfigurationsversionen und Run-Ergebnisse bleiben erhalten. Antwort `{deleted:name}`; ungültiger oder unbekannter Name: HTTP400. Ohne geöffnete Quelle nutzbar; gleicher Origin-/JSON-Schutz wie andere Schreibzugriffe. |
 
 Ein bereits laufender Modellaufruf kann nach Pause noch zurückkehren; sein
 Ergebnis wird mit Verwerfungsgrund archiviert. Der nächste Abschnitt startet

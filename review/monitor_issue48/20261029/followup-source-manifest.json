@@ -1,0 +1,15 @@
+{
+  "base": "c636aeae04d27007a7eafa2974e250b7a8f26a8d",
+  "date": "2026-10-29T18:41:17.112870+00:00",
+  "files": {
+    "docs/API.md": "8dcad4177f56be693f768b3dbafc67160229312e940a70e1ff9a5fb4bbee5052",
+    "docs/CAPTURE_REGIONS.md": "46f27aed12aec52780e6326afcb79b28795c8b64105b6c8de8fb773d36cedfa8",
+    "racevision/static/monitor.html": "4362a2dac8289d469dccb4d11c3405e19f2d6e7bcd3f433619ca33a77281a6af",
+    "racevision/static/monitor.js": "aecf9337d1a5f01ace98a7e358b32081376a6f83a3272431696981e770b7c6b3",
+    "racevision/test_workbench.py": "247d383bc8a604889f99553391a0cd7eefe9896b1ab6551aca49a14b1fb0fd41",
+    "racevision/workbench.py": "b364bfc084c4206455b59e9de83eafcab7695e5cba351454941244680ba9d114",
+    "review/test_capture_gui.cjs": "50bc13d206413ccbe2e12bfa3606e78f5ae8acb33ed94a6570642017e4dbec84",
+    "review/test_live_monitor.cjs": "fae3b9e328f46f49c531de5cb3f9fdde8b9910abad927eda710d21e292602a35",
+    "review/test_unified_capture.cjs": "173c924827f45462f78ba705f7728ede5ecbbbb6e72f3add008d33043122562e"
+  }
+}

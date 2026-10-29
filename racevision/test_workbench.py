@@ -121,6 +121,34 @@ class WorkbenchTest(unittest.TestCase):
             with self.assertRaises(ValueError):self.w.path(path)
         (self.root/'escape.mp4').symlink_to('/etc/passwd')
         with self.assertRaises(ValueError):self.w.path('escape.mp4')
+    def test_delete_named_template_preserves_source_active_and_history(self):
+        config={'version':1,'areas':[area()]}
+        saved=self.request('config',{'name':'remove-me','config':config,'path':'source.mp4'})
+        self.request('config',{'name':'keep-me','config':config})
+        self.request('activate',{'config':config})
+        history=self.w.root/'config-versions'/'previous.json'
+        history.parent.mkdir(parents=True,exist_ok=True);history.write_text(json.dumps(saved))
+        preserved={p:p.read_bytes() for p in self.w.root.rglob('*.json')
+                   if p.name!='remove-me.json'}
+        session=self.w.session_status()
+        for name in ['../active','/tmp/other','',None]:
+            with self.assertRaises(HTTPError) as err:self.request('config/delete',{'name':name})
+            self.assertEqual(err.exception.code,400);err.exception.close()
+        with self.assertRaises(HTTPError) as err:
+            self.request('config/delete',{'name':'remove-me'},
+                         {'Content-Type':'application/json','Origin':'http://evil.example'})
+        self.assertEqual(err.exception.code,403);err.exception.close()
+        self.w.busy=True  # Removing a template must not cancel a running comparison.
+        self.assertEqual(self.request('config/delete',{'name':'remove-me'}),{'deleted':'remove-me'})
+        self.assertTrue(self.w.busy);self.w.busy=False
+        self.assertEqual(self.w.session_status(),session)
+        self.assertEqual(self.w.active,saved['config'])
+        self.assertEqual(self.request('status')['configs'],['keep-me'])
+        self.assertFalse((self.w.root/'config-sources/remove-me.json').exists())
+        for p,data in preserved.items():self.assertEqual(p.read_bytes(),data)
+        with self.assertRaises(HTTPError) as err:self.request('config/delete',{'name':'remove-me'})
+        self.assertEqual(err.exception.code,400);err.exception.close()
+
     def test_additional_video_root_and_trailing_slash(self):
         from dataclasses import replace
         from .workbench import Workbench

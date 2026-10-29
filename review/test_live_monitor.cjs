@@ -32,7 +32,18 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
   if(offline)return r.abort();const since=new URL(r.request().url()).searchParams.get('since'),reset=!!since&&!since.startsWith(epoch+':'),after=reset||!since?0:Number(since.split(':')[1]),oldest=events[0]?.sequence??1,rows=events.filter(e=>e.sequence>after).slice(0,batchSize),last=rows.at(-1)?.sequence??after;
   return r.fulfill({json:{epoch,events:rows,next:`${epoch}:${last}`,reset,gap:!!since&&!reset&&after+1<oldest,oldest_sequence:oldest,more:last<(events.at(-1)?.sequence??0)}});
  });
+ // A persisted last-run polygon must not appear on the empty startup screen.
+ const savedArea={id:'saved',name:'Saved area',enabled:true,polygon:[[.1,.1],[.9,.1],[.9,.9],[.1,.9]],direction:[[.3,.5],[.6,.5]],angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null};
+ config.areas=[savedArea];
  await page.goto(base+'/monitor');await expect(page.locator('#workflowState')).toHaveText('Keine Quelle');
+ await expect(page.locator('#overlay')).toBeHidden();expect(config.areas).toEqual([savedArea]);
+ // Opening the source makes its geometry visible and editable, without deleting it.
+ await page.locator('#sourceKind').selectOption('rtsp');await page.locator('#openSource').click();
+ await expect(page.locator('#overlay')).toBeVisible();await expect(page.locator('#overlay polygon[data-area="saved"]')).toBeVisible();
+ await page.locator('#sourceSummary').click();await page.locator('#disconnectSource').click();
+ await expect(page.locator('#workflowState')).toHaveText('Keine Quelle');await expect(page.locator('#overlay')).toBeHidden();expect(config.areas).toEqual([savedArea]);
+ config.areas=[];
+
  await page.locator('#sourceKind').selectOption('rtsp');await page.locator('#openSource').click();await expect(page.locator('#workflowState')).toHaveText('Quelle bereit');
  await page.locator('#captureResume').click();await expect(page.locator('#overlay text')).toContainText('BIB 507');
  events=[reading(1,'107',.7),changed(2,'107','unresolved'),reading(3,'507'),changed(4,'507','plausible'),event(5,'bib_plausible',{bib:'507'})];

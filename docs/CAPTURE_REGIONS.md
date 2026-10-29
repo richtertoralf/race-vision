@@ -24,6 +24,20 @@ Videobild bleibt sichtbar. Kleinere Fenster erhalten eine gestapelte Ansicht.
 | Erfassung läuft | Personenboxen, Track-IDs und BIBs beobachten; aktive Bereiche sind gesperrt | **Bereich bearbeiten** pausiert die KI und öffnet den Editor |
 | Erfassung pausiert | Bereiche bearbeiten; Vorschau läuft weiter | **Übernehmen & Erfassung fortsetzen** |
 
+Ohne geöffnete Quelle zeigt der Monitor keine gespeicherten Polygone oder
+Richtungspfeile. Sie bleiben für ihre Quellen erhalten und werden erst beim
+Öffnen der Quelle wieder sichtbar. Im Offline-Vergleich ist Geometrie auf einem
+ausgewählten Video weiterhin sichtbar und bearbeitbar.
+
+**Vorlagen verwalten** ist links auch ohne geöffnete Quelle erreichbar. Eine
+gespeicherte Vorlage im Auswahlfeld wählen und **Vorlage löschen** bestätigen.
+Das entfernt nur die benannte Vorlage, nicht den aktuellen Editorentwurf,
+aktive Regeln, zuletzt übernommene Einstellungen einer Quelle oder historische
+Erfassungsabschnitte. Abbrechen oder ein Serverfehler lässt die Auswahl bestehen.
+Speichern/Laden verändern den Editor und sind deshalb weiterhin nur bei
+bearbeitbarer Quelle beziehungsweise im Offline-Video verfügbar.
+[Prüfnachweis zu Leerbild und Vorlagenlöschung](../review/monitor_issue48/20261029/FOLLOWUP.md).
+
 Für einen ersten Dateitest:
 
 1. Links **Videodatei** wählen, Kameragruppe und Aufnahme anklicken.

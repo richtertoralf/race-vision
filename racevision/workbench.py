@@ -355,6 +355,14 @@ class Workbench:
                 atomic_json(self.root/'config-sources'/f'{name}.json',saved)
                 atomic_json(self.root/'source-configs'/f'{key}.json',saved)
                 return {'saved':name,'config':config}
+            if route=='config/delete':
+                name=self.config_name(data['name'])
+                path=self.root/'configs'/f'{name}.json'
+                if not path.is_file():raise ValueError('unknown configuration')
+                # Remove only the named template. Source snapshots and historical versions are independent.
+                path.unlink()
+                (self.root/'config-sources'/f'{name}.json').unlink(missing_ok=True)
+                return {'deleted':name}
             if route=='activate':
                 if self.busy or self.pending or (self.current and self.current.get('state')=='running'):raise ValueError('wait for replay completion')
                 config=validate(data['config']);atomic_json(self.root/'active.json',config);self.active=config

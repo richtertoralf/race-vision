@@ -4,7 +4,7 @@ let config={version:1,areas:[],motion_window:1,min_observation:.3,max_gap:1};
 let selected=null,vertex=null,mode=null,draft=[],drag=null,video=null,result=null,overlayTracks=[],currentCompare=null;
 let lastRunState="",loadedRuns=[],imageSerial=0,selectionSerial=0,browseSerial=0,pendingSeek=null;
 let overlayRun=null,overlayEpoch=0,overlayBusy=false,overlayLastRequest=0,overlaySample=null,overlayMode="file",overlayExplicitOff=false,overlayLastTarget=null;
-let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false,sessionCommandPending=false;
+let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false,sessionCommandPending=false,templateDeletePending=false;
 const area=()=>config.areas.find(a=>a.id===selected);
 const note=(text,error=false)=>{$("notice").textContent=text;$("notice").title=text;$("notice").classList.toggle("error",error);};
 async function api(route,data){const r=await fetch(`/api/v1/capture/${route}`,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j;}
@@ -161,7 +161,21 @@ async function browse(path){
 }
 async function preview(){const serial=selectionSerial;if(!$("sourcePath").value)throw Error("Zuerst ein Video auswählen.");const t=Number($("previewTime").value);overlayTracks=[];await image(`/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${t}`);if(serial===selectionSerial){timeDisplay(t);updateOverlay(t,true);}}
 $("browse").onclick=safely(()=>browse($("directory").value));$("preview").onclick=safely(async()=>{if(sessionView)await seekVideo(Number($("previewTime").value));else await preview();});
-async function configs(){const s=await api('status'),old=$("configs").value;$("configs").replaceChildren();for(const name of s.configs){const o=el('option',name,$("configs"));o.value=name;}if(s.configs.includes(old))$("configs").value=old;return s;}
+async function configs(){const s=await api('status'),old=$("configs").value;$("configs").replaceChildren();for(const name of s.configs){const o=el('option',name,$("configs"));o.value=name;}if(s.configs.includes(old))$("configs").value=old;templateControls();return s;}
+function templateControls(){
+ const hasTemplate=!!$('configs').value;
+ $('deleteTemplate').disabled=templateDeletePending||!hasTemplate;
+ $('load').disabled=!canEdit()||!hasTemplate;
+ $('save').disabled=!canEdit();
+}
+$('configs').onchange=templateControls;
+$('deleteTemplate').onclick=safely(async()=>{
+ const name=$('configs').value;if(!name||templateDeletePending)return;
+ if(!window.confirm(`Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`))return;
+ templateDeletePending=true;templateControls();
+ try{await api('config/delete',{name});await configs();note(`Vorlage „${name}“ gelöscht. Aktuelle Bereiche und Ergebnisse bleiben unverändert.`);}
+ finally{templateDeletePending=false;templateControls();}
+});
 $("save").onclick=safely(async()=>{await api('config',{name:$("configName").value,config,path:$('sourceKind').value==='file'?$('sourcePath').value:undefined});await configs();$("configs").value=$("configName").value;note("Konfiguration gespeichert.");});
 $("load").onclick=safely(async()=>{config=await api(`config?name=${encodeURIComponent($("configs").value)}`);selected=config.areas[0]?.id;$("configName").value=$("configs").value;mode=null;draft=[];sync();note("Vorlage geladen. Wirksam erst beim Starten oder Fortsetzen.");});
 $("start").onclick=safely(async()=>{setSessionView(false);$("player").pause();if(!$("sourcePath").value)throw Error("Zuerst ein Video auswählen.");await api('start',{path:$("sourcePath").value,config,mode:$("runMode").value,start:Number($("runStart").value),duration:Number($("runDuration").value)});note("Offline-Vergleich gestartet. Anschließend die Quelle ausdrücklich wieder öffnen.");});
@@ -202,7 +216,7 @@ function showSessionStatus(s){
  $('capturePause').disabled=sessionCommandPending||s.busy||!s.connected||!s.capture_enabled;$('editRegions').disabled=$('capturePause').disabled;$('openSource').disabled=s.busy;
  $('disconnectSource').disabled=sessionCommandPending||s.busy;$('operationMode').disabled=sessionCommandPending||s.connected&&s.capture_enabled;
  const editingLocked=!canEdit();
- $('load').disabled=editingLocked;
+ templateControls();
  $('newArea').disabled=editingLocked;$('finishArea').disabled=editingLocked||draft.length<3;
  for(const id of ['insertPoint','deleteArea'])$(id).disabled=editingLocked||!area();
  $('removePoint').disabled=editingLocked||!area()||vertex===null||area().polygon.length<=3;
@@ -304,6 +318,8 @@ function renderWorkflow(){
  const sourceLocked=!!s?.connected&&!offline;
  for(const control of document.querySelectorAll('#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up'))control.disabled=sourceLocked;
  if(sourceLocked)$('sourceKind').value=s.source.kind;
+ // Persisted geometry is meaningful only on an open source or an offline video.
+ $('overlay').toggleAttribute('hidden',!s?.connected&&!(offline&&video?.status==='video'));
  $('regionPanel').hidden=state==='none'&&!offline;
  $('regionLocked').hidden=state!=='running';$('regionEditor').hidden=state==='running';
  $('modePanel').hidden=!['ready','paused'].includes(state)||offline;

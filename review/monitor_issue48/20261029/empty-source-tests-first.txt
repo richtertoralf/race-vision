@@ -1,0 +1,62 @@
+.....F.../usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'Service Unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+../usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.......................
+======================================================================
+FAIL: test_browser_waiting_history_corrections_and_recovery (racevision.test_live_monitor.TestLiveMonitor.test_browser_waiting_history_corrections_and_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-issue48/racevision/test_live_monitor.py", line 281, in test_browser_waiting_history_corrections_and_recovery
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ExpectError: expect(locator).toBeHidden() failed
+
+Locator:  locator('#overlay')
+Expected: hidden
+Received: visible
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeHidden" locator('#overlay') with timeout 5000ms
+  - waiting for locator('#overlay')
+    14 × locator resolved to <svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Visueller Geometrieeditor">…</svg>
+       - unexpected value "visible"
+
+    at captureRawStack (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBeHidden (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at /home/tori/race-vision-issue48/review/test_live_monitor.cjs:39:41 {
+  matcherResult: {
+    message: 'expect(locator).toBeHidden() failed\n' +
+      '\n' +
+      "Locator:  locator('#overlay')\n" +
+      'Expected: hidden\n' +
+      'Received: visible\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeHidden" locator('#overlay') with timeout 5000ms\n` +
+      "  - waiting for locator('#overlay')\n" +
+      '    14 × locator resolved to <svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Visueller Geometrieeditor">…</svg>\n' +
+      '       - unexpected value "visible"\n',
+    pass: false,
+    actual: 'visible',
+    name: 'toBeHidden',
+    expected: 'hidden',
+    log: [
+      `  - Expect "toBeHidden" locator('#overlay') with timeout 5000ms`,
+      "  - waiting for locator('#overlay')",
+      '    14 × locator resolved to <svg id="overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Visueller Geometrieeditor">…</svg>',
+      '       - unexpected value "visible"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- img "Visueller Geometrieeditor"'
+  }
+}
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 41.049s
+
+FAILED (failures=1)

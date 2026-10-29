@@ -1,0 +1,36 @@
+........./usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 503: 'Service Unavailable'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+../usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+......................F
+======================================================================
+FAIL: test_unified_browser_capture_pause_resume_and_aliases (racevision.test_unified_session.UnifiedSessionTest.test_unified_browser_capture_pause_resume_and_aliases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tori/race-vision-issue48/racevision/test_unified_session.py", line 157, in test_unified_browser_capture_pause_resume_and_aliases
+    self.assertEqual(proc.returncode,0,proc.stdout+'\n'+proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+ExpectError: expect(received).toBeLessThan(expected)
+
+Expected: < 1
+Received:   250.75
+    at captureRawStack (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBeLessThan (/home/tori/race-vision-handoff-20261029/debug/dev/browser/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at /home/tori/race-vision-issue48/review/test_unified_capture.cjs:52:48 {
+  matcherResult: {
+    message: 'expect(received).toBeLessThan(expected)\n' +
+      '\n' +
+      'Expected: < 1\n' +
+      'Received:   250.75',
+    pass: false,
+    name: 'toBeLessThan'
+  }
+}
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 56.392s
+
+FAILED (failures=1)

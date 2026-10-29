@@ -1,0 +1,978 @@
+[
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "file",
+    "state": "none",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 767.203125,
+        "bottom": 916.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 179.0625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 886.125,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 121.0625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 135.0625
+      }
+    },
+    "recentRows": 30
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "file",
+    "state": "ready",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 767.203125,
+        "bottom": 916.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 179.0625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 886.125,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 124.765625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 138.765625
+      }
+    },
+    "recentRows": 30
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "file",
+    "state": "running",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 767.203125,
+        "bottom": 916.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 179.0625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 886.125,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 59.09375,
+        "width": 146.328125,
+        "height": 20,
+        "bottom": 79.09375,
+        "right": 160.328125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "file",
+    "state": "paused",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 767.203125,
+        "bottom": 916.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 179.0625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 886.125,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 181.125,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 195.125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "rtsp",
+    "state": "none",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 842.203125,
+        "bottom": 991.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 216.5625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 923.625,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 121.0625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 135.0625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "rtsp",
+    "state": "ready",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 842.203125,
+        "bottom": 991.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 216.5625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 923.625,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 124.765625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 138.765625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "rtsp",
+    "state": "running",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 842.203125,
+        "bottom": 991.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 216.5625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 923.625,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 59.09375,
+        "width": 146.328125,
+        "height": 20,
+        "bottom": 79.09375,
+        "right": 160.328125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "kind": "rtsp",
+    "state": "paused",
+    "height": 1080,
+    "width": 1920,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1920,
+        "height": 62,
+        "bottom": 110,
+        "right": 1920
+      },
+      "videoSpace": {
+        "x": 314,
+        "y": 149,
+        "width": 1257,
+        "height": 842.203125,
+        "bottom": 991.203125,
+        "right": 1571
+      },
+      "stage": {
+        "x": 314,
+        "y": 216.5625,
+        "width": 1257,
+        "height": 707.0625,
+        "bottom": 923.625,
+        "right": 1571
+      },
+      "observationPanel": {
+        "x": 1590,
+        "y": 140,
+        "width": 320,
+        "height": 930,
+        "bottom": 1070,
+        "right": 1910
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 285,
+        "height": 930,
+        "bottom": 1070,
+        "right": 295
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 181.125,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 195.125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "file",
+    "state": "none",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 455.203125,
+        "bottom": 604.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 162,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 591.1875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 121.0625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 135.0625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "file",
+    "state": "ready",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 455.203125,
+        "bottom": 604.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 162,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 591.1875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 124.765625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 138.765625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "file",
+    "state": "running",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 455.203125,
+        "bottom": 604.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 162,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 591.1875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 59.09375,
+        "width": 146.328125,
+        "height": 20,
+        "bottom": 79.09375,
+        "right": 160.328125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "file",
+    "state": "paused",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 455.203125,
+        "bottom": 604.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 162,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 591.1875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 181.125,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 195.125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "rtsp",
+    "state": "none",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 530.203125,
+        "bottom": 679.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 199.5,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 628.6875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 121.0625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 135.0625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "rtsp",
+    "state": "ready",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 530.203125,
+        "bottom": 679.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 199.5,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 628.6875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 124.765625,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 138.765625
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "rtsp",
+    "state": "running",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 530.203125,
+        "bottom": 679.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 199.5,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 628.6875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 59.09375,
+        "width": 146.328125,
+        "height": 20,
+        "bottom": 79.09375,
+        "right": 160.328125
+      }
+    },
+    "recentRows": 0
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "kind": "rtsp",
+    "state": "paused",
+    "height": 768,
+    "width": 1366,
+    "rects": {
+      "sessionControls": {
+        "x": 0,
+        "y": 48,
+        "width": 1366,
+        "height": 62,
+        "bottom": 110,
+        "right": 1366
+      },
+      "videoSpace": {
+        "x": 289,
+        "y": 149,
+        "width": 763,
+        "height": 530.203125,
+        "bottom": 679.203125,
+        "right": 1052
+      },
+      "stage": {
+        "x": 289,
+        "y": 199.5,
+        "width": 763,
+        "height": 429.1875,
+        "bottom": 628.6875,
+        "right": 1052
+      },
+      "observationPanel": {
+        "x": 1071,
+        "y": 140,
+        "width": 285,
+        "height": 618,
+        "bottom": 758,
+        "right": 1356
+      },
+      "setupPanel": {
+        "x": 10,
+        "y": 140,
+        "width": 260,
+        "height": 618,
+        "bottom": 758,
+        "right": 270
+      },
+      "workflowState": {
+        "x": 14,
+        "y": 60.09375,
+        "width": 181.125,
+        "height": 20,
+        "bottom": 80.09375,
+        "right": 195.125
+      }
+    },
+    "recentRows": 0
+  }
+]

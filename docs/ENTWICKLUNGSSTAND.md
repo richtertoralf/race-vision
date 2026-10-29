@@ -33,10 +33,13 @@ Die Folgekorrektur betrifft nur die Installationsanleitung und diesen Nachweis.
    Ist-Stand, positive/negative Fälle und offene Abnahme. Primärer Befundbericht.
 2. [Architektur](PIPELINE.md), [BIB-Evidenz](BIB_EVIDENCE.md) und
    [Bedien-/Regelvertrag](CAPTURE_REGIONS.md): vorhandene Komponenten verwenden.
-3. Zunächst kleine Bedien-/Labelkorrekturen in[#48](https://github.com/richtertoralf/race-vision/issues/48).
-   „Bereich bearbeiten“ mit automatischer KI-Pause und „Übernehmen & Erfassung
-   fortsetzen“ sind **Soll**, noch keine vorhandenen Schaltflächen. BIB-Filter sind
-   bereits implementiert/getestet. Keine zweite Filter-/Inferenzarchitektur.
+3. Bedien-/Labelkorrekturen in[#48](https://github.com/richtertoralf/race-vision/issues/48)
+   am29.10.2026 **implementiert und automatisiert geprüft**: „Bereich bearbeiten“
+   mit bestätigter KI-Pause, „Übernehmen & Erfassung fortsetzen“, größere BIB-Labels.
+   [Nachweise und Abnahmegrenzen](../review/monitor_issue48/20261029/REPORT.md).
+   Nächster Schritt ist die Betreiberabnahme nach gezielter Bereitstellung, kein
+   automatisches Deployment aus dem Commit. BIB-Filter sind bereits vorhanden;
+   keine zweite Filter-/Inferenzarchitektur.
 4. Fachlich[#41](https://github.com/richtertoralf/race-vision/issues/41): Teilnummern
    stabilisieren, echte Korrektur109→409 und kurze BIBs erhalten. Hintergrundfall
    T26 zu[#42](https://github.com/richtertoralf/race-vision/issues/42)/[#43](https://github.com/richtertoralf/race-vision/issues/43),

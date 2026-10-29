@@ -15,6 +15,7 @@ Fortsetzung und BIB-Filtern. Technischer Abschluss ist keine Qualitätsfreigabe.
 Einstieg für Folgearbeiten: [Entwicklungsstand und nächste Schritte](docs/ENTWICKLUNGSSTAND.md#weiterarbeit-nach-der-linda-abnahme),
 [manuelle Befunde](docs/LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md),
 [Tests und Schutz laufender Dienste](docs/DEVELOPMENT.md#bestehende-entwicklungs--und-produktivdienste).
+[Neuer Linux-Rechner: konkrete Einrichtung](docs/DEVELOPMENT.md#neuer-linux-entwicklungsrechner-konkreter-einstieg).
 Kleine Stabilisierungsschritte, keine neue Pipeline.
 
 **0.1.4 – Live-Monitor und Betriebsstatus:** Der vorhandene Livedienst bietet

@@ -99,3 +99,15 @@ kontrafaktisch gemessene vollständige OCR-/CPU-Einsparung.
 #63: tatsächliche Ursache der Richtungswechsel einschließlich Boxfolge/Overlayzeit
 noch prüfen, seitliche Skatingbewegungen berücksichtigen. Adaptive OCR später
 in#5/#45/#46. Keine neuen Issues oder neuen Modellentscheidungen nötig.
+
+
+## Neuer Entwicklungsrechner
+
+[Konkrete Einrichtung](../../../docs/DEVELOPMENT.md#neuer-linux-entwicklungsrechner-konkreter-einstieg)
+mit eigenem venv, isolierten Caches, datenunabhängigen Tests und synthetischer
+Dateiquelle. Der verpflichtende frische Clone von GitHub-main erfolgt nach
+Dokumentationsmerge; sein Ergebnis wird gesondert dokumentiert. Bis dahin ist
+die vollständige praktische Rechnerübergabe noch nicht abgenommen.
+
+[Veröffentlichte Issue-Ergänzungen](issue-updates.json) erhalten den konkreten
+Arbeitsauftrag für #41/#42/#43/#48/#63; Dokumentation schließt diese nicht.

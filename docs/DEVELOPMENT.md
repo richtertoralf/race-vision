@@ -3,6 +3,140 @@
 Entwicklungsumgebung, Datenablage und Prüfwege. Was die Stufen fachlich tun,
 steht in den Fachdokumenten ([Übersicht](INDEX.md)).
 
+## Neuer Linux-Entwicklungsrechner: konkreter Einstieg
+
+Voraussetzungen: Linux x86_64, Python3.12–3.14, mehrere GB freier Speicher für
+CPU-Pakete/Modelle, Zugriff auf das private Repository sowie Internet beim
+Erstaufbau. Die Anwendung benötigt für Dateiquellen keinen lokalen MediaMTX-
+oder systemd-Dienst. Keine Installation nach `/opt`/`/etc` für Entwicklung nötig.
+Auf Ubuntu24.04/26.04 (Systempakete nur installieren, wenn fehlend):
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git git-lfs python3 python3-venv ffmpeg \
+  ca-certificates fonts-dejavu-core libgl1 libglib2.0-0t64
+# HTTPS-Zugriff auf das private Repo vorher über eigenen GitHub-Zugang einrichten.
+# Keine automatischen Downloads historischer Videos/Experimente:
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/richtertoralf/race-vision.git
+cd race-vision
+git lfs install --local --skip-smudge
+python3 -m venv .venv
+export PYTHONNOUSERSITE=1
+unset PYTHONPATH
+.venv/bin/python -m pip --isolated install --index-url https://download.pytorch.org/whl/cpu \
+  $(grep -hoE '^torch(vision)?==[^ ]+' requirements.txt requirements-ocr.txt)
+.venv/bin/python -m pip --isolated install --index-url https://pypi.org \
+  -r requirements.txt -r requirements-ocr.txt
+.venv/bin/python -m pip check
+```
+
+Die direkten Python-Versionen sind gepinnt. Transitive Abhängigkeiten werden vom
+Resolver ergänzt; das konkrete `pip freeze` des Übergabetests wird mitgesichert.
+Kein Anspruch auf bitidentischen Resolverstand für beliebig spätere Installation.
+Nicht die `.venv` eines anderen Worktrees verlinken. Systempython plus dieses
+venv genügen; `pip install -e .` ist nicht erforderlich (Start aus Repositorywurzel).
+
+### Datenunabhängige Prüfungen
+
+```bash
+.venv/bin/python -B -m unittest \
+  racevision.test_tracking racevision.test_m2 racevision.test_m21 racevision.test_m3a \
+  racevision.test_contracts racevision.test_context racevision.test_bib_evidence.TestContracts \
+  racevision.test_bib_track racevision.test_scene racevision.test_moments \
+  racevision.test_doctr_reader racevision.test_monitor racevision.test_field_baseline \
+  racevision.test_live racevision.test_live_check racevision.test_install \
+  racevision.test_live_monitor racevision.test_resources racevision.test_operator_status \
+  racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session
+PYTHONPATH=. .venv/bin/python review/manual_linda_status/20261028/verify_aggregation.py
+```
+
+Diese Auswahl verlangt keine Linda-Dateien, Personendetektor-/OCR-Gewichte oder
+historischen LFS-Checkpoints. FFmpeg, freie lokale Testports und die installierten
+Python-Pakete werden benötigt. Browserfälle werden ohne Playwright ausdrücklich
+übersprungen, übrige GUI/API-/Dateiquellentests laufen. **Nicht blind `discover`
+nach einem Clone ohne LFS ausführen:** `test_bib_evidence.TestRtDetrLocalizer`
+prüft derzeit nur Dateiexistenz, erkennt einen LFS-Zeiger nicht; dafür muss der
+optionale `review/bib_runs/feasibility_v1/best/model.safetensors` geladen sein.
+Der positive Rechte-Fixture-Test wurde in#62 korrigiert; ein vorhandenes
+Dienstkonto erfordert keine produktiven Rechteänderungen oder Test-Mocks mehr.
+
+Optionale echte Browserregression (Node≥20 und npm; eigener Browserdownload):
+
+```bash
+npm install --prefix debug/dev/browser --no-audit --no-fund @playwright/test@1.64.1
+export PLAYWRIGHT_BROWSERS_PATH="$PWD/debug/dev/browser-cache"
+debug/dev/browser/node_modules/.bin/playwright install chromium
+# Auf einem frischen minimalen System ggf. Playwright-Systembibliotheken installieren:
+# sudo debug/dev/browser/node_modules/.bin/playwright install-deps chromium
+export PLAYWRIGHT_MODULE="$PWD/debug/dev/browser/node_modules/@playwright/test"
+.venv/bin/python -B -m unittest racevision.test_live_monitor \
+  racevision.test_workbench racevision.test_unified_session
+```
+
+### Entwicklungsdienst mit eigener lokaler Quelle starten
+
+Caches und Daten werden ausschließlich im neuen Checkout angelegt. Downloads
+gehen zu Hugging Face und Mindee, nicht zu einem alten Entwicklungsrechner:
+
+```bash
+export HF_HOME="$PWD/debug/dev/cache/huggingface"
+export DOCTR_CACHE_DIR="$PWD/debug/dev/cache/doctr"
+export TORCH_HOME="$PWD/debug/dev/cache/torch"
+mkdir -p debug/dev/videos
+ffmpeg -v error -f lavfi -i testsrc2=size=640x360:rate=10 -t 12 \
+  -c:v libx264 -pix_fmt yuv420p debug/dev/videos/test.mp4
+.venv/bin/python - <<'PYCFG'
+from pathlib import Path
+import yaml
+root = Path('debug/dev').resolve()
+config = {
+    'source': {'id': 'development', 'url': 'rtsp://127.0.0.1:8554/not-used'},
+    'analysis': {'device': 'cpu', 'threads': 2, 'max_rate_hz': 4},
+    'api': {'listen': '127.0.0.1', 'port': 18782},
+    'storage': {'dir': str(root/'data')},
+    'workbench': {'video_root': str(root/'videos')},
+    'monitoring': {'enabled': False}, 'bib': {'extractor': 'doctr'},
+}
+(root/'development.yml').write_text(yaml.safe_dump(config))
+PYCFG
+.venv/bin/python -m racevision.live run --paused --config debug/dev/development.yml
+```
+
+`http://127.0.0.1:18782/monitor` öffnen, Videodatei`test.mp4` wählen, **Quelle
+öffnen**, **Test – keine Weitergabe**, **Erfassung starten**. Alternativ eigene
+lokale Datei im freigegebenen Ordner; keine private Linda-Datei erforderlich.
+Bei belegtem Port eigenen Port wählen. Der RTSP-Platzhalter wird wegen`--paused`
+nicht benötigt. Modellstart kann dauern; API/GUI sind bereits dabei erreichbar.
+Das synthetische Video prüft Empfang/Analyse/Bedienung, nicht BIB-Genauigkeit.
+Mit Strg+C nur diesen Vordergrundprozess beenden; keine Systemdienste steuern.
+
+**Modelle:** Standard-RT-DETRv2 von`PekingU/rtdetr_v2_r18vd`, Revision
+`5650961749fa93567c0d46fc7f43ea4f9e914107` (`racevision/detection.py`). OCR:
+`python-doctr==1.1.0`, Field-Leser`db_mobilenet_v3_large`+`parseq`; die konkreten
+Gewichts-URLs stehen in den Modellkonfigurationen dieses gepinnten Pakets,
+Download von`doctr-static.mindee.com`. Bezugsquellen/Lizenzgrenzen:[THIRD_PARTY](../THIRD_PARTY.md).
+SigLIP-Rollenmodell, Runner-ONNX und experimentelle BIB-Localizer sind **keine**
+Voraussetzung des normalen Live-/Dateidienstes. Erfolgreich geladene Gewichte
+und Hashes werden im Übergabenachweis protokolliert. Ohne Internet und ohne
+bereitgestellten Modellcache ist nur die datenunabhängige Test-/Dokumentations-
+arbeit möglich; der Dienst braucht dann explizit extern bereitgestellte Gewichte.
+
+### Welche Untersuchungen brauchen externe Daten?
+
+| Ohne private Linda-Daten | Zusätzliche Voraussetzungen |
+|---|---|
+| Obige Kern-/API-/Browserregressionen, synthetische Dateiquelle | öffentlich beziehbare Pakete/Browser/Modelle entsprechend Testumfang |
+|15 gespeicherte v3-Zustände, dokumentierte409-Korrektur und Richtungswinkel prüfen | kuratierte kleine JSON-Dateien im Repository, keine Videos |
+| Telemetrie-Ableitung vollständig wiederholen | ursprüngliche Run-JSONL-Dateien gemäß `input-manifest.json` |
+| Visuelle Richtigkeit/Personenzuordnung und neue Linda-Inferenz prüfen | private Originalvideos, ggf. gespeicherte Bild-/Trackdaten; Pfade/Hashes im Nachweis, nicht aus Git automatisch verfügbar |
+| Historische Modelle/Benchmarks | jeweilige dokumentierte LFS-Archive gezielt laden; keine Voraussetzung für normale GUI-Weiterentwicklung |
+
+Der[Übergabenachweis](../review/manual_linda_status/20261028/README.md) trennt
+veröffentlichte technische Reproduktion von nur lokal erhaltenen privaten Daten.
+Absolute Pfade in historischen Review-Skripten sind Szenarioeingaben, keine
+notwendigen Laufzeitpfade. Insbesondere`review/test_unified_real.cjs` ist eine
+lokale Linda-Bedienprobe und nicht Bestandteil des obigen portablen Testsatzes.
+
 ## Bestehende Entwicklungs- und Produktivdienste
 
 Vor Arbeiten laufende Prozesse, deren Arbeitsverzeichnis/Konfigurationspfad,
@@ -114,9 +248,9 @@ Requirements zur `.venv` passen.
 Zwei Fälle hängen von der Umgebung ab, nicht vom Code: Der
 `feasibility_v1`-Test in `test_bib_evidence` scheitert, wenn der Checkpoint
 nur als Git-LFS-Zeiger vorliegt (ohne `git lfs pull`), und
-`test_live_check` erwartet einen Rechner **ohne** Dienstkonto `racevision` –
-auf einem Rechner mit installiertem Dienst prüft `check` die Rechte dieses
-Kontos und meldet das Testverzeichnis als nicht schreibbar.
+der historische Rechte-Fixture-Fehler in `test_live_check` wurde inzwischen
+in PR#62 behoben (temporäres Testverzeichnis explizit schreibbar); die unten
+beschriebenen alten Mock-Workarounds sind keine aktuelle Einrichtungsvoraussetzung.
 Den realen Livebetrieb gegen MediaMTX beschreibt
 [LIVE_TEST_V1.md](LIVE_TEST_V1.md).
 

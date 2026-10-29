@@ -27,7 +27,7 @@ Einstiege:
 | BIB-Localizer: Training und Evaluation | [docs/BIB_LOCALIZATION.md](docs/BIB_LOCALIZATION.md) |
 | BIB-Architektur: Extraktion, Zuordnung, Track-Evidenz, Momente, Scheduler | [docs/BIB_EVIDENCE.md](docs/BIB_EVIDENCE.md) |
 | Livebetrieb, REST-API, Installation | [docs/LIVE.md](docs/LIVE.md), [docs/API.md](docs/API.md), [docs/INSTALLATION.md](docs/INSTALLATION.md) |
-| Entwicklungsumgebung, Tests, Daten, Git LFS | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| Neuer Linux-Rechner: Clone, Installation, Test-/Dienststart; Daten und Git LFS | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#neuer-linux-entwicklungsrechner-konkreter-einstieg) |
 | Review-Anwendung | [review/README.md](review/README.md) |
 | Modelle und Lizenzen | [THIRD_PARTY.md](THIRD_PARTY.md) |
 

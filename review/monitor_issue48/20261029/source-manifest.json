@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-29T14:32:49.166511+00:00",
+  "base": "6043fd353eb39c2c26aa42ae28a2c1d900fa3d2f",
+  "branch": "fix/monitor-region-edit",
+  "files": [
+    {
+      "path": "racevision/static/monitor.css",
+      "bytes": 7960,
+      "sha256": "2cb18c1ac88d53665815ee99e41869fe30b53be03691b3a156163c6f0e74323f"
+    },
+    {
+      "path": "racevision/static/monitor.html",
+      "bytes": 13568,
+      "sha256": "022d5a689a7701d602471258cbfbca1928e3b016bcb661500827a794ea4a6e67"
+    },
+    {
+      "path": "racevision/static/monitor.js",
+      "bytes": 72786,
+      "sha256": "6934fe734c3f61f5750cd136cea70a723ae9457dfc13f490ebd1f79f5f3887af"
+    },
+    {
+      "path": "review/test_capture_gui.cjs",
+      "bytes": 7563,
+      "sha256": "d2a5bacf15c99d44f9685f05f5957f84d5a7aedf67bfe518c1fa4b4d0ad28c29"
+    },
+    {
+      "path": "review/test_capture_overlay_real.cjs",
+      "bytes": 3004,
+      "sha256": "1da3ed5c90c3d8864d3fb137ce7e447d813989f8d43d9c7ca48c22d992c3087d"
+    },
+    {
+      "path": "review/test_linda_video_gui.cjs",
+      "bytes": 8276,
+      "sha256": "798ea10ec4ba4cf1a9efe48517838b799a94ce837817752f7a7a4842b8b30a6d"
+    },
+    {
+      "path": "review/test_live_monitor.cjs",
+      "bytes": 20938,
+      "sha256": "3b5a50f4843a3927db9086d24a0291b6442d55c88f7492583489f2da7558cb51"
+    },
+    {
+      "path": "review/test_unified_capture.cjs",
+      "bytes": 4179,
+      "sha256": "0af61b4d74b0a9387ab3eeabea7812368801470aee8dc4ec7d1410684a28ddd2"
+    },
+    {
+      "path": "review/test_unified_real.cjs",
+      "bytes": 3924,
+      "sha256": "acb53aa24429ec03f7995b0743af0f81c449bf72ca0a23789c68f1e8196be011"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/filter-results.json",
+      "bytes": 1009,
+      "sha256": "bf78ad1793dd791166e8e242dd437ca1b548f2fc85a6688fae6df858f69481dc"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/REPORT.md",
+      "bytes": 6381,
+      "sha256": "ed38f47e09bb386b8463e40eb05ea9da23152588490e235c17173138a4c26a64"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/layout-results.json",
+      "bytes": 19068,
+      "sha256": "8024b8a4fb0072739b5cada12ba3e46382e56b304c02130003629650ca82b44a"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/labels-1366.png",
+      "bytes": 133117,
+      "sha256": "16857b5425d2879c6e93897ca4e12601474290086b105c69fbb4a8dcd926dc3b"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/tests.txt",
+      "bytes": 462,
+      "sha256": "4c53a10a97dbbcf8bf09de8624421250637ce22a40bd3b7e4d9cc5c39e958b61"
+    },
+    {
+      "path": "review/monitor_issue48/20261029/unfinished-polygon-test.txt",
+      "bytes": 98,
+      "sha256": "c4676974b1db3571b63dec69cfa35c7e59bb0bd7328720a2678d9d2f3d892bcc"
+    }
+  ],
+  "tests": "34 passed; targeted unfinished-polygon browser test passed",
+  "original_data_modified": false
+}

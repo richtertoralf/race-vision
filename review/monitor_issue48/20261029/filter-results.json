@@ -1,0 +1,73 @@
+{
+  "combinations": [
+    {
+      "relevant": true,
+      "filter": "read",
+      "ids": [
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "relevant": true,
+      "filter": "plausible",
+      "ids": [
+        3
+      ]
+    },
+    {
+      "relevant": true,
+      "filter": "all",
+      "ids": [
+        1,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "relevant": false,
+      "filter": "read",
+      "ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "relevant": false,
+      "filter": "plausible",
+      "ids": [
+        3,
+        5
+      ]
+    },
+    {
+      "relevant": false,
+      "filter": "all",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "historyEvents": 19,
+  "checks": [
+    "late confirmation",
+    "revoked confirmation",
+    "competing OCR",
+    "identity reset",
+    "late old reading",
+    "exact-time relevance",
+    "retained-track hydration"
+  ]
+}

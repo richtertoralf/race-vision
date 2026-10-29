@@ -21,8 +21,8 @@ Videobild bleibt sichtbar. Kleinere Fenster erhalten eine gestapelte Ansicht.
 |---|---|---|
 | Keine Quelle | Datei aus der Ablage oder RTSP-Kamera auswählen | **Quelle öffnen** |
 | Quelle bereit | Bereich zeichnen, optional Richtung wählen; Test-/Produktivmodus festlegen | **Erfassung starten** |
-| Erfassung läuft | Personenboxen, Track-IDs und BIBs beobachten; aktive Bereiche sind gesperrt | **Erfassung pausieren** |
-| Erfassung pausiert | Bereiche bearbeiten; Vorschau läuft weiter | **Erfassung fortsetzen** |
+| Erfassung läuft | Personenboxen, Track-IDs und BIBs beobachten; aktive Bereiche sind gesperrt | **Bereich bearbeiten** pausiert die KI und öffnet den Editor |
+| Erfassung pausiert | Bereiche bearbeiten; Vorschau läuft weiter | **Übernehmen & Erfassung fortsetzen** |
 
 Für einen ersten Dateitest:
 
@@ -35,9 +35,28 @@ Für einen ersten Dateitest:
 4. **Test – keine Weitergabe** belassen und **Erfassung starten**. Personen-/BIB-
    Overlays erscheinen automatisch, ohne A/B-Auftrag. Die Kopfleiste zeigt Test
    oder Produktivbetrieb; rechts stehen aktuelle Beobachtungen aus diesem Abschnitt.
-5. Für eine Kamerakorrektur **Erfassung pausieren**, Polygon/Richtung bearbeiten,
-   **Erfassung fortsetzen**. Verbindung bleibt bestehen, Tracks und Evidenzen
-   beginnen in einem neuen Abschnitt. Speichern einer Vorlage aktiviert nichts.
+5. Für eine Kamerakorrektur oben **Bereich bearbeiten** wählen. Erst nach bestätigter
+   KI-Pause wird der Editor freigegeben. Polygon/Richtung bearbeiten, dann
+   **Übernehmen & Erfassung fortsetzen**. Verbindung bleibt bestehen, Tracks und
+   Evidenzen beginnen in einem neuen Abschnitt. Eine Vorlage muss nicht zusätzlich
+   gespeichert werden. **Erfassung pausieren** bleibt auch ohne direkten
+   Bearbeitungswunsch verfügbar. Speichern einer Vorlage aktiviert nichts.
+
+Während Pause/Fortsetzen bestätigt wird, sind widersprechende Erfassungsaktionen
+gesperrt. Bei abgelehnter Pause bleibt der Editor gesperrt; bei abgelehntem
+Fortsetzen bleiben Pause und Entwurf erhalten. Ein angefangenes Polygon zuerst
+abschließen. Test-/Produktivmodus wird bei der Bearbeitung nicht automatisch geändert.
+
+**Beschriftung im Bild:** Eine vorhandene führende BIB erscheint mit 22 Bildschirm-
+Pixeln auf dunkler Kontrastfläche, die Track-ID mit 13 Pixeln. **✓** bezeichnet
+`plausible` nach unveränderter Modellregel, **?** einen vorläufigen Kandidaten;
+beides ist kein unabhängiger Richtigkeitsnachweis. Ohne führende BIB steht nur die
+Track-ID. Relevanzfarben bleiben erhalten. Labels werden an den Bildrändern
+verschoben; nur bei einer extrem schmalen Bildfläche zusätzlich verkleinert.
+Das gilt auch für gespeicherte A/B-Overlays. Keine Änderung an OCR oder Aggregation.
+
+Nachweis dieser Bedienkorrektur vom 29.10.2026:
+[Issue48-Prüfbericht](../review/monitor_issue48/20261029/REPORT.md).
 
 RTSP verwendet dieselben Schritte. Eine leere RTSP-Adresse nutzt die konfigurierte
 Kamera. Zum Quellenwechsel links die Quelldetails aufklappen und **Quelle schließen**;

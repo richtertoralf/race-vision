@@ -6,16 +6,17 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  const page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const jpeg=await(await page.request.get(base+'/api/v1/monitor/frame.jpg')).body();
  let phase='none',kind='rtsp',epoch='e1',run='r1',offline=false,events=[],batchSize=2,trackOverrides=null;
+ let pauseGate=null,pauseError=false,resumeError=false,pauseCalls=0,resumeRequest=null,captureMode='test',viewTracks=null;
  const config={version:1,areas:[],motion_window:1,min_observation:.3,max_gap:1};
- const session=()=>({source:{kind,value:kind==='rtsp'?'rtsp://camera/live':'/videos/linda.mp4',id:'course',duration:100,fps:25},connected:phase!=='none',source_open:phase!=='none',capture_enabled:phase==='running',mode:'test',generation:1,config_version:['running','paused'].includes(phase)?'version1':null,active:config,run_id:['running','paused'].includes(phase)?run:null,media_paused:false,media_time:2,busy:false,pending_source:false,error:null,connection_id:'connection1'});
+ const session=()=>({source:{kind,value:kind==='rtsp'?'rtsp://camera/live':'/videos/linda.mp4',id:'course',duration:100,fps:25},connected:phase!=='none',source_open:phase!=='none',capture_enabled:phase==='running',mode:captureMode,generation:1,config_version:['running','paused'].includes(phase)?'version1':null,active:config,run_id:['running','paused'].includes(phase)?run:null,media_paused:false,media_time:2,busy:false,pending_source:false,error:null,connection_id:'connection1'});
  await page.route('**/api/v1/capture/status',r=>r.fulfill({json:{active:config,configs:[],video_root:'/videos',video_roots:['/videos'],ready:true,paused:true,busy:false,current:null}}));
  await page.route('**/api/v1/capture/files?**',r=>r.fulfill({json:{path:'/videos',entries:[],parent:null}}));
  await page.route('**/api/v1/capture/runs',r=>r.fulfill({json:{runs:[]}}));
  await page.route('**/api/v1/capture/session',r=>offline?r.abort():r.fulfill({json:session()}));
- await page.route('**/api/v1/capture/view',r=>offline?r.abort():r.fulfill({json:{...session(),image:phase==='none'?null:jpeg.toString('base64'),width:320,height:180,image_time:1.5,image_position:1.5,image_run_id:phase==='running'?run:null,image_kind:phase==='running'?'analysis':'preview',tracks:phase==='running'?[{track_id:1,bbox:[30,30,180,170],bib:{leader:'507',status:'plausible'}}]:[]}}));
+ await page.route('**/api/v1/capture/view',r=>offline?r.abort():r.fulfill({json:{...session(),image:phase==='none'?null:jpeg.toString('base64'),width:320,height:180,image_time:1.5,image_position:1.5,image_run_id:phase==='running'?run:null,image_kind:phase==='running'?'analysis':'preview',tracks:phase==='running'?(viewTracks||[{track_id:1,bbox:[30,30,180,170],bib:{leader:'507',status:'plausible'}}]):[]}}));
  await page.route('**/api/v1/capture/source',r=>{phase='ready';return r.fulfill({json:{...session(),suggested_config:config}});});
- await page.route('**/api/v1/capture/acquisition/resume',r=>{phase='running';return r.fulfill({json:session()});});
- await page.route('**/api/v1/capture/acquisition/pause',r=>{phase='paused';return r.fulfill({json:session()});});
+ await page.route('**/api/v1/capture/acquisition/resume',r=>{resumeRequest=r.request().postDataJSON();if(resumeError)return r.fulfill({status:400,json:{error:'Resume rejected for test'}});Object.assign(config,resumeRequest.config);captureMode=resumeRequest.mode;phase='running';return r.fulfill({json:session()});});
+ await page.route('**/api/v1/capture/acquisition/pause',async r=>{pauseCalls++;if(pauseGate)await pauseGate;if(pauseError)return r.fulfill({status:503,json:{error:'Pause rejected for test'}});phase='paused';return r.fulfill({json:session()});});
  await page.route('**/api/v1/capture/disconnect',r=>{phase='none';return r.fulfill({json:session()});});
  const event=(sequence,type,fields={})=>({sequence,type,source_id:'course',run_id:run,mode:'test',track_id:1,media_time:1.5,known_at:3.5,recorded_at:'2026-10-28T10:00:03.500Z',...fields});
  const reading=(n,number,score=.96)=>event(n,'bib_reading',{number,score,producer:'test-reader',reason:'query_person',query_track_id:1});
@@ -67,9 +68,9 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
     phase=state;
     await expect(page.locator('body')).toHaveAttribute('data-capture-state',state);
     if(state!=='none'){await page.locator('#returnSession').evaluate(e=>{if(!e.hidden)e.click();});await expect(page.locator('#frame')).toHaveAttribute('src',/^data:image\/jpeg/);}
-    const primary={none:'openSource',ready:'captureResume',running:'capturePause',paused:'captureResume'}[state];await expect(page.locator('#'+primary)).toBeVisible();
-    if(state==='running'){await expect(page.locator('#regionEditor')).toBeHidden();await expect(page.locator('#overlay rect')).toHaveCount(1);expect((await page.locator('#overlay text').boundingBox()).height).toBeGreaterThan(10);}
-    else await expect(page.locator('#overlay rect')).toHaveCount(0);
+    const primary={none:'openSource',ready:'captureResume',running:'editRegions',paused:'captureResume'}[state];await expect(page.locator('#'+primary)).toBeVisible();
+    if(state==='running'){await expect(page.locator('#regionEditor')).toBeHidden();await expect(page.locator('#overlay .personBox')).toHaveCount(1);expect((await page.locator('#overlay text').boundingBox()).height).toBeGreaterThan(10);}
+    else await expect(page.locator('#overlay .personBox')).toHaveCount(0);
     const geometry=await page.evaluate(()=>{
      const ids=['sessionControls','videoSpace','stage','observationPanel','setupPanel','workflowState'];
      return {height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,rects:Object.fromEntries(ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [id,{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}];})),recentRows:document.querySelectorAll('#recentObservations li').length};
@@ -82,6 +83,46 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
    }
   }
  }
+ // The same direct-edit action must wait for acknowledgement for either source kind.
+ for(const sourceKind of ['rtsp','file']){
+  kind=sourceKind;phase='running';captureMode='production';
+  config.areas=[{id:'edit',name:'Strecke',enabled:true,polygon:[[.1,.1],[.9,.1],[.9,.9],[.1,.9]],direction:[[.2,.8],[.8,.2]],angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null}];
+  await expect(page.locator('#editRegions')).toBeVisible();
+  pauseError=true;await page.locator('#editRegions').click();
+  await expect(page.locator('#notice')).toContainText('Pause rejected');
+  await expect(page.locator('#regionEditor')).toBeHidden();await expect(page.locator('#newArea')).toBeDisabled();
+  pauseError=false;let release;pauseGate=new Promise(resolve=>release=resolve);const calls=pauseCalls;
+  await page.locator('#editRegions').click();await expect.poll(()=>pauseCalls).toBe(calls+1);
+  await expect(page.locator('#editRegions')).toBeDisabled();await expect(page.locator('#regionEditor')).toBeHidden();
+  release();pauseGate=null;await expect(page.locator('#regionEditor')).toBeVisible();
+  await expect(page.locator('#newArea')).toBeEnabled();await expect(page.locator('#captureResume')).toHaveText('Übernehmen & Erfassung fortsetzen');
+  await expect(page.locator('#operationMode')).toHaveValue('production');
+  await page.locator('#advancedRules').evaluate(e=>e.open=true);
+  await page.locator('#angle').fill('70');await page.locator('#angle').press('Tab');
+  resumeError=true;await page.locator('#captureResume').click();await expect(page.locator('#notice')).toContainText('Resume rejected');
+  await expect(page.locator('#angle')).toHaveValue('70');await expect(page.locator('#regionEditor')).toBeVisible();expect(config.areas[0].angle_tolerance).toBe(60);
+  resumeError=false;await page.locator('#captureResume').click();await expect(page.locator('#regionEditor')).toBeHidden();
+  expect(resumeRequest.mode).toBe('production');expect(resumeRequest.config.areas[0].angle_tolerance).toBe(70);
+  await page.locator('#advancedRules').evaluate(e=>e.open=false);
+ }
+ captureMode='test';config.areas=[];
+ // BIBs stay legible and bounded at all image edges; short and unconfirmed numbers remain visible.
+ viewTracks=[{track_id:1,bbox:[-5,-5,80,100],decision:{relevance:'relevant'},bib:{leader:'7',status:'unresolved'}},
+  {track_id:2,bbox:[310,0,330,180],decision:{relevance:'irrelevant'},bib:{leader:'53',status:'plausible'}},
+  {track_id:3,bbox:[300,175,340,200],decision:{relevance:'unclear'},bib:{leader:'3221',status:'plausible'}},
+  {track_id:4,bbox:[-5,170,80,200],bib:null}];
+ for(const viewport of [{width:1920,height:1080},{width:1366,height:768}]){
+  await page.setViewportSize(viewport);await expect(page.locator('.trackAnnotation')).toHaveCount(4);
+  const measurements=await page.evaluate(()=>{
+   const frame=document.querySelector('#stage').getBoundingClientRect();
+   return [...document.querySelectorAll('.trackAnnotation')].map(g=>{const r=g.getBoundingClientRect(),bib=g.querySelector('.trackBib'),meta=g.querySelector('.trackMeta');return {inside:r.left>=frame.left-.5&&r.top>=frame.top-.5&&r.right<=frame.right+.5&&r.bottom<=frame.bottom+.5,bibHeight:bib?.getBoundingClientRect().height,metaHeight:meta.getBoundingClientRect().height,fill:g.querySelector('rect').getAttribute('fill')};});
+  });
+  for(const m of measurements){expect(m.inside).toBe(true);expect(m.fill).toBe('#101722');if(m.bibHeight){expect(m.bibHeight).toBeGreaterThan(20);expect(m.bibHeight).toBeGreaterThan(m.metaHeight);}}
+  await expect(page.locator('.trackLabel').nth(0)).toContainText('BIB 7');await expect(page.locator('.trackLabel').nth(0)).toContainText('?');
+  await expect(page.locator('.trackLabel').nth(1)).toContainText('✓');
+  await page.screenshot({path:`${out}/${viewport.width}-bib-labels.png`});
+ }
+ viewTracks=null;
  await page.locator('#recentMore').click();await expect(page.locator('#recentObservations li')).toHaveCount(60);
  // Each combination uses documented capture decisions at the evidence time.
  phase='running';run='filters';config.areas=[{id:'test-area',name:'Testbereich',enabled:true,polygon:[[0,0],[1,0],[1,1],[0,1]]}];

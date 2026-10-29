@@ -4,7 +4,7 @@ let config={version:1,areas:[],motion_window:1,min_observation:.3,max_gap:1};
 let selected=null,vertex=null,mode=null,draft=[],drag=null,video=null,result=null,overlayTracks=[],currentCompare=null;
 let lastRunState="",loadedRuns=[],imageSerial=0,selectionSerial=0,browseSerial=0,pendingSeek=null;
 let overlayRun=null,overlayEpoch=0,overlayBusy=false,overlayLastRequest=0,overlaySample=null,overlayMode="file",overlayExplicitOff=false,overlayLastTarget=null;
-let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false;
+let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false,sessionCommandPending=false;
 const area=()=>config.areas.find(a=>a.id===selected);
 const note=(text,error=false)=>{$("notice").textContent=text;$("notice").title=text;$("notice").classList.toggle("error",error);};
 async function api(route,data){const r=await fetch(`/api/v1/capture/${route}`,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j;}
@@ -24,10 +24,31 @@ function draw(){
  if(draft.length)svg("polyline",{points:draft.map(p=>p.map(v=>v*1000).join(",")).join(" "),fill:"none",stroke:"#fff","stroke-width":3});
  const w=video?.width||$("frame").naturalWidth,h=video?.height||$("frame").naturalHeight;
  for(const t of overlayTracks){const[x1,y1,x2,y2]=t.bbox,d=t.decision||{},c={relevant:"#5beba8",unclear:"#ffd65d",irrelevant:"#ff8888"}[d.relevance]||"#ccc";
-  svg("rect",{x:x1/w*1000,y:y1/h*1000,width:(x2-x1)/w*1000,height:(y2-y1)/h*1000,fill:"none",stroke:c,"stroke-width":2,"pointer-events":"none"});
-  const fontSize=13*1000/Math.max(1,$("stage").clientHeight),label=svg("text",{x:0,y:0,transform:`translate(${x1/w*1000} ${Math.max(fontSize,y1/h*1000-7)}) scale(${h/w} 1)`,fill:c,"font-size":fontSize,class:"trackLabel","pointer-events":"none"});label.textContent=`T${t.track_id}${t.bib?.leader?` · BIB ${t.bib.leader} (${t.bib.status==="plausible"?"plausibel":"vorläufig"})`:""} ${d.relevance||""}`;
+  svg("rect",{class:"personBox",x:x1/w*1000,y:y1/h*1000,width:(x2-x1)/w*1000,height:(y2-y1)/h*1000,fill:"none",stroke:c,"stroke-width":2,"pointer-events":"none"});
+  drawTrackLabel(t,c,w,h);
   if(d.velocity&&d.point){const[p,q]=d.point,[vx,vy]=d.velocity;svg("line",{x1:p*1000,y1:q*1000,x2:(p+vx*h/w*.5)*1000,y2:(q+vy*.5)*1000,stroke:c,"stroke-width":3,"pointer-events":"none"});}
  }
+}
+// Label sizes are screen pixels, independent of source resolution or SVG stretching.
+function drawTrackLabel(track,color,width,height){
+ const stage=$('stage').getBoundingClientRect();if(!stage.width||!stage.height)return;
+ const group=svg('g',{'pointer-events':'none',class:'trackAnnotation'});
+ const title=document.createElementNS(NS,'title');
+ const hasBib=track.bib?.leader!=null,confirmed=track.bib?.status==='plausible';
+ title.textContent=`T${track.track_id} · ${hasBib?`BIB ${track.bib.leader} · ${confirmed?'plausibel (Modellregel)':'vorläufig'}`:'keine BIB'} · ${track.decision?.relevance||'Relevanz unbekannt'}`;
+ const background=document.createElementNS(NS,'rect');
+ for(const[k,v]of Object.entries({class:'trackLabelBackground',fill:'#101722', 'fill-opacity':.94,stroke:color,rx:4}))background.setAttribute(k,v);
+ const label=document.createElementNS(NS,'text');label.setAttribute('class','trackLabel');label.setAttribute('x',5);label.setAttribute('y',hasBib?24:18);
+ const bib=document.createElementNS(NS,'tspan');bib.setAttribute('class',hasBib?'trackBib':'trackMeta');bib.setAttribute('fill',color);bib.textContent=hasBib?`BIB ${track.bib.leader}`:`T${track.track_id}`;label.append(bib);
+ if(hasBib){const meta=document.createElementNS(NS,'tspan');meta.setAttribute('class','trackMeta');meta.setAttribute('fill','#fff');meta.textContent=`  T${track.track_id} ${confirmed?'✓':'?'}`;label.append(meta);}
+ group.append(title,background,label);
+ const box=label.getBBox(),labelWidth=box.width+10,labelHeight=hasBib?32:25;
+ background.setAttribute('width',labelWidth);background.setAttribute('height',labelHeight);
+ const scale=Math.min(1,stage.width/labelWidth,stage.height/labelHeight);
+ const x=Math.max(0,Math.min(stage.width-labelWidth*scale,track.bbox[0]/width*stage.width));
+ const top=track.bbox[1]/height*stage.height;
+ const y=Math.max(0,Math.min(stage.height-labelHeight*scale,top>=labelHeight*scale+3?top-labelHeight*scale-3:top));
+ group.setAttribute('transform',`translate(${x/stage.width*1000} ${y/stage.height*1000}) scale(${scale*1000/stage.width} ${scale*1000/stage.height})`);
 }
 function sync(){const a=area();$("areas").replaceChildren();config.areas.forEach(a=>{const b=el("button",`${a.enabled?"●":"○"} ${a.name}`, $("areas"));b.classList.toggle("selected",a.id===selected);b.onclick=()=>{selected=a.id;vertex=null;sync();};});$("areaForm").hidden=!a;$("finishArea").disabled=draft.length<3;$("removePoint").disabled=!a||vertex===null||a.polygon.length<=3;
  if(a){$("areaName").value=a.name;$("areaEnabled").checked=a.enabled;$("directionEnabled").checked=!!a.direction;$("angle").value=a.angle_tolerance;$("speedEnabled").checked=!!a.speed;$("speedMin").value=a.speed?.min??0;$("speedMax").value=a.speed?.max??.3;$("stationary").checked=a.stationary;$("stationaryMax").value=a.stationary_max;$("lineEnabled").checked=!!a.line;}
@@ -177,9 +198,9 @@ function showSessionStatus(s){
  if(sessionView&&s.capture_enabled&&s.connected&&JSON.stringify(config)!==JSON.stringify(s.active)){config=structuredClone(s.active);selected=config.areas[0]?.id;sync();}
  const state=s.pending_source?'Quelle wird geöffnet':!s.connected?'Quelle getrennt':s.capture_enabled?'Erfassung aktiv':'Erfassung pausiert · Bild läuft weiter';
  $('sessionStatus').textContent=`${state} · ${s.mode==='test'?'TEST – keine Consumer-Freigabe':'PRODUKTIV'} · ${s.source.kind==='file'?'Datei':'RTSP'}: ${s.source.value}${s.config_version?' · Regeln '+s.config_version.slice(0,8):''}${s.error?' · '+s.error:''}`;
- $('captureResume').disabled=s.busy||(!s.pending_source&&s.connected&&s.capture_enabled);
- $('capturePause').disabled=s.busy||!s.connected||!s.capture_enabled;$('openSource').disabled=s.busy;
- $('disconnectSource').disabled=s.busy;$('operationMode').disabled=s.connected&&s.capture_enabled;
+ $('captureResume').disabled=sessionCommandPending||s.busy||(!s.pending_source&&s.connected&&s.capture_enabled);
+ $('capturePause').disabled=sessionCommandPending||s.busy||!s.connected||!s.capture_enabled;$('editRegions').disabled=$('capturePause').disabled;$('openSource').disabled=s.busy;
+ $('disconnectSource').disabled=sessionCommandPending||s.busy;$('operationMode').disabled=sessionCommandPending||s.connected&&s.capture_enabled;
  const editingLocked=!canEdit();
  $('load').disabled=editingLocked;
  $('newArea').disabled=editingLocked;$('finishArea').disabled=editingLocked||draft.length<3;
@@ -199,20 +220,40 @@ async function openSession(restore){
 }
 $('sourceKind').onchange=()=>{$('rtspField').hidden=$('sourceKind').value!=='rtsp';$('operationMode').value='test';renderWorkflow();};
 $('openSource').onclick=safely(()=>openSession(true));
-$('captureResume').onclick=safely(async()=>{
+// Ignore older poll responses while an acquisition command is awaiting acknowledgement.
+async function acquisitionCommand(action){
+ if(sessionCommandPending)return;
+ sessionCommandPending=true;++sessionEpoch;showSessionStatus(sessionState);
+ try{await action();}
+ finally{sessionCommandPending=false;++sessionEpoch;showSessionStatus(sessionState);}
+}
+$('captureResume').onclick=safely(()=>acquisitionCommand(async()=>{
+ if(draft.length)throw Error('Zuerst das angefangene Polygon abschließen.');
  const draftConfig=structuredClone(config),mode=$('operationMode').value;
  if(!sessionState?.connected)await openSession(false);
- ++sessionEpoch;const response=await api('acquisition/resume',{config:draftConfig,mode});
- setSessionView(true);showSessionStatus(response);$('operationMode').value=mode;note('Erfassung gestartet. Neue Tracks und BIB-Ergebnisse erscheinen automatisch im Bild.');
-});
-$('capturePause').onclick=safely(async()=>{++sessionEpoch;const response=await api('acquisition/pause',{});overlayTracks=[];draw();setSessionView(true);showSessionStatus(response);note('Erfassung pausiert. Bild läuft weiter; Bereiche bearbeiten und anschließend Erfassung fortsetzen.');});
+ const response=await api('acquisition/resume',{config:draftConfig,mode});
+ setSessionView(true);showSessionStatus(response);$('operationMode').value=mode;note('Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.');
+}));
+async function pauseAcquisition(edit){
+ await acquisitionCommand(async()=>{
+  const response=await api('acquisition/pause',{});
+  if(response.capture_enabled)throw Error('Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.');
+  if(edit){config=structuredClone(response.active);selected=config.areas.some(a=>a.id===selected)?selected:config.areas[0]?.id;draft=[];mode=null;drag=null;}
+  setSessionView(true);showSessionStatus(response);$('operationMode').value=response.mode;
+  if(edit){document.body.dataset.workspace='capture';sync();}
+  note('Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.');
+ });
+ if(edit){$('setupPanel').scrollTop=$('regionPanel').offsetTop-$('setupPanel').offsetTop;$('newArea').focus({preventScroll:true});}
+}
+$('capturePause').onclick=safely(()=>pauseAcquisition(false));
+$('editRegions').onclick=safely(()=>pauseAcquisition(true));
 $('disconnectSource').onclick=safely(async()=>{++sessionEpoch;showSessionStatus(await api('disconnect',{}));overlayTracks=[];draw();note('Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.');});
 $('returnSession').onclick=()=>{if(sessionState){config=structuredClone(sessionState.active);selected=config.areas[0]?.id;sync();}setSessionView(true);};
 async function sessionPoll(){
  const epoch=sessionEpoch;
  try{
   const packet=await api(sessionView?'view':'session');sessionAvailable=true;
-  if(epoch!==sessionEpoch)return;
+  if(epoch!==sessionEpoch||sessionCommandPending)return;
   showSessionStatus(packet);
   document.dispatchEvent(new CustomEvent("capture-observations", {detail:packet}));
   if(sessionView&&packet.image){
@@ -224,7 +265,7 @@ async function sessionPoll(){
    overlayTracks=packet.tracks||[];timeDisplay(packet.image_position??packet.image_time);$('imageTime').textContent+=` · Medienzeit ${packet.image_time.toFixed(2)} s`;draw();
    $('overlayStatus').textContent=packet.capture_enabled?`${packet.image_kind==='analysis'?'Aktuelle Erkennung':'Warte auf erstes Analysebild'} · Abschnitt ${packet.image_run_id?.slice(0,8)||'—'} · ${overlayTracks.length} Personen · Bildrückstand ${Math.max(0,(packet.media_time||0)-packet.image_time).toFixed(2)} s · ${packet.mode==='test'?'Test':'Produktiv'}`:'Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays';
   }else if(sessionView){overlayTracks=[];draw();$('overlayStatus').textContent=packet.error||'Warte auf Quellbild';}
- }catch(e){$('sessionStatus').textContent=`Erfassungssteuerung nicht verfügbar: ${e.message}`;for(const id of ['openSource','captureResume','capturePause','disconnectSource'])$(id).disabled=true;$('workflowState').textContent='Dienst nicht erreichbar';$('nextAction').textContent='Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.';}
+ }catch(e){$('sessionStatus').textContent=`Erfassungssteuerung nicht verfügbar: ${e.message}`;for(const id of ['openSource','captureResume','capturePause','editRegions','disconnectSource'])$(id).disabled=true;$('workflowState').textContent='Dienst nicht erreichbar';$('nextAction').textContent='Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.';}
  finally{setTimeout(sessionPoll,sessionView?250:1000);}
 }
 // Join an already running interactive source without changing its mode or configuration.
@@ -234,7 +275,7 @@ safely(async()=>{try{const s=await api('session');sessionAvailable=true;showSess
 // Presentation is derived from the existing session; no duplicate acquisition state.
 function canEdit(){
  const s=sessionState;
- return !s?.busy&&!(s?.connected&&s.capture_enabled)&&
+ return !sessionCommandPending&&!s?.busy&&!(s?.connected&&s.capture_enabled)&&
   (s?.connected||(document.body.dataset.workspace==='offline'&&video?.status==='video'));
 }
 function fitStage(){
@@ -248,15 +289,15 @@ function renderWorkflow(){
  const state=!s?.connected?'none':s.capture_enabled?'running':s.config_version?'paused':'ready';
  const previous=document.body.dataset.captureState;document.body.dataset.captureState=state;
  const connecting=!!s&&(s.pending_source||(s.source_open&&!s.connected&&!s.error));
- const labels={none:['Keine Quelle','Links eine Quelle auswählen und öffnen.'],ready:['Quelle bereit','Bereich und Richtung einrichten, Modus wählen und Erfassung starten.'],running:['Erfassung läuft','Personen und Startnummern beobachten. Zum Bearbeiten pausieren.'],paused:['Erfassung pausiert','Bereich bearbeiten und Erfassung fortsetzen. Das Bild läuft weiter.']};
+ const labels={none:['Keine Quelle','Links eine Quelle auswählen und öffnen.'],ready:['Quelle bereit','Bereich und Richtung einrichten, Modus wählen und Erfassung starten.'],running:['Erfassung läuft','Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.'],paused:['Erfassung pausiert','Bereich bearbeiten, dann übernehmen und fortsetzen. Das Bild läuft weiter.']};
  $('workflowState').textContent=s?.busy?'Offline-Vergleich läuft':connecting?'Quelle wird geöffnet …':labels[state][0];
  $('operatingBadge').hidden=state!=='running';$('operatingBadge').textContent=s?.mode==='production'?'PRODUKTIV':'TEST · keine Weitergabe';$('operatingBadge').classList.toggle('production',s?.mode==='production');
  $('nextAction').textContent=s?.error&&s?.source_open?'Quelle nicht verfügbar. Adresse oder Datei prüfen; Einzelheiten unter Diagnose.':s?.busy?'Fortschritt und Ergebnisse unter Offline-Vergleich.':labels[state][1];
  $('nextAction').title=$('nextAction').textContent;
- $('openSource').hidden=state!=='none'||offline;$('openSource').disabled=!!s?.busy||connecting||($('sourceKind').value==='file'&&!$('sourcePath').value);
+ $('openSource').hidden=state!=='none'||offline;$('openSource').disabled=sessionCommandPending||!!s?.busy||connecting||($('sourceKind').value==='file'&&!$('sourcePath').value);
  $('captureResume').hidden=!['ready','paused'].includes(state)||offline;
- $('captureResume').textContent=state==='paused'?'Erfassung fortsetzen':'Erfassung starten';
- $('capturePause').hidden=state!=='running';
+ $('captureResume').textContent=state==='paused'?'Übernehmen & Erfassung fortsetzen':'Erfassung starten';
+ $('capturePause').hidden=state!=='running';$('editRegions').hidden=state!=='running'||offline;
  $('returnSession').hidden=!s?.connected||sessionView;
  $('disconnectSource').hidden=!s?.source_open&&!s?.connected;
  $('sourceChangeHint').hidden=!s?.connected;

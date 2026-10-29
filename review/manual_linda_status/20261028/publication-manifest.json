@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-10-29T11:21:57.157789+00:00",
+  "scope": "reviewed documentation and selected technical data; excludes private images, original videos, full raw events and live log",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 1545,
+      "sha256": "4eb2963901599d0ba757bac221b56e9f30cef50216ca694148100db7e2d978d2"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 6120,
+      "sha256": "d81020fc13bcb7293e258888009e69867550c7aa9eb3461254b3d9c9e7f1242c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17141,
+      "sha256": "709b553d2bf4dd9bce5d3cce8c09348ece950b6a2fa604126fa8b3627997e9d7"
+    },
+    {
+      "path": "docs/CAPTURE_REGIONS.md",
+      "bytes": 25187,
+      "sha256": "db95501c02cc433ac2c904aa64ac33c1db5625db5a92ac7d7e524a6508c1dcc7"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes": 14941,
+      "sha256": "1e5daa1081b8cdf7383f0034867a70683c5719bababae4d3c20c59ebe739e31c"
+    },
+    {
+      "path": "docs/ENTWICKLUNGSSTAND.md",
+      "bytes": 26421,
+      "sha256": "0024f388b37341dfc7da28c22c55c65d6408ed9cf7d7457bccdc49d661d0996d"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "bytes": 9031,
+      "sha256": "cc1324a2ec777f3ced17b1f2d911c824b9b239ea05bb37d29a8ba0b99be667e1"
+    },
+    {
+      "path": "docs/LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md",
+      "bytes": 15813,
+      "sha256": "129cf10e4ddafc24976c2dd563d33a9bbd1ba965b86f10b52b11f75e3644c5fd"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/README.md",
+      "bytes": 6183,
+      "sha256": "25cd87c53b8994acfc23182470d43825ccbcb7326922b38313f43060d00f028b"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/aggregation-cases.json",
+      "bytes": 6629,
+      "sha256": "c4ac93be8be7fad72a965d173916f55c3e9fbc801a5ed5fdf88ba3ace38eec18"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/analyze_existing.py",
+      "bytes": 5508,
+      "sha256": "697ad9dad38e775e3a82ba7843e131a88816d6f16ed610076e4763d2076549f1"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/background-case.json",
+      "bytes": 867,
+      "sha256": "6b92c7d37327db40049a007fc89f2968bc1d55e42193c627b78ef1dd94ba5b5f"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/correction-409.json",
+      "bytes": 6480,
+      "sha256": "1a869f87c1c90307a8e7665f593f9a15ce92a5f6f19e5d2b6c9b76a908f2464e"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/direction-checkpoints.json",
+      "bytes": 1663,
+      "sha256": "87cf844b5798ae332a78e010c556999f2c0fbf95704db10add6c87ec9908deb9"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/focused-regression.txt",
+      "bytes": 98,
+      "sha256": "2c67720faf88b52afe7fd3972d9798ec6f6f38c3aa8ed61ab22267fc7e2c2bc1"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/input-manifest.json",
+      "bytes": 7762,
+      "sha256": "1b2578df32ea3958ed14f853cbbc4a883434ccbd269ff074e567b974c4788289"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/positive-cases.json",
+      "bytes": 9372,
+      "sha256": "14d0ebe28bab3ad31e67e89402fa08acf1822e1de93d1b6d214d12894a24e66a"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/technical-metrics.json",
+      "bytes": 16808,
+      "sha256": "39a9554f23ad757791542d313ba9869a97e58f40e2c94e18364d4e7bfb18e2f2"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/verify_aggregation.py",
+      "bytes": 888,
+      "sha256": "baea70358ccacba620686ffdce54fba97c6af4b711d1d4691882f86542fe3486"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/video-manifest.json",
+      "bytes": 544,
+      "sha256": "69e0a92c856234bf4c3327ffb7ffa79486b2d82b3eaca12499ce2b9e6a7e91ba"
+    },
+    {
+      "path": "review/manual_linda_status/20261028/visual-judgments.json",
+      "bytes": 1385,
+      "sha256": "b6757f0e76dcb97e84eca94995ab31a88ea34498e14128affaa85a8260f321b9"
+    }
+  ]
+}

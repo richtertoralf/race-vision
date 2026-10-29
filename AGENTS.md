@@ -18,6 +18,7 @@ Einstiege:
 
 | Bereich | Dokument |
 |---|---|
+| Aktueller Entwicklungsstand, Linda-Befunde und nächste Aufgaben | [docs/ENTWICKLUNGSSTAND.md](docs/ENTWICKLUNGSSTAND.md#weiterarbeit-nach-der-linda-abnahme) |
 | Verbindliche fachliche Ziele und messbare Abnahme der BIB-Erkennung | [docs/RECOGNITION_TARGETS.md](docs/RECOGNITION_TARGETS.md) |
 | Verarbeitungsstufen, Datenverträge, Zeit und Identität | [docs/PIPELINE.md](docs/PIPELINE.md) |
 | Track Lifecycle | [docs/TRACK_LIFECYCLE.md](docs/TRACK_LIFECYCLE.md) |

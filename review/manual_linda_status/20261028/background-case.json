@@ -1,0 +1,36 @@
+{
+  "run_id": "c2e3ad0fff7b4e30ac92e9d73e04e673",
+  "track_id": 26,
+  "video": "2026-10-25_09-00-17-131900.mp4",
+  "config_version": "bb519826efdc472bdbe5c048f3a1afd8d04d93429229df89d8d87d81c006b059",
+  "reading": {
+    "number": "1",
+    "score": 0.6103,
+    "media_time": 500.386,
+    "known_at": 500.964,
+    "reason": "query_person",
+    "region": [
+      2.1,
+      488.6,
+      7.7,
+      494.2
+    ]
+  },
+  "person_box": [
+    -52.4,
+    91.6,
+    126.7,
+    606.3
+  ],
+  "final_status": "unresolved",
+  "static_history": {
+    "same_text_same_region_before": [],
+    "other_query_tracks": [],
+    "required_other_tracks": 3,
+    "torso_normalized_center": [
+      0.31993299832495814,
+      0.7767631630075772
+    ]
+  },
+  "visual_finding": "ground texture beside trouser leg at left image edge; not a plate, no visible bib1; exact OCR pixel cause unknown"
+}

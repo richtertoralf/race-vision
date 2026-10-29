@@ -11,6 +11,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 |---|---|
 | Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
 | Verbindliches Zielbild: situationsabhängige Bildsicherung, asynchrone BIB-Auswertung, Qualitäts- und CPU-Abnahme; Zielwerte von gemessener Fähigkeit getrennt | [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) |
+| Manuelle Linda-Abnahme 28.10.: aktueller Dienst, Teilnummernkonflikte, positive Belege und gezielte Stabilisierung | [Bestandsaufnahme 29.10.2026](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md) |
 | Monitor: vier Bedienzustände, Erfassungsbereiche und optionaler Offline-Vergleich | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
 | Historische Konzeptprüfung: gemeinsame Live-/Datei-GUI und Erfassungspause | [Konsistenzprüfung](../review/unified_gui_review/20261027/REVIEW.md) |
 | Einheitliche Datei-/RTSP-Erfassung, automatische Overlays, Pause und Betriebsmodi (lokal implementiert) | [Implementierung und Nachweise](../review/unified_gui_implementation/20261027/REPORT.md) |

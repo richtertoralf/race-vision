@@ -37,3 +37,6 @@ experiments/
 
 # Lokale Arbeitskopie des Abschlussnachweises; kuratierte Dateien sind versioniert.
 /review/consolidation_linda/20261028/
+
+# Private manual Linda material stays local; publish only explicitly reviewed technical files.
+/review/manual_linda_status/20261028/*

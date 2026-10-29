@@ -1,0 +1,182 @@
+[
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/events.jsonl",
+    "bytes": 177036,
+    "sha256": "93b9a559ec624eafe162f6f466a3fb70108623ab7a87da4591099e0d06895274"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/attempts.jsonl",
+    "bytes": 238952,
+    "sha256": "e8124244766d83a6dd1a69d7457a60dcf5c009fe55b6be18ea4b86ec59abfb27"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/jobs.jsonl",
+    "bytes": 86202,
+    "sha256": "e53552367380da9b17be5e41715a9c2c158e156008bfda94888c60dca7f37726"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/capture.jsonl",
+    "bytes": 1021788,
+    "sha256": "b032c4b5f70c548162da4774a2b108b2e9195ff5d9c7c7d464c39f9f2973103f"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/tracks_final.jsonl",
+    "bytes": 152060,
+    "sha256": "a9500d2faf01fcd3625caaa5582b2a86c48aee4bf5e4f23b2d6d978dbda2307e"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183739-249acc/telemetry.jsonl",
+    "bytes": 135330,
+    "sha256": "25b327338cada61fb4c66e8985abb4a32b8eb775b977fdcd57a7a69376596210"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/events.jsonl",
+    "bytes": 1400705,
+    "sha256": "2abbb2289a6945ea6ed79fa15ddba95701920944d756c5d563aab01bb986e50b"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/attempts.jsonl",
+    "bytes": 1842968,
+    "sha256": "e4a677d7d40a6dd1fe9a331fa5d03dbc4aa07fb6418bfb8a9d7ebad19b1024ac"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/jobs.jsonl",
+    "bytes": 665527,
+    "sha256": "9a748f65471f04a71fabe0634d29e48639ddd03247964167a51c92a33af09e00"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/capture.jsonl",
+    "bytes": 15530886,
+    "sha256": "3ec6f34b739c76681ba619f5dc9d24e21945d445c7bc526e540efd7171021077"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/tracks_final.jsonl",
+    "bytes": 1255197,
+    "sha256": "9215d0ed3634969203d5572094865ca34d7f3dd989b022bdc30626074a243814"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T183935-d1c4f7/telemetry.jsonl",
+    "bytes": 3100679,
+    "sha256": "e1fc32a220c368cba80799f68dc58836f8600377cb2a9b413d8ac6438c6dc12f"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/events.jsonl",
+    "bytes": 150991,
+    "sha256": "5bba692e7759dd8d6f52097b6c537962b40ef607ac2a4732b6fe7ab75d19e496"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/attempts.jsonl",
+    "bytes": 170880,
+    "sha256": "4d785ffe906ff79ce8f6b82fd06db691c8cd842b2698055f46a29c25a71e05cb"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/jobs.jsonl",
+    "bytes": 61501,
+    "sha256": "b16414cf34ced3c351c482077a9bdf72fed03592c42c8ec4b929a302d84513fc"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/capture.jsonl",
+    "bytes": 609309,
+    "sha256": "abc30edfd38ee0fe07e10afab518fa72f0ba497e14184e95bd95fb38ef6d8017"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/tracks_final.jsonl",
+    "bytes": 119639,
+    "sha256": "9f1fa5dcdd8148d7b7009cf4ce9c0f4031be5c7615d5d41c087de7a3b6ef5a66"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T200600-890b51/telemetry.jsonl",
+    "bytes": 781385,
+    "sha256": "068c4f46678dfa771a3c835a3063bd92cd1c2da286e4511962f2274aa2a272cd"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/events.jsonl",
+    "bytes": 119809,
+    "sha256": "3f36e20530ffbb748f9e43182047ff7061809408f92ec3871db575d8f0945c5f"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/attempts.jsonl",
+    "bytes": 184757,
+    "sha256": "f9b93871a2103baf0eeef7007d8249d40ba630ff907b11aaaa0ca91923f59c24"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/jobs.jsonl",
+    "bytes": 63425,
+    "sha256": "08e6b4185ed43493e3692969ec9169a2ba42cf890175af4297cf5c98e08f0aa6"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/capture.jsonl",
+    "bytes": 818093,
+    "sha256": "cd512980b27b79d8a27afa75478c078bfa35b4ecbaeada9cd52ec79662c2e476"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/tracks_final.jsonl",
+    "bytes": 96642,
+    "sha256": "0f7b24920c7af75f443748ec5a7f48852f1a2b904b2529f6854a24e6be0b6914"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/c2e3ad0fff7b4e30ac92e9d73e04e673/telemetry.jsonl",
+    "bytes": 103976,
+    "sha256": "e942678049719f95a072abe4b5ad1f95ed6083623f492d45b4e246ea559b031e"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/events.jsonl",
+    "bytes": 2095154,
+    "sha256": "ceb98f45b095e15f91379aae8586d03812cffb2f21908b3dccfc726edd8f55c7"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/attempts.jsonl",
+    "bytes": 3856074,
+    "sha256": "bdd230253397e44723e8ff1b1188688feb2bb9416243170dc4a5161acefa9c93"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/jobs.jsonl",
+    "bytes": 1392398,
+    "sha256": "177f44456e87c1bfa4578d3bf7891a30c1cb4681f8342e908533dd8da8ced9b2"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/capture.jsonl",
+    "bytes": 23064004,
+    "sha256": "2fe1ca37a6ddbad4aaf6c05a9cd8d072eaf50f507c1247cad704315dbdfa3ea5"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/tracks_final.jsonl",
+    "bytes": 1840428,
+    "sha256": "13e316eaa6461ea0e3cad1a24627e5250513db0323b734297fe2fc2c0766d56d"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T095819-e18bec/telemetry.jsonl",
+    "bytes": 3995314,
+    "sha256": "ed6d4eebf5352a7c930503cc18d524d6cc438547d7dba325e968dae98c80f499"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/events.jsonl",
+    "bytes": 64880,
+    "sha256": "126904ac469887e24f479fed2352cf7c5230f18f758dc6f0aab3c7346355392e"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/attempts.jsonl",
+    "bytes": 126514,
+    "sha256": "aa9b116d67b796216c35ef70456fe95b07f8f09f686ba39b32570139f288f48a"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/jobs.jsonl",
+    "bytes": 44392,
+    "sha256": "a041acf8a9b4045100b2b0077fcfeb2036e90a3bc8e27799fb31fc8e4903e10b"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/capture.jsonl",
+    "bytes": 291733,
+    "sha256": "a7083326ca71530266ab6eaf73ef9fd62cab63aa361c5835ef4aa59dd0f935ca"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/tracks_final.jsonl",
+    "bytes": 54285,
+    "sha256": "347e57fcc24b1deeb50863c790500e7a103dd739e6c12c921c689a8ec1a81a22"
+  },
+  {
+    "path": "/home/tori/race-vision-region-workbench/data/runs/20261028T182900-a45e55/telemetry.jsonl",
+    "bytes": 398475,
+    "sha256": "892cdb3d8c821c8ce4c70b1b7c3d8af966f7ae41c821c721d626c042fb886568"
+  }
+]

@@ -3,6 +3,21 @@
 Entwicklungsumgebung, Datenablage und Prüfwege. Was die Stufen fachlich tun,
 steht in den Fachdokumenten ([Übersicht](INDEX.md)).
 
+## Bestehende Entwicklungs- und Produktivdienste
+
+Vor Arbeiten laufende Prozesse, deren Arbeitsverzeichnis/Konfigurationspfad,
+Quellen und Erfassungszustand prüfen; ein Checkout-HEAD ist kein Nachweis des
+bereits geladenen Python-Codes. Konkrete datierte Entwicklungs-/Produktivinstanzen
+stehen in der[Bestandsaufnahme](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md#1-github-checkout-und-laufender-dienst).
+Bestehende Erfassungen nicht ungefragt stoppen, umstellen oder für Tests verwenden.
+Auch statische GUI-Dateien aus einem laufenden Checkout können sofort wirksam
+werden. Produktivdienst nicht aus einem Dokumentationsmerge automatisch upgraden.
+
+Für die nächste Stabilisierung zuerst vorhandene[technische Linda-Belege](../review/manual_linda_status/20261028/README.md)
+und Regressionen verwenden. Der dortige v3-Nachweis funktioniert ohne Videos oder
+Modelle; Unit-/Browserprüfungen unten bleiben maßgeblich. Rohvideos, Bilder und
+bestehende Run-Dateien nicht durch einen neuen Testlauf ersetzen.
+
 ## Umgebung
 
 ```bash

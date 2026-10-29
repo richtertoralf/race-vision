@@ -16,6 +16,34 @@ Archivierung einer abgelehnten Variante ist keine produktive Aktivierung.
 Bildsicherung, asynchrone Auswertung, Qualität und offene CPU-Betriebsgrenzen.
 Die folgenden historischen Messwerte sind kein Nachweis dieser neuen Vorgabe.
 
+## Weiterarbeit nach der Linda-Abnahme
+
+Stand29.10.2026: Anwendungscode aus PR#62 (`d37d9a1`); dokumentierter main-Stand
+vor dieser reinen Dokumentationskonsolidierung `82f876c`. Aktuellen HEAD und Dienste
+bei Arbeitsbeginn prüfen. **Stabilisieren, kein Neubau.**
+
+1. [Manuelle Bestandsaufnahme](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md):
+   Ist-Stand, positive/negative Fälle und offene Abnahme. Primärer Befundbericht.
+2. [Architektur](PIPELINE.md), [BIB-Evidenz](BIB_EVIDENCE.md) und
+   [Bedien-/Regelvertrag](CAPTURE_REGIONS.md): vorhandene Komponenten verwenden.
+3. Zunächst kleine Bedien-/Labelkorrekturen in[#48](https://github.com/richtertoralf/race-vision/issues/48).
+   „Bereich bearbeiten“ mit automatischer KI-Pause und „Übernehmen & Erfassung
+   fortsetzen“ sind **Soll**, noch keine vorhandenen Schaltflächen. BIB-Filter sind
+   bereits implementiert/getestet. Keine zweite Filter-/Inferenzarchitektur.
+4. Fachlich[#41](https://github.com/richtertoralf/race-vision/issues/41): Teilnummern
+   stabilisieren, echte Korrektur109→409 und kurze BIBs erhalten. Hintergrundfall
+   T26 zu[#42](https://github.com/richtertoralf/race-vision/issues/42)/[#43](https://github.com/richtertoralf/race-vision/issues/43),
+   Richtung zu[#63](https://github.com/richtertoralf/race-vision/issues/63).
+   Keine offenen Qualitätsfragen allein durch Dokumentation schließen.
+5. [Tests und Betriebsschutz](DEVELOPMENT.md#bestehende-entwicklungs--und-produktivdienste)
+   sowie[Experimentrichtlinie](EXPERIMENT_POLICY.md) beachten; neue Ergebnisse
+   dauerhaft sichern. **PR#36/#50/#57 bleiben experimentell/offen**; insbesondere
+   #50 verliert bekannte richtige Bestätigungen und ist kein freigegebener Standard.
+
+Die Dokumentationskonsolidierung ist kein Deployment. Private Originalvideos,
+Bildbelege und vollständige Run-Rohdaten bleiben an den dokumentierten lokalen
+Orten; veröffentlichte Prüfsummen ersetzen deren externe Sicherung nicht.
+
 ## Gesamtbewertung 2026-10-06
 
 **Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für
@@ -141,6 +169,7 @@ direkter Fortschrittsvergleich gegeneinander gerechnet werden.
 | GUI-Abschluss und vorhandene Linda-Streckenläufe, 2026-10-28 | #58/#62 gemergt; OCR −90,15 %, Prozess-CPU −14,69 %, aber bestätigte 508/551 gehen verloren; manuelle BIB-Bildprüfung verfügbar | [Abschlussbericht](GUI_LINDA_ABSCHLUSS_20261028.md), keine pauschale Qualitätsfreigabe |
 | Biathlon v1 und P2-Abschlussforensik | Programmstream, Kameraschnitte, Anfangs-/Queue-/Identitätsfehler; kein Kamera-Qualitätsholdout | [BIATHLON_LIVE_V1.md](BIATHLON_LIVE_V1.md), [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md); [PR #36](https://github.com/richtertoralf/race-vision/pull/36), [Sicherungsnachweis](EXPERIMENT_PROVENIENZ_20261007.md), [historischer externer Restore](../artifacts/historical-github-lfs-20261007.receipt.json). Vollsammlung nicht extern gesichert. |
 | Field Baseline 0.1.3 / Field-V7-Regression | Eingefrorene Feldbaseline und verworfene Regression; getrennt von späterem Linda | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md); [Regressionsmanifest](../artifacts/field-v7-regression-20261007.manifest.json), [Quellenauswahl](../artifacts/historical-native-cases-20261007.selection.json) |
+| Manuelle Linda-Abnahme 28.10. / Bestandsaufnahme 29.10.2026 | Sechs Ausgangsruns, zehn gezielte Stills, 15 v3-Zustände; zusätzlich409-Verlauf und drei Richtungsprüfpunkte, keine globale Quote | [Bericht](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md), [technische Nachweise und lokale Sicherungsgrenzen](../review/manual_linda_status/20261028/README.md); keine Funktionsänderung |
 | Linda: Teilnehmer-, Zeit- und Videoabgleich | Feldlauf, 222 Startnummern; ausgewählte visuelle Diagnostik, keine globale Erkennungsgenauigkeit | [Datenmanifest](../artifacts/linda-reference-data-20261025.manifest.json), [Bildauswahl](../artifacts/linda-reference-20261025.selection.json). Ursprünglicher Bericht/Skripte/Labels im Paket `linda-auswertung/`; Videooriginale bleiben separat lokal. |
 | Linda: Open-Source-Recherche | Quell-/Lizenzprüfung, kein Modellbenchmark | [BIB_OPEN_SOURCE_20261025.md](BIB_OPEN_SOURCE_20261025.md), [#39](https://github.com/richtertoralf/race-vision/issues/39), gemergter [PR #47](https://github.com/richtertoralf/race-vision/pull/47); Recherche bleibt Dachthema |
 | Linda: erste Offline-Grundlage | Kausaler Replay gespeicherter OCR; keine neue Inferenz | [LINDA_OFFLINE_BENCHMARK.md](LINDA_OFFLINE_BENCHMARK.md), [#40](https://github.com/richtertoralf/race-vision/issues/40), gemergter [PR #49](https://github.com/richtertoralf/race-vision/pull/49); unabhängige visuelle Durchlaufreferenz weiterhin offen |

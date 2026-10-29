@@ -1,0 +1,46 @@
+{
+  "reviewed_by": "Codex",
+  "scope": "targeted diagnostic cases; no representative quality estimate",
+  "cases": [
+    {
+      "case": "318",
+      "frames": [
+        "318-full.png",
+        "318-part.png"
+      ],
+      "finding": "318 on the same green-clad child; later partial occlusion, no observed person switch in these two views."
+    },
+    {
+      "case": "3221",
+      "frames": [
+        "322-full.png",
+        "322-extra.png"
+      ],
+      "finding": "Actual bib 322. Claim 321 not established for this case. Extra OCR digit is not part of the visible bib number."
+    },
+    {
+      "case": "320",
+      "frames": [
+        "320-full.png",
+        "320-part.png"
+      ],
+      "finding": "320 visible at first moment; later recorded OCR region covers 20 only. Sole attribution of damage to an arm not established."
+    },
+    {
+      "case": "207/227",
+      "frames": [
+        "207-227.png",
+        "227-next.png"
+      ],
+      "finding": "Both bibs visible on the persons matched by recorded OCR regions. No labels for every other track."
+    },
+    {
+      "case": "T26/1",
+      "frames": [
+        "t26-before.png",
+        "t26-one.png"
+      ],
+      "finding": "Black-clad person with umbrella at left edge. Recorded region falls on ground texture beside trouser leg; not a plate and no visible bib1. Exact pixel-to-character cause unknown."
+    }
+  ]
+}

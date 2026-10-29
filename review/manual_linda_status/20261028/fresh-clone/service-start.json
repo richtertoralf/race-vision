@@ -1,0 +1,38 @@
+{
+  "pid": 1439081,
+  "python": "/home/tori/race-vision-handoff-20261029/.venv/bin/python",
+  "cwd": "/home/tori/race-vision-handoff-20261029",
+  "config": {
+    "source": {
+      "id": "development",
+      "url": "rtsp://127.0.0.1:8554/not-used"
+    },
+    "analysis": {
+      "device": "cpu",
+      "threads": 2,
+      "max_rate_hz": 4
+    },
+    "api": {
+      "listen": "127.0.0.1",
+      "port": 18782
+    },
+    "storage": {
+      "dir": "/home/tori/race-vision-handoff-20261029/debug/dev/data"
+    },
+    "workbench": {
+      "video_root": "/home/tori/race-vision-handoff-20261029/debug/dev/videos"
+    },
+    "monitoring": {
+      "enabled": false
+    },
+    "bib": {
+      "extractor": "doctr"
+    }
+  },
+  "caches": {
+    "HF_HOME": "/home/tori/race-vision-handoff-20261029/debug/dev/cache/huggingface",
+    "DOCTR_CACHE_DIR": "/home/tori/race-vision-handoff-20261029/debug/dev/cache/doctr",
+    "TORCH_HOME": "/home/tori/race-vision-handoff-20261029/debug/dev/cache/torch"
+  },
+  "user_site_disabled": true
+}

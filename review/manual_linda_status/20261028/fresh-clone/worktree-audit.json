@@ -1,0 +1,151 @@
+[
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4",
+    "head": "984849606919c858b41b576d0e9d33eb2725e353",
+    "tracked_changes": "M docs/DEVELOPMENT.md\n M docs/INDEX.md\n M docs/LIVE.md\n M racevision/static/monitor.css\n M racevision/static/monitor.html\n M racevision/static/monitor.js\n M review/test_live_monitor.cjs",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/experiment-policy-audit",
+      "  origin/docs/linda-open-source-review",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-bib-surfaces",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/feat/linda-offline-benchmark",
+      "  origin/fix/linda-exact-number-evidence",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-experiment-sicherung",
+    "head": "cee5913941ba973ad830dc71bc03391083517afc",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/experiment-policy-audit",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-bib-surfaces",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-benchmark",
+    "head": "29c3c97e3c5e4e9d9408f50612b60b19fdfa98ad",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/fix/linda-exact-number-evidence"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-entwicklung",
+    "head": "9a45499ae20a8b9dff40e0dca2ab71e03cdda1b3",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/experiment-policy-audit",
+      "  origin/docs/linda-open-source-review",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-bib-surfaces",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/fix/linda-exact-number-evidence",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-flaechen",
+    "head": "37ba7c1d3a7cf37b47fb20ba3807754cb40161c4",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-bib-surfaces",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-gesamttest",
+    "head": "2948e765ec94bb52bd6a4f3197226b6d2061c284",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/experiment/linda-combined-pipeline"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-modellvergleich",
+    "head": "ebd3b2308b0d2c19235c417ffe8841b0f735e30b",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-linda-zuordnung",
+    "head": "1ebc4a12de5023c6477d5189d476283aeddda57a",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-regions",
+    "head": "52ba738933174153b8c643494eac13870a927959",
+    "tracked_changes": "M docs/DEVELOPMENT.md",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-zielbild",
+    "head": "1851575a4b80771a554884b6c35692090b94a46c",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/recognition-targets",
+      "  origin/feat/capture-regions-replay",
+      "  origin/main"
+    ]
+  },
+  {
+    "path": "/tmp/race-vision-benchmark-index",
+    "head": "ca9123eaf3badde332ce39096fa18b1fc5ee6bca",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/docs/experiment-policy-audit",
+      "  origin/docs/recognition-targets",
+      "  origin/experiment/linda-bib-detector-comparison",
+      "  origin/experiment/linda-bib-surfaces",
+      "  origin/experiment/linda-combined-pipeline",
+      "  origin/experiment/linda-person-attribution",
+      "  origin/feat/capture-regions-replay",
+      "  origin/feat/linda-offline-benchmark",
+      "  origin/fix/linda-exact-number-evidence",
+      "  origin/main"
+    ]
+  }
+]

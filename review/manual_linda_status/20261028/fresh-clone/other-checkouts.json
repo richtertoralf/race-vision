@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/home/tori/race-vision",
+    "head": "d3752a0222f6b03644a808920cf2963bb35899dd",
+    "branch": "release/field-baseline-0.1.3",
+    "tracked_changes": "M review/live_v2_run.py",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/experiment/biathlon-forensics-annotations-20261007",
+      "  origin/fix/upgrade-same-version-commit",
+      "  origin/main",
+      "  origin/release/field-baseline-0.1.3"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-0.1.3-fresh-20261007",
+    "head": "0ffed32602815a2125829e5f483e959074c0cb4d",
+    "branch": "main",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/main"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-experiment-20261007",
+    "head": "2a66cd70b723c0b57b65f49b0ce8e270b209e5e2",
+    "branch": "experiment/biathlon-forensics-annotations-20261007",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/experiment/biathlon-forensics-annotations-20261007"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-history-remote-check-20261007",
+    "head": "62d1392eb74ab550c2b88a2a44bfade2e86d7ca0",
+    "branch": "experiment/biathlon-forensics-annotations-20261007",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/experiment/biathlon-forensics-annotations-20261007"
+    ]
+  },
+  {
+    "path": "/home/tori/race-vision-main-9049141",
+    "head": "75b777fa2946621887dbdc53da1642e37188db87",
+    "branch": "fix/upgrade-same-version-commit",
+    "tracked_changes": "",
+    "remote_contains_head": [
+      "origin/HEAD -> origin/main",
+      "  origin/experiment/biathlon-forensics-annotations-20261007",
+      "  origin/fix/upgrade-same-version-commit",
+      "  origin/main"
+    ]
+  }
+]

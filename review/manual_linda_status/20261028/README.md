@@ -109,5 +109,12 @@ Dateiquelle. Der verpflichtende frische Clone von GitHub-main erfolgt nach
 Dokumentationsmerge; sein Ergebnis wird gesondert dokumentiert. Bis dahin ist
 die vollständige praktische Rechnerübergabe noch nicht abgenommen.
 
+**Ergänzung29.10.2026 nach Merge PR64:** Die oben angekündigte Prüfung ist
+abgeschlossen.369 portable Tests einschließlich Browsern,15 Aggregationszustände
+und tatsächlicher Dateidienst mit frisch geladenen Modellen erfolgreich.
+[Ergebnis, reproduzierbare Clients, Paket-/Modellnachweise und Grenzen](fresh-clone/README.md).
+Der zuvor offene Abnahmestatus ist damit für die technische Entwicklungsübergabe
+erledigt; private Originale und historische optionale Experimente bleiben getrennt.
+
 [Veröffentlichte Issue-Ergänzungen](issue-updates.json) erhalten den konkreten
 Arbeitsauftrag für #41/#42/#43/#48/#63; Dokumentation schließt diese nicht.

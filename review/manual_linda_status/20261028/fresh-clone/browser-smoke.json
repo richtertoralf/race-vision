@@ -1,0 +1,16 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "running": "Erfassung läuft",
+  "paused": "Erfassung pausiert",
+  "geometry": {
+    "width": 1920,
+    "height": 1080,
+    "pageHeight": 1080,
+    "canDraw": true
+  },
+  "errors": [],
+  "result": "passed"
+}

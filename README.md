@@ -9,6 +9,15 @@
 
 **ML-Modelle und Technologien:** RT-DETRv2 erkennt Personen über PyTorch und Hugging Face Transformers; ein eigener ByteTrack-basierter Tracker verfolgt sie durch das Video. Der docTR-basierte Leser liest Startnummern, während SigLIP2 optional die visuelle Rolleneinschätzung ergänzt. Die Modellinferenz läuft derzeit auf der CPU. Details zu Modellen und Lizenzen: [THIRD_PARTY.md](THIRD_PARTY.md).
 
+**Weiterentwicklung nach Linda (29.10.2026):** Die gemeinsame GUI unter
+`/monitor` verarbeitet Live- und Dateiquellen mit Erfassungsbereichen, Pause/
+Fortsetzung und BIB-Filtern. Technischer Abschluss ist keine Qualitätsfreigabe.
+Einstieg für Folgearbeiten: [Entwicklungsstand und nächste Schritte](docs/ENTWICKLUNGSSTAND.md#weiterarbeit-nach-der-linda-abnahme),
+[manuelle Befunde](docs/LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md),
+[Tests und Schutz laufender Dienste](docs/DEVELOPMENT.md#bestehende-entwicklungs--und-produktivdienste).
+[Neuer Linux-Rechner: konkrete Einrichtung](docs/DEVELOPMENT.md#neuer-linux-entwicklungsrechner-konkreter-einstieg).
+Kleine Stabilisierungsschritte, keine neue Pipeline.
+
 **0.1.4 – Live-Monitor und Betriebsstatus:** Der vorhandene Livedienst bietet
 unter `/monitor` eine kompakte Browseransicht mit analysiertem Bild,
 BIB-Historie und nachvollziehbaren Korrekturen, Auslastung und wirksamer

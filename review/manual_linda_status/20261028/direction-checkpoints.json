@@ -1,0 +1,72 @@
+{
+  "run_id": "20261028T205312-12974a",
+  "track_id": 1,
+  "video": "2026-10-25_10-00-27-341522.mp4",
+  "config_version": "7d27b60e4d4b7d5ecfb6f0aef49668e229c64e41f6c612e9ea2867a8a3e68f12",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "direction": [
+    [
+      0.84161376953125,
+      0.3508270640432099
+    ],
+    [
+      0.4126925998263889,
+      0.9681833526234568
+    ]
+  ],
+  "angle_tolerance": 60.0,
+  "motion_window": 1.0,
+  "min_observation": 0.3,
+  "raw_capture_sha256": "5288c532c491d73b1a47ddc0966ab4bcad6cf30eb6b3a07bde622d07c41faf87",
+  "checkpoints": [
+    {
+      "media_time": 409.7034,
+      "velocity": [
+        -0.06905416118105656,
+        -0.05181994668727624
+      ],
+      "point": [
+        0.7605901359582941,
+        0.5904460141806431
+      ],
+      "relevance": "irrelevant",
+      "direction": "mismatch",
+      "angle_degrees": 75.87977066974062,
+      "epoch": 0
+    },
+    {
+      "media_time": 410.791044,
+      "velocity": [
+        -0.1184336472884303,
+        -0.0443519015144193
+      ],
+      "point": [
+        0.6881324601556434,
+        0.5422069346098936
+      ],
+      "relevance": "relevant",
+      "direction": "match",
+      "angle_degrees": 59.52459251910593,
+      "epoch": 0
+    },
+    {
+      "media_time": 411.8787,
+      "velocity": [
+        -0.08546522623145061,
+        -0.03370532199090268
+      ],
+      "point": [
+        0.6358442792232724,
+        0.5055471389145569
+      ],
+      "relevance": "irrelevant",
+      "direction": "mismatch",
+      "angle_degrees": 60.51732469629551,
+      "epoch": 0
+    }
+  ],
+  "scope": "three stored decisions, angles reproduced; no new full motion/box-cause study"
+}

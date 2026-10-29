@@ -1,0 +1,389 @@
+[
+  {
+    "run_id": "20261028T095819-e18bec",
+    "track_id": 19,
+    "reported_true_bib": "7",
+    "visual_basis": "earlier Codex still review and operator observation",
+    "video": "2026-10-25_08-30-05-896432.mp4",
+    "config_version": "d79551d07730dcbcef5cd2bef9f72c27a788ba8aab375a52bd83faf3affbead1",
+    "readings": [
+      {
+        "number": "7",
+        "score": 1.0,
+        "media_time": 242.987,
+        "known_at": 243.361
+      },
+      {
+        "number": "7",
+        "score": 1.0,
+        "media_time": 243.259,
+        "known_at": 244.031
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 232.383,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 242.987,
+        "known_at": 243.361,
+        "leader": "7",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 243.259,
+        "known_at": 244.031,
+        "leader": "7",
+        "status": "plausible"
+      }
+    ]
+  },
+  {
+    "run_id": "20261028T182900-a45e55",
+    "track_id": 6,
+    "reported_true_bib": "55",
+    "visual_basis": "operator observation; logs verified",
+    "video": "2026-10-25_08-30-05-896432.mp4",
+    "config_version": "e3a2f130e4d2f4c82004574efb0ce43676f2b8da5e44b2774f2641382f7ba9a7",
+    "readings": [
+      {
+        "number": "55",
+        "score": 0.7543,
+        "media_time": 749.447,
+        "known_at": 749.957
+      },
+      {
+        "number": "00",
+        "score": 0.6906,
+        "media_time": 750.059,
+        "known_at": 750.603
+      },
+      {
+        "number": "55",
+        "score": 1.0,
+        "media_time": 750.671,
+        "known_at": 751.215
+      },
+      {
+        "number": "55",
+        "score": 1.0,
+        "media_time": 751.249,
+        "known_at": 751.283
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 746.728,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 749.447,
+        "known_at": 749.957,
+        "leader": "55",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 749.447,
+        "known_at": 750.603,
+        "leader": "55",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 750.671,
+        "known_at": 751.215,
+        "leader": "55",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 751.249,
+        "known_at": 751.283,
+        "leader": "55",
+        "status": "plausible"
+      }
+    ]
+  },
+  {
+    "run_id": "20261028T182900-a45e55",
+    "track_id": 58,
+    "reported_true_bib": "60",
+    "visual_basis": "operator observation; logs verified",
+    "video": "2026-10-25_08-30-05-896432.mp4",
+    "config_version": "e3a2f130e4d2f4c82004574efb0ce43676f2b8da5e44b2774f2641382f7ba9a7",
+    "readings": [
+      {
+        "number": "60",
+        "score": 0.7557,
+        "media_time": 779.188,
+        "known_at": 779.528
+      },
+      {
+        "number": "60",
+        "score": 1.0,
+        "media_time": 779.8,
+        "known_at": 780.343
+      },
+      {
+        "number": "60",
+        "score": 1.0,
+        "media_time": 781.023,
+        "known_at": 781.261
+      },
+      {
+        "number": "60",
+        "score": 0.9974,
+        "media_time": 781.567,
+        "known_at": 781.907
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 771.744,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 779.188,
+        "known_at": 779.528,
+        "leader": "60",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 779.8,
+        "known_at": 780.343,
+        "leader": "60",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 781.023,
+        "known_at": 781.261,
+        "leader": "60",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 781.567,
+        "known_at": 781.907,
+        "leader": "60",
+        "status": "plausible"
+      }
+    ]
+  },
+  {
+    "run_id": "20261028T182900-a45e55",
+    "track_id": 61,
+    "reported_true_bib": "53",
+    "visual_basis": "operator observation; logs verified",
+    "video": "2026-10-25_08-30-05-896432.mp4",
+    "config_version": "e3a2f130e4d2f4c82004574efb0ce43676f2b8da5e44b2774f2641382f7ba9a7",
+    "readings": [
+      {
+        "number": "53",
+        "score": 0.8539,
+        "media_time": 780.751,
+        "known_at": 781.261
+      },
+      {
+        "number": "53",
+        "score": 1.0,
+        "media_time": 780.445,
+        "known_at": 781.261
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 771.812,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 780.751,
+        "known_at": 781.261,
+        "leader": "53",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 780.751,
+        "known_at": 781.261,
+        "leader": "53",
+        "status": "plausible"
+      }
+    ]
+  },
+  {
+    "run_id": "20261028T200600-890b51",
+    "track_id": 107,
+    "reported_true_bib": "207",
+    "visual_basis": "operator observation and two original stills reviewed by Codex",
+    "video": "2026-10-25_09-00-17-131900.mp4",
+    "config_version": "bb519826efdc472bdbe5c048f3a1afd8d04d93429229df89d8d87d81c006b059",
+    "readings": [
+      {
+        "number": "207",
+        "score": 1.0,
+        "media_time": 481.522,
+        "known_at": 481.998
+      },
+      {
+        "number": "207",
+        "score": 0.9999,
+        "media_time": 481.25,
+        "known_at": 482.202
+      },
+      {
+        "number": "207",
+        "score": 1.0,
+        "media_time": 482.202,
+        "known_at": 482.712
+      },
+      {
+        "number": "207",
+        "score": 1.0,
+        "media_time": 482.814,
+        "known_at": 483.324
+      },
+      {
+        "number": "207",
+        "score": 1.0,
+        "media_time": 483.426,
+        "known_at": 483.901
+      },
+      {
+        "number": "207",
+        "score": 1.0,
+        "media_time": 484.071,
+        "known_at": 484.547
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 478.667,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 481.522,
+        "known_at": 481.998,
+        "leader": "207",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 481.522,
+        "known_at": 482.202,
+        "leader": "207",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 482.202,
+        "known_at": 482.712,
+        "leader": "207",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 482.814,
+        "known_at": 483.324,
+        "leader": "207",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 483.426,
+        "known_at": 483.901,
+        "leader": "207",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 484.071,
+        "known_at": 484.547,
+        "leader": "207",
+        "status": "plausible"
+      }
+    ]
+  },
+  {
+    "run_id": "20261028T200600-890b51",
+    "track_id": 112,
+    "reported_true_bib": "227",
+    "visual_basis": "operator observation and two original stills reviewed by Codex",
+    "video": "2026-10-25_09-00-17-131900.mp4",
+    "config_version": "bb519826efdc472bdbe5c048f3a1afd8d04d93429229df89d8d87d81c006b059",
+    "readings": [
+      {
+        "number": "7",
+        "score": 1.0,
+        "media_time": 483.731,
+        "known_at": 484.241
+      },
+      {
+        "number": "227",
+        "score": 1.0,
+        "media_time": 484.411,
+        "known_at": 484.615
+      },
+      {
+        "number": "227",
+        "score": 1.0,
+        "media_time": 484.955,
+        "known_at": 485.431
+      }
+    ],
+    "states": [
+      {
+        "type": "bib_candidates_changed",
+        "media_time": null,
+        "known_at": 479.891,
+        "leader": null,
+        "status": "no_reading"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 483.731,
+        "known_at": 484.241,
+        "leader": "7",
+        "status": "unresolved"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 484.411,
+        "known_at": 484.615,
+        "leader": "227",
+        "status": "plausible"
+      },
+      {
+        "type": "bib_candidates_changed",
+        "media_time": 484.955,
+        "known_at": 485.431,
+        "leader": "227",
+        "status": "plausible"
+      }
+    ]
+  }
+]

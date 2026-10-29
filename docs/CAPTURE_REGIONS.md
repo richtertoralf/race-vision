@@ -150,6 +150,28 @@ Stillstand höchstens 0,02 Bildhöhen/s. Weglänge statt Nettoabstand verhindert
 dass Hin-und-her-Bewegung fälschlich als Stillstand gilt. Unklare Richtung bei
 sehr kleiner Nettobewegung verhindert ein willkürliches Richtungsgate.
 
+**Bedeutung der Richtungstoleranz:** `angle_tolerance=60` bedeutet maximal
+60° Abweichung auf jeder Seite des eingezeichneten Sollpfeils, insgesamt einen
+120°-Sektor im Bild. 0° ist gleichgerichtet, 90° quer, 180° entgegengesetzt.
+Es ist keine Kameraneigung oder Perspektivkorrektur. `RegionEvaluator.evaluate`
+verwendet den Boxfußpunkt `(Mitte x, untere y-Kante)`, normiert auf Bildbreite/-höhe.
+Der Nettovektor reicht vom ältesten gehaltenen zum aktuellen Punkt des Fensters;
+das Fenster hält auch den unmittelbar vor seiner Grenze liegenden Messpunkt.
+Horizontal wird für den Winkel mit `Bildbreite/Bildhöhe` korrigiert. Berechnung:
+`acos(dot(v, soll) / (norm(v) * norm(soll))) <= angle_tolerance`.
+Pfadgeschwindigkeit für Tempo/Stillstand und Nettovektor für Richtung sind getrennt.
+Bei weniger als drei Punkten/zu kurzer Beobachtung oder Nettogeschwindigkeit
+≤0,01 Bildhöhen/s bleibt die Richtung unklar, nicht endgültig ausgeschlossen.
+
+Bei mehreren Bereichen genügt ein relevanter Bereich (ODER). Die SVG-Farbe und
+der Bewegungsstrahl werden nominell aus derselben `decision` des Analysepakets
+gezeichnet. Ein beobachteter Widerspruch muss mit Run, Medienzeit und aktiver
+Konfigurationsversion geprüft werden. Boxschwankungen können den Fußpunkt
+verändern; ob sie den Linda-Fall verursachen, ist in[#63](https://github.com/richtertoralf/race-vision/issues/63)
+noch offen. ±60° kann auch eine stark seitliche Bildbewegung zulassen. Bei
+späteren Änderungen seitliche Skatingbewegungen berücksichtigen, keine ungeprüfte
+Verschärfung. [Gespeicherte Linda-Prüfpunkte](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md#richtungsbefunde-dokumentiert-ursache-weiterhin-offen-63).
+
 BibFlow bewertet jede Beobachtung neu. Eindeutige Irrelevanz vermeidet Bild-/
 Basisaufträge; `avoided_base` zählt sonst durch CapturePolicy geplante Basisjobs,
 nicht spekulative Nachfass-OCR. Alle Personenboxen bleiben für Attribution

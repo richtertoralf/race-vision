@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-29T11:21:57.157916+00:00",
+  "staged_files": 21,
+  "bytes": 180386,
+  "local_links_checked": 231,
+  "unresolved_links": [],
+  "application_changes": false,
+  "images_or_videos_staged": false,
+  "oversized_files": false,
+  "credential_pattern_hits": false,
+  "ci": "no .github/workflows in repository; main not protected; local checks required",
+  "v3_cases_reproduced": 15,
+  "existing_unit_tests_passed": 23
+}

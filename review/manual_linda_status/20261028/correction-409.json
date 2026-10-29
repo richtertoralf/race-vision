@@ -1,0 +1,360 @@
+{
+  "run_id": "20261028T205556-0d92c9",
+  "track_id": 3,
+  "video": "2026-10-25_10-00-27-341522.mp4",
+  "source_location": "/var/lib/mediamtx/recordings/course-live",
+  "config_version": "7d27b60e4d4b7d5ecfb6f0aef49668e229c64e41f6c612e9ea2867a8a3e68f12",
+  "raw_events_sha256": "8f6f0d2bcb4457816744c54c3025f6601cd2d2b3a0bafe18bbc0e03e1a58e154",
+  "visual_basis": "operator observation of visible 409; not independently re-reviewed in consolidation",
+  "events": [
+    {
+      "type": "bib_candidates_changed",
+      "media_time": null,
+      "known_at": 469.184,
+      "leader": null,
+      "status": "no_reading",
+      "candidates": []
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 476.322,
+      "known_at": 476.628,
+      "number": "109",
+      "score": 0.9999
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 476.322,
+      "known_at": 476.628,
+      "leader": "109",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "109",
+          1,
+          1.0
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 476.05,
+      "known_at": 476.764,
+      "number": "19",
+      "score": 0.9994
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 476.322,
+      "known_at": 476.764,
+      "leader": "109",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "109",
+          1,
+          1.0
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 476.934,
+      "known_at": 477.375,
+      "number": "109",
+      "score": 0.9155
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 476.934,
+      "known_at": 477.375,
+      "leader": "109",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "109",
+          2,
+          1.915
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 477.477,
+      "known_at": 477.613,
+      "number": "109",
+      "score": 0.9996
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 477.477,
+      "known_at": 477.613,
+      "leader": "109",
+      "status": "plausible",
+      "candidates": [
+        [
+          "109",
+          3,
+          2.915
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 477.749,
+      "known_at": 478.021,
+      "number": "09",
+      "score": 1.0
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 477.477,
+      "known_at": 478.021,
+      "leader": "109",
+      "status": "plausible",
+      "candidates": [
+        [
+          "109",
+          4,
+          3.915
+        ],
+        [
+          "09",
+          1,
+          1.0
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 478.293,
+      "known_at": 478.531,
+      "number": "09",
+      "score": 0.9995
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 477.477,
+      "known_at": 478.531,
+      "leader": "109",
+      "status": "plausible",
+      "candidates": [
+        [
+          "109",
+          5,
+          4.915
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 479.381,
+      "known_at": 479.687,
+      "number": "409",
+      "score": 0.9999
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 477.477,
+      "known_at": 479.687,
+      "leader": "109",
+      "status": "plausible",
+      "candidates": [
+        [
+          "109",
+          5,
+          4.915
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "409",
+          1,
+          1.0
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 479.925,
+      "known_at": 480.231,
+      "number": "409",
+      "score": 1.0
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 477.477,
+      "known_at": 480.231,
+      "leader": "109",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "109",
+          3,
+          2.915
+        ],
+        [
+          "409",
+          2,
+          2.0
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 480.469,
+      "known_at": 480.536,
+      "number": "409",
+      "score": 1.0
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 480.469,
+      "known_at": 480.536,
+      "leader": "409",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "409",
+          3,
+          3.0
+        ],
+        [
+          "109",
+          3,
+          2.915
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 481.012,
+      "known_at": 481.284,
+      "number": "409",
+      "score": 1.0
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 481.012,
+      "known_at": 481.284,
+      "leader": "409",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "409",
+          4,
+          4.0
+        ],
+        [
+          "109",
+          3,
+          2.915
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    },
+    {
+      "type": "bib_reading",
+      "media_time": 481.556,
+      "known_at": 481.794,
+      "number": "409",
+      "score": 1.0
+    },
+    {
+      "type": "bib_candidates_changed",
+      "media_time": 481.556,
+      "known_at": 481.794,
+      "leader": "409",
+      "status": "unresolved",
+      "candidates": [
+        [
+          "409",
+          5,
+          5.0
+        ],
+        [
+          "109",
+          3,
+          2.915
+        ],
+        [
+          "09",
+          2,
+          1.999
+        ],
+        [
+          "19",
+          1,
+          0.999
+        ]
+      ]
+    }
+  ]
+}

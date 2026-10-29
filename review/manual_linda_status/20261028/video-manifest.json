@@ -1,0 +1,18 @@
+[
+  {
+    "key": "early",
+    "path": "/home/tori/race-vision-linda-videos/course-live/2026-10-25_08-30-05-896432.mp4",
+    "sha256": "505062eb3d4ca88cfe940233e1e6bd1c5cb8f0aff32b311e6904d2ac5943a6b3",
+    "bytes": 1884497109,
+    "changed": false,
+    "published": false
+  },
+  {
+    "key": "late",
+    "path": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-00-17-131900.mp4",
+    "sha256": "5690e34eaccab06d3fade4626a28487561b4e93be2e645d3ce88d910ed1f2196",
+    "bytes": 315530748,
+    "changed": false,
+    "published": false
+  }
+]

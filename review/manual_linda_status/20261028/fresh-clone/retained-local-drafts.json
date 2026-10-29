@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/home/tori/race-vision/review/live_v2_run.py",
+    "sha256": "7938977245977d75570c2b2fb1e3b8f937b5c69452457ad10f05276bf8e32ab8",
+    "bytes": 7530,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/docs/DEVELOPMENT.md",
+    "sha256": "b9090acac3f0cf5d2abec8d9a865c61e9abc2ef4cb748f92427b68fa7da1eb02",
+    "bytes": 15431,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/docs/INDEX.md",
+    "sha256": "5621af6b152a4e38a602c521c374c0199af0211f8041cecf776be863594798d9",
+    "bytes": 6962,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/docs/LIVE.md",
+    "sha256": "2c6f94fca0f6c59f867c4dc651ad4619ccf139daa7cbf88797285d7567a44e86",
+    "bytes": 57851,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/racevision/static/monitor.css",
+    "sha256": "b36aa2efaa0c8915fff0e21f147860a7a8db7c56be2b7e9bc1e71759edeec95e",
+    "bytes": 6248,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/racevision/static/monitor.html",
+    "sha256": "71fead25ff4e84eaffd8ccaad631135faea555e47ee44f318f96958021d8df25",
+    "bytes": 4041,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/racevision/static/monitor.js",
+    "sha256": "027b54bd5813b87a03844a2f567c334f2178ea1c96e6b81499a1057c4734d5dd",
+    "bytes": 21954,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  },
+  {
+    "path": "/home/tori/race-vision-overlay-0.1.4/review/test_live_monitor.cjs",
+    "sha256": "4823524bbee6e69acc9756531142dd5dec732c3b3c3a01ba15b374523ba08db3",
+    "bytes": 17608,
+    "disposition": "historical draft retained locally; not a runtime dependency of tested main"
+  }
+]

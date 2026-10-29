@@ -5,6 +5,12 @@ steht in den Fachdokumenten ([Übersicht](INDEX.md)).
 
 ## Neuer Linux-Entwicklungsrechner: konkreter Einstieg
 
+Am29.10.2026 nach PR64 mit frischem GitHub-main-Clone geprüft:
+**369 Regressionstests,15 gespeicherte v3-Zustände und tatsächlicher Dateidienst
+mit neu geladenen Modellen erfolgreich**. Isolation, Paket-/Gewichtshashes,
+Fehlversuche und Grenzen stehen im
+[Übergabenachweis](../review/manual_linda_status/20261028/fresh-clone/README.md).
+
 Voraussetzungen: Linux x86_64, Python3.12–3.14, mehrere GB freier Speicher für
 CPU-Pakete/Modelle, Zugriff auf das private Repository sowie Internet beim
 Erstaufbau. Die Anwendung benötigt für Dateiquellen keinen lokalen MediaMTX-
@@ -25,7 +31,7 @@ export PYTHONNOUSERSITE=1
 unset PYTHONPATH
 .venv/bin/python -m pip --isolated install --index-url https://download.pytorch.org/whl/cpu \
   $(grep -hoE '^torch(vision)?==[^ ]+' requirements.txt requirements-ocr.txt)
-.venv/bin/python -m pip --isolated install --index-url https://pypi.org \
+.venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple \
   -r requirements.txt -r requirements-ocr.txt
 .venv/bin/python -m pip check
 ```

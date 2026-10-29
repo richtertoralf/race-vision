@@ -22,6 +22,13 @@ Stand29.10.2026: Anwendungscode aus PR#62 (`d37d9a1`); dokumentierter main-Stand
 vor dieser reinen Dokumentationskonsolidierung `82f876c`. Aktuellen HEAD und Dienste
 bei Arbeitsbeginn prüfen. **Stabilisieren, kein Neubau.**
 
+Dokumentationsmerge PR64: `52ba738`; anschließend frischer GitHub-main-Clone mit
+eigener Python-Umgebung und frisch bezogenen Modellen geprüft. **369 Tests und
+Dateidienst erfolgreich**, keine privaten Videos nötig. Konkrete
+[Einrichtung](DEVELOPMENT.md#neuer-linux-entwicklungsrechner-konkreter-einstieg) und
+[Abnahmenachweis samt Grenzen](../review/manual_linda_status/20261028/fresh-clone/README.md).
+Die Folgekorrektur betrifft nur die Installationsanleitung und diesen Nachweis.
+
 1. [Manuelle Bestandsaufnahme](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md):
    Ist-Stand, positive/negative Fälle und offene Abnahme. Primärer Befundbericht.
 2. [Architektur](PIPELINE.md), [BIB-Evidenz](BIB_EVIDENCE.md) und

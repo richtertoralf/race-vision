@@ -1,0 +1,470 @@
+{
+  "started_at": "2026-10-29T14:00:09.927344+00:00",
+  "source": "debug/dev/videos/test.mp4",
+  "prior_attempts": "Two smoke-client attempts used GET for acquisition/pause; server correctly returned HTTP400. Corrected to POST with {}. Application unchanged.",
+  "open": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T135928-01d1e4",
+    "connected": false,
+    "source_open": true,
+    "capture_enabled": false,
+    "mode": "test",
+    "generation": 5,
+    "config_version": null,
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T135928-01d1e4",
+    "media_paused": false,
+    "media_time": 11.9,
+    "busy": false,
+    "pending_source": true,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": "end of stream",
+    "suggested_config": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    }
+  },
+  "resume": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T135928-01d1e4",
+    "connected": false,
+    "source_open": true,
+    "capture_enabled": true,
+    "mode": "test",
+    "generation": 6,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T135928-01d1e4",
+    "media_paused": false,
+    "media_time": 11.9,
+    "busy": false,
+    "pending_source": true,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": "end of stream"
+  },
+  "analysis_view": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": true,
+    "mode": "test",
+    "generation": 6,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T140010-54de9e",
+    "media_paused": false,
+    "media_time": 0.4,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null,
+    "width": 640,
+    "height": 360,
+    "image_time": 0.0,
+    "image_position": 0.0,
+    "image_run_id": "20261029T140010-54de9e",
+    "tracks": [],
+    "image_kind": "analysis",
+    "image_present": true
+  },
+  "status": {
+    "api_version": "1",
+    "service": "race-vision",
+    "version": "0.1.4",
+    "commit": "52ba738",
+    "branch": "main",
+    "dirty": false,
+    "source": {
+      "id": "file-ad74f3bc3284",
+      "url": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "kind": "file",
+      "server": null,
+      "port": 554,
+      "stream": "home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "rtsp_transport": "tcp",
+      "connected": true,
+      "state": "connected",
+      "error": null,
+      "reconnects": 0,
+      "last_frame_at": "2026-10-29T14:00:10.350Z",
+      "last_connected_at": "2026-10-29T14:00:10.051Z",
+      "run_id": "20261029T140010-54de9e",
+      "width": 640,
+      "height": 360,
+      "live_edge": 0.4,
+      "frames_received": 5
+    },
+    "profile": null,
+    "configuration": {
+      "path": "/home/tori/race-vision-handoff-20261029/debug/dev/development.yml",
+      "api": {
+        "enabled": true,
+        "listen": "127.0.0.1",
+        "port": 18782
+      },
+      "analysis": {
+        "device": "cpu",
+        "threads": 2,
+        "max_rate_hz": 4.0
+      },
+      "bib": {
+        "extractor": "doctr"
+      },
+      "scene": {
+        "file": "",
+        "near_zone": ""
+      },
+      "storage": {
+        "dir": "/home/tori/race-vision-handoff-20261029/debug/dev/data"
+      }
+    },
+    "bib_counts": {
+      "scope": "production only",
+      "readings": 0,
+      "plausible_tracks": 0
+    },
+    "resources": {
+      "sampled_at": 1793282409.8204522,
+      "host": {
+        "cpu_percent": 0.7,
+        "memory_percent": 23.4,
+        "memory_used_bytes": 3586260992,
+        "memory_total_bytes": 15300591616,
+        "cpu_temperature_c": null
+      },
+      "process": {
+        "pid": 1439081,
+        "cpu_percent": 0,
+        "memory_rss_bytes": 951013376,
+        "memory_percent": 6.2
+      }
+    },
+    "started_at": "2026-10-29T11:33:27.501Z",
+    "now": "2026-10-29T14:00:10.476Z",
+    "pipeline": {
+      "running": true,
+      "analysis_frames": 1,
+      "extractor": "doctr",
+      "reader": "FastDoctrSpotter",
+      "worker": "idle"
+    },
+    "monitoring": {
+      "enabled": false,
+      "publish_url": null,
+      "publish_url_derived": true
+    },
+    "events": {
+      "epoch": "370a5911ec70",
+      "latest_sequence": 5
+    },
+    "telemetry": {
+      "time": "2026-10-29T14:00:09.820Z",
+      "run_id": "20261029T135928-01d1e4",
+      "live_edge": 11.9,
+      "resources": {
+        "sampled_at": 1793282409.8204522,
+        "host": {
+          "cpu_percent": 0.7,
+          "memory_percent": 23.4,
+          "memory_used_bytes": 3586260992,
+          "memory_total_bytes": 15300591616,
+          "cpu_temperature_c": null
+        },
+        "process": {
+          "pid": 1439081,
+          "cpu_percent": 0,
+          "memory_rss_bytes": 951013376,
+          "memory_percent": 6.2
+        }
+      },
+      "source": {
+        "connected": false,
+        "frames_received": 120,
+        "fps_received": 0.0,
+        "frames_replaced": 81
+      },
+      "analysis": {
+        "frames": 38,
+        "fps": 0.0,
+        "lag_s": 0.1,
+        "rate_skipped": 1
+      },
+      "tracks": {
+        "active": 0,
+        "confirmed": 0,
+        "plausible": 0,
+        "unresolved": 0,
+        "retained": 0
+      },
+      "moments": {
+        "base": 0,
+        "reserve": 0,
+        "reserve_held": 0,
+        "reserve_taken": 0,
+        "reserve_evicted": 0,
+        "reserve_released": 0
+      },
+      "jobs": {
+        "pending": {
+          "base": 0,
+          "follow_up": 0
+        },
+        "pending_tracks": 0,
+        "backlog_s": {
+          "base": null,
+          "follow_up": null
+        },
+        "oldest_pending_s": null,
+        "deadline_margin_s": {
+          "15": 15.0,
+          "60": 60.0
+        },
+        "outcomes": {},
+        "done_per_s": 0.0,
+        "submitted_per_s": 0.0,
+        "service_s": null,
+        "age_at_start_s": null,
+        "load": null
+      }
+    }
+  },
+  "pause": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": false,
+    "mode": "test",
+    "generation": 7,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T140010-54de9e",
+    "media_paused": false,
+    "media_time": 0.4,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null
+  },
+  "paused_view": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": false,
+    "mode": "test",
+    "generation": 7,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T140010-54de9e",
+    "media_paused": false,
+    "media_time": 0.8,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null,
+    "width": 640,
+    "height": 360,
+    "image_time": 0.8,
+    "image_position": 0.8,
+    "image_run_id": null,
+    "tracks": [],
+    "image_kind": "preview",
+    "image_present": true
+  },
+  "paused_view_later": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": false,
+    "mode": "test",
+    "generation": 7,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T140010-54de9e",
+    "media_paused": false,
+    "media_time": 1.4,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null,
+    "width": 640,
+    "height": 360,
+    "image_time": 1.4,
+    "image_position": 1.4,
+    "image_run_id": null,
+    "tracks": [],
+    "image_kind": "preview",
+    "image_present": true
+  },
+  "resume2": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": true,
+    "mode": "test",
+    "generation": 8,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "20261029T140010-54de9e",
+    "media_paused": false,
+    "media_time": 1.4,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null
+  },
+  "new_section_view": {
+    "source": {
+      "kind": "file",
+      "value": "/home/tori/race-vision-handoff-20261029/debug/dev/videos/test.mp4",
+      "id": "file-ad74f3bc3284",
+      "start": 0.0,
+      "pts_offset": 0.0,
+      "duration": 12.0,
+      "fps": 10.0
+    },
+    "source_key": "0a11d65abcec6d44bcb0aac3261e46399990d417bf47b55e3f86a12cc8015de5",
+    "connection_id": "20261029T140010-54de9e",
+    "connected": true,
+    "source_open": true,
+    "capture_enabled": true,
+    "mode": "test",
+    "generation": 8,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "active": {
+      "version": 1,
+      "areas": [],
+      "motion_window": 1.0,
+      "min_observation": 0.3,
+      "max_gap": 1.0
+    },
+    "run_id": "4fa5e5fd3ac440e89f3e3d32e7cceb3f",
+    "media_paused": false,
+    "media_time": 1.9,
+    "busy": false,
+    "pending_source": false,
+    "configured_live_url": "rtsp://127.0.0.1:8554/not-used",
+    "error": null,
+    "width": 640,
+    "height": 360,
+    "image_time": 1.6,
+    "image_position": 1.6,
+    "image_run_id": "4fa5e5fd3ac440e89f3e3d32e7cceb3f",
+    "tracks": [],
+    "image_kind": "analysis",
+    "image_present": true
+  },
+  "assertions": "passed"
+}

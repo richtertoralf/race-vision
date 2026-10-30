@@ -47,7 +47,13 @@ Inhalte sind unverändert und über SHA-256 prüfbar):
 | `ski-start-20261006/` | Ski-Start-Test: native Aufnahmen, OCR-Review | `~/race-vision-ski-start-20261006/` |
 | `e0/`, `e1/` | Experimente E0/E1: Material, Ground Truth, Auswertung | `~/race-vision-e0/`, `~/race-vision-e1/` |
 | `live-test-0.1.2/` | Lauf- und Systemprotokolle des Livetests 0.1.2 | `~/20260927T215138-118a3a/`, `~/lt-0.1.2/` |
-| `dev/` | `development.yml` und Laufdaten der Entwicklungsinstanz | `~/race-vision-region-workbench/` |
+| `linda/recherche-20261025/` | Recherche zu externen BIB-/OCR-Projekten (READMEs, Lizenzen, Modellangaben) | `~/race-vision-linda-recherche/` |
+| `linda/benchmark-pr50/` | Offline-Benchmarkläufe zu PR #50 (Plausibilitätsregeln) | `debug/` im Worktree `~/race-vision-linda-benchmark/` |
+| `linda/combined-pipeline-pr57/` | Eingaben, Replays und Screening der kombinierten BIB-Meldungen zu PR #57 | `debug/` im Worktree `~/race-vision-linda-gesamttest/` |
+| `live-v2/checkout-experiments/` | Patches, Preview-Fix und Statusdateien des Livetests v2, nicht versioniert | `~/race-vision/experiments/live-v2/` |
+| `field-0.1.3-20261007/` | Feldtest- und Release-Nachweise 0.1.3 (Readiness, Smoke-Tests, v7-Regression) | `~/race-vision/debug/` |
+| `participant-overlay-0.1.4/` | Browser-Screenshots und Beobachtungen zum Teilnehmer-Overlay (PR #71) | `debug/` in `~/race-vision-overlay-0.1.4/` |
+| `dev/` | `development.yml` und Laufdaten der Entwicklungsinstanz; `development-before-20261030.yml` und `server-20261029.log` aus der alten Einrichtung | `~/race-vision-region-workbench/` |
 
 Die Originalvideos liegen nur hier und nicht auf GitHub; ein unabhängiges
 Backup besteht nicht. Was zusätzlich als LFS-Archiv gesichert ist, steht im

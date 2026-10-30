@@ -18,6 +18,7 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  await page.route('**/api/v1/capture/acquisition/resume',r=>{resumeRequest=r.request().postDataJSON();if(resumeError)return r.fulfill({status:400,json:{error:'Resume rejected for test'}});Object.assign(config,resumeRequest.config);captureMode=resumeRequest.mode;phase='running';return r.fulfill({json:session()});});
  await page.route('**/api/v1/capture/acquisition/pause',async r=>{pauseCalls++;if(pauseGate)await pauseGate;if(pauseError)return r.fulfill({status:503,json:{error:'Pause rejected for test'}});phase='paused';return r.fulfill({json:session()});});
  await page.route('**/api/v1/capture/disconnect',r=>{phase='none';return r.fulfill({json:session()});});
+ await page.route('**/api/v1/capture/acquisition/reset',r=>{phase='ready';captureMode='test';config.areas=[];return r.fulfill({json:session()});});
  const event=(sequence,type,fields={})=>({sequence,type,source_id:'course',run_id:run,mode:'test',track_id:1,media_time:1.5,known_at:3.5,recorded_at:'2026-10-28T10:00:03.500Z',...fields});
  const reading=(n,number,score=.96)=>event(n,'bib_reading',{number,score,producer:'test-reader',reason:'query_person',query_track_id:1});
  const changed=(n,leader,status)=>event(n,'bib_candidates_changed',{leader,status,candidates:[[leader,2,1.8]]});
@@ -35,16 +36,16 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  // A persisted last-run polygon must not appear on the empty startup screen.
  const savedArea={id:'saved',name:'Saved area',enabled:true,polygon:[[.1,.1],[.9,.1],[.9,.9],[.1,.9]],direction:[[.3,.5],[.6,.5]],angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null};
  config.areas=[savedArea];
- await page.goto(base+'/monitor');await expect(page.locator('#workflowState')).toHaveText('Keine Quelle');
+ await page.goto(base+'/monitor');await expect(page.locator('#workflowState')).toHaveText('QUELLE GETRENNT');
  await expect(page.locator('#overlay')).toBeHidden();expect(config.areas).toEqual([savedArea]);
  // Opening the source makes its geometry visible and editable, without deleting it.
  await page.locator('#sourceKind').selectOption('rtsp');await page.locator('#openSource').click();
- await expect(page.locator('#overlay')).toBeVisible();await expect(page.locator('#overlay polygon[data-area="saved"]')).toBeVisible();
+ await expect(page.locator('#overlay')).toBeVisible();await expect(page.locator('#overlay polygon[data-area="saved"]')).toHaveCount(0);
  await page.locator('#sourceSummary').click();await page.locator('#disconnectSource').click();
- await expect(page.locator('#workflowState')).toHaveText('Keine Quelle');await expect(page.locator('#overlay')).toBeHidden();expect(config.areas).toEqual([savedArea]);
+ await expect(page.locator('#workflowState')).toHaveText('QUELLE GETRENNT');await expect(page.locator('#overlay')).toBeHidden();expect(config.areas).toEqual([savedArea]);
  config.areas=[];
 
- await page.locator('#sourceKind').selectOption('rtsp');await page.locator('#openSource').click();await expect(page.locator('#workflowState')).toHaveText('Quelle bereit');
+ await page.locator('#sourceKind').selectOption('rtsp');await page.locator('#openSource').click();await expect(page.locator('#workflowState')).toHaveText('QUELLE BEREIT – Erfassung noch nicht gestartet');
  await page.locator('#captureResume').click();await expect(page.locator('#overlay text')).toContainText('BIB 507');
  events=[reading(1,'107',.7),changed(2,'107','unresolved'),reading(3,'507'),changed(4,'507','plausible'),event(5,'bib_plausible',{bib:'507'})];
  await expect(page.locator('#recentObservations')).toContainText('BIB 507');
@@ -55,7 +56,7 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  await page.locator('#bibReviewReading').selectOption('0');await expect(page.locator('#bibReviewInfo')).toContainText('Original-Lesung 107');
  await expect(page.locator('#bibReviewInfo')).toContainText('Personenbox dieses Bilds');
  await page.screenshot({path:out+'/bib-inspection.png'});
- await page.locator('#closeBibReview').click();await expect(page.locator('#workflowState')).toHaveText('Erfassung läuft');
+ await page.locator('#closeBibReview').click();await expect(page.locator('#workflowState')).toHaveText('TESTBETRIEB – keine API-Ausgabe');
  await page.locator('#openDiagnostics').click();
  await expect(page.locator('#session-observations')).toContainText('Korrektur 107 → 507');await expect(page.locator('#session-observations')).toContainText('OCR-Score 0.96');await expect(page.locator('#session-observations li')).toHaveCount(5);
  await expect(page.locator('#session-resources')).toContainText('174.50 %');await expect(page.locator('#session-configuration')).not.toContainText('private-user');
@@ -108,7 +109,7 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
   release();pauseGate=null;await expect(page.locator('#regionEditor')).toBeVisible();
   await expect(page.locator('#newArea')).toBeEnabled();await expect(page.locator('#captureResume')).toHaveText('Übernehmen & Erfassung fortsetzen');
   await expect(page.locator('#operationMode')).toHaveValue('production');
-  await page.locator('#advancedRules').evaluate(e=>e.open=true);
+  await page.locator('#expertSettings').evaluate(e=>e.open=true);await page.locator('#advancedRules').evaluate(e=>e.open=true);
   await page.locator('#angle').fill('70');await page.locator('#angle').press('Tab');
   resumeError=true;await page.locator('#captureResume').click();await expect(page.locator('#notice')).toContainText('Resume rejected');
   await expect(page.locator('#angle')).toHaveValue('70');await expect(page.locator('#regionEditor')).toBeVisible();expect(config.areas[0].angle_tolerance).toBe(60);
@@ -191,6 +192,16 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
  await page.locator('#bibFilter').selectOption('plausible');await expect.poll(ids).toEqual([8]);
  await page.screenshot({path:out+'/bib-filters.png'});
  fs.writeFileSync(out+'/filter-results.json',JSON.stringify({combinations,historyEvents:events.length,checks:['late confirmation','revoked confirmation','competing OCR','identity reset','late old reading','exact-time relevance','retained-track hydration']},null,2));
+ for(const sourceKind of ['file','rtsp']){
+  kind=sourceKind;phase='running';captureMode='production';
+  await expect(page.locator('#workflowState')).toContainText('LIVE / PRODUKTIV');
+  page.once('dialog',d=>d.dismiss());await page.locator('#resetSetup').click();expect(phase).toBe('running');
+  page.once('dialog',d=>d.accept());await page.locator('#resetSetup').click();
+  await expect(page.locator('#workflowState')).toContainText('QUELLE BEREIT');await expect(page.locator('#operationMode')).toHaveValue('test');
+  await page.locator('#resetSetup').click();expect(phase).toBe('ready');
+  phase='paused';await expect(page.locator('#workflowState')).toContainText('ERFASSUNG PAUSIERT');
+  await page.locator('#resetSetup').click();await expect(page.locator('#workflowState')).toContainText('QUELLE BEREIT');
+ }
  await page.locator('#offlineWorkspace').click();await expect(page.locator('#offlinePanel')).toBeVisible();await expect(page.locator('#stage')).toBeVisible();
  await page.locator('#captureWorkspace').click();await expect(page.locator('#observationPanel')).toBeVisible();
  await page.setViewportSize({width:620,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(621);

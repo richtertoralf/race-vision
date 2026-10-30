@@ -7,7 +7,7 @@ const base=process.argv[2];
  const status=async()=>await(await page.request.get(base+'/api/v1/capture/session')).json();
  for(const path of ['/', '/monitor']){const r=await page.request.get(base+path);expect(await r.text()).toContain('id="captureResume"');}
  await page.goto(base+'/monitor');
- await expect(page.locator('#workflowState')).toContainText('Quelle bereit');
+ await expect(page.locator('#workflowState')).toContainText('QUELLE BEREIT');
  await expect(page.locator('#frame')).toHaveAttribute('src',/^data:image\/jpeg/);
  await page.locator('#captureResume').click();
  await expect(page.locator('#overlay .personBox')).toHaveCount(1);

@@ -148,6 +148,38 @@ class UnifiedSessionTest(unittest.TestCase):
         self.assertLess(view['image_position'],2)
         self.assertEqual(view['image_time']-view['image_position'],view['source']['pts_offset'])
 
+    def test_reset_preserves_connection_history_and_versions(self):
+        from .test_capture_regions import area
+        from .capture_regions import DEFAULT
+        for phase in ('ready','running','paused'):
+            if phase!='ready':
+                self.resume('production',[area()]);self.wait(lambda:self.w.view()['tracks'])
+                run=self.s.run_id;version=self.w.config_version
+                path=self.w.root/'config-versions'/f'{version}.json';snapshot=path.read_bytes()
+                meta=json.loads((self.root/'data/runs'/run/'run.json').read_text())
+                self.assertEqual(meta['config_version'],version)
+                self.assertTrue(meta['started_at']);self.assertEqual(meta['capture_regions'],self.w.active)
+                if phase=='paused':self.w.post('acquisition/pause',{})
+            connection=self.w.connection_id;t=self.w.view()['image_time']
+            result=self.w.post('acquisition/reset',{})
+            self.assertFalse(result['capture_enabled']);self.assertEqual(result['mode'],'test')
+            self.assertEqual(result['active'],DEFAULT);self.assertIsNone(result['config_version'])
+            self.assertEqual(self.w.connection_id,connection)
+            self.wait(lambda:self.w.view()['image_time']>t)
+            if phase!='ready':
+                self.wait(lambda:self.s.state.runs[run].ended_wall)
+                self.assertEqual(path.read_bytes(),snapshot)
+                self.assertTrue((self.root/'data/runs'/run/'run.json').exists())
+
+    @unittest.skipUnless(os.environ.get('PLAYWRIGHT_MODULE'),'Playwright required')
+    def test_operator_setup_browser(self):
+        server=serve(LiveApi(self.s.state,self.s.status,workbench=self.w),'127.0.0.1',0)
+        try:
+            proc=subprocess.run(['node',str(Path(__file__).resolve().parent.parent/'review/test_operator_setup.cjs'),
+                                 f'http://127.0.0.1:{server.server_port}'],capture_output=True,text=True,timeout=65)
+            self.assertEqual(proc.returncode,0,proc.stdout+'\n'+proc.stderr)
+        finally:server.shutdown();server.server_close()
+
     @unittest.skipUnless(os.environ.get('PLAYWRIGHT_MODULE'),'existing Playwright installation required')
     def test_unified_browser_capture_pause_resume_and_aliases(self):
         server=serve(LiveApi(self.s.state,self.s.status,workbench=self.w),'127.0.0.1',0)

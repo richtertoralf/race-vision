@@ -106,6 +106,7 @@ kann die Trennung nicht aufheben.
 | `GET view` | JPEG als Base64 und dazu passende Boxen/Tracks/BIBs; bei Erfassungspause neuestes Decoderbild ohne alte Overlays |
 | `POST source` | `{kind:"file",path,start}` oder `{kind:"rtsp",url}`; verbindet als pausierte Testerfassung und liefert `suggested_config` |
 | `POST acquisition/pause` | Sperrt neue KI-Arbeit und verspätete OCR-Veröffentlichung, Decoder bleibt verbunden |
+| `POST acquisition/reset` | Beendet die KI-Erfassung über die bestehende Abschnittsgrenze, setzt Regeln auf neutrale Defaults und Modus auf Test. Verbindung/Medienposition und gespeicherte Runs/Versionen bleiben erhalten. Kein automatischer Neustart der Erfassung. |
 | `POST acquisition/resume` | `{config,mode:"test"\|"production"}`; validiert, persistiert Snapshot und beginnt neuen Abschnitt; Fehler lässt Pause bestehen |
 | `POST media` | Datei: `{paused:true\|false}` oder `{seek:Sekunden}`; keine automatische Produktivfreigabe |
 | `POST disconnect` | Beendet Quelle und Erfassung |

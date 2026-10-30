@@ -1,0 +1,85 @@
+{
+  "base": "1f4ed58eceafc36e3430f6c9d8bc4248689cec8a",
+  "files": {
+    "docs/API.md": {
+      "bytes": 25186,
+      "sha256": "d33b073793e24e3b15be36d55d9fa12885856a923af73f3f69472274d24de061"
+    },
+    "docs/CAPTURE_REGIONS.md": {
+      "bytes": 28730,
+      "sha256": "9f8d22710d33f4e2e6a8847bc765363ca6a82cc43a3a418dc8b742f693db1df1"
+    },
+    "docs/ENTWICKLUNGSSTAND.md": {
+      "bytes": 27785,
+      "sha256": "8e9128b41ba7f043e23be57f0537e2fc8c311e87cbb5964fc78c7a95b94f97d7"
+    },
+    "docs/INDEX.md": {
+      "bytes": 9205,
+      "sha256": "6dca8fd99dfce1120d640bd7bc45acf5e14dfd3c7de30de3f0cc52b5a74adf1f"
+    },
+    "racevision/static/monitor.css": {
+      "bytes": 8797,
+      "sha256": "b7de8f981aa30a261141fd541b0c384f021ee4d77c3bd3fb6c372fd18a12ada8"
+    },
+    "racevision/static/monitor.html": {
+      "bytes": 14224,
+      "sha256": "907978bb7ff7ba816997fa68b1def8e12d0b838b024f2abaf190567cbe90a3cd"
+    },
+    "racevision/static/monitor.js": {
+      "bytes": 77472,
+      "sha256": "1bcbc5477599863436c367c14bc02302f79063a81708e5087b649453c6abe865"
+    },
+    "racevision/test_unified_session.py": {
+      "bytes": 11821,
+      "sha256": "e31257713bfcfcbba91e30f1e0b18136822b59585e099eb15f8612ebc0341409"
+    },
+    "racevision/test_workbench.py": {
+      "bytes": 17357,
+      "sha256": "130835d0e610e517ca11e97c09b363f51b76e7e2e3555e260f8f99101cc107d5"
+    },
+    "racevision/workbench.py": {
+      "bytes": 40788,
+      "sha256": "7b060e706056ffe311c7abdd72d178430b6468518b07232cb839ae48d9ec9f61"
+    },
+    "review/test_capture_gui.cjs": {
+      "bytes": 9013,
+      "sha256": "0ffed1bbe468bc9d4d4644b3e93473a1204b984e01d779a374a37d8c6c87d455"
+    },
+    "review/test_live_monitor.cjs": {
+      "bytes": 23032,
+      "sha256": "ee7b35d41e39852deb44931e1d998ec6bd83c9f64f6a1a4750a60ebb89b30a72"
+    },
+    "review/test_unified_capture.cjs": {
+      "bytes": 4205,
+      "sha256": "2513af6b75dae6688e4de36487287a9d1ed5704b5759f119928546083bbf8f8d"
+    },
+    "review/test_operator_setup.cjs": {
+      "bytes": 4525,
+      "sha256": "7237da33f4040ff737859adb3b1bbc296b63190b685732037df08e33866fb7a6"
+    },
+    "review/monitor_issue65/20261030/setup-1920.png": {
+      "bytes": 408711,
+      "sha256": "453a6967642b75028db9afde16cce164273927a1aa758acffcf1bb8765301744"
+    },
+    "review/monitor_issue65/20261030/REPORT.md": {
+      "bytes": 6466,
+      "sha256": "81e2f87874cb34296a042878099a06d4b9b7f158298d4e2e9305504f4a6e988d"
+    },
+    "review/monitor_issue65/20261030/setup-1366.png": {
+      "bytes": 250113,
+      "sha256": "83679e65f9eb7b1f5fbbfbdb1ae65d1bdab424b11e214abc407410c7b6df3015"
+    },
+    "review/monitor_issue65/20261030/tests.txt": {
+      "bytes": 466,
+      "sha256": "dfd9d76ac586c6d8923043d4515dadbd27a01de5602e2ddca09c9e355547ca95"
+    },
+    "review/monitor_issue65/20261030/test-history.json": {
+      "bytes": 11398,
+      "sha256": "1dfeeca78a8622b79328906aef8ef3d496f15af94286aa83c12a20f37c6e1a69"
+    },
+    "review/monitor_issue65/20261030/status-test.txt": {
+      "bytes": 98,
+      "sha256": "36d7d8b29902c51e0206554ab7fdcdf7862f9d33f9431b8197bf05352b4e724d"
+    }
+  }
+}

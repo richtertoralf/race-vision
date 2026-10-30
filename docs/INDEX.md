@@ -90,3 +90,5 @@ Ein Issue beschreibt eine Aufgabe, keinen implementierten Stand.
 | Linda: erste isolierte Personenzuordnungsprüfung, Objektbeleg und Mehrdeutigkeit (#43) | [LINDA_OWNERSHIP_PROBE_20261026.md](LINDA_OWNERSHIP_PROBE_20261026.md) |
 
 - [GUI-Abschluss und vorhandene Linda-Ergebnisse, 28.10.2026](GUI_LINDA_ABSCHLUSS_20261028.md): Konsolidierung, Regression und begrenzte Bestandsbewertung.
+
+Issue65: [Prüfnachweis der Bedienvereinfachung](../review/monitor_issue65/20261030/REPORT.md); primäre Bedienanleitung weiterhin [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md).

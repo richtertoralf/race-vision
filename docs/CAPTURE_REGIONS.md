@@ -4,39 +4,61 @@ Umsetzung von #48; ersetzt drei feste Einsatzprofile. Zielstellung:
 [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md). Diese Erweiterung verbessert
 nicht automatisch OCR oder die physische Trackidentität (#41–#43).
 
-## Monitor: kompakter Bedienablauf (2026-10-28)
+## Monitor: Bedienablauf für den Wettkampfbetrieb
 
-**Einziger regulärer GUI-Endpunkt: `/monitor`.** `/` und `/monitor/` leiten
-per HTTP 302 dorthin weiter. `/capture`, `/capture/` und alte Capture-Assets
-sind entfernt, auch keine Weiterleitung mehr (GET 404, HEAD 405). Die internen
-`/api/v1/capture/*` bleiben unverändert. Es gibt nur eine HTML-/CSS-/JavaScript-Oberfläche.
+**Einziger GUI-Endpunkt: `/monitor`.** `/capture` und alte Capture-Assets bleiben
+entfernt. Die internen APIs und die Erkennungskomponenten werden weiterverwendet.
 
-Die Standardansicht hat links Quelle und Bereiche, mittig das Videobild und
-rechts aktuelle BIB-Beobachtungen. Oben stehen Zustand und nächste Hauptaktion.
-Bei Desktopgrößen 1920 × 1080 und 1366 × 768 bleibt die Hauptseite ohne vertikales
-Scrollen bedienbar. Linkes/rechtes Paneel besitzen eigene Scrollbereiche; das
-Videobild bleibt sichtbar. Kleinere Fenster erhalten eine gestapelte Ansicht.
+Links wird von oben nach unten eingerichtet: **Videoquelle → Erfassungsbereich
+(optional) → Bewegungsrichtung (optional) → Betriebsmodus → Erfassung starten**.
+Moduswahl und Start/Fortsetzen stehen fest **links unten**. Quellenliste und
+Einstellungen scrollen darüber separat. Auf1920×1080 und1366×768 bleibt das
+Videobild sichtbar, ohne Scrollen der Hauptseite.
 
-| Zustand | Bedienung | Hauptaktion |
-|---|---|---|
-| Keine Quelle | Datei aus der Ablage oder RTSP-Kamera auswählen | **Quelle öffnen** |
-| Quelle bereit | Bereich zeichnen, optional Richtung wählen; Test-/Produktivmodus festlegen | **Erfassung starten** |
-| Erfassung läuft | Personenboxen, Track-IDs und BIBs beobachten; aktive Bereiche sind gesperrt | **Bereich bearbeiten** pausiert die KI und öffnet den Editor |
-| Erfassung pausiert | Bereiche bearbeiten; Vorschau läuft weiter | **Übernehmen & Erfassung fortsetzen** |
+Jede neu geöffnete Datei/RTSP-Quelle beginnt mit neutralen Regeln: **gesamtes
+Bild, alle Richtungen**. Vorhandene quellbezogene Einstellungen und Vorlagen
+werden erhalten, aber niemals automatisch geladen. Eine bestehende laufende
+Sitzung beim Neuladen des Browsers wird dagegen mit ihren wirksamen Regeln angezeigt.
 
-Ohne geöffnete Quelle zeigt der Monitor keine gespeicherten Polygone oder
-Richtungspfeile. Sie bleiben für ihre Quellen erhalten und werden erst beim
-Öffnen der Quelle wieder sichtbar. Im Offline-Vergleich ist Geometrie auf einem
-ausgewählten Video weiterhin sichtbar und bearbeitbar.
+**Richtungsprüfung verwenden** funktioniert auch ohne gezeichnetes Polygon:
+Pfeilenden im Bild ziehen. Intern verwendet das vorhandene Regelwerk dazu eine
+Fläche über das gesamte Bild. Bei mehreren Polygonen gilt die Richtungswahl für
+den ausgewählten Bereich. Der blaue Pfeil ist die Sollrichtung; die voreingestellte
+Toleranz von±60° bezieht sich darauf, nicht auf Erdboden oder reale Geschwindigkeit.
+Der Richtungsalgorithmus wird dadurch nicht verändert.
 
-**Vorlagen verwalten** ist links auch ohne geöffnete Quelle erreichbar. Eine
-gespeicherte Vorlage im Auswahlfeld wählen und **Vorlage löschen** bestätigen.
-Das entfernt nur die benannte Vorlage, nicht den aktuellen Editorentwurf,
-aktive Regeln, zuletzt übernommene Einstellungen einer Quelle oder historische
-Erfassungsabschnitte. Abbrechen oder ein Serverfehler lässt die Auswahl bestehen.
-Speichern/Laden verändern den Editor und sind deshalb weiterhin nur bei
-bearbeitbarer Quelle beziehungsweise im Offline-Video verfügbar.
-[Prüfnachweis zu Leerbild und Vorlagenlöschung](../review/monitor_issue48/20261029/FOLLOWUP.md).
+Technische Parameter und die manuelle Vorlagenverwaltung stehen ausschließlich
+unter **Erweiterte Einstellungen**. Vorlagen können dort ausdrücklich gespeichert,
+geladen oder gelöscht werden. Im normalen Ablauf ist kein Name und kein Speichern
+notwendig. Start und Übernehmen/Fortsetzen schreiben den bestehenden persistenten
+Konfigurationssnapshot mit Versionshash; jeder Run enthält Quelle, Run-ID,
+Erstellungszeit und tatsächlich verwendete Regeln. Identische Regeln dürfen
+identische Versionshashes haben; Runs bleiben getrennt und eindeutig.
+
+Die obere Betriebsanzeige unterscheidet:
+
+- **TESTBETRIEB – keine API-Ausgabe:** Beobachtungen nur in der Bedieneransicht.
+- **LIVE / PRODUKTIV – API-Freigabe aktiv:** neue Produktivbeobachtungen über die
+  Consumer-API abrufbar. Das ist kein Nachweis, dass ein Consumer sie empfangen hat.
+- **ERFASSUNG PAUSIERT – keine neuen Beobachtungen:** Vorschau bleibt unabhängig.
+- **QUELLE BEREIT – Erfassung noch nicht gestartet** bzw. **QUELLE GETRENNT**.
+
+**Bereich bearbeiten** oben pausiert die KI nach Bestätigung durch den Server;
+**Übernehmen & Erfassung fortsetzen** unten links verwendet den Entwurf und beginnt
+mit neuer Track-/BIB-Evidenz. Medienpause und Videoposition bleiben unabhängig.
+Fehler beim Fortsetzen lassen den Entwurf und die sichere Pause bestehen.
+
+**Neu einrichten** ist die sekundäre Aktion links unten: Bei laufender Erfassung
+wird vor dem Beenden gefragt. Der bisherige Abschnitt wird geordnet beendet,
+seine Ergebnisse und Konfigurationsstände bleiben erhalten. Polygon, Pfeil und
+Sonderregeln werden neutral, Modus wird Test. Verbindung und aktuelle Position
+bleiben erhalten; die Quelle wird nicht neu geöffnet oder auf0 gespult.
+**Quelle ändern** dagegen führt über Schließen/Öffnen zu einer anderen Quelle.
+
+Ohne Quelle werden keine alten Polygone/Pfeile angezeigt. Im Testlauf-Vergleich
+steht der Editor auf einem ausgewählten Video weiterhin zur Verfügung.
+Vorlagenlöschung entfernt nur die benannte Vorlage, nicht aktive oder historische
+Regeln. Frühere Befunde und Korrekturen bleiben in den datierten Prüfberichten erhalten.
 
 Für einen ersten Dateitest:
 
@@ -45,8 +67,8 @@ Für einen ersten Dateitest:
    im Bild setzen und **Polygon abschließen**. Ohne Bereich gilt das ganze Bild.
 3. Optional **Richtungspfeil verwenden**. Tempo, Stillstand und Passagelinie
    stehen unter **Weitere Bewegungsregeln**, Punktoperationen unter **Punkte
-   bearbeiten / Bereich löschen**. Vorlagen lassen sich separat speichern/laden.
-4. **Test – keine Weitergabe** belassen und **Erfassung starten**. Personen-/BIB-
+   bearbeiten / Bereich löschen**. Vorlagen stehen optional unter **Erweiterte Einstellungen**.
+4. **Test – keine API-Ausgabe** belassen und **Erfassung starten**. Personen-/BIB-
    Overlays erscheinen automatisch, ohne A/B-Auftrag. Die Kopfleiste zeigt Test
    oder Produktivbetrieb; rechts stehen aktuelle Beobachtungen aus diesem Abschnitt.
 5. Für eine Kamerakorrektur oben **Bereich bearbeiten** wählen. Erst nach bestätigter
@@ -145,7 +167,7 @@ ist ein historischer Blick ohne Originalaufzeichnung nicht möglich; die Anzeige
 meldet dies. Der Browser hält maximal 32 empfangene Analysebilder beziehungsweise
 16 MiB Base64-Daten; dies ist keine dauerhafte Videoaufzeichnung.
 
-**Offline-Vergleich:** Oben bewusst in den gleichnamigen Arbeitsbereich wechseln.
+**Testlauf-Vergleich:** Oben bewusst in den gleichnamigen Arbeitsbereich wechseln.
 Das Bild bleibt mittig, Auftrag und Ergebniswerkzeuge erscheinen rechts. Datei,
 Beginn, Dauer (zunächst 10–30 s) und Variante wählen; **Testlauf starten** führt
 A/B seriell mit denselben Modellen aus und beendet dazu die interaktive Quelle.
@@ -156,7 +178,7 @@ verbundener Quelle auch zu deren aktuellem Bild. Historische Ergebnisse werden
 nie als aktuelle Tracks ausgegeben. „Plausibel“ ist weiterhin kein Sichtbeweis.
 
 **Betriebsmodus und Persistenz:** Quellöffnung startet als pausierte Testerfassung.
-Erst die bewusste Wahl **Produktiv – Weitergabe aktiv** und Start/Fortsetzen gibt
+Erst die bewusste Wahl **Live/Produktiv – API-Freigabe** und Start/Fortsetzen gibt
 Beobachtungen dieses neuen Abschnitts frei. Alte Testdaten bleiben Testdaten.
 Abschnittsmanifeste enthalten Modus, Quelle, Verbindungs-ID, Regelsnapshot und
 SHA-256-Regelversion. Benutzte Fassungen unter `workbench/config-versions/` bleiben

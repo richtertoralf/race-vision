@@ -53,6 +53,11 @@ zuständige Dokument korrigieren.
 - Keine unbeauftragten Refactorings, keine Nebenbaustellen mit umbauen.
 - Erkannte Folgeaufgaben benennen, statt sie nebenbei umzusetzen.
 - Klaren Code vor cleverer oder unnötig abstrakter Lösung.
+- Im bestehenden Checkout arbeiten; für parallele Arbeit nur temporäre
+  Git-Worktrees, die nach Integration oder Sicherung wieder entfernt werden.
+  Keine zusätzlichen Klone oder Experimentverzeichnisse anlegen. Lokale
+  Ablage von Code, Daten und Entwicklungsinstanz:
+  [DEVELOPMENT.md](docs/DEVELOPMENT.md#lokaler-entwicklungsrechner-arbeitskopien-daten-und-dienst).
 
 ## Sicherung von Untersuchungen und Experimenten
 

@@ -310,8 +310,10 @@ race-vision run --paused --config /pfad/zur/entwicklung.yml
 zu verbinden. Standardmäßig sind nur Videos unter `storage.dir/videos` sichtbar;
 weitere Wurzeln müssen explizit konfiguriert werden. Die GUI zeigt eine Auswahl
 der freigegebenen Videoablagen. Lokal auf dem Entwicklungsrechner sind seit
-2026-10-27 die 37 übertragenen Linda-Originaldateien unter
-`/home/tori/race-vision-linda-videos/` die erste Ablage. Die vier Ordner
+2026-10-27 die 37 übertragenen Linda-Originaldateien die erste Ablage; seit
+2026-10-30 unter `~/race-vision-data/linda/videos/` (zuvor
+`/home/tori/race-vision-linda-videos/`, siehe
+[lokale Datenablage](DEVELOPMENT.md#lokaler-entwicklungsrechner-arbeitskopien-daten-und-dienst)). Die vier Ordner
 `start-live`, `course-live`, `finish-live`, `master-program` werden mit ihrer
 Bedeutung beschriftet. Die ältere separate Streckenablage unter
 `/var/lib/mediamtx/recordings/course-live/` bleibt erhalten; sie ist nicht

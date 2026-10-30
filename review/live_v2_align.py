@@ -1,12 +1,13 @@
 """Align repeated video content using geometry and image signatures, never OCR numbers."""
 import base64
 import json
+import os
 import statistics
 from pathlib import Path
 
 import numpy as np
 
-ROOT=Path('/home/tori/race-vision-live-v2')
+ROOT = Path(os.environ.get('RACE_VISION_DATA', Path.home() / 'race-vision-data')) / 'live-v2'
 PERIOD=3890.4
 
 

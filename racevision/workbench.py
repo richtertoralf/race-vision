@@ -191,9 +191,8 @@ class Workbench:
                 self.capture_mode='test';self.analysis_packet=None
                 self.selected_source=selected;self.source_request=dict(selected);self.paused.clear()
                 if self.service.slot:self.service.slot.close('operator changed source')
-            saved=read_json(self.root/'source-configs'/f'{self.source_key()}.json',{})
             with self.service.state.lock:
-                self.active=validate(saved.get('config',DEFAULT));self.config_version=None
+                self.active=validate(DEFAULT);self.config_version=None
             return {**self.session_status(),'suggested_config':self.active}
         if route=='disconnect':
             with self.service.state.lock:
@@ -207,6 +206,14 @@ class Workbench:
                 self.capture_enabled=False;self.capture_generation+=1;
                 if self.service.monitor:self.service.monitor.set_enabled(False)
                 self.analysis_packet=None
+            self.service.work.set()
+            return self.session_status()
+        if route=='acquisition/reset':
+            with self.service.state.lock:
+                self.capture_enabled=False;self.capture_generation+=1
+                if self.service.monitor:self.service.monitor.set_enabled(False)
+                self.analysis_packet=None;self.active=validate(DEFAULT)
+                self.config_version=None;self.capture_mode='test'
             self.service.work.set()
             return self.session_status()
         if route=='acquisition/resume':
@@ -346,7 +353,7 @@ class Workbench:
 
     def post(self,route,data):
         with self.lock:
-            if route in ('source','disconnect','acquisition/pause','acquisition/resume','media'):return self.session_command(route,data)
+            if route in ('source','disconnect','acquisition/pause','acquisition/resume','acquisition/reset','media'):return self.session_command(route,data)
             if route=='config':
                 config=validate(data['config']);name=self.config_name(data['name'])
                 atomic_json(self.root/'configs'/f'{name}.json',config)

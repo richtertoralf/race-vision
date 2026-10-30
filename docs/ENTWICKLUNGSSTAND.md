@@ -54,6 +54,18 @@ Die Dokumentationskonsolidierung ist kein Deployment. Private Originalvideos,
 Bildbelege und vollständige Run-Rohdaten bleiben an den dokumentierten lokalen
 Orten; veröffentlichte Prüfsummen ersetzen deren externe Sicherung nicht.
 
+## Bedienvereinfachung Issue65 – Umsetzung zur Freigabe
+
+Auf Basis von main1f4ed58 im Branch `feat/monitor-operator-workflow`: Start/Modus
+fest unten links, optionale Bereich-/Richtungswahl, neutraler Quellenstart und
+„Neu einrichten“ über die vorhandene Abschnittssteuerung. Erweiterte Parameter
+und Vorlagen bleiben optional. Prominente Test-/Live-/Pause-/Quellenanzeige;
+OCR-, Tracking- und Richtungsentscheidungen unverändert.
+[Bedienung](CAPTURE_REGIONS.md) und
+[Abnahmebericht](../review/monitor_issue65/20261030/REPORT.md).
+Dieser Stand wird als PR zur praktischen Freigabe vorgelegt, **nicht automatisch
+gemergt oder auf die bestehenden Dienste ausgerollt**.
+
 ## Gesamtbewertung 2026-10-06
 
 **Abgeleitet:** Race Vision ist auf dem richtigen technischen Weg für

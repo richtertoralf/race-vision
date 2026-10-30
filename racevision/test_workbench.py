@@ -149,6 +149,19 @@ class WorkbenchTest(unittest.TestCase):
         with self.assertRaises(HTTPError) as err:self.request('config/delete',{'name':'remove-me'})
         self.assertEqual(err.exception.code,400);err.exception.close()
 
+    def test_open_file_and_rtsp_never_restore_saved_rules(self):
+        from .capture_regions import DEFAULT
+        config={'version':1,'areas':[area()]}
+        self.request('config',{'name':'saved','path':'source.mp4','config':config})
+        files={p:p.read_bytes() for p in self.w.root.rglob('*.json')}
+        for source in ({'kind':'file','path':'source.mp4'},{'kind':'rtsp','url':'rtsp://camera/live'}):
+            self.w.active=config
+            result=self.request('source',source)
+            self.assertEqual(result['active'],DEFAULT)
+            self.assertEqual(result['suggested_config'],DEFAULT)
+            self.assertFalse(result['capture_enabled']);self.assertEqual(result['mode'],'test')
+        for p,data in files.items():self.assertEqual(p.read_bytes(),data)
+
     def test_additional_video_root_and_trailing_slash(self):
         from dataclasses import replace
         from .workbench import Workbench

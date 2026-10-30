@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 REPO = Path(__file__).resolve().parent.parent
-ROOT = Path('/home/tori/race-vision-live-v2')
+ROOT = Path(os.environ.get('RACE_VISION_DATA', Path.home() / 'race-vision-data')) / 'live-v2'
 STATUS = REPO / 'experiments/live-v2/status.json'
 PROGRESS = REPO / 'experiments/live-v2/progress.jsonl'
 SEQUENCE = [('F_A1', 'finish-v7-v3'), ('F_B', 'finish-v7-exact2'), ('F_A2', 'finish-v7-v3')]

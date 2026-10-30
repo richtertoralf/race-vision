@@ -1,7 +1,7 @@
 'use strict';
 const {chromium,expect}=require(process.env.PLAYWRIGHT_MODULE),fs=require('fs');
 const [base,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:false});
-const source='/home/tori/race-vision-linda-videos/finish-live/2026-10-25_08-25-45-616480.mp4';
+const source=require('path').join(process.env.RACE_VISION_DATA||require('path').join(require('os').homedir(),'race-vision-data'),'linda/videos/finish-live/2026-10-25_08-25-45-616480.mp4');
 (async()=>{const browser=await chromium.launch();const evidence={date:new Date().toISOString(),source,errors:[],runs:[]};let page;
 try{
  page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>evidence.errors.push(e.message));

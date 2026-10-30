@@ -3,6 +3,62 @@
 Entwicklungsumgebung, Datenablage und Prüfwege. Was die Stufen fachlich tun,
 steht in den Fachdokumenten ([Übersicht](INDEX.md)).
 
+## Lokaler Entwicklungsrechner: Arbeitskopien, Daten und Dienst
+
+Beispiel des bestehenden Entwicklungsrechners (`m75qgen5dev`), Stand
+2026-10-30. Pfade sind lokale Konvention, keine Produkteigenschaft.
+
+| Frage | Antwort |
+|---|---|
+| Quellcode | `~/race-vision`, einziger regulärer Checkout, Branch `main`. `/opt/race-vision` ist die produktive Installation (`race-vision.service`), kein Entwicklungscheckout; dort nichts ändern. |
+| Parallele Arbeit | nur temporäre Worktrees, siehe unten. `git worktree list` zeigt alle aktuell benötigten Arbeitskopien; weitere Klone gibt es nicht. |
+| Forschungsdaten | `~/race-vision-data/`, außerhalb des Repositorys, siehe Tabelle unten. Skripte lesen `RACE_VISION_DATA` (Standard `~/race-vision-data`). |
+| Entwicklungsinstanz | aus `~/race-vision`: `HF_HUB_OFFLINE=1 DOCTR_CACHE_DIR=~/race-vision-data/live-v2/cache/doctr .venv/bin/python -m racevision.live run --paused --config ~/race-vision-data/dev/development.yml`, GUI `http://127.0.0.1:8781/monitor`. Diese Datei ist die einzige lokale Entwicklungskonfiguration; Laufdaten in `~/race-vision-data/dev/storage/`, Log und PID in `~/race-vision-data/dev/`. Die docTR-Gewichte stammen aus dem gepinnten live-v2-Cache, Hugging-Face-Modelle aus dem Standardcache. |
+| Tests | [Datenunabhängige Prüfungen](#datenunabhängige-prüfungen) und [Tests](#tests); Linda-Bedienprobe `review/test_unified_real.cjs` nutzt `linda/videos`. |
+| Offene Arbeiten | offene [Issues](https://github.com/richtertoralf/race-vision/issues) und [Pull Requests](https://github.com/richtertoralf/race-vision/pulls) auf GitHub, fachliche Einordnung in [ENTWICKLUNGSSTAND](ENTWICKLUNGSSTAND.md#weiterarbeit-nach-der-linda-abnahme). Lokal gibt es keine ungesicherten Entwicklungsstände außerhalb dieser Liste. |
+
+**Worktrees:** Neue Aufgaben im bestehenden Repository bearbeiten. Nur bei
+paralleler Arbeit einen temporären Worktree neben dem Repository anlegen und
+nach Merge oder anderweitiger Sicherung wieder entfernen:
+
+```bash
+cd ~/race-vision && git fetch origin
+git worktree add ../race-vision-wt-<thema> -b <branch> origin/main
+# Tests dort mit unveränderten Abhängigkeiten: ~/race-vision/.venv/bin/python …
+git worktree remove ../race-vision-wt-<thema>   # nach Merge bzw. Push
+git worktree prune
+```
+
+Keine dauerhaften Klone oder Verzeichnisse je Issue oder Experiment im
+Home-Verzeichnis. Ergebnisse gehören nach [EXPERIMENT_POLICY](EXPERIMENT_POLICY.md)
+ins Repository oder als Archiv nach Git LFS; große Originaldaten nach
+`~/race-vision-data/`.
+
+**Datenablage `~/race-vision-data/`** (bis 2026-10-30 einzelne Ordner im
+Home-Verzeichnis; ältere Berichte und Manifeste nennen noch die alten Pfade,
+Inhalte sind unverändert und über SHA-256 prüfbar):
+
+| Ordner | Inhalt | Früherer Pfad |
+|---|---|---|
+| `linda/videos/` | 37 Linda-Originalvideos (`start-live`, `course-live`, `finish-live`, `master-program`), nur lokal | `~/race-vision-linda-videos/` |
+| `linda/auswertung/`, `linda/*.json`, `linda/*.tar.gz` | Teilnehmerabgleich vom 25.10., API-Beobachtungen, gesicherte Laufdateien | `~/linda-auswertung/`, `~/race-vision-beobachtungen.json` |
+| `live-v2/` | Livetest v2: native Aufnahmen, Ground Truth, Läufe, Renderings ([LIVE_TEST_V2](LIVE_TEST_V2.md)) | `~/race-vision-live-v2/` |
+| `biathlon-20261006/` | Biathlon P0–P2: 53 native MKVs, Laufdaten, Forensik | `~/race-vision-biathlon-20261006/` |
+| `ski-start-20261006/` | Ski-Start-Test: native Aufnahmen, OCR-Review | `~/race-vision-ski-start-20261006/` |
+| `e0/`, `e1/` | Experimente E0/E1: Material, Ground Truth, Auswertung | `~/race-vision-e0/`, `~/race-vision-e1/` |
+| `live-test-0.1.2/` | Lauf- und Systemprotokolle des Livetests 0.1.2 | `~/20260927T215138-118a3a/`, `~/lt-0.1.2/` |
+| `linda/recherche-20261025/` | Recherche zu externen BIB-/OCR-Projekten (READMEs, Lizenzen, Modellangaben) | `~/race-vision-linda-recherche/` |
+| `linda/benchmark-pr50/` | Offline-Benchmarkläufe zu PR #50 (Plausibilitätsregeln) | `debug/` im Worktree `~/race-vision-linda-benchmark/` |
+| `linda/combined-pipeline-pr57/` | Eingaben, Replays und Screening der kombinierten BIB-Meldungen zu PR #57 | `debug/` im Worktree `~/race-vision-linda-gesamttest/` |
+| `live-v2/checkout-experiments/` | Patches, Preview-Fix und Statusdateien des Livetests v2, nicht versioniert | `~/race-vision/experiments/live-v2/` |
+| `field-0.1.3-20261007/` | Feldtest- und Release-Nachweise 0.1.3 (Readiness, Smoke-Tests, v7-Regression) | `~/race-vision/debug/` |
+| `participant-overlay-0.1.4/` | Browser-Screenshots und Beobachtungen zum Teilnehmer-Overlay (PR #71) | `debug/` in `~/race-vision-overlay-0.1.4/` |
+| `dev/` | `development.yml` und Laufdaten der Entwicklungsinstanz; `development-before-20261030.yml` und `server-20261029.log` aus der alten Einrichtung | `~/race-vision-region-workbench/` |
+
+Die Originalvideos liegen nur hier und nicht auf GitHub; ein unabhängiges
+Backup besteht nicht. Was zusätzlich als LFS-Archiv gesichert ist, steht im
+[Quelleninventar](../artifacts/experiment-audit-20261025/local-source-inventory.json).
+
 ## Neuer Linux-Entwicklungsrechner: konkreter Einstieg
 
 Am29.10.2026 nach PR64 mit frischem GitHub-main-Clone geprüft:

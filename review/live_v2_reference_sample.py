@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import os
 import random
 import subprocess
 from datetime import datetime
@@ -15,7 +16,7 @@ from live_v2_finish import LINE
 from racevision.scene import line_crossing
 
 REPO=Path(__file__).resolve().parent.parent
-ROOT=Path('/home/tori/race-vision-live-v2')
+ROOT = Path(os.environ.get('RACE_VISION_DATA', Path.home() / 'race-vision-data')) / 'live-v2'
 NAME='live_v2_shared_60'
 
 

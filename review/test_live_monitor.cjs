@@ -184,7 +184,88 @@ const version = fs.readFileSync(path.resolve(__dirname, "../VERSION"), "utf8").t
     const exported = JSON.parse(fs.readFileSync(exportPath));
     expect(exported.observations.filter(row => row.number === "107")).toHaveLength(1);
     expect(exported.observations.filter(row => row.number === "99")).toHaveLength(1);
+
+    // Participant lookups reuse the live page and its event cursor; all data here is synthetic.
+    let participantCalls = 0, participantFailure = false;
+    let participants = [{ Bib: 300, FirstName: "Sophia", LastName: "Adlung" }];
+    await page.route("https://participants.example.test/start", route => {
+      participantCalls++;
+      return route.fulfill({ status: participantFailure ? 503 : 200,
+        headers: { "access-control-allow-origin": "*" }, json: participants });
+    });
+    const observe = (number, track = 1) => events.push({ ...reading(events.at(-1).sequence + 1, number, .9),
+      track_id: track, recorded_at: new Date().toISOString() });
+    mode = "live";
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await expect(page.locator("#frame")).toBeVisible();
+    await page.locator(".participant-settings summary").click();
+    await page.locator("#participant-url").fill("https://participants.example.test/start");
+    await page.locator("#participant-enabled").check();
+    await expect(page.locator("#participant-status")).toContainText("1 Teilnehmer");
+    await expect(page.locator("#participant-auto")).toBeChecked();
+    expect(participantCalls).toBe(1);
+    observe("300");
+    await expect(page.locator("#participant-overlay")).toHaveText("300 | Sophia Adlung");
+    await expect(page.locator("#participant-overlay")).toBeVisible();
+    for (const width of [1366, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
+      const image = await page.locator(".image-wrap").boundingBox();
+      const overlay = await page.locator("#participant-overlay").boundingBox();
+      expect(overlay.x).toBeGreaterThanOrEqual(image.x);
+      expect(overlay.y).toBeGreaterThanOrEqual(image.y);
+      expect(overlay.x + overlay.width).toBeLessThanOrEqual(image.x + image.width);
+      expect(overlay.y + overlay.height).toBeLessThanOrEqual(image.y + image.height);
+      expect(overlay.x + overlay.width).toBeGreaterThan(image.x + image.width * .9);
+      expect(overlay.y + overlay.height).toBeGreaterThan(image.y + image.height * .9);
+      await page.screenshot({ path: path.join(output, `participant-overlay-${width}.png`), fullPage: true });
+    }
+    await expect(page.locator("#participant-overlay")).toBeHidden({ timeout: 5000 });
+    observe("999");
+    await expect(page.locator("#participant-overlay")).toHaveText("999");
+    participants.push({ Bib: 999, FirstName: "Late", LastName: "Entry" });
+    await page.locator("#participant-refresh").click();
+    await expect(page.locator("#participant-status")).toContainText("2 Teilnehmer");
+    observe("999", 2);
+    await expect(page.locator("#participant-overlay")).toHaveText("999 | Late Entry");
+    participantFailure = true;
+    await page.locator("#participant-refresh").click();
+    await expect(page.locator("#participant-status")).toContainText("Aktualisierung fehlgeschlagen");
+    await expect(page.locator("#frame")).toBeVisible();
+    observe("300", 3);
+    await expect(page.locator("#participant-overlay")).toHaveText("300 | Sophia Adlung");
+    await page.locator("#participant-enabled").uncheck();
+    await expect(page.locator("#participant-overlay")).toBeHidden();
+    observe("777");
+    await expect(page.locator("#observations")).toContainText("Lesung 777");
+    await expect(page.locator("#participant-overlay")).toBeHidden();
+    participantFailure = false;
+    await page.locator("#participant-enabled").check();
+    await expect(page.locator("#participant-status")).toContainText("2 Teilnehmer");
+    await page.locator("#participant-auto").uncheck();
+    await page.reload();
+    await page.locator(".participant-settings summary").click();
+    await expect(page.locator("#participant-enabled")).toBeChecked();
+    await expect(page.locator("#participant-auto")).not.toBeChecked();
+    await expect(page.locator("#participant-url")).toHaveValue("https://participants.example.test/start");
+    await expect(page.locator("#participant-status")).toContainText("2 Teilnehmer");
+    const callsBefore = participantCalls;
+    await page.clock.install();
+    await page.clock.fastForward(300000);
+    expect(participantCalls).toBe(callsBefore);
+    participants.push({ Bib: 888, FirstName: "Automatic", LastName: "Entry" });
+    await page.locator("#participant-auto").check();
+    await page.clock.fastForward(300000);
+    await expect(page.locator("#participant-status")).toContainText("3 Teilnehmer");
+    expect(participantCalls).toBe(callsBefore + 1);
+    const overlayDownload = page.waitForEvent("download");
+    await page.locator("#export").click();
+    const overlayExport = path.join(output, "observations-with-overlay.json");
+    await (await overlayDownload).saveAs(overlayExport);
+    const afterOverlay = JSON.parse(fs.readFileSync(overlayExport));
+    expect(Object.keys(afterOverlay).sort()).toEqual(["cursor", "notices", "observations"]);
+    expect(afterOverlay.observations.some(row => row.number === "300")).toBe(true);
+    expect(afterOverlay.observations.every(row => !("participant_name" in row))).toBe(true);
     expect(errors).toEqual([]);
-    console.log("Browser monitor: lifecycle, export, mobile and desktop 1920x1080/1366x768 with/without video and long history OK");
+    console.log("Browser monitor: lifecycle, export, desktop/mobile layout and participant overlay with refresh, persistence and outages OK");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

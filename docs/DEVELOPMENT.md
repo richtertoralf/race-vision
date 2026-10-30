@@ -115,9 +115,44 @@ erlaubt sein. Die Unit wird zusätzlich durch `TestStartupExitCodes` in
 
 Browsermonitor und HTTP-Bilder (keine Modelle; lokale Testports nötig):
 
+Die Teilnehmer-Overlay-Ergänzung lässt sich außerdem ohne
+Netzwerk, Kamera, lokalen Server oder zusätzliche Pakete mit Node prüfen:
+
+```bash
+node review/test_participant_overlay.cjs
+```
+
+Die Tests laden das echte Monitorskript in eine kleine DOM-/Timer-Attrappe.
+Geprüft werden Einstellungen und Neuladen, Sofortabruf, Fünf-Minuten-Intervall,
+Nachmeldungen/Änderungen/Löschungen, unbekannte BIBs, drei Sekunden Anzeige,
+Abruffehler/Timeout/Erholung, Abbruch beim Ausschalten und Quellenwechsel,
+Anfragededuplizierung sowie unveränderte Ereignisse und Historie. Der echte
+Profilparser wird mit Beispielen der verifizierten RACE-RESULT-Struktur,
+Umlauten, String-/Zahlen-BIBs, ungültigen Daten und widersprüchlichen Duplikaten
+geprüft; ein Test verwendet ein weiteres Profil mit anderer Struktur.
+Diese Tests ersetzen keine Prüfung des gerenderten Layouts in Chromium.
+Den tatsächlichen API-/CORS-Befund beschreibt
+[LIVE.md](LIVE.md#teilnehmer-overlay-im-browser).
+
+Vorhandene HTTP-/Browserprüfungen:
+
+Eine separate Browser-Testumgebung kann außerhalb des Repositorys installiert
+werden (Node.js ab 20 vorausgesetzt; Ubuntu/Debian, `npm` gegebenenfalls mit
+`sudo apt-get install npm` installieren):
+
+```bash
+mkdir -p "$HOME/.local/share/race-vision-browser"
+npm install --prefix "$HOME/.local/share/race-vision-browser" --no-save @playwright/test@1.64.1
+"$HOME/.local/share/race-vision-browser/node_modules/.bin/playwright" install --with-deps chromium
+```
+
+Damit lautet `PLAYWRIGHT_MODULE`:
+`$HOME/.local/share/race-vision-browser/node_modules/@playwright/test`.
+Es entstehen keine zusätzlichen Laufzeitabhängigkeiten des Monitors.
+
 ```bash
 .venv/bin/python -B -m unittest -v racevision.test_live_monitor racevision.test_resources
-# Optional mit einer bereits vorhandenen Playwright-Installation, ohne Neuinstallation:
+# Mit der separaten oder einer anderen vorhandenen Playwright-Installation:
 PLAYWRIGHT_MODULE=/pfad/zu/node_modules/@playwright/test \
   .venv/bin/python -B -m unittest -v racevision.test_live_monitor
 ```
@@ -134,7 +169,12 @@ Er prüft Fenstergrenzen aller wesentlichen Bereiche und Werte, dauerhaft
 sichtbare Quelladresse/Transport, 16:9-Geometrie und dass ausschließlich die
 Historienliste scrollt. Nachweise: `desktop-<Breite>x<Höhe>-live.png`,
 `desktop-<Breite>x<Höhe>-waiting.png` und `layout-results.json` in diesem
-Verzeichnis. Die Python-Tests prüfen außerdem echte HTTP-Antworten,
+Verzeichnis. Der Teilnehmerteil prüft Ein-/Ausschalten, Sofortabruf, unbekannte
+BIBs, Nachmeldungen, Weiterbetrieb bei API-Fehlern, drei Sekunden Anzeige,
+Einstellungen nach Neuladen und das Fünf-Minuten-Intervall mittels Browseruhr.
+Screenshots: `participant-overlay-1366.png` und `participant-overlay-390.png`.
+Der bestehende JSON-Export wird vor und nach Aktivierung geprüft.
+Die Python-Tests prüfen außerdem echte HTTP-Antworten,
 die Trennung von Tracking-/BIB-Farben und dass ein Renderer sowohl
 RTSP-Picture als auch JPEG liefert. Reale RTSP-Wiederaufnahme bleibt der
 separate Test `test_rtsp_reconnect` oben. Zusätzliche Tests sichern den

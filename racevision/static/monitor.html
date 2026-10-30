@@ -17,6 +17,7 @@
       <div class="video-space"><div class="image-wrap">
         <img id="frame" alt="Analysierter Stream mit Personenboxen und Startnummern" hidden>
         <p id="image-message">Warte auf Stream</p>
+        <div id="participant-overlay" aria-live="polite" hidden><strong id="participant-bib"></strong><span id="participant-name"></span></div>
       </div></div>
       <p id="image-age" class="muted">Noch kein Bild</p>
       <div class="legend">
@@ -33,6 +34,17 @@
       <p id="source-error" class="notice" hidden></p>
     </section>
     <section class="configuration" aria-label="Wirksame Streamkonfiguration">
+      <details class="participant-settings">
+        <summary>Teilnehmer-Overlay</summary>
+        <div class="participant-controls">
+          <label><input id="participant-enabled" type="checkbox"> Teilnehmer-Overlay aktivieren</label>
+          <label>Profil <select id="participant-profile"></select></label>
+          <label class="participant-url">RACE-RESULT-API-URL <input id="participant-url" type="url" spellcheck="false"></label>
+          <label><input id="participant-auto" type="checkbox"> Automatisch aktualisieren (alle 5 Minuten)</label>
+          <button id="participant-refresh" type="button">Jetzt aktualisieren</button>
+        </div>
+        <p id="participant-status" class="muted" role="status"></p>
+      </details>
       <h2 id="config-summary">Wirksame Konfiguration</h2>
       <dl id="configuration" aria-label="Wirksame Konfiguration"></dl>
     </section>

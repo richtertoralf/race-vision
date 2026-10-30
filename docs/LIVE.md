@@ -374,6 +374,67 @@ Bilder aus; Rückstand gibt es nur in der Extraktion.
 
 ## Monitoring-Stream
 
+Die Bestandsaufnahme aller Monitorwerte, des JSON-Exports und der Grenzen
+einer späteren synchronisierten Aufzeichnung steht im
+[Prüfbericht Monitor-Diagnose](MONITOR_DIAGNOSE.md). Die Diagnoseaufzeichnung
+ist dort bewertet, nicht implementiert.
+
+### Teilnehmer-Overlay im Browser
+
+Die Frontend-Ergänzung unter **Teilnehmer-Overlay** speichert Aktivierung,
+Profil, API-URL und Automatik lokal im Browser (`localStorage`, Schlüssel
+`racevision.participant-overlay.v1`). Standardmäßig ist sie deaktiviert;
+die Automatik ist vorbelegt. Beim Einschalten und beim erneuten Öffnen mit
+aktivierter Funktion wird sofort geladen, danach bei Automatik alle fünf
+Minuten. **Jetzt aktualisieren** lädt manuell. Anzahl und Zeitpunkt beziehen
+sich auf den letzten erfolgreichen Abruf in diesem geöffneten Monitor;
+Teilnehmerdaten werden nur im Arbeitsspeicher gehalten.
+
+Die Aktualisierung läuft unabhängig von Bild-/Ereignisabrufen, verwendet keine
+parallelen Anfragen und bricht nach 15 Sekunden ab. Abruf- und Parserfehler
+behalten die letzte erfolgreiche Liste samt Zeitstempel. Änderungen und
+Nachmeldungen werden durch vollständigen Austausch der Zuordnung übernommen.
+Beim Wechsel von URL oder Profil wird die bisherige Liste verworfen, damit
+keine Namen eines anderen Wettkampfs erscheinen. Ausschalten beendet Intervall,
+laufenden Abruf und Einblendung; ein abgebrochener Abruf darf keine Daten mehr
+übernehmen.
+
+Angezeigt werden frische `bib_reading`-Ereignisse aus dem bestehenden
+Ereignis-Cursor: Nummer und zugehöriger Name unten rechts, bei unbekannter Nummer
+nur die Nummer. Eine neue Nummer ersetzt die Einblendung für drei Sekunden;
+wiederholte identische Lesungen desselben Tracks verlängern sie nicht. Alte
+Historienereignisse, fremde Läufe und der Wartezustand ohne Bild erzeugen keine
+Einblendung. Erkennungen, Historie, JSON-Export und API bleiben unverändert;
+der Namensabgleich ist ausschließlich eine Anzeigehilfe.
+
+**Wettkampfprofile.** `PARTICIPANT_PROFILES` in
+`racevision/static/monitor.js` enthält pro Profil eine `url` und
+`parse(data) -> Map<Bib, Name>`. Die Profilauswahl wird daraus aufgebaut;
+ein weiterer Wettkampf kann so eine eigene URL und eine vollständig andere
+Parserstruktur erhalten. Die URL des gewählten Profils kann im Monitor
+überschrieben werden; eine abweichende Datenstruktur benötigt einen passenden
+Profilparser. Das ist unabhängig von den RTSP-Profilen des Livedienstes.
+
+Das Profil `sparkassenlaufcup2026` verwendet die RACE-RESULT-API für Event
+`376529` mit `selectorResult=11`. Am 24.10.2026 lieferte der direkte Abruf
+HTTP 200 und 213 Teilnehmer als JSON-Array mit `Bib`, `FirstName` und
+`LastName` (beispielsweise `300 | Sophia Adlung`). Weitere Felder werden
+ignoriert. Numerische BIBs werden zu String-Schlüsseln; String-BIBs behalten
+führende Nullen. Inkompatible Datensätze und widersprüchliche Namen derselben
+BIB führen zu einem Aktualisierungsfehler statt zu geratenen Zuordnungen.
+
+**CORS.** Der Abruf mit der Monitor-Origin lieferte
+`Access-Control-Allow-Origin: *`. Der einfache CORS-GET ohne Zugangsdaten ist
+damit zugelassen; ein zusätzlicher Proxy ist für diese API nicht erforderlich.
+Der echte Abruf wurde durch den Profilparser und direkt in Chromium von der
+Monitor-Origin geprüft. Chromium-Tests prüfen außerdem das Overlay und seine
+Bedienung mit synthetischen Ereignissen, einschließlich Desktop-/Mobilansicht.
+Falls eine andere Datenquelle CORS verweigert, ist die kleinste Lösung eine
+Freigabe der Monitor-Origin an der Datenquelle. Alternativ käme ein begrenzter
+Pfad eines bereits vorhandenen Reverse-Proxys als gesonderter Auftrag infrage.
+`mode: no-cors` liefert keine lesbare JSON-Antwort. Backend und API bleiben
+unverändert; keine zusätzlichen Endpunkte, Proxys oder Dienste.
+
 ### Browseransicht am Livedienst
 
 `http://127.0.0.1:8780/monitor` (auch `/`) zeigt das analysierte Livebild und

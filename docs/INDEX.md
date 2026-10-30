@@ -33,6 +33,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Biathlon P2: vollständige Abschlussforensik in K, frühere Zwischenanalyse und Abschnitt 23 erhalten | [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md) |
 | Speicherforensik, Archivprüfung und sicherer Bereinigungsplan ohne Löschung | [SPEICHERPLAN_20261007.md](SPEICHERPLAN_20261007.md) |
 | REST-API v1: Endpunkte, Ereignisse, Cursor, Consumer-Vorgehen, Identitäten, Zeitachsen, Stabilität | [API.md](API.md) |
+| Monitor-Diagnose: vorhandene Anzeigen und JSON-Export, Zeitbezug, Bewertung einer späteren Video-/Leistungsaufzeichnung | [MONITOR_DIAGNOSE.md](MONITOR_DIAGNOSE.md) |
 | Installation, Upgrade, Deinstallation, `race-vision.yml`, Kommando `race-vision`, MediaMTX und LPE | [INSTALLATION.md](INSTALLATION.md) |
 
 ## Ground Truth, Datensätze und Evaluation

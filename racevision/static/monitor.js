@@ -10,6 +10,205 @@ const value = (number, suffix = "") => Number.isFinite(number) ? `${number.toFix
 const messages = { starting: "Warte auf Stream", unreachable: "Warte auf Stream", disconnected: "Stream unterbrochen · Warte auf Stream", connected: "Quelle verbunden" };
 const memory = bytes => Number.isFinite(bytes) ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : "—";
 
+// Profiles keep event-specific URLs and JSON parsing out of the display lifecycle.
+const PARTICIPANT_PROFILES = {
+  sparkassenlaufcup2026: {
+    url: "https://api.raceresult.com/376529/XU3W9SLZ5OZZ5AXDWTVJJNAKQ6JHSJ5X?selectorResult=11",
+    parse(data) {
+      // Verified JSON: [{ Bib: 300, FirstName: "Sophia", LastName: "Adlung", ... }].
+      if (!Array.isArray(data)) throw new Error("Expected a participant array");
+      const names = new Map();
+      for (const row of data) {
+        if (!row || typeof row !== "object" || typeof row.FirstName !== "string" || typeof row.LastName !== "string"
+          || !(typeof row.Bib === "string" || (Number.isSafeInteger(row.Bib) && row.Bib >= 0))) {
+          throw new Error("Expected Bib, FirstName and LastName in each participant");
+        }
+        const bib = String(row.Bib).trim();
+        if (!/^\d+$/.test(bib)) throw new Error("Expected a numeric participant Bib");
+        const name = [row.FirstName.trim(), row.LastName.trim()].filter(Boolean).join(" ");
+        if (names.has(bib) && names.get(bib) !== name) throw new Error(`Ambiguous participant Bib: ${bib}`);
+        names.set(bib, name);
+      }
+      return names;
+    }
+  }
+};
+const PARTICIPANT_STORAGE = "racevision.participant-overlay.v1";
+const PARTICIPANT_REFRESH_MS = 5 * 60 * 1000;
+const participantOverlay = { settings: null, names: new Map(), updatedAt: null, error: "",
+  storageWarning: "", request: null, refreshTimer: null, hideTimer: null, lastBibs: new Map() };
+
+function loadParticipantSettings() {
+  const defaults = { enabled: false, profile: "sparkassenlaufcup2026", auto: true,
+    url: PARTICIPANT_PROFILES.sparkassenlaufcup2026.url };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PARTICIPANT_STORAGE));
+    if (!saved || !Object.hasOwn(PARTICIPANT_PROFILES, saved.profile)) return defaults;
+    return { enabled: saved.enabled === true, profile: saved.profile, auto: saved.auto !== false,
+      url: typeof saved.url === "string" ? saved.url : PARTICIPANT_PROFILES[saved.profile].url };
+  } catch { return defaults; }
+}
+
+function renderParticipantStatus() {
+  const overlay = participantOverlay;
+  const updated = overlay.updatedAt ? `Letzte Aktualisierung: ${new Date(overlay.updatedAt).toLocaleString("de-DE")}`
+    : "Noch keine erfolgreiche Aktualisierung";
+  const mode = !overlay.settings.enabled ? "Ausgeschaltet" : overlay.request ? "Lädt …" : overlay.error;
+  el("participant-status").textContent = [`${overlay.names.size} Teilnehmer`, updated, mode, overlay.storageWarning].filter(Boolean).join(" · ");
+  el("participant-refresh").disabled = !overlay.settings.enabled || Boolean(overlay.request);
+  el("participant-auto").disabled = !overlay.settings.enabled;
+}
+
+function hideParticipantOverlay() {
+  clearTimeout(participantOverlay.hideTimer);
+  participantOverlay.hideTimer = null;
+  el("participant-overlay").hidden = true;
+  el("participant-bib").textContent = "";
+  el("participant-name").textContent = "";
+}
+
+function cancelParticipantRequest() {
+  const request = participantOverlay.request;
+  participantOverlay.request = null;
+  if (request) {
+    clearTimeout(request.timeout);
+    request.controller.abort();
+  }
+}
+
+function refreshParticipants() {
+  const overlay = participantOverlay;
+  if (!overlay.settings.enabled || overlay.request) return overlay.request?.promise;
+  let url;
+  try {
+    url = new URL(overlay.settings.url);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("Invalid participant URL");
+  } catch {
+    overlay.error = "Bitte eine gültige HTTP(S)-API-URL eingeben.";
+    renderParticipantStatus();
+    return;
+  }
+  const profile = PARTICIPANT_PROFILES[overlay.settings.profile];
+  const request = { controller: new AbortController(), timeout: null, promise: null };
+  overlay.request = request;
+  overlay.error = "";
+  request.timeout = setTimeout(() => request.controller.abort(), 15000);
+  renderParticipantStatus();
+  // Never await this in the live image/event polling loop.
+  request.promise = (async () => {
+    try {
+      const response = await fetch(url.href, { mode: "cors", credentials: "omit", cache: "no-store",
+        signal: request.controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const names = profile.parse(await response.json());
+      if (overlay.request !== request) return;
+      overlay.names = names;
+      overlay.updatedAt = Date.now();
+    } catch (error) {
+      if (overlay.request !== request) return;
+      const reason = error.name === "AbortError" ? "Zeitüberschreitung" : error instanceof TypeError
+        ? "Netzwerk oder CORS prüfen" : error.message;
+      overlay.error = `Aktualisierung fehlgeschlagen (${reason}). Letzte erfolgreiche Liste bleibt erhalten.`;
+    } finally {
+      clearTimeout(request.timeout);
+      if (overlay.request === request) {
+        overlay.request = null;
+        renderParticipantStatus();
+      }
+    }
+  })();
+  return request.promise;
+}
+
+function scheduleParticipantRefresh() {
+  clearInterval(participantOverlay.refreshTimer);
+  participantOverlay.refreshTimer = null;
+  if (participantOverlay.settings.enabled && participantOverlay.settings.auto) {
+    participantOverlay.refreshTimer = setInterval(refreshParticipants, PARTICIPANT_REFRESH_MS);
+  }
+}
+
+function changeParticipantSettings() {
+  const overlay = participantOverlay;
+  const previous = overlay.settings;
+  const profile = el("participant-profile").value;
+  if (profile !== previous.profile) el("participant-url").value = PARTICIPANT_PROFILES[profile].url;
+  overlay.settings = { enabled: el("participant-enabled").checked, profile,
+    url: el("participant-url").value.trim(), auto: el("participant-auto").checked };
+  try {
+    localStorage.setItem(PARTICIPANT_STORAGE, JSON.stringify(overlay.settings));
+    overlay.storageWarning = "";
+  } catch { overlay.storageWarning = "Einstellungen konnten im Browser nicht gespeichert werden."; }
+  const sourceChanged = previous.profile !== profile || previous.url !== overlay.settings.url;
+  if (sourceChanged || !overlay.settings.enabled) {
+    cancelParticipantRequest();
+    hideParticipantOverlay();
+    overlay.lastBibs.clear();
+  }
+  if (sourceChanged) {
+    // A different race must not display names from the previous source.
+    overlay.names = new Map();
+    overlay.updatedAt = null;
+    overlay.error = "";
+  }
+  scheduleParticipantRefresh();
+  renderParticipantStatus();
+  if (overlay.settings.enabled && (!previous.enabled || sourceChanged)) void refreshParticipants();
+}
+
+function showParticipant(event, epoch) {
+  const overlay = participantOverlay;
+  if (!overlay.settings.enabled || event.type !== "bib_reading" || event.number == null) return;
+  const bib = String(event.number);
+  // Retained history is not a new live observation. Use the existing server clock offset.
+  const age = Date.now() + state.clockOffset - Date.parse(event.recorded_at);
+  if (!bib || !Number.isFinite(age) || age < -3000 || age > 3000 || el("frame").hidden
+    || (state.latest && event.run_id !== state.latest.source.run_id)) return;
+  const key = JSON.stringify([epoch, event.run_id, event.track_id]);
+  if (overlay.lastBibs.get(key) === bib) return;
+  overlay.lastBibs.set(key, bib);
+  if (overlay.lastBibs.size > MAX_HISTORY) overlay.lastBibs.delete(overlay.lastBibs.keys().next().value);
+  hideParticipantOverlay();
+  el("participant-bib").textContent = bib;
+  const name = overlay.names.get(bib);
+  el("participant-name").textContent = name ? ` | ${name}` : "";
+  el("participant-overlay").hidden = false;
+  overlay.hideTimer = setTimeout(hideParticipantOverlay, 3000);
+}
+
+function initParticipantOverlay() {
+  const overlay = participantOverlay;
+  overlay.settings = loadParticipantSettings();
+  for (const profile of Object.keys(PARTICIPANT_PROFILES)) {
+    const option = document.createElement("option");
+    option.value = profile; option.textContent = profile;
+    el("participant-profile").appendChild(option);
+  }
+  el("participant-profile").value = overlay.settings.profile;
+  el("participant-enabled").checked = overlay.settings.enabled;
+  el("participant-url").value = overlay.settings.url;
+  el("participant-auto").checked = overlay.settings.auto;
+  for (const id of ["participant-enabled", "participant-profile", "participant-url", "participant-auto"]) {
+    el(id).addEventListener("change", changeParticipantSettings);
+  }
+  el("participant-refresh").addEventListener("click", () => void refreshParticipants());
+  window.addEventListener("pagehide", () => {
+    clearInterval(overlay.refreshTimer);
+    overlay.refreshTimer = null;
+    cancelParticipantRequest();
+    hideParticipantOverlay();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+      scheduleParticipantRefresh();
+      if (overlay.settings.enabled) void refreshParticipants();
+    }
+  });
+  scheduleParticipantRefresh();
+  renderParticipantStatus();
+  if (overlay.settings.enabled) void refreshParticipants();
+}
+
 function renderValues(id, rows) {
   const fragment = document.createDocumentFragment();
   for (const [label, text] of rows) {
@@ -95,6 +294,7 @@ function accept(packet) {
   for (const event of packet.events) {
     if (event.sequence <= state.sequence) continue;
     state.sequence = event.sequence;
+    showParticipant(event, packet.epoch);
     if (!["bib_reading", "bib_candidates_changed", "bib_plausible", "run_ended"].includes(event.type)) continue;
     const key = JSON.stringify([packet.epoch, event.run_id, event.track_id]);
     let title;
@@ -158,6 +358,7 @@ function renderHistory() {
 }
 
 function hideImage(message) {
+  hideParticipantOverlay();
   el("frame").hidden = true;
   el("image-message").hidden = false;
   el("image-message").textContent = message;
@@ -262,4 +463,5 @@ el("export").addEventListener("click", () => {
   link.href = url; link.download = "race-vision-beobachtungen.json"; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+initParticipantOverlay();
 poll();

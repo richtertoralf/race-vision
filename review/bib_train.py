@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -39,7 +40,7 @@ from transformers import RTDetrImageProcessor, RTDetrV2ForObjectDetection
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_COCO_DIR = HERE / "bib_coco"
-DEFAULT_IMAGE_ROOT = Path("/home/tori/race-vision-m3a/debug/m3a-candidates")
+DEFAULT_IMAGE_ROOT = Path(os.environ.get("RACE_VISION_DATA", Path.home() / "race-vision-data")) / "bib-dataset-v1"
 DEFAULT_MODEL = "PekingU/rtdetr_v2_r18vd"
 DEFAULT_RUNS_DIR = HERE / "bib_runs"
 

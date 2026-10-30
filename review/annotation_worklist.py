@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Waehlt die erste BIB-Box-Annotationsrunde aus bereits vorhandenen M3-Crops.
 
-    python3 review/annotation_worklist.py --out review/annotation_worklist.json
+    python3 review/annotation_worklist.py --m3a debug/m3a-candidates --out review/annotation_worklist.json
 
 Es wird **nichts** neu erkannt oder decodiert ausser den paar Bildern, die fuer
 den ergaenzenden Smoke-Test-Pool (siehe unten) Groessen brauchen. Grundlage
@@ -392,7 +392,7 @@ def run(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--m3a", default="/home/tori/race-vision-m3a/debug/m3a-candidates")
+    parser.add_argument("--m3a", required=True, help="Ausgabeverzeichnis eines M3a-Laufs (racevision.m3a --out)")
     parser.add_argument("--root", default=str(ROOT), help="Original-Checkout mit debug/")
     parser.add_argument("--out", default=str(HERE / "annotation_worklist.json"))
     parser.add_argument("--target-size", type=int, default=250)

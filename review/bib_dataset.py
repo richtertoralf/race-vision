@@ -44,13 +44,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_M3A = Path("/home/tori/race-vision-m3a/debug/m3a-candidates")
+DEFAULT_M3A = Path(os.environ.get("RACE_VISION_DATA", Path.home() / "race-vision-data")) / "bib-dataset-v1"
 CATEGORY_ID = 1
 CATEGORY_NAME = "bib"
 

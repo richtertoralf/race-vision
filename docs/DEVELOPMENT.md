@@ -24,7 +24,7 @@ nach Merge oder anderweitiger Sicherung wieder entfernen:
 ```bash
 cd ~/race-vision && git fetch origin
 git worktree add ../race-vision-wt-<thema> -b <branch> origin/main
-# Tests dort mit unveränderten Abhängigkeiten: ~/race-vision/.venv/bin/python …
+ln -s ../race-vision/.venv ../race-vision-wt-<thema>/.venv   # gemeinsame Abhängigkeiten; Tests dort mit .venv/bin/python …
 git worktree remove ../race-vision-wt-<thema>   # nach Merge bzw. Push
 git worktree prune
 ```
@@ -46,6 +46,7 @@ Inhalte sind unverändert und über SHA-256 prüfbar):
 | `biathlon-20261006/` | Biathlon P0–P2: 53 native MKVs, Laufdaten, Forensik | `~/race-vision-biathlon-20261006/` |
 | `ski-start-20261006/` | Ski-Start-Test: native Aufnahmen, OCR-Review | `~/race-vision-ski-start-20261006/` |
 | `e0/`, `e1/` | Experimente E0/E1: Material, Ground Truth, Auswertung | `~/race-vision-e0/`, `~/race-vision-e1/` |
+| `bib-dataset-v1/` | 240 Crops des BIB-Datensatzes, Standard-Bildwurzel von `review/bib_train.py`, `bib_eval.py`, `bib_dataset.py`; aus `artifacts/bib-dataset-v1.tar.zst` entpackt (siehe [BIB_DATASET](BIB_DATASET.md#archiv-und-reproduzierbarkeit)) | `~/race-vision-m3a/debug/m3a-candidates/` |
 | `live-test-0.1.2/` | Lauf- und Systemprotokolle des Livetests 0.1.2 | `~/20260927T215138-118a3a/`, `~/lt-0.1.2/` |
 | `linda/recherche-20261025/` | Recherche zu externen BIB-/OCR-Projekten (READMEs, Lizenzen, Modellangaben) | `~/race-vision-linda-recherche/` |
 | `linda/benchmark-pr50/` | Offline-Benchmarkläufe zu PR #50 (Plausibilitätsregeln) | `debug/` im Worktree `~/race-vision-linda-benchmark/` |

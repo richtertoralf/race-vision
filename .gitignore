@@ -3,7 +3,7 @@ __pycache__/
 *.py[cod]
 
 # Virtuelle Umgebung
-.venv/
+.venv
 
 # Debugartefakte des Trackers: annotierte Videos und Beobachtungsdateien.
 # Sie entstehen bei jedem Lauf neu und gehoeren nicht ins Repository.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BIB-Localization-Smoke-Test: experimentelle Regionsuche auf M3-Material.
 
-    python3 review/localize_smoke.py --scene m2.1-B-rollski-sport
+    python3 review/localize_smoke.py --m3a debug/m3a-candidates --scene m2.1-B-rollski-sport
 
 Das hier ist **keine** Startnummernerkennung und **kein** trainiertes
 BIB-Modell. Es laedt einen vortrainierten, allgemeinen Scene-Text-Detektor
@@ -326,7 +326,7 @@ def run(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--scene", required=True)
-    parser.add_argument("--m3a", default="/home/tori/race-vision-m3a/debug/m3a-candidates")
+    parser.add_argument("--m3a", required=True, help="Ausgabeverzeichnis eines M3a-Laufs (racevision.m3a --out)")
     parser.add_argument("--root", default=str(ROOT), help="Original-Checkout mit debug/ und review/")
     return parser
 

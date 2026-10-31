@@ -238,3 +238,19 @@ vor jedem Urteil.
 `artifacts/bib-dataset-v1.manifest.json` nennt SHA-256 und Split je Bild.
 Damit bleibt der Datensatz auch ohne die ursprünglichen M3a-Arbeitsbäume
 prüfbar. Die Quellvideos des Datensatzes liegen in Git LFS.
+
+Wiederherstellen in die gemeinsame Datenablage, die `bib_train.py`,
+`bib_eval.py` und `bib_dataset.py` ohne `--image-root`/`--m3a` verwenden
+(`$RACE_VISION_DATA`, Standard `~/race-vision-data`):
+
+```bash
+git lfs pull --include artifacts/bib-dataset-v1.tar.zst
+mkdir ~/race-vision-data/bib-dataset-v1
+zstd -dc artifacts/bib-dataset-v1.tar.zst | tar -x -C ~/race-vision-data/bib-dataset-v1
+```
+
+`bib_train.py` und `bib_eval.py` laufen damit vollständig. `bib_dataset.py`
+bricht in der Validierung ab: Die drei in der Arbeitsliste verbliebenen
+byte-gleichen `m2.1-full-rollski-oederan`-Duplikate sind nicht im Archiv. Ein
+Neuaufbau des Datensatzes braucht den vollständigen M3a-Lauf, ebenso
+`annotation_worklist.py` und `localize_smoke.py` (dort `--m3a` ausdrücklich angeben).

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ from PIL import Image, ImageDraw
 from transformers import RTDetrImageProcessor, RTDetrV2ForObjectDetection
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_IMAGE_ROOT = Path("/home/tori/race-vision-m3a/debug/m3a-candidates")
+DEFAULT_IMAGE_ROOT = Path(os.environ.get("RACE_VISION_DATA", Path.home() / "race-vision-data")) / "bib-dataset-v1"
 DEFAULT_RUNS_DIR = HERE / "bib_runs"
 IOU_THRESHOLD = 0.5
 GT_COLOR = (0, 200, 0)

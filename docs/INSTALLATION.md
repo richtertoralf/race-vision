@@ -222,14 +222,21 @@ der Dienst sie beim ersten Start.
 ## Upgrade
 
 ```bash
-sudo race-vision --upgrade                        # Release-Stand main von GitHub
+sudo race-vision --upgrade                        # Branch der Installation (BUILD) von GitHub
 sudo race-vision --upgrade --source ~/race-vision # aus einem Checkout (auch ein Branch)
 ```
 
 `race-vision --upgrade` ruft `/opt/race-vision/upgrade.sh` auf – dieselbe
 Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
 
-1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`), Version und
+1. Quelle holen (GitHub ohne Git-LFS-Daten, oder `--source`). Von GitHub kommt
+   der Branch aus `BUILD`, ohne Angabe `main` mit Hinweis; ein stiller Wechsel
+   auf `main` findet nicht statt, ein anderer Branch kommt über `--source`.
+   Git nutzt vorhandene Zugangsdaten von root und fragt am Terminal nach
+   Benutzername und Personal Access Token; ohne Terminal oder ohne Zugang
+   bricht das Upgrade ohne Änderung mit Hinweis ab. Gespeichert wird nichts.
+   `BUILD` vermerkt die Quelle (`github <branch>` oder
+   `upgrade.sh --source <pfad>`). Version und
    Git-Commit vergleichen: Nur gleiche Version und gleicher bekannter,
    unveränderter Commit → „Bereits aktuell“. Ein anderer Commit wird auch
    bei gleicher Version installiert. Der Branchname ist Herkunftsinformation,
@@ -252,7 +259,9 @@ Logik wie ein direkter Aufruf, keine zweite Implementierung. Ablauf:
    aktualisieren, Zustand wiederherstellen. Lief der Dienst, muss seine API
    binnen 90 s antworten (abgefragt an `api.listen`, bei `0.0.0.0` an
    `127.0.0.1`; ist die API aus, genügt ein aktiver Dienst).
-5. Scheitert Schritt 4, wird die alte Laufzeit samt Unit zurückgestellt.
+5. Scheitert Schritt 4, wird die alte Laufzeit samt Unit und Dienstzustand
+   zurückgestellt und geprüft. Gelingt das nicht, meldet das Upgrade
+   „ROLLBACK FEHLGESCHLAGEN“ mit den offenen Punkten (Exit 1).
 
 Die Upgrade-Logik der **neuen** Version kopiert ihre eigenen Dateien
 (`tools/install-lib.sh`), damit neue Bestandteile nicht verloren gehen.
@@ -260,9 +269,14 @@ Die Upgrade-Logik der **neuen** Version kopiert ihre eigenen Dateien
 ## Deinstallieren
 
 ```bash
-sudo /opt/race-vision/uninstall.sh            # Programm, Dienst, Kommando
-sudo ./uninstall.sh --purge                   # im Checkout: zusätzlich Konfiguration, Laufdaten, Dienstkonto
+sudo race-vision --uninstall                  # Programm, Dienst, Kommando
+sudo race-vision --uninstall --purge          # zusätzlich Konfiguration, Laufdaten, Dienstkonto
 ```
+
+Ohne `--purge` bleiben Konfiguration, Laufdaten und Dienstkonto erhalten. `--purge`
+fragt nach; ohne Terminal ist `--yes` nötig. Nach einer Deinstallation ohne
+`--purge` fehlt das installierte Programm; spätere Löschung dann im Checkout mit
+`sudo ./uninstall.sh --purge`.
 
 MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
 
@@ -272,6 +286,7 @@ MediaMTX, mediamtx-monitor, LPE und fremde Dateien werden nie angefasst.
 |---|---|
 | `race-vision --version` | installierte Version und Herkunft, z. B. `race-vision 0.1.0 (commit 3273425, branch main, install.sh 2026-…)`; im Checkout `(checkout, commit …)` |
 | `race-vision --upgrade [--source PFAD]` | Upgrade wie oben |
+| `race-vision --uninstall [--purge [--yes]]` | Deinstallation wie oben |
 | `race-vision --status [--config PFAD]` | rein lesende Dienst-, Quellen- und Browserübersicht mit automatisch ermittelten IPv4-Adressen; auch `race-vision status` |
 | `race-vision check [--config PFAD] [--config-only]` | Konfigurationstest, siehe [unten](#konfiguration-prüfen) |
 | `race-vision run [--config PFAD]` | den Dienst im Vordergrund starten (so ruft ihn systemd auf); ungültige Konfiguration → Exit-Code 2 |
@@ -349,8 +364,11 @@ und keine verifizierten Teilnehmeridentitäten. Alte Telemetrie eines
 getrennten Laufs wird nicht als aktuelle Geschwindigkeit ausgegeben.
 Bei älteren laufenden APIs werden fehlende Felder als nicht gemeldet
 gekennzeichnet; BIB-Zähler können aus der vorhandenen Track-API kommen.
-Rückgabe: 0, wenn Dienstzustand oder Live-API ermittelt wurde (auch wartend
-oder gestoppt); 1, wenn beides nicht feststellbar ist; 2 bei falschem Aufruf.
+Rückgabe (ADR-002): 0 = kein technischer Fehler, auch bei gestopptem Dienst oder
+fehlender Kameraquelle; 1 = Dienst fehlgeschlagen, aktiver Dienst ohne Antwort der
+aktivierten API oder Unit fehlt; 2 = lesbare, aber ungültige Konfiguration oder
+falscher Aufruf. Ohne Leserecht auf die Konfiguration gibt es nur einen Hinweis.
+Der Kopf nennt Commit, Branch und Herkunft aus `BUILD`.
 
 ## Konfiguration prüfen
 

@@ -8,9 +8,14 @@
 #   RACE_VISION_TEST_MODE=1 kein root, kein apt, keine Benutzer, kein systemd,
 #                           keine Modell-Downloads; die Python-Umgebung ist ein
 #                           Verweis auf RACE_VISION_TEST_VENV
+#   RACE_VISION_TEST_SYSTEMD=1      im Testmodus systemctl aus PATH aufrufen (Fake)
+#   RACE_VISION_TEST_HEALTH_SECONDS Wartezeit des Health-Checks (sonst 90 s)
+#   RACE_VISION_REPOSITORY_URL      anderes Repository für --upgrade (lokales Test-Repo)
 
 RV_PREFIX="${RACE_VISION_PREFIX:-}"
 RV_TEST_MODE="${RACE_VISION_TEST_MODE:-0}"
+RV_SYSTEMD=1
+[ "$RV_TEST_MODE" != 1 ] || [ "${RACE_VISION_TEST_SYSTEMD:-0}" = 1 ] || RV_SYSTEMD=0
 
 INSTALL_DIR="$RV_PREFIX/opt/race-vision"
 CONFIG_DIR="$RV_PREFIX/etc/race-vision"
@@ -22,7 +27,7 @@ SERVICE_DIR="$RV_PREFIX/etc/systemd/system"
 UNIT=race-vision.service
 SERVICE_USER=racevision
 SERVICE_GROUP=racevision
-RELEASE_REPOSITORY_URL="https://github.com/richtertoralf/race-vision.git"
+RELEASE_REPOSITORY_URL="${RACE_VISION_REPOSITORY_URL:-https://github.com/richtertoralf/race-vision.git}"
 RELEASE_BRANCH=main
 TORCH_INDEX=https://download.pytorch.org/whl/cpu
 # The torch and torchvision pins live only in requirements.txt and
@@ -49,9 +54,9 @@ rv_info() {
   printf '%s\n' "$*"
 }
 
-# Systemeingriffe: im Testmodus nur protokolliert.
+# Systemeingriffe: im Testmodus nur protokolliert (außer mit systemctl-Fake).
 rv_system() {
-  if [ "$RV_TEST_MODE" = 1 ]; then
+  if [ "$RV_SYSTEMD" != 1 ]; then
     printf '[test] %s\n' "$*"
   else
     "$@"

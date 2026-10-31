@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Entfernt Race Vision (docs/INSTALLATION.md).
 #
-#   sudo /opt/race-vision/uninstall.sh            # Programm, Dienst, Kommando
-#   sudo /opt/race-vision/uninstall.sh --purge    # zusätzlich Konfiguration, Laufdaten, Dienstkonto
+#   sudo race-vision --uninstall                  # Programm, Dienst, Kommando
+#   sudo race-vision --uninstall --purge [--yes]  # zusätzlich Konfiguration, Laufdaten, Dienstkonto
+#   (dasselbe: sudo /opt/race-vision/uninstall.sh … oder im Checkout sudo ./uninstall.sh …)
 #
 # Ohne --purge bleiben /etc/race-vision (Betreiberkonfiguration) und
 # /var/lib/race-vision (Laufdaten, Modell-Cache) samt Dienstkonto erhalten; eine
@@ -15,13 +16,22 @@ SELF_DIR=$(CDPATH='' cd -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[0]}")")" 
 source "$SELF_DIR/tools/install-lib.sh"
 
 PURGE=false
-case "${1:-}" in
-  "") ;;
-  --purge) PURGE=true ;;
-  *) rv_fail "Aufruf: sudo uninstall.sh [--purge]" ;;
-esac
-rv_require_root "uninstall.sh"
+YES=false
+for argument in "$@"; do
+  case "$argument" in
+    --purge) PURGE=true ;;
+    --yes) YES=true ;;
+    *) rv_fail "Aufruf: sudo race-vision --uninstall [--purge [--yes]]" ;;
+  esac
+done
+rv_require_root "race-vision --uninstall"
 [ -d "$INSTALL_DIR" ] || [ -f "$SERVICE_DIR/$UNIT" ] || rv_fail "Keine Race-Vision-Installation gefunden."
+# --purge löscht Betreiberdaten: nur nach Rückfrage oder ausdrücklich mit --yes.
+if [ "$PURGE" = true ] && [ "$YES" = false ]; then
+  [ -t 0 ] || rv_fail "--purge löscht Konfiguration und Laufdaten; ohne Terminal zum Bestätigen --yes angeben."
+  read -r -p "Konfiguration $CONFIG_DIR, Laufdaten $STATE_DIR und Dienstkonto löschen? [j/N] " answer || answer=""
+  [[ "$answer" == [jJyY] ]] || rv_fail "Abgebrochen; nichts verändert."
+fi
 
 rv_progress "Stoppe und deaktiviere den Dienst"
 if [ "$RV_TEST_MODE" != 1 ]; then
@@ -54,6 +64,6 @@ else
   printf '\nRace Vision entfernt. Erhalten bleiben:\n'
   printf '  %s (Konfiguration)\n  %s (Laufdaten, Modell-Cache)\n  Dienstkonto %s\n' \
     "$CONFIG_DIR" "$STATE_DIR" "$SERVICE_USER"
-  printf 'Vollständig entfernen: im Checkout sudo ./uninstall.sh --purge\n'
+  printf 'Das installierte Programm ist entfernt; später alles löschen: im Checkout sudo ./uninstall.sh --purge\n'
 fi
 printf 'MediaMTX wurde nicht verändert.\n'

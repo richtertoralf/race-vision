@@ -59,11 +59,12 @@ class TestOperatorStatus(unittest.TestCase):
                     "server": "race-vision-review/1.0 Python/3.12", "body": b"review"}
         return {"code": 200, "server": "unrelated-web-server", "body": b"other app"}
 
-    def report(self, config_path=None, active_args=None):
+    def report(self, config_path=None, active_args=None, check="gültiges Schema"):
+        config = None if check.startswith(("ungültig", "nicht geprüft")) else self.config
         with patch.object(status, "INSTALL", self.root), \
              patch.object(status, "systemd_status", return_value=self.unit), \
              patch.object(status, "active_arguments", return_value=active_args or []), \
-             patch.object(status, "config_file", return_value=(self.config, "gültiges Schema")), \
+             patch.object(status, "config_file", return_value=(config, check)), \
              patch.object(status, "ipv4_addresses", return_value=(ADDRESSES, None)), \
              patch.object(status, "listeners", return_value=(self.bound, None)), \
              patch.object(status, "review_processes", return_value=self.expected_review), \
@@ -129,6 +130,37 @@ class TestOperatorStatus(unittest.TestCase):
         self.assertIn("inactive (dead)", output)
         self.assertIn("Live-Monitor: nicht gestartet", output)
         self.assertNotIn("http://", output)
+
+    def test_exit_codes_follow_adr_002(self):
+        # Laufender Dienst, fehlende Kameraquelle: kein technischer Fehler.
+        self.assertEqual(self.report()[1], 0)
+        self.unit.update(ActiveState="failed", SubState="failed", MainPID="0")
+        self.api = None
+        self.assertEqual(self.report()[1], 1)
+        self.unit.update(ActiveState="active", SubState="running", MainPID="42")
+        self.assertEqual(self.report()[1], 1)                    # aktiv, API aktiviert, keine Antwort
+        self.unit.update(LoadState="not-found", ActiveState="inactive", SubState="dead", MainPID="0")
+        self.assertEqual(self.report()[1], 1)                    # fehlende Unit
+        self.unit.update(LoadState="loaded")
+        self.assertEqual(self.report(check="ungültig: unknown key 'x'")[1], 2)
+
+    def test_disabled_api_and_unreadable_configuration_are_not_errors(self):
+        self.api = None
+        self.config = parse({"source": {"id": "cam", "url": "rtsp://camera/live"}, "api": {"enabled": False}})
+        self.assertEqual(self.report()[1], 0)
+        output, code = self.report(check="nicht geprüft (Datei nicht lesbar): Permission denied")
+        self.assertEqual(code, 0)
+        self.assertIn("vollständig: sudo race-vision --status", output)
+
+    def test_header_shows_commit_branch_and_origin(self):
+        (self.root / "BUILD").write_text(json.dumps({
+            "commit": "906981ad3bab448282ff6e0d0d5c451af472ec5e", "branch": "main", "dirty": True,
+            "source": "github main", "installed_at": "2026-10-31T16:00:00+01:00"}))
+        output, _ = self.report()
+        self.assertIn("  Build: commit 906981a, mit lokalen Änderungen, branch main, "
+                      "github main 2026-10-31T16:00:00+01:00", output)
+        (self.root / "BUILD").unlink()
+        self.assertIn("  Build: keine Buildinformation", self.report()[0])
 
     def test_active_but_unreachable_and_disabled_api_are_distinct(self):
         self.api = None

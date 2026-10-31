@@ -294,7 +294,8 @@ def report(config_path: str | None = None) -> tuple[str, int]:
     service_state = "nicht installiert" if unit.get("LoadState") == "not-found" else \
         f"{unit.get('ActiveState', 'unbekannt')} ({unit.get('SubState', 'unbekannt')})"
     rows = ["Race-Vision – Status", "", "Installation und Dienst",
-            f"  Version: {version} ({installed})", f"  Dienst: {service_state}",
+            f"  Version: {version} ({installed})", f"  Build: {build_line(installed)}",
+            f"  Dienst: {service_state}",
             f"  Autostart: {unit.get('UnitFileState', 'nicht ermittelbar')}",
             f"  Laufzeit: {uptime(unit, status)}", f"  Konfiguration: {path}", f"  Dateicheck: {check}"]
     if status.get("version") and status["version"] != version:
@@ -375,7 +376,39 @@ def report(config_path: str | None = None) -> tuple[str, int]:
     rows += ["", "Server-IPv4: " + (", ".join(f"{address} [{name}]" for name, address in addresses) or "keine geeigneten Adressen ermittelt"),
              "HTTP wurde vom Server aus geprüft; Zugriff vom Browser erfordert den passenden LAN-/VPN-Zugang."]
     rows += [problem for problem in (network_problem, listener_problem) if problem]
-    return safe_text("\n".join(rows)), 0 if unit or status else 1
+    if check.startswith("nicht geprüft"):
+        rows.append("Hinweis: Konfiguration ohne Leserecht; vollständig: sudo race-vision --status")
+    return safe_text("\n".join(rows)), exit_code(unit, status, config, check)
+
+
+def build_line(installed: Path) -> str:
+    """Commit, Branch und Herkunft aus BUILD (install.sh/upgrade.sh)."""
+    try:
+        data = json.loads((installed / "BUILD").read_text())
+    except (OSError, ValueError):
+        return "keine Buildinformation"
+    commit = data.get("commit") or "unbekannt"
+    parts = [f"commit {commit[:7]}" + (", mit lokalen Änderungen" if data.get("dirty") else "")]
+    if data.get("branch"):
+        parts.append(f"branch {data['branch']}")
+    origin = f"{data.get('source') or ''} {data.get('installed_at') or ''}".strip()
+    if origin:
+        parts.append(origin)
+    return ", ".join(parts)
+
+
+def exit_code(unit: dict, status: dict, config, check: str) -> int:
+    """ADR-002: 0 kein technischer Fehler (auch gestoppter Dienst oder fehlende
+    Kameraquelle), 1 technischer Fehler, 2 ungültige lesbare Konfiguration.
+    Ohne Leserecht auf die Konfiguration wird eine fehlende API nicht gewertet."""
+    if check.startswith("ungültig"):
+        return 2
+    active = unit.get("ActiveState")
+    api_expected = bool(config and config.api.enabled)
+    if (unit.get("LoadState") in (None, "", "not-found") or active == "failed"
+            or (active == "active" and api_expected and not status)):
+        return 1
+    return 0
 
 
 def number(value) -> str:

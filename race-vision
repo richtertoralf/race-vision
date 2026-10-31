@@ -3,11 +3,12 @@
 
     race-vision --version
     race-vision --upgrade [--source PATH]
+    race-vision --uninstall [--purge [--yes]]
     race-vision --status [--config PATH]
     race-vision check [--config PATH] [--config-only]
     race-vision run   [--config PATH]
 
---version and --upgrade need no Python environment; status, check and run use the
+--version, --upgrade and --uninstall need no Python environment; status, check and run use the
 project environment next to this file (.venv), the same the service uses.
 """
 
@@ -52,7 +53,7 @@ def provenance() -> str:
 
 
 def usage() -> str:
-    return ("Usage: race-vision --version | --upgrade [--source PATH] | "
+    return ("Usage: race-vision --version | --upgrade [--source PATH] | --uninstall [--purge [--yes]] | "
             "--status [--config PATH] | "
             "check [--config PATH] [--profile NAME] [--config-only] | run [--config PATH] [--profile NAME]")
 
@@ -70,6 +71,14 @@ def main(arguments: list[str]) -> int:
         script = HERE / "upgrade.sh"
         if not script.is_file():
             print(f"race-vision: error: upgrade helper is missing: {script}", file=sys.stderr)
+            return 1
+        os.execv(str(script), [str(script), *arguments[1:]])
+
+    if arguments and arguments[0] == "--uninstall":
+        script = HERE / "uninstall.sh"
+        if not script.is_file():
+            print(f"race-vision: error: uninstall helper is missing: {script}; im Checkout: sudo ./uninstall.sh",
+                  file=sys.stderr)
             return 1
         os.execv(str(script), [str(script), *arguments[1:]])
 

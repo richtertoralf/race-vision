@@ -22,7 +22,9 @@ RUNTIME = ("racevision", "race-vision", "upgrade.sh", "uninstall.sh", "VERSION",
            "requirements-ocr.txt", "config", "systemd", "tools", "README.md", "THIRD_PARTY.md")
 
 
-class TestInstallLifecycle(unittest.TestCase):
+class Staging(unittest.TestCase):
+    """Gemeinsamer Staging-Präfix; enthält selbst keine Tests."""
+
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="rv-install-"))
         self.prefix = self.tmp / "root"
@@ -32,9 +34,10 @@ class TestInstallLifecycle(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def run_script(self, *command, ok=True, env=None):
+    def run_script(self, *command, ok=True, env=None, new_session=False):
+        # Kein Terminal: Rückfragen dürfen nie auf Eingaben warten.
         result = subprocess.run([str(c) for c in command], capture_output=True, text=True, env=env or self.env,
-                                timeout=300)
+                                timeout=300, stdin=subprocess.DEVNULL, start_new_session=new_session)
         output = result.stdout + result.stderr
         if ok:
             self.assertEqual(result.returncode, 0, output)
@@ -51,6 +54,8 @@ class TestInstallLifecycle(unittest.TestCase):
         (source / "VERSION").write_text(version + "\n")
         return source
 
+
+class TestInstallLifecycle(Staging):
     def test_install_upgrade_rollback_uninstall(self):
         p = self.prefix
         opt, etc, state = p / "opt/race-vision", p / "etc/race-vision", p / "var/lib/race-vision"
@@ -89,7 +94,8 @@ class TestInstallLifecycle(unittest.TestCase):
         out = self.run_script(cli, "--upgrade", "--source", self.source_with_version("9.0.0"))
         self.assertIn(f"Upgrade erfolgreich: {installed_version} -> 9.0.0", out)
         self.assertEqual((opt / "VERSION").read_text().strip(), "9.0.0")
-        self.assertIn('"source": "upgrade.sh"', (opt / "BUILD").read_text())
+        self.assertEqual(json.loads((opt / "BUILD").read_text())["source"],
+                         f"upgrade.sh --source {self.tmp / 'src-9.0.0'}")
         self.assertEqual(config.read_text(), edited)
         self.assertEqual([x.name for x in p.glob("opt/race-vision.*")], [])   # no staging or rollback left
         # A source without git provenance is rebuilt instead of silently skipped.
@@ -122,13 +128,17 @@ class TestInstallLifecycle(unittest.TestCase):
 
         # Uninstall keeps configuration and run data; a new install adopts them; --purge removes all.
         (state / "runs" / "keep.txt").write_text("run data")
-        out = self.run_script(opt / "uninstall.sh")
+        out = self.run_script(cli, "--uninstall")
         self.assertIn("Erhalten bleiben", out)
+        self.assertIn("im Checkout sudo ./uninstall.sh --purge", out)
         self.assertFalse(opt.exists() or cli.exists() or unit.exists())
         self.assertTrue((state / "runs/keep.txt").exists())
         self.assertIn("bleibt unverändert", self.run_script(ROOT / "install.sh"))
         self.assertEqual(config.read_text(), edited)
-        self.run_script(ROOT / "uninstall.sh", "--purge")
+        # --purge ohne Terminal und ohne --yes: Abbruch, nichts gelöscht.
+        self.assertIn("--yes", self.run_script(cli, "--uninstall", "--purge", ok=False))
+        self.assertTrue(opt.exists() and etc.exists() and state.exists())
+        self.run_script(cli, "--uninstall", "--purge", "--yes")
         self.assertFalse(opt.exists() or etc.exists() or state.exists())
         self.assertTrue((ROOT / ".venv/bin/python").exists())              # the linked venv is untouched
 
@@ -209,6 +219,99 @@ class TestInstallLifecycle(unittest.TestCase):
         self.assertIn("wird nicht unterstützt", out)
         self.assertEqual((opt / "VERSION").read_text(), before)
         self.assertEqual([x.name for x in self.prefix.glob("opt/race-vision.*")], [])
+
+
+class TestUpgradeWithSystemd(Staging):
+    """Upgrade mit simuliertem systemd und Health-Check: Dienstzustände und Rückweg."""
+
+    def setUp(self):
+        super().setUp()
+        self.units = self.tmp / "units"
+        self.units.mkdir()
+        self.fakes = self.tmp / "fakes"
+        self.fakes.mkdir()
+        self.log = self.tmp / "systemctl.log"
+        (self.fakes / "systemctl").write_text(f"""#!/bin/bash
+args=(); for a in "$@"; do [ "$a" = --quiet ] || args+=("$a"); done
+echo "${{args[*]}}" >> "{self.log}"
+case "${{args[0]}}" in
+  is-active) [ -e "{self.units}/active" ] && {{ echo active; exit 0; }}; echo inactive; exit 3 ;;
+  is-enabled) [ -e "{self.units}/enabled" ] && {{ echo enabled; exit 0; }}; echo disabled; exit 1 ;;
+  start|restart) [ "${{FAKE_START_FAIL:-0}}" = 1 ] && exit 1; touch "{self.units}/active" ;;
+  stop) rm -f "{self.units}/active" ;;
+  enable) touch "{self.units}/enabled" ;;
+  disable) rm -f "{self.units}/enabled" ;;
+esac
+exit 0
+""")
+        (self.fakes / "curl").write_text('#!/bin/sh\nexit "${FAKE_CURL_EXIT:-0}"\n')
+        for path in self.fakes.iterdir():
+            path.chmod(0o755)
+        self.run_script(ROOT / "install.sh")
+        self.opt = self.prefix / "opt/race-vision"
+        self.unit_file = self.prefix / "etc/systemd/system/race-vision.service"
+        self.upgrade_env = dict(self.env, PATH=f"{self.fakes}{os.pathsep}{os.environ['PATH']}",
+                                RACE_VISION_TEST_SYSTEMD="1", RACE_VISION_TEST_HEALTH_SECONDS="1")
+
+    def service(self, active, enabled):
+        for name, on in (("active", active), ("enabled", enabled)):
+            (self.units / name).touch() if on else (self.units / name).unlink(missing_ok=True)
+
+    def state(self):
+        return (self.units / "active").exists(), (self.units / "enabled").exists()
+
+    def upgrade(self, ok=True, **extra):
+        return self.run_script(self.prefix / "usr/local/bin/race-vision", "--upgrade", "--source",
+                               self.source_with_version("9.0.0"), ok=ok, env=dict(self.upgrade_env, **extra))
+
+    def test_stopped_service_stays_stopped(self):
+        self.service(active=False, enabled=False)
+        self.upgrade()
+        self.assertEqual(self.state(), (False, False))
+        self.assertNotIn("start", self.log.read_text().replace("restart", ""))
+
+    def test_running_service_is_restarted_and_checked(self):
+        self.service(active=True, enabled=True)
+        out = self.upgrade()
+        self.assertIn("Upgrade erfolgreich", out)
+        self.assertEqual(self.state(), (True, True))
+        self.assertEqual((self.opt / "VERSION").read_text().strip(), "9.0.0")
+
+    def test_failed_service_start_rolls_back_and_restores_the_service(self):
+        self.service(active=True, enabled=True)
+        before = (self.opt / "VERSION").read_text(), self.unit_file.read_bytes()
+        out = self.upgrade(ok=False, FAKE_CURL_EXIT="7")
+        self.assertIn("Der Dienst antwortet nach dem Austausch nicht", out)
+        self.assertIn("Rollback abgeschlossen", out)
+        self.assertNotIn("ROLLBACK FEHLGESCHLAGEN", out)
+        self.assertEqual(((self.opt / "VERSION").read_text(), self.unit_file.read_bytes()), before)
+        self.assertEqual(self.state(), (True, True))
+        self.assertEqual([x.name for x in self.prefix.glob("opt/race-vision.*")], [])
+
+    def test_failed_rollback_is_reported(self):
+        self.service(active=True, enabled=True)
+        out = self.upgrade(ok=False, FAKE_CURL_EXIT="7", FAKE_START_FAIL="1")
+        self.assertIn("ROLLBACK FEHLGESCHLAGEN: Dienst nicht aktiv", out)
+
+    def test_remote_upgrade_follows_the_installed_branch_without_terminal(self):
+        git_log = self.tmp / "git.log"
+        (self.fakes / "git").write_text(f'#!/bin/sh\necho "prompt=$GIT_TERMINAL_PROMPT $*" >> "{git_log}"\n'
+                                        'echo "fatal: terminal prompts disabled" >&2\nexit 128\n')
+        (self.fakes / "git").chmod(0o755)
+        build = json.loads((self.opt / "BUILD").read_text())
+        before = (self.opt / "VERSION").read_text()
+        for branch, expected in (("feat/x", "feat/x"), ("", "main")):
+            with self.subTest(branch=branch):
+                (self.opt / "BUILD").write_text(json.dumps({**build, "branch": branch}))
+                out = self.run_script(self.prefix / "usr/local/bin/race-vision", "--upgrade", ok=False,
+                                      env=self.upgrade_env, new_session=True)
+                self.assertIn(f"Lade Branch {expected}", out)
+                self.assertIn(f"prompt=0 clone --quiet --depth 1 --branch {expected}", git_log.read_text())
+                self.assertIn("die Installation wurde nicht verändert", out)
+                self.assertIn("Ohne Terminal keine Anmeldung möglich", out)
+                self.assertIn("--upgrade --source PFAD", out)
+                self.assertEqual((self.opt / "VERSION").read_text(), before)
+        self.assertIn("Branch der Installation unbekannt; verwende main.", out)
 
 
 class TestTorchPins(unittest.TestCase):

@@ -331,5 +331,14 @@ class TestTorchPins(unittest.TestCase):
         self.assertIn(f"torch=={pins['torch']}", [re.sub(r"[\s()]", "", r) for r in requires("torchvision")])
 
 
+class ReadmeVersionBadgeTest(unittest.TestCase):
+    """README shows exactly one static version badge with the VERSION value (ADR-002)."""
+
+    def test_badge_matches_version_file(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"img\.shields\.io/badge/version-([0-9.]+)-", readme), [version])
+
+
 if __name__ == "__main__":
     unittest.main()

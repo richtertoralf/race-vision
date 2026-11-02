@@ -17,6 +17,7 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 | Historische Konzeptprüfung: gemeinsame Live-/Datei-GUI und Erfassungspause | [Konsistenzprüfung](../review/unified_gui_review/20261027/REVIEW.md) |
 | Einheitliche Datei-/RTSP-Erfassung, automatische Overlays, Pause und Betriebsmodi (lokal implementiert) | [Implementierung und Nachweise](../review/unified_gui_implementation/20261027/REPORT.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |
+| Kurze Bedienungsanleitung: Einrichtung, Rohvideo, Monitor am Wettkampftag, Datensicherung, Wiederanlauf | [BEDIENUNG.md](BEDIENUNG.md) |
 | Datierte Gesamtbewertung, Entwicklung der Befunde, vollständiges Untersuchungsregister mit Messmodi/Archiven, nächste fachliche Schritte | [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md) |
 | Belegte Einsatzfälle, Capability Matrix, Betriebsgrenzen und Produktprioritäten, Stand 2026-10-07 | [RACE_VISION_CAPABILITY_MATRIX.md](RACE_VISION_CAPABILITY_MATRIX.md) |
 | Historische Bestandsbewertung vor Livetest v2, Zeitstand 2026-10-04, übernommener Originalbericht | [BEWERTUNG_2026_10_04.md](BEWERTUNG_2026_10_04.md) |

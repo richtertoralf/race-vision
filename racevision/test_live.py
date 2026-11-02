@@ -19,7 +19,17 @@ from .bib_track import Aggregation
 from .context import FrameContext, SourceContext
 from .detection import Detection
 from .live_api import ApiError, LiveApi
-from .live_config import ConfigError, api_status_url, load, monitoring_url, parse, redact
+from .live_config import ConfigError, api_status_url, load, monitoring_url, parse as _parse, redact
+
+# Tests must never touch the installed data directory: every parsed
+# configuration without an explicit storage.dir gets a temporary one.
+_STORAGE = tempfile.TemporaryDirectory(prefix="race-vision-test-")
+
+
+def parse(data, *args, **kwargs):
+    data = dict(data)
+    data.setdefault("storage", {"dir": _STORAGE.name})
+    return _parse(data, *args, **kwargs)
 from .live_state import EventLog, LiveState
 from .moments import CapturePolicy, MomentStore
 from .monitor import TrackLabel, label_text, render

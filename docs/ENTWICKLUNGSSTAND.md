@@ -54,6 +54,12 @@ Die Dokumentationskonsolidierung ist kein Deployment. Private Originalvideos,
 Bildbelege und vollständige Run-Rohdaten bleiben an den dokumentierten lokalen
 Orten; veröffentlichte Prüfsummen ersetzen deren externe Sicherung nicht.
 
+## Feldtest Mittweida 07.11.2026
+
+Vorbereitung, Aufbau, Testkonfiguration, Aufzeichnung und Auswertungsplan mit
+Vergleich zu Linda: [FELDTEST_MITTWEIDA_20261107.md](FELDTEST_MITTWEIDA_20261107.md).
+Kein Codeumbau vor dem Einsatz; Ergebnisse folgen nach dem Wettkampf.
+
 ## Bedienvereinfachung Issue65 – Umsetzung zur Freigabe
 
 Auf Basis von main1f4ed58 im Branch `feat/monitor-operator-workflow`: Start/Modus

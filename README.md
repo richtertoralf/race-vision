@@ -18,6 +18,9 @@ Beobachtungen über eine REST-API ab.
 Tracking und Livebetrieb sind implementiert, das Lesen der Startnummern ist
 experimentell ([Entwicklungsstand](docs/ENTWICKLUNGSSTAND.md)).
 
+**Kurzanleitung:** [Race Vision bedienen](docs/BEDIENUNG.md) führt von der
+Installation über den Monitor am Wettkampftag bis zur Datensicherung.
+
 ## Was Race Vision heute kann
 
 - **Personen erkennen und verfolgen:** Personendetektion und Tracking durch das
@@ -206,6 +209,7 @@ Umgebung, Tests und Datenablage: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 [docs/INDEX.md](docs/INDEX.md) nennt für jedes Thema das zuständige Dokument.
 Die wichtigsten:
 
+- [Bedienungsanleitung: Einrichtung, Monitor, Datensicherung](docs/BEDIENUNG.md)
 - [Pipeline-Verträge und Datenfluss](docs/PIPELINE.md)
 - [Aktuelle Bewertung und vollständiges Untersuchungsregister](docs/ENTWICKLUNGSSTAND.md)
 - [Bisherige Bewertungen und Versionsstände](docs/BISHERIGE_BEWERTUNGEN.md)

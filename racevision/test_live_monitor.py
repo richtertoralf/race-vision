@@ -20,7 +20,17 @@ from PIL import Image
 
 from .live import LiveService
 from .live_api import LiveApi, serve
-from .live_config import parse
+from .live_config import parse as _parse
+
+# Tests must never touch the installed data directory: every parsed
+# configuration without an explicit storage.dir gets a temporary one.
+_STORAGE = tempfile.TemporaryDirectory(prefix="race-vision-test-")
+
+
+def parse(data, *args, **kwargs):
+    data = dict(data)
+    data.setdefault("storage", {"dir": _STORAGE.name})
+    return _parse(data, *args, **kwargs)
 from .live_state import TrackView
 from .monitor import MonitorPublisher, STATUS_COLORS, TRACK_COLORS, TrackLabel, render
 from .video import VideoError

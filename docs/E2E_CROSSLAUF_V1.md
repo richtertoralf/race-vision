@@ -208,7 +208,7 @@ Stand v2.
 
 ### Kontrolle am Video
 
-`/e2e` im Review-Server zeigt den Lauf über dem Originalvideo, mit
+`/e2e` im Review-Server zeigte den Lauf über dem Originalvideo (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`), mit
 Wissensstand als Endstand, zu festem *k* oder für einen verzögerten Consumer
 ([review/README.md](../review/README.md)). Die Ansicht deckte zwei Lücken im
 Ausgabevertrag auf, die im Vertrag geschlossen wurden, nicht in der

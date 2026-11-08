@@ -342,7 +342,7 @@ nicht vorhandene Route wird keine anklickbare Netz-URL angezeigt.
 
 Tatsächliche Routen: Live-Monitor `/monitor` (Alias `/`), Status-API
 `/api/v1/status`; beim separat laufenden Review-Server Videosichtung `/`,
-BIB-Lauf-Review `/e2e`, Annotation `/annotate`, Holdout-Review `/holdout-review`.
+Annotation `/annotate`, Holdout-Review `/holdout-review`.
 Ein separates Dashboard ist nicht implementiert. Review gehört nicht zur
 installierten Analyselaufzeit und läuft unabhängig davon. Der Befehl meldet
 `aktiv`, `deaktiviert`, `nicht gestartet`, `nicht erreichbar` und

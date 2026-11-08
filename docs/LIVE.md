@@ -456,7 +456,7 @@ Bestandsaufnahme und kleinste Erweiterung des bisherigen Standes 0.1.3:
 | Beobachtungen nach Bildaustritt | `bib_reading`, `bib_candidates_changed`, `bib_plausible`, Late Binding und Trackdetails; beendete Tracks 15 min gehalten | Seitliche Ereignisliste, die nach Trackende und Quellenabbrüchen bestehen bleibt; Seiten mit 50 Einträgen, Live-Folgen und JSON-Export |
 | Zeitpunkt, Qualität, Korrekturen | UTC `recorded_at`, Bildzeit `media_time`, Wissenszeit `known_at`, Track/Run, OCR-Score, Bildzahl, Stütze und unveränderliche Änderungsereignisse | Anzeige dieser Fakten, sichtbare Leader-/Statusänderungen; keine Umrechnung in angebliche Richtigkeitswahrscheinlichkeit |
 | Stream und Leistung | Status-API, Telemetrie, Reconnect-Zähler, Laufende mit Grund | Gemeinsame Anzeige von Quellzustand, Analyse-/Quellrate, Analyseabstand, OCR-Rückstand, wartenden Aufträgen und Verbindungsenden |
-| Offline-Review | Videosichtung, M3a-Kandidatenansicht, `/e2e` für gespeicherte BIB-Läufe | Link zum Livedienst; kein Umbau der Offline-Ansichten in eine zweite Live-Pipeline |
+| Offline-Review | Videosichtung, Annotation, Holdout-Review | Link zum Livedienst; kein Umbau der Offline-Ansichten in eine zweite Live-Pipeline |
 
 **Betreiberstart.** In der installierten `/etc/race-vision/race-vision.yml`
 die vorhandenen Einträge anpassen (übrige Einstellungen beibehalten):

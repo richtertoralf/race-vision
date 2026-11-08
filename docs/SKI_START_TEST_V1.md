@@ -171,7 +171,7 @@ Technische OCR-Schnappschüsse werden lokal alle drei Minuten in `ocr_snapshots.
 
 ## Rohlesungs-Review bereit – 2026-10-06
 
-Implementiert als zusätzliche statische Seite im bestehenden Review-Server: `review/static/ski_ocr.html?set=ski_raw_20261006_01` (URL unter `/static/`). Lokales Beispiel: `http://192.168.95.145:8772/static/ski_ocr.html?set=ski_raw_20261006_01`.
+Implementiert als zusätzliche statische Seite im bestehenden Review-Server (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`): `review/static/ski_ocr.html?set=ski_raw_20261006_01` (URL unter `/static/`). Lokales Beispiel: `http://192.168.95.145:8772/static/ski_ocr.html?set=ski_raw_20261006_01`.
 
 60 gezielt ausgewählte Einzelbilder: 24 Versuche mit Ziffernhypothese, 12 mit sonstigem Text und 24 ohne Textregion. Auswahl reproduzierbar mit Seed 20261006, Personenhöhe mindestens 200 Pixel, Medienzeit nach 30 s Warmlauf; keine vom Agenten erzeugte Ground Truth. Nicht repräsentativ und kein Nenner für eine globale Erkennungsrate. Track-ID dient nur als Provenienz, nicht als Personenidentität.
 
@@ -249,7 +249,7 @@ Der frühere `feasibility_v1`-Localizer bleibt als Live-Vorfilter verworfen: his
 
 Die erste Untersuchung samt 60 Betreiberurteilen, historischem Rohlesungsvergleich, Offlineauflösungsvergleich und geometrischer Auswahl ist abgeschlossen. Der Live-Dauerlauf selbst läuft weiter. Keine Bewertung von Track-Stabilität, Zuordnung über Videosprünge, Crossing oder repräsentativer Erkennungsrate. Die geometrische Auswahl ist ein Entwicklungsbefund; unabhängige Validierung auf zusätzlichen Bildern wurde noch nicht ausgeführt und wird nicht als erledigt dargestellt.
 
-**Implementiert:** `/static/ski_ocr_regions.html?set=ski_raw_20261006_01` im bestehenden Review-Server zeigt alle 60 Bilder mit den gespeicherten Offline-Textregionen für 384 und 640. Fallnummer direkt wählbar, etwa `&case=case_003`. Orange bedeutet ausgewählte Ziffernregion, Blau andere Ziffernregion, Grau anderer Text; keine Farbe bedeutet bestätigte Richtigkeit. Keine Track-Aggregation, keine neue Inferenz für die Darstellung und keine Änderung bestehender menschlicher Urteile. Link im ursprünglichen OCR-Prüftool ergänzt; der Vergleich zeigt Modellvorhersagen und ist deshalb keine blinde Annotation.
+**Implementiert:** `/static/ski_ocr_regions.html?set=ski_raw_20261006_01` im bestehenden Review-Server (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`) zeigt alle 60 Bilder mit den gespeicherten Offline-Textregionen für 384 und 640. Fallnummer direkt wählbar, etwa `&case=case_003`. Orange bedeutet ausgewählte Ziffernregion, Blau andere Ziffernregion, Grau anderer Text; keine Farbe bedeutet bestätigte Richtigkeit. Keine Track-Aggregation, keine neue Inferenz für die Darstellung und keine Änderung bestehender menschlicher Urteile. Link im ursprünglichen OCR-Prüftool ergänzt; der Vergleich zeigt Modellvorhersagen und ist deshalb keine blinde Annotation.
 
 **Gesichtet, case_003:** Bei 384 beginnt die gewählte Ziffernregion innerhalb der sichtbaren `1` und umfasst `04`; bei 640 umfasst die Region `104`. Zusammen mit den dokumentierten Rohlesungen ist unvollständige Textlokalisierung in diesem rekonstruierten Bild konkret sichtbar. Sponsor- und Hosentext werden separat lokalisiert. Dies ist keine Ground Truth für alle BIB-Flächen und kein bytegenauer Nachweis der historischen Eingabe, deren Rohlesung ebenfalls `04` war.
 

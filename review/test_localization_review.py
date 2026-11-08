@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Tests fuer die effektive Athlete-Population und die Localization-Review-
-Persistenz (BIB-Localization-Smoke-Test).
+"""Tests fuer die effektive Athlete-Population (``review/localize_smoke.py``).
 
     python3 review/test_localization_review.py
 
 Im Mittelpunkt steht die Merge-Regel: menschliches ``athlete``/``not_athlete``
-sticht die automatische Rolle, ``unclear`` schliesst nicht aus. Dazu die
-Trennung von Ursachen (kein Kandidat vs. keine Region vs. manuelles Urteil)
-in der Auswertung.
+sticht die automatische Rolle, ``unclear`` schliesst nicht aus.
 """
 
 from __future__ import annotations
 
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -79,115 +75,6 @@ class TestLoadHumanRoles(unittest.TestCase):
         session = {"tracks": {}}
         roles = lr.load_human_roles(session, Path("/nicht/vorhanden.json"))
         self.assertEqual(roles, {})
-
-
-class TestLocalizationStore(unittest.TestCase):
-    def _store(self) -> tuple[lr.LocalizationStore, Path]:
-        tmp = Path(tempfile.mkdtemp()) / "localization_ground_truth.json"
-        return lr.LocalizationStore(tmp), tmp
-
-    def test_review_wird_gespeichert_und_wiedergefunden(self):
-        store, path = self._store()
-        store.set_track_review(
-            "debug/m2.1-B-rollski-sport.mp4", 142, "found",
-            hit_timestamp=197.024, hit_frame=1234, hit_region_index=0,
-        )
-        session = store.session("debug/m2.1-B-rollski-sport.mp4")
-        self.assertEqual(session["tracks"]["142"]["state"], "found")
-        self.assertAlmostEqual(session["tracks"]["142"]["hit_timestamp"], 197.024)
-
-        reloaded = lr.LocalizationStore(path)
-        session2 = reloaded.session("debug/m2.1-B-rollski-sport.mp4")
-        self.assertEqual(session2["tracks"]["142"]["state"], "found")
-
-    def test_zweite_bewertung_ersetzt_die_erste(self):
-        store, _ = self._store()
-        store.set_track_review("v.mp4", 1, "not_found")
-        store.set_track_review("v.mp4", 1, "not_visible", note="doch nicht")
-        session = store.session("v.mp4")
-        self.assertEqual(len(session["tracks"]), 1)
-        self.assertEqual(session["tracks"]["1"]["state"], "not_visible")
-        self.assertEqual(session["tracks"]["1"]["note"], "doch nicht")
-
-    def test_unbekannter_zustand_wird_abgelehnt(self):
-        store, _ = self._store()
-        with self.assertRaises(ValueError):
-            store.set_track_review("v.mp4", 1, "gefunden")
-
-    def test_leere_sitzung_fuer_unbekanntes_video(self):
-        store, _ = self._store()
-        session = store.session("nie-gesichtet.mp4")
-        self.assertEqual(session, {"tracks": {}})
-
-
-class TestEvaluate(unittest.TestCase):
-    """Trennt: kein Kandidat (Candidate-Selection) von keine Region
-    (Localization) von der eigentlichen manuellen Bewertung."""
-
-    def _smoke(self, tracks: dict[int, dict]) -> lr.SmokeResults:
-        results = lr.SmokeResults(Path("/dev/null"))
-        results._loaded = True
-        results.tracks = tracks
-        return results
-
-    def test_kein_kandidat_wird_getrennt_gezaehlt(self):
-        effective = {1: {}, 2: {}}
-        smoke = self._smoke({
-            1: {"tier": "candidate", "frames": []},
-            2: {"tier": "none"},
-        })
-        result = lr.evaluate(effective, smoke, {"tracks": {}})
-        self.assertEqual(result["with_candidate"], 1)
-        self.assertEqual(result["without_candidate"], 1)
-        self.assertEqual(result["track_ids"]["without_candidate"], [2])
-
-    def test_gefundene_region_zaehlt_als_found_und_kein_false_positive_fuer_den_treffer(self):
-        effective = {1: {}}
-        smoke = self._smoke({
-            1: {
-                "tier": "candidate",
-                "frames": [
-                    {"timestamp": 10.0, "frame": 5, "regions": [{"detector_score": 0.9}]},
-                    {"timestamp": 11.0, "frame": 6, "regions": [{"detector_score": 0.4}]},
-                ],
-            }
-        })
-        review = {"tracks": {"1": {"state": "found", "hit_timestamp": 10.0, "hit_region_index": 0}}}
-        result = lr.evaluate(effective, smoke, review)
-        self.assertEqual(result["found"], 1)
-        # Der zweite Frame liefert eine Region, die nicht der markierte Treffer
-        # ist -- das ist ein False Positive.
-        self.assertEqual(len(result["false_positive_regions"]), 1)
-        self.assertAlmostEqual(result["false_positive_regions"][0]["timestamp"], 11.0)
-
-    def test_not_visible_macht_jede_region_zum_false_positive(self):
-        effective = {1: {}}
-        smoke = self._smoke({
-            1: {"tier": "candidate", "frames": [
-                {"timestamp": 10.0, "frame": 5, "regions": [{"detector_score": 0.9}]},
-            ]},
-        })
-        review = {"tracks": {"1": {"state": "not_visible"}}}
-        result = lr.evaluate(effective, smoke, review)
-        self.assertEqual(result["not_visible"], 1)
-        self.assertEqual(len(result["false_positive_regions"]), 1)
-
-    def test_unbewertete_tracks_gehen_in_keine_quote_ein(self):
-        effective = {1: {}, 2: {}}
-        smoke = self._smoke({
-            1: {"tier": "candidate", "frames": []},
-            2: {"tier": "candidate", "frames": []},
-        })
-        result = lr.evaluate(effective, smoke, {"tracks": {"1": {"state": "found"}}})
-        self.assertEqual(result["found"], 1)
-        self.assertEqual(result["unreviewed"], 1)
-        self.assertEqual(result["reviewed"], 1)
-
-    def test_ohne_smoke_ausgabe_gilt_alles_als_ohne_kandidat(self):
-        effective = {1: {}}
-        result = lr.evaluate(effective, None, {"tracks": {}})
-        self.assertEqual(result["with_candidate"], 0)
-        self.assertEqual(result["without_candidate"], 1)
 
 
 if __name__ == "__main__":

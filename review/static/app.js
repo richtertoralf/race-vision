@@ -485,13 +485,6 @@ const gt = {
   pendingError: "",
   rangeStart: null,
   active: [],
-  // M3a-Eignung, wie sie an der aktuellen Stelle bereits vorlag. Kommt fertig
-  // gefiltert vom Server; hier wird nur dargestellt.
-  bib: { available: false, active: {}, history: [] },
-  bibKey: null,     // Signatur der zuletzt gezeichneten BIB-Liste
-  // BIB-Localization-Smoke-Test: einmal je Lauf geladen, nicht pro Bild.
-  loc: null,
-  locPending: {},   // track_id -> {timestamp, regionIndex} vor dem Speichern
   spans: {},        // track_id -> [erstes Bild, letztes Bild]
   trackFilter: "alle",
   // Laufende Nummer der Bildabfrage. Eine Antwort, die zu einer aelteren
@@ -515,10 +508,7 @@ async function loadTrackData(path) {
   gt.selected = null;
   gt.frame = -1;
   gt.rangeStart = null;
-  gt.bib = { available: false, active: {}, history: [] };
-  gt.bibKey = null;
   gtEl("track-review").hidden = true;
-  gtEl("bib-review").hidden = true;
 
   const res = await fetch("/api/tracks?path=" + encodeURIComponent(path));
   if (!res.ok) return;
@@ -538,12 +528,10 @@ async function loadTrackData(path) {
   }
 
   gtEl("track-review").hidden = false;
-  gtEl("bib-review").hidden = !data.has_bib;
   renderSourceOptions();
   renderGtChrome();
   renderAllTracks();
   refreshActive(true);
-  loadLocalization();
 }
 
 function renderSourceOptions() {
@@ -594,12 +582,10 @@ async function refreshActive(force = false) {
   if (seq !== gt.seq) return;
 
   gt.active = data.observations || [];
-  gt.bib = data.bib || { available: false, active: {}, history: [] };
   gtEl("gt-frame").textContent =
     `Bild ${data.frame}` +
     (data.timestamp != null ? ` · Quelle ${fmtTime(data.timestamp)}` : "");
   renderActive();
-  renderBib();
 }
 
 function renderActive() {
@@ -658,344 +644,8 @@ function renderActive() {
     pick.addEventListener("click", () => selectTrack(obs.track_id));
     row.appendChild(pick);
 
-    // Zusaetzliche Zeile: die M3a-Eignung. Die bestehende Trackzeile darueber
-    // -- Kennung, Rolle, Boxhoehe, menschliches Urteil -- bleibt unberuehrt.
-    const bib = bibText((gt.bib.active || {})[String(obs.track_id)], false);
-    if (bib) {
-      const line = document.createElement("div");
-      line.className = "gt-bibline is-" + bib.kind;
-      line.textContent = bib.text;
-      row.appendChild(line);
-    }
-
     list.appendChild(row);
   }
-}
-
-/* BIB-Kandidaten -------------------------------------------------------
-
-   Das Review-Tool rechnet hier nichts. Es zeigt, was M3a bereits ermittelt
-   hat, und zwar nur so weit, wie es an dieser Stelle des Videos schon
-   feststand -- gefiltert wird im Server (``bibresults.at_time``).
-
-   M3a-Eignung ist **keine** BIB-Recognition. Der Score ist die Brauchbarkeit
-   eines Bildausschnitts (Groesse x Qualitaet x Schaerfe), nicht die Sicherheit
-   einer gelesenen Nummer: BIB Localization und Recognition gibt es noch nicht.
-   Deshalb steht an jeder Zahl, was sie ist.
-
-   Liefert der Kern spaeter echte Ergebnisse -- track_id, source_pts, bib,
-   evidence --, fuellt der Server ``recognition``, und erst dann entsteht hier
-   die Zeile "BIB 128 · 95 %". */
-
-const BIB_STAGE = {
-  wartet: "BIB-Kandidat: noch keiner",
-  kandidat: "BIB-Kandidat",
-  verworfen: "kein BIB-Kandidat",
-};
-
-function bibPercent(value) {
-  return `${Math.round(value * 100)} %`;
-}
-
-/** Text zur BIB-Eignung eines Tracks, oder null, wenn es nichts zu sagen gibt.
-
-    ``history`` schaltet zwischen den beiden Darstellungen um: am Track steht
-    der zuletzt erreichte Score, im Feld unter dem Video der ganze bisherige
-    Verlauf. Beides endet beim aktuellen Zeitpunkt. */
-function bibText(view, history) {
-  if (!view) return null;
-
-  // Noch nicht erreichbar: nichts fuellt dieses Feld, solange es keine
-  // BIB Recognition gibt. Der Zweig steht hier, damit spaetere echte
-  // Ergebnisse an genau dieser Stelle erscheinen.
-  if (view.recognition) {
-    const found = view.recognition;
-    return {
-      kind: "recognition",
-      text: `BIB ${found.bib} · ${bibPercent(found.evidence)}`,
-    };
-  }
-
-  if (view.stage === "aus") return null;
-  const bits = [BIB_STAGE[view.stage] || view.stage];
-
-  if (view.stage === "kandidat") {
-    const scores = view.m3a_scores || [];
-    const shown = history
-      ? scores.map(bibPercent).join(" → ")
-      : bibPercent(scores[scores.length - 1]);
-    bits.push(`M3a-Score ${shown}`);
-    bits.push(`Bild ${scores.length}/${view.candidate_total}`);
-  }
-  if (view.size_bin) bits.push(view.size_bin);
-  if (view.reason) bits.push(view.reason);
-
-  return { kind: view.stage, text: bits.join(" · ") };
-}
-
-function renderBib() {
-  const list = gtEl("bib-list");
-  const rows = (gt.bib && gt.bib.history) || [];
-
-  // Die Liste waechst ueber einen Lauf auf einige hundert Zeilen. Sie wird
-  // deshalb nur neu gezeichnet, wenn sich an ihr etwas geaendert hat, und
-  // nicht viermal je Sekunde.
-  const key = rows
-    .map((row) =>
-      `${row.track_id}:${row.stage}:${row.size_bin}:` +
-      `${(row.m3a_scores || []).length}`)
-    .join("|");
-  if (key === gt.bibKey) return;
-  gt.bibKey = key;
-
-  list.textContent = "";
-  if (!rows.length) {
-    const info = document.createElement("li");
-    info.className = "marks-empty";
-    info.textContent = "Bis hier hat M3a noch keinen Track betrachtet.";
-    list.appendChild(info);
-    return;
-  }
-
-  for (const row of rows) {
-    const bib = bibText(row, true);
-    if (!bib) continue;
-
-    const item = document.createElement("li");
-    item.className = "bib-row is-" + bib.kind;
-
-    const name = document.createElement("span");
-    name.className = "gt-id";
-    name.textContent = `Track ${row.track_id}`;
-    item.appendChild(name);
-
-    const text = document.createElement("span");
-    text.className = "bib-text";
-    text.textContent = bib.text;
-    item.appendChild(text);
-
-    list.appendChild(item);
-  }
-}
-
-/* BIB Localization (Smoke-Test) -----------------------------------------
-
-   Eigene, vom Track-Review getrennte Sichtung. Die Review-Einheit ist der
-   Track, nicht das einzelne Bild -- ein Track bekommt genau einen Zustand
-   (found / not_found / not_visible / unclear). Gezeigt werden nur Bilder mit
-   gefundener Region oder die urspruenglichen M3-Kandidaten; die vollstaendige
-   Zahl gepruefter Bilder steht daneben als Kennzahl, damit sichtbar bleibt,
-   ob ein Fehlschlag an der Localization oder an der vorgelagerten
-   Kandidatenauswahl liegt.
-
-   Manuelle Urteile hier beeinflussen nichts an der automatischen Berechnung;
-   sie landen ausschliesslich in ``review/localization_ground_truth.json``. */
-
-const LOC_STATE_LABEL = {
-  found: "gefunden",
-  not_found: "nicht gefunden",
-  not_visible: "BIB nicht sichtbar",
-  unclear: "unklar",
-};
-
-async function loadLocalization() {
-  gt.loc = null;
-  gt.locPending = {};
-  gtEl("loc-review").hidden = true;
-  if (!gt.path) return;
-  const res = await fetch("/api/localization?path=" + encodeURIComponent(gt.path));
-  if (!res.ok) return;
-  const data = await res.json();
-  if (!data.available) return;
-  gt.loc = data;
-  gtEl("loc-review").hidden = false;
-  renderLocalization();
-}
-
-function locJumpTo(t) {
-  const player = el("player");
-  player.currentTime = Math.max(0, t);
-  player.pause();
-}
-
-function locFrameFigure(trackId, frame, review) {
-  const wrap = document.createElement("span");
-  wrap.className = "loc-frame";
-
-  const img = document.createElement("img");
-  img.src = "/media-m3a/" + gt.loc.scene + "/localization_crops/" + frame.crop;
-  img.loading = "lazy";
-  wrap.appendChild(img);
-
-  if (frame.is_m3_candidate) {
-    const tag = document.createElement("span");
-    tag.className = "loc-tag";
-    tag.textContent = "M3-Kandidat";
-    wrap.appendChild(tag);
-  }
-
-  img.addEventListener("load", () => {
-    (frame.regions || []).forEach((region, index) => {
-      const [x1, y1, x2, y2] = region.bbox_crop;
-      const box = document.createElement("span");
-      const isHit =
-        review && review.state === "found" &&
-        Math.abs(review.hit_timestamp - frame.timestamp) < 0.005 &&
-        review.hit_region_index === index;
-      box.className = "loc-region" + (isHit ? " is-hit" : "");
-      box.style.left = (x1 / img.naturalWidth) * 100 + "%";
-      box.style.top = (y1 / img.naturalHeight) * 100 + "%";
-      box.style.width = ((x2 - x1) / img.naturalWidth) * 100 + "%";
-      box.style.height = ((y2 - y1) / img.naturalHeight) * 100 + "%";
-
-      const score = document.createElement("span");
-      score.className = "loc-score";
-      score.textContent = region.detector_score.toFixed(2);
-      box.appendChild(score);
-
-      box.title = "als Treffer markieren";
-      box.addEventListener("click", () => {
-        gt.locPending[trackId] = { timestamp: frame.timestamp, regionIndex: index };
-        renderLocalization();
-      });
-      wrap.appendChild(box);
-    });
-  });
-
-  return wrap;
-}
-
-async function saveLocReview(trackId, state) {
-  const pending = gt.locPending[trackId];
-  const payload = {
-    path: gt.path,
-    track_id: trackId,
-    state,
-    hit_timestamp: state === "found" && pending ? pending.timestamp : null,
-    hit_region_index: state === "found" && pending ? pending.regionIndex : null,
-  };
-  const res = await api("/api/localization/review", payload);
-  const row = (gt.loc.population || []).find((r) => r.track_id === trackId);
-  if (row) row.review = res.entry;
-  renderLocalization();
-}
-
-function renderLocTrack(row) {
-  const li = document.createElement("li");
-  li.className = "loc-track is-" + row.tier;
-
-  const head = document.createElement("div");
-  head.className = "loc-head";
-
-  const id = document.createElement("span");
-  id.className = "gt-id";
-  id.textContent = "Track " + row.track_id;
-  head.appendChild(id);
-
-  const auto = document.createElement("span");
-  auto.className = "gt-auto";
-  const score = row.automatic_role_score != null ? ` ${Math.round(row.automatic_role_score * 100)}%` : "";
-  auto.textContent = `automatisch ${row.automatic_role || "?"}${score}`;
-  head.appendChild(auto);
-
-  if (row.human_role) {
-    const human = document.createElement("span");
-    human.textContent = "menschlich " + (HUMAN_LABEL[row.human_role] || row.human_role);
-    head.appendChild(human);
-  }
-
-  li.appendChild(head);
-
-  if (row.tier === "none") {
-    const reason = document.createElement("div");
-    reason.className = "loc-reason";
-    reason.textContent =
-      `kein M3-Kandidat (Candidate-Selection): ${row.bib_reason || "–"} · ` +
-      `max. Personenhöhe ${Math.round(row.max_person_height_px || 0)} px`;
-    li.appendChild(reason);
-
-    if (row.peak_timestamp != null) {
-      const jump = document.createElement("button");
-      jump.type = "button";
-      jump.className = "loc-jump";
-      jump.textContent = "im Video ansehen (größte Beobachtung)";
-      jump.addEventListener("click", () => locJumpTo(row.peak_timestamp));
-      li.appendChild(jump);
-    }
-    return li;
-  }
-
-  const counts = document.createElement("div");
-  counts.className = "loc-counts";
-  counts.textContent =
-    `${row.frames_considered} Bilder geprüft (usable_frames, nicht nur M3-Top-N) · ` +
-    `${row.frames_with_region} mit gefundener Region`;
-  li.appendChild(counts);
-
-  const shown = row.frames || [];
-  const frames = document.createElement("div");
-  frames.className = "loc-frames";
-  for (const frame of shown) {
-    frames.appendChild(locFrameFigure(row.track_id, frame, row.review));
-  }
-  li.appendChild(frames);
-
-  const states = document.createElement("div");
-  states.className = "loc-states";
-  for (const state of ["found", "not_found", "not_visible", "unclear"]) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "loc-state" + (row.review && row.review.state === state ? " is-active" : "");
-    btn.dataset.state = state;
-    btn.textContent = LOC_STATE_LABEL[state];
-    btn.addEventListener("click", () => saveLocReview(row.track_id, state));
-    states.appendChild(btn);
-  }
-
-  const better = document.createElement("label");
-  better.className = "loc-better";
-  const betterBox = document.createElement("input");
-  betterBox.type = "checkbox";
-  betterBox.checked = !!(row.review && row.review.better_timing_available);
-  betterBox.addEventListener("change", () => {
-    api("/api/localization/review", {
-      path: gt.path,
-      track_id: row.track_id,
-      state: (row.review && row.review.state) || "unclear",
-      better_timing_available: betterBox.checked,
-    }).then((res) => {
-      row.review = res.entry;
-    });
-  });
-  better.appendChild(betterBox);
-  better.append("bessere BIB-Zeitpunkte im Track sichtbar als bisherige M3-Kandidaten");
-  states.appendChild(better);
-
-  li.appendChild(states);
-  return li;
-}
-
-function renderLocalization() {
-  if (!gt.loc) return;
-  const summary = gtEl("loc-summary");
-  const e = gt.loc.evaluation;
-  summary.innerHTML = "";
-  const line = document.createElement("span");
-  line.className = "loc-summary-line";
-  line.textContent =
-    `effektive Athlete-Tracks ${e.effective_total} · mit Kandidat ${e.with_candidate} ` +
-    `(davon gesichtet ${e.reviewed}, offen ${e.unreviewed}) · ohne Kandidat ${e.without_candidate} ` +
-    `· gefunden ${e.found} · nicht gefunden ${e.not_found} · nicht sichtbar ${e.not_visible} ` +
-    `· unklar ${e.unclear} · False-Positive-Regionen ${e.false_positive_regions.length}`;
-  summary.appendChild(line);
-
-  const list = gtEl("loc-list");
-  list.textContent = "";
-  const rows = [...(gt.loc.population || [])].sort((a, b) => {
-    if (a.tier !== b.tier) return a.tier === "candidate" ? -1 : 1;
-    return a.track_id - b.track_id;
-  });
-  for (const row of rows) list.appendChild(renderLocTrack(row));
 }
 
 /* Alle Tracks des Laufs -------------------------------------------------

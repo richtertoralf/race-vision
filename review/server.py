@@ -28,11 +28,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
 import annotation
-import bibresults
-import e2e_view
 import groundtruth
 import holdout_review
-import localization_review
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 STATUSES = ("ungeprueft", "geeignet", "ungeeignet")
@@ -363,9 +360,7 @@ class Handler(BaseHTTPRequestHandler):
     library: Library
     store: Store
     ground_truth: groundtruth.GroundTruthStore
-    bib: bibresults.BibLibrary
-    loc_smoke: localization_review.SmokeLibrary
-    loc_store: localization_review.LocalizationStore
+    m3a_root: Path | None
     worklist: annotation.Worklist
     box_store: annotation.BibBoxStore
     # Additional annotation sets: name -> (worklist, store). The original
@@ -373,7 +368,6 @@ class Handler(BaseHTTPRequestHandler):
     annotation_sets: dict
     holdout: holdout_review.ReviewSet
     holdout_store: holdout_review.JudgementStore | None
-    e2e: e2e_view.E2ELibrary
 
     # -- Hilfsfunktionen ---------------------------------------------------
 
@@ -413,10 +407,6 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_static("annotate.html")
         elif path == "/holdout-review":
             self.serve_static("holdout_review.html")
-        elif path == "/e2e":
-            self.serve_static("e2e.html")
-        elif path.startswith("/api/e2e/"):
-            self.api_e2e(path[len("/api/e2e/"):], urlparse(self.path).query)
         elif path == "/api/holdout-review":
             self.api_holdout_review()
         elif path.startswith("/media-holdout-review/"):
@@ -439,8 +429,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"sessions": self.ground_truth.snapshot()})
         elif path == "/api/ground-truth/report":
             self.api_report()
-        elif path == "/api/localization":
-            self.api_localization(urlparse(self.path).query)
         elif path.startswith("/media/"):
             self.serve_media(unquote(path[len("/media/") :]), body=True)
         elif path.startswith("/media-m3a/"):
@@ -521,9 +509,6 @@ class Handler(BaseHTTPRequestHandler):
         elif path.startswith("/api/ground-truth/"):
             self.api_ground_truth(path, payload, rel)
 
-        elif path == "/api/localization/review":
-            self.api_localization_review(payload, rel)
-
         else:
             self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Pfad")
 
@@ -584,8 +569,6 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = self._track_data(rel)
         payload = data.to_payload() if data else {"has_tracks": False}
-        results = self.bib.results(Path(rel).stem)
-        payload["has_bib"] = bool(results and results.tracks)
         session = self.ground_truth.session(rel)
         if payload.get("has_tracks") and not session.get("source_video"):
             payload["source_hint"] = self.library.guess_source(rel)
@@ -601,27 +584,6 @@ class Handler(BaseHTTPRequestHandler):
             }
         )
 
-    def _bib_view(self, rel: str, timestamp: float | None, active_ids) -> dict:
-        """M3a-Eignung, wie sie zum Quellzeitpunkt bereits vorlag.
-
-        Gefiltert wird im Server, damit die Regel -- nichts Späteres zeigen --
-        an einer Stelle steht und geprüft werden kann. Die Oberfläche stellt
-        nur dar, was sie bekommt.
-
-        Das ist die Eignung für einen späteren Leseversuch, **keine** gelesene
-        Startnummer: BIB Localization und Recognition gibt es noch nicht.
-        """
-        results = self.bib.results(Path(rel).stem)
-        if results is None or not results.tracks:
-            return {"available": False, "active": {}, "history": []}
-        if timestamp is None:
-            return {"available": True, "timestamp": None, "active": {}, "history": []}
-        return {
-            "available": True,
-            "timestamp": timestamp,
-            **results.view(timestamp, active_ids),
-        }
-
     def api_track_frame(self, query: str) -> None:
         params = parse_qs(query)
         rel = (params.get("path") or [""])[0]
@@ -635,148 +597,32 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = self._track_data(rel)
         rows = data.observations_at(frame) if data else []
-        # Fuer die M3a-Anzeige auch in einer Luecke ohne Beobachtung ein
-        # Quellzeitpunkt; das gemeldete "timestamp" bleibt unveraendert.
-        at = rows[0]["timestamp"] if rows else (data.time_of(frame) if data else None)
         self.send_json(
             {
                 "path": rel,
                 "frame": frame,
                 "timestamp": rows[0]["timestamp"] if rows else None,
                 "observations": rows,
-                "bib": self._bib_view(rel, at, [row["track_id"] for row in rows]),
             }
         )
-
-    # -- BIB Localization (Smoke-Test) --------------------------------------
-
-    def _migrated_labels_path(self, scene: str) -> Path | None:
-        """Geschwisterverzeichnis von ``--m3a``, keine neue Option dafuer.
-
-        In beiden vorhandenen Checkouts liegt ``m3a-labels`` neben
-        ``m3a-candidates`` unter demselben ``debug/``. Fehlt die Datei, gibt
-        es schlicht keine migrierten Zusatzurteile -- kein Fehler.
-        """
-        if self.loc_smoke.root is None:
-            return None
-        return self.loc_smoke.root.parent / "m3a-labels" / f"{scene}.labels.json"
-
-    def api_localization(self, query: str) -> None:
-        """Effektive Athlete-Population, Localization-Smoke-Ausgabe und
-        vorhandene manuelle Reviews -- fuer genau ein gesichtetes Debugvideo.
-
-        Die Population ist die *Vereinigung* aus automatischer Rolle und
-        menschlichem Urteil (live-Sitzung plus migrierte M2-Labels); ein
-        fehlender M3-Kandidat ist dabei ausdruecklich kein Localization-Fehler,
-        sondern Ergebnis der vorgelagerten Kandidatenauswahl -- beides bleibt
-        getrennt (siehe ``localization_review.evaluate``).
-        """
-        rel = (parse_qs(query).get("path") or [""])[0]
-        if self.library.resolve(rel) is None:
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Video nicht gefunden")
-            return
-        scene = Path(rel).stem
-        data = self._track_data(rel)
-        if data is None or not data.available():
-            self.send_json({"path": rel, "available": False})
-            return
-        data.load()
-
-        automatic_roles = {tid: row.get("role") for tid, row in data.tracks.items()}
-        session = self.ground_truth.session(rel)
-        human_roles = localization_review.load_human_roles(
-            session, self._migrated_labels_path(scene)
-        )
-        effective = localization_review.merge_athlete_population(automatic_roles, human_roles)
-
-        smoke = self.loc_smoke.results(scene)
-        review_session = self.loc_store.session(rel)
-        reviewed = {int(k): v for k, v in (review_session.get("tracks") or {}).items()}
-
-        population = []
-        for track_id in sorted(effective):
-            info = effective[track_id]
-            auto = data.tracks.get(track_id, {})
-            smoke_row = smoke.tracks.get(track_id) if smoke else None
-            row = {
-                "track_id": track_id,
-                "automatic_role": info["automatic_role"],
-                "automatic_role_score": auto.get("role_score"),
-                "track_state": auto.get("state"),
-                "human_role": info["human_role"],
-                "origin": info["origin"],
-                "review": reviewed.get(track_id),
-            }
-            if smoke_row and smoke_row.get("tier") == "candidate":
-                row["tier"] = "candidate"
-                row["frames_considered"] = smoke_row.get("frames_considered", 0)
-                row["frames_with_region"] = smoke_row.get("frames_with_region", 0)
-                # Nur Bilder mit gespeichertem Crop -- das sind genau die mit
-                # gefundener Region oder die urspruenglichen M3-Kandidaten.
-                # Alle 781 gepruefte Bilder einzeln anzuzeigen, wuerde die
-                # Sichtung erschlagen; die Zaehlung oben bleibt vollstaendig.
-                row["frames"] = [
-                    f for f in smoke_row.get("frames", []) if f.get("crop")
-                ]
-            elif smoke_row:
-                row["tier"] = "none"
-                row["bib_reason"] = smoke_row.get("bib_reason", "")
-                row["max_person_height_px"] = smoke_row.get("max_person_height_px", 0.0)
-                row["peak_timestamp"] = smoke_row.get("peak_timestamp")
-                row["peak_frame"] = smoke_row.get("peak_frame")
-            else:
-                row["tier"] = "none"
-            population.append(row)
-
-        evaluation = localization_review.evaluate(effective, smoke, review_session)
-        self.send_json(
-            {
-                "path": rel,
-                "scene": scene,
-                "available": bool(smoke and smoke.available()),
-                "population": population,
-                "evaluation": evaluation,
-            }
-        )
-
-    def api_localization_review(self, payload: dict, rel: str) -> None:
-        try:
-            track_id = int(payload.get("track_id"))
-            state = str(payload.get("state") or "")
-            hit_timestamp = payload.get("hit_timestamp")
-            hit_frame = payload.get("hit_frame")
-            hit_region_index = payload.get("hit_region_index")
-            entry = self.loc_store.set_track_review(
-                rel,
-                track_id,
-                state,
-                hit_timestamp=None if hit_timestamp is None else float(hit_timestamp),
-                hit_frame=None if hit_frame is None else int(hit_frame),
-                hit_region_index=None if hit_region_index is None else int(hit_region_index),
-                better_timing_available=payload.get("better_timing_available"),
-                note=str(payload.get("note") or ""),
-            )
-        except (TypeError, ValueError) as exc:
-            self.send_error_json(HTTPStatus.BAD_REQUEST, str(exc))
-            return
-        self.send_json({"path": rel, "entry": entry})
 
     def serve_m3a_file(self, rel: str) -> None:
         """Liefert eine Bilddatei aus einem M3a-Szenenverzeichnis aus.
 
-        Eigene, enge Route statt ``/media/``: die Crops liegen im M3a-
-        Verzeichnis, nicht unter der Video-Wurzel, und sind kleine
-        Einzelbilder ohne Range-Bedarf. Deckt sowohl die regulaeren
-        M3-Kandidaten-Crops (``track-0047/03_t....jpg``) als auch die
-        Localization-Smoke-Crops (``localization_crops/track-0047/t....jpg``)
-        ab -- beides liegt unter demselben Szenenverzeichnis.
+        Eigene, enge Route statt ``/media/``: die Crops der urspruenglichen
+        BIB-Box-Arbeitsliste liegen im M3a-Verzeichnis, nicht unter der
+        Video-Wurzel, und sind kleine Einzelbilder ohne Range-Bedarf.
         """
         parts = rel.split("/", 1)
         if len(parts) != 2 or not parts[0] or not parts[1]:
             self.send_error_json(HTTPStatus.NOT_FOUND, "ungueltiger Pfad")
             return
         scene, sub = parts
-        scene_root = self.loc_smoke.scene_root(scene)
+        scene_root = (
+            self.m3a_root / scene
+            if self.m3a_root is not None and scene == Path(scene).name and scene not in (".", "..")
+            else None
+        )
         if scene_root is None:
             self.send_error_json(HTTPStatus.NOT_FOUND, "keine M3a-Daten")
             return
@@ -931,32 +777,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error_json(HTTPStatus.NOT_FOUND, "keine Holdout-Stichprobe vorhanden")
             return False
         return True
-
-    def api_e2e(self, action: str, query: str) -> None:
-        """Read-only view of stored end-to-end BIB runs (review/e2e_view.py)."""
-        params = {k: v[0] for k, v in parse_qs(query).items()}
-        if action == "runs":
-            self.send_json({"runs": self.e2e.runs()})
-            return
-        try:
-            run = self.e2e.get(params.get("name", ""), params.get("extractor", "doctr"))
-            missing = run.missing()
-            if missing:
-                self.send_error_json(HTTPStatus.NOT_FOUND, "Laufdaten fehlen: " + ", ".join(missing))
-                return
-            known_at = float(params["known_at"]) if params.get("known_at") else None
-            if action == "run":
-                self.send_json(run.summary())
-            elif action == "frame":
-                self.send_json(run.frame(float(params["t"]), known_at))
-            elif action == "track":
-                self.send_json(run.track(int(params["id"]), known_at))
-            else:
-                self.send_error_json(HTTPStatus.NOT_FOUND, "unbekannter Pfad")
-        except KeyError:
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Lauf oder Track nicht gefunden")
-        except ValueError:
-            self.send_error_json(HTTPStatus.BAD_REQUEST, "ungültiger Parameter")
 
     def api_holdout_review(self) -> None:
         """Stichprobe plus vorhandene Urteile -- verblindet.
@@ -1306,11 +1126,6 @@ def build_server(
     truth = groundtruth.GroundTruthStore(
         ground_truth or reviews.parent / "track_ground_truth.json"
     )
-    bib = bibresults.BibLibrary(m3a)
-    loc_smoke = localization_review.SmokeLibrary(m3a)
-    loc_store = localization_review.LocalizationStore(
-        reviews.parent / "localization_ground_truth.json"
-    )
     worklist = annotation.Worklist(reviews.parent / "annotation_worklist.json")
     box_store = annotation.BibBoxStore(reviews.parent / "bib_box_ground_truth.json")
     # Further annotation sets: review/annotation_sets/<name>/worklist.json with
@@ -1337,12 +1152,10 @@ def build_server(
         "BoundHandler",
         (Handler,),
         {
-            "library": library, "store": store, "ground_truth": truth, "bib": bib,
-            "loc_smoke": loc_smoke, "loc_store": loc_store,
+            "library": library, "store": store, "ground_truth": truth, "m3a_root": m3a,
             "worklist": worklist, "box_store": box_store,
             "annotation_sets": annotation_sets,
             "holdout": holdout_set, "holdout_store": holdout_store,
-            "e2e": e2e_view.E2ELibrary(HERE / "e2e_runs"),
         },
     )
     httpd = ThreadingHTTPServer((host, port), handler)
@@ -1381,9 +1194,8 @@ def main() -> None:
         "--m3a",
         type=Path,
         default=HERE.parent / "debug" / "m3a-candidates",
-        help="Verzeichnis mit der M3a-Ausgabe, also <verzeichnis>/<szene>/tracks.jsonl "
-        "(Standard: debug/m3a-candidates). Liegt der M3a-Lauf in einem anderen "
-        "Checkout, wird der Pfad hier angegeben; gesucht wird nirgendwo sonst.",
+        help="Verzeichnis mit den M3a-Crops der urspruenglichen BIB-Box-Arbeitsliste, "
+        "also <verzeichnis>/<szene>/track-..../*.jpg (Standard: debug/m3a-candidates).",
     )
     parser.add_argument(
         "--holdout-review",
@@ -1422,9 +1234,7 @@ def main() -> None:
     print(f"  Ground Truth: {args.ground_truth.resolve()}")
     print(f"  Holdout     : {args.holdout_review.resolve()} (/holdout-review)")
     if m3a and m3a.is_dir():
-        print(f"  M3a-Eignung : {m3a}")
-    else:
-        print(f"  M3a-Eignung : keine Ausgabe unter {m3a} – Bereich bleibt verborgen")
+        print(f"  M3a-Crops   : {m3a} (/annotate)")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

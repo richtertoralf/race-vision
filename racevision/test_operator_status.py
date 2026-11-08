@@ -186,8 +186,8 @@ class TestOperatorStatus(unittest.TestCase):
     def test_specific_bind_only_lists_its_own_verified_address(self):
         listener = status.Listener("10.77.0.108", 9001)
         with patch.object(status, "http_get", return_value={"code": 200}):
-            output = "\n".join(status.browser_view("Review", "/e2e", listener, ADDRESSES))
-        self.assertIn("http://10.77.0.108:9001/e2e", output)
+            output = "\n".join(status.browser_view("Review", "/annotate", listener, ADDRESSES))
+        self.assertIn("http://10.77.0.108:9001/annotate", output)
         self.assertNotIn("172.16.90.123", output)
 
     def test_bound_but_unreachable_address_is_not_advertised(self):
@@ -212,7 +212,7 @@ class TestOperatorStatus(unittest.TestCase):
         self.bound.append(status.Listener("0.0.0.0", 9081))
         self.expected_review = [status.Listener("localhost", 9081)]
         output, _ = self.report()
-        self.assertEqual(output.count("http://10.77.0.108:9081/e2e"), 1)
+        self.assertEqual(output.count("http://10.77.0.108:9081/annotate"), 1)
         self.assertNotIn("lokal: http://127.0.0.1:9081", output)
 
     def test_unrelated_service_on_review_port_is_not_review(self):

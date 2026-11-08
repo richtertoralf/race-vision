@@ -230,9 +230,9 @@ Zwei Dateien, erzeugt vom Offline-Aufrufer `review/e2e_bib_run.py`:
 Der Wissensstand eines Tracks zu einer beliebigen Wissenszeit *k* folgt
 damit **aus der Track-Ansicht allein**: letzte Momentaufnahme mit
 `known_at ≤ k`, Versuche mit `known_at ≤ k`. Ein Consumer braucht dafür
-keinen Code von Race Vision. Die Ansicht `/e2e` des Review-Servers liest den
-Zustand genau so ([review/README.md](../review/README.md)); sie hat die
-beiden Lücken aufgedeckt, die damit geschlossen sind.
+keinen Code von Race Vision. Die frühere Ansicht `/e2e` des Review-Servers las
+den Zustand genau so und hat die beiden Lücken aufgedeckt, die damit
+geschlossen sind (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`).
 
 Das Schema kennt kein bestimmtes Verfahren: Jeder `BibExtractor`, dessen
 Beweisstücke Lesungen tragen, erzeugt dieselbe Ausgabe.

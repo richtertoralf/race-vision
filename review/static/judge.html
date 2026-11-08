@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urteil – race-vision review</title>
+<link rel="stylesheet" href="/static/race-vision.css">
+</head>
+<body class="review">
+<main id="ann-app">
+  <header id="ann-header">
+    <div>
+      <h1><span id="judge-title"></span> <span id="ann-set-name" class="ann-set-name"></span></h1>
+      <div id="ann-subtitle" class="hint" data-mode="annotate" hidden>
+        Klasse <code>bib</code>: die sichtbare nummerntragende Startnummernfläche.
+        Keine einzelnen Ziffern, kein Sponsorentext, nicht pauschal das ganze
+        Trikot. Automatische Detektorregionen werden hier nicht angezeigt.
+      </div>
+      <div class="hint" data-mode="holdout" hidden>
+        Beurteilt wird ein <strong>Track</strong> anhand der gezeigten Bilder, nicht eine
+        reale Person. Automatische Rolle, Pipeline-Entscheidung und Segment werden bewusst
+        nicht angezeigt. Die grüne Box ist die Personenbox des Trackers; im Zweifel hilft
+        der Link zur Videostelle.
+      </div>
+    </div>
+    <a href="/" class="loc-jump">zurück zur Videosichtung</a>
+  </header>
+
+  <div id="ann-progress" class="hint"></div>
+
+  <div id="ann-body">
+    <div id="ann-stage">
+      <div data-mode="annotate" hidden>
+        <div id="ann-canvas-wrap">
+          <img id="ann-image" draggable="false" alt="">
+          <div id="ann-overlay"></div>
+        </div>
+        <div id="ann-context" class="hint"></div>
+        <div id="ann-missing" class="ann-missing" hidden></div>
+      </div>
+      <div data-mode="holdout" hidden>
+        <div id="hr-context" class="hint"></div>
+        <div id="hr-frames"></div>
+        <div id="hr-large-wrap"></div>
+        <section id="hr-ladder" hidden>
+          <h2 class="hr-h2">Größenleiter – dieselbe Person, kleiner im Bild</h2>
+          <div class="hint">
+            Je Bild: Ist die Startnummer <em>dieser</em> Person hier noch lesbar oder
+            wenigstens als BIB zu sehen? Erscheint nur, wenn sie im besten Bild
+            mindestens sichtbar war.
+          </div>
+          <div id="hr-ladder-frames"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="ann-side">
+      <div class="ann-col">
+        <div data-mode="annotate" hidden>
+          <details class="field ann-guide ann-fold" id="ann-guide" hidden>
+            <summary>So wird annotiert</summary>
+            <div id="ann-set-description" class="hint" hidden></div>
+            <ol>
+              <li>Jede sichtbare Startnummer mit der Maus umrahmen – auch die von anderen Personen.</li>
+              <li>Unter jeder Box ankreuzen: <strong>Zielperson</strong> = Person in der grün gestrichelten Box, sonst <strong>andere Person</strong>.</li>
+              <li>Bei der Zielperson zusätzlich ankreuzen, ob die Nummer <strong>lesbar</strong> ist. Unlesbar ist eine gültige Antwort, bitte nicht leer lassen.</li>
+              <li>Erscheint ein Feld <strong>Nummer</strong>: die Startnummer eintippen, Enter. Eine unbekannte Ziffer mit ? markieren, z. B. ?49 oder 4?9. Bekannte Alternativen mit / trennen, z. B. 81/87. Vollständig unlesbare BIB als unlesbar markieren.</li>
+              <li>Keine Startnummer im ganzen Bild: <strong>kein BIB sichtbar</strong> klicken.</li>
+              <li><strong>nächstes offenes Bild</strong> springt zu allem, was noch fehlt.</li>
+            </ol>
+          </details>
+          <div class="field">
+            <label>Bildzustand</label>
+            <div id="ann-states" class="loc-states"></div>
+          </div>
+          <div class="field" id="ann-tags-field">
+            <label id="ann-tags-label">Einordnung</label>
+            <div id="ann-tags" class="loc-states"></div>
+          </div>
+        </div>
+        <div id="hr-questions" data-mode="holdout" hidden></div>
+
+        <div class="field">
+          <label>Bemerkung</label>
+          <input id="judge-note" type="text" placeholder="optional">
+        </div>
+
+        <div class="field">
+          <div class="gt-row">
+            <button id="judge-prev" class="status" type="button">← zurück</button>
+            <button id="judge-next" class="status" type="button">weiter →</button>
+          </div>
+          <div class="gt-row" style="margin-top: 6px;">
+            <button id="judge-next-open" class="status" type="button"></button>
+            <button id="judge-clear" class="status" type="button" data-mode="holdout" hidden>Urteil zurücksetzen</button>
+          </div>
+        </div>
+
+        <details class="field ann-fold">
+          <summary>Direkt zu</summary>
+          <div class="field">
+            <div class="gt-row">
+              <input id="judge-jump" type="text" placeholder="Nummer">
+              <button id="judge-jump-go" class="status" type="button">los</button>
+            </div>
+            <div id="judge-jump-hint" class="hint"></div>
+          </div>
+          <div class="field" id="ann-special-field" data-mode="annotate" hidden>
+            <label>Bekannte Sonderfälle</label>
+            <div id="ann-special-cases" class="gt-row" style="flex-wrap: wrap;"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ann-col" data-mode="annotate" hidden>
+        <div class="field">
+          <label>Boxen <span class="tag" id="ann-box-count"></span></label>
+          <ul id="ann-box-list" class="gt-list gt-scroll"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="ann-setbar" aria-label="Annotationssätze" data-mode="annotate" hidden></nav>
+
+  <footer id="shortcut-hint"></footer>
+</main>
+
+<script src="/static/common.js"></script>
+<script src="/static/judge.js"></script>
+</body>
+</html>

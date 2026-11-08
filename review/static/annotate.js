@@ -1,9 +1,8 @@
-/* BIB-Box-Annotation ------------------------------------------------------
+/* BIB-Box-Annotation: mode of the judgement page (judge.js) ---------------
 
-   Eigenstaendige Seite, kein Teil der Video-Sichtung: hier wird eine flache
-   Arbeitsliste von M3-Crop-Bildern Schritt fuer Schritt annotiert, nicht ein
-   Video an einer Zeitstelle betrachtet. Deshalb ein eigenes kleines Skript
-   statt eines weiteren Panels in app.js.
+   Eine flache Arbeitsliste von M3-Crop-Bildern wird Schritt fuer Schritt
+   annotiert. Liste, Position, Blaettern, Sprung, Bemerkung und Pfeiltasten
+   gehoeren dem gemeinsamen Rahmen in judge.js.
 
    Boxen werden in unskalierten, Crop-lokalen Pixelkoordinaten gespeichert --
    dieselbe Konvention wie ueberall sonst im Projekt (crop_bbox etc.).
@@ -23,17 +22,11 @@ const SET = new URLSearchParams(location.search).get("set") || "";
 const ann = {
   schema: {},
   imagePrefix: "/media-m3a/",
-  images: [],
-  index: 0,
   progress: {},
   boxes: [],       // aktuelle Boxen des sichtbaren Bildes, im Bearbeiten
   selected: null,  // Index in ann.boxes
   drag: null,      // {mode: "new"|"move"|"resize", ...}
 };
-
-function current() {
-  return ann.images[ann.index] || null;
-}
 
 const api = (path, payload) => request(path, { ...payload, set: SET });
 
@@ -71,7 +64,7 @@ function renderSpecialCases() {
     btn.type = "button";
     btn.className = "status";
     btn.textContent = label;
-    btn.addEventListener("click", () => jumpToKey(key));
+    btn.addEventListener("click", () => jumpTo(key));
     wrap.appendChild(btn);
   }
 }
@@ -87,7 +80,7 @@ async function load() {
       : "Keine Arbeitsliste gefunden (review/annotation_worklist.json).";
     return;
   }
-  ann.images = data.images;
+  judge.items = data.images;
   ann.progress = data.progress;
   ann.schema = data.schema || {};
   ann.imagePrefix = data.image_prefix || "/media-m3a/";
@@ -96,7 +89,7 @@ async function load() {
   $("ann-guide").hidden = !(ann.schema.require_owner || ann.schema.require_readability);
   if (SET) {
     // The hard cases refer to the original list only.
-    $("ann-special-cases").closest(".field").hidden = true;
+    $("ann-special-field").hidden = true;
     // The set description is long; it sits in the collapsible guide, not above the image.
     $("ann-subtitle").hidden = true;
     if (data.meta && data.meta.description) {
@@ -108,29 +101,19 @@ async function load() {
   }
 
   const wantedKey = new URLSearchParams(location.search).get("key");
-  const jumpIndex = wantedKey ? ann.images.findIndex((img) => img.key === wantedKey) : -1;
-  if (jumpIndex >= 0) {
-    ann.index = jumpIndex;
-  } else {
-    ann.index = ann.images.findIndex((img) => !img.annotation);
-    if (ann.index < 0) ann.index = 0;
-  }
-  showCurrent();
+  const jumpIndex = wantedKey ? judge.items.findIndex((img) => img.key === wantedKey) : -1;
+  const open = judge.items.findIndex((img) => !img.annotation);
+  goTo(jumpIndex >= 0 ? jumpIndex : Math.max(0, open));
 }
 
-function jumpToKey(key) {
-  // A plain number is the image number shown in the header ("Bild N", 1-based).
-  const index = /^\d+$/.test(key)
-    ? (Number(key) >= 1 && Number(key) <= ann.images.length ? Number(key) - 1 : -1)
-    : ann.images.findIndex((img) => img.key === key);
-  if (index < 0) {
-    alert("Bild nicht in der Arbeitsliste gefunden: " + key);
-    return;
+/** Jump target by crop key; the URL then links this image. */
+function findKey(key) {
+  const index = judge.items.findIndex((img) => img.key === key);
+  if (index >= 0) {
+    history.replaceState(null, "", "/annotate?" + (SET ? "set=" + encodeURIComponent(SET) + "&" : "") +
+      "key=" + encodeURIComponent(key));
   }
-  ann.index = index;
-  showCurrent();
-  history.replaceState(null, "", "/annotate?" + (SET ? "set=" + encodeURIComponent(SET) + "&" : "") +
-    "key=" + encodeURIComponent(ann.images[index].key));
+  return index;
 }
 
 function showCurrent() {
@@ -141,7 +124,7 @@ function showCurrent() {
   renderContext();
   renderStates();
   renderBoxList();
-  $("ann-note").value = (image && image.annotation && image.annotation.note) || "";
+  $("judge-note").value = (image && image.annotation && image.annotation.note) || "";
   renderTags();
   renderShortcutHint();
   loadImage();
@@ -150,9 +133,9 @@ function showCurrent() {
 function renderProgress() {
   const p = ann.progress;
   const image = current();
-  const n = image ? ann.index + 1 : 0;
+  const n = image ? judge.index + 1 : 0;
   $("ann-progress").textContent =
-    `Satz ${SET || ORIGINAL_SET_LABEL} · ${doneCount(p)}/${p.total || 0} fertig · Bild ${n}/${ann.images.length} · ${p.boxes || 0} mit Box · ` +
+    `Satz ${SET || ORIGINAL_SET_LABEL} · ${doneCount(p)}/${p.total || 0} fertig · Bild ${n}/${judge.items.length} · ${p.boxes || 0} mit Box · ` +
     `${p.no_bib_visible || 0} kein BIB · ${p.unclear || 0} unklar · ${p.open || 0} offen` +
     ("incomplete" in p ? ` · ${p.incomplete} unvollständig` : "");
 }
@@ -163,8 +146,8 @@ function renderContext() {
   $("ann-context").textContent = SET
     // Sets are blinded: no scene, source, split or stratum on screen.
     ? (isPair(image)
-      ? `Bild ${ann.index + 1} · Vergleichsbild: Sind A und B dieselbe Person? Boxen sind nicht nötig.`
-      : `Bild ${ann.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`)
+      ? `Bild ${judge.index + 1} · Vergleichsbild: Sind A und B dieselbe Person? Boxen sind nicht nötig.`
+      : `Bild ${judge.index + 1} · Personenhöhe ${Math.round(image.height_px || 0)} px`)
     : `${image.scene} · Track ${image.track_id} · t=${image.timestamp.toFixed(3)} s` +
       (image.forced_hard_case ? " · bekannter Schwierigkeitsfall" : "");
   renderMissing();
@@ -645,36 +628,12 @@ function isOpen(image) {
   return false;
 }
 
-/* ------------------------------------------------------------ Navigation */
-
-function goTo(delta) {
-  const next = ann.index + delta;
-  if (next < 0 || next >= ann.images.length) return;
-  ann.index = next;
-  showCurrent();
-}
-
 $("ann-overlay").addEventListener("mousedown", (event) => {
   if (event.target !== $("ann-overlay")) return; // Box/Griff behandeln sich selbst
   ann.selected = null;
   const index = ann.boxes.length;
   ann.boxes.push({ x1: 0, y1: 0, x2: 0, y2: 0, target_track: null });
   startDrag(event, { mode: "new", index, startBox: null });
-});
-
-$("ann-prev").addEventListener("click", () => goTo(-1));
-$("ann-next-open").addEventListener("click", () => {
-  const n = ann.images.length;
-  for (let step = 1; step <= n; step++) {
-    const i = (ann.index + step) % n;
-    if (isOpen(ann.images[i])) { ann.index = i; showCurrent(); return; }
-  }
-  alert("Alle Bilder sind vollständig annotiert.");
-});
-$("ann-next").addEventListener("click", () => goTo(1));
-$("ann-jump-go").addEventListener("click", () => jumpToKey($("ann-jump-key").value.trim()));
-$("ann-jump-key").addEventListener("keydown", (event) => {
-  if (event.key === "Enter") { event.preventDefault(); jumpToKey($("ann-jump-key").value.trim()); }
 });
 
 /* ------------------------------------------------------------ Tastenkuerzel
@@ -716,9 +675,7 @@ function focusNumber(index) {
 function onShortcut(key) {
   const image = current();
   if (!image) return false;
-  if (key === "arrowright") goTo(1);
-  else if (key === "arrowleft") goTo(-1);
-  else if (key === " ") $("ann-next-open").click();
+  if (key === " ") nextOpen();
   else if (key === "delete" && ann.selected != null) deleteBox(ann.selected);
   else if (SET && isPair(image)) {
     const tag = { g: "gleich", v: "verschieden", u: "unklar" }[key];
@@ -745,17 +702,6 @@ function onShortcut(key) {
   } else return false;
   return true;
 }
-
-document.addEventListener("keydown", (event) => {
-  if (ignoreKey(event, true)) return;
-  // Shift is only allowed for "?", which needs it on most layouts.
-  if (event.shiftKey && event.key !== "?") return;
-  if (onShortcut(event.key.toLowerCase())) {
-    event.preventDefault();
-    // A focused button or fold would otherwise also react to Space.
-    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-  }
-});
 
 // Einordnung per Knopf: schreibt ein Kürzel an den Anfang der Bemerkung, der übrige Text bleibt erhalten.
 // Einzelbild: Rolle der Zielperson A (Athlet/in) / K (kein Athlet) / ? (unklar).
@@ -813,7 +759,7 @@ async function setTag(tag) {
     boxes: image.annotation ? image.annotation.boxes : [], note: next, box_error: currentBoxError(),
   });
   image.annotation = res.entry;
-  $("ann-note").value = next;
+  $("judge-note").value = next;
   renderStates();
   renderTags();
   // A pair image is completed by its tag alone, so the counts change here too.
@@ -822,14 +768,14 @@ async function setTag(tag) {
   renderMissing();
 }
 
-$("ann-note").addEventListener("change", () => {
+function saveNote() {
   const image = current();
   if (!image || !image.annotation) return;
   api("/api/annotation/box", {
     key: image.key, scene: image.scene, track_id: image.track_id,
     timestamp: image.timestamp, frame: image.frame,
     state: image.annotation.state, boxes: image.annotation.boxes,
-    note: $("ann-note").value, box_error: currentBoxError(),
+    note: $("judge-note").value, box_error: currentBoxError(),
   }).then(async (res) => {
     image.annotation = res.entry;
     renderTags();
@@ -838,6 +784,11 @@ $("ann-note").addEventListener("change", () => {
     ann.progress = await refreshProgress();
     renderProgress();
   });
-});
+}
 
-load();
+startJudge({
+  name: "annotate", title: "BIB-Box-Annotation", load, show: showCurrent, isOpen, saveNote, findKey,
+  onKey: onShortcut, allowShift: true, allDone: "Alle Bilder sind vollständig annotiert.",
+  nextOpenLabel: "nächstes offenes Bild",
+  jumpHint: "Bildnummer oder szene/track-…/bild.jpg; als Link: /annotate?key=<szene>/<crop>",
+});

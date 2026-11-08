@@ -262,7 +262,7 @@ class ServerTestCase(unittest.TestCase):
         with self.get("/") as response:
             self.assertEqual(response.status, 200)
             self.assertIn(b"Videosichtung", response.read())
-        for name in ("app.js", "style.css"):
+        for name in ("app.js", "common.js", "race-vision.css"):
             with self.get(f"/static/{name}") as response:
                 self.assertEqual(response.status, 200)
 

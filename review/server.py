@@ -44,7 +44,7 @@ HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
 # Shared with the live monitor; one copy in the installed package.
 SHARED_STATIC_DIR = HERE.parent / "racevision" / "static"
-SHARED_STATIC = {"common.js"}
+SHARED_STATIC = {"common.js", "race-vision.css"}
 
 # Damit "import groundtruth" auch beim Start aus einem anderen Verzeichnis
 # funktioniert.

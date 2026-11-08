@@ -14,11 +14,13 @@ Evaluationsmaterial, keine Eingabe der Pipeline.
 | `/annotate` | BIB-Boxen auf M3-Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
 | `/holdout-review` | verblindeter Review einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
 
-**Gemeinsame Hilfsfunktionen:** `racevision/static/common.js` (Elementzugriff,
-Elementbau, JSON-Anfragen, Zeitformat, Tastenschutz) ist die einzige Kopie für
-Live-Monitor und Review-Seiten; der Review-Server liefert sie unter
-`/static/common.js` aus dem installierten Paket aus. Kein Framework, kein
-Build-Schritt.
+**Gemeinsame Dateien:** `racevision/static/common.js` (Elementzugriff,
+Elementbau, JSON-Anfragen, Zeitformat, Tastenschutz) und
+`racevision/static/race-vision.css` (ein Stylesheet mit gemeinsamen Farbwerten;
+Elementregeln je Seite über `body.monitor` beziehungsweise `body.review`) sind
+die einzigen Kopien für Live-Monitor und Review-Seiten. Der Review-Server
+liefert sie unter `/static/` aus dem installierten Paket aus. Kein Framework,
+kein Build-Schritt.
 
 **Live-Monitor:** Der Link in der Videosichtung öffnet den vorhandenen
 Livedienst auf demselben Rechner am Standardport 8780 (`/monitor`). Bei

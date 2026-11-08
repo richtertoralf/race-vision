@@ -347,25 +347,19 @@ document.addEventListener("keydown", (event) => {
 
 /* ------------------------------------------------------------------ Start */
 
-for (const button of document.querySelectorAll(".filter")) {
-  button.addEventListener("click", () => {
-    state.filter = button.dataset.filter;
-    for (const other of document.querySelectorAll(".filter")) {
-      other.classList.toggle("is-active", other === button);
-    }
-    renderList();
-  });
+/** One active button per filter group; onPick receives the button's data set. */
+function filterGroup(container, onPick) {
+  const buttons = $(container).querySelectorAll(".filter");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const other of buttons) other.classList.toggle("is-active", other === button);
+      onPick(button.dataset);
+    });
+  }
 }
 
-for (const button of document.querySelectorAll(".cfilter")) {
-  button.addEventListener("click", () => {
-    state.coverageFilter = button.dataset.coverageFilter;
-    for (const other of document.querySelectorAll(".cfilter")) {
-      other.classList.toggle("is-active", other === button);
-    }
-    renderList();
-  });
-}
+filterGroup("filters", (data) => { state.filter = data.filter; renderList(); });
+filterGroup("coverage-filters", (data) => { state.coverageFilter = data.coverageFilter; renderList(); });
 
 for (const button of document.querySelectorAll(".status")) {
   button.addEventListener("click", () => setStatus(button.dataset.status));
@@ -949,15 +943,7 @@ for (const button of document.querySelectorAll(".coverage")) {
   button.addEventListener("click", () => setCoverage(button.dataset.coverage));
 }
 
-for (const button of document.querySelectorAll(".tfilter")) {
-  button.addEventListener("click", () => {
-    gt.trackFilter = button.dataset.trackFilter;
-    for (const other of document.querySelectorAll(".tfilter")) {
-      other.classList.toggle("is-active", other === button);
-    }
-    renderAllTracks();
-  });
-}
+filterGroup("gt-all-filters", (data) => { gt.trackFilter = data.trackFilter; renderAllTracks(); });
 
 $("gt-clear").addEventListener("click", clearJudgement);
 $("gt-missing").addEventListener("click", reportMissingAthlete);

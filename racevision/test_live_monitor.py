@@ -157,8 +157,10 @@ class TestLiveMonitor(unittest.TestCase):
                 caught.exception.close()
         with self.get('/monitor') as response:
             html=response.read().decode()
-        self.assertEqual(html.count('<script '),1)
-        self.assertIn('/monitor/monitor.js',html)
+        self.assertEqual(html.count('<script '),2)
+        self.assertLess(html.index('/monitor/common.js'),html.index('/monitor/monitor.js'))
+        with self.get('/monitor/common.js') as response:
+            self.assertIn('function request(',response.read().decode())
         self.assertNotIn('/capture/capture',html)
         for name in ('capture.html','capture.js','capture.css'):
             self.assertFalse((ROOT/'racevision/static'/name).exists())

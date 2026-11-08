@@ -8,6 +8,10 @@ Erkennung aus, sondern liest vorhandene Laufergebnisse und speichert
 menschliche Urteile getrennt davon. Diese Urteile sind Entwicklungs- und
 Evaluationsmaterial, keine Eingabe der Pipeline.
 
+Begriffe wie Abschnitt, Testlauf, Urteil und Sichtung sind in
+[CAPTURE_REGIONS.md](../docs/CAPTURE_REGIONS.md#begriffe-in-monitor-und-review)
+festgelegt.
+
 | Seite | Zweck | Primärer Ort der Details |
 |---|---|---|
 | `/` Videosichtung | Videos bewerten und markieren; bei vorhandenen Laufdaten zusätzlich Track Review | dieses Dokument, [GROUND_TRUTH_REVIEW.md](../docs/GROUND_TRUTH_REVIEW.md) |

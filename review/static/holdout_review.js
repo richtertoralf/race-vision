@@ -29,7 +29,7 @@ async function load() {
   const res = await fetch("/api/holdout-review");
   const data = await res.json();
   if (!data.available) {
-    $("ann-body").textContent =
+    $("judge-body").textContent =
       "Keine Stichprobe gefunden unter " + (data.directory || "?") +
       " – zuerst review/holdout_review_sample.py ausführen.";
     return;
@@ -114,7 +114,7 @@ function renderLarge(item) {
   );
   // Groesse explizit setzen statt object-fit: so bleibt die Personenbox exakt
   // deckungsgleich, auch wenn ein kleiner Ausschnitt vergroessert wird.
-  const scale = Math.min(($("ann-stage").clientWidth - 8) / w, 0.45 * window.innerHeight / h);
+  const scale = Math.min(($("judge-stage").clientWidth - 8) / w, 0.45 * window.innerHeight / h);
   const img = fig.querySelector("img");
   img.style.width = Math.floor(w * scale) + "px";
   img.style.height = Math.floor(h * scale) + "px";
@@ -139,11 +139,11 @@ function renderLadder(item) {
       frame.file, w, h, [{ box: frame.person_in_crop, className: "hr-person" }],
       `${frame.band} % · ` + frameCaption(frame), null, "hr-ladder-fig",
     );
-    const group = el("div", undefined, undefined, "loc-states");
+    const group = el("div", undefined, undefined, "choices");
     for (const [value, text] of Object.entries(hr.ladderOptions)) {
       const btn = el("button");
       btn.type = "button";
-      btn.className = "loc-state" + (given[frame.id] === value ? " is-active hr-on" : "");
+      btn.className = "choice" + (given[frame.id] === value ? " is-active hr-on" : "");
       btn.textContent = text;
       btn.addEventListener("click", () => answerLadder(frame.id, value));
       group.appendChild(btn);
@@ -167,11 +167,11 @@ function renderQuestions(item) {
       .every(([other, allowed]) => allowed.includes(a[other]));
     label.textContent = spec.label + (needed ? "" : " (optional)");
     field.appendChild(label);
-    const group = el("div", undefined, undefined, "loc-states");
+    const group = el("div", undefined, undefined, "choices");
     for (const [value, text] of Object.entries(spec.options)) {
       const btn = el("button");
       btn.type = "button";
-      btn.className = "loc-state" + (a[key] === value ? " is-active hr-on" : "");
+      btn.className = "choice" + (a[key] === value ? " is-active hr-on" : "");
       btn.textContent = text;
       btn.addEventListener("click", () => answer(key, value));
       group.appendChild(btn);
@@ -198,7 +198,7 @@ function renderQuestions(item) {
 
 function renderProgress() {
   const p = hr.progress;
-  $("ann-progress").textContent =
+  $("judge-progress").textContent =
     `Track ${judge.index + 1} von ${judge.items.length} · vollständig beurteilt ${p.complete} · ` +
     `angefangen ${p.started - p.complete} · offen ${p.open}`;
 }

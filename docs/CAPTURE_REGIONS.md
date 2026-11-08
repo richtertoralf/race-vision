@@ -189,6 +189,25 @@ gehört in ein vertrauenswürdiges Netz.
 Implementierung und Nachweise der Vereinfachung:
 [GUI-Arbeitsablauf](../review/gui_workflow/20261028/REPORT.md).
 
+## Begriffe in Monitor und Review
+
+Diese Wörter stehen in Monitor, Review-Anwendung, Dokumentation und Tests für
+genau eine Sache:
+
+| Begriff | Bedeutung | technisch |
+|---|---|---|
+| Quelle | RTSP-Kamera oder Videodatei, die eine Instanz gerade liest | `source` |
+| Abschnitt | zusammenhängende Erfassung einer Quelle mit festen Regeln; endet mit Quelle schließen, Bereich bearbeiten oder Verbindungsende | eine `run_id`, Ordner `runs/<run_id>/` |
+| Testlauf | Offline-Auswertung eines Videoausschnitts im Testlauf-Vergleich (Variante A, B oder beide) | Ordner `workbench/runs/<id>/` |
+| Bereich | Erfassungsbereich im Bild; seine Form ist ein Polygon, optional mit Richtungspfeil | `capture_regions.areas` |
+| Bild | ein analysiertes Videobild beziehungsweise ein Crop in der Urteilsseite | `frame`, `media_time` |
+| Track | eine verfolgte Person innerhalb eines Abschnitts | `track_id` |
+| Urteil | menschliche Einschätzung, getrennt von Messdaten gespeichert: Prüfurteil einer BIB-Meldung, Track-Urteil, Box-Annotation, Holdout-Antwort | `reviews.jsonl`, `track_ground_truth.json`, `ground_truth.json`, `judgements.json` |
+| Sichtung | das Durchsehen von Videos oder Elementen, um Urteile zu erfassen | Review-Anwendung |
+
+„Run“ bleibt nur als technischer Feldname (`run_id`); in Texten heißt es
+Abschnitt. „Bewertung“ wird für menschliche Urteile nicht mehr verwendet.
+
 ## Regelvertrag (implementierter Kern)
 
 Konfiguration Version 1 enthält mehrere `areas`. Geometrie ist normiert auf

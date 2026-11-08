@@ -75,7 +75,7 @@ async function load() {
   const res = await fetch("/api/annotation/worklist?set=" + encodeURIComponent(SET));
   const data = await res.json();
   if (!data.available) {
-    $("ann-body").textContent = SET
+    $("judge-body").textContent = SET
       ? "Keine Arbeitsliste für diesen Annotationssatz gefunden."
       : "Keine Arbeitsliste gefunden (review/annotation_worklist.json).";
     return;
@@ -134,7 +134,7 @@ function renderProgress() {
   const p = ann.progress;
   const image = current();
   const n = image ? judge.index + 1 : 0;
-  $("ann-progress").textContent =
+  $("judge-progress").textContent =
     `Satz ${SET || ORIGINAL_SET_LABEL} · ${doneCount(p)}/${p.total || 0} fertig · Bild ${n}/${judge.items.length} · ${p.boxes || 0} mit Box · ` +
     `${p.no_bib_visible || 0} kein BIB · ${p.unclear || 0} unklar · ${p.open || 0} offen` +
     ("incomplete" in p ? ` · ${p.incomplete} unvollständig` : "");
@@ -183,7 +183,7 @@ function renderStates() {
   for (const state of ["no_bib_visible", "unclear"]) {
     const btn = el("button");
     btn.type = "button";
-    btn.className = "loc-state" + (activeState === state ? " is-active" : "");
+    btn.className = "choice" + (activeState === state ? " is-active" : "");
     btn.dataset.state = state;
     // On comparison images the keys belong to the pair choice (U = unklar there).
     withKey(btn, STATE_LABEL[state], SET && isPair(image) ? null : STATE_KEYS[state]);
@@ -195,7 +195,7 @@ function renderStates() {
     const flag = el("button");
     flag.type = "button";
     const flagged = Boolean(image.annotation && image.annotation.box_error);
-    flag.className = "loc-state" + (flagged ? " is-active" : "");
+    flag.className = "choice" + (flagged ? " is-active" : "");
     flag.dataset.state = "unclear";
     flag.textContent = "Personenbox fehlerhaft";
     flag.title = "Die gestrichelte Box umfasst nicht im Wesentlichen eine Person";
@@ -300,11 +300,11 @@ function loadImage() {
 function fitImage() {
   const img = $("ann-image");
   if (!img.naturalWidth) return;
-  $("ann-body").scrollTop = 0; // measure from the unscrolled layout
+  $("judge-body").scrollTop = 0; // measure from the unscrolled layout
   const below = $("ann-context").offsetHeight + $("ann-missing").offsetHeight +
     $("shortcut-hint").offsetHeight + 64;
   const freeH = window.innerHeight - img.getBoundingClientRect().top - below;
-  const freeW = $("ann-stage").clientWidth - 2;
+  const freeW = $("judge-stage").clientWidth - 2;
   const scale = Math.min(freeH / img.naturalHeight, freeW / img.naturalWidth);
   img.style.height = Math.max(240, Math.floor(img.naturalHeight * scale)) + "px";
 }
@@ -335,7 +335,7 @@ function boxElement(box, index) {
   const w = img.naturalWidth, h = img.naturalHeight;
   const div = el("div");
   const owner = box.target_track === true ? " ann-target" : box.target_track === false ? " ann-other" : "";
-  div.className = "loc-region ann-box" + owner + (ann.selected === index ? " is-hit" : "");
+  div.className = "ann-region ann-box" + owner + (ann.selected === index ? " is-hit" : "");
   div.style.left = pct(box.x1, w);
   div.style.top = pct(box.y1, h);
   div.style.width = pct(box.x2 - box.x1, w);
@@ -734,7 +734,7 @@ function renderTags() {
   for (const [tag, label] of pair ? PAIR_TAGS : ROLE_TAGS) {
     const btn = el("button");
     btn.type = "button";
-    btn.className = "loc-state" + (active === tag ? " is-active" : "");
+    btn.className = "choice" + (active === tag ? " is-active" : "");
     withKey(btn, label, TAG_KEYS[tag]);
     btn.disabled = !pair && !image.annotation;
     btn.addEventListener("click", () => setTag(tag));

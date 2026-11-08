@@ -572,7 +572,7 @@ function renderActive() {
       if (judged.track_error) bits.push(ERROR_LABEL[judged.track_error] || "Trackfehler");
       verdict.textContent = bits.join(" · ");
     } else {
-      verdict.textContent = "noch nicht bewertet";
+      verdict.textContent = "noch nicht beurteilt";
     }
     pick.appendChild(verdict);
 
@@ -635,7 +635,7 @@ function renderAllTracks() {
     const verdict = el("span", undefined, undefined, "gt-verdict" + (judged ? " is-judged" : ""));
     verdict.textContent = judged
       ? HUMAN_LABEL[judged.human_role] || judged.human_role
-      : "noch nicht bewertet";
+      : "noch nicht beurteilt";
     pick.appendChild(verdict);
 
     pick.addEventListener("click", () => jumpToTrack(Number(id)));
@@ -816,7 +816,7 @@ function renderGtChrome() {
   const judged = Object.keys(gt.session.tracks || {}).length;
   const total = Object.keys(gt.tracks).length;
   $("gt-progress").textContent =
-    `${judged} von ${total} Tracks bewertet · ` +
+    `${judged} von ${total} Tracks beurteilt · ` +
     `${(gt.session.missing_athletes || []).length} mal „Athlete fehlt“`;
 
   // Dreiwertig: ohne Ground-Truth-Eintrag ist *keiner* der beiden Knoepfe
@@ -892,7 +892,7 @@ function renderEvaluation() {
     [
       "Gesichtet",
       `${ev.tracks_reviewed} von ${ev.tracks_total} Tracks · ` +
-        `${ev.tracks_unreviewed} noch nicht bewertet · ` +
+        `${ev.tracks_unreviewed} noch nicht beurteilt · ` +
         `Sichtung: ${coverageText(ev.coverage)}`,
     ],
     [

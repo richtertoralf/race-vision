@@ -96,6 +96,19 @@ plausible Nummer wird einzeln angesehen, keine Gesamtquote verdeckt sie.
 - [ ] Nach dem letzten Lauf: Erfassung beenden, Runs, Videos, Status, Journal sichern, Prüfsummen.
 - [ ] Danach: Sichtung der Stichprobe, Kennzahlen, Vergleich mit Linda, Bericht unter `review/feldtest_mittweida/20261107/`, Einordnung in [ENTWICKLUNGSSTAND.md](ENTWICKLUNGSSTAND.md).
 
+## Durchführung und Ergebnis (Nachtrag 08.11.2026)
+
+Der Einsatz fand statt; Stream 15:29–18:20 Uhr, drei Runs, Hauptrun 2 h 25 min
+mit Polygon und Richtung. Auswertung, Kennzahlen, Sichtung und Abweichungen vom
+Plan: [Bericht](../review/feldtest_mittweida/20261107/README.md). Kurz: keine
+Überlast (4,4 Analysebilder/s, Rückstand p95 0,48 s), 82 plausible Nummern im
+Zieleinlauf, kein neuer Fehlertyp gegenüber Linda (Zusatzziffer 260→2601,
+Teilnummern, Zahl ohne Startnummer). Abweichend vom Plan lief die Erfassung im
+Produktivmodus, startete automatisch vor der Einrichtung und lief nach dem
+Kameraschwenk zur Siegerehrung eine Stunde auf einer falschen Szene weiter.
+Menschliche Sichtung und Abgleich mit der Ergebnisliste stehen aus. Folge:
+[#82](https://github.com/richtertoralf/race-vision/issues/82).
+
 ## Nicht Bestandteil
 
 Keine Änderung an OCR, Tracking, Aggregation oder Richtung vor dem Einsatz;

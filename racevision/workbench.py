@@ -8,8 +8,6 @@ import hashlib
 import base64
 from urllib.parse import urlsplit
 import json
-import math
-from fractions import Fraction
 import os
 from pathlib import Path
 import re
@@ -28,6 +26,7 @@ from .scheduler import Scheduler
 from .pipeline import TrackingPipeline
 from .resources import ResourceUsage
 from .video import FrameReader, probe_video
+from . import media
 
 
 def atomic_json(path, data):
@@ -251,38 +250,29 @@ class Workbench:
         path=self.path(value);stat=path.stat();key=(str(path),stat.st_size,stat.st_mtime_ns)
         with self.lock:
             if key in self.info_cache:return dict(self.info_cache[key])
-        def numeric(value, default=0):
-            try:
-                n=float(Fraction(str(value)))
-                return n if math.isfinite(n) else default
-            except (ValueError,ZeroDivisionError):return default
         result={'path':str(path),'bytes':stat.st_size,'width':0,'height':0,'fps':0,
                 'duration':0,'start_time':0,'video_duration':0,'audio':[],
                 'video_codec':None,'status':'invalid','warning':''}
         try:
-            run=subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],
-                               capture_output=True,text=True,timeout=15,check=True)
-            raw=json.loads(run.stdout);fmt=raw.get('format',{});streams=raw.get('streams',[])
+            raw=media.probe(path);fmt=raw.get('format',{});streams=raw.get('streams',[])
             videos=[v for v in streams if v.get('codec_type')=='video' and not v.get('disposition',{}).get('attached_pic')]
             audios=[a for a in streams if a.get('codec_type')=='audio']
-            origin=numeric(fmt.get('start_time'))
-            duration=numeric(fmt.get('duration'))
+            origin=media.number(fmt.get('start_time'))
+            duration=media.number(fmt.get('duration'))
             # Matroska duration can be an absolute end PTS; MP4 duration is a span.
             if 'matroska' in fmt.get('format_name',''):duration=max(0,duration-origin)
             result.update(start_time=origin,duration=duration,
                           audio=[{'codec':a.get('codec_name'),'channels':a.get('channels')} for a in audios])
             v=videos[0] if videos else None
             if v:
-                fps=numeric(v.get('avg_frame_rate'));has_frames=True
+                fps=media.number(v.get('avg_frame_rate'));has_frames=True
                 # MediaMTX may leave a video header even in an audio-only fragment.
                 if fps<=0:
-                    packets=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-count_packets',
-                                            '-show_entries','stream=nb_read_packets','-of','json',str(path)],
-                                           capture_output=True,text=True,timeout=15,check=True)
-                    has_frames=any(numeric(x.get('nb_read_packets'))>0 for x in json.loads(packets.stdout).get('streams',[]))
-                result.update(width=v.get('width',0),height=v.get('height',0),fps=fps or numeric(v.get('r_frame_rate')),
-                              video_codec=v.get('codec_name'),video_start_time=numeric(v.get('start_time'),origin),
-                              video_duration=numeric(v.get('duration'),duration))
+                    packets=media.probe(path,'-select_streams','v:0','-count_packets','-show_entries','stream=nb_read_packets')
+                    has_frames=any(media.number(x.get('nb_read_packets'))>0 for x in packets.get('streams',[]))
+                result.update(width=v.get('width',0),height=v.get('height',0),fps=fps or media.number(v.get('r_frame_rate')),
+                              video_codec=v.get('codec_name'),video_start_time=media.number(v.get('start_time'),origin),
+                              video_duration=media.number(v.get('duration'),duration))
                 if has_frames and result['width']>0 and result['height']>0:
                     result['status']='video'
                     video_end=result['video_start_time']-origin+result['video_duration']
@@ -299,8 +289,7 @@ class Workbench:
     def preview(self,value,seconds):
         path=self.path(value);seconds=number(seconds,0,10**7,'preview time')
         if self.info(str(path))['status']!='video':raise ValueError('No usable video stream in this segment')
-        data=subprocess.check_output(['ffmpeg','-v','error','-ss',str(seconds),'-i',str(path),'-frames:v','1',
-                                        '-vf','scale=1280:-2','-f','image2pipe','-vcodec','mjpeg','-'],timeout=30)
+        data=media.still_jpeg(path,seconds)
         if not data:raise ValueError('No video frame at the requested time; select another time or segment')
         return data
 

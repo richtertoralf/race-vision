@@ -109,7 +109,8 @@ venv genügen; `pip install -e .` ist nicht erforderlich (Start aus Repositorywu
   racevision.test_doctr_reader racevision.test_monitor racevision.test_field_baseline \
   racevision.test_live racevision.test_live_check racevision.test_install \
   racevision.test_live_monitor racevision.test_resources racevision.test_operator_status \
-  racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session
+  racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session \
+  racevision.test_media
 PYTHONPATH=. .venv/bin/python review/manual_linda_status/20261028/verify_aggregation.py
 ```
 

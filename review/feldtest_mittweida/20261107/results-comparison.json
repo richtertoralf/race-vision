@@ -1,0 +1,1038 @@
+{
+ "generated_at": "2026-11-08T19:37:39+00:00",
+ "source": {
+  "api": "https://api.raceresult.com/376529/…?selectorResult=12 (public result list, local copy without publication)",
+  "rows": 209,
+  "finishers_with_time": 190,
+  "camera_offset_s": 30.0,
+  "accept_window_s": [
+   -15.0,
+   120.0
+  ]
+ },
+ "contests": {
+  "1.650 m": {
+   "entries": 24,
+   "finishers": 22,
+   "bibs": "300-323",
+   "finish_first_local": "16:57:54,9",
+   "finish_last_local": "17:09:59,6",
+   "plausible_matched": 0,
+   "read_at_least_once_matched": 0,
+   "plausible_rate": 0.0,
+   "read_rate": 0.0,
+   "missed_bibs_plausible": [
+    "300",
+    "301",
+    "302",
+    "303",
+    "304",
+    "306",
+    "307",
+    "308",
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323"
+   ]
+  },
+  "2.560 m": {
+   "entries": 62,
+   "finishers": 57,
+   "bibs": "200-261",
+   "finish_first_local": "16:08:14,3",
+   "finish_last_local": "16:14:18,8",
+   "plausible_matched": 26,
+   "read_at_least_once_matched": 40,
+   "plausible_rate": 0.456,
+   "read_rate": 0.702,
+   "missed_bibs_plausible": [
+    "200",
+    "204",
+    "205",
+    "207",
+    "213",
+    "214",
+    "217",
+    "219",
+    "221",
+    "223",
+    "225",
+    "227",
+    "229",
+    "230",
+    "231",
+    "232",
+    "234",
+    "236",
+    "237",
+    "238",
+    "239",
+    "241",
+    "243",
+    "244",
+    "246",
+    "251",
+    "254",
+    "256",
+    "257",
+    "258",
+    "260"
+   ]
+  },
+  "4.400 m": {
+   "entries": 50,
+   "finishers": 46,
+   "bibs": "500-550",
+   "finish_first_local": "16:31:54,6",
+   "finish_last_local": "16:49:08,9",
+   "plausible_matched": 21,
+   "read_at_least_once_matched": 23,
+   "plausible_rate": 0.457,
+   "read_rate": 0.5,
+   "missed_bibs_plausible": [
+    "502",
+    "506",
+    "509",
+    "510",
+    "513",
+    "517",
+    "518",
+    "519",
+    "521",
+    "522",
+    "525",
+    "527",
+    "528",
+    "530",
+    "533",
+    "534",
+    "538",
+    "541",
+    "543",
+    "544",
+    "545",
+    "546",
+    "548",
+    "549",
+    "550"
+   ]
+  },
+  "600 m": {
+   "entries": 24,
+   "finishers": 20,
+   "bibs": "1-24",
+   "finish_first_local": "15:32:12,4",
+   "finish_last_local": "15:41:20,5",
+   "plausible_matched": 0,
+   "read_at_least_once_matched": 1,
+   "plausible_rate": 0.0,
+   "read_rate": 0.05,
+   "missed_bibs_plausible": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+   ]
+  },
+  "8.650 m": {
+   "entries": 49,
+   "finishers": 45,
+   "bibs": "100-149",
+   "finish_first_local": "16:14:32,8",
+   "finish_last_local": "16:40:27,6",
+   "plausible_matched": 26,
+   "read_at_least_once_matched": 31,
+   "plausible_rate": 0.578,
+   "read_rate": 0.689,
+   "missed_bibs_plausible": [
+    "104",
+    "105",
+    "108",
+    "109",
+    "111",
+    "112",
+    "115",
+    "117",
+    "119",
+    "123",
+    "127",
+    "131",
+    "132",
+    "136",
+    "141",
+    "143",
+    "145",
+    "148",
+    "149"
+   ]
+  }
+ },
+ "plausible": {
+  "total": 89,
+  "by_verdict": {
+   "bib_exists_time_mismatch": 5,
+   "bib_not_in_list": 7,
+   "bib_without_finish": 4,
+   "match": 73
+  },
+  "main_run_by_verdict": {
+   "match": 73,
+   "bib_not_in_list": 6,
+   "bib_without_finish": 3
+  },
+  "finish_minus_reading_s_matched": {
+   "n": 73,
+   "median": 50.2,
+   "min": 38.6,
+   "max": 82.2
+  },
+  "rows": [
+   {
+    "run_id": "20261107",
+    "track_id": 130,
+    "number": "111",
+    "wall_utc": "2026-11-07T14:31:51.308Z",
+    "verdict": "bib_exists_time_mismatch",
+    "finish_minus_reading_s": 3637.5,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 174,
+    "number": "2010",
+    "wall_utc": "2026-11-07T14:32:31.043Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 188,
+    "number": "1",
+    "wall_utc": "2026-11-07T14:34:54.611Z",
+    "verdict": "bib_without_finish",
+    "finish_minus_reading_s": null,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 196,
+    "number": "11",
+    "wall_utc": "2026-11-07T14:36:35.254Z",
+    "verdict": "bib_exists_time_mismatch",
+    "finish_minus_reading_s": -212.3,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 226,
+    "number": "2",
+    "wall_utc": "2026-11-07T14:37:50.876Z",
+    "verdict": "bib_exists_time_mismatch",
+    "finish_minus_reading_s": -305.7,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 255,
+    "number": "11",
+    "wall_utc": "2026-11-07T14:38:15.178Z",
+    "verdict": "bib_exists_time_mismatch",
+    "finish_minus_reading_s": -312.2,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "20261107",
+    "track_id": 309,
+    "number": "221",
+    "wall_utc": "2026-11-07T14:38:39.482Z",
+    "verdict": "bib_exists_time_mismatch",
+    "finish_minus_reading_s": 1815.0,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 306,
+    "number": "210",
+    "wall_utc": "2026-11-07T15:07:34.252Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 42.0,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 309,
+    "number": "206",
+    "wall_utc": "2026-11-07T15:07:35.509Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 47.0,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 322,
+    "number": "220",
+    "wall_utc": "2026-11-07T15:07:36.767Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 41.7,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 320,
+    "number": "235",
+    "wall_utc": "2026-11-07T15:07:50.872Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 38.9,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 331,
+    "number": "255",
+    "wall_utc": "2026-11-07T15:08:17.112Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 47.7,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 363,
+    "number": "202",
+    "wall_utc": "2026-11-07T15:08:24.487Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 45.3,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 365,
+    "number": "201",
+    "wall_utc": "2026-11-07T15:08:25.133Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 45.2,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 367,
+    "number": "233",
+    "wall_utc": "2026-11-07T15:08:28.736Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 44.6,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 385,
+    "number": "252",
+    "wall_utc": "2026-11-07T15:08:47.464Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 45.8,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 390,
+    "number": "2601",
+    "wall_utc": "2026-11-07T15:08:48.858Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 428,
+    "number": "240",
+    "wall_utc": "2026-11-07T15:09:12.174Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 43.6,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 418,
+    "number": "215",
+    "wall_utc": "2026-11-07T15:09:22.133Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.4,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 432,
+    "number": "261",
+    "wall_utc": "2026-11-07T15:09:40.929Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 54.2,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 437,
+    "number": "218",
+    "wall_utc": "2026-11-07T15:09:55.000Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 48.8,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 447,
+    "number": "2517",
+    "wall_utc": "2026-11-07T15:10:15.631Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 449,
+    "number": "2571",
+    "wall_utc": "2026-11-07T15:10:21.817Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 452,
+    "number": "209",
+    "wall_utc": "2026-11-07T15:10:31.640Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.7,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 473,
+    "number": "212",
+    "wall_utc": "2026-11-07T15:10:37.554Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 56.9,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 476,
+    "number": "250",
+    "wall_utc": "2026-11-07T15:10:38.438Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.1,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 463,
+    "number": "224",
+    "wall_utc": "2026-11-07T15:10:45.406Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 45.4,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 475,
+    "number": "245",
+    "wall_utc": "2026-11-07T15:10:45.814Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.7,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 478,
+    "number": "228",
+    "wall_utc": "2026-11-07T15:10:47.989Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 53.5,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 483,
+    "number": "253",
+    "wall_utc": "2026-11-07T15:11:06.003Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 55.5,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 486,
+    "number": "216",
+    "wall_utc": "2026-11-07T15:11:12.597Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.2,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 487,
+    "number": "2311",
+    "wall_utc": "2026-11-07T15:11:16.846Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 490,
+    "number": "259",
+    "wall_utc": "2026-11-07T15:11:41.488Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 51.3,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 497,
+    "number": "208",
+    "wall_utc": "2026-11-07T15:12:30.296Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 46.5,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 499,
+    "number": "249",
+    "wall_utc": "2026-11-07T15:12:38.725Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 41.6,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 503,
+    "number": "247",
+    "wall_utc": "2026-11-07T15:13:09.383Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 63.4,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 505,
+    "number": "222",
+    "wall_utc": "2026-11-07T15:13:17.031Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 61.8,
+    "contest": "2.560 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 509,
+    "number": "110",
+    "wall_utc": "2026-11-07T15:13:50.510Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 42.3,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 756,
+    "number": "137",
+    "wall_utc": "2026-11-07T15:16:12.506Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 42.9,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 773,
+    "number": "135",
+    "wall_utc": "2026-11-07T15:18:07.321Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 42.2,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 794,
+    "number": "138",
+    "wall_utc": "2026-11-07T15:19:32.055Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 44.4,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 795,
+    "number": "116",
+    "wall_utc": "2026-11-07T15:19:58.941Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.9,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 800,
+    "number": "147",
+    "wall_utc": "2026-11-07T15:20:16.547Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 47.8,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 802,
+    "number": "146",
+    "wall_utc": "2026-11-07T15:21:06.273Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 44.2,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 819,
+    "number": "130",
+    "wall_utc": "2026-11-07T15:22:34.100Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 45.5,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 826,
+    "number": "100",
+    "wall_utc": "2026-11-07T15:22:43.176Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 51.4,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 828,
+    "number": "106",
+    "wall_utc": "2026-11-07T15:23:21.685Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 51.6,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 838,
+    "number": "102",
+    "wall_utc": "2026-11-07T15:23:37.490Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.0,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 827,
+    "number": "133",
+    "wall_utc": "2026-11-07T15:23:48.197Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.6,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 840,
+    "number": "12",
+    "wall_utc": "2026-11-07T15:24:07.060Z",
+    "verdict": "bib_without_finish",
+    "finish_minus_reading_s": null,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 849,
+    "number": "122",
+    "wall_utc": "2026-11-07T15:25:31.183Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.3,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 860,
+    "number": "118",
+    "wall_utc": "2026-11-07T15:27:19.642Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 56.0,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 857,
+    "number": "113",
+    "wall_utc": "2026-11-07T15:27:40.919Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.9,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 874,
+    "number": "121",
+    "wall_utc": "2026-11-07T15:29:10.174Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.3,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 876,
+    "number": "12",
+    "wall_utc": "2026-11-07T15:29:13.981Z",
+    "verdict": "bib_without_finish",
+    "finish_minus_reading_s": null,
+    "contest": "600 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 877,
+    "number": "120",
+    "wall_utc": "2026-11-07T15:29:19.453Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.0,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 882,
+    "number": "126",
+    "wall_utc": "2026-11-07T15:29:29.446Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.4,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 884,
+    "number": "134",
+    "wall_utc": "2026-11-07T15:29:30.636Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 56.0,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 892,
+    "number": "124",
+    "wall_utc": "2026-11-07T15:30:34.331Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 48.2,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 900,
+    "number": "539",
+    "wall_utc": "2026-11-07T15:31:15.424Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 42.2,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 904,
+    "number": "107",
+    "wall_utc": "2026-11-07T15:31:38.774Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.8,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 929,
+    "number": "504",
+    "wall_utc": "2026-11-07T15:32:17.998Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 38.6,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 923,
+    "number": "101",
+    "wall_utc": "2026-11-07T15:32:34.210Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 55.1,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 959,
+    "number": "535",
+    "wall_utc": "2026-11-07T15:33:12.312Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 44.0,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 954,
+    "number": "129",
+    "wall_utc": "2026-11-07T15:33:32.365Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 58.4,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 963,
+    "number": "128",
+    "wall_utc": "2026-11-07T15:33:32.671Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 58.1,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 970,
+    "number": "505",
+    "wall_utc": "2026-11-07T15:34:05.403Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 48.2,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 966,
+    "number": "501",
+    "wall_utc": "2026-11-07T15:34:34.157Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 44.4,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 981,
+    "number": "515",
+    "wall_utc": "2026-11-07T15:34:46.461Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 48.3,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 989,
+    "number": "512",
+    "wall_utc": "2026-11-07T15:35:03.762Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 50.8,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 992,
+    "number": "526",
+    "wall_utc": "2026-11-07T15:35:17.188Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 43.6,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 996,
+    "number": "103",
+    "wall_utc": "2026-11-07T15:35:24.495Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 61.3,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1001,
+    "number": "523",
+    "wall_utc": "2026-11-07T15:35:32.992Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 49.3,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1011,
+    "number": "507",
+    "wall_utc": "2026-11-07T15:36:17.756Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 53.5,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1017,
+    "number": "532",
+    "wall_utc": "2026-11-07T15:36:34.071Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.7,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1027,
+    "number": "520",
+    "wall_utc": "2026-11-07T15:36:53.138Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 51.2,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1038,
+    "number": "537",
+    "wall_utc": "2026-11-07T15:36:54.974Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 55.3,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1041,
+    "number": "516",
+    "wall_utc": "2026-11-07T15:37:01.364Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 82.2,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1049,
+    "number": "529",
+    "wall_utc": "2026-11-07T15:37:29.609Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 47.7,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1052,
+    "number": "536",
+    "wall_utc": "2026-11-07T15:37:31.172Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 56.6,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1058,
+    "number": "531",
+    "wall_utc": "2026-11-07T15:37:42.864Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 62.7,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1068,
+    "number": "524",
+    "wall_utc": "2026-11-07T15:38:52.192Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 56.1,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1069,
+    "number": "144",
+    "wall_utc": "2026-11-07T15:39:17.990Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 69.6,
+    "contest": "8.650 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1072,
+    "number": "547",
+    "wall_utc": "2026-11-07T15:40:26.987Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 52.6,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1079,
+    "number": "002",
+    "wall_utc": "2026-11-07T15:40:28.007Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1077,
+    "number": "503",
+    "wall_utc": "2026-11-07T15:41:20.996Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 64.3,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1084,
+    "number": "500",
+    "wall_utc": "2026-11-07T15:41:43.530Z",
+    "verdict": "match",
+    "finish_minus_reading_s": 68.4,
+    "contest": "4.400 m"
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1124,
+    "number": "30",
+    "wall_utc": "2026-11-07T15:46:10.650Z",
+    "verdict": "bib_not_in_list",
+    "finish_minus_reading_s": null,
+    "contest": null
+   },
+   {
+    "run_id": "ba2ae306",
+    "track_id": 1956,
+    "number": "1",
+    "wall_utc": "2026-11-07T16:33:36.005Z",
+    "verdict": "bib_without_finish",
+    "finish_minus_reading_s": null,
+    "contest": "600 m"
+   }
+  ]
+ },
+ "readings": {
+  "total": 460,
+  "by_verdict": {
+   "bib_not_in_list": 89,
+   "bib_exists_time_mismatch": 103,
+   "bib_without_finish": 32,
+   "match": 236
+  },
+  "distinct_numbers": 194,
+  "distinct_matched_bibs": 95
+ },
+ "time_mismatch_deltas_s": [
+  -312.2,
+  -305.7,
+  -212.3,
+  1815.0,
+  3637.5
+ ]
+}

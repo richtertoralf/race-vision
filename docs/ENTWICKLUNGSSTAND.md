@@ -60,9 +60,10 @@ Vorbereitung, Aufbau, Testkonfiguration, Aufzeichnung und Auswertungsplan mit
 Vergleich zu Linda: [FELDTEST_MITTWEIDA_20261107.md](FELDTEST_MITTWEIDA_20261107.md).
 Durchgeführt am 07.11.2026, Auswertung im
 [Feldtestbericht](../review/feldtest_mittweida/20261107/README.md): Hauptrun
-2 h 25 min ohne Überlast, 82 plausible Nummern im Zieleinlauf, gesichtete
-Fehler sind Zusatzziffer, Teilnummer und Zahl ohne Startnummer wie bei Linda.
-Menschliche Sichtung und Abgleich mit der Zeitnahme offen; Bedienlehren in
+2 h 25 min ohne Überlast; laut Ergebnisliste 49 % der Finisher mit plausibler
+Nummer und keine falsch positive Nummer im Nummernkreis, Fehler außerhalb sind
+Zusatzziffer, Teilnummer und Zahl ohne Startnummer wie bei Linda. Menschliche
+Sichtung der verpassten Zieleinläufe offen; Bedienlehren in
 [#82](https://github.com/richtertoralf/race-vision/issues/82).
 
 ## Bedienvereinfachung Issue65 – Umsetzung zur Freigabe
@@ -202,7 +203,7 @@ direkter Fortschrittsvergleich gegeneinander gerechnet werden.
 | GUI-Abschluss und vorhandene Linda-Streckenläufe, 2026-10-28 | #58/#62 gemergt; OCR −90,15 %, Prozess-CPU −14,69 %, aber bestätigte 508/551 gehen verloren; manuelle BIB-Bildprüfung verfügbar | [Abschlussbericht](GUI_LINDA_ABSCHLUSS_20261028.md), keine pauschale Qualitätsfreigabe |
 | Biathlon v1 und P2-Abschlussforensik | Programmstream, Kameraschnitte, Anfangs-/Queue-/Identitätsfehler; kein Kamera-Qualitätsholdout | [BIATHLON_LIVE_V1.md](BIATHLON_LIVE_V1.md), [BIATHLON_FORENSIK_P2_20261006.md](BIATHLON_FORENSIK_P2_20261006.md); [PR #36](https://github.com/richtertoralf/race-vision/pull/36), [Sicherungsnachweis](EXPERIMENT_PROVENIENZ_20261007.md), [historischer externer Restore](../artifacts/historical-github-lfs-20261007.receipt.json). Vollsammlung nicht extern gesichert. |
 | Field Baseline 0.1.3 / Field-V7-Regression | Eingefrorene Feldbaseline und verworfene Regression; getrennt von späterem Linda | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md); [Regressionsmanifest](../artifacts/field-v7-regression-20261007.manifest.json), [Quellenauswahl](../artifacts/historical-native-cases-20261007.selection.json) |
-| Feldtest Mittweida 07.11.2026 | Live am Zieleinlauf, Feldtestinstallation `6d12ef9`; drei Runs, 47 vom KI-Agenten gesichtete Standbilder, keine menschliche Sichtung, keine Ergebnisliste, keine Quote | [Bericht und abgeleitete Daten](../review/feldtest_mittweida/20261107/README.md); Runs, Aufzeichnung und Protokoll nur lokal; [#82](https://github.com/richtertoralf/race-vision/issues/82) |
+| Feldtest Mittweida 07.11.2026 | Live am Zieleinlauf, Feldtestinstallation `6d12ef9`; drei Runs, Abgleich mit der offiziellen Ergebnisliste (73 von 148 Finishern plausibel, 49 %; keine falsch positive Nummer im Nummernkreis), 47 vom KI-Agenten gesichtete Standbilder, keine menschliche Sichtung | [Bericht und abgeleitete Daten](../review/feldtest_mittweida/20261107/README.md); Runs, Aufzeichnung und Protokoll nur lokal; [#82](https://github.com/richtertoralf/race-vision/issues/82) |
 | Manuelle Linda-Abnahme 28.10. / Bestandsaufnahme 29.10.2026 | Sechs Ausgangsruns, zehn gezielte Stills, 15 v3-Zustände; zusätzlich409-Verlauf und drei Richtungsprüfpunkte, keine globale Quote | [Bericht](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md), [technische Nachweise und lokale Sicherungsgrenzen](../review/manual_linda_status/20261028/README.md); keine Funktionsänderung |
 | Linda: Teilnehmer-, Zeit- und Videoabgleich | Feldlauf, 222 Startnummern; ausgewählte visuelle Diagnostik, keine globale Erkennungsgenauigkeit | [Datenmanifest](../artifacts/linda-reference-data-20261025.manifest.json), [Bildauswahl](../artifacts/linda-reference-20261025.selection.json). Ursprünglicher Bericht/Skripte/Labels im Paket `linda-auswertung/`; Videooriginale bleiben separat lokal. |
 | Linda: Open-Source-Recherche | Quell-/Lizenzprüfung, kein Modellbenchmark | [BIB_OPEN_SOURCE_20261025.md](BIB_OPEN_SOURCE_20261025.md), [#39](https://github.com/richtertoralf/race-vision/issues/39), gemergter [PR #47](https://github.com/richtertoralf/race-vision/pull/47); Recherche bleibt Dachthema |

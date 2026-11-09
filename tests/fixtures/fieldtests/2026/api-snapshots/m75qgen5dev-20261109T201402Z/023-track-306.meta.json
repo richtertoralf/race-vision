@@ -1,0 +1,23 @@
+{
+ "file": "023-track-306.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/tracks/306?run_id=ba2ae306b1834eddbcd6276f2ca85390",
+ "path": "/api/v1/tracks/306",
+ "params": {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+ },
+ "note": "",
+ "http_status": 404,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "62",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.577Z",
+ "received_at": "2026-11-09T20:14:02.578Z",
+ "size_bytes": 62,
+ "sha256": "b991afbb7f4baffcb5f2bf0f68b0e319622fa2fed43a7cdd54bef845abc075e3"
+}

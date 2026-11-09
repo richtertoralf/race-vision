@@ -16,6 +16,7 @@ den verlinkten Berichten.
 | Linda 24.10.: Run `20261024T130736-b2b863` (Verbindungstest, 4 min, keine Tracks) | Git LFS `artifacts/linda-vortag-20261024-run.tar.zst` | siehe unten |
 | Mittweida 07.11.: drei Runs, Logger-Zeitleiste `runs.jsonl`, Statusschnappschüsse, Journale, Stills, `SHA256SUMS` | Git LFS `artifacts/feldtest-mittweida-20261107-rohdaten.tar.zst` | siehe unten |
 | Mittweida 07.11.: Auswertung, Skripte, abgeleitete JSON | `review/feldtest_mittweida/20261107/` (PR #85) | Git |
+| API-Snapshots (echte Antworten vom 09.11., darin alle 7450 Mittweida-Ereignisse) und Linda-Browser-Export (kein API-Snapshot), Bericht zur Vollständigkeit der API | `tests/fixtures/fieldtests/2026/` ([README](../tests/fixtures/fieldtests/2026/README.md)) | Git |
 | Videos beider Feldtests (69 Dateien, 22,7 GB) | **nicht auf GitHub**; Identität, Größe, SHA-256, Zeitraum in `artifacts/feldtest-videos-20261109.sources.json`; Ablageorte je Aufnahmekette siehe [Videoablage](#videoablage) | siehe [Videoablage](#videoablage) |
 | Offizielle Ergebnisliste Mittweida (mit Namen) | nicht versioniert | öffentliche raceresult-API neu abrufen (URL im Mittweida-Bericht) |
 

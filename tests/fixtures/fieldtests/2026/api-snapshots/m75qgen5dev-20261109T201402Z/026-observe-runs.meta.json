@@ -1,0 +1,21 @@
+{
+ "file": "026-observe-runs.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/capture/observe/runs",
+ "path": "/api/v1/capture/observe/runs",
+ "params": {},
+ "note": "operator view incl. test runs",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json",
+  "Content-Length": "580",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.579Z",
+ "received_at": "2026-11-09T20:14:02.579Z",
+ "size_bytes": 580,
+ "sha256": "4e15f12b0aa4d67741f140c18ae8109c004a1d108b1e3e8d3052f4053eb42e86"
+}

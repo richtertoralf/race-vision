@@ -1,0 +1,23 @@
+{
+ "file": "008-telemetry-3600.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/telemetry?seconds=3600",
+ "path": "/api/v1/telemetry",
+ "params": {
+  "seconds": 3600
+ },
+ "note": "maximum window",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "4737923",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.490Z",
+ "received_at": "2026-11-09T20:14:02.531Z",
+ "size_bytes": 4737923,
+ "sha256": "7e92c59e220fc49bd2e3bd775774089fa72af0e88a32529f70a2638a1bca9c6a"
+}

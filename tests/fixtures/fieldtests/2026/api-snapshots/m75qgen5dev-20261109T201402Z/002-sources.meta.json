@@ -1,0 +1,21 @@
+{
+ "file": "002-sources.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/sources",
+ "path": "/api/v1/sources",
+ "params": {},
+ "note": "",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "539",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.443Z",
+ "received_at": "2026-11-09T20:14:02.444Z",
+ "size_bytes": 539,
+ "sha256": "e76c61318a5422390d5d6a618e08d52568aa2d088735cab16b7f3e5680593539"
+}

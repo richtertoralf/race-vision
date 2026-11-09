@@ -1,0 +1,25 @@
+{
+ "file": "016-bibs-read-run-c855fe15bd1845f.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=c855fe15bd1845f08ceca239729d2509",
+ "path": "/api/v1/bibs",
+ "params": {
+  "bib": "read",
+  "state": "all",
+  "run_id": "c855fe15bd1845f08ceca239729d2509"
+ },
+ "note": "",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "65",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.574Z",
+ "received_at": "2026-11-09T20:14:02.574Z",
+ "size_bytes": 65,
+ "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+}

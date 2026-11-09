@@ -59,6 +59,8 @@ Inhalte sind unverändert und über SHA-256 prüfbar):
 Die Originalvideos liegen nur hier und nicht auf GitHub; ein unabhängiges
 Backup besteht nicht. Was zusätzlich als LFS-Archiv gesichert ist, steht im
 [Quelleninventar](../artifacts/experiment-audit-20261025/local-source-inventory.json).
+Feldtestdaten Linda und Mittweida (LFS-Archive, Videoquellenliste, Zeitbezug,
+Wiederherstellung auf anderen Rechnern): [FELDTESTDATEN](FELDTESTDATEN.md).
 
 ## Neuer Linux-Entwicklungsrechner: konkreter Einstieg
 

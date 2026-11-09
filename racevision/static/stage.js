@@ -1,15 +1,27 @@
 "use strict";
-/* Shared part of the monitor page: video stage, geometry editor, file picker
-   and templates. One page serves the capture (/monitor, page script
-   monitor.js) and the offline test-run comparison (/testlauf, testlauf.js);
-   elements with data-page belong to one of them only. The page script calls
-   startStage(hooks) with:
+/* Shared part of the monitor page: video stage, region editor, file picker and
+   templates. One page serves the capture (/monitor, page script monitor.js) and
+   the offline test-run comparison (/testlauf, testlauf.js); elements with
+   data-page belong to one of them only. Calculations live in capture-logic.js.
+
+   State ownership
+     editor   the edited capture configuration and the editor interaction.
+              Only this file changes it; pages replace the configuration with
+              useConfig() and may read everything else.
+     media    what the stage shows. Pages may replace media.video (description
+              of the shown source); tracks change through showTracks().
+     latest   request numbers that let slow responses be ignored.
+
+   The page script calls startStage(hooks) with:
+     page                 "monitor" or "testlauf"
      canEdit()            editing allowed now
      lockedHint           notice when editing is not allowed
      render()             refresh page state after a stage change
      beforeSelect(), afterSelect()   around choosing a video file
-     mediaMoved(t,force)  the shown file position changed (overlays)
+     mediaMoved(t, force) the shown file position changed (overlays); t is null
+                          while the player seeks
      remote(), remoteMedia(change)   media is driven by the server session */
+
 const hooks = {
   canEdit: () => false,
   lockedHint: "",
@@ -20,63 +32,139 @@ const hooks = {
   remote: () => false,
   async remoteMedia() {},
 };
-const NS = "http://www.w3.org/2000/svg";
-const neutralConfig = () => ({
-  version: 1,
-  areas: [],
-  motion_window: 1,
-  min_observation: 0.3,
-  max_gap: 1,
-});
-let config = neutralConfig();
-const wholeFrameId = "whole-frame-direction";
-let selected = null,
-  vertex = null,
-  mode = null,
-  draft = [],
-  drag = null,
-  video = null,
-  overlayTracks = [];
-let imageSerial = 0,
-  selectionSerial = 0,
-  browseSerial = 0,
-  pendingSeek = null,
-  templateDeletePending = false;
-const area = () => config.areas.find((a) => a.id === selected);
-const note = (text, error = false) => {
+
+const editor = {
+  config: neutralConfig(),
+  selectedId: null, // id of the selected area
+  vertex: null, // index of the selected polygon corner
+  mode: null, // "polygon" while drawing a new area, "insert" while adding a corner
+  draft: [], // corners of the polygon being drawn
+  drag: null, // pointer drag in progress: {kind, index, start, original}
+};
+
+const media = {
+  video: null, // probed file or session picture: width, height, status, duration, fps, …
+  tracks: [], // person boxes drawn over the picture
+  pendingSeek: null, // position to apply once the player knows the file
+};
+
+// Every loader takes a new number; a response whose number is no longer the
+// latest is dropped, so a slow answer cannot overwrite a newer choice.
+const latest = { image: 0, selection: 0, browse: 0 };
+
+let templateDeletePending = false;
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const GROUP_LABELS = {
+  "start-live": "Startkamera · Originalbilder",
+  "course-live": "Streckenkamera · Originalbilder",
+  "finish-live": "Zielkamera · Originalbilder",
+  "master-program": "Programmvideo · mit LPE-Grafiken, getrennte Segmente; Lücken möglich",
+};
+
+// ---------------------------------------------------------------- small helpers
+
+const api = (route, data) => request(`/api/v1/capture/${route}`, data);
+
+function note(text, error = false) {
   $("notice").textContent = text;
   $("notice").title = text;
   $("notice").classList.toggle("error", error);
-};
-const api = (route, data) => request(`/api/v1/capture/${route}`, data);
+}
+
+/** Wrap an event handler so that a failure is shown as notice instead of lost. */
 const safely =
-  (fn) =>
+  (handler) =>
   async (...args) => {
     try {
-      await fn(...args);
-    } catch (e) {
-      note(e.message, true);
+      await handler(...args);
+    } catch (error) {
+      note(error.message, true);
     }
   };
-function svg(tag, attrs) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  $("overlay").append(e);
-  return e;
+
+const selectedArea = () => editor.config.areas.find((area) => area.id === editor.selectedId);
+
+/** Source pixels of the shown picture. */
+function frameSize() {
+  return {
+    width: media.video?.width || $("frame").naturalWidth,
+    height: media.video?.height || $("frame").naturalHeight,
+  };
 }
-function xy(e) {
-  const r = $("overlay").getBoundingClientRect();
-  return [
-    Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
-    Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
-  ];
+
+function frameAspect() {
+  const { width, height } = frameSize();
+  return width / height;
 }
+
+// ---------------------------------------------------------------- editor state changes
+
+/** Replace the edited configuration; selection and unfinished drawing are discarded. */
+function useConfig(config, { keepSelection = false } = {}) {
+  const keep = keepSelection && config.areas.some((area) => area.id === editor.selectedId);
+  editor.config = config;
+  editor.selectedId = keep ? editor.selectedId : config.areas[0]?.id;
+  editor.vertex = null;
+  editor.mode = null;
+  editor.draft = [];
+  editor.drag = null;
+  sync();
+}
+
+function selectArea(id) {
+  editor.selectedId = id;
+  editor.vertex = null;
+  sync();
+}
+
+/** Show person boxes over the picture. */
+function showTracks(tracks) {
+  media.tracks = tracks;
+  draw();
+}
+
+/** Start choosing what the stage shows; returns the number to check later with isLatestSelection(). */
+function beginSelection() {
+  return ++latest.selection;
+}
+
+const isLatestSelection = (selection) => selection === latest.selection;
+
+// ---------------------------------------------------------------- drawing
+
+function svgElement(tag, attributes) {
+  const element = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  return element;
+}
+
+/** Create an SVG element in the overlay. */
+function svg(tag, attributes) {
+  const element = svgElement(tag, attributes);
+  $("overlay").append(element);
+  return element;
+}
+
+function pointerPosition(event) {
+  return pointerToFrame(event.clientX, event.clientY, $("overlay").getBoundingClientRect());
+}
+
+/** Redraw the overlay: areas, the polygon being drawn and person boxes. */
 function draw() {
   fitStage();
   $("overlay").replaceChildren();
-  const defs = svg("defs", {});
-  const marker = document.createElementNS(NS, "marker");
-  for (const [k, v] of Object.entries({
+  drawArrowMarker();
+  for (const area of editor.config.areas) drawArea(area);
+  if (editor.draft.length) {
+    svg("polyline", { points: svgPoints(editor.draft), fill: "none", stroke: "#fff", "stroke-width": 3 });
+  }
+  const frame = frameSize();
+  for (const track of media.tracks) drawTrack(track, frame);
+}
+
+function drawArrowMarker() {
+  const marker = svgElement("marker", {
     id: "arrow",
     viewBox: "0 0 10 10",
     refX: 8,
@@ -84,460 +172,410 @@ function draw() {
     markerWidth: 6,
     markerHeight: 6,
     orient: "auto-start-reverse",
-  }))
-    marker.setAttribute(k, v);
-  const tip = document.createElementNS(NS, "path");
-  tip.setAttribute("d", "M 0 0 L 10 5 L 0 10 z");
-  tip.setAttribute("fill", "#7bdeff");
-  marker.append(tip);
-  defs.append(marker);
-  for (const a of config.areas) {
-    if (a.id !== wholeFrameId)
-      svg("polygon", {
-        points: a.polygon.map((p) => p.map((v) => v * 1000).join(",")).join(" "),
-        fill: a.enabled ? "#2aa9a522" : "#88888811",
-        stroke: a.id === selected ? "#7bdeff" : "#96a8bb",
-        "stroke-width": 3,
-        "stroke-dasharray": a.enabled ? "" : "8 6",
-        "data-area": a.id,
-      });
-    for (const kind of ["direction", "line"]) {
-      if (!a[kind]) continue;
-      const [p, q] = a[kind];
-      svg("line", {
-        x1: p[0] * 1000,
-        y1: p[1] * 1000,
-        x2: q[0] * 1000,
-        y2: q[1] * 1000,
-        stroke: kind === "line" ? "#f9c86a" : "#7bdeff",
-        "stroke-width": 4,
-        "marker-end": kind === "direction" ? "url(#arrow)" : "",
-        "data-area": a.id,
-      });
-    }
-    if (a.direction) {
-      const [p, q] = a.direction,
-        aspect =
-          (video?.width || $("frame").naturalWidth) / (video?.height || $("frame").naturalHeight),
-        dx = (q[0] - p[0]) * aspect,
-        dy = q[1] - p[1],
-        len = Math.hypot(dx, dy);
-      if (len) {
-        const tip = [p[0] + 0.82 * (q[0] - p[0]), p[1] + 0.82 * (q[1] - p[1])],
-          back = [tip[0] - ((dx / len) * 0.035) / aspect, tip[1] - (dy / len) * 0.035],
-          nx = ((-dy / len) * 0.015) / aspect,
-          ny = (dx / len) * 0.015;
-        svg("polygon", {
-          points: [tip, [back[0] + nx, back[1] + ny], [back[0] - nx, back[1] - ny]]
-            .map((v) => v.map((n) => n * 1000).join(","))
-            .join(" "),
-          fill: "#7bdeff",
-          "pointer-events": "none",
-        });
-      }
-    }
-    if (a.id === selected) {
-      for (const [k, points] of [
-        ["polygon", a.id === wholeFrameId ? null : a.polygon],
-        ["direction", a.direction],
-        ["line", a.line],
-      ])
-        if (points)
-          points.forEach((p, i) =>
-            svg("circle", {
-              cx: p[0] * 1000,
-              cy: p[1] * 1000,
-              r: 8,
-              fill: k === "polygon" && vertex === i ? "#fff" : "#172432",
-              stroke: k === "line" ? "#f9c86a" : "#7bdeff",
-              "stroke-width": 3,
-              "data-area": a.id,
-              "data-kind": k,
-              "data-index": i,
-            }),
-          );
-    }
-  }
-  if (draft.length)
-    svg("polyline", {
-      points: draft.map((p) => p.map((v) => v * 1000).join(",")).join(" "),
-      fill: "none",
-      stroke: "#fff",
+  });
+  marker.append(svgElement("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#7bdeff" }));
+  svg("defs", {}).append(marker);
+}
+
+function drawArea(area) {
+  const isSelected = area.id === editor.selectedId;
+  if (area.id !== WHOLE_FRAME_ID) {
+    svg("polygon", {
+      points: svgPoints(area.polygon),
+      fill: area.enabled ? "#2aa9a522" : "#88888811",
+      stroke: isSelected ? "#7bdeff" : "#96a8bb",
       "stroke-width": 3,
+      "stroke-dasharray": area.enabled ? "" : "8 6",
+      "data-area": area.id,
     });
-  const w = video?.width || $("frame").naturalWidth,
-    h = video?.height || $("frame").naturalHeight;
-  for (const t of overlayTracks) {
-    const [x1, y1, x2, y2] = t.bbox,
-      d = t.decision || {},
-      c = { relevant: "#5beba8", unclear: "#ffd65d", irrelevant: "#ff8888" }[d.relevance] || "#ccc";
-    svg("rect", {
-      class: "personBox",
-      x: (x1 / w) * 1000,
-      y: (y1 / h) * 1000,
-      width: ((x2 - x1) / w) * 1000,
-      height: ((y2 - y1) / h) * 1000,
-      fill: "none",
-      stroke: c,
-      "stroke-width": 2,
-      "pointer-events": "none",
+  }
+  for (const kind of ["direction", "line"]) {
+    if (!area[kind]) continue;
+    const [from, to] = area[kind];
+    svg("line", {
+      x1: from[0] * 1000,
+      y1: from[1] * 1000,
+      x2: to[0] * 1000,
+      y2: to[1] * 1000,
+      stroke: kind === "line" ? "#f9c86a" : "#7bdeff",
+      "stroke-width": 4,
+      "marker-end": kind === "direction" ? "url(#arrow)" : "",
+      "data-area": area.id,
     });
-    drawTrackLabel(t, c, w, h);
-    if (d.velocity && d.point) {
-      const [p, q] = d.point,
-        [vx, vy] = d.velocity;
-      svg("line", {
-        x1: p * 1000,
-        y1: q * 1000,
-        x2: (p + ((vx * h) / w) * 0.5) * 1000,
-        y2: (q + vy * 0.5) * 1000,
-        stroke: c,
+  }
+  if (area.direction) {
+    const head = arrowHead(area.direction, frameAspect());
+    if (head) svg("polygon", { points: svgPoints(head), fill: "#7bdeff", "pointer-events": "none" });
+  }
+  if (isSelected) drawHandles(area);
+}
+
+/** Draggable corner handles of the selected area. */
+function drawHandles(area) {
+  const handles = [
+    ["polygon", area.id === WHOLE_FRAME_ID ? null : area.polygon],
+    ["direction", area.direction],
+    ["line", area.line],
+  ];
+  for (const [kind, points] of handles) {
+    if (!points) continue;
+    points.forEach((point, index) => {
+      svg("circle", {
+        cx: point[0] * 1000,
+        cy: point[1] * 1000,
+        r: 8,
+        fill: kind === "polygon" && editor.vertex === index ? "#fff" : "#172432",
+        stroke: kind === "line" ? "#f9c86a" : "#7bdeff",
         "stroke-width": 3,
-        "pointer-events": "none",
+        "data-area": area.id,
+        "data-kind": kind,
+        "data-index": index,
       });
-    }
+    });
   }
 }
+
+/** Person box, label and movement vector of one track. Box coordinates are source pixels. */
+function drawTrack(track, frame) {
+  const [x1, y1, x2, y2] = track.bbox;
+  const decision = track.decision || {};
+  const color = trackColor(decision.relevance);
+  svg("rect", {
+    class: "personBox",
+    x: (x1 / frame.width) * 1000,
+    y: (y1 / frame.height) * 1000,
+    width: ((x2 - x1) / frame.width) * 1000,
+    height: ((y2 - y1) / frame.height) * 1000,
+    fill: "none",
+    stroke: color,
+    "stroke-width": 2,
+    "pointer-events": "none",
+  });
+  drawTrackLabel(track, color, frame);
+  if (decision.velocity && decision.point) {
+    // Velocity is in frame heights per second; the line shows half a second.
+    const [x, y] = decision.point;
+    const [vx, vy] = decision.velocity;
+    svg("line", {
+      x1: x * 1000,
+      y1: y * 1000,
+      x2: (x + ((vx * frame.height) / frame.width) * 0.5) * 1000,
+      y2: (y + vy * 0.5) * 1000,
+      stroke: color,
+      "stroke-width": 3,
+      "pointer-events": "none",
+    });
+  }
+}
+
 // Label sizes are screen pixels, independent of source resolution or SVG stretching.
-function drawTrackLabel(track, color, width, height) {
+function drawTrackLabel(track, color, frame) {
   const stage = $("stage").getBoundingClientRect();
   if (!stage.width || !stage.height) return;
-  const group = svg("g", { "pointer-events": "none", class: "trackAnnotation" });
-  const title = document.createElementNS(NS, "title");
-  const hasBib = track.bib?.leader != null,
-    confirmed = track.bib?.status === "plausible";
-  title.textContent = `T${track.track_id} · ${hasBib ? `BIB ${track.bib.leader} · ${confirmed ? "plausibel (Modellregel)" : "vorläufig"}` : "keine BIB"} · ${track.decision?.relevance || "Relevanz unbekannt"}`;
-  const background = document.createElementNS(NS, "rect");
-  for (const [k, v] of Object.entries({
+  const hasBib = track.bib?.leader != null;
+  const confirmed = track.bib?.status === "plausible";
+
+  const title = svgElement("title", {});
+  title.textContent = trackTitle(track);
+  const background = svgElement("rect", {
     class: "trackLabelBackground",
     fill: "#101722",
     "fill-opacity": 0.94,
     stroke: color,
     rx: 4,
-  }))
-    background.setAttribute(k, v);
-  const label = document.createElementNS(NS, "text");
-  label.setAttribute("class", "trackLabel");
-  label.setAttribute("x", 5);
-  label.setAttribute("y", hasBib ? 24 : 18);
-  const bib = document.createElementNS(NS, "tspan");
-  bib.setAttribute("class", hasBib ? "trackBib" : "trackMeta");
-  bib.setAttribute("fill", color);
-  bib.textContent = hasBib ? `BIB ${track.bib.leader}` : `T${track.track_id}`;
-  label.append(bib);
+  });
+  const label = svgElement("text", { class: "trackLabel", x: 5, y: hasBib ? 24 : 18 });
+  const main = svgElement("tspan", { class: hasBib ? "trackBib" : "trackMeta", fill: color });
+  main.textContent = hasBib ? `BIB ${track.bib.leader}` : `T${track.track_id}`;
+  label.append(main);
   if (hasBib) {
-    const meta = document.createElementNS(NS, "tspan");
-    meta.setAttribute("class", "trackMeta");
-    meta.setAttribute("fill", "#fff");
+    const meta = svgElement("tspan", { class: "trackMeta", fill: "#fff" });
     meta.textContent = `  T${track.track_id} ${confirmed ? "✓" : "?"}`;
     label.append(meta);
   }
+  const group = svg("g", { "pointer-events": "none", class: "trackAnnotation" });
   group.append(title, background, label);
-  const box = label.getBBox(),
-    labelWidth = box.width + 10,
-    labelHeight = hasBib ? 32 : 25;
-  background.setAttribute("width", labelWidth);
-  background.setAttribute("height", labelHeight);
-  const scale = Math.min(1, stage.width / labelWidth, stage.height / labelHeight);
-  const x = Math.max(
-    0,
-    Math.min(stage.width - labelWidth * scale, (track.bbox[0] / width) * stage.width),
-  );
-  const top = (track.bbox[1] / height) * stage.height;
-  const y = Math.max(
-    0,
-    Math.min(
-      stage.height - labelHeight * scale,
-      top >= labelHeight * scale + 3 ? top - labelHeight * scale - 3 : top,
-    ),
-  );
+
+  // The text size is known only once the label is in the document.
+  const size = { width: label.getBBox().width + 10, height: hasBib ? 32 : 25 };
+  background.setAttribute("width", size.width);
+  background.setAttribute("height", size.height);
+  const { x, y, scale } = labelPlacement(track.bbox, frame, stage, size);
   group.setAttribute(
     "transform",
-    `translate(${(x / stage.width) * 1000} ${(y / stage.height) * 1000}) scale(${(scale * 1000) / stage.width} ${(scale * 1000) / stage.height})`,
+    `translate(${(x / stage.width) * 1000} ${(y / stage.height) * 1000}) ` +
+      `scale(${(scale * 1000) / stage.width} ${(scale * 1000) / stage.height})`,
   );
 }
+
+function fitStage() {
+  const space = $("videoSpace");
+  if (!space) return;
+  const { width, height } = frameSize();
+  const size = fitSize(space.clientWidth, space.clientHeight, (width || 1280) / (height || 720));
+  $("stage").style.width = size.width + "px";
+  $("stage").style.height = size.height + "px";
+}
+
+// ---------------------------------------------------------------- editor panel
+
+/** Show the editor state in the panel, redraw and let the page update. */
 function sync() {
-  const a = area();
-  $("areas").replaceChildren();
-  config.areas
-    .filter((a) => a.id !== wholeFrameId)
-    .forEach((a) => {
-      const b = el("button", `${a.enabled ? "●" : "○"} ${a.name}`, $("areas"));
-      b.classList.toggle("selected", a.id === selected);
-      b.onclick = () => {
-        selected = a.id;
-        vertex = null;
-        sync();
-      };
-    });
-  $("areaForm").hidden = !a || a.id === wholeFrameId;
-  $("directionEnabled").checked = !!a?.direction;
-  $("finishArea").disabled = draft.length < 3;
-  $("removePoint").disabled = !a || vertex === null || a.polygon.length <= 3;
-  if (a) {
-    $("areaName").value = a.name;
-    $("areaEnabled").checked = a.enabled;
-    $("directionEnabled").checked = !!a.direction;
-    $("angle").value = a.angle_tolerance;
-    $("speedEnabled").checked = !!a.speed;
-    $("speedMin").value = a.speed?.min ?? 0;
-    $("speedMax").value = a.speed?.max ?? 0.3;
-    $("stationary").checked = a.stationary;
-    $("stationaryMax").value = a.stationary_max;
-    $("lineEnabled").checked = !!a.line;
-  } else {
-    for (const id of ["speedEnabled", "stationary", "lineEnabled"]) $(id).checked = false;
-    $("angle").value = 60;
-    $("stationaryMax").value = 0.02;
-    $("speedMin").value = 0;
-    $("speedMax").value = 0.3;
-  }
-  $("motionWindow").value = config.motion_window;
-  $("minObservation").value = config.min_observation;
-  $("maxGap").value = config.max_gap;
-  $("editHint").textContent =
-    `${config.areas.some((a) => a.id !== wholeFrameId) ? "Bereich eingerichtet" : "Gesamtes Bild"} · ${config.areas.some((a) => a.direction) ? "Richtungsprüfung eingerichtet" : "alle Richtungen"}. Wird beim Start automatisch übernommen.`;
+  renderAreaList();
+  renderAreaForm(selectedArea());
+  $("motionWindow").value = editor.config.motion_window;
+  $("minObservation").value = editor.config.min_observation;
+  $("maxGap").value = editor.config.max_gap;
+  $("editHint").textContent = setupHint(editor.config);
   draw();
   hooks.render();
 }
-function arrowSpeed(a) {
-  if (a.speed && a.direction) {
-    const [p, q] = a.direction,
-      r = (video?.width || $("frame").naturalWidth) / (video?.height || $("frame").naturalHeight);
-    const length = Math.hypot((q[0] - p[0]) * r, q[1] - p[1]);
-    a.speed = { min: +(length * 0.5).toFixed(3), max: +(length * 1.5).toFixed(3) };
+
+function renderAreaList() {
+  $("areas").replaceChildren();
+  for (const area of drawnAreas(editor.config)) {
+    const button = el("button", `${area.enabled ? "●" : "○"} ${area.name}`, $("areas"));
+    button.classList.toggle("selected", area.id === editor.selectedId);
+    button.onclick = () => selectArea(area.id);
   }
 }
-$("overlay").addEventListener("pointerdown", (e) => {
+
+function renderAreaForm(area) {
+  $("areaForm").hidden = !area || area.id === WHOLE_FRAME_ID;
+  $("directionEnabled").checked = !!area?.direction;
+  $("finishArea").disabled = editor.draft.length < 3;
+  $("removePoint").disabled = !canRemoveCorner(area);
+  // Without an area the rule fields show the defaults of a new area.
+  $("angle").value = area ? area.angle_tolerance : 60;
+  $("speedEnabled").checked = !!area?.speed;
+  $("speedMin").value = area?.speed?.min ?? 0;
+  $("speedMax").value = area?.speed?.max ?? 0.3;
+  $("stationary").checked = !!area?.stationary;
+  $("stationaryMax").value = area ? area.stationary_max : 0.02;
+  $("lineEnabled").checked = !!area?.line;
+  if (area) {
+    $("areaName").value = area.name;
+    $("areaEnabled").checked = area.enabled;
+  }
+}
+
+const canRemoveCorner = (area) => !!area && editor.vertex !== null && area.polygon.length > 3;
+
+/** Enable the editor controls exactly when the page allows editing. */
+function lockEditor() {
+  const locked = !hooks.canEdit();
+  const area = selectedArea();
+  templateControls();
+  $("newArea").disabled = locked;
+  $("finishArea").disabled = locked || editor.draft.length < 3;
+  $("finishArea").hidden = editor.mode !== "polygon";
+  $("insertPoint").disabled = locked || !area;
+  $("deleteArea").disabled = locked || !area;
+  $("removePoint").disabled = locked || !canRemoveCorner(area);
+  $("directionEnabled").disabled = locked;
+  $("wholeImage").disabled = locked;
+  for (const input of document.querySelectorAll("#regionEditor input,#expertSettings input")) {
+    input.disabled = locked;
+  }
+}
+
+// ---------------------------------------------------------------- pointer editing
+
+function onOverlayPointerDown(event) {
   if (!hooks.canEdit()) {
     note(hooks.lockedHint, true);
     return;
   }
   $("player").pause();
-  const p = xy(e);
-  if (mode === "polygon") {
-    draft.push(p);
+  const point = pointerPosition(event);
+  if (editor.mode === "polygon") {
+    editor.draft.push(point);
     sync();
     return;
   }
-  const a = area();
-  if (mode === "insert" && a) {
-    let best = Infinity,
-      index = 0;
-    a.polygon.forEach((q, i) => {
-      const r = a.polygon[(i + 1) % a.polygon.length],
-        dx = r[0] - q[0],
-        dy = r[1] - q[1],
-        f = Math.max(
-          0,
-          Math.min(1, ((p[0] - q[0]) * dx + (p[1] - q[1]) * dy) / (dx * dx + dy * dy)),
-        ),
-        d = Math.hypot(p[0] - q[0] - f * dx, p[1] - q[1] - f * dy);
-      if (d < best) {
-        best = d;
-        index = i;
-      }
-    });
-    a.polygon.splice(index + 1, 0, p);
-    vertex = index + 1;
-    mode = null;
-    sync();
+  const area = selectedArea();
+  if (editor.mode === "insert" && area) {
+    insertCorner(area, point);
     return;
   }
-  const id = e.target.dataset.area;
-  if (!id) return;
-  selected = id;
-  const target = area(),
-    kind = e.target.dataset.kind,
-    index = Number(e.target.dataset.index);
-  vertex = kind === "polygon" ? index : null;
-  drag = { kind: kind || "move", index, p, original: structuredClone(target) };
-  $("overlay").setPointerCapture(e.pointerId);
+  startDrag(event, point);
+}
+
+function insertCorner(area, point) {
+  const index = nearestEdge(area.polygon, point) + 1;
+  area.polygon.splice(index, 0, point);
+  editor.vertex = index;
+  editor.mode = null;
   sync();
-});
-$("overlay").addEventListener("pointermove", (e) => {
+}
+
+/** Grab an area (move) or one of its handles. */
+function startDrag(event, point) {
+  const id = event.target.dataset.area;
+  if (!id) return;
+  editor.selectedId = id;
+  const kind = event.target.dataset.kind;
+  const index = Number(event.target.dataset.index);
+  editor.vertex = kind === "polygon" ? index : null;
+  editor.drag = { kind: kind || "move", index, start: point, original: structuredClone(selectedArea()) };
+  $("overlay").setPointerCapture(event.pointerId);
+  sync();
+}
+
+function onOverlayPointerMove(event) {
+  const drag = editor.drag;
   if (!drag) return;
-  const p = xy(e),
-    a = area();
+  const point = pointerPosition(event);
+  const area = selectedArea();
   if (drag.kind === "move") {
-    let dx = p[0] - drag.p[0],
-      dy = p[1] - drag.p[1];
-    const all = [
-      ...drag.original.polygon,
-      ...(drag.original.direction || []),
-      ...(drag.original.line || []),
-    ];
-    dx = Math.max(
-      -Math.min(...all.map((p) => p[0])),
-      Math.min(1 - Math.max(...all.map((p) => p[0])), dx),
+    const [dx, dy] = clampShift(
+      areaPoints(drag.original),
+      point[0] - drag.start[0],
+      point[1] - drag.start[1],
     );
-    dy = Math.max(
-      -Math.min(...all.map((p) => p[1])),
-      Math.min(1 - Math.max(...all.map((p) => p[1])), dy),
-    );
-    for (const k of ["polygon", "direction", "line"])
-      if (drag.original[k]) a[k] = drag.original[k].map((q) => [q[0] + dx, q[1] + dy]);
+    for (const key of ["polygon", "direction", "line"]) {
+      if (drag.original[key]) area[key] = translatePoints(drag.original[key], dx, dy);
+    }
   } else {
-    a[drag.kind][drag.index] = p;
-    if (drag.kind === "direction") arrowSpeed(a);
+    area[drag.kind][drag.index] = point;
+    if (drag.kind === "direction") matchSpeedToArrow(area);
   }
   draw();
-});
+}
+
+/** A speed rule follows the arrow length while the arrow is edited. */
+function matchSpeedToArrow(area) {
+  if (area.speed && area.direction) area.speed = speedFromArrow(area.direction, frameAspect());
+}
+
+$("overlay").addEventListener("pointerdown", onOverlayPointerDown);
+$("overlay").addEventListener("pointermove", onOverlayPointerMove);
 $("overlay").addEventListener("pointerup", () => {
-  drag = null;
+  editor.drag = null;
   sync();
 });
 $("overlay").addEventListener("pointercancel", () => {
-  drag = null;
+  editor.drag = null;
 });
+
+// ---------------------------------------------------------------- editor buttons and fields
+
+function newAreaId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+
 $("newArea").onclick = () => {
   $("player").pause();
-  mode = "polygon";
-  draft = [];
+  editor.mode = "polygon";
+  editor.draft = [];
   $("finishArea").hidden = false;
   note("Eckpunkte im Bild anklicken, dann Polygon abschließen.");
 };
+
 $("finishArea").onclick = () => {
-  if (draft.length < 3) return;
-  const inherited = config.areas.find((a) => a.id === wholeFrameId)?.direction;
-  config.areas = config.areas.filter((a) => a.id !== wholeFrameId);
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
-  config.areas.push({
-    id,
-    name: `Bereich ${config.areas.length + 1}`,
-    enabled: true,
-    polygon: draft,
-    direction: inherited || null,
-    angle_tolerance: 60,
-    speed: null,
-    stationary: false,
-    stationary_max: 0.02,
-    line: null,
-  });
-  selected = id;
-  draft = [];
-  mode = null;
+  if (editor.draft.length < 3) return;
+  // A direction set for the whole frame carries over to the first drawn area.
+  const config = editor.config;
+  const inherited = config.areas.find((area) => area.id === WHOLE_FRAME_ID)?.direction;
+  config.areas = drawnAreas(config);
+  const id = newAreaId();
+  config.areas.push(newArea(id, `Bereich ${config.areas.length + 1}`, editor.draft, inherited || null));
+  editor.selectedId = id;
+  editor.draft = [];
+  editor.mode = null;
   sync();
 };
+
 $("wholeImage").onclick = () => {
-  const direction = area()?.direction;
-  config = neutralConfig();
-  selected = null;
-  if (direction) {
-    config.areas = [
-      {
-        id: wholeFrameId,
-        name: "Gesamtes Bild",
-        enabled: true,
-        polygon: [
-          [0, 0],
-          [1, 0],
-          [1, 1],
-          [0, 1],
-        ],
-        direction,
-        angle_tolerance: 60,
-        speed: null,
-        stationary: false,
-        stationary_max: 0.02,
-        line: null,
-      },
-    ];
-    selected = wholeFrameId;
-  }
-  mode = null;
-  draft = [];
-  sync();
+  // Drop all areas; a set direction is kept for the whole frame.
+  const direction = selectedArea()?.direction;
+  const config = neutralConfig();
+  if (direction) config.areas = [wholeFrameArea(direction)];
+  useConfig(config);
 };
+
 $("insertPoint").onclick = () => {
-  if (area()) {
-    mode = "insert";
-    note("Neue Position an einer Polygonkante anklicken.");
-  }
+  if (!selectedArea()) return;
+  editor.mode = "insert";
+  note("Neue Position an einer Polygonkante anklicken.");
 };
+
 $("removePoint").onclick = () => {
-  if (area() && vertex !== null && area().polygon.length > 3) {
-    area().polygon.splice(vertex, 1);
-    vertex = null;
-    sync();
-  }
-};
-$("deleteArea").onclick = () => {
-  config.areas = config.areas.filter((a) => a.id !== selected);
-  selected = config.areas[0]?.id;
+  const area = selectedArea();
+  if (!canRemoveCorner(area)) return;
+  area.polygon.splice(editor.vertex, 1);
+  editor.vertex = null;
   sync();
 };
+
+$("deleteArea").onclick = () => {
+  editor.config.areas = editor.config.areas.filter((area) => area.id !== editor.selectedId);
+  editor.selectedId = editor.config.areas[0]?.id;
+  sync();
+};
+
 for (const id of ["areaName", "areaEnabled", "angle", "speedMin", "speedMax", "stationaryMax"]) {
   $(id).onchange = () => {
-    const a = area();
-    if (!a) return;
-    a.name = $("areaName").value;
-    a.enabled = $("areaEnabled").checked;
-    a.angle_tolerance = Number($("angle").value);
-    a.stationary_max = Number($("stationaryMax").value);
-    if (a.speed) a.speed = { min: Number($("speedMin").value), max: Number($("speedMax").value) };
+    const area = selectedArea();
+    if (!area) return;
+    area.name = $("areaName").value;
+    area.enabled = $("areaEnabled").checked;
+    area.angle_tolerance = Number($("angle").value);
+    area.stationary_max = Number($("stationaryMax").value);
+    if (area.speed) area.speed = { min: Number($("speedMin").value), max: Number($("speedMax").value) };
     sync();
   };
 }
-function ensureWholeImageArea() {
-  let a = area();
-  if (!a) {
-    a = {
-      id: wholeFrameId,
-      name: "Gesamtes Bild",
-      enabled: true,
-      polygon: [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 1],
-      ],
-      direction: null,
-      angle_tolerance: 60,
-      speed: null,
-      stationary: false,
-      stationary_max: 0.02,
-      line: null,
-    };
-    config.areas.push(a);
-    selected = a.id;
+
+/** The area a rule toggle applies to: the selected one, else a new whole-frame area. */
+function ruleTarget() {
+  let area = selectedArea();
+  if (!area) {
+    area = wholeFrameArea();
+    editor.config.areas.push(area);
+    editor.selectedId = area.id;
   }
-  return a;
+  return area;
 }
+
+// Direction and speed exclude "stationary" and vice versa.
 $("directionEnabled").onchange = () => {
-  const a = ensureWholeImageArea();
-  a.direction = $("directionEnabled").checked
+  const area = ruleTarget();
+  area.direction = $("directionEnabled").checked
     ? [
         [0.35, 0.5],
         [0.6, 0.5],
       ]
     : null;
-  if (a.direction) a.stationary = false;
+  if (area.direction) area.stationary = false;
   sync();
 };
+
 $("speedEnabled").onchange = () => {
-  const a = ensureWholeImageArea();
-  a.speed = $("speedEnabled").checked ? { min: 0, max: 0.3 } : null;
-  if (a.speed) {
-    a.stationary = false;
-    arrowSpeed(a);
+  const area = ruleTarget();
+  area.speed = $("speedEnabled").checked ? { min: 0, max: 0.3 } : null;
+  if (area.speed) {
+    area.stationary = false;
+    matchSpeedToArrow(area);
   }
   sync();
 };
+
 $("stationary").onchange = () => {
-  const a = ensureWholeImageArea();
-  a.stationary = $("stationary").checked;
-  if (a.stationary) {
-    a.direction = null;
-    a.speed = null;
+  const area = ruleTarget();
+  area.stationary = $("stationary").checked;
+  if (area.stationary) {
+    area.direction = null;
+    area.speed = null;
   }
   sync();
 };
+
 $("lineEnabled").onchange = () => {
-  const a = ensureWholeImageArea();
-  a.line = $("lineEnabled").checked
+  const area = ruleTarget();
+  area.line = $("lineEnabled").checked
     ? [
         [0.3, 0.65],
         [0.7, 0.65],
@@ -545,165 +583,181 @@ $("lineEnabled").onchange = () => {
     : null;
   sync();
 };
+
 for (const [id, key] of [
   ["motionWindow", "motion_window"],
   ["minObservation", "min_observation"],
   ["maxGap", "max_gap"],
-])
+]) {
   $(id).onchange = () => {
-    config[key] = Number($(id).value);
+    editor.config[key] = Number($(id).value);
   };
+}
+
+// ---------------------------------------------------------------- still image and player
+
+/** Show a still image from the API instead of the player. */
 async function image(url) {
   releasePlayer();
-  const serial = ++imageSerial;
+  const requestNumber = ++latest.image;
   const response = await fetch(url);
   if (!response.ok) throw Error((await response.json()).error);
   const blob = await response.blob();
-  if (serial !== imageSerial) return;
+  if (requestNumber !== latest.image) return;
   const old = $("frame").src;
   $("frame").src = URL.createObjectURL(blob);
   await $("frame").decode();
   if (old.startsWith("blob:")) URL.revokeObjectURL(old);
   draw();
 }
-const groupLabels = {
-  "start-live": "Startkamera · Originalbilder",
-  "course-live": "Streckenkamera · Originalbilder",
-  "finish-live": "Zielkamera · Originalbilder",
-  "master-program": "Programmvideo · mit LPE-Grafiken, getrennte Segmente; Lücken möglich",
-};
+
+/** Stop and unload the player and show the still image again. */
 function releasePlayer() {
-  pendingSeek = null;
-  const p = $("player");
-  p.pause();
-  if (p.hasAttribute("src")) {
-    p.removeAttribute("src");
-    p.load();
+  media.pendingSeek = null;
+  const player = $("player");
+  player.pause();
+  if (player.hasAttribute("src")) {
+    player.removeAttribute("src");
+    player.load();
   }
-  p.hidden = true;
+  player.hidden = true;
   $("frame").hidden = false;
 }
-function timeDisplay(t) {
-  $("previewTime").value = t.toFixed(3);
-  $("videoSeek").value = t;
-  $("imageTime").textContent = `Video +${t.toFixed(2)} s`;
+
+function timeDisplay(seconds) {
+  $("previewTime").value = seconds.toFixed(3);
+  $("videoSeek").value = seconds;
+  $("imageTime").textContent = `Video +${seconds.toFixed(2)} s`;
 }
+
+/** The player with the selected file loaded, shown instead of the still image. */
 function playerSource() {
-  if (!video || video.status !== "video") throw Error("Zuerst ein verwendbares Video auswählen.");
-  const p = $("player");
-  if (!p.hasAttribute("src")) {
-    p.src = `/api/v1/capture/video?path=${encodeURIComponent($("sourcePath").value)}`;
-    p.load();
+  if (!media.video || media.video.status !== "video") {
+    throw Error("Zuerst ein verwendbares Video auswählen.");
   }
-  ++imageSerial;
+  const player = $("player");
+  if (!player.hasAttribute("src")) {
+    player.src = `/api/v1/capture/video?path=${encodeURIComponent($("sourcePath").value)}`;
+    player.load();
+  }
+  ++latest.image; // a still image still loading must not replace the player
   $("frame").hidden = true;
-  p.hidden = false;
+  player.hidden = false;
   hooks.mediaMoved(Number($("previewTime").value), true);
-  return p;
+  return player;
 }
-async function seekVideo(t) {
+
+/** Move the player to a position; before the metadata is known the position is applied later. */
+function setPlayerPosition(player, seconds) {
+  if (player.readyState >= 1) player.currentTime = seconds;
+  else media.pendingSeek = seconds;
+}
+
+async function seekVideo(seconds) {
   if (hooks.remote()) {
-    await hooks.remoteMedia({
-      seek: Math.max(0, Math.min((video?.duration ?? Infinity) - 0.001, t)),
-    });
+    const end = (media.video?.duration ?? Infinity) - 0.001;
+    await hooks.remoteMedia({ seek: clamp(seconds, 0, end) });
     return;
   }
-  const p = playerSource();
-  p.pause();
-  const target = Math.max(0, Math.min(video.duration - 0.001, t));
-  if (p.readyState >= 1) p.currentTime = target;
-  else pendingSeek = target;
+  const player = playerSource();
+  player.pause();
+  const target = clamp(seconds, 0, media.video.duration - 0.001);
+  setPlayerPosition(player, target);
   timeDisplay(target);
 }
+
 $("playPause").onclick = safely(async () => {
   if (hooks.remote()) {
     await hooks.remoteMedia({ toggle: true });
     return;
   }
-  const p = playerSource();
-  if (p.paused) {
-    const t = Number($("previewTime").value);
-    if (p.readyState >= 1) p.currentTime = t;
-    else pendingSeek = t;
-    await p.play();
-  } else p.pause();
+  const player = playerSource();
+  if (!player.paused) {
+    player.pause();
+    return;
+  }
+  setPlayerPosition(player, Number($("previewTime").value));
+  await player.play();
 });
-$("player").onplay = () => {
+
+const player = $("player");
+player.onplay = () => {
   $("playPause").textContent = "Pause";
 };
-$("player").onpause = () => {
+player.onpause = () => {
   $("playPause").textContent = "Wiedergabe";
 };
-$("player").ontimeupdate = () => {
-  if (!$("player").hidden && pendingSeek === null) {
-    timeDisplay($("player").currentTime);
-    hooks.mediaMoved($("player").currentTime);
-  }
+player.ontimeupdate = () => {
+  if (player.hidden || media.pendingSeek !== null) return;
+  timeDisplay(player.currentTime);
+  hooks.mediaMoved(player.currentTime);
 };
-$("player").onseeking = () => {
-  overlayTracks = [];
+player.onseeking = () => {
+  media.tracks = [];
   hooks.mediaMoved(null);
   draw();
 };
-$("player").onseeked = () => {
-  hooks.mediaMoved($("player").currentTime, true);
+player.onseeked = () => {
+  hooks.mediaMoved(player.currentTime, true);
 };
-$("player").onloadedmetadata = () => {
-  if (pendingSeek !== null) {
-    $("player").currentTime = pendingSeek;
-    pendingSeek = null;
+player.onloadedmetadata = () => {
+  if (media.pendingSeek !== null) {
+    player.currentTime = media.pendingSeek;
+    media.pendingSeek = null;
   }
   draw();
 };
-$("player").onerror = () => {
-  if ($("player").hasAttribute("src"))
-    note(
-      "Originalvideo kann im Browser nicht abgespielt werden (Datei/Codec oder Segment beschädigt). Standbild laden bzw. anderes Segment wählen; keine automatische Umkodierung.",
-      true,
-    );
+player.onerror = () => {
+  if (!player.hasAttribute("src")) return;
+  note(
+    "Originalvideo kann im Browser nicht abgespielt werden (Datei/Codec oder Segment beschädigt). " +
+      "Standbild laden bzw. anderes Segment wählen; keine automatische Umkodierung.",
+    true,
+  );
 };
+
 $("videoSeek").oninput = safely(() => seekVideo(Number($("videoSeek").value)));
-for (const [id, sign] of [
+for (const [id, direction] of [
   ["previousFrame", -1],
   ["nextFrame", 1],
-])
-  $(id).onclick = safely(() =>
-    seekVideo(Number($("previewTime").value) + sign / (video?.fps || 30)),
-  );
+]) {
+  $(id).onclick = safely(() => seekVideo(Number($("previewTime").value) + direction / (media.video?.fps || 30)));
+}
 window.addEventListener("pagehide", releasePlayer);
+
+// ---------------------------------------------------------------- choosing a file
+
 async function selectVideo(path) {
   hooks.beforeSelect();
-  const serial = ++selectionSerial;
-  ++imageSerial;
+  const selection = beginSelection();
+  ++latest.image;
   releasePlayer();
-  video = null;
+  media.video = null;
   $("sourcePath").value = path;
   $("sourceInfo").textContent = "Videospuren werden geprüft …";
   $("playerControls").hidden = true;
   $("playerHint").hidden = true;
+
   const info = await api(`info?path=${encodeURIComponent(path)}`);
-  if (serial !== selectionSerial) return;
-  config = neutralConfig();
-  selected = config.areas[0]?.id;
-  sync();
-  video = info;
+  if (!isLatestSelection(selection)) return;
+  useConfig(neutralConfig());
+  media.video = info;
   $("sourcePath").value = info.path;
   hooks.afterSelect();
+
+  const usable = info.status === "video";
   $("previewTime").value = 0;
-  $("videoSeek").max = video.duration;
+  $("videoSeek").max = info.duration;
   $("videoSeek").value = 0;
-  const usable = video.status === "video";
   $("preview").disabled = !usable;
-  $("sourceInfo").textContent = usable
-    ? `${video.width} × ${video.height} · ${video.video_codec} · ${video.fps.toFixed(2)} Bilder/s (Mittel) · ${video.duration.toFixed(2)} s · Ton: ${video.audio.map((a) => a.codec + " " + a.channels + " Kanäle").join(", ") || "keiner"} · Original unverändert. ${video.warning}`
-    : `${video.status === "audio_only" ? "Nur Ton / keine Videobilder" : "Segment nicht verwendbar"} · ${video.warning}`;
+  $("sourceInfo").textContent = videoSummary(info);
   $("playerControls").hidden = !usable;
   $("playerHint").hidden = !usable;
   hooks.render();
+
   if (usable) {
     await preview();
-    if (serial === selectionSerial)
-      note("Video ausgewählt. Neutrale Einrichtung: gesamtes Bild und alle Richtungen.");
+    if (isLatestSelection(selection)) note("Video ausgewählt. Neutrale Einrichtung: gesamtes Bild und alle Richtungen.");
   } else {
     $("frame").removeAttribute("src");
     $("imageTime").textContent = "Kein Videobild";
@@ -711,97 +765,102 @@ async function selectVideo(path) {
     note($("sourceInfo").textContent, true);
   }
 }
+
+/** Show a still image of the selected file at the position in the time field. */
+async function preview() {
+  const selection = latest.selection;
+  if (!$("sourcePath").value) throw Error("Zuerst ein Video auswählen.");
+  const seconds = Number($("previewTime").value);
+  media.tracks = [];
+  await image(`/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${seconds}`);
+  if (!isLatestSelection(selection)) return;
+  timeDisplay(seconds);
+  hooks.mediaMoved(seconds, true);
+}
+
 async function browse(path) {
-  const serial = ++browseSerial,
-    j = await api(`files?path=${encodeURIComponent(path)}`);
-  if (serial !== browseSerial) return;
-  $("directory").value = j.path;
+  const requestNumber = ++latest.browse;
+  const listing = await api(`files?path=${encodeURIComponent(path)}`);
+  if (requestNumber !== latest.browse) return;
+  $("directory").value = listing.path;
   $("groupInfo").textContent =
-    groupLabels[j.path.split("/").pop()] ||
+    GROUP_LABELS[listing.path.split("/").pop()] ||
     "Aufnahmen einzeln auswählen. Dateinamen und Aufnahmegruppen bleiben erhalten.";
-  $("up").onclick = safely(() => browse(j.parent ?? "."));
+  $("up").onclick = safely(() => browse(listing.parent ?? "."));
+  const files = renderFileList(listing.entries);
+  await probeFiles(files, requestNumber);
+}
+
+/** Buttons for folders and files; returns the files with their status badge. */
+function renderFileList(entries) {
   $("files").replaceChildren();
-  const pending = [];
-  for (const entry of j.entries) {
-    const label = `${entry.directory ? "📁 " : "▶ "}${entry.name}`,
-      b = el("button", label, $("files"));
-    b.setAttribute("aria-label", label);
-    b.onclick = safely(() => (entry.directory ? browse(entry.path) : selectVideo(entry.path)));
+  const files = [];
+  for (const entry of entries) {
+    const label = `${entry.directory ? "📁 " : "▶ "}${entry.name}`;
+    const button = el("button", label, $("files"));
+    button.setAttribute("aria-label", label);
+    button.onclick = safely(() => (entry.directory ? browse(entry.path) : selectVideo(entry.path)));
     if (entry.directory) {
-      if (groupLabels[entry.name]) el("small", groupLabels[entry.name], b);
+      if (GROUP_LABELS[entry.name]) el("small", GROUP_LABELS[entry.name], button);
     } else {
-      const badge = el("span", "Videospuren werden geprüft …", b);
-      badge.className = "file-status";
-      pending.push({ entry, badge });
+      files.push({ entry, badge: el("span", "Videospuren werden geprüft …", button, "file-status") });
     }
   }
-  // Bounded metadata requests; changing folders stops scheduling old entries.
-  await Promise.all(
-    Array.from({ length: Math.min(3, pending.length) }, async () => {
-      while (pending.length && serial === browseSerial) {
-        const { entry, badge } = pending.shift();
-        try {
-          const m = await api(`info?path=${encodeURIComponent(entry.path)}`);
-          badge.textContent =
-            m.status === "video"
-              ? `${m.duration.toFixed(1)} s · ${m.width}×${m.height} · ${m.video_codec}${m.warning ? " · ⚠ Bildlücken / Tonüberhang möglich" : ""}`
-              : m.status === "audio_only"
-                ? "⚠ Nur Ton / keine Videobilder"
-                : "⚠ Datei nicht verwendbar";
-          badge.classList.toggle("segment-warning", m.status !== "video" || !!m.warning);
-        } catch (e) {
-          badge.textContent = `⚠ ${e.message}`;
-        }
+  return files;
+}
+
+/** Fill the badges with file metadata: at most three requests at a time; changing folders stops it. */
+async function probeFiles(files, requestNumber) {
+  const queue = [...files];
+  const worker = async () => {
+    while (queue.length && requestNumber === latest.browse) {
+      const { entry, badge } = queue.shift();
+      try {
+        const badgeInfo = fileBadge(await api(`info?path=${encodeURIComponent(entry.path)}`));
+        badge.textContent = badgeInfo.text;
+        badge.classList.toggle("segment-warning", badgeInfo.warning);
+      } catch (error) {
+        badge.textContent = `⚠ ${error.message}`;
       }
-    }),
-  );
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, queue.length) }, worker));
 }
-async function preview() {
-  const serial = selectionSerial;
-  if (!$("sourcePath").value) throw Error("Zuerst ein Video auswählen.");
-  const t = Number($("previewTime").value);
-  overlayTracks = [];
-  await image(
-    `/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${t}`,
-  );
-  if (serial === selectionSerial) {
-    timeDisplay(t);
-    hooks.mediaMoved(t, true);
-  }
-}
+
 $("browse").onclick = safely(() => browse($("directory").value));
 $("preview").onclick = safely(async () => {
   if (hooks.remote()) await seekVideo(Number($("previewTime").value));
   else await preview();
 });
+
+// ---------------------------------------------------------------- templates
+
+/** Reload the template list; returns the capture status that carries it. */
 async function configs() {
-  const s = await api("status"),
-    old = $("configs").value;
+  const status = await api("status");
+  const previous = $("configs").value;
   $("configs").replaceChildren();
-  for (const name of s.configs) {
-    const o = el("option", name, $("configs"));
-    o.value = name;
-  }
-  if (s.configs.includes(old)) $("configs").value = old;
+  for (const name of status.configs) el("option", name, $("configs")).value = name;
+  if (status.configs.includes(previous)) $("configs").value = previous;
   templateControls();
-  return s;
+  return status;
 }
+
 function templateControls() {
   const hasTemplate = !!$("configs").value;
   $("deleteTemplate").disabled = templateDeletePending || !hasTemplate;
   $("load").disabled = !hooks.canEdit() || !hasTemplate;
   $("save").disabled = !hooks.canEdit();
 }
+
 $("configs").onchange = templateControls;
+
 $("deleteTemplate").onclick = safely(async () => {
   const name = $("configs").value;
   if (!name || templateDeletePending) return;
-  if (
-    !window.confirm(
-      `Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`,
-    )
-  )
+  if (!window.confirm(`Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`)) {
     return;
+  }
   templateDeletePending = true;
   templateControls();
   try {
@@ -813,84 +872,51 @@ $("deleteTemplate").onclick = safely(async () => {
     templateControls();
   }
 });
+
 $("save").onclick = safely(async () => {
-  await api("config", {
-    name: $("configName").value,
-    config,
-    path: $("sourceKind").value === "file" ? $("sourcePath").value : undefined,
-  });
+  const path = $("sourceKind").value === "file" ? $("sourcePath").value : undefined;
+  await api("config", { name: $("configName").value, config: editor.config, path });
   await configs();
   $("configs").value = $("configName").value;
   note("Konfiguration gespeichert.");
 });
+
 $("load").onclick = safely(async () => {
-  config = await api(`config?name=${encodeURIComponent($("configs").value)}`);
-  selected = config.areas[0]?.id;
+  const config = await api(`config?name=${encodeURIComponent($("configs").value)}`);
   $("configName").value = $("configs").value;
-  mode = null;
-  draft = [];
-  sync();
+  useConfig(config);
   note("Vorlage geladen. Wirksam erst beim Starten oder Fortsetzen.");
 });
-/** Enable the editor controls exactly when the page allows editing. */
-function lockEditor() {
-  const editingLocked = !hooks.canEdit();
-  templateControls();
-  $("newArea").disabled = editingLocked;
-  $("finishArea").disabled = editingLocked || draft.length < 3;
-  $("finishArea").hidden = mode !== "polygon";
-  for (const id of ["insertPoint", "deleteArea"]) $(id).disabled = editingLocked || !area();
-  $("removePoint").disabled =
-    editingLocked || !area() || vertex === null || area().polygon.length <= 3;
-  $("directionEnabled").disabled = editingLocked;
-  $("wholeImage").disabled = editingLocked;
-  for (const element of document.querySelectorAll("#regionEditor input,#expertSettings input"))
-    element.disabled = editingLocked;
-}
-function fitStage() {
-  const space = $("videoSpace"),
-    stage = $("stage");
-  if (!space) return;
-  const ratio =
-    (video?.width || $("frame").naturalWidth || 1280) /
-    (video?.height || $("frame").naturalHeight || 720);
-  const width = Math.max(1, Math.min(space.clientWidth, space.clientHeight * ratio));
-  stage.style.width = width + "px";
-  stage.style.height = width / ratio + "px";
-}
+
+// ---------------------------------------------------------------- start
+
 window.addEventListener("resize", draw);
 $("frame").addEventListener("load", () => {
   fitStage();
   hooks.render();
 });
 new ResizeObserver(fitStage).observe($("videoSpace"));
+
 async function startStage(page) {
   Object.assign(hooks, page);
-  for (const node of document.querySelectorAll("[data-page]"))
-    node.hidden = node.dataset.page !== page.page;
+  for (const node of document.querySelectorAll("[data-page]")) node.hidden = node.dataset.page !== page.page;
   document.body.dataset.page = page.page;
   hooks.render();
-  const s = await configs();
-  for (const root of s.video_roots || [s.video_root]) {
-    const o = el("option", root, $("videoRoots"));
-    o.value = root;
-  }
+  const status = await configs();
+  for (const root of status.video_roots || [status.video_root]) el("option", root, $("videoRoots")).value = root;
   $("videoRoots").onchange = safely(() => browse($("videoRoots").value));
-  config = structuredClone(s.active);
-  selected = config.areas[0]?.id;
-  sync();
+  useConfig(structuredClone(status.active));
   try {
     await browse(".");
-  } catch (e) {
-    note(`Videoverzeichnis noch nicht verfügbar: ${e.message}`, true);
+  } catch (error) {
+    note(`Videoverzeichnis noch nicht verfügbar: ${error.message}`, true);
   }
-  return s;
+  return status;
 }
+
 // The page script follows the route; both share the functions above.
 (() => {
   const script = document.createElement("script");
-  script.src = location.pathname.startsWith("/testlauf")
-    ? "/monitor/testlauf.js"
-    : "/monitor/monitor.js";
+  script.src = location.pathname.startsWith("/testlauf") ? "/monitor/testlauf.js" : "/monitor/monitor.js";
   document.body.append(script);
 })();

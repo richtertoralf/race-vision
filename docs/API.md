@@ -74,7 +74,8 @@ Testlauf-Vergleich. `/` und `/monitor/` antworten auf GET/HEAD mit HTTP 302 und
 `/capture/` und alte Capture-Asset-Adressen sind entfernt (GET 404, HEAD 405);
 keine Weiterleitung. Beide Routen liefern dieselbe `monitor.html`; `stage.js`
 (Videobühne, Bereichseditor, Dateiauswahl, Vorlagen) lädt je Route
-`monitor.js` oder `testlauf.js`. Dazu kommen die mit der Review-Anwendung
+`monitor.js` oder `testlauf.js`. Berechnungen ohne DOM-Zugriff stehen in
+`capture-logic.js`. Dazu kommen die mit der Review-Anwendung
 geteilten Dateien `race-vision.css` und `common.js`.
 Die internen `/api/v1/capture/*`-Endpunkte bleiben bestehen. Bedienung:
 [Erfassungsbereiche](CAPTURE_REGIONS.md).

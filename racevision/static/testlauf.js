@@ -16,7 +16,7 @@ let overlayRun = null,
 function resetOverlay() {
   ++overlayEpoch;
   overlayRun = null;
-  overlayTracks = [];
+  media.tracks = [];
   overlaySample = null;
   overlayExplicitOff = false;
   overlayLastRequest = 0;
@@ -30,14 +30,14 @@ function matchingRuns() {
     (r) =>
       r.path === $("sourcePath").value &&
       ["completed", "running", "cancelled", "interrupted", "failed"].includes(r.state) &&
-      r.source_stat?.size === video?.bytes,
+      r.source_stat?.size === media.video?.bytes,
   );
 }
 function setOverlayRun(id) {
   ++overlayEpoch;
   overlayRun = loadedRuns.find((r) => r.id === id && matchingRuns().includes(r)) || null;
   overlaySample = null;
-  overlayTracks = [];
+  media.tracks = [];
   overlayLastRequest = 0;
   overlayLastTarget = null;
   $("overlayRun").value = overlayRun?.id || "";
@@ -64,11 +64,11 @@ function chooseOverlayRuns(auto = false) {
   updateOverlay(Number($("previewTime").value));
 }
 function paintOverlay(t) {
-  const previous = overlayTracks,
+  const previous = media.tracks,
     r = overlayRun;
-  overlayTracks = [];
+  media.tracks = [];
   const redraw = () => {
-    if (previous !== overlayTracks && (previous.length || overlayTracks.length)) draw();
+    if (previous !== media.tracks && (previous.length || media.tracks.length)) draw();
   };
   if (!r) {
     $("overlayStatus").textContent = matchingRuns().length
@@ -77,15 +77,15 @@ function paintOverlay(t) {
     redraw();
     return;
   }
-  const media = t + r.source_start,
+  const mediaTime = t + r.source_start,
     tolerance = Math.min(0.5, 1 / Math.max(1, r.analysis_hz));
   if (t < r.start || t >= r.start + r.duration) {
     $("overlayStatus").textContent =
       `Außerhalb des analysierten Abschnitts ${r.start.toFixed(1)}–${(r.start + r.duration).toFixed(1)} s · Testlauf ${r.id.slice(0, 8)}`;
-  } else if (overlaySample && Math.abs(overlaySample.media_time - media) <= tolerance) {
-    overlayTracks = overlaySample.tracks || [];
+  } else if (overlaySample && Math.abs(overlaySample.media_time - mediaTime) <= tolerance) {
+    media.tracks = overlaySample.tracks || [];
     $("overlayStatus").textContent =
-      `${r.variant === "reference" ? "Referenz" : "Konfiguriert"} ${r.id.slice(0, 8)} · Analysebild ${overlaySample.media_time.toFixed(3)} s · ${overlayTracks.length} Personen · gespeicherte OCR, keine neue Inferenz`;
+      `${r.variant === "reference" ? "Referenz" : "Konfiguriert"} ${r.id.slice(0, 8)} · Analysebild ${overlaySample.media_time.toFixed(3)} s · ${media.tracks.length} Personen · gespeicherte OCR, keine neue Inferenz`;
   } else
     $("overlayStatus").textContent =
       `Keine zeitnahen Analysedaten an dieser Position · Testlauf ${r.id.slice(0, 8)}${r.state === "running" ? " (wird noch verarbeitet)" : ""}`;
@@ -118,7 +118,7 @@ async function updateOverlay(t, force = false) {
   } catch (e) {
     if (epoch === overlayEpoch) {
       overlaySample = null;
-      overlayTracks = [];
+      media.tracks = [];
       draw();
       $("overlayStatus").textContent = `Analysedaten nicht verfügbar: ${e.message}`;
     }
@@ -138,7 +138,7 @@ $("overlayStart").onclick = safely(async () => {
 });
 // Render against the displayed media clock. Only one bounded-rate HTTP request may be pending.
 function overlayTick() {
-  if (!$("player").hidden && !$("player").seeking && pendingSeek === null)
+  if (!$("player").hidden && !$("player").seeking && media.pendingSeek === null)
     updateOverlay($("player").currentTime);
   requestAnimationFrame(overlayTick);
 }
@@ -158,7 +158,7 @@ $("start").onclick = safely(async () => {
   if (!$("sourcePath").value) throw Error("Zuerst ein Video auswählen.");
   await api("start", {
     path: $("sourcePath").value,
-    config,
+    config: editor.config,
     mode: $("runMode").value,
     start: Number($("runStart").value),
     duration: Number($("runDuration").value),
@@ -251,18 +251,18 @@ async function runs() {
 }
 async function resultFrame(t) {
   if (!result) return;
-  const serial = selectionSerial,
+  const serial = latest.selection,
     id = result.id;
   ++overlayEpoch;
   const s = await api(`sample?id=${id}&time=${t}`);
-  if (serial !== selectionSerial || result?.id !== id) return;
-  overlayTracks = s.tracks || [];
+  if (!isLatestSelection(serial) || result?.id !== id) return;
+  media.tracks = s.tracks || [];
   overlaySample = s;
   if (s.media_time !== undefined) {
     await image(
       `/api/v1/capture/frame.jpg?path=${encodeURIComponent(result.path)}&time=${Math.max(0, s.media_time - result.source_start)}`,
     );
-    if (serial !== selectionSerial || result?.id !== id) return;
+    if (!isLatestSelection(serial) || result?.id !== id) return;
     $("imageTime").textContent = `Medienzeit ${s.media_time.toFixed(3)} s · ${result.variant}`;
     $("previewTime").value = Math.max(0, s.media_time - result.source_start);
     $("videoSeek").value = $("previewTime").value;
@@ -271,25 +271,23 @@ async function resultFrame(t) {
   }
 }
 async function showRun(id) {
-  const serial = ++selectionSerial;
+  const serial = beginSelection();
   resetOverlay();
   releasePlayer();
   const next = await api(`result?id=${id}`);
-  if (serial !== selectionSerial) return;
+  if (!isLatestSelection(serial)) return;
   const info = await api(`info?path=${encodeURIComponent(next.path)}`);
-  if (serial !== selectionSerial) return;
+  if (!isLatestSelection(serial)) return;
   result = next;
-  video = info;
-  config = structuredClone(result.comparison_config);
-  selected = config.areas[0]?.id;
-  sync();
+  media.video = info;
+  useConfig(structuredClone(result.comparison_config));
   $("sourcePath").value = result.path;
   chooseOverlayRuns();
   setOverlayRun(result.id);
   $("playerControls").hidden = false;
   $("playerHint").hidden = false;
   $("preview").disabled = false;
-  $("videoSeek").max = video.duration;
+  $("videoSeek").max = media.video.duration;
   $("previewTime").value = result.start;
   $("runStart").value = result.start;
   $("runDuration").value = result.duration;
@@ -429,7 +427,7 @@ async function poll() {
       : `Kein Vergleichsauftrag · ${s.ready ? "Modelle bereit" : "Modelle werden bereitgestellt"}`;
     $("progress").value = r?.progress || 0;
     $("start").disabled =
-      video?.status !== "video" || s.busy || (!!r && ["running", "queued"].includes(r.state));
+      media.video?.status !== "video" || s.busy || (!!r && ["running", "queued"].includes(r.state));
     const key = `${r?.id}/${r?.state}`;
     if (key !== lastRunState) {
       lastRunState = key;
@@ -442,13 +440,13 @@ async function poll() {
 }
 startStage({
   page: "testlauf",
-  canEdit: () => video?.status === "video",
+  canEdit: () => media.video?.status === "video",
   lockedHint: "Zuerst ein verwendbares Video auswählen.",
   render() {
     lockEditor();
-    $("overlay").toggleAttribute("hidden", video?.status !== "video");
-    $("mediaOptions").hidden = video?.status !== "video";
-    $("emptyVideo").hidden = !!video || $("frame").src.startsWith("blob:");
+    $("overlay").toggleAttribute("hidden", media.video?.status !== "video");
+    $("mediaOptions").hidden = media.video?.status !== "video";
+    $("emptyVideo").hidden = !!media.video || $("frame").src.startsWith("blob:");
     fitStage();
   },
   beforeSelect() {

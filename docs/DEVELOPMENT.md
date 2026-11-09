@@ -110,13 +110,15 @@ venv genügen; `pip install -e .` ist nicht erforderlich (Start aus Repositorywu
   racevision.test_live racevision.test_live_check racevision.test_install \
   racevision.test_live_monitor racevision.test_resources racevision.test_operator_status \
   racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session \
-  racevision.test_media
+  racevision.test_media racevision.test_capture_logic
 PYTHONPATH=. .venv/bin/python review/manual_linda_status/20261028/verify_aggregation.py
 ```
 
 Diese Auswahl verlangt keine Linda-Dateien, Personendetektor-/OCR-Gewichte oder
 historischen LFS-Checkpoints. FFmpeg, freie lokale Testports und die installierten
-Python-Pakete werden benötigt. Browserfälle werden ohne Playwright ausdrücklich
+Python-Pakete werden benötigt. `test_capture_logic` prüft die reinen Funktionen
+der Erfassungsseiten mit Node (`node --test`, ohne npm-Pakete) und wird ohne Node
+übersprungen. Browserfälle werden ohne Playwright ausdrücklich
 übersprungen, übrige GUI/API-/Dateiquellentests laufen. **Nicht blind `discover`
 nach einem Clone ohne LFS ausführen:** `test_bib_evidence.TestRtDetrLocalizer`
 prüft derzeit nur Dateiexistenz, erkennt einen LFS-Zeiger nicht; dafür muss der

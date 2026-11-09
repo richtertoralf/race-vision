@@ -121,6 +121,7 @@ class TestLiveMonitor(unittest.TestCase):
 
     def test_static_view_and_existing_json_share_the_server(self):
         for path, content in (("/monitor", "text/html"), ("/", "text/html"), ("/testlauf", "text/html"),
+                              ("/monitor/capture-logic.js", "text/javascript"),
                               ("/monitor/stage.js", "text/javascript"),
                               ("/monitor/monitor.js", "text/javascript"),
                               ("/monitor/testlauf.js", "text/javascript"),
@@ -160,8 +161,9 @@ class TestLiveMonitor(unittest.TestCase):
                 caught.exception.close()
         with self.get('/monitor') as response:
             html=response.read().decode()
-        self.assertEqual(html.count('<script '),2)
-        self.assertLess(html.index('/monitor/common.js'),html.index('/monitor/stage.js'))
+        self.assertEqual(html.count('<script '),3)
+        self.assertLess(html.index('/monitor/common.js'),html.index('/monitor/capture-logic.js'))
+        self.assertLess(html.index('/monitor/capture-logic.js'),html.index('/monitor/stage.js'))
         with self.get('/monitor/common.js') as response:
             self.assertIn('function request(',response.read().decode())
         # The test-run comparison is the same page; stage.js loads the page script by route.

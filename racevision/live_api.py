@@ -24,11 +24,12 @@ log = logging.getLogger("racevision.api")
 API_VERSION = "1"
 STATIC = Path(__file__).resolve().parent / "static"
 # One page serves the capture (/monitor) and the test-run comparison (/testlauf);
-# stage.js loads the page script for the route.
+# capture-logic.js holds the pure functions, stage.js loads the page script for the route.
 MONITOR_FILES = {"/monitor": ("monitor.html", "text/html; charset=utf-8"),
                  "/testlauf": ("monitor.html", "text/html; charset=utf-8"),
                  "/monitor/race-vision.css": ("race-vision.css", "text/css; charset=utf-8"),
                  "/monitor/common.js": ("common.js", "text/javascript; charset=utf-8"),
+                 "/monitor/capture-logic.js": ("capture-logic.js", "text/javascript; charset=utf-8"),
                  "/monitor/stage.js": ("stage.js", "text/javascript; charset=utf-8"),
                  "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8"),
                  "/monitor/testlauf.js": ("testlauf.js", "text/javascript; charset=utf-8")}

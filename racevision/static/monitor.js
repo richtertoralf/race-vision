@@ -374,7 +374,7 @@ const MAX_HISTORY = 100000;
 const PAGE_SIZE = 50;
 const state = { cursor: null, epoch: null, sequence: 0, history: [], leaders: new Map(),
   page: 0, latest: null, notices: new Set(), trackSnapshots: new Map(), relevance: new Map(), unrestrictedRuns: new Map(), runContexts: new Map(), reviewFrames: new Map(), recentLimit: 30 };
-const el = id => document.getElementById(prefix+id);
+const sessionEl = id => document.getElementById(prefix+id);
 const value = (number, suffix = "") => Number.isFinite(number) ? `${number.toFixed(2)}${suffix}` : "—";
 const messages = { starting: "Warte auf Stream", unreachable: "Warte auf Stream", disconnected: "Stream unterbrochen · Warte auf Stream", connected: "Quelle verbunden" };
 const memory = bytes => Number.isFinite(bytes) ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : "—";
@@ -389,7 +389,7 @@ function renderValues(id, rows) {
     dt.textContent = label; dd.textContent = text;
     cell.append(dt, dd); fragment.appendChild(cell);
   }
-  el(id).replaceChildren(fragment);
+  sessionEl(id).replaceChildren(fragment);
 }
 
 function renderConfiguration(status) {
@@ -405,7 +405,7 @@ function renderConfiguration(status) {
     protocol = parsed.protocol.slice(0, -1).toUpperCase();
     address = parsed.href;
   } catch { address = source.kind==="file"?source.url:"Nicht verfügbar";protocol=source.kind==="file"?"DATEI":protocol; }
-  el("config-summary").textContent = `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
+  sessionEl("config-summary").textContent = `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
   renderValues("configuration", [
     ["Aktives Profil", status.profile || "Kein Profil (direkte Quelle)"],
     ["Quellstream", source.stream || "—"],
@@ -421,7 +421,7 @@ function renderConfiguration(status) {
 function renderResources(status) {
   const resources = status.resources;
   if (!resources || (Date.parse(status.now) / 1000 - resources.sampled_at) > 5) {
-    el("resources").textContent = "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
+    sessionEl("resources").textContent = "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
     return;
   }
   const host = resources.host, process = resources.process;
@@ -448,8 +448,8 @@ async function get(path) {
 
 function notice(text) {
   state.notices.add(text);
-  el("history-notice").hidden = false;
-  el("history-notice").textContent = [...state.notices].join(" · ");
+  sessionEl("history-notice").hidden = false;
+  sessionEl("history-notice").textContent = [...state.notices].join(" · ");
 }
 
 function accept(packet) {
@@ -717,16 +717,16 @@ async function inspectBib(run, row) {
 }
 
 function renderHistory() {
-  const list = el("observations");
+  const list = sessionEl("observations");
   const scrollTop = list.scrollTop;
   const history=state.history.filter(row=>row.source_id===state.latest?.source.id);
   const total = history.length;
   const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
-  state.page = el("follow").checked ? lastPage : Math.min(state.page, lastPage);
+  state.page = sessionEl("follow").checked ? lastPage : Math.min(state.page, lastPage);
   const first = state.page * PAGE_SIZE;
-  el("previous").disabled = state.page === 0;
-  el("next").disabled = state.page >= lastPage;
-  el("page-count").textContent = total ? `${first + 1}–${Math.min(first + PAGE_SIZE, total)} von ${total}` : "0 Beobachtungen";
+  sessionEl("previous").disabled = state.page === 0;
+  sessionEl("next").disabled = state.page >= lastPage;
+  sessionEl("page-count").textContent = total ? `${first + 1}–${Math.min(first + PAGE_SIZE, total)} von ${total}` : "0 Beobachtungen";
   if (!total){list.textContent="Noch keine BIB-Beobachtungen für diese Quelle.";return;}
   const fragment = document.createDocumentFragment();
   for (const row of history.slice(first, first + PAGE_SIZE)) {
@@ -750,7 +750,7 @@ function renderHistory() {
     fragment.appendChild(item);
   }
   list.replaceChildren(fragment);
-  list.scrollTop = el("follow").checked ? list.scrollHeight : scrollTop;
+  list.scrollTop = sessionEl("follow").checked ? list.scrollHeight : scrollTop;
 }
 
 function renderStatus(status) {
@@ -760,10 +760,10 @@ function renderStatus(status) {
   // A retained telemetry row from an ended run is not current throughput.
   const current = source.connected && telemetry?.run_id === source.run_id ? telemetry : null;
   const jobs = current?.jobs;
-  el("version").textContent = `v${status.version}`;
-  el("connection").textContent = `${messages[source.state] || source.state} · ${source.id}`;
-  el("source-error").hidden = !source.error;
-  el("source-error").textContent = source.error || "";
+  sessionEl("version").textContent = `v${status.version}`;
+  sessionEl("connection").textContent = `${messages[source.state] || source.state} · ${source.id}`;
+  sessionEl("source-error").hidden = !source.error;
+  sessionEl("source-error").textContent = source.error || "";
   renderConfiguration(status);
   renderResources(status);
   const metrics = [
@@ -787,9 +787,9 @@ async function poll() {
     const status = await get("/api/v1/status");
     renderStatus(status);
   } catch {
-    el("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
-    el("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
-    el("metrics").textContent = "Keine aktuelle Analysetelemetrie";
+    sessionEl("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
+    sessionEl("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
+    sessionEl("metrics").textContent = "Keine aktuelle Analysetelemetrie";
   }
   try { await pollTrackSnapshots(); }
   catch { notice("Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt."); }
@@ -800,19 +800,19 @@ async function poll() {
       accept(packet);
       if (!packet.more) break;
     }
-    el("event-error").hidden = true;
+    sessionEl("event-error").hidden = true;
     renderHistory();renderRecent();
   } catch {
-    el("event-error").hidden = false;
-    el("event-error").textContent = "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
+    sessionEl("event-error").hidden = false;
+    sessionEl("event-error").textContent = "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
   }
   setTimeout(poll, 1000);
 }
 
-el("previous").addEventListener("click", () => { el("follow").checked = false; state.page--; renderHistory(); });
-el("next").addEventListener("click", () => { el("follow").checked = false; state.page++; renderHistory(); });
-el("follow").addEventListener("change", renderHistory);
-el("export").addEventListener("click", () => {
+sessionEl("previous").addEventListener("click", () => { sessionEl("follow").checked = false; state.page--; renderHistory(); });
+sessionEl("next").addEventListener("click", () => { sessionEl("follow").checked = false; state.page++; renderHistory(); });
+sessionEl("follow").addEventListener("change", renderHistory);
+sessionEl("export").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify({ cursor: state.cursor, notices: [...state.notices], observations: state.history, track_snapshots: [...state.trackSnapshots.values()], run_contexts: [...state.runContexts.values()], unrestricted_runs: [...state.unrestrictedRuns].map(([run_id, config_version]) => ({run_id, config_version})), observed_relevance: [...state.relevance].map(([key, relevance]) => { const [run_id, track_id, milliseconds] = JSON.parse(key); return {run_id, track_id, media_time:milliseconds / 1000, relevance}; }) }, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url; link.download = "race-vision-beobachtungen.json"; link.click();

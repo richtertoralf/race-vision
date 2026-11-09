@@ -30,7 +30,9 @@ Elementbau, JSON-Anfragen, Zeitformat, Tastenschutz) und
 Elementregeln je Seite über `body.monitor` beziehungsweise `body.review`) sind
 die einzigen Kopien für Live-Monitor und Review-Seiten. Der Review-Server
 liefert sie unter `/static/` aus dem installierten Paket aus. Kein Framework,
-kein Build-Schritt.
+kein Build-Schritt. Videoauslieferung mit Byte-Ranges, ffprobe und Standbilder liegen
+für beide Server in `racevision/media.py` (nur Standardbibliothek; der
+Review-Server lädt die Datei direkt, ohne das Modellpaket zu importieren).
 
 **Live-Monitor:** Der Link in der Videosichtung öffnet den vorhandenen
 Livedienst auf demselben Rechner am Standardport 8780 (`/monitor`). Bei

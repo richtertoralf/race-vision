@@ -885,7 +885,7 @@ function renderEvaluation() {
   const ev = gt.evaluation;
   if (!ev) return;
 
-  const pct = (value) => (value == null ? "–" : `${Math.round(value * 100)} %`);
+  const percent = (value) => (value == null ? "–" : `${Math.round(value * 100)} %`);
   const c = ev.counters;
 
   const rows = [
@@ -909,7 +909,7 @@ function renderEvaluation() {
       "Fehlerklassen",
       `Trackfehler ${c.track_errors} · Athlete fehlt ${ev.missing_athletes}`,
     ],
-    ["Precision / Recall", `${pct(ev.precision)} / ${pct(ev.recall)}`],
+    ["Precision / Recall", `${percent(ev.precision)} / ${percent(ev.recall)}`],
   ];
 
   for (const [label, value] of rows) {

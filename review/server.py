@@ -13,6 +13,7 @@ Start:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import mimetypes
 import os
@@ -38,12 +39,22 @@ DEFAULT_STATUS = "ungeprueft"
 # Verzeichnisse, die beim Suchen nach Videos übersprungen werden.
 SKIP_DIRS = {".git", "__pycache__", "node_modules", "review"}
 
-RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 
 HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
 # Shared with the live monitor; one copy in the installed package.
 SHARED_STATIC_DIR = HERE.parent / "racevision" / "static"
+
+
+def _load_media():
+    """racevision/media.py without the racevision package (its import loads the models)."""
+    spec = importlib.util.spec_from_file_location("racevision_media", HERE.parent / "racevision" / "media.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+media = _load_media()
 SHARED_STATIC = {"common.js", "race-vision.css"}
 
 # Damit "import groundtruth" auch beim Start aus einem anderen Verzeichnis
@@ -227,22 +238,8 @@ class Library:
         if not self._ffprobe:
             return None
         try:
-            out = subprocess.run(
-                [
-                    self._ffprobe,
-                    "-v",
-                    "error",
-                    "-show_entries",
-                    "format=duration",
-                    "-of",
-                    "default=noprint_wrappers=1:nokey=1",
-                    str(full),
-                ],
-                capture_output=True,
-                text=True,
-                timeout=20,
-            )
-            value = float(out.stdout.strip())
+            value = media.number(media.probe(full, "-show_entries", "format=duration", timeout=20)
+                                 .get("format", {}).get("duration"), None)
         except (OSError, ValueError, subprocess.SubprocessError):
             value = None
         with self._lock:
@@ -266,23 +263,10 @@ class Library:
         if not self._ffprobe:
             return 0.0
         try:
-            out = subprocess.run(
-                [
-                    self._ffprobe, "-v", "error",
-                    "-select_streams", "v:0",
-                    "-show_entries", "stream=r_frame_rate",
-                    "-of", "default=noprint_wrappers=1:nokey=1",
-                    str(full),
-                ],
-                capture_output=True, text=True, timeout=20,
-            )
-            text = out.stdout.strip()
-            if "/" in text:
-                num, _, den = text.partition("/")
-                value = float(num) / float(den) if float(den) else 0.0
-            else:
-                value = float(text)
-        except (OSError, ValueError, subprocess.SubprocessError, ZeroDivisionError):
+            streams = media.probe(full, "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                                  timeout=20).get("streams") or [{}]
+            value = media.number(streams[0].get("r_frame_rate"))
+        except (OSError, ValueError, subprocess.SubprocessError):
             value = 0.0
         with self._lock:
             self._durations[key] = value
@@ -1033,69 +1017,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error_json(HTTPStatus.NOT_FOUND, "Video nicht gefunden")
             return
 
-        size = target.stat().st_size
-        ctype = mimetypes.guess_type(target.name)[0] or "video/mp4"
-        range_header = self.headers.get("Range")
-        start, end = 0, size - 1
-        partial = False
-
-        if range_header:
-            match = RANGE_RE.match(range_header.strip())
-            if not match:
-                self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
-                self.send_header("Content-Range", f"bytes */{size}")
-                self.send_header("Content-Length", "0")
-                self.end_headers()
-                return
-            first, last = match.group(1), match.group(2)
-            if first == "":
-                # Suffix-Form: die letzten N Bytes.
-                if last == "":
-                    self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
-                    self.send_header("Content-Range", f"bytes */{size}")
-                    self.send_header("Content-Length", "0")
-                    self.end_headers()
-                    return
-                length = min(int(last), size)
-                start, end = size - length, size - 1
-            else:
-                start = int(first)
-                end = int(last) if last else size - 1
-            end = min(end, size - 1)
-            if start > end or start >= size:
-                self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
-                self.send_header("Content-Range", f"bytes */{size}")
-                self.send_header("Content-Length", "0")
-                self.end_headers()
-                return
-            partial = True
-
-        length = end - start + 1
-        self.send_response(
-            HTTPStatus.PARTIAL_CONTENT if partial else HTTPStatus.OK
-        )
-        self.send_header("Content-Type", ctype)
-        self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Content-Length", str(length))
-        if partial:
-            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
-        self.end_headers()
-
-        if not body:
-            return
-        with target.open("rb") as handle:
-            handle.seek(start)
-            remaining = length
-            while remaining > 0:
-                chunk = handle.read(min(256 * 1024, remaining))
-                if not chunk:
-                    break
-                try:
-                    self.wfile.write(chunk)
-                except (BrokenPipeError, ConnectionResetError):
-                    # Browser springt weiter und verwirft die laufende Antwort.
-                    return
-                remaining -= len(chunk)
+        media.send_file(self, target, head=not body, content_type=mimetypes.guess_type(target.name)[0] or "video/mp4")
 
 
 def lan_address() -> str | None:

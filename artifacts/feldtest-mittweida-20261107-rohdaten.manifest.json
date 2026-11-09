@@ -1,0 +1,1967 @@
+{
+  "archive_name": "feldtest-mittweida-20261107-rohdaten.tar.zst",
+  "archive_sha256": "210ea38667e9d1962a1558fad837834e0d1a1ab51f3832d7161a8f44207b7227",
+  "archive_size_bytes": 32385523,
+  "uncompressed_size_bytes": 130774953,
+  "num_files": 391,
+  "created_at": "2026-11-09T20:00:03+00:00",
+  "description": "Feldtest Mittweida 07.11.2026, unveraenderte Rohdaten von m75qgen5dev: drei Race-Vision-Runs (20261107T142936-b6ce61, c855fe15..., ba2ae306...; events/telemetry/tracks/attempts/jobs/capture/run.json), Logger-Zeitleiste runs.jsonl, 220 Statusschnappschuesse, Journale race-vision/mediamtx, Stills frames/, Logger-/Abschlussskript, MANIFEST.json, SHA256SUMS (inkl. Aufnahmesegmente). Ohne raceresult-Ergebnisliste (Namen; per oeffentlicher API neu abrufbar, siehe Bericht). Videos nur als Quellenliste feldtest-videos-20261109.sources.json.",
+  "restore": "git lfs pull --include artifacts/feldtest-mittweida-20261107-rohdaten.tar.zst && zstd -dc artifacts/feldtest-mittweida-20261107-rohdaten.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/feldtest-mittweida-20261107/MANIFEST.json",
+      "size_bytes": 912,
+      "sha256": "7c1199fdcdddb1ac350cc4921a26fdf35696b2b9926faef6bc07ffbf24dcb0da"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/SHA256SUMS",
+      "size_bytes": 25459,
+      "sha256": "e7f8b78c9598b54ec76fb44fdfa18fddbb7726c15acbaf52e1439cd1570fd30f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/feldtest-abschluss.sh",
+      "size_bytes": 1568,
+      "sha256": "10ac5e474645a3a7d1b5c0faf35907a83ec5322df3264d242b4f2b6d3cda85d8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/feldtest-logger.py",
+      "size_bytes": 4882,
+      "sha256": "c6bed4c2fdba7b7246843743083e7e9b8c1e4faf3e92ac7cbe06676825ea157a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T130-plausible.jpg",
+      "size_bytes": 224856,
+      "sha256": "13d56c4788ea85ae54ca7aec8a9ed88522df44a1e2d0c783e5c6ef9675a2a9e4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T174-plausible.jpg",
+      "size_bytes": 232263,
+      "sha256": "880d14a9aa1b991d350f412d4d002a2b8d73bb09ab1a33b2cc281a5e007e1668"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T188-plausible.jpg",
+      "size_bytes": 221646,
+      "sha256": "6e93d6939daa9f63b135736b1fbc03a866d179b5d40198f924a77a14a9a373c4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T196-plausible.jpg",
+      "size_bytes": 234675,
+      "sha256": "91a8e1d2e05e3ad9b82fdb5ba4ff67fc7b79c4981983b565e587f3a2f55c9928"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T226-plausible.jpg",
+      "size_bytes": 248391,
+      "sha256": "b1f4341877cc3f85fd6caad93ccb47c12117d52a560ac7f8d40acd1bf806ef27"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T255-plausible.jpg",
+      "size_bytes": 221872,
+      "sha256": "6d6ad951c90ac44fb21ddf7b033200ba1e3d0fc37f8f654f55e13b5878a6a568"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/20261107-T309-plausible.jpg",
+      "size_bytes": 213912,
+      "sha256": "40d38fa16b7cbbaccf5f1dd90ded15fc4665a08313a37a2f961535d4cd4959ad"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1001-plausible.jpg",
+      "size_bytes": 230762,
+      "sha256": "32268d0c882e5d08314cec69b794f5674eac594a8a7ca574dae5fbab41417483"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1011-plausible.jpg",
+      "size_bytes": 219701,
+      "sha256": "536b711f43a1faf647b68985bab8ec6eb8aa22b8f82792a3b9467ba5a1fb6571"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1017-plausible.jpg",
+      "size_bytes": 196059,
+      "sha256": "66cae3d854b71a615a38af400c01d00e518e225ec38048b3559f1bcb79b0a96b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1027-plausible.jpg",
+      "size_bytes": 209115,
+      "sha256": "f958ed47839aa59adecfb579f84b5f2a2477f3be703a28d5024ebe3df1ff99c4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1038-plausible.jpg",
+      "size_bytes": 217184,
+      "sha256": "95d4b5c2a7703c1a0fd753798cddac7dee4ed10d532aaaa7e8e68025d092ec14"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1041-plausible.jpg",
+      "size_bytes": 221115,
+      "sha256": "0fbf751958eb8b3fb79536f544d6a17abef60e4f224a4a921c1dc702affb1048"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1049-plausible.jpg",
+      "size_bytes": 209725,
+      "sha256": "730e100caa96356738b1f949224519a117482baa1e48041a4abb94ce5a9839bd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1052-plausible.jpg",
+      "size_bytes": 203033,
+      "sha256": "d957284c46b2c39208436ab05beadf107767b1c20ea3408891f5413156e7cc5a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1058-plausible.jpg",
+      "size_bytes": 198533,
+      "sha256": "ccf194a00aa9372142952f28285ee655d008e675f6843f41965ccaeb18342c97"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1068-plausible.jpg",
+      "size_bytes": 225648,
+      "sha256": "b0bab3f476122229ce353a8918c7603392226554e0b54256994a10e7d4a20233"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1069-plausible.jpg",
+      "size_bytes": 224435,
+      "sha256": "2d6ac165ec77e365c55d43c27e4367200e4766b4eb5c00a7dd6f968615ffadab"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1072-plausible.jpg",
+      "size_bytes": 186550,
+      "sha256": "66ab1b8e962542bb4bb793f6e669e5e2d5bd9e1e142d0b0ff117ceb62198a128"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1077-plausible.jpg",
+      "size_bytes": 211383,
+      "sha256": "122e5d53b013ad3ca9c7ab824730be636f30f82d2d210ecaecf1534f360c7581"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1079-plausible.jpg",
+      "size_bytes": 213612,
+      "sha256": "0e1c4d278ca5a68969c889821fffbb708e7db3496e4c86defe68721cb35c4d49"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1084-plausible.jpg",
+      "size_bytes": 206722,
+      "sha256": "18b78a6d968861dfb986a6d6c7a29de3a62ac359e7cd47344719bddf113d707b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1124-plausible.jpg",
+      "size_bytes": 168962,
+      "sha256": "3b9f431290d4ce8c0951d386c2338661ed52ddbdbbdf06e41e2937d1294c5382"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1764-relevant_without_plausible.jpg",
+      "size_bytes": 103881,
+      "sha256": "f744a5c926e90cefb51846e166236b7441f80078420ccfad57f333db28122cab"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1865-relevant_without_plausible.jpg",
+      "size_bytes": 105298,
+      "sha256": "d191d11f964f81296985ba75538087239fad3d4a5b7d6a3b403fe5e9cb199a3a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1866-relevant_without_plausible.jpg",
+      "size_bytes": 105156,
+      "sha256": "4cf700a09252718726b34d9cebdc8be9fb4e83ee91a87ca72b96126e95829233"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1906-relevant_without_plausible.jpg",
+      "size_bytes": 106637,
+      "sha256": "b85382e30dda837c920efe482e34aa1803527f3469caac22de39140ff01d82bd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1913-relevant_without_plausible.jpg",
+      "size_bytes": 106124,
+      "sha256": "ab3479e0ea004f3ba4dbc66be7d438bb4b1adc54ebad5316db1ae14587060ffe"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1953-relevant_without_plausible.jpg",
+      "size_bytes": 108914,
+      "sha256": "260bb8d91dd679fdc6215e3617ba105dc1e98521e133c6e9d0d02f1fe2a58084"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1956-plausible.jpg",
+      "size_bytes": 103769,
+      "sha256": "428183058831085e4c910a4b26c4f2df32b586f30b0751e46537bf4845ce152c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1967-relevant_without_plausible.jpg",
+      "size_bytes": 106295,
+      "sha256": "abeb62757f7b32ed19eaa8aea08dbf021290b0ec61c6fcbd149318906f353263"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T1981-relevant_without_plausible.jpg",
+      "size_bytes": 106362,
+      "sha256": "c2eaa968ad937d9d5ecaff7a4725d41d259a6272a80792dc9da58513a1615724"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2038-relevant_without_plausible.jpg",
+      "size_bytes": 105864,
+      "sha256": "d27730b6539baa05087467b1089519afb0defdce5e6d6c35f66df701029aba54"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2062-relevant_without_plausible.jpg",
+      "size_bytes": 108452,
+      "sha256": "ebf93f143fd20fcc5572798e79b596a52e3c13e7a28fd8fcc97d3c82661caf7e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2071-relevant_without_plausible.jpg",
+      "size_bytes": 106993,
+      "sha256": "e4d75a9a151e89ef0f93857eca7d5cc66861ac535a49197eb81a2a47e5d9b8fc"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2209-relevant_without_plausible.jpg",
+      "size_bytes": 106361,
+      "sha256": "815a5b7e9ee59dfdf971140feb5ffae5d465f0c27002942c62546831865413f8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2236-relevant_without_plausible.jpg",
+      "size_bytes": 105351,
+      "sha256": "d302d5d656188abf614128ac0c75a879bb85bc44e9af2d8fcb42376e1678b51e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2251-relevant_without_plausible.jpg",
+      "size_bytes": 106122,
+      "sha256": "84e2bbda34faaf2a98085c69bb99f51fc2d21c2bfbcc002ae933c5d952010344"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2302-relevant_without_plausible.jpg",
+      "size_bytes": 107867,
+      "sha256": "5b5b7db5750b5c4744a5308a2219e6d42c75c41a951877a7c41b7acc980a3d74"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2325-relevant_without_plausible.jpg",
+      "size_bytes": 110897,
+      "sha256": "49ed18ef1f0620a9f344d3a6900c3a79f1899a08a37b5cd196cf700e8ccf1c14"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2349-relevant_without_plausible.jpg",
+      "size_bytes": 110497,
+      "sha256": "1246712d4f801ff088b87ec531af4b7a1527440ee1ba603884f1d8e25931ded5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2405-relevant_without_plausible.jpg",
+      "size_bytes": 107203,
+      "sha256": "c54ea0161091421c2b131de39eae81d5ceb9e84412f8491b919016e37c5da861"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2415-relevant_without_plausible.jpg",
+      "size_bytes": 107582,
+      "sha256": "0055cf8cd6db28faf05562c9d013f3e013269cdd0c7ba3da1b5cf902819fc2d9"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2417-relevant_without_plausible.jpg",
+      "size_bytes": 107719,
+      "sha256": "1cac23fe8acdfd7183abd6a9a9641ff6f10d7dc53a4abf68d2edff4bd95869b1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2474-relevant_without_plausible.jpg",
+      "size_bytes": 106337,
+      "sha256": "45e786706c53f5536dc4684f6870e7388837ecad1e724dec9e54d7858e28a2f3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2497-relevant_without_plausible.jpg",
+      "size_bytes": 110226,
+      "sha256": "c694ef8713988c10c17cdc7465f4d015f6e32143f3962bbe3c4da9646d6d98ae"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2609-relevant_without_plausible.jpg",
+      "size_bytes": 108402,
+      "sha256": "d69938fc7f367b8fa03da0e47c6b35d0dbc0303b83de20da8b0f59b6293e6833"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2839-relevant_without_plausible.jpg",
+      "size_bytes": 106917,
+      "sha256": "e82294d202511f65c9fae3f74082de168adf4338e237fad8879976882e3ea590"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2840-relevant_without_plausible.jpg",
+      "size_bytes": 105210,
+      "sha256": "b786a4b610aaebc656539bc43bb760dd8d841ed94301db3d93f806bd86bbba35"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2864-relevant_without_plausible.jpg",
+      "size_bytes": 107321,
+      "sha256": "4f8d361df96c37af6cbde589e2d96e9dd37afa28fae82aed2de8c37135db6b2f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2885-relevant_without_plausible.jpg",
+      "size_bytes": 103746,
+      "sha256": "d46d208c40f2b14850627345fa44c16f168cbce6682a7e0628d3836682456f6c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T2979-relevant_without_plausible.jpg",
+      "size_bytes": 110656,
+      "sha256": "0e831e1befeac809634822d25554b70faf5d0604515a0dfc799c9f298642234b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T306-plausible.jpg",
+      "size_bytes": 228111,
+      "sha256": "6765d5e3948494e3aafacacfe5a858722ad6568416e76c78aea8a7672f1d25d1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T309-plausible.jpg",
+      "size_bytes": 235004,
+      "sha256": "7588f86d54a13f424a11b89906773c2b5c3068fbbe3ae5359b9e0d36677d156b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3158-relevant_without_plausible.jpg",
+      "size_bytes": 105192,
+      "sha256": "cffc48ddb4f8e7d1a1f218947f987a090cdc4bf80b9de6d517d5e84c3c49841d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T320-plausible.jpg",
+      "size_bytes": 214962,
+      "sha256": "b08dacda6a2c84c6318253f09dcef8513b16cbcc9da5b11c4563d4219de21e55"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T322-plausible.jpg",
+      "size_bytes": 227942,
+      "sha256": "a2f4d07e94ecd1a0a560aa943220cd61ae9b91df12c5b4a5f9b8dece3cb226c6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3257-relevant_without_plausible.jpg",
+      "size_bytes": 103103,
+      "sha256": "c4a75fec14132c5568881fdf5c3e7d75c92e30aab86b202b38b9c613f7770ead"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3277-relevant_without_plausible.jpg",
+      "size_bytes": 106108,
+      "sha256": "9b6081595d02b6b1cdd7db474d2d1a383ae6eb1f77796b67ad1aa0a2cb981ce3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T331-plausible.jpg",
+      "size_bytes": 235484,
+      "sha256": "a796926d86f7f16b8aab543b78d6b04032ec76d144734e988d502091717ba44f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3429-relevant_without_plausible.jpg",
+      "size_bytes": 111561,
+      "sha256": "d4172e8a3bc8a0f71cbbbafc7c6d7c24134ee640c62858a7c12c1933d21cb389"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3454-relevant_without_plausible.jpg",
+      "size_bytes": 108456,
+      "sha256": "c2f7e1026e71f7c6ccece6f04f57a8e69461c3586647078680fbb2dbc77eeee7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T3551-relevant_without_plausible.jpg",
+      "size_bytes": 104669,
+      "sha256": "a4b314c2e2b3eb9b55ff32976bb338e72e9866ab33e1c7ba5b653062f4b1979e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T363-plausible.jpg",
+      "size_bytes": 232659,
+      "sha256": "9eb86de99cd099ebc6601af1b29bd1a47637a6cd4900b27b9c08c74bff5b5054"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T365-plausible.jpg",
+      "size_bytes": 213425,
+      "sha256": "8a9155d3a194346de505da8bcaa69ec6564ead28f563257410707ae997021679"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T367-plausible.jpg",
+      "size_bytes": 233239,
+      "sha256": "826dc1e61ae6f053d06ba9b1407dab0697fa149aa7289f88fe9ba23c9cd0dc20"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T381-relevant_without_plausible.jpg",
+      "size_bytes": 236380,
+      "sha256": "f1336a9dc125672915addbeb12a79e8f0becde396b05ee3fae0758e0c2d95278"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T385-plausible.jpg",
+      "size_bytes": 211517,
+      "sha256": "ff4c3ff24209fe0ee739a6e6aedd6b5174587e935a89155b11aec4505195eb54"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T390-plausible.jpg",
+      "size_bytes": 231551,
+      "sha256": "92a8e3988c7a57d22963a4f87fa4544a9426db37f349216cfe2dbbf7f82c3340"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T418-plausible.jpg",
+      "size_bytes": 232092,
+      "sha256": "08a4bedcd012bde34ee5b9c1d4f341dd0b80014581eef11e19c783f3facec861"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T428-plausible.jpg",
+      "size_bytes": 210617,
+      "sha256": "fb00e5f32c7f1744373934d8aaf11838bb912c5e6e742d9655025ea33ca2a938"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T432-plausible.jpg",
+      "size_bytes": 215896,
+      "sha256": "ad46938bd2e4a14a0cf9121f2ca791ed3ef93969be05a3bd2d84f8ab967a20d4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T437-plausible.jpg",
+      "size_bytes": 212656,
+      "sha256": "15043864d8d74a5e7d5479fe9e384a543f09acb309b324bf48fdfccf8854db1e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T440-relevant_without_plausible.jpg",
+      "size_bytes": 204982,
+      "sha256": "8c6e4f5839ade85b4237818db1699cb1050cbe03c14b00aaacb437a0feb54c12"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T447-plausible.jpg",
+      "size_bytes": 216236,
+      "sha256": "11e9f05c77c135459a862c1e0157eb4b6ab6ef2ec504642a6552e2f39e71d26b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T449-plausible.jpg",
+      "size_bytes": 231915,
+      "sha256": "3e9900c1aac2b58df30a5b69979a84cc5d583c057c85d9f5c20ec4f34cc19ae5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T452-plausible.jpg",
+      "size_bytes": 215476,
+      "sha256": "1de4a96c4807728d527885e37596b364c36fecd508f2b3fff32453a4ea38fcca"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T463-plausible.jpg",
+      "size_bytes": 232942,
+      "sha256": "0d64b10984dc717c31a51d753a642bda77461ca77e12d09bf46394b727057987"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T473-plausible.jpg",
+      "size_bytes": 226387,
+      "sha256": "2f8b5a16415d0c2b3a4225a9b7367568e6acd18745697c6c353e7aedc88195fb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T475-plausible.jpg",
+      "size_bytes": 214221,
+      "sha256": "c7ec1bfe100967b151a55cbb893f051e5f2299295c155a44bd0217065210412e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T476-plausible.jpg",
+      "size_bytes": 231668,
+      "sha256": "75edad9f5924c22669cac0ec3e88121debbbbfbe55116720446537df2310e85f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T478-plausible.jpg",
+      "size_bytes": 215012,
+      "sha256": "200e290adb65cd3086342642dbddfe741d5289f50999dde3fad5f606957291e5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T483-plausible.jpg",
+      "size_bytes": 205451,
+      "sha256": "8dab661baf8213df5c7349fa9da7fdabefd361d3c9292bcfcac2cd695e6e196b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T486-plausible.jpg",
+      "size_bytes": 208312,
+      "sha256": "64e8dd78b91759716d0dc1688382885f1605895dedfe4af42c998b43f389fcff"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T487-plausible.jpg",
+      "size_bytes": 206713,
+      "sha256": "23e7651f149261e50761d600da9650fb2d60ddfbb3219f0fb5eb856a58c0795b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T490-plausible.jpg",
+      "size_bytes": 227911,
+      "sha256": "cfc0e24353814e59b19880c15b9a613a35d54e5f13ea9d96f40f8a786e78d2e1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T496-relevant_without_plausible.jpg",
+      "size_bytes": 223370,
+      "sha256": "927c9a8b1d613f1ff96e8c108d7a33348579860b2c1a8636d6b709eede1f90c6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T497-plausible.jpg",
+      "size_bytes": 223448,
+      "sha256": "9a230f4a5dc01cf95432b33d192efa9746a85d77a0a5ab28f23ad770d3c394ed"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T499-plausible.jpg",
+      "size_bytes": 224468,
+      "sha256": "d9a4eb89200233aed9354ba36b297d9f734429ea5a0964377a95050851b4971b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T503-plausible.jpg",
+      "size_bytes": 226192,
+      "sha256": "7957f116bf511ab1a6e06c3ae42b7b681ba602a744b9a70563b91f4ac2a3ed90"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T505-plausible.jpg",
+      "size_bytes": 231345,
+      "sha256": "a1029a8f64d3913b3124822851578fd3a7d632a54837515984c125a6ea0d2651"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T509-plausible.jpg",
+      "size_bytes": 226306,
+      "sha256": "a0fb5e261ef3a300c08653e4ab72acb9ab786f1497f786bf2afefac2118b508c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T756-plausible.jpg",
+      "size_bytes": 234355,
+      "sha256": "8de8fcf13f3551eac1ee2c68f7d42aaff72718adeb75ca13a289c2999ade86ac"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T770-relevant_without_plausible.jpg",
+      "size_bytes": 228582,
+      "sha256": "30fdf7bfe02febabe7210ce502595790aca023fb2081430c5e1ca014940cee74"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T773-plausible.jpg",
+      "size_bytes": 224506,
+      "sha256": "f83fd88048293143615ab81ce8c98e803f47eca02dcc2bb7bbcd7d347a422c34"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T794-plausible.jpg",
+      "size_bytes": 205563,
+      "sha256": "af8a00cef1554dbd63982b1641ae1a0f0673e1f62acb774ddf35df831e63a554"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T795-plausible.jpg",
+      "size_bytes": 225633,
+      "sha256": "0a8b12f3d8a4b430872f1344bafaee09afa1f1e53e44475e497becf41d2751b7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T800-plausible.jpg",
+      "size_bytes": 229243,
+      "sha256": "86b79cbb4b4c92e576df25e48b2684c37b216c6ec919434868c0efc22dcfd0ee"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T802-plausible.jpg",
+      "size_bytes": 209965,
+      "sha256": "a7ba0f4a9d64be83fd19cc69f0d47b753b3732ab2bc4a619ddc62028205d2dd8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T819-plausible.jpg",
+      "size_bytes": 211931,
+      "sha256": "0f0ac3a5918fb44e987ebe789e345e2cf20207a8afcac5a73cafeae1ef7c9c22"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T826-plausible.jpg",
+      "size_bytes": 220971,
+      "sha256": "d20e7e95639fe32eaec9323046157f45e8c62663c5f9a4cef29f230ba9270331"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T827-plausible.jpg",
+      "size_bytes": 241335,
+      "sha256": "a0374bb700a71bdbd98d2aeb9fe6f3d6a76d89d11f46c274fdb70f9992ba1ab1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T828-plausible.jpg",
+      "size_bytes": 224687,
+      "sha256": "2454b7bca3832c4c44157a56d771c260834bdcfaefa251b227ccc8a3fbdf4c50"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T838-plausible.jpg",
+      "size_bytes": 226756,
+      "sha256": "bc486381d1f58b457ca66bda2fb4d03aa241c781bf7bada18083f42c69176c59"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T840-plausible.jpg",
+      "size_bytes": 236795,
+      "sha256": "87f13716d19b6c87bcce4100b3eff4a27efbb56248f22422f13b53700e41313a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T849-plausible.jpg",
+      "size_bytes": 229384,
+      "sha256": "3b7a5f210d1b3128eb330b14d9252d20d347b8efaf9487e7a36f3e1c8e7bd32e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T857-plausible.jpg",
+      "size_bytes": 235287,
+      "sha256": "24c380f8fdd5aa58400324251571b5cbc6e698283574ba54fd0eb28d6e2b0b12"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T860-plausible.jpg",
+      "size_bytes": 234136,
+      "sha256": "a9b84bb801553fe80ef64a3ad3a8588c5a41ac289208fb1dccaa66906475a91f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T874-plausible.jpg",
+      "size_bytes": 237616,
+      "sha256": "81f797080bb06f50f1d5e03846ae1ee4641b672ad1c5102bcd22f6fc76117e33"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T876-plausible.jpg",
+      "size_bytes": 217978,
+      "sha256": "e29a67c45b7ba7972f93d95c8bfa36850cef72256ab2515cde739d667dd98280"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T877-plausible.jpg",
+      "size_bytes": 238367,
+      "sha256": "94a61f3e4939bc4ebc81047897803a78be99c1965ed46cb392d33f06c8c40ed0"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T882-plausible.jpg",
+      "size_bytes": 221054,
+      "sha256": "bc638b7946c7355fde6165dcd2abebd2cb4eff1a27b47c57342541837f13be83"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T884-plausible.jpg",
+      "size_bytes": 233044,
+      "sha256": "df64b2ccf380110482f3f77c18151c753d77b86894db4d7d1d233ba7b57fa313"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T892-plausible.jpg",
+      "size_bytes": 244711,
+      "sha256": "2f884bb15330c0e016e5bb64fffde5835137e5efc5153bad06760d3d99ff2f6e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T900-plausible.jpg",
+      "size_bytes": 239338,
+      "sha256": "a5435cda1ce49977bc5d64501707aad2ea9d39d7e5ff069c3b67d7106759bc0c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T904-plausible.jpg",
+      "size_bytes": 237454,
+      "sha256": "a31ebf8bd5e9a966becf1d6d4e03dad34e5e359f525322623ef1149142820754"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T909-relevant_without_plausible.jpg",
+      "size_bytes": 240404,
+      "sha256": "ddc379858f46442bf82bedaf7cdbbdf5c355da144bcba9c262f4f5ab25db54ac"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T923-plausible.jpg",
+      "size_bytes": 243857,
+      "sha256": "c6e44b82a209b85555786df785d2c809f719a30543b99b9bb1f2975264183ed6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T929-plausible.jpg",
+      "size_bytes": 236584,
+      "sha256": "9aab087a11cb1a4e1c8ec2d7c2e7ee07424d90f09ed5e28485d01135e9f953a0"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T954-plausible.jpg",
+      "size_bytes": 231457,
+      "sha256": "367ee530a762ed52dcf1aa8f0af0eff1896b388cc460fbe5b40a575d144736cd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T959-plausible.jpg",
+      "size_bytes": 227961,
+      "sha256": "3941332317cc67e4a88cd9e1ee862cb2077746d38ab752f522895be3bce0aec2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T963-plausible.jpg",
+      "size_bytes": 231493,
+      "sha256": "487a2d48bb147c7364e19693fc7944a9f964d985470b3afded8cf39bf66f69fa"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T965-relevant_without_plausible.jpg",
+      "size_bytes": 241937,
+      "sha256": "b8bc591c1ffea499b402ba4bf3fde927dd4f2e488389c9bea37572430a9ce0a6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T966-plausible.jpg",
+      "size_bytes": 233904,
+      "sha256": "551f66cfcb9a60458284452e637a2f9712b79321d2073b4f9f742e4ee4a10d30"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T970-plausible.jpg",
+      "size_bytes": 220693,
+      "sha256": "1389c3573a39d55900bb482488a050e3db3945e89c921a8fdc7fc49eba384b4c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T981-plausible.jpg",
+      "size_bytes": 229802,
+      "sha256": "cb23cddd0d004d33cf4abc355f7c128750ffd50d67376bd79d21b81d27cb9401"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T989-plausible.jpg",
+      "size_bytes": 238745,
+      "sha256": "c6886485b95d04df39c5616ed3b04abb5d9d1971d6df2beb2ade64651a1ad11d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T992-plausible.jpg",
+      "size_bytes": 229190,
+      "sha256": "a679cf3e60bec54abd112c1380a4d97d07f1fc8be358d8b332e93aeb7135c05f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/ba2ae306-T996-plausible.jpg",
+      "size_bytes": 217707,
+      "sha256": "446cb65c8184309f9892cb917d7b0f1ddc8af28e8ed0b1148a069d37079b59a7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/extract.log",
+      "size_bytes": 9868,
+      "sha256": "eda6652c23c3d3f6e185833592c1a0200dcbf6226a21ec0d47f1d7a9fdcc1a67"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1550Z.jpg",
+      "size_bytes": 39428,
+      "sha256": "ec0af8018c10d5a27056dcc6748e3733991382c6364491465133dca46e66dd14"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1600Z.jpg",
+      "size_bytes": 20938,
+      "sha256": "b363735a9d54e9832c9e81404ec3dea8a2a8a990681f59c72ab3eee11c5242e4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1610Z.jpg",
+      "size_bytes": 31367,
+      "sha256": "da0cf61d7e5599469d9100b706d98112df302e1f30dbb74aa68c3c11e34f1523"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1615Z.jpg",
+      "size_bytes": 30774,
+      "sha256": "0bcfbed56fb4daea0620702c6c06abdefae2e4e0ed521a8364d5a0f48e1dc708"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1620Z.jpg",
+      "size_bytes": 30593,
+      "sha256": "f433cf5491e41151a72fe3029c8e555d675e6526573f95a78d0460b2fdc2863f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-1630Z.jpg",
+      "size_bytes": 31498,
+      "sha256": "b54a41e445989655e6fb2389a8b8e6ea3d27afad62dced72b689aab2c25a4ad6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/scene-montage.jpg",
+      "size_bytes": 182989,
+      "sha256": "8d38cad12b70a422b25d95fb99e49f96668039b47fadc2e4721602799f093dc8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/frames/stills-index.json",
+      "size_bytes": 64560,
+      "sha256": "5e382e5c1c5a99f73a5639405c94f99117612ff2e9addb6d424d364991a87ef2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/journal/mediamtx.log",
+      "size_bytes": 663409,
+      "sha256": "d75dcf79997f55d9e7c0d7bda1de00caebc5701ab96c7522b20af91a72da1de5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/journal/race-vision.log",
+      "size_bytes": 168971,
+      "sha256": "52fde6d2b66b2872ded0b2326bffc20d54e8e43a302aeca00a799019706baee7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/logger.jsonl",
+      "size_bytes": 131,
+      "sha256": "28a33d56dc7fe4e2efc4744c8b680a42e31edf5e585eade2f35d2d9c597bf06e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/recordings.txt",
+      "size_bytes": 3357,
+      "sha256": "4532b7227a4c265d20f3b23f7fa54d0171424bf363636a8f9c52a015259befe8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs.jsonl",
+      "size_bytes": 6055,
+      "sha256": "7118771ee440f513f9698279279c4471e24c4fe5ce166fccff7acbe9ecbd1849"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/attempts.jsonl",
+      "size_bytes": 1373163,
+      "sha256": "1a5123baf1ae4de58c127dadda115e376c6b6a35b68e4865cc43ed7c7d3d4e23"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/capture.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/events.jsonl",
+      "size_bytes": 372495,
+      "sha256": "a7ea5d308af9cc3b01fcb8018f55a43a5d01d3e3c95a55e45c3abd357a26fe2e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/jobs.jsonl",
+      "size_bytes": 491196,
+      "sha256": "a63045fb6c547a65e19b17af1e8b5f736968fb8ef47e63366db00fbc05aaf706"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/run.json",
+      "size_bytes": 866,
+      "sha256": "435c8c1a2ac9e62d1b1c63bc0b9873cfc0d3d3cc9f87d2d4274787f979ec12ac"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/telemetry.jsonl",
+      "size_bytes": 1666599,
+      "sha256": "9833a194fe2384e0258dfb93a133fe7bc37ee89532c736c416fa3a1b1e9579a2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/tracks.jsonl",
+      "size_bytes": 726442,
+      "sha256": "f7cdb04fdce7d1306cf177bbf34b8062dec8961d183550f34821fadf949fdf00"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/20261107T142936-b6ce61/tracks_final.jsonl",
+      "size_bytes": 254148,
+      "sha256": "58189f3e92bfb4ded751c6b2202000ba54b1e41cb84ed795def4e6814e1e30f3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/attempts.jsonl",
+      "size_bytes": 3005372,
+      "sha256": "e7832bbdc9070d8213f1a75af6bf05a8a3f414aceb464b0c1dd830f97d8222da"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/capture.jsonl",
+      "size_bytes": 43901251,
+      "sha256": "37c8cd7afa34cb5cd458f2da9f64a54f5ae3b513602e54e9141713bb01b8606f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/events.jsonl",
+      "size_bytes": 2285760,
+      "sha256": "ec37c24fc75a1751eab1c3e418db0ac194de78c5dcad3aa9ee7e3110de37f295"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/jobs.jsonl",
+      "size_bytes": 1102941,
+      "sha256": "5f99342c15f95abdccb56ae7ed3e64643ed6688a29664d07ba4f8f3f0b28179e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/run.json",
+      "size_bytes": 2526,
+      "sha256": "79c1371a0708bdc58c03ab6f22b3cf6b71cb8336c5e0a20daddf4254d074d8cc"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/telemetry.jsonl",
+      "size_bytes": 11368213,
+      "sha256": "842c371d40305ad9018ce5895f9acdb81d1ee81ad79c89d6945ba7a5fd94b4e8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/tracks.jsonl",
+      "size_bytes": 4596848,
+      "sha256": "5a597c045c32549289f448faf2624e7c0f83a85343dd3cd84b9e79381370f3c2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/tracks_final.jsonl",
+      "size_bytes": 2037083,
+      "sha256": "d85fdd38f64e709ddb4f6ee1ced830c2d8b7c0028cd2361370c209639eadfeac"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/attempts.jsonl",
+      "size_bytes": 3598,
+      "sha256": "c3736d92611d11c6762ff1011673135cc1098e954072ab09adba31f0478e579b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/capture.jsonl",
+      "size_bytes": 214611,
+      "sha256": "ecf08755b46c741b2a7794ee9472d90586dc681f52e898534675092d708f21ad"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/events.jsonl",
+      "size_bytes": 9449,
+      "sha256": "58db4970e70cdd3c077e28bf9992bc3d4c48898962bdcdf753600cf5a4367842"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/jobs.jsonl",
+      "size_bytes": 1201,
+      "sha256": "56ab2c963bbfa90b7ed363ec638cda522d749c4578376f5efb90da883572a644"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/run.json",
+      "size_bytes": 2526,
+      "sha256": "004ddf20fb8f38bd77a8ec7c5edb61a5c6cead9b5af48d091c52ccb26874e35b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/telemetry.jsonl",
+      "size_bytes": 241707,
+      "sha256": "20144c82bd28f777393da2a27620df7d63cae54a31b459be9294d81f70dacf69"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/tracks.jsonl",
+      "size_bytes": 24193,
+      "sha256": "1ab2cdec3fe92e14976cfec8003ad861f24cf3cd8dd2f6f0e836b7f7fdd77ae6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/runs/c855fe15bd1845f08ceca239729d2509/tracks_final.jsonl",
+      "size_bytes": 9575,
+      "sha256": "bc0b076789bc346e3f51b22fc46e76b0f51222e1e3c4f37f8807a067dfc472a2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-101224Z.json",
+      "size_bytes": 4543,
+      "sha256": "b02890406f5b133edf19e7ebf8ef88f6b2bf74518f0b168e0a312fe5f059b736"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-101224Z.txt",
+      "size_bytes": 1987,
+      "sha256": "d70838aca47336a98d81df485265cc1c01a006e91b897ced8635335c9de1835f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-101727Z.json",
+      "size_bytes": 4542,
+      "sha256": "ad76811ace37c369afdd12deba53dca4361cdad345b966421945e6c58dd00326"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-101727Z.txt",
+      "size_bytes": 1987,
+      "sha256": "c0f7e742b2ddd614ab9c3835771d140effd2f67191033a0d15db48f2c4f07bf2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-102229Z.json",
+      "size_bytes": 4542,
+      "sha256": "7f05109a80f9a84f2719ae1f08d2516114c6989868ad102cbbfc4f18990f0352"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-102229Z.txt",
+      "size_bytes": 1987,
+      "sha256": "be9a58b65a36241830b39add60379bb2925616ece376d772e0af82f84459c41e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-102732Z.json",
+      "size_bytes": 4541,
+      "sha256": "09d2471f20147f9f9b9244a9e6241c0598b751202c2c5617a77a9a07b2022f0f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-102732Z.txt",
+      "size_bytes": 1987,
+      "sha256": "5a57db6b2e0c3cbf89dab4258210782b52305d2769073577ec0b45fa2bc05687"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-103234Z.json",
+      "size_bytes": 4541,
+      "sha256": "56ff5c66a0738d3dcfcad03e3af904affbdefe4157526b7ef89af8c5b3d89559"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-103234Z.txt",
+      "size_bytes": 1986,
+      "sha256": "988ce333f21d556010fd0106c4e249340a866ccd9660c2a7423278ea4d21432d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-103737Z.json",
+      "size_bytes": 4541,
+      "sha256": "7a8d7f6bae7adda76b2887e93d1f81e40d50fc869aba85a2d596df21078d76cb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-103737Z.txt",
+      "size_bytes": 1986,
+      "sha256": "2ad85fb1b1d268ffe1293ecdafc60684f5b1e36407d13dcdd3ca6f8aeda8d590"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-104239Z.json",
+      "size_bytes": 4542,
+      "sha256": "18d33ccd8eee8872055f0e74fa41a44c66b08ac5b191e64717f44f494313d788"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-104239Z.txt",
+      "size_bytes": 1986,
+      "sha256": "85996ffdc0a57949bb58e3d4ae1229c06ebcd72a2092a1a40c2db836d0b9cbf4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-104742Z.json",
+      "size_bytes": 4541,
+      "sha256": "1f21f9915e4fd148225830fd3a4be751fa19fe34bf03eaab5e1d2d2f497a8b67"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-104742Z.txt",
+      "size_bytes": 1986,
+      "sha256": "303f10d96f9b7b5748e758331f17ec0336f4fe94a050b7550742239f9e5f6a9b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-105244Z.json",
+      "size_bytes": 4541,
+      "sha256": "9dbe1b5c80a64e48b2f56a05ff0a6b3f53e20a96eb2a7020d690f97c0a9c0f54"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-105244Z.txt",
+      "size_bytes": 1987,
+      "sha256": "bc86633f18aab9fb0c0a2c9cab181612855c247913e9b0f55326e537d9b65614"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-105747Z.json",
+      "size_bytes": 4542,
+      "sha256": "a41f1677b8468363702e591c74568fd45f69de6b4155e3a0678a37a2fbdfdb0c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-105747Z.txt",
+      "size_bytes": 1987,
+      "sha256": "e4ee214e43b90b187b39ffaffc3e6f02fade04b977d77b65545b5fa7eb45dcfa"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-110249Z.json",
+      "size_bytes": 4542,
+      "sha256": "79991bf38bda383833851645d723849ed3782b7e557811f92c9573fe5f51071a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-110249Z.txt",
+      "size_bytes": 1986,
+      "sha256": "95244bd0e2099d56a46b76487ee6614eeb04a4cd140997292b52272f2b68c547"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-110752Z.json",
+      "size_bytes": 4542,
+      "sha256": "585a248ab5e299e2cf7bcc236bb127173c1e14914ba59cd410956214140c067a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-110752Z.txt",
+      "size_bytes": 1986,
+      "sha256": "cc7a1dc964fd8ac441d0df74272fabf6ae7ab275150da55ed2d81afd5eec0f8e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-111254Z.json",
+      "size_bytes": 4541,
+      "sha256": "07b24b1de679884518d4a2a54817bf03aadd09dd4fa32a6dfc4be1df44556256"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-111254Z.txt",
+      "size_bytes": 1987,
+      "sha256": "0f25d6d7ee08acfada281be3d2003554eee76ccb748daeb8e01e63749b725506"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-111757Z.json",
+      "size_bytes": 4541,
+      "sha256": "0caf4c10c9b355014ad1217b6ff5c4407eef6fe5706f40f145754585505e8723"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-111757Z.txt",
+      "size_bytes": 1987,
+      "sha256": "850e6e9707189af683354491a227d14f9e9483a7bfdc377b319997aee4f15379"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-112259Z.json",
+      "size_bytes": 4542,
+      "sha256": "0ee58da4745ca8fa049ee83dc446de2d33e0b324987b4a374bd789cd4023f71a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-112259Z.txt",
+      "size_bytes": 1987,
+      "sha256": "a7b647aa2ddf451f5a55358e90630194c8ef548bb8a244a40b252fcca4069673"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-112802Z.json",
+      "size_bytes": 4542,
+      "sha256": "81292fac3fa32e738056823551383c8257c81bf0020dbeaf57e4d6dd9bc1cbe7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-112802Z.txt",
+      "size_bytes": 1987,
+      "sha256": "83cc924c5379f44737f09d58638c7b3e1607b55f5e9ebe45ce5006173473cf1d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-113304Z.json",
+      "size_bytes": 4543,
+      "sha256": "63fdeb1ce573ccaaa19fcdd7736017250e8c6a07fd8e180c152921bc024c9bd3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-113304Z.txt",
+      "size_bytes": 1987,
+      "sha256": "8603c58e78cafadd0f8c4de8557a445365cf20a53a23731b6046c1ac2c06860b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-113807Z.json",
+      "size_bytes": 4542,
+      "sha256": "debed1cfb49bf378554891a92da39598d48b61a65a207d5367d6b3c440f4e6a5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-113807Z.txt",
+      "size_bytes": 1987,
+      "sha256": "ae992dbc2f400b189a35a1b02d2aedd448b8a15cd331c0b2987b27f4fc43d326"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-114309Z.json",
+      "size_bytes": 4542,
+      "sha256": "cbbf1a71643ed92d95912670c3e029b2be32abfa20902b04d32068df009a85ce"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-114309Z.txt",
+      "size_bytes": 1987,
+      "sha256": "dfc2bb09dd1bda8366100ca6cecc7f51edbddab568f65a50421553ebcacbad32"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-114812Z.json",
+      "size_bytes": 4541,
+      "sha256": "6bd22dcd04f9e7137ee94e964917f608bf9812ab6b752ef64be3562870f950fa"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-114812Z.txt",
+      "size_bytes": 1987,
+      "sha256": "0ea1d67b393fa2b3ca2c43bd71bce0fdd8e2ed84d64bede4911d1a14934eb8df"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-115314Z.json",
+      "size_bytes": 4541,
+      "sha256": "706c6933e0a81243d010fe72d19f8e71c8b364f61427880895642d83e1908792"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-115314Z.txt",
+      "size_bytes": 1987,
+      "sha256": "d1f47eeff0a5b813ca0646f582910345f9303b000a74302d07f989376482162b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-115816Z.json",
+      "size_bytes": 4542,
+      "sha256": "739f8c801d3aa61f06d3a1c485d0729f251b4b06fb1edc201a4a480160146930"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-115816Z.txt",
+      "size_bytes": 1987,
+      "sha256": "497d1637f4e7da2ee4f5068189a0cada840ec6c1374a8bec2b3ff865bfbf75fb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-120319Z.json",
+      "size_bytes": 4541,
+      "sha256": "a8f79e78dc53a846c0fae2e9d3a72ad8ee05440e3b0b5ee1d8a4259917087dc6"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-120319Z.txt",
+      "size_bytes": 1986,
+      "sha256": "442d4dad43b34314af49c74f279357b7854c8966fac19ec9057ce7102baa5193"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-120821Z.json",
+      "size_bytes": 4542,
+      "sha256": "a28571e3a93afeb8a0d74b61c88e5f10248743b4d1c8a8459584912e6c774014"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-120821Z.txt",
+      "size_bytes": 1986,
+      "sha256": "253b914654df4b6f26fcfe895b521167a903457c97e11fb13f60c5a5aa0918f3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-121324Z.json",
+      "size_bytes": 4542,
+      "sha256": "0b6d0744016f158ea81c2bb9c1042021455374e545372e35048d0d91d96c3b09"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-121324Z.txt",
+      "size_bytes": 1987,
+      "sha256": "0a56da20718d3021007d0d989a7e14340c693c2092c895bd9a651a7c1cd148de"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-121826Z.json",
+      "size_bytes": 4541,
+      "sha256": "08b66173add1ffa6984133e0ca44cc53330d92d6efb16487800abfd57f99ad23"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-121826Z.txt",
+      "size_bytes": 1987,
+      "sha256": "9afc028d41adee502f63fabb9b01143ccab8759fe9c7003ebf5037711b1a33ef"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-122329Z.json",
+      "size_bytes": 4542,
+      "sha256": "ca9600dd7e2c49fb8f6985219b599486770b686c0c7df1ef47a1f94a8136fc5d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-122329Z.txt",
+      "size_bytes": 1987,
+      "sha256": "fa223c9697b1ba76cac6ff7823fd92f87909c1160dffaf131bf6e814b249a824"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-122831Z.json",
+      "size_bytes": 4541,
+      "sha256": "9bba40eaf2bab324caaf21a0ad245d614fa37201e5d3dddd8ef2f6284617c907"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-122831Z.txt",
+      "size_bytes": 1987,
+      "sha256": "62e058ace565ea7af4d6868bda5ff41beec06df616d9871787d3b04d5f6bdd93"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-123334Z.json",
+      "size_bytes": 4542,
+      "sha256": "f1f5cdd139a3a3139a40e9179fa1ba408a00e5d258ad52e0e654cc5d0e2b4281"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-123334Z.txt",
+      "size_bytes": 1986,
+      "sha256": "1106966150b59c3fb8840292d90771f3494c4f2ec834c3c79a7766deff71e6fb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-123836Z.json",
+      "size_bytes": 4542,
+      "sha256": "ca70caa3b9aeef2d3feef91096906be8d8fb9284a4ad4cdccd9aaec853c35e69"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-123836Z.txt",
+      "size_bytes": 1986,
+      "sha256": "a7754a1bacf5f4939ff57476ace16bdd7132f640e48691f904d0cb512c68fbcf"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-124339Z.json",
+      "size_bytes": 4542,
+      "sha256": "fcc5417d0d85e3829efe88673245b36c26744042f40e4f75c1aae01de1b733ed"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-124339Z.txt",
+      "size_bytes": 1986,
+      "sha256": "f95b11259f25a3bbbcb8358ee5044808da20b5bd988463405c6524bc9fab73a4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-124841Z.json",
+      "size_bytes": 4542,
+      "sha256": "b41a108e33841804c325861ef6c69beb2952370b07d095275f59f6d5ad6f28ca"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-124841Z.txt",
+      "size_bytes": 1986,
+      "sha256": "1912d07e74cb53732e65a94882613029a42fcac08abfed5e77cefd46d714096c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-125344Z.json",
+      "size_bytes": 4542,
+      "sha256": "55673b029809752bba98a2ba7dac0644820dcf8e03b3c81559c26a0e49e16338"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-125344Z.txt",
+      "size_bytes": 1987,
+      "sha256": "4e149b5e5738e8207aff4d0c9e7b6feb262e0d0ca4d1481ce0600a13e323d827"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-125846Z.json",
+      "size_bytes": 4542,
+      "sha256": "8ada2ff701b1980cc498b6f8b81a53be8a3ceb3bcae3b4d1afb930c71a561533"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-125846Z.txt",
+      "size_bytes": 1986,
+      "sha256": "3a009b66f93698c8fbeaae08c132660804c179e44d08415460dbadb0dab8692c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-130349Z.json",
+      "size_bytes": 4542,
+      "sha256": "7539defd8804d40cca819425edf5039500326f101297d0820ef9e32c4d75eb5d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-130349Z.txt",
+      "size_bytes": 1986,
+      "sha256": "e992442f15c8fda03e3d29e910c549174b988aae32e988c01dfab9e2957ff188"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-130851Z.json",
+      "size_bytes": 4542,
+      "sha256": "8f450455e5b812042faa26036fcc82cceec949630e974276916ef1e2eea25d19"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-130851Z.txt",
+      "size_bytes": 1987,
+      "sha256": "6d68c9c408de12c2f3eb26d23aa92d238c764282468f4960afd349c06896f995"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-131354Z.json",
+      "size_bytes": 4541,
+      "sha256": "c30ff9c8d78d44388c1b96bc882d62475b6073befa9d5dbebfb2b3a486b54bfd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-131354Z.txt",
+      "size_bytes": 1987,
+      "sha256": "8de02e2932564d31d7d1671931b636ce5259debdaa0f9f5ac8a353e5c4677744"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-131856Z.json",
+      "size_bytes": 4542,
+      "sha256": "aa9111cd80a078b4d68b7243f394e0c1b9ef67a9deb9ed52c6dc60aae0184d69"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-131856Z.txt",
+      "size_bytes": 1987,
+      "sha256": "a7f6d20da1ce7d8351be44487265721a9b2ccee15115a563fb6004e51d54b1bf"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-132359Z.json",
+      "size_bytes": 4542,
+      "sha256": "22279667028f33767a0b527b83625a84147035dee06983a3a49e442810b56989"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-132359Z.txt",
+      "size_bytes": 1987,
+      "sha256": "a617f894e0db90c4cc31a457bd68ea428a55bb544c2dd71e398af7693f589b19"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-132901Z.json",
+      "size_bytes": 4541,
+      "sha256": "64c3fe8274278d27ef9ae68bac5e9acc5eb9362aa44deb1f15f1c7079e573be0"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-132901Z.txt",
+      "size_bytes": 1987,
+      "sha256": "66437dea883783b0654e4625f837c6b68a893eee4b8d321160c45b13b0ce46f4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-133404Z.json",
+      "size_bytes": 4542,
+      "sha256": "9da51338b0d32bd6db2850c396fa82847b82c5237de57ee0dfbf8a6762e28ab7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-133404Z.txt",
+      "size_bytes": 1987,
+      "sha256": "46a39730c7c63e75d38a6d3a418cbaba862652f84a2a0697ca1867a6a8017870"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-133906Z.json",
+      "size_bytes": 4542,
+      "sha256": "3c469950f61bb5c6bba947b3c46007509866890ef167b9c1ff660a13ad0d1d4c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-133906Z.txt",
+      "size_bytes": 1987,
+      "sha256": "4f40315dfa44de19e604e307903248220dbfec71ae99ea910ad47e8b90e1682c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-134409Z.json",
+      "size_bytes": 4542,
+      "sha256": "2712e7d8e6e94cf3f495ae1100c18d543e5acfc232067ffffdff6b48d5abaaa7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-134409Z.txt",
+      "size_bytes": 1987,
+      "sha256": "93bf6ec9674e57e6b273488c8959bd089cd687dfbf623a815d2e20d8713a8789"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-134911Z.json",
+      "size_bytes": 4542,
+      "sha256": "45e4c1f132fe7fd6456482ccfd4462afa58eb8a61247c4657b0e8bc29c19f97d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-134911Z.txt",
+      "size_bytes": 1987,
+      "sha256": "b5fc81169e8529519f1c3de667f3ee2ab04ac893615e5ecd51cc2c493f595cce"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-135414Z.json",
+      "size_bytes": 4542,
+      "sha256": "d772005f5af874ae7dd1fb7bd7af4038329d35bc765f277ebf44b28c040d9fdf"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-135414Z.txt",
+      "size_bytes": 1987,
+      "sha256": "385e38095154a33af9c81664774570ae06b3c028352670de8a526fbb8a1d7473"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-135916Z.json",
+      "size_bytes": 4541,
+      "sha256": "253ebf58956e8984e4d4074f69da3bc67fac719bfba6c12d5013ea8d6d45bc2c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-135916Z.txt",
+      "size_bytes": 1986,
+      "sha256": "891e24c8896a0b9c7cbf091605e76081c7e9c68e00db27ea2ea45d982e61ad29"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-140419Z.json",
+      "size_bytes": 4542,
+      "sha256": "fb1d1d1729bb2b49a1580cca4583e0b788537a6f158f5815a8e450bee12ccbc4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-140419Z.txt",
+      "size_bytes": 1986,
+      "sha256": "d182cb99de6958636799fefa1adc79a045318de9fc9b9f25583e24e38da0cf95"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-140921Z.json",
+      "size_bytes": 4542,
+      "sha256": "f4ec8aaa7196a6437c5f2a4d7730e4e81037fdc8c7d30f91573af28a0c52b288"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-140921Z.txt",
+      "size_bytes": 1987,
+      "sha256": "454930e67ae53d1f1f3c5f75160f7bbf7483f60a9c1dea539adcf54271b2f122"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-141424Z.json",
+      "size_bytes": 4542,
+      "sha256": "a69741bc3e0a3d54b2b9358e869928979fcab8c32920edcb5a90b8e97f34ce77"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-141424Z.txt",
+      "size_bytes": 1987,
+      "sha256": "4dfce2a59b8747fe119a614f0b0276a0b84a3bf795f48950b98f3e3c9c0167cc"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-141926Z.json",
+      "size_bytes": 4542,
+      "sha256": "7822d25a1ab6989bc9f061ca855eb2d837350dbde6c9a04c8114792f88b09e9a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-141926Z.txt",
+      "size_bytes": 1987,
+      "sha256": "0de4b159d796a1e02319219890e20d5309ac465edb233e4c56b97955cfee5dc2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-142429Z.json",
+      "size_bytes": 4542,
+      "sha256": "3a9368f714484b6406aea5a489f5c1684d106870187a0960f8e28e3fc1896b1d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-142429Z.txt",
+      "size_bytes": 1987,
+      "sha256": "fc609e869cd66f0594c88305337813757ab994a4543bf0b603ba062dbb46f1c8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-142931Z.json",
+      "size_bytes": 4542,
+      "sha256": "640d9c510d5cf3034b1c368686513d8c73a8b04d5f11cb53257c67a00589435d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-142931Z.txt",
+      "size_bytes": 1987,
+      "sha256": "6e3525685431ab4e0c3e7afdb6093e658f5185a2c02902948eb4b11125684929"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-143034Z.json",
+      "size_bytes": 102220,
+      "sha256": "a8c65392efe1cc999c7553e1a77a82f9a4eec3550c5fe77f04b7dd53dce38596"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-143034Z.txt",
+      "size_bytes": 1804,
+      "sha256": "ac786e3bf569058eadfe47a9a704a8c6e895917b75b026a31bc50fea20f45ffd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-143537Z.json",
+      "size_bytes": 516973,
+      "sha256": "7f2f0c28e1497d631393db49a6c807f25b6edb403a584c50f1a824c1286a8f38"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-143537Z.txt",
+      "size_bytes": 1805,
+      "sha256": "56b8b09d0458e7936451aba6a3a318825b111fd2d37de160a1bfc557ef795bda"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-144041Z.json",
+      "size_bytes": 523725,
+      "sha256": "fc3ff7fd748d28dfca76310d644f13553761fe436ee068e832bedd574a3fe667"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-144041Z.txt",
+      "size_bytes": 1805,
+      "sha256": "669076e7a8b24429dc2dfd4eb6720baf52a0e814711530bd8712c054d2dd5e56"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-144544Z.json",
+      "size_bytes": 524376,
+      "sha256": "67975aa2ec01f9dabca8eb959e40ac88b35a4661d28ec3093c5da280f4e15822"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-144544Z.txt",
+      "size_bytes": 1805,
+      "sha256": "260f860117699c6e401db0cb2251713ae077b0481307dc0722f10753ed58163a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145048Z.json",
+      "size_bytes": 530491,
+      "sha256": "c42ea2fed834869cd9579dbff526901dcdfc277a021a2cb071344a7238d872ec"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145048Z.txt",
+      "size_bytes": 1806,
+      "sha256": "87af0f0a10eabc8b5cff74b5bcd46da579ef526505b0471f1c2eb865be48f2a1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145152Z.json",
+      "size_bytes": 530736,
+      "sha256": "b970b1eb6eb31eea34187992fdd7c9efed265eace5bc2427c1f5c7e450d1ded0"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145152Z.txt",
+      "size_bytes": 1804,
+      "sha256": "f27484d9501d43fdb7c9103ce83abc5ecacec8af9852cbd59c3de5c1b820249e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145254Z.json",
+      "size_bytes": 529603,
+      "sha256": "f2caaad66df46884e9b6ae95fa9c2c59e4328b87d5102ba7db3e55368432f1ed"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145254Z.txt",
+      "size_bytes": 1805,
+      "sha256": "8c500d159c65fc69d6738a3d6fda77c3ba3634d4ce4a9919b6beff882c8a5bc2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145557Z.json",
+      "size_bytes": 518126,
+      "sha256": "7442d8e3fd3b651afbf20e07e13cc651c6bb6aab2ab87fdd749d57892f8d6311"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-145557Z.txt",
+      "size_bytes": 1805,
+      "sha256": "49616cda6bb4e5241f069d6131fa4ddd45be78939937f43091b722249416698d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-150101Z.json",
+      "size_bytes": 512222,
+      "sha256": "79784236e8728ff4ec208828bd8bbf3b7304ca8de236fc33c47647de538c8487"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-150101Z.txt",
+      "size_bytes": 1804,
+      "sha256": "57dc9825ec05161911c0bdbd2738bbfab12dcdbafb655257c6e7c1047937e5ff"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-150604Z.json",
+      "size_bytes": 517038,
+      "sha256": "6b8fba09063e92cfce4040260c2b1021c4d5bbf9af0f039a0c748140ed6c1523"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-150604Z.txt",
+      "size_bytes": 1803,
+      "sha256": "baf362de19da7b57e20d8592d7df36afa5a8d2ca103255f3d560baedaf1a6d54"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-151108Z.json",
+      "size_bytes": 525227,
+      "sha256": "fb4521662536a4f4b70b6ed44bccb4cb758f9e80fcce472665d5689525c11f70"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-151108Z.txt",
+      "size_bytes": 1808,
+      "sha256": "e799ccb9ff8a69fdc04595a235f48f830f24b57e9bcbc5cd91610821aad28ce8"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-151611Z.json",
+      "size_bytes": 533613,
+      "sha256": "41420ab749e39676771eebb868d35c6ff59e38dccab5e3d34f9839bbec1b127f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-151611Z.txt",
+      "size_bytes": 1808,
+      "sha256": "a6d7b0deab94c21ebd1a6203efbcd403604b0131a0dcc086a698d17ddc7c436e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-152115Z.json",
+      "size_bytes": 533621,
+      "sha256": "e6dcffbf68bdfb6f5e40ba3a7bd7116909bee205e636d9cbc083a35e34d61f59"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-152115Z.txt",
+      "size_bytes": 1808,
+      "sha256": "2d8c7f1e973ce021b796ba9aea111ab70d380fb3d8b078ee829a338938885d7f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-152618Z.json",
+      "size_bytes": 534055,
+      "sha256": "3c5fda4f2706d1b366e177b4a5dae824e50701d5f31098d5477d418762e01c0f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-152618Z.txt",
+      "size_bytes": 1807,
+      "sha256": "05968ee0fa62d202dcd1f1c244d3f1d75606c559f104f692e3907509747e692e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-153122Z.json",
+      "size_bytes": 534466,
+      "sha256": "6fb6f7399b418325166b56714c4c3b7b8b5135744531cacc9b9fd7a487c2f9bc"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-153122Z.txt",
+      "size_bytes": 1807,
+      "sha256": "a8879f51fb108eb9793e5412d9be965c93df4874e1a7fe2dcb84d6b63805878d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-153625Z.json",
+      "size_bytes": 535219,
+      "sha256": "02294960dd58538f0a22ba2dab4ce1af84ff24728efd6a7fa4c7092d7a3d1af2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-153625Z.txt",
+      "size_bytes": 1806,
+      "sha256": "0f81a0fb1ef377a36a52e45c68706a33236facd0cd357695e1059b8835322b0f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-154129Z.json",
+      "size_bytes": 535604,
+      "sha256": "5c8ba348ced1760adb109b04a96b6bc2cb128b2e8fd12097973e5c18c1be410a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-154129Z.txt",
+      "size_bytes": 1808,
+      "sha256": "4310e6a45b2638b2fe017c5581111ff65e78fb71640ccb8bc379d3d93acce63e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-154632Z.json",
+      "size_bytes": 535800,
+      "sha256": "35a639c519d63a010bcace69a3410a356e832acfd3ce04c3069e95bc2c6a99ef"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-154632Z.txt",
+      "size_bytes": 1806,
+      "sha256": "2bd39f369d1c6d75b6f5384067def0d16e33fb69de5e0cba7efaff9d3002a70a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-155135Z.json",
+      "size_bytes": 535294,
+      "sha256": "8cbfd69404648fc7eb0e37de0c9abcddcd32f381789afbb63e8ae06438b13dae"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-155135Z.txt",
+      "size_bytes": 1805,
+      "sha256": "dd673a2d70b8be60f741a9878aec4c6cefdf73da4ac803b55e528428679b80b0"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-155639Z.json",
+      "size_bytes": 535119,
+      "sha256": "1162d2e1f585138420ae2580ae4712ba5d6abe72f985d8328461c0162dafd633"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-155639Z.txt",
+      "size_bytes": 1803,
+      "sha256": "e31484788483a12070e090bd5d6680437ccf380b13054e05293636b87a7e3e04"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-160142Z.json",
+      "size_bytes": 535791,
+      "sha256": "7a6fd81d2c7691f15feec528753a5049c63e2af76c7097b228f946982adfc397"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-160142Z.txt",
+      "size_bytes": 1805,
+      "sha256": "f98f5d2781b0e657d7b7164607299835ef3b285da1f0024554c338f78778cde7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-160646Z.json",
+      "size_bytes": 535557,
+      "sha256": "515bae1ec103044d911fd9e483768c6792b26011e87b0251e2ae4f54ac56ef59"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-160646Z.txt",
+      "size_bytes": 1804,
+      "sha256": "41c4532e0924fe40f2fe8dcafeefabacc7f426c581a0cff09968679a927e33cb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-161150Z.json",
+      "size_bytes": 535395,
+      "sha256": "b0a30944c4d0b44dd69b0c1bd37b1c488902b82daf192d124d67b43976f91031"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-161150Z.txt",
+      "size_bytes": 1803,
+      "sha256": "94de87341b2ac764206404bc9e7ffbece319c6fd4cda2174875b224e9b991a35"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-161653Z.json",
+      "size_bytes": 535428,
+      "sha256": "6efe4923d79bc8cfb272ca981675f050ee86be20ca0a94a51dc04de4e3e9c1a4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-161653Z.txt",
+      "size_bytes": 1805,
+      "sha256": "7f68ba76b0dfc079bda386f4d3e3b2b76afc92da66c1f06432223461c3c6462c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-162157Z.json",
+      "size_bytes": 535308,
+      "sha256": "b681e4e1fb8c229e2458fee8019fd6afe30a1f8fc6c97dc0da153c73e3bd5975"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-162157Z.txt",
+      "size_bytes": 1804,
+      "sha256": "ef1782a10b81ee46997b7c42603c7e3e88620dec6ad76c2f380cdf9443db4021"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-162700Z.json",
+      "size_bytes": 536056,
+      "sha256": "e884af03f4afc9568a5fcfaa3b8eb59990ae119334f7deb4247704c82e365895"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-162700Z.txt",
+      "size_bytes": 1805,
+      "sha256": "098e629659db11db35ccf129de4e0586467063b548c60764ddf8d2f4b3aafe25"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-163204Z.json",
+      "size_bytes": 538182,
+      "sha256": "44301d3e63c27625b1801157e6a27d910fe7e4d09453d9f0b3967c36c5a21171"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-163204Z.txt",
+      "size_bytes": 1805,
+      "sha256": "c0007c74734f4c9d68923eb937b3ba6500fecf5a885b9b1f2b12ed657fdf4490"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-163707Z.json",
+      "size_bytes": 538538,
+      "sha256": "4f8f279e5281f5099bd78fd65e581dfae7e9ae0bb00d849d0eb71a3e78af7195"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-163707Z.txt",
+      "size_bytes": 1804,
+      "sha256": "2069916f938e5aa277dbf6af1886a4c675289af2020373ac8d2882a719028f12"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-164211Z.json",
+      "size_bytes": 538245,
+      "sha256": "ff314e39be15daccd5604719cf0bafe6f3efe5a6acea437852cb459dce5accdd"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-164211Z.txt",
+      "size_bytes": 1805,
+      "sha256": "923e2eb32fbd38199bbac09fba0a1f338d74b9176e89b857c7f5a699c6f23522"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-164714Z.json",
+      "size_bytes": 538465,
+      "sha256": "f972da8715ac90132dbf5216e3e653e6892b4bee9a05d353805614eb39b2c534"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-164714Z.txt",
+      "size_bytes": 1805,
+      "sha256": "94981ede84ace9f50ed83ab446a14b65e45216d1de9b3b096a7fe613510c7365"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-165218Z.json",
+      "size_bytes": 539249,
+      "sha256": "a78e4c0123ec3b4c70b2dd2301ff8f44fd4eaa0376a4bfaa4ea9df933ef0d59a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-165218Z.txt",
+      "size_bytes": 1803,
+      "sha256": "9d9711e9945a4070adf67d7a13d6b16a89abc37aa3810014b1a97d9f6e765760"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-165721Z.json",
+      "size_bytes": 540132,
+      "sha256": "8ee885498bd6efac542f707071db71be56e23ec86ca528eee30f927ed949c285"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-165721Z.txt",
+      "size_bytes": 1805,
+      "sha256": "6d9b6cb66d23d82519ba0b07737cfc96b82d295cc55c540655d8c390887940b7"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-170225Z.json",
+      "size_bytes": 539439,
+      "sha256": "6b80298c817ffcc4e4a0ca30281de0c86b7b3825be261c381c07db337ee1e274"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-170225Z.txt",
+      "size_bytes": 1804,
+      "sha256": "fdc0942b19de2dc180f971b9bbac2b5b5b61397763a57666e7253698b2bb23bf"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-170728Z.json",
+      "size_bytes": 539831,
+      "sha256": "f83ab6e39f60a588e9096fb4e4888ade8570ef162c98e6b169d2297e6b8ca341"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-170728Z.txt",
+      "size_bytes": 1804,
+      "sha256": "53ebfc6295f5ced2bc744fa6cba05b4b8def158ed5b23f4f133769f3f39a4107"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-171232Z.json",
+      "size_bytes": 539661,
+      "sha256": "06382c1eb186827b87b4564eb1faf302ffbe5a0236b3d6397ea177e64e3ffc4e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-171232Z.txt",
+      "size_bytes": 1803,
+      "sha256": "a8266de9e36cbdd380c107efdf23d6a78b4421bb49498155264340244eae6d64"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-171735Z.json",
+      "size_bytes": 539993,
+      "sha256": "767eda9b7fb3a70c948b18ae7c1211b7a4bdc7ace09cc1f66845f04ae6d32808"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-171735Z.txt",
+      "size_bytes": 1804,
+      "sha256": "476565e6e97e7e395968f6d54cbec240ef2bafda05ea56e617d682a81a9d7815"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-172039Z.json",
+      "size_bytes": 540731,
+      "sha256": "c380b256d7b5ff2ce378bc011ad4c930ee0fd2fd66216c1ce52a7533001dc2ee"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-172039Z.txt",
+      "size_bytes": 1985,
+      "sha256": "0f72bf469e61b04de8e8d7af9f78bed6e32437c94c85d6332a5080fcac7c269e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-172541Z.json",
+      "size_bytes": 537235,
+      "sha256": "c418ded9cd934bd3a4d2d8a64da2ed29cbb857db130b52be54356b9b070f8c20"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-172541Z.txt",
+      "size_bytes": 1985,
+      "sha256": "36f32273ce1d2cc69139bc9fe18357900ac81b6f19fd3a87279c8b70492d4c73"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-173044Z.json",
+      "size_bytes": 537252,
+      "sha256": "49c611ba37401ebfd0f0cb2481ae177f58c24733278987c5dc06254466bd9525"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-173044Z.txt",
+      "size_bytes": 1986,
+      "sha256": "b5ca8a565cbc4a96bf85af3893a845f5425b877259f7e7b874c39b9d07c72453"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-173546Z.json",
+      "size_bytes": 537116,
+      "sha256": "512a27f729b81e4645006bafd7b651bc6f00c34cbec824d7cdfd69571e6bd129"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-173546Z.txt",
+      "size_bytes": 1986,
+      "sha256": "53b9ec344764b793ab8712e6e075674639c6a2b89fb1cc25f26298d22db6a9af"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-174049Z.json",
+      "size_bytes": 536609,
+      "sha256": "d4e0c8fa44a7bccae1666fef6c3f3ba3a97242933db3712e22d83494a0dd9ec9"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-174049Z.txt",
+      "size_bytes": 1986,
+      "sha256": "ae74eaf81affa4636d5721ba84f9cce1700539b123473e3a92b4ea59eb3e647f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-174551Z.json",
+      "size_bytes": 536620,
+      "sha256": "0f852454d295d34fd19211c1d9f6f4589440f82a5d702c393f2f82134efbafcf"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-174551Z.txt",
+      "size_bytes": 1986,
+      "sha256": "263cc677d0794468ed48276e6385a2faa3f463012e331474ce2af85ac144d19e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-175054Z.json",
+      "size_bytes": 536617,
+      "sha256": "02d62fea7c2d5b17d5e4770134a4837689fe980d2297c32d0b3efc83dbc6f30c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-175054Z.txt",
+      "size_bytes": 1986,
+      "sha256": "e46f48aa0d700243b899e59374db37741e4119c4b73dd8b1289d1db550597432"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-175556Z.json",
+      "size_bytes": 536629,
+      "sha256": "55d8c09d4661172a56674bc707d1390a062155b57afaa8edcfa79bb3d69359eb"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-175556Z.txt",
+      "size_bytes": 1986,
+      "sha256": "87548100c1ac53ccd4ec83b21b1413ad048c0287e8a02cc83d443249ed0b5335"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-180059Z.json",
+      "size_bytes": 536639,
+      "sha256": "55ed88d2baaae0efa6c5a8cb7084cf0644be8a331571ae563d0548efcb28d73f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-180059Z.txt",
+      "size_bytes": 1985,
+      "sha256": "82e5b37b0144651840b8cc6e1f57a47cf4b690b106738e10f9afb0994040183b"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-180601Z.json",
+      "size_bytes": 536641,
+      "sha256": "aac8d89dec4c0ea3c58a1ce47655a30aead487644b8db7f543c4f226d3e271b3"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-180601Z.txt",
+      "size_bytes": 1985,
+      "sha256": "9e9ee44030672dc36cda933c8b670eb6fe47cbf31f5ad18f1e6d156ae32f5393"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-181104Z.json",
+      "size_bytes": 536629,
+      "sha256": "0ff0fd4a128d4f5199f5f3b57d7d277a425ab94594ebeae10ee4b091bab52efe"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-181104Z.txt",
+      "size_bytes": 1986,
+      "sha256": "d5c900a82bae042448c0a73e99ae1572710cd68bb4015d849456e56c4ae56859"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-181606Z.json",
+      "size_bytes": 536636,
+      "sha256": "694c3aef3dd6cd126a69107e56432e6341ef2ea8318a98236cf00a00e36298b2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-181606Z.txt",
+      "size_bytes": 1986,
+      "sha256": "03cee3b591e07f6178ab00044c005f4b4a38eaacb279ec9db562dfbe4104c74f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-182109Z.json",
+      "size_bytes": 536616,
+      "sha256": "df010944cd6bfac4273773b54ae89be1a5cbd90112e3b2f2a2ee0f68c5624d3e"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-182109Z.txt",
+      "size_bytes": 1986,
+      "sha256": "da00f51abc156915b8e088a8056d6902fd1f3aaa25e029a47a91fae0ec490d7c"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-182611Z.json",
+      "size_bytes": 536639,
+      "sha256": "e592084ab351c8e50d044d0a5fe4d7b818d7f203c701a4c7806845dc7c72df39"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-182611Z.txt",
+      "size_bytes": 1986,
+      "sha256": "9093d5a60dae2d3f4f55d1562339a3435a415226c6184be04f4edb637b3ed668"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-183114Z.json",
+      "size_bytes": 536653,
+      "sha256": "7e3d8d32510a1ef3198fc34eb6835fcdfb4935b08883275a49c4757c4c1a1d49"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-183114Z.txt",
+      "size_bytes": 1986,
+      "sha256": "33efe6e9f512bff0bcb2a1270842a1c89728ab34c278852ab82574da873952da"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-183616Z.json",
+      "size_bytes": 536635,
+      "sha256": "d1cd27ec39a29d0ab94e096f8ba8578b3a769cd88318d02ae8cab58ca348eba9"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-183616Z.txt",
+      "size_bytes": 1986,
+      "sha256": "5da4ee4bd2156366033bcdf2681eba692a51b363f4b9fe9e940f2fa5142d78f5"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-184119Z.json",
+      "size_bytes": 536636,
+      "sha256": "8228ef1b92ac2f86768c1564ba46c1c77bc5eb404ee4bae777ca86997797e247"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-184119Z.txt",
+      "size_bytes": 1986,
+      "sha256": "aebe58efe7bd59c649476471c9c47c10b2cf78d9481ed5cd306153a39fe9740d"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-184621Z.json",
+      "size_bytes": 536648,
+      "sha256": "33169ffd693158d2a6b92d280fdc1347262dc88c1d8a6abc1ed28feacad4d555"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-184621Z.txt",
+      "size_bytes": 1986,
+      "sha256": "2ed2480630796cb9ab2317f49bde1c0c80260ca66d31a873a45a935abab547a1"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-185124Z.json",
+      "size_bytes": 536631,
+      "sha256": "9a4ef9c8476647528dccc18a834fbed13e8dca69e26eabf13ea618d47f322e72"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-185124Z.txt",
+      "size_bytes": 1986,
+      "sha256": "1fb41cdc5246b27720d9ce5e8a906625bfd7becca2dd0f26e425fbe813fc89fc"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-185627Z.json",
+      "size_bytes": 536640,
+      "sha256": "9cb6f3a9f4caaec43747af582e5629019942e7d767931be65dca92fa83201ac2"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-185627Z.txt",
+      "size_bytes": 1986,
+      "sha256": "f4a6a7f18feac12c7a9c5cc62d9c988e018538b4d4b371e843550cb0d70e28ee"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-190129Z.json",
+      "size_bytes": 536665,
+      "sha256": "7d0c356ebe0bcdba21dd313ab1f7a27b094ad79cc4e5c2c805b2993db891fc6f"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-190129Z.txt",
+      "size_bytes": 1985,
+      "sha256": "72611cc6b8b88246dbe90fcbf645f99d7f845a68cf6e304323c35d41e2ac1d3a"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-190632Z.json",
+      "size_bytes": 536654,
+      "sha256": "49ed9c3696b7f0d4af7e412ed0385a64b0fb5a64c757fb4cc88f8d82d401c6b4"
+    },
+    {
+      "path": "experiments/feldtest-mittweida-20261107/status/20261107-190632Z.txt",
+      "size_bytes": 1985,
+      "sha256": "22addfe1d00887f9a5f691e78bcdb737e51835a22883ece2e6d8219da3333e95"
+    }
+  ]
+}

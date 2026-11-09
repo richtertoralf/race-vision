@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>race-vision · Videosichtung</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/race-vision.css">
 </head>
-<body>
+<body class="review">
 
 <aside id="sidebar">
   <header>
@@ -20,10 +20,10 @@
     <button class="filter" data-filter="ungeeignet">Ungeeignet</button>
   </nav>
   <nav id="coverage-filters" title="Sichtungsgrad der Ground-Truth-Bewertung">
-    <button class="cfilter is-active" data-coverage-filter="alle">Sichtung: alle</button>
-    <button class="cfilter" data-coverage-filter="none">nicht</button>
-    <button class="cfilter" data-coverage-filter="partial">teilweise</button>
-    <button class="cfilter" data-coverage-filter="complete">vollständig</button>
+    <button class="filter is-active" data-coverage-filter="alle">Sichtung: alle</button>
+    <button class="filter" data-coverage-filter="none">nicht</button>
+    <button class="filter" data-coverage-filter="partial">teilweise</button>
+    <button class="filter" data-coverage-filter="complete">vollständig</button>
   </nav>
   <div id="videolist"></div>
   <footer>
@@ -103,12 +103,12 @@
             Alle Tracks des Laufs <span id="gt-all-count" class="hint"></span>
           </div>
           <div class="gt-row" id="gt-all-filters">
-            <button class="tfilter is-active" data-track-filter="alle">alle</button>
-            <button class="tfilter" data-track-filter="open">nicht bewertet</button>
-            <button class="tfilter" data-track-filter="judged">bewertet</button>
-            <button class="tfilter" data-track-filter="provisional">provisional</button>
-            <button class="tfilter" data-track-filter="confirmed">confirmed</button>
-            <button class="tfilter" data-track-filter="athlete">athlete</button>
+            <button class="filter is-active" data-track-filter="alle">alle</button>
+            <button class="filter" data-track-filter="open">nicht bewertet</button>
+            <button class="filter" data-track-filter="judged">bewertet</button>
+            <button class="filter" data-track-filter="provisional">provisional</button>
+            <button class="filter" data-track-filter="confirmed">confirmed</button>
+            <button class="filter" data-track-filter="athlete">athlete</button>
           </div>
           <ul id="gt-all" class="gt-list gt-scroll"></ul>
         </div>

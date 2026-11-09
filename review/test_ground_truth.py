@@ -195,7 +195,7 @@ class DarstellungTestCase(unittest.TestCase):
     """
 
     def setUp(self) -> None:
-        self.css = (STATIC / "style.css").read_text(encoding="utf-8")
+        self.css = (STATIC.parent.parent / "racevision" / "static" / "race-vision.css").read_text(encoding="utf-8")
         self.html = (STATIC / "index.html").read_text(encoding="utf-8")
         self.js = (STATIC / "app.js").read_text(encoding="utf-8")
 

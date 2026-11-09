@@ -122,7 +122,8 @@ class TestLiveMonitor(unittest.TestCase):
     def test_static_view_and_existing_json_share_the_server(self):
         for path, content in (("/monitor", "text/html"), ("/", "text/html"),
                               ("/monitor/monitor.js", "text/javascript"),
-                              ("/monitor/monitor.css", "text/css")):
+                              ("/monitor/race-vision.css", "text/css"),
+                              ("/monitor/common.js", "text/javascript")):
             with self.subTest(path=path), self.get(path) as response:
                 self.assertIn(content, response.headers["Content-Type"])
                 self.assertEqual(response.headers["Cache-Control"], "no-store")

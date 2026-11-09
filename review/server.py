@@ -42,6 +42,9 @@ RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
 
 HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
+# Shared with the live monitor; one copy in the installed package.
+SHARED_STATIC_DIR = HERE.parent / "racevision" / "static"
+SHARED_STATIC = {"common.js"}
 
 # Damit "import groundtruth" auch beim Start aus einem anderen Verzeichnis
 # funktioniert.
@@ -1003,9 +1006,10 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def serve_static(self, name: str) -> None:
-        target = (STATIC_DIR / name).resolve()
+        root = SHARED_STATIC_DIR if name in SHARED_STATIC else STATIC_DIR
+        target = (root / name).resolve()
         try:
-            target.relative_to(STATIC_DIR)
+            target.relative_to(root.resolve())
         except ValueError:
             self.send_error_json(HTTPStatus.FORBIDDEN, "ungültiger Pfad")
             return

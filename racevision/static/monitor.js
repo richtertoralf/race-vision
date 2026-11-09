@@ -1,5 +1,5 @@
 "use strict";
-const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const NS="http://www.w3.org/2000/svg";
 const neutralConfig=()=>({version:1,areas:[],motion_window:1,min_observation:.3,max_gap:1});
 let config=neutralConfig();
 const wholeFrameId='whole-frame-direction';
@@ -9,9 +9,8 @@ let overlayRun=null,overlayEpoch=0,overlayBusy=false,overlayLastRequest=0,overla
 let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false,sessionCommandPending=false,templateDeletePending=false;
 const area=()=>config.areas.find(a=>a.id===selected);
 const note=(text,error=false)=>{$("notice").textContent=text;$("notice").title=text;$("notice").classList.toggle("error",error);};
-async function api(route,data){const r=await fetch(`/api/v1/capture/${route}`,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j;}
+const api=(route,data)=>request(`/api/v1/capture/${route}`,data);
 const safely=fn=>async(...args)=>{try{await fn(...args);}catch(e){note(e.message,true);}};
-function el(tag,text,parent){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;}
 function svg(tag,attrs){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);$("overlay").append(e);return e;}
 function xy(e){const r=$("overlay").getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];}
 function draw(){

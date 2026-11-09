@@ -71,7 +71,8 @@ Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
 `/monitor` ist der einzige reguläre GUI-Endpunkt. `/` und `/monitor/` antworten
 auf GET/HEAD mit HTTP 302 und `Location: /monitor`. `/capture`, `/capture/` und
 alte Capture-Asset-Adressen sind entfernt (GET 404, HEAD 405); keine Weiterleitung.
-Nur `monitor.html`, `monitor.css` und `monitor.js` liefern die Oberfläche.
+Nur `monitor.html`, `monitor.css`, `monitor.js` und das mit der Review-Anwendung
+geteilte `common.js` liefern die Oberfläche.
 Die internen `/api/v1/capture/*`-Endpunkte bleiben bestehen. Bedienung:
 [Erfassungsbereiche](CAPTURE_REGIONS.md).
 `monitor/frame.jpg` bleibt der kompatible Endpunkt des optionalen externen

@@ -27,7 +27,8 @@ API_VERSION = "1"
 STATIC = Path(__file__).resolve().parent / "static"
 MONITOR_FILES = {"/monitor": ("monitor.html", "text/html; charset=utf-8"),
                  "/monitor/monitor.css": ("monitor.css", "text/css; charset=utf-8"),
-                 "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8")}
+                 "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8"),
+                 "/monitor/common.js": ("common.js", "text/javascript; charset=utf-8")}
 GUI_REDIRECTS = {"/": "/monitor", "/monitor/": "/monitor"}
 
 

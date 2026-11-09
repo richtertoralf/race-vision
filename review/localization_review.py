@@ -83,15 +83,6 @@ def merge_athlete_population(
     return effective
 
 
-def population_breakdown(effective: dict[int, dict]) -> dict[str, int]:
-    """Die vier Kategorien aus der Diskussion, als Zaehlung."""
-    counts = {ORIGIN_AUTOMATIC: 0, ORIGIN_CONFIRMED: 0, ORIGIN_ADDED: 0}
-    for row in effective.values():
-        counts[row["origin"]] += 1
-    counts["effective_total"] = len(effective)
-    return counts
-
-
 # ---------------------------------------------------------------------------
 # Menschliche Ground Truth zusammenfuehren (live-Sitzung + migrierte Labels)
 # ---------------------------------------------------------------------------

@@ -53,16 +53,15 @@ class TestPopulationMerge(unittest.TestCase):
         eff = lr.merge_athlete_population({1: "spectator"}, {})
         self.assertNotIn(1, eff)
 
-    def test_breakdown_zaehlt_alle_kategorien(self):
+    def test_herkunft_aller_kategorien(self):
         eff = lr.merge_athlete_population(
             {1: "athlete", 2: "athlete", 3: "unknown"},
             {2: "athlete", 3: "athlete"},
         )
-        counts = lr.population_breakdown(eff)
-        self.assertEqual(counts["effective_total"], 3)
-        self.assertEqual(counts[lr.ORIGIN_AUTOMATIC], 1)
-        self.assertEqual(counts[lr.ORIGIN_CONFIRMED], 1)
-        self.assertEqual(counts[lr.ORIGIN_ADDED], 1)
+        self.assertEqual(
+            sorted(row["origin"] for row in eff.values()),
+            sorted([lr.ORIGIN_AUTOMATIC, lr.ORIGIN_CONFIRMED, lr.ORIGIN_ADDED]),
+        )
 
 
 class TestLoadHumanRoles(unittest.TestCase):

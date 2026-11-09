@@ -48,7 +48,7 @@ function startJudge(mode) {
   for (const node of document.querySelectorAll("[data-mode]")) {
     if (node.dataset.mode === mode.name) node.hidden = false;
   }
-  $("ann-side").classList.toggle("single", mode.name !== "annotate");
+  $("judge-side").classList.toggle("single", mode.name !== "annotate");
   $("judge-jump-hint").textContent = mode.jumpHint || "";
   $("judge-next-open").textContent = mode.nextOpenLabel;
   if (mode.hint) $("shortcut-hint").textContent = mode.hint;

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="/static/race-vision.css">
 </head>
 <body class="review">
-<main id="ann-app">
-  <header id="ann-header">
+<main id="judge-app">
+  <header id="judge-header">
     <div>
       <h1><span id="judge-title"></span> <span id="ann-set-name" class="ann-set-name"></span></h1>
       <div id="ann-subtitle" class="hint" data-mode="annotate" hidden>
@@ -23,13 +23,13 @@
         der Link zur Videostelle.
       </div>
     </div>
-    <a href="/" class="loc-jump">zurück zur Videosichtung</a>
+    <a href="/" class="back-link">zurück zur Videosichtung</a>
   </header>
 
-  <div id="ann-progress" class="hint"></div>
+  <div id="judge-progress" class="hint"></div>
 
-  <div id="ann-body">
-    <div id="ann-stage">
+  <div id="judge-body">
+    <div id="judge-stage">
       <div data-mode="annotate" hidden>
         <div id="ann-canvas-wrap">
           <img id="ann-image" draggable="false" alt="">
@@ -54,10 +54,10 @@
       </div>
     </div>
 
-    <div id="ann-side">
-      <div class="ann-col">
+    <div id="judge-side">
+      <div class="judge-col">
         <div data-mode="annotate" hidden>
-          <details class="field ann-guide ann-fold" id="ann-guide" hidden>
+          <details class="field ann-guide judge-fold" id="ann-guide" hidden>
             <summary>So wird annotiert</summary>
             <div id="ann-set-description" class="hint" hidden></div>
             <ol>
@@ -71,11 +71,11 @@
           </details>
           <div class="field">
             <label>Bildzustand</label>
-            <div id="ann-states" class="loc-states"></div>
+            <div id="ann-states" class="choices"></div>
           </div>
           <div class="field" id="ann-tags-field">
             <label id="ann-tags-label">Einordnung</label>
-            <div id="ann-tags" class="loc-states"></div>
+            <div id="ann-tags" class="choices"></div>
           </div>
         </div>
         <div id="hr-questions" data-mode="holdout" hidden></div>
@@ -96,7 +96,7 @@
           </div>
         </div>
 
-        <details class="field ann-fold">
+        <details class="field judge-fold">
           <summary>Direkt zu</summary>
           <div class="field">
             <div class="gt-row">
@@ -112,7 +112,7 @@
         </details>
       </div>
 
-      <div class="ann-col" data-mode="annotate" hidden>
+      <div class="judge-col" data-mode="annotate" hidden>
         <div class="field">
           <label>Boxen <span class="tag" id="ann-box-count"></span></label>
           <ul id="ann-box-list" class="gt-list gt-scroll"></ul>

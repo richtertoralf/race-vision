@@ -77,7 +77,7 @@ Insbesondere gilt:
 * Es gibt **keine Warnung**, weil eine Sichtung unvollständig ist.
   Unvollständig ist der Normalfall.
 
-In der Oberfläche steht „noch nicht bewertet“ deshalb gedämpft und nicht in
+In der Oberfläche steht „noch nicht beurteilt“ deshalb gedämpft und nicht in
 einer Warnfarbe. Es ist eine Feststellung, kein Mangel.
 
 ---

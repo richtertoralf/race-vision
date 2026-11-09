@@ -16,6 +16,7 @@ den verlinkten Berichten.
 | Linda 24.10.: Run `20261024T130736-b2b863` (Verbindungstest, 4 min, keine Tracks) | Git LFS `artifacts/linda-vortag-20261024-run.tar.zst` | siehe unten |
 | Mittweida 07.11.: drei Runs, Logger-Zeitleiste `runs.jsonl`, Statusschnappschüsse, Journale, Stills, `SHA256SUMS` | Git LFS `artifacts/feldtest-mittweida-20261107-rohdaten.tar.zst` | siehe unten |
 | Mittweida 07.11.: Auswertung, Skripte, abgeleitete JSON | `review/feldtest_mittweida/20261107/` (PR #85) | Git |
+| Systemjournale (race-vision, mediamtx; Linda 23.–25.10., Mittweida ganzer 07.11.), `race-vision.yml`, `mediamtx.yml`, Konfigurationsversionen und quellbezogene Einstellungen der Erfassung, Prüfsummen des Modell-Caches | Git LFS `artifacts/feldtest-ergaenzung-20261109.tar.zst` (am 09.11. nur lesend kopiert, auf Zugangsdaten geprüft) | siehe unten |
 | API-Snapshots (echte Antworten vom 09.11., darin alle 7450 Mittweida-Ereignisse) und Linda-Browser-Export (kein API-Snapshot), Bericht zur Vollständigkeit der API | `tests/fixtures/fieldtests/2026/` ([README](../tests/fixtures/fieldtests/2026/README.md)) | Git |
 | Videos beider Feldtests (69 Dateien, 22,7 GB) | **nicht auf GitHub**; Identität, Größe, SHA-256, Zeitraum in `artifacts/feldtest-videos-20261109.sources.json`; Ablageorte je Aufnahmekette siehe [Videoablage](#videoablage) | siehe [Videoablage](#videoablage) |
 | Offizielle Ergebnisliste Mittweida (mit Namen) | nicht versioniert | öffentliche raceresult-API neu abrufen (URL im Mittweida-Bericht) |
@@ -31,7 +32,7 @@ entfernt werden.
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/richtertoralf/race-vision.git
 cd race-vision
 git lfs install --local --skip-smudge
-for a in linda-reference-data-20261025 linda-vortag-20261024-run feldtest-mittweida-20261107-rohdaten; do
+for a in linda-reference-data-20261025 linda-vortag-20261024-run feldtest-mittweida-20261107-rohdaten feldtest-ergaenzung-20261109; do
   git lfs pull --include artifacts/$a.tar.zst
   python3 review/archive_artifacts.py check artifacts/$a.manifest.json
   zstd -dc artifacts/$a.tar.zst | tar -x          # nach experiments/ (nicht versioniert)
@@ -40,7 +41,21 @@ done
 ```
 
 Ergebnis: `experiments/linda-reference-20261025/`,
-`experiments/linda-vortag-20261024/`, `experiments/feldtest-mittweida-20261107/`.
+`experiments/linda-vortag-20261024/`, `experiments/feldtest-mittweida-20261107/`,
+`experiments/feldtest-ergaenzung-20261109/`.
+
+### Konfiguration je Run
+
+| Run | Veranstaltung | Konfiguration |
+|---|---|---|
+| `20261024T130736-b2b863`, `20261025T083027-38df8f` | Linda | `race-vision.yml` (im Linda-Archiv und in `feldtest-ergaenzung-20261109`, bytegleich); damals noch keine Erfassungsregeln |
+| `20261107T142936-b6ce61` | Mittweida | `race-vision.yml`; Regelversion `08788e25…` **nicht als Datei gespeichert** (siehe Lücken) |
+| `c855fe15…` | Mittweida | `race-vision.yml`; Regelversion `ce865d28…` als Datei in `feldtest-ergaenzung-20261109` |
+| `ba2ae306…` | Mittweida | `race-vision.yml`; Regelversion `6f69909…` als Datei in `feldtest-ergaenzung-20261109` |
+
+Der Versionsname ist `sha256(json.dumps(config, sort_keys=True))`
+(`racevision/workbench.py`); für beide gespeicherten Versionen am 09.11.
+nachgerechnet, ihre Bereiche entsprechen `capture_regions` in `run.json`.
 
 ## Videoablage
 
@@ -97,6 +112,22 @@ liegen auf `m75qgen5dev` unter `/var/lib/mediamtx/recordings/course-live/`
   ca. 6 s abweichend); Referenz für die Zuordnung sind die MediaMTX-Aufnahmen.
 - Der im Mittweida-Bericht genannte Versatz von ca. 50 s (Kamera vor dem Ziel)
   ist räumlich bedingt, kein Uhrenfehler.
+
+## Verbleibende Lücken (Stand 2026-11-09)
+
+- **Regelversion `08788e25…` des Mittweida-Runs `b6ce61`:** nie als Datei
+  gespeichert. Sie ist nachweislich der Hash der Standardregeln ohne
+  Erfassungsbereich (`{"version":1,"areas":[],"motion_window":1.0,"min_observation":0.3,"max_gap":1.0}`)
+  und damit **rekonstruierbar, aber nicht original vorhanden**.
+- **Linda über die API:** kein historischer API-Snapshot. Vorhanden sind die
+  vollständigen Run-Dateien und ein Browser-Export (Auswahl von Ereignissen).
+- **Mittweida über die API:** `/tracks`, `/bibs`, `/lookup`, `/runs` (2 von 3
+  Runs) und die Telemetrie des Veranstaltungstags waren beim Snapshot nicht
+  mehr abrufbar. Die Inhalte stehen in den Run-Dateien.
+- **LPE-Aufnahmen von Mittweida:** liegen nicht auf dem Feldtestrechner und
+  gehören zum LPE-Datenbestand; nicht Teil dieses Repositorys.
+- **Linda-Build `dirty: true`:** exakter Codestand nicht rekonstruierbar.
+- **Modell-Cache:** nur Prüfsummen, keine Kopie der Gewichte.
 
 ## Grenzen
 

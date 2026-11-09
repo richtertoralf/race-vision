@@ -1,0 +1,112 @@
+{
+  "archive_name": "feldtest-ergaenzung-20261109.tar.zst",
+  "archive_sha256": "f4185db1465d47fc6fd7afdeaf208000aee190cc10b49dc211efa908a95b55e1",
+  "archive_size_bytes": 5589520,
+  "uncompressed_size_bytes": 85590946,
+  "num_files": 20,
+  "created_at": "2026-11-09T20:39:28+00:00",
+  "description": "Ergaenzung Feldtests Linda (23.-25.10.2026) und Mittweida (07.11.2026) von m75qgen5dev, am 09.11.2026 nur lesend kopiert: Systemjournale race-vision und mediamtx (Text + JSON; Linda 23.-25.10., Mittweida ganzer 07.11.), /usr/local/etc/mediamtx.yml, /etc/race-vision (race-vision.yml seit 23.10. unveraendert), /var/lib/race-vision/workbench (config-versions 6f69909...=ba2ae306, ce865d28...=c855fe15; source-configs; active.json), Dateiliste /var/lib/race-vision ohne runs, SHA-256 des Modell-Caches (nicht kopiert), README.txt, SHA256SUMS. Keine Zugangsdaten (geprueft). Konfigurationsversion 08788e25... des Runs b6ce61 nie als Datei gespeichert, nur rekonstruierbar (siehe docs/FELDTESTDATEN.md).",
+  "restore": "git lfs pull --include artifacts/feldtest-ergaenzung-20261109.tar.zst && zstd -dc artifacts/feldtest-ergaenzung-20261109.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/README.txt",
+      "size_bytes": 1262,
+      "sha256": "0db8b44904ca7e06587a64ede6ea1723a15d425a1a9c7902807dca8a6bcff800"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/SHA256SUMS",
+      "size_bytes": 2292,
+      "sha256": "3129ebb8df02e4d7599e5e570202b051ec8bc4d0f411fc58c023754c581041c2"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/linda/journal/mediamtx-20261023-20261025.jsonl",
+      "size_bytes": 46914756,
+      "sha256": "de219f9077a9f307e4e311a753f1c3094ffb08638fc605e221443a316ae02678"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/linda/journal/mediamtx-20261023-20261025.log",
+      "size_bytes": 6790929,
+      "sha256": "32bfaa554f6337f94e1cea044a63892558840890d254f97f1bd4c3895e5a372d"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/linda/journal/race-vision-20261023-20261025.jsonl",
+      "size_bytes": 5817289,
+      "sha256": "6dce302f5d9d2885ae48d33e1c0b073f4d93597d1124d293470ca560992ffc2b"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/linda/journal/race-vision-20261023-20261025.log",
+      "size_bytes": 1110686,
+      "sha256": "3846d1c577d8273102a11e5970dcacad1d4a50ecd4adb8f0c8c3525a01c9127f"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/mediamtx/mediamtx.yml",
+      "size_bytes": 39843,
+      "sha256": "06f2207f0e9dd29b8cef76c7fa114ffe75a5c15460850aca32bceb3555491091"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/mittweida/journal/mediamtx-20261107.jsonl",
+      "size_bytes": 20116464,
+      "sha256": "df87c329b34e270e54dfa6a974a238746e401ce21f0a1cfcf24902e4ae9dd93c"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/mittweida/journal/mediamtx-20261107.log",
+      "size_bytes": 2893854,
+      "sha256": "c677e2cb612c1f797c5f5e0be1d1442c34f900a3502744f1affb2f665a13ed6f"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/mittweida/journal/race-vision-20261107.jsonl",
+      "size_bytes": 1578436,
+      "sha256": "a822b29e55025e2067341d4bfe5c7dd214b91717f2225a85859811b827d9bd62"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/mittweida/journal/race-vision-20261107.log",
+      "size_bytes": 301611,
+      "sha256": "810ffeb089040414435f7a061322d6190d2f5e53c3f1ab7ed465052e6e2306bc"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/cache.sha256",
+      "size_bytes": 1826,
+      "sha256": "19f35fc3b7fa7e53e43e2d86b67519abd07bbb0edb19b4bd655cd01cc6e309ee"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/etc-race-vision/.managed-by-race-vision",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/etc-race-vision/race-vision.yml",
+      "size_bytes": 5125,
+      "sha256": "899843407dd8e4aeb7cf529c836e9992bc6b5909ee2b1260a462b01f036a24c5"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/etc-race-vision/race-vision.yml.0.1.0.bak",
+      "size_bytes": 4711,
+      "sha256": "62e14f4e2e1d2fb18f2f4506e5c83c49275c687b7526ed96479c0745e3f8cda5"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/var-lib-race-vision-workbench/active.json",
+      "size_bytes": 1601,
+      "sha256": "bc9c1dedbbcbbad9836ad31cee7745fa92d19e8edd563e5205350ed4f346ac82"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/var-lib-race-vision-workbench/config-versions/6f69909775bbe34840beff15a9152bc6b676169fb23ef83e25366ce204a47b95.json",
+      "size_bytes": 1996,
+      "sha256": "b57e306ede72fd9fbf2c0662b19c520cbd1aa62b07019d347c4a405be643fcd1"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/var-lib-race-vision-workbench/config-versions/ce865d281598cbe2f787d6c59c2ed7ba8144f113d97d18c52c40460d563b1c44.json",
+      "size_bytes": 1996,
+      "sha256": "e481288fffa1cf6e47b195b753f8cd66e3e3df7ef267f8d65fff6d1e44a3a0e8"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/var-lib-race-vision-workbench/source-configs/43ee22bca2a422704b4e0191b5e65db3dda0fa5c24888df92d6243eb0739ff4d.json",
+      "size_bytes": 1996,
+      "sha256": "b57e306ede72fd9fbf2c0662b19c520cbd1aa62b07019d347c4a405be643fcd1"
+    },
+    {
+      "path": "experiments/feldtest-ergaenzung-20261109/system/var-lib-race-vision.listing",
+      "size_bytes": 4273,
+      "sha256": "572926d3f3c2dce8f1320acb0f6a15b5397077989ecb6616068fff1fb6b11ad2"
+    }
+  ]
+}

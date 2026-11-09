@@ -1,0 +1,21 @@
+{
+ "file": "028-status-end.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/status",
+ "path": "/api/v1/status",
+ "params": {},
+ "note": "second status call to bracket the snapshot",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "3293",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.622Z",
+ "received_at": "2026-11-09T20:14:02.623Z",
+ "size_bytes": 3293,
+ "sha256": "095afc42364b28ab44647bc54db690c5879be1febf4d9c2eea9564b873a097bd"
+}

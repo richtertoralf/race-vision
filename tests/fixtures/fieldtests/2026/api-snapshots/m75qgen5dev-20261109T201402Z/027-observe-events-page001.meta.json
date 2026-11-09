@@ -1,0 +1,23 @@
+{
+ "file": "027-observe-events-page001.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/capture/observe/events?limit=10000",
+ "path": "/api/v1/capture/observe/events",
+ "params": {
+  "limit": 10000
+ },
+ "note": "operator view incl. test runs, first page",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json",
+  "Content-Length": "2675312",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.579Z",
+ "received_at": "2026-11-09T20:14:02.606Z",
+ "size_bytes": 2675312,
+ "sha256": "013ec8f6b720cf55648bd6d7d4a7ba7122cf6c11b0f069aef7523e8b79b8e116"
+}

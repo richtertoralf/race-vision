@@ -1,0 +1,659 @@
+{
+ "base_url": "http://127.0.0.1:8780",
+ "files": [
+  {
+   "file": "001-status.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/status",
+   "path": "/api/v1/status",
+   "params": {},
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "3293",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.437Z",
+   "received_at": "2026-11-09T20:14:02.443Z",
+   "size_bytes": 3293,
+   "sha256": "fa016e22bafb0c6d67180bec3451d6bcd940d557814655e2a1c7fa95e2f850da"
+  },
+  {
+   "file": "002-sources.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/sources",
+   "path": "/api/v1/sources",
+   "params": {},
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "539",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.443Z",
+   "received_at": "2026-11-09T20:14:02.444Z",
+   "size_bytes": 539,
+   "sha256": "e76c61318a5422390d5d6a618e08d52568aa2d088735cab16b7f3e5680593539"
+  },
+  {
+   "file": "003-runs.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/runs",
+   "path": "/api/v1/runs",
+   "params": {},
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "580",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.444Z",
+   "received_at": "2026-11-09T20:14:02.445Z",
+   "size_bytes": 580,
+   "sha256": "4e15f12b0aa4d67741f140c18ae8109c004a1d108b1e3e8d3052f4053eb42e86"
+  },
+  {
+   "file": "004-tracks-all.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.445Z",
+   "received_at": "2026-11-09T20:14:02.445Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "005-bibs-plausible.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=plausible&state=all",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "plausible",
+    "state": "all"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.445Z",
+   "received_at": "2026-11-09T20:14:02.446Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "006-bibs-read.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.446Z",
+   "received_at": "2026-11-09T20:14:02.447Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "007-events-page001.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/events?limit=10000",
+   "path": "/api/v1/events",
+   "params": {
+    "limit": 10000
+   },
+   "note": "full pagination from oldest retained event",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "2675312",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.447Z",
+   "received_at": "2026-11-09T20:14:02.474Z",
+   "size_bytes": 2675312,
+   "sha256": "013ec8f6b720cf55648bd6d7d4a7ba7122cf6c11b0f069aef7523e8b79b8e116"
+  },
+  {
+   "file": "008-telemetry-3600.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/telemetry?seconds=3600",
+   "path": "/api/v1/telemetry",
+   "params": {
+    "seconds": 3600
+   },
+   "note": "maximum window",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "4737923",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.490Z",
+   "received_at": "2026-11-09T20:14:02.531Z",
+   "size_bytes": 4737923,
+   "sha256": "7e92c59e220fc49bd2e3bd775774089fa72af0e88a32529f70a2638a1bca9c6a"
+  },
+  {
+   "file": "009-tracks-run-20261024T130736.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all&run_id=20261024T130736-b2b863",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all",
+    "run_id": "20261024T130736-b2b863"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.569Z",
+   "received_at": "2026-11-09T20:14:02.570Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "010-bibs-read-run-20261024T130736.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=20261024T130736-b2b863",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all",
+    "run_id": "20261024T130736-b2b863"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.570Z",
+   "received_at": "2026-11-09T20:14:02.571Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "011-tracks-run-20261025T083027.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all&run_id=20261025T083027-38df8f",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all",
+    "run_id": "20261025T083027-38df8f"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.571Z",
+   "received_at": "2026-11-09T20:14:02.571Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "012-bibs-read-run-20261025T083027.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=20261025T083027-38df8f",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all",
+    "run_id": "20261025T083027-38df8f"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.571Z",
+   "received_at": "2026-11-09T20:14:02.572Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "013-tracks-run-20261107T142936.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all&run_id=20261107T142936-b6ce61",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all",
+    "run_id": "20261107T142936-b6ce61"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.572Z",
+   "received_at": "2026-11-09T20:14:02.572Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "014-bibs-read-run-20261107T142936.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=20261107T142936-b6ce61",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all",
+    "run_id": "20261107T142936-b6ce61"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.573Z",
+   "received_at": "2026-11-09T20:14:02.573Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "015-tracks-run-c855fe15bd1845f.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all&run_id=c855fe15bd1845f08ceca239729d2509",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all",
+    "run_id": "c855fe15bd1845f08ceca239729d2509"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.573Z",
+   "received_at": "2026-11-09T20:14:02.573Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "016-bibs-read-run-c855fe15bd1845f.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=c855fe15bd1845f08ceca239729d2509",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all",
+    "run_id": "c855fe15bd1845f08ceca239729d2509"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.574Z",
+   "received_at": "2026-11-09T20:14:02.574Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "017-tracks-run-ba2ae306b1834ed.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks?state=all&run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/tracks",
+   "params": {
+    "state": "all",
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.574Z",
+   "received_at": "2026-11-09T20:14:02.575Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "018-bibs-read-run-ba2ae306b1834ed.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/bibs?bib=read&state=all&run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/bibs",
+   "params": {
+    "bib": "read",
+    "state": "all",
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "65",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.575Z",
+   "received_at": "2026-11-09T20:14:02.575Z",
+   "size_bytes": 65,
+   "sha256": "3bfdfa1aabc1376c5e56593ee78a77e6b9e4efc4e6da494e89126dbdbe4fe28a"
+  },
+  {
+   "file": "019-lookup-20261107T142936.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/lookup?media_time=600.0&run_id=20261107T142936-b6ce61",
+   "path": "/api/v1/lookup",
+   "params": {
+    "media_time": 600.0,
+    "run_id": "20261107T142936-b6ce61"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "70",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.575Z",
+   "received_at": "2026-11-09T20:14:02.575Z",
+   "size_bytes": 70,
+   "sha256": "c7f9b6042e4870fe3ad18af04f3f9ef83873dda7da462be03cba5caa55001e82"
+  },
+  {
+   "file": "020-lookup-c855fe15bd1845f.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/lookup?media_time=1400.0&run_id=c855fe15bd1845f08ceca239729d2509",
+   "path": "/api/v1/lookup",
+   "params": {
+    "media_time": 1400.0,
+    "run_id": "c855fe15bd1845f08ceca239729d2509"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "72",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.576Z",
+   "received_at": "2026-11-09T20:14:02.576Z",
+   "size_bytes": 72,
+   "sha256": "13bb8d2c1d7c8843f286d13a07a6cd50c3c15515d888879eb78a6fdcf133b1ac"
+  },
+  {
+   "file": "021-lookup-ba2ae306b1834ed.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/lookup?media_time=5000.0&run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/lookup",
+   "params": {
+    "media_time": 5000.0,
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "105",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.576Z",
+   "received_at": "2026-11-09T20:14:02.576Z",
+   "size_bytes": 105,
+   "sha256": "e3101b09fa58d38469c8b51c33939a7cf1c87ed803db4ba49dc5de9a83366d41"
+  },
+  {
+   "file": "022-lookup-current.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/lookup?media_time=5000.0",
+   "path": "/api/v1/lookup",
+   "params": {
+    "media_time": 5000.0
+   },
+   "note": "without run_id = current run",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "105",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.577Z",
+   "received_at": "2026-11-09T20:14:02.577Z",
+   "size_bytes": 105,
+   "sha256": "e3101b09fa58d38469c8b51c33939a7cf1c87ed803db4ba49dc5de9a83366d41"
+  },
+  {
+   "file": "023-track-306.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks/306?run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/tracks/306",
+   "params": {
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 404,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "62",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.577Z",
+   "received_at": "2026-11-09T20:14:02.578Z",
+   "size_bytes": 62,
+   "sha256": "b991afbb7f4baffcb5f2bf0f68b0e319622fa2fed43a7cdd54bef845abc075e3"
+  },
+  {
+   "file": "024-track-309.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks/309?run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/tracks/309",
+   "params": {
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 404,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "62",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.578Z",
+   "received_at": "2026-11-09T20:14:02.578Z",
+   "size_bytes": 62,
+   "sha256": "b991afbb7f4baffcb5f2bf0f68b0e319622fa2fed43a7cdd54bef845abc075e3"
+  },
+  {
+   "file": "025-track-322.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/tracks/322?run_id=ba2ae306b1834eddbcd6276f2ca85390",
+   "path": "/api/v1/tracks/322",
+   "params": {
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390"
+   },
+   "note": "",
+   "http_status": 404,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "62",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.578Z",
+   "received_at": "2026-11-09T20:14:02.579Z",
+   "size_bytes": 62,
+   "sha256": "b991afbb7f4baffcb5f2bf0f68b0e319622fa2fed43a7cdd54bef845abc075e3"
+  },
+  {
+   "file": "026-observe-runs.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/capture/observe/runs",
+   "path": "/api/v1/capture/observe/runs",
+   "params": {},
+   "note": "operator view incl. test runs",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "580",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.579Z",
+   "received_at": "2026-11-09T20:14:02.579Z",
+   "size_bytes": 580,
+   "sha256": "4e15f12b0aa4d67741f140c18ae8109c004a1d108b1e3e8d3052f4053eb42e86"
+  },
+  {
+   "file": "027-observe-events-page001.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/capture/observe/events?limit=10000",
+   "path": "/api/v1/capture/observe/events",
+   "params": {
+    "limit": 10000
+   },
+   "note": "operator view incl. test runs, first page",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "2675312",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.579Z",
+   "received_at": "2026-11-09T20:14:02.606Z",
+   "size_bytes": 2675312,
+   "sha256": "013ec8f6b720cf55648bd6d7d4a7ba7122cf6c11b0f069aef7523e8b79b8e116"
+  },
+  {
+   "file": "028-status-end.json",
+   "method": "GET",
+   "url": "http://127.0.0.1:8780/api/v1/status",
+   "path": "/api/v1/status",
+   "params": {},
+   "note": "second status call to bracket the snapshot",
+   "http_status": 200,
+   "headers": {
+    "Server": "race-vision Python/3.14.4",
+    "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "3293",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "requested_at": "2026-11-09T20:14:02.622Z",
+   "received_at": "2026-11-09T20:14:02.623Z",
+   "size_bytes": 3293,
+   "sha256": "095afc42364b28ab44647bc54db690c5879be1febf4d9c2eea9564b873a097bd"
+  }
+ ]
+}

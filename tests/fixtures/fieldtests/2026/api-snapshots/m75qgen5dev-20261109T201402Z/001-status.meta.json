@@ -1,0 +1,21 @@
+{
+ "file": "001-status.json",
+ "method": "GET",
+ "url": "http://127.0.0.1:8780/api/v1/status",
+ "path": "/api/v1/status",
+ "params": {},
+ "note": "",
+ "http_status": 200,
+ "headers": {
+  "Server": "race-vision Python/3.14.4",
+  "Date": "Mon, 09 Nov 2026 20:14:02 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "3293",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff"
+ },
+ "requested_at": "2026-11-09T20:14:02.437Z",
+ "received_at": "2026-11-09T20:14:02.443Z",
+ "size_bytes": 3293,
+ "sha256": "fa016e22bafb0c6d67180bec3451d6bcd940d557814655e2a1c7fa95e2f850da"
+}

@@ -59,38 +59,36 @@ nachgerechnet, ihre Bereiche entsprechen `capture_regions` in `run.json`.
 
 ## Videoablage
 
-Es gibt zwei getrennte Aufnahmeketten mit unterschiedlichen Dateien:
+Videos werden nicht über dieses Repository verteilt. Die Originalvideos von
+Linda und Mittweida liegen auf dem LPE-Volumen bei Hetzner und auf
+`codex-dev` (Angabe des Betreibers, 2026-11-09) und gehören zum
+LPE-Datenbestand. Das Repository enthält nur Identität, Größe, Zeitbezug und
+Zuordnung.
 
-| Aufnahmekette | Dateien in der Quellenliste (`kind`) | Ablage | Verwendung |
+| Aufnahmekette | Manifest | Ablage | Verwendung |
 |---|---|---|---|
-| LPE-Aufnahmen | `video-lpe-kopie`: 37 Linda-Dateien | LPE-Volumen bei Hetzner; von dort bereits nach `codex-dev` geholt (Angabe des Betreibers, 2026-11-09); Kopie auf `m75qgen5dev` unter `~/race-vision-data/linda/videos/` | Originale für Sichtungen |
-| MediaMTX-Aufnahmen auf dem Feldtestrechner | `video-mediamtx-original`: 14 Linda-, 18 Mittweida-Dateien | `m75qgen5dev`, `/var/lib/mediamtx/recordings/course-live/`; weitere Kopie nicht bekannt | genau der Stream, den Race Vision per RTSP las; Referenz für die zeitliche Zuordnung |
+| LPE-Aufnahmen | `artifacts/feldtest-videos-20261109.sources.json` (`kind: video-lpe-kopie`, 37 Linda-Dateien) | LPE-Volumen (Hetzner), `codex-dev`; Kopie auf dem Feldtestrechner | Originale für Sichtungen |
+| MediaMTX-Aufnahmen des Feldtestrechners | `artifacts/feldtest-mediamtx-aufnahmen-20261109.manifest.json` (14 Linda-, 18 Mittweida-Dateien, 8,82 GB; je Datei Veranstaltung, Größe, SHA-256, Start/Ende UTC, überlappende Race-Vision-Runs) und `…sha256` (Format von `sha256sum`) | nur Feldtestrechner, `/var/lib/mediamtx/recordings/course-live/`; am 09.11. 32/32 unverändert | genau der Stream, den Race Vision per RTSP las; Referenz für die zeitliche Zuordnung |
 
-Noch nicht geprüft: welche Dateien auf `codex-dev` bytegleich vorliegen.
-Prüfung dort nach `git pull` (Videoverzeichnis anpassen):
+Die MediaMTX-Aufnahmen sind eine eigene Aufnahme des SRT-Stroms auf dem
+Feldtestrechner mit eigenen Segmentgrenzen; bytegleiche Gegenstücke im
+LPE-Bestand sind nicht zu erwarten. Zuordnung: Linda 24.10. 13:07 →
+Run `20261024T130736-b2b863`; 24.10. 21:14 (207 KB) ohne Run; 25.10. 08:30–10:21
+→ `20261025T083027-38df8f`; Mittweida 07.11. 14:29–17:20 → `b6ce61`,
+`c855fe15`, `ba2ae306` (Segment 14:49:34 überlappt alle drei).
 
-```sh
-python3 -c 'import json;[print(v["sha256"]) for v in json.load(open("artifacts/feldtest-videos-20261109.sources.json"))["videos"]]' > /tmp/v.sha
-find <videoverzeichnis> -name '*.mp4' -exec sha256sum {} + | grep -F -f /tmp/v.sha
-```
-
-Die Ausgabe nennt jede bytegleiche Datei mit ihrem Pfad, unabhängig von der
-Verzeichnisstruktur; nicht genannte Einträge der Quellenliste fehlen dort.
-Fehlende Dateien, vor allem die MediaMTX-Aufnahmen für die zeitliche
-Zuordnung, von `m75qgen5dev` über LAN oder WireGuard holen, nie über
-Cloud-Dienste (erste Zeile: LPE-Kopien, zweite: MediaMTX-Aufnahmen):
+Abgleich auf `codex-dev` nach `git pull` (Videoverzeichnis anpassen):
 
 ```sh
-python3 -c 'import json;[print(v["path"].replace("~/","")) for v in json.load(open("artifacts/feldtest-videos-20261109.sources.json"))["videos"] if v["path"].startswith("~/")]' > /tmp/v-home.txt
-python3 -c 'import json;[print(v["path"]) for v in json.load(open("artifacts/feldtest-videos-20261109.sources.json"))["videos"] if v["path"].startswith("/")]' > /tmp/v-abs.txt
-rsync -a --partial --files-from=/tmp/v-home.txt tori@m75qgen5dev:  ~/race-vision-data/
-rsync -a --partial --files-from=/tmp/v-abs.txt  tori@m75qgen5dev:/ ~/race-vision-data/import-m75/
+cut -d' ' -f1 artifacts/feldtest-mediamtx-aufnahmen-20261109.sha256 > /tmp/mtx.sha
+python3 -c 'import json;[print(v["sha256"]) for v in json.load(open("artifacts/feldtest-videos-20261109.sources.json"))["videos"]]' > /tmp/all.sha
+find <videoverzeichnis> -name '*.mp4' -exec sha256sum {} + > /tmp/vorhanden.sha256
+grep -F -f /tmp/mtx.sha /tmp/vorhanden.sha256   # MediaMTX-Aufnahmen, bytegleich vorhanden
+grep -F -f /tmp/all.sha /tmp/vorhanden.sha256   # alle bekannten Feldtestvideos
 ```
 
-Danach jede Datei gegen `sha256` in der Quellenliste prüfen. MediaMTX-Aufnahmen
-liegen auf `m75qgen5dev` unter `/var/lib/mediamtx/recordings/course-live/`
-(für `tori` lesbar), die LPE-Kopien von Linda unter
-`~/race-vision-data/linda/videos/`.
+Nicht genannte Einträge liegen dort nicht bytegleich vor. Ohne Bytegleichheit
+erfolgt die Zuordnung über die Zeitbezüge im Manifest.
 
 ## Zeitbezug für die Zuordnung zu den Aufnahmen
 
@@ -128,13 +126,15 @@ liegen auf `m75qgen5dev` unter `/var/lib/mediamtx/recordings/course-live/`
   gehören zum LPE-Datenbestand; nicht Teil dieses Repositorys.
 - **Linda-Build `dirty: true`:** exakter Codestand nicht rekonstruierbar.
 - **Modell-Cache:** nur Prüfsummen, keine Kopie der Gewichte.
+- **MediaMTX-Aufnahmen (8,82 GB):** bewusst nicht im Repository; nur auf dem
+  Feldtestrechner, belegt durch Manifest. Ob `codex-dev` bytegleiche Kopien
+  hat, ist ungeprüft (Abgleich siehe [Videoablage](#videoablage)).
 
 ## Grenzen
 
-- Die LPE-Originale liegen laut Betreiber zusätzlich auf dem Hetzner-Volumen
-  und auf `codex-dev`; die MediaMTX-Aufnahmen des Feldtestrechners haben nach
-  aktuellem Stand keine unabhängige Kopie. Ein LFS-Archiv ersetzt die
-  Originalvideos nicht.
+- Die LPE-Originale liegen laut Betreiber auf dem Hetzner-Volumen und auf
+  `codex-dev`. Die MediaMTX-Aufnahmen des Feldtestrechners sind nur dort
+  gespeichert und im Repository nur per Manifest belegt.
 - Linda lief mit einem Build `0.1.4` Commit `9848496`, `dirty: true`; der
   exakte Codestand ist nicht vollständig rekonstruierbar.
 - Mittweida lief mit `0.1.4` Commit `6d12ef9`, sauber.

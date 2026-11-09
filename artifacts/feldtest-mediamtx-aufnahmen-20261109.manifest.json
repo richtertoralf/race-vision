@@ -1,0 +1,436 @@
+{
+  "description": "MediaMTX-Aufnahmen des Feldtestrechners m75qgen5dev zu Linda (24./25.10.2026) und Mittweida (07.11.2026): Originalstream course-live, den Race Vision per RTSP gelesen hat. Videos bewusst nicht versioniert; nur Identität, Größe, Zeitbezug und Zuordnung. Nicht identisch mit den LPE-Aufnahmen (andere Aufnahmekette, eigene Segmentgrenzen).",
+  "sha256_verified_on_source": "2026-11-09 (32/32 unverändert gegenüber artifacts/feldtest-videos-20261109.sources.json)",
+  "start_utc": "aus dem Dateinamen (MediaMTX, UTC)",
+  "end_utc": "start_utc + ffprobe-Dauer",
+  "count": 32,
+  "total_bytes": 8822492256,
+  "by_event": {
+    "linda": {
+      "files": 14,
+      "bytes": 3624327961
+    },
+    "mittweida": {
+      "files": 18,
+      "bytes": 5198164295
+    }
+  },
+  "recordings": [
+    {
+      "event": "linda",
+      "file": "2026-10-24_13-07-19-379563.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-24_13-07-19-379563.mp4",
+      "size_bytes": 131330468,
+      "sha256": "6bed7d52dfb15090d7fbfd69c6fca679db0648dbbe6f66a1647f4f820c1166e3",
+      "start_utc": "2026-10-24T13:07:19.379Z",
+      "end_utc": "2026-10-24T13:11:38.471Z",
+      "duration_s": 259.1,
+      "overlapping_race_vision_runs": [
+        "20261024T130736-b2b863"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-24_21-14-42-962165.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-24_21-14-42-962165.mp4",
+      "size_bytes": 207352,
+      "sha256": "bc47831d633a084ce6ce1bd796faabf57be02d70f500f6b1021b7c2c5c9394eb",
+      "start_utc": "2026-10-24T21:14:42.962Z",
+      "end_utc": "2026-10-24T21:14:44.202Z",
+      "duration_s": 1.2,
+      "overlapping_race_vision_runs": []
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_08-30-11-822801.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_08-30-11-822801.mp4",
+      "size_bytes": 312105277,
+      "sha256": "f13a5bf97e9c88eba7e0c17abcca66b1f8de828211d705fac2d592a1b42c1f81",
+      "start_utc": "2026-10-25T08:30:11.822Z",
+      "end_utc": "2026-10-25T08:40:14.199Z",
+      "duration_s": 602.4,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_08-40-13-844733.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_08-40-13-844733.mp4",
+      "size_bytes": 314562569,
+      "sha256": "a8b2065ff13f21d1449d7ac94bfe6f759140b55210737b56934ed05b6dd880f9",
+      "start_utc": "2026-10-25T08:40:13.844Z",
+      "end_utc": "2026-10-25T08:50:15.552Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_08-50-15-492622.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_08-50-15-492622.mp4",
+      "size_bytes": 315090137,
+      "sha256": "5f2ef3420a092c941351b1bc689934085d206a8433d7c44a376031339ad74ba2",
+      "start_utc": "2026-10-25T08:50:15.492Z",
+      "end_utc": "2026-10-25T09:00:17.186Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-00-17-131900.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-00-17-131900.mp4",
+      "size_bytes": 315530748,
+      "sha256": "5690e34eaccab06d3fade4626a28487561b4e93be2e645d3ce88d910ed1f2196",
+      "start_utc": "2026-10-25T09:00:17.131Z",
+      "end_utc": "2026-10-25T09:10:18.896Z",
+      "duration_s": 601.8,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-10-18-839167.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-10-18-839167.mp4",
+      "size_bytes": 315777707,
+      "sha256": "79406f40d0fcc6271ba9878bbcb9e0415e39ece2a0b07f508141dbcaf3e6dc81",
+      "start_utc": "2026-10-25T09:10:18.839Z",
+      "end_utc": "2026-10-25T09:20:20.560Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-20-20-512456.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-20-20-512456.mp4",
+      "size_bytes": 315658149,
+      "sha256": "e9b6dd94bf659cc6d5768522dfd4ae8ae32c2ec70637fd2b2e2b354cf8e7d922",
+      "start_utc": "2026-10-25T09:20:20.512Z",
+      "end_utc": "2026-10-25T09:30:22.193Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-30-22-151733.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-30-22-151733.mp4",
+      "size_bytes": 316587282,
+      "sha256": "15e3db04227ae9acd274c43385060a7de42237a6e627a745e674e703a8dba70a",
+      "start_utc": "2026-10-25T09:30:22.151Z",
+      "end_utc": "2026-10-25T09:40:23.797Z",
+      "duration_s": 601.6,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-40-23-757033.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-40-23-757033.mp4",
+      "size_bytes": 315844364,
+      "sha256": "563270658bd017a046c89714c0d32711c804072aef5f708fe0b48ac5cccb465a",
+      "start_utc": "2026-10-25T09:40:23.757Z",
+      "end_utc": "2026-10-25T09:50:25.711Z",
+      "duration_s": 602.0,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_09-50-25-668300.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_09-50-25-668300.mp4",
+      "size_bytes": 317234851,
+      "sha256": "f3a5e6c05e3f7f972fecceed4a37af65936bde6b4629f93d6288ef65aafb97cd",
+      "start_utc": "2026-10-25T09:50:25.668Z",
+      "end_utc": "2026-10-25T10:00:27.384Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_10-00-27-341522.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_10-00-27-341522.mp4",
+      "size_bytes": 317638645,
+      "sha256": "95e02a195c5ae1fe92df720f02f32991d5982a7154cce58438a012e8d7bc6f9f",
+      "start_utc": "2026-10-25T10:00:27.341Z",
+      "end_utc": "2026-10-25T10:10:29.082Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_10-10-29-052056.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_10-10-29-052056.mp4",
+      "size_bytes": 318113267,
+      "sha256": "464313ac26fd8f843309db22237428041b721f590055a113e715de51fb0896c3",
+      "start_utc": "2026-10-25T10:10:29.052Z",
+      "end_utc": "2026-10-25T10:20:30.720Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "linda",
+      "file": "2026-10-25_10-20-30-686944.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-10-25_10-20-30-686944.mp4",
+      "size_bytes": 18647145,
+      "sha256": "7d1887b8252f25a6ac1a43d2446f6250f03889b90f5a35b7c172b697ffca4e5a",
+      "start_utc": "2026-10-25T10:20:30.686Z",
+      "end_utc": "2026-10-25T10:21:06.075Z",
+      "duration_s": 35.4,
+      "overlapping_race_vision_runs": [
+        "20261025T083027-38df8f"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_14-29-32-999657.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_14-29-32-999657.mp4",
+      "size_bytes": 306046099,
+      "sha256": "411ea6849ddf2b3a3db2607be66e6ad8372c7bfeb4de31009a20b1cd9e448735",
+      "start_utc": "2026-11-07T14:29:32.999Z",
+      "end_utc": "2026-11-07T14:39:34.161Z",
+      "duration_s": 601.2,
+      "overlapping_race_vision_runs": [
+        "20261107T142936-b6ce61"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_14-39-33-360817.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_14-39-33-360817.mp4",
+      "size_bytes": 306459796,
+      "sha256": "82f5ec1a5162caa4af1e5c2c5dd75583d610a720d4dbe4421841a74956bd036f",
+      "start_utc": "2026-11-07T14:39:33.360Z",
+      "end_utc": "2026-11-07T14:49:35.010Z",
+      "duration_s": 601.6,
+      "overlapping_race_vision_runs": [
+        "20261107T142936-b6ce61"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_14-49-34-966117.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_14-49-34-966117.mp4",
+      "size_bytes": 306202039,
+      "sha256": "35dc491ec7185906647dd81750c000c2a08b0915aa0cb2b5d70252709527ca0f",
+      "start_utc": "2026-11-07T14:49:34.966Z",
+      "end_utc": "2026-11-07T14:59:36.690Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "20261107T142936-b6ce61",
+        "c855fe15bd1845f08ceca239729d2509",
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_14-59-36-639406.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_14-59-36-639406.mp4",
+      "size_bytes": 305520551,
+      "sha256": "68df974c7a51fdb1e1937a738a894f57065c04387a2e5d0fb7bc328a6948e264",
+      "start_utc": "2026-11-07T14:59:36.639Z",
+      "end_utc": "2026-11-07T15:09:38.366Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-09-38-312684.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-09-38-312684.mp4",
+      "size_bytes": 305337256,
+      "sha256": "91ec3eb2ea66e012665e8f526c8f9f59ea1f2f0f8863387f9465bf653cd489f9",
+      "start_utc": "2026-11-07T15:09:38.312Z",
+      "end_utc": "2026-11-07T15:19:39.978Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-19-39-941973.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-19-39-941973.mp4",
+      "size_bytes": 305219566,
+      "sha256": "80e8f431042c600c0305d257e1b031b3b7fa6d195911ccbdfadaf1815cfc388a",
+      "start_utc": "2026-11-07T15:19:39.941Z",
+      "end_utc": "2026-11-07T15:29:41.655Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-29-41-615251.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-29-41-615251.mp4",
+      "size_bytes": 305223036,
+      "sha256": "b8e977e806fc9d6976c80db9d95bb7bfb254fd7413d4ac060c196f2be34b75cf",
+      "start_utc": "2026-11-07T15:29:41.615Z",
+      "end_utc": "2026-11-07T15:39:43.268Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-39-43-210551.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-39-43-210551.mp4",
+      "size_bytes": 305099509,
+      "sha256": "a0c05aa2724224a82f44c7acf434d1ebe39a7dddc6242623c7ec6dcab4b586dc",
+      "start_utc": "2026-11-07T15:39:43.210Z",
+      "end_utc": "2026-11-07T15:49:44.936Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-49-44-883829.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-49-44-883829.mp4",
+      "size_bytes": 304185259,
+      "sha256": "061f76143c2100290b325bbac8794065c3e13b6ff868f70d7b368e7a9c1bca5d",
+      "start_utc": "2026-11-07T15:49:44.883Z",
+      "end_utc": "2026-11-07T15:59:46.570Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_15-59-46-523117.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_15-59-46-523117.mp4",
+      "size_bytes": 303902230,
+      "sha256": "a7d47d8bfd5fe91173f0621ae8019320832e546e78fcff9416311ab459abacdc",
+      "start_utc": "2026-11-07T15:59:46.523Z",
+      "end_utc": "2026-11-07T16:09:48.237Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-09-48-196395.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-09-48-196395.mp4",
+      "size_bytes": 305188618,
+      "sha256": "1a55de31fa5881902f10118655aab0c9cf83e351855483231e42703d13a79fb9",
+      "start_utc": "2026-11-07T16:09:48.196Z",
+      "end_utc": "2026-11-07T16:19:49.934Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-19-49-903662.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-19-49-903662.mp4",
+      "size_bytes": 305179425,
+      "sha256": "b992bfb854c01dc734bde772b0d0ab6436af79a7f62e5ee8c92bfa076efa332d",
+      "start_utc": "2026-11-07T16:19:49.903Z",
+      "end_utc": "2026-11-07T16:29:51.619Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-29-51-576940.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-29-51-576940.mp4",
+      "size_bytes": 305174516,
+      "sha256": "4893b8a6e8f10912064eb86c31350aa9db32f4eae3744129133a24e00ce044db",
+      "start_utc": "2026-11-07T16:29:51.576Z",
+      "end_utc": "2026-11-07T16:39:53.231Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-39-53-182240.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-39-53-182240.mp4",
+      "size_bytes": 305177917,
+      "sha256": "f91b1e1c39d814e66131c146bc697c187b2d905fece285c3ff04688164c2ab1a",
+      "start_utc": "2026-11-07T16:39:53.182Z",
+      "end_utc": "2026-11-07T16:49:54.890Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-49-54-855517.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-49-54-855517.mp4",
+      "size_bytes": 305174393,
+      "sha256": "71c0d8f179c528c6bcaa3cdfbf39b49a03bf5e34dd4c361069d8af843bd7a1d4",
+      "start_utc": "2026-11-07T16:49:54.855Z",
+      "end_utc": "2026-11-07T16:59:56.566Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_16-59-56-528795.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_16-59-56-528795.mp4",
+      "size_bytes": 305166776,
+      "sha256": "5a0c23d54aaa0d16045beea30b79df696e6f662c6279e2e73478805cdf09e23d",
+      "start_utc": "2026-11-07T16:59:56.528Z",
+      "end_utc": "2026-11-07T17:09:58.178Z",
+      "duration_s": 601.6,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_17-09-58-134095.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_17-09-58-134095.mp4",
+      "size_bytes": 305167747,
+      "sha256": "2f751fbb6eed46050ed065b23e2afea64496310af09519ab54600c99f5c0619b",
+      "start_utc": "2026-11-07T17:09:58.134Z",
+      "end_utc": "2026-11-07T17:19:59.815Z",
+      "duration_s": 601.7,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    },
+    {
+      "event": "mittweida",
+      "file": "2026-11-07_17-19-59-773384.mp4",
+      "source_path_m75": "/var/lib/mediamtx/recordings/course-live/2026-11-07_17-19-59-773384.mp4",
+      "size_bytes": 8739562,
+      "sha256": "10745cd272899ee64db46061993cd2ee02449076a8f8399c82e6833886122bf7",
+      "start_utc": "2026-11-07T17:19:59.773Z",
+      "end_utc": "2026-11-07T17:20:16.971Z",
+      "duration_s": 17.2,
+      "overlapping_race_vision_runs": [
+        "ba2ae306b1834eddbcd6276f2ca85390"
+      ]
+    }
+  ]
+}

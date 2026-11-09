@@ -135,3 +135,106 @@ test("file badges", () => {
   assert.deepEqual(logic.fileBadge({ status: "audio_only" }), { text: "⚠ Nur Ton / keine Videobilder", warning: true });
   assert.deepEqual(logic.fileBadge({ status: "unusable" }), { text: "⚠ Datei nicht verwendbar", warning: true });
 });
+
+// ---------------------------------------------------------------- test-run comparison
+
+const storedRun = (overrides = {}) => ({
+  id: "abcdef0123456789", path: "/v/a.mp4", state: "completed", variant: "reference", source_stat: { size: 42 },
+  start: 10, duration: 5, source_start: 100, analysis_hz: 4, created_at: "2026-11-01T10:00:00", ...overrides,
+});
+
+test("overlay candidates are runs of exactly this file", () => {
+  const runs = [
+    storedRun({ id: "a" }),
+    storedRun({ id: "b", path: "/v/other.mp4" }),
+    storedRun({ id: "c", source_stat: { size: 43 } }),
+    storedRun({ id: "d", state: "queued" }),
+    storedRun({ id: "e", state: "running" }),
+  ];
+  assert.deepEqual(logic.runsForFile(runs, "/v/a.mp4", 42).map((run) => run.id), ["a", "e"]);
+});
+
+test("run section and labels", () => {
+  const run = storedRun();
+  assert.equal(logic.inRunSection(run, 10), true);
+  assert.equal(logic.inRunSection(run, 15), false);
+  assert.equal(logic.inRunSection(run, 9.99), false);
+  assert.equal(logic.overlayRunLabel(run), "A: Referenz · 10.0–15.0 s · completed · abcdef01");
+  assert.equal(logic.overlayRunLabel(storedRun({ variant: "configured" })).slice(0, 15), "B: konfiguriert");
+  assert.equal(logic.runListLabel(run), "2026-11-01T10:00:00 · reference · completed · abcdef01");
+});
+
+test("overlay view uses a sample only within one analysis interval", () => {
+  const run = storedRun();
+  const tracks = [{ track_id: 1 }, { track_id: 2 }];
+  const sample = { media_time: 112, tracks };
+  // Position 12 s in the file = media time 112 s; 4 Hz -> tolerance 0.25 s.
+  const near = logic.overlayView(run, sample, 12.2, true);
+  assert.equal(near.tracks, tracks);
+  assert.equal(near.status, "Referenz abcdef01 · Analysebild 112.000 s · 2 Personen · gespeicherte OCR, keine neue Inferenz");
+  const far = logic.overlayView(run, sample, 12.3, true);
+  assert.deepEqual(far.tracks, []);
+  assert.equal(far.status, "Keine zeitnahen Analysedaten an dieser Position · Testlauf abcdef01");
+  assert.ok(logic.overlayView({ ...run, state: "running" }, null, 12, true).status.endsWith("(wird noch verarbeitet)"));
+  assert.equal(logic.overlayView(run, sample, 20, true).status, "Außerhalb des analysierten Abschnitts 10.0–15.0 s · Testlauf abcdef01");
+  assert.equal(logic.overlayView(null, null, 12, true).status, "Overlay ausgeschaltet.");
+  assert.ok(logic.overlayView(null, null, 12, false).status.startsWith("Für diese Datei liegen keine"));
+});
+
+test("sample requests are rate limited and not repeated for finished runs", () => {
+  const run = storedRun();
+  const base = { force: false, now: 1000, lastRequest: 0, lastTarget: null, hasSample: false };
+  assert.equal(logic.sampleRequestDue(run, 12, base), true);
+  // 4 Hz -> 250 ms interval.
+  assert.equal(logic.sampleRequestDue(run, 12, { ...base, lastRequest: 800 }), false);
+  assert.equal(logic.sampleRequestDue(run, 12, { ...base, lastRequest: 800, force: true }), true);
+  const samePosition = { ...base, lastTarget: 12, hasSample: true };
+  assert.equal(logic.sampleRequestDue(run, 12, samePosition), false);
+  assert.equal(logic.sampleRequestDue({ ...run, state: "running" }, 12, samePosition), true);
+  assert.equal(logic.sampleRequestDue({ ...run, analysis_hz: 50 }, 12, { ...base, lastRequest: 850 }), false);
+});
+
+test("metric rows keep labels and formats", () => {
+  const run = storedRun({
+    metrics: {
+      tracks: 11, frames: 8, wall_s: 1.234, sampled_peak_rss_bytes: 1048576 * 2.5,
+      classification_tracks: { inside: 3, outside: 9, relevant: 2 }, queue_wait_wall_s: { p95: 0.12345 },
+    },
+    quality_counts: { ok: 1 },
+  });
+  const rows = Object.fromEntries(logic.metricRows(run));
+  assert.equal(logic.metricRows(run).length, 26);
+  assert.equal(rows["Tracks"], 11);
+  assert.equal(rows["Laufzeit s"], "1.23");
+  assert.equal(rows["RAM Prozess (Stichprobe MiB)"], "2.5");
+  assert.equal(rows["RAM mit Kindprozessen (Stichprobe MiB)"], null);
+  assert.equal(rows["Queue Wartezeit p95 s"], "0.123");
+  assert.equal(rows["Tracks innerhalb / außerhalb"], "3 / 9");
+  assert.equal(rows["Tracks relevant / irrelevant / unklar"], "2 / 0 / 0");
+  assert.equal(rows["Geprüfte Meldungen"], '{"ok":1}');
+  assert.equal(rows["Prozess-CPU s"], undefined);
+  assert.equal(rows["Fehler"], "—");
+  assert.deepEqual(logic.metricRows({ state: "failed", variant: "x", error: "boom" }).at(-1), ["Fehler", "boom"]);
+});
+
+test("comparison, track and missing rows", () => {
+  const a = storedRun({ metrics: { tracks: 3 } });
+  const b = storedRun({ variant: "configured", metrics: { tracks: 5 } });
+  const rows = logic.comparisonRows(a, b);
+  assert.deepEqual(rows[1], ["Variante", "reference", "configured"]);
+  assert.deepEqual(rows[2], ["Tracks", 3, 5]);
+  const tracks = { 7: { track_id: 7, inside: true, outside: true, states: ["relevant", "unclear"], crossings: [1] } };
+  assert.deepEqual(logic.trackRows({ tracks }), [[7, "innen außen", "relevant, unclear", 1]]);
+  assert.deepEqual(logic.missingRows([{ number: 12, track_id: 3, media_time: 4.567 }]), [
+    ["12 / T3 / 4.57 s", "unklar", "Verlustkandidat: physische Zuordnung visuell prüfen"],
+  ]);
+});
+
+test("job status text", () => {
+  assert.equal(logic.jobStatusText({ current: null, ready: true }), "Kein Vergleichsauftrag · Modelle bereit");
+  assert.equal(logic.jobStatusText({ ready: false }), "Kein Vergleichsauftrag · Modelle werden bereitgestellt");
+  assert.equal(
+    logic.jobStatusText({ current: { state: "running", variant: "pair", frames: 4 } }),
+    "running · pair · 4 Bilder · 0 OCR ",
+  );
+});

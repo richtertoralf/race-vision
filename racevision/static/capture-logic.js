@@ -209,6 +209,150 @@ function fileBadge(info) {
   return { text, warning: true };
 }
 
+// ---------------------------------------------------------------- test-run comparison
+
+const OVERLAY_STATES = ["completed", "running", "cancelled", "interrupted", "failed"];
+
+/** Stored runs of exactly this file (same path and size) that can be shown as overlay. */
+function runsForFile(runs, path, bytes) {
+  return runs.filter(
+    (run) => run.path === path && OVERLAY_STATES.includes(run.state) && run.source_stat?.size === bytes,
+  );
+}
+
+/** Whether a file position lies in the analysed section of a run. */
+function inRunSection(run, seconds) {
+  return seconds >= run.start && seconds < run.start + run.duration;
+}
+
+const runSection = (run) => `${run.start.toFixed(1)}–${(run.start + run.duration).toFixed(1)} s`;
+
+function overlayRunLabel(run) {
+  const variant = run.variant === "reference" ? "A: Referenz" : "B: konfiguriert";
+  return `${variant} · ${runSection(run)} · ${run.state} · ${run.id.slice(0, 8)}`;
+}
+
+function runListLabel(run) {
+  return `${run.created_at} · ${run.variant} · ${run.state} · ${run.id.slice(0, 8)}`;
+}
+
+/**
+ * Boxes and status line of the run overlay at a file position. A sample is used
+ * when its media time is within one analysis interval (at most 0.5 s).
+ */
+function overlayView(run, sample, seconds, hasCandidates) {
+  if (!run) {
+    const status = hasCandidates
+      ? "Overlay ausgeschaltet."
+      : "Für diese Datei liegen keine passenden Analyseergebnisse vor. Testlauf starten, um Personen und BIBs auszuwerten.";
+    return { tracks: [], status };
+  }
+  const id = run.id.slice(0, 8);
+  if (!inRunSection(run, seconds)) {
+    return { tracks: [], status: `Außerhalb des analysierten Abschnitts ${runSection(run)} · Testlauf ${id}` };
+  }
+  const tolerance = Math.min(0.5, 1 / Math.max(1, run.analysis_hz));
+  if (sample && Math.abs(sample.media_time - (seconds + run.source_start)) <= tolerance) {
+    const tracks = sample.tracks || [];
+    const variant = run.variant === "reference" ? "Referenz" : "Konfiguriert";
+    return {
+      tracks,
+      status:
+        `${variant} ${id} · Analysebild ${sample.media_time.toFixed(3)} s · ${tracks.length} Personen` +
+        " · gespeicherte OCR, keine neue Inferenz",
+    };
+  }
+  const running = run.state === "running" ? " (wird noch verarbeitet)" : "";
+  return { tracks: [], status: `Keine zeitnahen Analysedaten an dieser Position · Testlauf ${id}${running}` };
+}
+
+/**
+ * Whether the overlay should request the sample for a position: at most once per
+ * analysis interval (at least 200 ms), and never again for the same position of
+ * a finished run, whose results no longer change.
+ */
+function sampleRequestDue(run, seconds, { force, now, lastRequest, lastTarget, hasSample }) {
+  if (force) return true;
+  const interval = Math.max(200, 1000 / Math.max(1, run.analysis_hz));
+  if (now - lastRequest < interval) return false;
+  const samePosition = lastTarget !== null && Math.abs(seconds - lastTarget) < 0.001;
+  return !(run.state !== "running" && hasSample && samePosition);
+}
+
+const mebibytes = (bytes) => (bytes ? (bytes / 1048576).toFixed(1) : null);
+
+/** Key figures of a run as [label, value] rows; missing values stay undefined. */
+function metricRows(run) {
+  const m = run.metrics || {};
+  const tracks = m.classification_tracks;
+  return [
+    ["Status", run.state],
+    ["Variante", run.variant],
+    ["Tracks", m.tracks],
+    ["Analysebilder", m.frames],
+    ["OCR ausgeführt", m.ocr_executed],
+    ["Basisaufträge vermieden", m.avoided_base],
+    ["Laufzeit s", m.wall_s?.toFixed(2)],
+    ["Prozess-CPU s", m.process_cpu_s?.toFixed(2)],
+    ["CPU-Auslastung (100 % = ein Kern)", m.process_cpu_percent?.toFixed(1)],
+    ["Kindprozess-CPU s", m.child_cpu_s?.toFixed(2)],
+    ["RAM Prozess (Stichprobe MiB)", mebibytes(m.sampled_peak_rss_bytes)],
+    ["RAM mit Kindprozessen (Stichprobe MiB)", mebibytes(m.sampled_process_tree_peak_rss_bytes)],
+    ["Queue Maximum", m.max_queue],
+    ["Queue Wartezeit p95 s", m.queue_wait_wall_s?.p95?.toFixed(3)],
+    ["Bild → OCR p95 s", m.capture_to_ocr_wall_s?.p95?.toFixed(3)],
+    ["Geprüfte Meldungen", JSON.stringify(run.quality_counts || {})],
+    ["Tracks innerhalb / außerhalb", `${tracks?.inside ?? 0} / ${tracks?.outside ?? 0}`],
+    [
+      "Tracks relevant / irrelevant / unklar",
+      `${tracks?.relevant ?? 0} / ${tracks?.irrelevant ?? 0} / ${tracks?.unclear ?? 0}`,
+    ],
+    ["Personendetektion s", m.pipeline?.detect_seconds?.toFixed(3)],
+    ["Tracking s", m.pipeline?.track_seconds?.toFixed(3)],
+    ["Bildauswahl / Sicherung s", m.selection_s?.toFixed(3)],
+    ["OCR s", m.ocr_s?.toFixed(3)],
+    ["Queue am Ende", JSON.stringify(m.pending_end || {})],
+    ["Auftragsausgänge", JSON.stringify(m.job_outcomes || {})],
+    ["Verdrängte Reserven", m.reserve_evicted],
+    ["Fehler", run.error || "—"],
+  ];
+}
+
+/** Rows label / A / B of two runs. */
+function comparisonRows(a, b) {
+  const rowsB = metricRows(b);
+  return metricRows(a).map(([label, value], index) => [label, value, rowsB[index][1]]);
+}
+
+function trackRows(run) {
+  return Object.values(run.tracks).map((track) => [
+    track.track_id,
+    `${track.inside ? "innen " : ""}${track.outside ? "außen" : ""}`,
+    track.states.join(", "),
+    track.crossings.length,
+  ]);
+}
+
+/** Messages of A that B did not reproduce in time. */
+function missingRows(candidates) {
+  return candidates.map((message) => [
+    `${message.number} / T${message.track_id} / ${message.media_time.toFixed(2)} s`,
+    message.reference_review?.verdict || "unklar",
+    "Verlustkandidat: physische Zuordnung visuell prüfen",
+  ]);
+}
+
+function jobStatusText(status) {
+  const job = status.current;
+  if (!job) {
+    return `Kein Vergleichsauftrag · ${status.ready ? "Modelle bereit" : "Modelle werden bereitgestellt"}`;
+  }
+  return (
+    `${job.state} · ${job.variant || ""} · ${job.frames ?? 0} Bilder · ${job.ocr ?? 0} OCR ` +
+    `${job.error || job.message || ""}`
+  );
+}
+
 // ---------------------------------------------------------------- Node unit tests
 
 if (typeof module === "object") {
@@ -234,5 +378,16 @@ if (typeof module === "object") {
     labelPlacement,
     videoSummary,
     fileBadge,
+    runsForFile,
+    inRunSection,
+    overlayRunLabel,
+    runListLabel,
+    overlayView,
+    sampleRequestDue,
+    metricRows,
+    comparisonRows,
+    trackRows,
+    missingRows,
+    jobStatusText,
   };
 }

@@ -68,11 +68,14 @@ Keine Änderung des Pull-Vertrags und keine Push-/Schreibintegration.
 | `GET /api/v1/telemetry?seconds=` | Telemetriezeilen der letzten Sekunden (höchstens 3600) |
 | `GET /api/v1/monitor/frame.jpg` | letztes gerendertes Monitorbild des aktuell verbundenen Laufs als JPEG; 503, wenn Monitoring aus ist, kein Bild vorliegt oder die Quelle getrennt ist |
 
-`/monitor` ist der einzige reguläre GUI-Endpunkt. `/` und `/monitor/` antworten
-auf GET/HEAD mit HTTP 302 und `Location: /monitor`. `/capture`, `/capture/` und
-alte Capture-Asset-Adressen sind entfernt (GET 404, HEAD 405); keine Weiterleitung.
-Nur `monitor.html`, `monitor.js` und die mit der Review-Anwendung geteilten
-Dateien `race-vision.css` und `common.js` liefern die Oberfläche.
+`/monitor` ist der reguläre GUI-Endpunkt für die Erfassung, `/testlauf` der
+Testlauf-Vergleich. `/` und `/monitor/` antworten auf GET/HEAD mit HTTP 302 und
+`Location: /monitor`, `/testlauf/` entsprechend mit `/testlauf`. `/capture`,
+`/capture/` und alte Capture-Asset-Adressen sind entfernt (GET 404, HEAD 405);
+keine Weiterleitung. Beide Routen liefern dieselbe `monitor.html`; `stage.js`
+(Videobühne, Bereichseditor, Dateiauswahl, Vorlagen) lädt je Route
+`monitor.js` oder `testlauf.js`. Dazu kommen die mit der Review-Anwendung
+geteilten Dateien `race-vision.css` und `common.js`.
 Die internen `/api/v1/capture/*`-Endpunkte bleiben bestehen. Bedienung:
 [Erfassungsbereiche](CAPTURE_REGIONS.md).
 `monitor/frame.jpg` bleibt der kompatible Endpunkt des optionalen externen

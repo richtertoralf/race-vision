@@ -77,6 +77,7 @@ class TestInstallLifecycle(Staging):
                      opt / "racevision/static/monitor.html", opt / "racevision/static/monitor.js",
                      opt / "racevision/static/race-vision.css", opt / "racevision/static/common.js",
                      opt / "racevision/static/stage.js", opt / "racevision/static/testlauf.js",
+                     opt / "racevision/static/capture-logic.js",
                      etc / "race-vision.yml",
                      etc / ".managed-by-race-vision", state / "runs", unit):
             self.assertTrue(path.exists(), path)

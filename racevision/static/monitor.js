@@ -11,8 +11,8 @@ function setSessionView(enabled) {
   ++sessionEpoch;
   sessionImageKey = "";
   if (enabled) releasePlayer();
-  if (enabled || overlayTracks.length) {
-    overlayTracks = [];
+  if (enabled || media.tracks.length) {
+    media.tracks = [];
     draw();
   }
   renderWorkflow();
@@ -24,11 +24,9 @@ function showSessionStatus(s) {
     sessionView &&
     s.capture_enabled &&
     s.connected &&
-    JSON.stringify(config) !== JSON.stringify(s.active)
+    JSON.stringify(editor.config) !== JSON.stringify(s.active)
   ) {
-    config = structuredClone(s.active);
-    selected = config.areas[0]?.id;
-    sync();
+    useConfig(structuredClone(s.active));
   }
   const state = s.pending_source
     ? "Quelle wird geöffnet"
@@ -63,12 +61,8 @@ async function openSession(restore) {
       ? { kind, path: $("sourcePath").value, start: Number($("previewTime").value) }
       : { kind, url: $("rtspUrl").value };
   const response = await api("source", request);
-  if (restore) {
-    config = neutralConfig();
-    selected = config.areas[0]?.id;
-    sync();
-  }
-  if (kind === "file" && video) $("videoSeek").max = video.duration;
+  if (restore) useConfig(neutralConfig());
+  if (kind === "file" && media.video) $("videoSeek").max = media.video.duration;
   setSessionView(true);
   showSessionStatus(response);
   $("operationMode").value = "test";
@@ -96,8 +90,8 @@ async function acquisitionCommand(action) {
 }
 $("captureResume").onclick = safely(() =>
   acquisitionCommand(async () => {
-    if (draft.length) throw Error("Zuerst das angefangene Polygon abschließen.");
-    const draftConfig = structuredClone(config),
+    if (editor.draft.length) throw Error("Zuerst das angefangene Polygon abschließen.");
+    const draftConfig = structuredClone(editor.config),
       mode = $("operationMode").value;
     if (!sessionState?.connected) await openSession(false);
     const response = await api("acquisition/resume", { config: draftConfig, mode });
@@ -114,17 +108,10 @@ async function pauseAcquisition(edit) {
     const response = await api("acquisition/pause", {});
     if (response.capture_enabled)
       throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
-    if (edit) {
-      config = structuredClone(response.active);
-      selected = config.areas.some((a) => a.id === selected) ? selected : config.areas[0]?.id;
-      draft = [];
-      mode = null;
-      drag = null;
-    }
     setSessionView(true);
     showSessionStatus(response);
     $("operationMode").value = response.mode;
-    if (edit) sync();
+    if (edit) useConfig(structuredClone(response.active), { keepSelection: true });
     note(
       "Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.",
     );
@@ -146,16 +133,10 @@ $("resetSetup").onclick = safely(async () => {
     return;
   await acquisitionCommand(async () => {
     const response = await api("acquisition/reset", {});
-    config = neutralConfig();
-    selected = null;
-    vertex = null;
-    mode = null;
-    draft = [];
-    drag = null;
     setSessionView(true);
     showSessionStatus(response);
     $("operationMode").value = "test";
-    sync();
+    useConfig(neutralConfig());
     note(
       "Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.",
     );
@@ -164,16 +145,12 @@ $("resetSetup").onclick = safely(async () => {
 $("disconnectSource").onclick = safely(async () => {
   ++sessionEpoch;
   showSessionStatus(await api("disconnect", {}));
-  overlayTracks = [];
+  media.tracks = [];
   draw();
   note("Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.");
 });
 $("returnSession").onclick = () => {
-  if (sessionState) {
-    config = structuredClone(sessionState.active);
-    selected = config.areas[0]?.id;
-    sync();
-  }
+  if (sessionState) useConfig(structuredClone(sessionState.active));
   setSessionView(true);
 };
 async function sessionPoll() {
@@ -186,12 +163,12 @@ async function sessionPoll() {
     document.dispatchEvent(new CustomEvent("capture-observations", { detail: packet }));
     if (sessionView && packet.image) {
       const key = `${packet.connection_id}/${packet.image_time}/${packet.image_run_id}`;
-      video = { ...(video || {}), width: packet.width, height: packet.height, status: "video" };
+      media.video = { ...(media.video || {}), width: packet.width, height: packet.height, status: "video" };
       if (packet.source.kind === "file") {
         $("sourcePath").value = packet.source.value;
-        video.duration = packet.source.duration;
-        video.fps = packet.source.fps;
-        $("videoSeek").max = video.duration;
+        media.video.duration = packet.source.duration;
+        media.video.fps = packet.source.fps;
+        $("videoSeek").max = media.video.duration;
       }
       $("player").hidden = true;
       $("frame").hidden = false;
@@ -201,17 +178,17 @@ async function sessionPoll() {
         if (epoch !== sessionEpoch) return;
         sessionImageKey = key;
       }
-      overlayTracks = packet.tracks || [];
+      media.tracks = packet.tracks || [];
       timeDisplay(packet.image_position ?? packet.image_time);
       $("imageTime").textContent += ` · Medienzeit ${packet.image_time.toFixed(2)} s`;
       draw();
       $("overlayStatus").textContent = packet.capture_enabled
-        ? `${packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild"} · Abschnitt ${packet.image_run_id?.slice(0, 8) || "—"} · ${overlayTracks.length} Personen · Bildrückstand ${Math.max(0, (packet.media_time || 0) - packet.image_time).toFixed(2)} s · ${packet.mode === "test" ? "Test" : "Produktiv"}`
+        ? `${packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild"} · Abschnitt ${packet.image_run_id?.slice(0, 8) || "—"} · ${media.tracks.length} Personen · Bildrückstand ${Math.max(0, (packet.media_time || 0) - packet.image_time).toFixed(2)} s · ${packet.mode === "test" ? "Test" : "Produktiv"}`
         : packet.config_version
           ? "Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays"
           : "Quelle bereit · aktuelle Vorschau, Erfassung noch nicht gestartet";
     } else if (sessionView) {
-      overlayTracks = [];
+      media.tracks = [];
       draw();
       $("overlayStatus").textContent = packet.error || "Warte auf Quellbild";
     }
@@ -241,9 +218,7 @@ safely(async () => {
       $("sourceKind").value = s.source.kind;
       $("rtspField").hidden = s.source.kind !== "rtsp";
       $("operationMode").value = s.mode;
-      config = structuredClone(s.active);
-      selected = config.areas[0]?.id;
-      sync();
+      useConfig(structuredClone(s.active));
       setSessionView(true);
     }
   } catch {}
@@ -341,10 +316,10 @@ function renderWorkflow() {
   $("filePicker").hidden = $("sourceKind").value !== "file";
   $("rtspField").hidden = $("sourceKind").value !== "rtsp";
   $("mediaOptions").hidden =
-    !(video?.status === "video") || (sessionView && s?.source.kind !== "file");
+    !(media.video?.status === "video") || (sessionView && s?.source.kind !== "file");
   $("emptyVideo").hidden =
     (s?.connected || !sessionView) &&
-    (!!video || $("frame").src.startsWith("blob:") || $("frame").src.startsWith("data:image/jpeg"));
+    (!!media.video || $("frame").src.startsWith("blob:") || $("frame").src.startsWith("data:image/jpeg"));
   if (previous !== state) {
     $("sourceChooser").open = state === "none";
     note(labels[state][1]);
@@ -374,8 +349,8 @@ startStage({
   mediaMoved() {
     if (sessionView) return;
     $("overlayStatus").textContent = "Vorschau · Quelle öffnen, um die Erfassung einzurichten.";
-    if (overlayTracks.length) {
-      overlayTracks = [];
+    if (media.tracks.length) {
+      media.tracks = [];
       draw();
     }
   },
@@ -383,7 +358,7 @@ startStage({
   async remoteMedia(change) {
     if (change.seek !== undefined) {
       ++sessionEpoch;
-      overlayTracks = [];
+      media.tracks = [];
       draw();
     }
     sessionState = await api(

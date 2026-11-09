@@ -157,7 +157,12 @@ function draw() {
   drawArrowMarker();
   for (const area of editor.config.areas) drawArea(area);
   if (editor.draft.length) {
-    svg("polyline", { points: svgPoints(editor.draft), fill: "none", stroke: "#fff", "stroke-width": 3 });
+    svg("polyline", {
+      points: svgPoints(editor.draft),
+      fill: "none",
+      stroke: "#fff",
+      "stroke-width": 3,
+    });
   }
   const frame = frameSize();
   for (const track of media.tracks) drawTrack(track, frame);
@@ -205,7 +210,8 @@ function drawArea(area) {
   }
   if (area.direction) {
     const head = arrowHead(area.direction, frameAspect());
-    if (head) svg("polygon", { points: svgPoints(head), fill: "#7bdeff", "pointer-events": "none" });
+    if (head)
+      svg("polygon", { points: svgPoints(head), fill: "#7bdeff", "pointer-events": "none" });
   }
   if (isSelected) drawHandles(area);
 }
@@ -417,7 +423,12 @@ function startDrag(event, point) {
   const kind = event.target.dataset.kind;
   const index = Number(event.target.dataset.index);
   editor.vertex = kind === "polygon" ? index : null;
-  editor.drag = { kind: kind || "move", index, start: point, original: structuredClone(selectedArea()) };
+  editor.drag = {
+    kind: kind || "move",
+    index,
+    start: point,
+    original: structuredClone(selectedArea()),
+  };
   $("overlay").setPointerCapture(event.pointerId);
   sync();
 }
@@ -481,7 +492,9 @@ $("finishArea").onclick = () => {
   const inherited = config.areas.find((area) => area.id === WHOLE_FRAME_ID)?.direction;
   config.areas = drawnAreas(config);
   const id = newAreaId();
-  config.areas.push(newArea(id, `Bereich ${config.areas.length + 1}`, editor.draft, inherited || null));
+  config.areas.push(
+    newArea(id, `Bereich ${config.areas.length + 1}`, editor.draft, inherited || null),
+  );
   editor.selectedId = id;
   editor.draft = [];
   editor.mode = null;
@@ -524,7 +537,8 @@ for (const id of ["areaName", "areaEnabled", "angle", "speedMin", "speedMax", "s
     area.enabled = $("areaEnabled").checked;
     area.angle_tolerance = Number($("angle").value);
     area.stationary_max = Number($("stationaryMax").value);
-    if (area.speed) area.speed = { min: Number($("speedMin").value), max: Number($("speedMax").value) };
+    if (area.speed)
+      area.speed = { min: Number($("speedMin").value), max: Number($("speedMax").value) };
     sync();
   };
 }
@@ -721,7 +735,9 @@ for (const [id, direction] of [
   ["previousFrame", -1],
   ["nextFrame", 1],
 ]) {
-  $(id).onclick = safely(() => seekVideo(Number($("previewTime").value) + direction / (media.video?.fps || 30)));
+  $(id).onclick = safely(() =>
+    seekVideo(Number($("previewTime").value) + direction / (media.video?.fps || 30)),
+  );
 }
 window.addEventListener("pagehide", releasePlayer);
 
@@ -757,7 +773,8 @@ async function selectVideo(path) {
 
   if (usable) {
     await preview();
-    if (isLatestSelection(selection)) note("Video ausgewählt. Neutrale Einrichtung: gesamtes Bild und alle Richtungen.");
+    if (isLatestSelection(selection))
+      note("Video ausgewählt. Neutrale Einrichtung: gesamtes Bild und alle Richtungen.");
   } else {
     $("frame").removeAttribute("src");
     $("imageTime").textContent = "Kein Videobild";
@@ -772,7 +789,9 @@ async function preview() {
   if (!$("sourcePath").value) throw Error("Zuerst ein Video auswählen.");
   const seconds = Number($("previewTime").value);
   media.tracks = [];
-  await image(`/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${seconds}`);
+  await image(
+    `/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${seconds}`,
+  );
   if (!isLatestSelection(selection)) return;
   timeDisplay(seconds);
   hooks.mediaMoved(seconds, true);
@@ -803,7 +822,10 @@ function renderFileList(entries) {
     if (entry.directory) {
       if (GROUP_LABELS[entry.name]) el("small", GROUP_LABELS[entry.name], button);
     } else {
-      files.push({ entry, badge: el("span", "Videospuren werden geprüft …", button, "file-status") });
+      files.push({
+        entry,
+        badge: el("span", "Videospuren werden geprüft …", button, "file-status"),
+      });
     }
   }
   return files;
@@ -858,7 +880,11 @@ $("configs").onchange = templateControls;
 $("deleteTemplate").onclick = safely(async () => {
   const name = $("configs").value;
   if (!name || templateDeletePending) return;
-  if (!window.confirm(`Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`)) {
+  if (
+    !window.confirm(
+      `Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`,
+    )
+  ) {
     return;
   }
   templateDeletePending = true;
@@ -899,11 +925,13 @@ new ResizeObserver(fitStage).observe($("videoSpace"));
 
 async function startStage(page) {
   Object.assign(hooks, page);
-  for (const node of document.querySelectorAll("[data-page]")) node.hidden = node.dataset.page !== page.page;
+  for (const node of document.querySelectorAll("[data-page]"))
+    node.hidden = node.dataset.page !== page.page;
   document.body.dataset.page = page.page;
   hooks.render();
   const status = await configs();
-  for (const root of status.video_roots || [status.video_root]) el("option", root, $("videoRoots")).value = root;
+  for (const root of status.video_roots || [status.video_root])
+    el("option", root, $("videoRoots")).value = root;
   $("videoRoots").onchange = safely(() => browse($("videoRoots").value));
   useConfig(structuredClone(status.active));
   try {
@@ -917,6 +945,8 @@ async function startStage(page) {
 // The page script follows the route; both share the functions above.
 (() => {
   const script = document.createElement("script");
-  script.src = location.pathname.startsWith("/testlauf") ? "/monitor/testlauf.js" : "/monitor/monitor.js";
+  script.src = location.pathname.startsWith("/testlauf")
+    ? "/monitor/testlauf.js"
+    : "/monitor/monitor.js";
   document.body.append(script);
 })();

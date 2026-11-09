@@ -37,7 +37,11 @@ function receiveSession(packet) {
   session.state = packet;
   // While capturing, the editor shows the rules the server applies.
   const capturing = packet.connected && packet.capture_enabled;
-  if (session.view && capturing && JSON.stringify(editor.config) !== JSON.stringify(packet.active)) {
+  if (
+    session.view &&
+    capturing &&
+    JSON.stringify(editor.config) !== JSON.stringify(packet.active)
+  ) {
     useConfig(structuredClone(packet.active));
   }
   renderSession();
@@ -93,7 +97,8 @@ function renderWorkflow() {
   $("openSource").hidden = state !== "none";
   $("openSource").disabled = session.commandPending || !!s?.busy || view.connecting || fileMissing;
   $("captureResume").hidden = !["ready", "paused"].includes(state);
-  $("captureResume").textContent = state === "paused" ? "Übernehmen & Erfassung fortsetzen" : "Erfassung starten";
+  $("captureResume").textContent =
+    state === "paused" ? "Übernehmen & Erfassung fortsetzen" : "Erfassung starten";
   $("capturePause").hidden = state !== "running";
   $("editRegions").hidden = state !== "running";
   $("returnSession").hidden = !s?.connected || session.view;
@@ -102,7 +107,8 @@ function renderWorkflow() {
 
   // An open source cannot be changed; close it first.
   const sourceLocked = !!s?.connected;
-  const sourceControls = "#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up";
+  const sourceControls =
+    "#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up";
   for (const control of document.querySelectorAll(sourceControls)) control.disabled = sourceLocked;
   if (sourceLocked) $("sourceKind").value = s.source.kind;
 
@@ -119,7 +125,8 @@ function renderWorkflow() {
   const sessionShowsFile = session.view && s?.source.kind !== "file";
   $("mediaOptions").hidden = media.video?.status !== "video" || sessionShowsFile;
   const frameSrc = $("frame").src;
-  const pictureShown = !!media.video || frameSrc.startsWith("blob:") || frameSrc.startsWith("data:image/jpeg");
+  const pictureShown =
+    !!media.video || frameSrc.startsWith("blob:") || frameSrc.startsWith("data:image/jpeg");
   $("emptyVideo").hidden = (s?.connected || !session.view) && pictureShown;
 
   if (previousState !== state) {
@@ -137,7 +144,12 @@ async function showSessionPicture(packet, epoch) {
     $("overlayStatus").textContent = packet.error || "Warte auf Quellbild";
     return;
   }
-  media.video = { ...(media.video || {}), width: packet.width, height: packet.height, status: "video" };
+  media.video = {
+    ...(media.video || {}),
+    width: packet.width,
+    height: packet.height,
+    status: "video",
+  };
   if (packet.source.kind === "file") {
     $("sourcePath").value = packet.source.value;
     media.video.duration = packet.source.duration;
@@ -161,7 +173,13 @@ async function showSessionPicture(packet, epoch) {
 
 function showServiceUnavailable(error) {
   $("sessionStatus").textContent = `Erfassungssteuerung nicht verfügbar: ${error.message}`;
-  for (const id of ["openSource", "captureResume", "capturePause", "editRegions", "disconnectSource"]) {
+  for (const id of [
+    "openSource",
+    "captureResume",
+    "capturePause",
+    "editRegions",
+    "disconnectSource",
+  ]) {
     $(id).disabled = true;
   }
   $("workflowState").textContent = "Dienst nicht erreichbar";
@@ -225,12 +243,15 @@ async function acquisitionCommand(action) {
 async function pauseAcquisition(edit) {
   await acquisitionCommand(async () => {
     const response = await api("acquisition/pause", {});
-    if (response.capture_enabled) throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
+    if (response.capture_enabled)
+      throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
     setSessionView(true);
     receiveSession(response);
     $("operationMode").value = response.mode;
     if (edit) useConfig(structuredClone(response.active), { keepSelection: true });
-    note("Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.");
+    note(
+      "Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.",
+    );
   });
   if (edit) {
     $("setupPanel").scrollTop = $("regionPanel").offsetTop - $("setupPanel").offsetTop;
@@ -256,7 +277,9 @@ $("captureResume").onclick = safely(() =>
     setSessionView(true);
     receiveSession(response);
     $("operationMode").value = mode;
-    note("Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.");
+    note(
+      "Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.",
+    );
   }),
 );
 
@@ -264,7 +287,8 @@ $("capturePause").onclick = safely(() => pauseAcquisition(false));
 $("editRegions").onclick = safely(() => pauseAcquisition(true));
 
 $("resetSetup").onclick = safely(async () => {
-  const question = "Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.";
+  const question =
+    "Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.";
   if (session.state?.capture_enabled && !window.confirm(question)) return;
   await acquisitionCommand(async () => {
     const response = await api("acquisition/reset", {});
@@ -272,7 +296,9 @@ $("resetSetup").onclick = safely(async () => {
     receiveSession(response);
     $("operationMode").value = "test";
     useConfig(neutralConfig());
-    note("Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.");
+    note(
+      "Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.",
+    );
   });
 });
 
@@ -425,10 +451,17 @@ startStage({
     const context = state.runContexts.get(run);
     // During resume/source changes the session can briefly retain the old run ID.
     const current = session.state;
-    if (!context || context.source_id !== current?.source.id || context.config_version !== current?.config_version) {
+    if (
+      !context ||
+      context.source_id !== current?.source.id ||
+      context.config_version !== current?.config_version
+    ) {
       return;
     }
-    if (Array.isArray(current.active?.areas) && !current.active.areas.some((area) => area.enabled)) {
+    if (
+      Array.isArray(current.active?.areas) &&
+      !current.active.areas.some((area) => area.enabled)
+    ) {
       state.unrestrictedRuns.set(run, context.config_version);
     }
     trimOldest(state.unrestrictedRuns);
@@ -453,7 +486,9 @@ startStage({
   /** Take over one page of events; restarts and gaps are reported, never hidden. */
   function accept(packet) {
     if (state.epoch && packet.epoch !== state.epoch) {
-      notice("Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.");
+      notice(
+        "Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.",
+      );
       for (const map of [
         state.leaders,
         state.trackSnapshots,
@@ -466,7 +501,9 @@ startStage({
       }
     }
     if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
-      notice("Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.");
+      notice(
+        "Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.",
+      );
       state.leaders.clear();
     }
     if (packet.epoch !== state.epoch) state.sequence = 0;
@@ -478,7 +515,9 @@ startStage({
     }
     if (state.history.length > MAX_HISTORY) {
       state.history.splice(0, state.history.length - MAX_HISTORY);
-      notice(`Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`);
+      notice(
+        `Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`,
+      );
     }
     state.cursor = packet.next;
   }
@@ -509,7 +548,10 @@ startStage({
       tracks: packet.tracks,
     });
     // Reuse received analysis pictures; do not start another decoder or inference.
-    let bytes = [...state.reviewFrames.values()].reduce((sum, frame) => sum + frame.image.length, 0);
+    let bytes = [...state.reviewFrames.values()].reduce(
+      (sum, frame) => sum + frame.image.length,
+      0,
+    );
     while (state.reviewFrames.size > 32 || bytes > 16 * 1024 * 1024) {
       const oldest = state.reviewFrames.keys().next().value;
       bytes -= state.reviewFrames.get(oldest).image.length;
@@ -522,7 +564,8 @@ startStage({
     if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
       rememberReviewFrame(packet);
     }
-    for (const row of packet.tracks || []) rememberRelevance(packet.image_run_id, row.track_id, row.decision);
+    for (const row of packet.tracks || [])
+      rememberRelevance(packet.image_run_id, row.track_id, row.decision);
   });
 
   // ---------------------------------------------------------------- service status
@@ -561,7 +604,8 @@ startStage({
     const resources = status.resources;
     const stale = !resources || Date.parse(status.now) / 1000 - resources.sampled_at > 5;
     if (stale) {
-      sessionEl("resources").textContent = "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
+      sessionEl("resources").textContent =
+        "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
       return;
     }
     const { host, process } = resources;
@@ -572,9 +616,13 @@ startStage({
         `${formatMemory(host.memory_used_bytes)} / ${formatMemory(host.memory_total_bytes)} · ${formatNumber(host.memory_percent, " %")}`,
       ],
       ["Race Vision CPU", formatNumber(process.cpu_percent, " %")],
-      ["Race Vision RAM", `${formatMemory(process.memory_rss_bytes)} · ${formatNumber(process.memory_percent, " %")}`],
+      [
+        "Race Vision RAM",
+        `${formatMemory(process.memory_rss_bytes)} · ${formatNumber(process.memory_percent, " %")}`,
+      ],
     ];
-    if (Number.isFinite(host.cpu_temperature_c)) rows.push(["CPU-Temperatur", formatNumber(host.cpu_temperature_c, " °C")]);
+    if (Number.isFinite(host.cpu_temperature_c))
+      rows.push(["CPU-Temperatur", formatNumber(host.cpu_temperature_c, " °C")]);
     renderValues(sessionEl("resources"), rows);
   }
 
@@ -582,10 +630,12 @@ startStage({
     state.latest = status;
     const source = status.source;
     // A retained telemetry row from an ended run is not current throughput.
-    const telemetry = source.connected && status.telemetry?.run_id === source.run_id ? status.telemetry : null;
+    const telemetry =
+      source.connected && status.telemetry?.run_id === source.run_id ? status.telemetry : null;
     const jobs = telemetry?.jobs;
     sessionEl("version").textContent = `v${status.version}`;
-    sessionEl("connection").textContent = `${CONNECTION_TEXTS[source.state] || source.state} · ${source.id}`;
+    sessionEl("connection").textContent =
+      `${CONNECTION_TEXTS[source.state] || source.state} · ${source.id}`;
     sessionEl("source-error").hidden = !source.error;
     sessionEl("source-error").textContent = source.error || "";
     renderConfiguration(status);
@@ -599,7 +649,10 @@ startStage({
       ["Neuverbindungen", String(source.reconnects)],
       ["Letzter Frame (UTC)", source.last_frame_at || "—"],
       ["Abschnitt", source.run_id || "Noch kein Abschnitt"],
-      ["RTSP-Monitor", status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet"],
+      [
+        "RTSP-Monitor",
+        status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet",
+      ],
     ]);
     const capturing = session.state?.capture_enabled && session.state?.connected;
     renderValues(document.getElementById("essentialStatus"), [
@@ -643,12 +696,16 @@ startStage({
     const scrollTop = list.scrollTop;
     list.replaceChildren(fragment);
     if (!filtered.length) {
-      list.textContent = "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
+      list.textContent =
+        "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
     }
     list.scrollTop = scrollTop;
 
     document.getElementById("recentMore").hidden = filtered.length <= state.recentLimit;
-    const scope = session.state?.connected && session.state?.capture_enabled ? "Aktueller" : "Historie · letzter";
+    const scope =
+      session.state?.connected && session.state?.capture_enabled
+        ? "Aktueller"
+        : "Historie · letzter";
     document.getElementById("recentScope").textContent = run
       ? `${scope} Abschnitt ${run.slice(0, 8)}`
       : "Noch keine Erfassung.";
@@ -667,7 +724,10 @@ startStage({
     const title = el("strong", text.title, item);
     if (row.hasReading) {
       const inspect = el("button", text.title, undefined, "bibInspect");
-      inspect.setAttribute("aria-label", `BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`);
+      inspect.setAttribute(
+        "aria-label",
+        `BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`,
+      );
       inspect.onclick = () => inspectBib(run, row);
       title.replaceChildren(inspect);
     }
@@ -693,7 +753,8 @@ startStage({
 
   // ---------------------------------------------------------------- BIB review dialog
 
-  document.getElementById("closeBibReview").onclick = () => document.getElementById("bibReview").close();
+  document.getElementById("closeBibReview").onclick = () =>
+    document.getElementById("bibReview").close();
   document.getElementById("bibReview").addEventListener("close", () => {
     ++reviewRequest;
   });
@@ -718,7 +779,8 @@ startStage({
     canvas.hidden = true;
     select.replaceChildren();
     info.textContent = "Lesungen werden geladen …";
-    document.getElementById("bibReviewTitle").textContent = `BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
+    document.getElementById("bibReviewTitle").textContent =
+      `BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
     const confirmations = events.filter((event) => event.type === "bib_plausible");
     document.getElementById("bibReviewState").textContent = bibReviewState(row, confirmations);
     if (!dialog.open) dialog.showModal();
@@ -726,7 +788,8 @@ startStage({
     const readings = await originalReadings(run, row, events);
     if (request !== reviewRequest || !dialog.open) return;
     if (!readings.length) {
-      info.textContent = "Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";
+      info.textContent =
+        "Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";
       return;
     }
     for (const [index, reading] of readings.entries()) {
@@ -769,7 +832,9 @@ startStage({
     const metadata = await api(`info?path=${encodeURIComponent(source.value)}`);
     const time = reading.media_time - (source.pts_offset || 0);
     if (!Number.isFinite(time) || time < 0) throw Error("Ungültiger Originalzeitpunkt.");
-    const response = await fetch(`/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`);
+    const response = await fetch(
+      `/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`,
+    );
     if (!response.ok) throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
     return {
       url: URL.createObjectURL(await response.blob()),
@@ -824,7 +889,9 @@ startStage({
     ctx.drawImage(picture, 0, 0);
     // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
     const width = evidence.cached ? picture.naturalWidth : evidence.width || picture.naturalWidth;
-    const height = evidence.cached ? picture.naturalHeight : evidence.height || picture.naturalHeight;
+    const height = evidence.cached
+      ? picture.naturalHeight
+      : evidence.height || picture.naturalHeight;
     const scaleX = canvas.width / width;
     const scaleY = canvas.height / height;
     for (const box of boxes) {
@@ -906,7 +973,9 @@ startStage({
     try {
       await pollTrackSnapshots();
     } catch {
-      notice("Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt.");
+      notice(
+        "Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt.",
+      );
     }
     try {
       await pollEvents();

@@ -71,7 +71,10 @@ function setupHint(config) {
 
 /** Normalized frame position of a pointer event inside the overlay rectangle. */
 function pointerToFrame(clientX, clientY, rect) {
-  return [clamp((clientX - rect.left) / rect.width, 0, 1), clamp((clientY - rect.top) / rect.height, 0, 1)];
+  return [
+    clamp((clientX - rect.left) / rect.width, 0, 1),
+    clamp((clientY - rect.top) / rect.height, 0, 1),
+  ];
 }
 
 /** SVG "points" attribute for normalized points. */
@@ -88,7 +91,11 @@ function nearestEdge(polygon, point) {
     const dx = end[0] - start[0];
     const dy = end[1] - start[1];
     // Position of the closest point on the edge, 0 = start, 1 = end.
-    const along = clamp(((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+    const along = clamp(
+      ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx * dx + dy * dy),
+      0,
+      1,
+    );
     const distance = Math.hypot(point[0] - start[0] - along * dx, point[1] - start[1] - along * dy);
     if (distance < best) {
       best = distance;
@@ -186,10 +193,13 @@ function labelPlacement(bbox, frame, stage, label) {
 /** Description of a probed video file for the source panel. */
 function videoSummary(info) {
   if (info.status !== "video") {
-    const kind = info.status === "audio_only" ? "Nur Ton / keine Videobilder" : "Segment nicht verwendbar";
+    const kind =
+      info.status === "audio_only" ? "Nur Ton / keine Videobilder" : "Segment nicht verwendbar";
     return `${kind} · ${info.warning}`;
   }
-  const audio = info.audio.map((track) => track.codec + " " + track.channels + " Kanäle").join(", ") || "keiner";
+  const audio =
+    info.audio.map((track) => track.codec + " " + track.channels + " Kanäle").join(", ") ||
+    "keiner";
   return (
     `${info.width} × ${info.height} · ${info.video_codec} · ${info.fps.toFixed(2)} Bilder/s (Mittel)` +
     ` · ${info.duration.toFixed(2)} s · Ton: ${audio} · Original unverändert. ${info.warning}`
@@ -205,7 +215,8 @@ function fileBadge(info) {
       warning: !!info.warning,
     };
   }
-  const text = info.status === "audio_only" ? "⚠ Nur Ton / keine Videobilder" : "⚠ Datei nicht verwendbar";
+  const text =
+    info.status === "audio_only" ? "⚠ Nur Ton / keine Videobilder" : "⚠ Datei nicht verwendbar";
   return { text, warning: true };
 }
 
@@ -216,7 +227,8 @@ const OVERLAY_STATES = ["completed", "running", "cancelled", "interrupted", "fai
 /** Stored runs of exactly this file (same path and size) that can be shown as overlay. */
 function runsForFile(runs, path, bytes) {
   return runs.filter(
-    (run) => run.path === path && OVERLAY_STATES.includes(run.state) && run.source_stat?.size === bytes,
+    (run) =>
+      run.path === path && OVERLAY_STATES.includes(run.state) && run.source_stat?.size === bytes,
   );
 }
 
@@ -249,7 +261,10 @@ function overlayView(run, sample, seconds, hasCandidates) {
   }
   const id = run.id.slice(0, 8);
   if (!inRunSection(run, seconds)) {
-    return { tracks: [], status: `Außerhalb des analysierten Abschnitts ${runSection(run)} · Testlauf ${id}` };
+    return {
+      tracks: [],
+      status: `Außerhalb des analysierten Abschnitts ${runSection(run)} · Testlauf ${id}`,
+    };
   }
   const tolerance = Math.min(0.5, 1 / Math.max(1, run.analysis_hz));
   if (sample && Math.abs(sample.media_time - (seconds + run.source_start)) <= tolerance) {
@@ -263,7 +278,10 @@ function overlayView(run, sample, seconds, hasCandidates) {
     };
   }
   const running = run.state === "running" ? " (wird noch verarbeitet)" : "";
-  return { tracks: [], status: `Keine zeitnahen Analysedaten an dieser Position · Testlauf ${id}${running}` };
+  return {
+    tracks: [],
+    status: `Keine zeitnahen Analysedaten an dieser Position · Testlauf ${id}${running}`,
+  };
 }
 
 /**
@@ -371,7 +389,8 @@ function sessionCanEdit(session, commandPending) {
 const NEXT_STEP = {
   none: "Links eine Quelle auswählen und öffnen.",
   ready: "Bereich und Richtung einrichten, Modus wählen und Erfassung starten.",
-  running: "Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.",
+  running:
+    "Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.",
   paused: "Bereich bearbeiten, dann übernehmen und fortsetzen. Das Bild läuft weiter.",
 };
 
@@ -379,12 +398,16 @@ const NEXT_STEP = {
 function workflowView(session) {
   const state = captureState(session);
   const production = session?.mode === "production";
-  const connecting = !!session && !!(session.pending_source || (session.source_open && !session.connected && !session.error));
+  const connecting =
+    !!session &&
+    !!(session.pending_source || (session.source_open && !session.connected && !session.error));
   const operatingText = {
     none: "QUELLE GETRENNT",
     ready: "QUELLE BEREIT – Erfassung noch nicht gestartet",
     paused: "ERFASSUNG PAUSIERT – keine neuen Beobachtungen",
-    running: production ? "LIVE / PRODUKTIV – API-Freigabe aktiv" : "TESTBETRIEB – keine API-Ausgabe",
+    running: production
+      ? "LIVE / PRODUKTIV – API-Freigabe aktiv"
+      : "TESTBETRIEB – keine API-Ausgabe",
   };
   let headline = operatingText[state];
   if (connecting) headline = "Quelle wird geöffnet …";
@@ -398,7 +421,8 @@ function workflowView(session) {
 
   let sourceSummary = "Quelle auswählen";
   if (session?.connected) {
-    const name = session.source.kind === "file" ? session.source.value.split("/").pop() : "RTSP-Kamera";
+    const name =
+      session.source.kind === "file" ? session.source.value.split("/").pop() : "RTSP-Kamera";
     sourceSummary = `${name} · Quelle ändern`;
   }
   return {
@@ -450,7 +474,8 @@ function liveOverlayStatus(packet) {
       ? "Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays"
       : "Quelle bereit · aktuelle Vorschau, Erfassung noch nicht gestartet";
   }
-  const picture = packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild";
+  const picture =
+    packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild";
   const section = packet.image_run_id?.slice(0, 8) || "—";
   const persons = (packet.tracks || []).length;
   // How far the shown analysis picture lags behind the newest source picture.
@@ -511,7 +536,8 @@ function eventTitle(event, previous) {
   const titles = {
     track_started: () => "Track begonnen",
     track_ended: () => "Track beendet",
-    track_identity_reset: () => "Trackidentität zurückgesetzt · frühere Lesungen bleiben in der Historie",
+    track_identity_reset: () =>
+      "Trackidentität zurückgesetzt · frühere Lesungen bleiben in der Historie",
     bib_reading: () => `Lesung ${event.number}`,
     bib_plausible: () => `BIB ${event.bib} · plausible (Modellregel)`,
     run_ended: () => `Erfassungsabschnitt beendet · ${event.reason}`,
@@ -520,7 +546,8 @@ function eventTitle(event, previous) {
         return `Korrektur ${previous.leader ?? "—"} → ${event.leader ?? "—"} · ${event.status}`;
       }
       let title = `BIB ${event.leader ?? "—"} · ${event.status}`;
-      if (previous && previous.status !== event.status) title += ` · Status ${previous.status} → ${event.status}`;
+      if (previous && previous.status !== event.status)
+        title += ` · Status ${previous.status} → ${event.status}`;
       return title;
     },
   };
@@ -530,7 +557,10 @@ function eventTitle(event, previous) {
 /** Text lines below a history entry. */
 function historyLines(row) {
   const candidates = (row.candidates || [])
-    .map((candidate) => `${candidate[0]}: ${candidate[1]} Bilder, Stütze ${formatNumber(candidate[2])}`)
+    .map(
+      (candidate) =>
+        `${candidate[0]}: ${candidate[1]} Bilder, Stütze ${formatNumber(candidate[2])}`,
+    )
     .join("; ");
   const track = row.track_id === null ? "Laufende" : `Track T${row.track_id}`;
   const detail =
@@ -562,9 +592,11 @@ function applyTrackEvent(row, event) {
   }
   // Late work from an earlier identity remains auditable, but cannot label this identity.
   if (Number.isFinite(event.media_time) && event.media_time < row.resetAt) return;
-  if (event.type === "bib_reading" && event.number != null && String(event.number) !== "") row.reading = event;
+  if (event.type === "bib_reading" && event.number != null && String(event.number) !== "")
+    row.reading = event;
   if (event.type === "bib_candidates_changed") row.decision = event;
-  if (event.type === "bib_plausible") row.decision = { ...event, leader: event.bib, status: "plausible" };
+  if (event.type === "bib_plausible")
+    row.decision = { ...event, leader: event.bib, status: "plausible" };
 }
 
 /** Derive the shown fields of a row from its events, track snapshot and relevance decisions. */
@@ -573,7 +605,10 @@ function completeTrackRow(row, run, { relevance, unrestrictedRuns, mode }) {
   const bib = snapshot?.bib;
   // Hydrate retained tracks when the browser joined after their events left the ring.
   const snapshotIsNewer =
-    bib && bib.known_at != null && bib.known_at >= row.resetAt && (!row.decision || bib.known_at > row.decision.known_at);
+    bib &&
+    bib.known_at != null &&
+    bib.known_at >= row.resetAt &&
+    (!row.decision || bib.known_at > row.decision.known_at);
   if (snapshotIsNewer) {
     const candidate = bib.candidates?.find((c) => c.number === bib.leader);
     row.decision = { ...bib, media_time: candidate?.last_media_time };
@@ -590,7 +625,9 @@ function completeTrackRow(row, run, { relevance, unrestrictedRuns, mode }) {
   row.plausible = row.status === "plausible" && decision?.leader != null;
   row.time = decision?.leader != null ? decision.media_time : row.reading?.media_time;
   if (!row.hasReading) row.time = snapshot?.capture?.media_time;
-  row.relevance = Number.isFinite(row.time) ? relevance.get(relevanceKey(run, row.track_id, row.time)) : null;
+  row.relevance = Number.isFinite(row.time)
+    ? relevance.get(relevanceKey(run, row.track_id, row.time))
+    : null;
   // Without enabled areas every person counts as relevant.
   if (!row.relevance && unrestrictedRuns.has(run)) row.relevance = "relevant";
   row.updated ||= snapshot?.last_seen ?? 0;
@@ -607,16 +644,27 @@ function projectRecentTracks(run, observed) {
   const tracks = new Map();
   const rowFor = (id) => {
     if (!tracks.has(id)) {
-      tracks.set(id, { track_id: id, reading: null, decision: null, sequence: 0, updated: 0, resetAt: -Infinity });
+      tracks.set(id, {
+        track_id: id,
+        reading: null,
+        decision: null,
+        sequence: 0,
+        updated: 0,
+        resetAt: -Infinity,
+      });
     }
     return tracks.get(id);
   };
   for (const snapshot of snapshots.values()) {
-    if (snapshot.run_id === run && runContexts.get(run)?.source_id === sourceId) rowFor(snapshot.track_id).snapshot = snapshot;
+    if (snapshot.run_id === run && runContexts.get(run)?.source_id === sourceId)
+      rowFor(snapshot.track_id).snapshot = snapshot;
   }
   for (const event of history) {
     const ofThisTrackList =
-      event.epoch === epoch && event.source_id === sourceId && event.run_id === run && event.track_id != null;
+      event.epoch === epoch &&
+      event.source_id === sourceId &&
+      event.run_id === run &&
+      event.track_id != null;
     if (ofThisTrackList) applyTrackEvent(rowFor(event.track_id), event);
   }
   for (const row of tracks.values()) completeTrackRow(row, run, observed);
@@ -628,12 +676,17 @@ function projectRecentTracks(run, observed) {
 /** Rows matching the BIB filter ("all", "plausible", else: with reading) and the relevance filter. */
 function filterRecent(rows, bibFilter, relevantOnly) {
   return rows.filter((row) => {
-    const bibMatches = bibFilter === "all" || (bibFilter === "plausible" ? row.plausible : row.hasReading);
+    const bibMatches =
+      bibFilter === "all" || (bibFilter === "plausible" ? row.plausible : row.hasReading);
     return bibMatches && (!relevantOnly || row.relevance === "relevant");
   });
 }
 
-const RELEVANCE_LABELS = { relevant: "relevant", irrelevant: "irrelevant", unclear: "Relevanz unklar" };
+const RELEVANCE_LABELS = {
+  relevant: "relevant",
+  irrelevant: "irrelevant",
+  unclear: "Relevanz unklar",
+};
 
 /** Texts of one entry of the recent-observations list. */
 function recentRowText(row) {
@@ -678,7 +731,9 @@ function bibReviewState(row, confirmations) {
   const decision = `${row.decision?.leader ?? "—"} · ${row.status} · bekannt ab ${formatNumber(row.decision?.known_at, " s")}`;
   const confirmed = confirmations.length
     ? "Bestätigung(en): " +
-      confirmations.map((event) => `${event.bib} ab ${formatNumber(event.known_at, " s")}`).join("; ")
+      confirmations
+        .map((event) => `${event.bib} ab ${formatNumber(event.known_at, " s")}`)
+        .join("; ")
     : "Keine separate Bestätigung im verfügbaren Ereignisverlauf.";
   return `${origin} BIB-Stand: ${decision}. ${confirmed}`;
 }
@@ -691,7 +746,10 @@ function observationExport(state) {
     observations: state.history,
     track_snapshots: [...state.trackSnapshots.values()],
     run_contexts: [...state.runContexts.values()],
-    unrestricted_runs: [...state.unrestrictedRuns].map(([run_id, config_version]) => ({ run_id, config_version })),
+    unrestricted_runs: [...state.unrestrictedRuns].map(([run_id, config_version]) => ({
+      run_id,
+      config_version,
+    })),
     observed_relevance: [...state.relevance].map(([key, relevance]) => {
       const [run_id, track_id, milliseconds] = JSON.parse(key);
       return { run_id, track_id, media_time: milliseconds / 1000, relevance };

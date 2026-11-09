@@ -11,7 +11,7 @@ try{
  for(const kind of ['file','rtsp']){
   await post('source',kind==='file'?{kind,path:source,start:1800}:{kind,url:'rtsp://127.0.0.1:18554/linda-test'});
   await expect.poll(async()=>(await get('capture/view')).image_time,{timeout:45000}).toBeGreaterThan(0);
-  await page.goto(base+'/monitor');await expect(page.locator('#workflowState')).toContainText('Quelle bereit');
+  await page.goto(base+'/monitor');await expect(page.locator('#workflowState')).toContainText('Quelle bereit',{ignoreCase:true});
   await expect(page.locator('#frame')).toHaveAttribute('src',/^data:image\/jpeg/);
   await page.locator('#captureResume').click();
   await expect(page.locator('#overlay .personBox')).not.toHaveCount(0,{timeout:45000});

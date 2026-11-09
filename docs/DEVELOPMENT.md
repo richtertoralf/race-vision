@@ -370,11 +370,9 @@ Review-Anwendung und Review-Werkzeuge:
 ```bash
 python3 review/test_server.py
 python3 review/test_ground_truth.py
-python3 review/test_bib_candidates.py
 python3 review/test_localization_review.py
 python3 review/test_holdout_review.py
 python3 review/test_temporal_bib.py
-python3 review/test_e2e_view.py
 .venv/bin/python review/test_holdout_bib_gt.py    # braucht racevision
 .venv/bin/python review/test_holdout_bib_eval.py  # braucht torch
 .venv/bin/python review/test_track_decision.py  # braucht torch

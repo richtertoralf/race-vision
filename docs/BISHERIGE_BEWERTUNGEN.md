@@ -101,7 +101,7 @@ als historische Befunde erhalten; sie sind keine direkten Live-Vergleiche.
   4-mal schneller angenommenen Leser) auf 73 richtige bei 2 falschen
   ([docs/DENSE_QUERIES_V1.md](DENSE_QUERIES_V1.md),
   [docs/BIB_EVIDENCE.md](BIB_EVIDENCE.md#umsetzung-offline-code-pfad)).
-  Ansicht der Läufe in der Review-Anwendung unter `/e2e`.
+  Ansicht der Läufe damals in der Review-Anwendung unter `/e2e` (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`).
 - **Live Pipeline v1:** eine RTSP-Quelle dauerhaft, REST-API mit
   Ereignis-Cursor und Time Machine, Telemetrie, Monitoring-Stream nach
   MediaMTX, Installation als Dienst (`install.sh`, `race-vision --upgrade`).

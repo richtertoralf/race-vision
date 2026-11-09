@@ -10,7 +10,7 @@ Evaluationsmaterial, keine Eingabe der Pipeline.
 
 | Seite | Zweck | Primärer Ort der Details |
 |---|---|---|
-| `/` Videosichtung | Videos bewerten und markieren; bei vorhandenen Laufdaten zusätzlich Track Review, M3a-Kandidaten und Localization-Smoke-Ansicht | dieses Dokument, [GROUND_TRUTH_REVIEW.md](../docs/GROUND_TRUTH_REVIEW.md), [BIB_CANDIDATES.md](../docs/BIB_CANDIDATES.md), [BIB_LOCALIZATION.md](../docs/BIB_LOCALIZATION.md) |
+| `/` Videosichtung | Videos bewerten und markieren; bei vorhandenen Laufdaten zusätzlich Track Review | dieses Dokument, [GROUND_TRUTH_REVIEW.md](../docs/GROUND_TRUTH_REVIEW.md) |
 | `/annotate` | BIB-Boxen auf M3-Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
 | `/holdout-review` | verblindeter Review einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
 
@@ -70,12 +70,11 @@ python3 review/server.py --host 127.0.0.1
 | `--root` | Verzeichnis, das nach Videos durchsucht wird | Repository-Wurzel |
 | `--reviews` | Datei für die Bewertungen | `review/reviews.json` |
 | `--ground-truth` | Datei für die menschliche Track-Bewertung | `review/track_ground_truth.json` |
-| `--m3a` | Verzeichnis mit der M3a-Ausgabe | `debug/m3a-candidates` |
+| `--m3a` | Verzeichnis mit den M3a-Crops der ursprünglichen BIB-Box-Arbeitsliste | `debug/m3a-candidates` |
 | `--holdout-review` | Verzeichnis einer Holdout-Stichprobe mit `manifest.json` | `review/holdout_reviews/holdout_v1_review` |
 
 Die Dateien für BIB-Box-Annotation (`review/annotation_worklist.json`,
-`review/bib_box_ground_truth.json`) und Localization-Urteile
-(`review/localization_ground_truth.json`) liegen fest neben `--reviews`.
+`review/bib_box_ground_truth.json`) liegen fest neben `--reviews`.
 
 ---
 
@@ -174,117 +173,25 @@ vier unten genannten.
 
 ---
 
-## BIB-Kandidaten (M3a)
+## Entfernte Experimentansichten
 
-> Eine Eignung ist keine gelesene Startnummer.
+Mit [#86](https://github.com/richtertoralf/race-vision/issues/86) wurden
+Oberflächen abgeschlossener Experimente entfernt; zuletzt enthalten in
+`6d12ef9`. Ergebnisse, Daten und Berichte bleiben erhalten:
 
-Liegt zu einem Lauf eine M3a-Ausgabe vor, zeigt die Oberfläche zusätzlich an,
-welche Tracks race-vision für einen späteren Leseversuch ausgewählt hat.
+| Ansicht | Grund | Ergebnisse |
+|---|---|---|
+| M3a-Eignung in der Videosichtung (`bibresults.py`) | beruhte auf „es gibt noch keine BIB-Erkennung“; durch Live-Lesungen und Monitor überholt | [BIB_CANDIDATES.md](../docs/BIB_CANDIDATES.md) |
+| Localization-Smoke-Ansicht und `/api/localization` | Smoke-Test abgeschlossen | [BIB_LOCALIZATION.md](../docs/BIB_LOCALIZATION.md); Urteile in `review/localization_ground_truth.json` unverändert |
+| `/e2e` (`e2e_view.py`) | Offline-Viewer des E2E-Crosslaufs; Live-Läufe zeigt der Monitor | [E2E_CROSSLAUF_V1.md](../docs/E2E_CROSSLAUF_V1.md); Laufdaten unter `review/e2e_runs/` und `artifacts/` |
+| `ski_ocr.html`, `ski_ocr_regions.html` | Skilanglauf-OCR-Versuch abgeschlossen | [SKI_START_TEST_V1.md](../docs/SKI_START_TEST_V1.md); Betreiberurteile im Archiv |
 
-**Einordnung dieser Ansicht.** Die M3a-Kandidatenansicht zeigt keine gelesene
-Startnummer und keine OCR-Sicherheit. Was hier steht, ist die *Eignung*: war die Person
-groß und vollständig genug im Bild, und wie brauchbar ist der gewählte
-Ausschnitt (Größe × Qualität × Schärfe). Der Wert heißt deshalb überall
-**M3a-Score** und nirgends BIB-Confidence. Einzelheiten:
-[`../docs/BIB_CANDIDATES.md`](../docs/BIB_CANDIDATES.md).
+Wiederherstellen bei Bedarf, etwa `git show 6d12ef9:review/static/e2e.js`.
 
-### Wo die Ausgabe gefunden wird
-
-Erwartet wird der Aufbau, den `python3 -m racevision.m3a` schreibt:
-
-```text
-<verzeichnis>/<szene>/tracks.jsonl
-```
-
-Die Szene ist der Dateiname des Debugvideos ohne Endung — zu
-`debug/m2.1-A-crosslauf-sport.mp4` gehört also
-`<verzeichnis>/m2.1-A-crosslauf-sport/tracks.jsonl`.
-
-Das Verzeichnis wird **ausdrücklich angegeben**; gesucht wird nirgendwo sonst,
-insbesondere nicht in Nachbarverzeichnissen. Liegt der M3a-Lauf in einem
-anderen Checkout:
-
-```bash
-python3 review/server.py --m3a /pfad/zum/anderen/checkout/debug/m3a-candidates
-```
-
-Fehlt das Verzeichnis, fehlt der ganze Bereich. Das ist kein Fehler, sondern
-der Normalfall, solange kein M3a-Lauf vorliegt. Die Datei wird **nur gelesen**.
-
-### Zeitlich gefilterte Sicht auf Offline-Kandidaten
-
-`tracks.jsonl` beschreibt den **fertigen** Track — vier Kandidaten, der beste
-mit einem M3a-Score von 91 %. Beim Ansehen des Videos zeigt der Server daraus
-nur Kandidaten, deren Quellzeit bis zum angezeigten Bild erreicht ist:
-
-```text
-Bild 118   t = 62,2 s   BIB-Kandidat: noch keiner · 10-20%
-Bild 131   t = 63,4 s   BIB-Kandidat · M3a-Score 19 %            · Bild 1/4 · 20-30%
-Bild 145   t = 64,8 s   BIB-Kandidat · M3a-Score 43 %            · Bild 2/4 · 30-50%
-Bild 162   t = 66,6 s   BIB-Kandidat · M3a-Score 91 %            · Bild 3/4 · >50%
-```
-
-Bei Sekunde 63,4 sind die 91 % **nicht** zu sehen. Der Wert ist eine
-Auswahlbewertung, keine Erkennungssicherheit. Diese Ansicht ist kein Nachweis
-einer Live-Ausgabe: Kandidatenauswahl und relative Schärfebewertung stammen
-aus dem fertigen Offline-Lauf und können spätere Bilder berücksichtigen.
-Ein echter inkrementeller Lauf müsste die Auswahl mit der jeweils verfügbaren
-Historie berechnen. Weder Ausgabezeit noch Live-Latenz werden hier gemessen.
-
-Aus demselben Grund erscheint auch das Endurteil eines Tracks — *kein
-BIB-Kandidat* samt Grund — erst, wenn der Track vorbei ist. Vorher wäre es eine
-Behauptung über Bilder, die noch kommen.
-
-Gefiltert wird im Server (`bibresults.at_time`), damit diese Regel an einer
-Stelle steht und geprüft werden kann. Die Oberfläche stellt nur dar.
-
-### Zwei Stellen in der Oberfläche
-
-* **Am Track**, als zusätzliche Zeile unter der vorhandenen Trackzeile in
-  „Tracks an dieser Stelle". Kennung, Rolle, Boxhöhe und menschliches Urteil
-  bleiben unverändert darüber stehen; die Eignung kommt darunter.
-* **Unterhalb des Videos**, im read-only Feld **BIB-Kandidaten**: je Track eine
-  Zeile mit dem bisherigen Verlauf.
-
-  ```text
-  Track 6    BIB-Kandidat · M3a-Score 19 % → 43 % → 91 % · Bild 3/4 · >50%
-  Track 35   kein BIB-Kandidat · 20-30% · Track nicht bestaetigt
-  ```
-
-Das Feld hat **keine Bedienelemente**: kein Klick, kein Sprung, keine neue
-Navigation und keine zusätzlichen Tastenkürzel. Es bleibt bei den vier unten
-genannten.
-
-### Platz für die echte Erkennung
-
-Jeder aufbereitete M3a-Datensatz führt ein Feld `recognition`. Es ist heute
-immer `null`, weil nichts es füllt. Die bisherigen Platzhalterbegriffe
-`track_id`, `source_pts`, `bib` und `evidence` in `bibresults.py` sind keine
-implementierte OCR-Schnittstelle und kein festgelegtes öffentliches Schema.
-Diese Platzhalter gehören nur zur M3a-Ansicht. Tatsächliche gespeicherte
-BIB-Läufe zeigt `/e2e`; aktuelle Lesungen, technische Plausibilität und
-Korrekturen zeigt der oben verlinkte Live-Monitor aus der bestehenden REST-API.
-
-Welche Ergebnisse der Kern künftig liefert und was Consumer entscheiden,
-steht in [`../docs/PIPELINE.md`](../docs/PIPELINE.md#verantwortung-der-ausgabe).
-Review bleibt Abnehmer von Entwicklungsartefakten und ist keine öffentliche
-Live-API; Debugzustände und menschliche Labels gehören nicht in den geplanten
-Beobachtungsvertrag.
-
-Damit eine gelesene Nummer nicht versehentlich als Eignung erscheint, wird eine
-Zeile mit solchen Feldern beim Einlesen übergangen statt umgedeutet.
-
----
-
-## Localization-Smoke-Ansicht
-
-Liegt neben einem M3a-Lauf eine `localization_smoke.jsonl` (geschrieben von
-`review/localize_smoke.py`), zeigt die Videosichtung im Feld **BIB
-Localization** die gefundenen Regionen und nimmt ein menschliches Urteil
-(`found`, `not_found`, `not_visible`, `unclear`) je Track auf. Die Urteile
-landen getrennt in `review/localization_ground_truth.json` (angelegt beim
-ersten Urteil). Hintergrund:
-[BIB_LOCALIZATION.md](../docs/BIB_LOCALIZATION.md).
+Welche Ergebnisse der Kern liefert und was Consumer entscheiden, steht in
+[`../docs/PIPELINE.md`](../docs/PIPELINE.md#verantwortung-der-ausgabe). Review
+bleibt Abnehmer von Entwicklungsartefakten und ist keine öffentliche Live-API;
+Debugzustände und menschliche Labels gehören nicht in den Beobachtungsvertrag.
 
 ---
 
@@ -367,39 +274,6 @@ Beobachtete Segmenteigenschaften, die der ursprünglichen Config
 widersprechen, stehen getrennt in
 `review/holdout_reviews/holdout_v1_segment_notes.json`.
 
-## BIB-Lauf kontrollieren (`/e2e`)
-
-`/e2e` spielt das Originalvideo eines gespeicherten End-to-End-Laufs
-([E2E_CROSSLAUF_V1.md](../docs/E2E_CROSSLAUF_V1.md)) ab und zeigt darüber, was
-der Lauf zu diesem Bild weiß. Es läuft **keine Inferenz**; Grundlage sind nur
-die Dateien unter `review/e2e_runs/<lauf>/` (`raw/observations.jsonl`,
-`events.<extractor>.jsonl`, `bib_tracks.<extractor>.json`). Fehlen sie, meldet
-die Seite das; die Rohdaten liegen dann im Archiv unter `artifacts/`.
-
-- **Personenboxen** in der Farbe des Trackstatus (plausibel, ungeklärt, ohne
-  Lesung, nie gefragt) mit Track-ID und Nummer; Klick auf eine Person wählt
-  den Track.
-- **Evidenz** der Versuche nahe der aktuellen Medienzeit: zugeordnete
-  Lesungen (grün, an eine andere Person blau mit Ziel-Track) und, zuschaltbar,
-  verworfene Roh-OCR mit Grund (fester Bildtext, auf keiner Person,
-  mehrdeutig).
-- **Wissensstand:** Endstand nach dem Lauf, ein fester Zeitpunkt *k* oder ein
-  verzögerter Consumer (*k* = Medienzeit + Verzögerung). Evidenz, die zu *k*
-  noch unbekannt war, ist gestrichelt; der Trackzustand wird „so bekannt bei
-  *k*“ gezeigt. So erscheint etwa ein Track am Anfang ohne Nummer und mit
-  späterem *k* rückwirkend mit seiner Nummer.
-- **Szene** (falls der Lauf eine hat): Zonen und Linien eingezeichnet, etwa
-  Zielkanal und Ziellinie; Filter „Zieleinläufe“ und Sprung zur Linienquerung.
-- **Trackliste** mit Filter (plausibel, ungeklärt, ohne Lesung) und Suche nach
-  Track-ID oder Nummer; **Trackdetails** mit Sprüngen zu Anfang, erster
-  Lesung, erster plausibler Nummer und Ende, einer Zeitleiste (Sichtbarkeit,
-  Versuche, Lesungen, plausibel ab, jetzt, *k*), den Wechseln des
-  Wissensstands (Klick setzt *k*) und allen Lesungen (Klick springt).
-
-Die Überlagerung folgt der Präsentationszeit des angezeigten Bildes
-(`requestVideoFrameCallback`), also derselben Medienzeit wie der Lauf.
-Direktlink: `/e2e?run=<lauf>&extractor=doctr&track=<id>&t=<sekunden>`.
-
 ## Tastaturkürzel
 
 Die Videosichtung hat bewusst nur vier:
@@ -426,8 +300,8 @@ Leertaste: Play/Pause · ←/→: ±5 s · M: Zeitmarke
 ```
 
 Die eigenständigen Seiten haben nur Navigation und das Nötigste, jeweils
-unten auf der Seite angegeben: `/holdout-review` ←/→ (Track zurück/vor), `/e2e`
-Leertaste (Wiedergabe) und ←/→ (ein Bild zurück/vor). Alles andere läuft über
+unten auf der Seite angegeben: `/holdout-review` ←/→ (Track zurück/vor).
+Alles andere läuft über
 sichtbare Bedienelemente.
 
 Ausnahme ist `/annotate`: Für schnelles Annotieren großer Sätze lassen sich
@@ -499,25 +373,10 @@ weder Netzwerkzugang noch die realen Videos.
 |---|---|
 | `test_server.py` | Videosuche, Bewertungen und Zeitmarken samt Persistenz, Auslieferung der Videos mit Range Requests, Annotationssätze, Schutz gegen Pfadausbrüche |
 | `test_ground_truth.py` | Ablage und Auswertung der Track-Urteile – einschließlich der Regel, dass unbewertete Tracks und nicht gesichtete Zeitbereiche in keine Quote eingehen, und der Invariante, dass jeder im Debugbild gezeichnete Track für dieses Bild abrufbar ist |
-| `test_bib_candidates.py` | Anzeige der M3a-Eignung: kein Feld behauptet eine Startnummer, zu einem Zeitpunkt ist nur Feststehendes sichtbar, fehlende M3a-Ausgabe ist kein Fehler |
-| `test_localization_review.py` | Population der effektiven Athleten, Ablage und Auswertung der Localization-Urteile |
+| `test_localization_review.py` | Population der effektiven Athleten für `localize_smoke.py` |
 | `test_annotation.py` | Auswahl der Arbeitsliste (Seed, Ausgleich der Sportarten, Deduplizierung), Ablage und Validierung der BIB-Boxen, Schema mit Zielperson, Lesbarkeit und Nummer |
-| `test_e2e_view.py` | Ansicht eines End-to-End-Laufs: Wissensstand zu einer Wissenszeit allein aus der Track-Ansicht, Evidenz mit Zuordnung je Bild, Schutz gegen Pfadausbrüche |
 | `test_holdout_bib_gt.py` | Dev/Test-Zuordnung und zufällige Bildwahl für `holdout-v1-bibs` und die dev-Erweiterung `holdout-v1-bibs-dev2` |
 | `test_holdout_bib_eval.py` | Evaluation gegen `holdout-v1-bibs`: Zuordnung Zielperson/andere Person/Fehltreffer, Arbeitspunkt bei festem Fehltreffer-Budget, Torsozone |
 | `test_track_decision.py` | Track-Entscheidung aus OCR-Lesungen: Kandidatenfilter (Torso der Personenbox, fester Bildtext, Localizer-Stützung), Zusammenführung, Konflikte |
 | `test_temporal_bib.py` | Auswertung der temporalen BIB-Studie: Trefferdefinition, Strategien, Treffer-Folgen |
 | `test_holdout_review.py` | Schichtzuordnung, reproduzierbare Stichprobe, Bild- und Leiterauswahl, Validierung und Ablage der Urteile, Auswertung (nur auswertbare Urteile, Wilson-Intervalle), Prüfung gegen das Manifest, Serverrouten mit Verblindung |
-
-### Einzelbild-Prüfung der Skilanglauf-OCR
-
-Die zusätzliche statische Seite `/static/ski_ocr.html?set=<name>` vergleicht ein Einzelbild mit seiner historischen OCR-Rohlesung, ohne Track-Aggregation. Zuerst sichtbare Nummer beurteilen, anschließend Rohtext aufdecken. Bewertungen werden im Browser gespeichert und als JSON exportiert, nicht automatisch auf dem Server. Bilder und `data.json` müssen als lokaler Prüfsatz unter `static/ski_ocr_sets/<name>/` vorliegen; solche generierten Daten gehören nicht in Git. Auswahl, Provenienz und Einschränkungen des aktuellen Versuchs stehen in [SKI_START_TEST_V1.md](../docs/SKI_START_TEST_V1.md).
-
-Die ergänzende Seite `/static/ski_ocr_regions.html?set=<name>&case=case_003` zeigt gespeicherte Offline-Textregionen nebeneinander. Orange = ausgewählte Ziffernregion, Blau = andere Ziffernregion, Grau = sonstiger Text; keine Richtigkeitsfarben. Daten müssen unter dem Satz in `regions/comparison.json` mit den entsprechenden Bildern liegen.
-
-Nach Wiederherstellung des Skilanglaufarchivs kann der Prüfsatz aus
-`experiments/ski-start/archive_data/raw_ocr_review/ski_raw_20261006_01/served_data/`
-nach `review/static/ski_ocr_sets/ski_raw_20261006_01/` kopiert werden. Für den
-Regionsvergleich zusätzlich den archivierten Ordner `region_overlays/` als
-`regions/` darunter kopieren. Betreiberurteile liegen im Archiv getrennt in
-`operator_reviews.json`; Browserurteile werden dadurch nicht automatisch importiert.

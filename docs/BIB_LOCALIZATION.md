@@ -26,12 +26,11 @@ Scene-Text-Detektor (docTR `db_mobilenet_v3_large`, nur Detection, kein OCR)
 über die vier M3-Kandidaten – weil Rollski-Westen oft nur wenige Bilder lang
 frei sind. Sponsorentext und Aufdrucke werden bewusst nicht gefiltert.
 
-Die Ergebnisse (`localization_smoke.jsonl` neben dem M3a-Lauf) zeigt die
-Review-Anwendung im Video an; menschliche Urteile dazu (`found`,
-`not_found`, `not_visible`, `unclear`) liegen getrennt in
-`review/localization_ground_truth.json` (`review/localization_review.py`); die
-Datei entsteht erst mit dem ersten Urteil und ist im Repository bisher nicht
-vorhanden.
+Die Ergebnisse (`localization_smoke.jsonl` neben dem M3a-Lauf) zeigte die
+Review-Anwendung im Video an (Ansicht mit [#86](https://github.com/richtertoralf/race-vision/issues/86) entfernt, zuletzt in `6d12ef9`); menschliche Urteile dazu (`found`,
+`not_found`, `not_visible`, `unclear`) lagen getrennt in
+`review/localization_ground_truth.json`. Die Datei ist im Repository nicht
+vorhanden; lokal vorhandene Urteile bleiben unverändert.
 Wer als *effektiver Athlet* zählt (menschliches Urteil vor automatischer
 Rolle), steht im Docstring von `localization_review.py`.
 

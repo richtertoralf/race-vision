@@ -200,6 +200,8 @@ veröffentlichte technische Reproduktion von nur lokal erhaltenen privaten Daten
 Absolute Pfade in historischen Review-Skripten sind Szenarioeingaben, keine
 notwendigen Laufzeitpfade. Insbesondere`review/test_unified_real.cjs` ist eine
 lokale Linda-Bedienprobe und nicht Bestandteil des obigen portablen Testsatzes.
+Ihr RTSP-Teil erwartet zusätzlich einen lokalen Stream unter
+`rtsp://127.0.0.1:18554/linda-test`; ohne ihn endet sie nach dem Dateiteil.
 
 ## Bestehende Entwicklungs- und Produktivdienste
 

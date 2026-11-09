@@ -1,824 +1,994 @@
 "use strict";
-const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
-const neutralConfig=()=>({version:1,areas:[],motion_window:1,min_observation:.3,max_gap:1});
-let config=neutralConfig();
-const wholeFrameId='whole-frame-direction';
-let selected=null,vertex=null,mode=null,draft=[],drag=null,video=null,result=null,overlayTracks=[],currentCompare=null;
-let lastRunState="",loadedRuns=[],imageSerial=0,selectionSerial=0,browseSerial=0,pendingSeek=null;
-let overlayRun=null,overlayEpoch=0,overlayBusy=false,overlayLastRequest=0,overlaySample=null,overlayMode="file",overlayExplicitOff=false,overlayLastTarget=null;
-let sessionView=false,sessionState=null,sessionEpoch=0,sessionImageKey="",sessionAvailable=false,sessionCommandPending=false,templateDeletePending=false;
-const area=()=>config.areas.find(a=>a.id===selected);
-const note=(text,error=false)=>{$("notice").textContent=text;$("notice").title=text;$("notice").classList.toggle("error",error);};
-async function api(route,data){const r=await fetch(`/api/v1/capture/${route}`,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);return j;}
-const safely=fn=>async(...args)=>{try{await fn(...args);}catch(e){note(e.message,true);}};
-function el(tag,text,parent){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;}
-function svg(tag,attrs){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);$("overlay").append(e);return e;}
-function xy(e){const r=$("overlay").getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];}
-function draw(){
- fitStage();
- $("overlay").replaceChildren();
- const defs=svg("defs",{});const marker=document.createElementNS(NS,"marker");for(const[k,v]of Object.entries({id:"arrow",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"}))marker.setAttribute(k,v);const tip=document.createElementNS(NS,"path");tip.setAttribute("d","M 0 0 L 10 5 L 0 10 z");tip.setAttribute("fill","#7bdeff");marker.append(tip);defs.append(marker);
- for(const a of config.areas){if(a.id!==wholeFrameId)svg("polygon",{points:a.polygon.map(p=>p.map(v=>v*1000).join(",")).join(" "),fill:a.enabled?"#2aa9a522":"#88888811",stroke:a.id===selected?"#7bdeff":"#96a8bb","stroke-width":3,"stroke-dasharray":a.enabled?"":"8 6","data-area":a.id});
-  for(const kind of ["direction","line"]){if(!a[kind])continue;const[p,q]=a[kind];svg("line",{x1:p[0]*1000,y1:p[1]*1000,x2:q[0]*1000,y2:q[1]*1000,stroke:kind==="line"?"#f9c86a":"#7bdeff","stroke-width":4,"marker-end":kind==="direction"?"url(#arrow)":"","data-area":a.id});}
-  if(a.direction){const[p,q]=a.direction,aspect=(video?.width||$("frame").naturalWidth)/(video?.height||$("frame").naturalHeight),dx=(q[0]-p[0])*aspect,dy=q[1]-p[1],len=Math.hypot(dx,dy);if(len){const tip=[p[0]+.82*(q[0]-p[0]),p[1]+.82*(q[1]-p[1])],back=[tip[0]-dx/len*.035/aspect,tip[1]-dy/len*.035],nx=-dy/len*.015/aspect,ny=dx/len*.015;svg("polygon",{points:[tip,[back[0]+nx,back[1]+ny],[back[0]-nx,back[1]-ny]].map(v=>v.map(n=>n*1000).join(",")).join(" "),fill:"#7bdeff","pointer-events":"none"});}}
-  if(a.id===selected){for(const[k,points]of [["polygon",a.id===wholeFrameId?null:a.polygon],["direction",a.direction],["line",a.line]])if(points)points.forEach((p,i)=>svg("circle",{cx:p[0]*1000,cy:p[1]*1000,r:8,fill:k==="polygon"&&vertex===i?"#fff":"#172432",stroke:k==="line"?"#f9c86a":"#7bdeff","stroke-width":3,"data-area":a.id,"data-kind":k,"data-index":i}));}
- }
- if(draft.length)svg("polyline",{points:draft.map(p=>p.map(v=>v*1000).join(",")).join(" "),fill:"none",stroke:"#fff","stroke-width":3});
- const w=video?.width||$("frame").naturalWidth,h=video?.height||$("frame").naturalHeight;
- for(const t of overlayTracks){const[x1,y1,x2,y2]=t.bbox,d=t.decision||{},c={relevant:"#5beba8",unclear:"#ffd65d",irrelevant:"#ff8888"}[d.relevance]||"#ccc";
-  svg("rect",{class:"personBox",x:x1/w*1000,y:y1/h*1000,width:(x2-x1)/w*1000,height:(y2-y1)/h*1000,fill:"none",stroke:c,"stroke-width":2,"pointer-events":"none"});
-  drawTrackLabel(t,c,w,h);
-  if(d.velocity&&d.point){const[p,q]=d.point,[vx,vy]=d.velocity;svg("line",{x1:p*1000,y1:q*1000,x2:(p+vx*h/w*.5)*1000,y2:(q+vy*.5)*1000,stroke:c,"stroke-width":3,"pointer-events":"none"});}
- }
-}
-// Label sizes are screen pixels, independent of source resolution or SVG stretching.
-function drawTrackLabel(track,color,width,height){
- const stage=$('stage').getBoundingClientRect();if(!stage.width||!stage.height)return;
- const group=svg('g',{'pointer-events':'none',class:'trackAnnotation'});
- const title=document.createElementNS(NS,'title');
- const hasBib=track.bib?.leader!=null,confirmed=track.bib?.status==='plausible';
- title.textContent=`T${track.track_id} · ${hasBib?`BIB ${track.bib.leader} · ${confirmed?'plausibel (Modellregel)':'vorläufig'}`:'keine BIB'} · ${track.decision?.relevance||'Relevanz unbekannt'}`;
- const background=document.createElementNS(NS,'rect');
- for(const[k,v]of Object.entries({class:'trackLabelBackground',fill:'#101722', 'fill-opacity':.94,stroke:color,rx:4}))background.setAttribute(k,v);
- const label=document.createElementNS(NS,'text');label.setAttribute('class','trackLabel');label.setAttribute('x',5);label.setAttribute('y',hasBib?24:18);
- const bib=document.createElementNS(NS,'tspan');bib.setAttribute('class',hasBib?'trackBib':'trackMeta');bib.setAttribute('fill',color);bib.textContent=hasBib?`BIB ${track.bib.leader}`:`T${track.track_id}`;label.append(bib);
- if(hasBib){const meta=document.createElementNS(NS,'tspan');meta.setAttribute('class','trackMeta');meta.setAttribute('fill','#fff');meta.textContent=`  T${track.track_id} ${confirmed?'✓':'?'}`;label.append(meta);}
- group.append(title,background,label);
- const box=label.getBBox(),labelWidth=box.width+10,labelHeight=hasBib?32:25;
- background.setAttribute('width',labelWidth);background.setAttribute('height',labelHeight);
- const scale=Math.min(1,stage.width/labelWidth,stage.height/labelHeight);
- const x=Math.max(0,Math.min(stage.width-labelWidth*scale,track.bbox[0]/width*stage.width));
- const top=track.bbox[1]/height*stage.height;
- const y=Math.max(0,Math.min(stage.height-labelHeight*scale,top>=labelHeight*scale+3?top-labelHeight*scale-3:top));
- group.setAttribute('transform',`translate(${x/stage.width*1000} ${y/stage.height*1000}) scale(${scale*1000/stage.width} ${scale*1000/stage.height})`);
-}
-function sync(){const a=area();$("areas").replaceChildren();config.areas.filter(a=>a.id!==wholeFrameId).forEach(a=>{const b=el("button",`${a.enabled?"●":"○"} ${a.name}`, $("areas"));b.classList.toggle("selected",a.id===selected);b.onclick=()=>{selected=a.id;vertex=null;sync();};});$("areaForm").hidden=!a||a.id===wholeFrameId;$("directionEnabled").checked=!!a?.direction;$("finishArea").disabled=draft.length<3;$("removePoint").disabled=!a||vertex===null||a.polygon.length<=3;
- if(a){$("areaName").value=a.name;$("areaEnabled").checked=a.enabled;$("directionEnabled").checked=!!a.direction;$("angle").value=a.angle_tolerance;$("speedEnabled").checked=!!a.speed;$("speedMin").value=a.speed?.min??0;$("speedMax").value=a.speed?.max??.3;$("stationary").checked=a.stationary;$("stationaryMax").value=a.stationary_max;$("lineEnabled").checked=!!a.line;}else{for(const id of ['speedEnabled','stationary','lineEnabled'])$(id).checked=false;$('angle').value=60;$('stationaryMax').value=.02;$('speedMin').value=0;$('speedMax').value=.3;}
- $("motionWindow").value=config.motion_window;$("minObservation").value=config.min_observation;$("maxGap").value=config.max_gap;$("editHint").textContent=`${config.areas.some(a=>a.id!==wholeFrameId)?"Bereich eingerichtet":"Gesamtes Bild"} · ${config.areas.some(a=>a.direction)?"Richtungsprüfung eingerichtet":"alle Richtungen"}. Wird beim Start automatisch übernommen.`;draw();if(sessionState)showSessionStatus(sessionState);}
-function arrowSpeed(a){if(a.speed&&a.direction){const[p,q]=a.direction,r=(video?.width||$("frame").naturalWidth)/(video?.height||$("frame").naturalHeight);const length=Math.hypot((q[0]-p[0])*r,q[1]-p[1]);a.speed={min:+(length*.5).toFixed(3),max:+(length*1.5).toFixed(3)};}}
-$("overlay").addEventListener("pointerdown",e=>{if(!canEdit()){note("Zum Bearbeiten eine Quelle öffnen und die Erfassung pausieren.",true);return;}$("player").pause();const p=xy(e);if(mode==="polygon"){draft.push(p);sync();return;}const a=area();if(mode==="insert"&&a){let best=Infinity,index=0;a.polygon.forEach((q,i)=>{const r=a.polygon[(i+1)%a.polygon.length],dx=r[0]-q[0],dy=r[1]-q[1],f=Math.max(0,Math.min(1,((p[0]-q[0])*dx+(p[1]-q[1])*dy)/(dx*dx+dy*dy))),d=Math.hypot(p[0]-q[0]-f*dx,p[1]-q[1]-f*dy);if(d<best){best=d;index=i;}});a.polygon.splice(index+1,0,p);vertex=index+1;mode=null;sync();return;}
- const id=e.target.dataset.area;if(!id)return;selected=id;const target=area(),kind=e.target.dataset.kind,index=Number(e.target.dataset.index);vertex=kind==="polygon"?index:null;drag={kind:kind||"move",index,p,original:structuredClone(target)};$("overlay").setPointerCapture(e.pointerId);sync();});
-$("overlay").addEventListener("pointermove",e=>{if(!drag)return;const p=xy(e),a=area();if(drag.kind==="move"){let dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];const all=[...drag.original.polygon,...(drag.original.direction||[]),...(drag.original.line||[])];dx=Math.max(-Math.min(...all.map(p=>p[0])),Math.min(1-Math.max(...all.map(p=>p[0])),dx));dy=Math.max(-Math.min(...all.map(p=>p[1])),Math.min(1-Math.max(...all.map(p=>p[1])),dy));for(const k of ["polygon","direction","line"])if(drag.original[k])a[k]=drag.original[k].map(q=>[q[0]+dx,q[1]+dy]);}else{a[drag.kind][drag.index]=p;if(drag.kind==="direction")arrowSpeed(a);}draw();});
-$("overlay").addEventListener("pointerup",()=>{drag=null;sync();});$("overlay").addEventListener("pointercancel",()=>{drag=null;});
-$("newArea").onclick=()=>{$("player").pause();mode="polygon";draft=[];$("finishArea").hidden=false;note("Eckpunkte im Bild anklicken, dann Polygon abschließen.");};
-$("finishArea").onclick=()=>{if(draft.length<3)return;const inherited=config.areas.find(a=>a.id===wholeFrameId)?.direction;config.areas=config.areas.filter(a=>a.id!==wholeFrameId);const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");config.areas.push({id,name:`Bereich ${config.areas.length+1}`,enabled:true,polygon:draft,direction:inherited||null,angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null});selected=id;draft=[];mode=null;sync();};
-$('wholeImage').onclick=()=>{const direction=area()?.direction;config=neutralConfig();selected=null;if(direction){config.areas=[{id:wholeFrameId,name:'Gesamtes Bild',enabled:true,polygon:[[0,0],[1,0],[1,1],[0,1]],direction,angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null}];selected=wholeFrameId;}mode=null;draft=[];sync();};
-$("insertPoint").onclick=()=>{if(area()){mode="insert";note("Neue Position an einer Polygonkante anklicken.");}};
-$("removePoint").onclick=()=>{if(area()&&vertex!==null&&area().polygon.length>3){area().polygon.splice(vertex,1);vertex=null;sync();}};
-$("deleteArea").onclick=()=>{config.areas=config.areas.filter(a=>a.id!==selected);selected=config.areas[0]?.id;sync();};
-for(const id of ["areaName","areaEnabled","angle","speedMin","speedMax","stationaryMax"]){$(id).onchange=()=>{const a=area();if(!a)return;a.name=$("areaName").value;a.enabled=$("areaEnabled").checked;a.angle_tolerance=Number($("angle").value);a.stationary_max=Number($("stationaryMax").value);if(a.speed)a.speed={min:Number($("speedMin").value),max:Number($("speedMax").value)};sync();};}
-function ensureWholeImageArea(){
- let a=area();
- if(!a){a={id:wholeFrameId,name:'Gesamtes Bild',enabled:true,polygon:[[0,0],[1,0],[1,1],[0,1]],direction:null,angle_tolerance:60,speed:null,stationary:false,stationary_max:.02,line:null};config.areas.push(a);selected=a.id;}
- return a;
-}
-$("directionEnabled").onchange=()=>{const a=ensureWholeImageArea();a.direction=$("directionEnabled").checked?[[.35,.5],[.6,.5]]:null;if(a.direction)a.stationary=false;sync();};
-$("speedEnabled").onchange=()=>{const a=ensureWholeImageArea();a.speed=$("speedEnabled").checked?{min:0,max:.3}:null;if(a.speed){a.stationary=false;arrowSpeed(a);}sync();};
-$("stationary").onchange=()=>{const a=ensureWholeImageArea();a.stationary=$("stationary").checked;if(a.stationary){a.direction=null;a.speed=null;}sync();};
-$("lineEnabled").onchange=()=>{const a=ensureWholeImageArea();a.line=$("lineEnabled").checked?[[.3,.65],[.7,.65]]:null;sync();};
-for(const[id,key]of [["motionWindow","motion_window"],["minObservation","min_observation"],["maxGap","max_gap"]])$(id).onchange=()=>{config[key]=Number($(id).value);};
-async function image(url){releasePlayer();const serial=++imageSerial;const response=await fetch(url);if(!response.ok)throw Error((await response.json()).error);const blob=await response.blob();if(serial!==imageSerial)return;const old=$("frame").src;$("frame").src=URL.createObjectURL(blob);await $("frame").decode();if(old.startsWith("blob:"))URL.revokeObjectURL(old);draw();}
-const groupLabels={"start-live":"Startkamera · Originalbilder","course-live":"Streckenkamera · Originalbilder","finish-live":"Zielkamera · Originalbilder","master-program":"Programmvideo · mit LPE-Grafiken, getrennte Segmente; Lücken möglich"};
-function resetOverlay(){++overlayEpoch;overlayRun=null;overlayTracks=[];overlaySample=null;overlayMode="file";overlayExplicitOff=false;overlayLastRequest=0;overlayLastTarget=null;$("overlayRun").replaceChildren();el('option','Keine Analyse / nur Original',$("overlayRun")).value='';$("overlayStatus").textContent="Keine Analyse ausgewählt.";}
-function matchingRuns(){return loadedRuns.filter(r=>r.path===$("sourcePath").value&&['completed','running','cancelled','interrupted','failed'].includes(r.state)&&r.source_stat?.size===video?.bytes);}
-function setOverlayRun(id){++overlayEpoch;overlayRun=loadedRuns.find(r=>r.id===id&&matchingRuns().includes(r))||null;overlaySample=null;overlayTracks=[];overlayLastRequest=0;overlayLastTarget=null;$("overlayRun").value=overlayRun?.id||'';draw();}
-function chooseOverlayRuns(auto=false){
- if(overlayMode!=='file')return;
- const rows=matchingRuns(),old=overlayRun?.id;$("overlayRun").replaceChildren();el('option','Keine Analyse / nur Original',$("overlayRun")).value='';
- for(const r of rows){const o=el('option',`${r.variant==='reference'?'A: Referenz':'B: konfiguriert'} · ${r.start.toFixed(1)}–${(r.start+r.duration).toFixed(1)} s · ${r.state} · ${r.id.slice(0,8)}`,$("overlayRun"));o.value=r.id;}
- if(old&&rows.some(r=>r.id===old)){overlayRun=rows.find(r=>r.id===old);$("overlayRun").value=old;}
- else if(rows.length&&(auto||!overlayExplicitOff))setOverlayRun(rows[0].id);
- else setOverlayRun('');
- updateOverlay(Number($("previewTime").value));
-}
-function paintOverlay(t){
- const previous=overlayTracks,r=overlayRun;overlayTracks=[];const redraw=()=>{if(previous!==overlayTracks&&(previous.length||overlayTracks.length))draw();};
- if(document.body.dataset.workspace!=="offline"){$("overlayStatus").textContent="Vorschau · Quelle öffnen, um die Erfassung einzurichten.";redraw();return;}
- if(!r){$("overlayStatus").textContent=matchingRuns().length?'Overlay ausgeschaltet.':'Für diese Datei liegen keine passenden Analyseergebnisse vor. Testlauf starten, um Personen und BIBs auszuwerten.';redraw();return;}
- const media=t+r.source_start,tolerance=Math.min(.5,1/Math.max(1,r.analysis_hz));
- if(t<r.start||t>=r.start+r.duration){$("overlayStatus").textContent=`Außerhalb des analysierten Abschnitts ${r.start.toFixed(1)}–${(r.start+r.duration).toFixed(1)} s · Lauf ${r.id.slice(0,8)}`;}
- else if(overlaySample&&Math.abs(overlaySample.media_time-media)<=tolerance){overlayTracks=overlaySample.tracks||[];$("overlayStatus").textContent=`${r.variant==='reference'?'Referenz':'Konfiguriert'} ${r.id.slice(0,8)} · Analysebild ${overlaySample.media_time.toFixed(3)} s · ${overlayTracks.length} Personen · gespeicherte OCR, keine neue Inferenz`;}
- else $("overlayStatus").textContent=`Keine zeitnahen Analysedaten an dieser Position · Lauf ${r.id.slice(0,8)}${r.state==='running'?' (wird noch verarbeitet)':''}`;
- redraw();
-}
-async function updateOverlay(t,force=false){
- if(overlayMode!=='file')return;
- paintOverlay(t);if(document.body.dataset.workspace!=='offline')return;const r=overlayRun;
- if(!r||t<r.start||t>=r.start+r.duration||overlayBusy)return;
- const now=performance.now(),interval=Math.max(200,1000/Math.max(1,r.analysis_hz));
- if(!force&&(now-overlayLastRequest<interval||(r.state!=="running"&&overlaySample&&overlayLastTarget!==null&&Math.abs(t-overlayLastTarget)<.001)))return;
- const epoch=overlayEpoch;overlayBusy=true;overlayLastRequest=now;overlayLastTarget=t;
- try{const sample=await api(`sample?id=${r.id}&time=${t+r.source_start}`);
-  if(epoch!==overlayEpoch||overlayMode!=='file')return;
-  overlaySample=sample;paintOverlay($("player").hidden?Number($("previewTime").value):$("player").currentTime);
- }catch(e){if(epoch===overlayEpoch){overlaySample=null;overlayTracks=[];draw();$("overlayStatus").textContent=`Analysedaten nicht verfügbar: ${e.message}`;}}
- finally{overlayBusy=false;if(epoch!==overlayEpoch&&overlayMode==="file"&&overlayRun)updateOverlay(Number($("previewTime").value),true);}
-}
-$("overlayRun").onchange=()=>{overlayExplicitOff=!$("overlayRun").value;setOverlayRun($("overlayRun").value);updateOverlay(Number($("previewTime").value),true);};
-$("overlayStart").onclick=safely(async()=>{if(!overlayRun)throw Error('Zuerst einen Analyse-Lauf auswählen.');await seekVideo(overlayRun.start);});
-// Render against the displayed media clock. Only one bounded-rate HTTP request may be pending.
-function overlayTick(){if(!$("player").hidden&&!$("player").seeking&&pendingSeek===null)updateOverlay($("player").currentTime);requestAnimationFrame(overlayTick);}
-requestAnimationFrame(overlayTick);
-function releasePlayer(){pendingSeek=null;const p=$("player");p.pause();if(p.hasAttribute('src')){p.removeAttribute('src');p.load();}p.hidden=true;$("frame").hidden=false;}
-function timeDisplay(t){$("previewTime").value=t.toFixed(3);$("videoSeek").value=t;$("imageTime").textContent=`Video +${t.toFixed(2)} s`;}
-function playerSource(){
- if(!video||video.status!=="video")throw Error("Zuerst ein verwendbares Video auswählen.");
- const p=$("player");if(!p.hasAttribute('src')){p.src=`/api/v1/capture/video?path=${encodeURIComponent($("sourcePath").value)}`;p.load();}
- ++imageSerial;$("frame").hidden=true;p.hidden=false;updateOverlay(Number($("previewTime").value),true);return p;
-}
-async function seekVideo(t){if(sessionView){t=Math.max(0,Math.min((video?.duration??Infinity)-.001,t));++sessionEpoch;overlayTracks=[];draw();sessionState=await api('media',{seek:t});return;}const p=playerSource();p.pause();const target=Math.max(0,Math.min(video.duration-.001,t));
- if(p.readyState>=1)p.currentTime=target;
- else pendingSeek=target;
- timeDisplay(target);
-}
-$("playPause").onclick=safely(async()=>{if(sessionView){sessionState=await api('media',{paused:!sessionState?.media_paused});return;}const p=playerSource();if(p.paused){const t=Number($("previewTime").value);if(p.readyState>=1)p.currentTime=t;else pendingSeek=t;await p.play();}else p.pause();});
-$("player").onplay=()=>{$("playPause").textContent="Pause";};$("player").onpause=()=>{$("playPause").textContent="Wiedergabe";};
-$("player").ontimeupdate=()=>{if(!$("player").hidden&&pendingSeek===null){timeDisplay($("player").currentTime);updateOverlay($("player").currentTime);}};
-$("player").onseeking=()=>{overlayTracks=[];overlaySample=null;++overlayEpoch;draw();};
-$("player").onseeked=()=>{updateOverlay($("player").currentTime,true);};
-$("player").onloadedmetadata=()=>{if(pendingSeek!==null){$("player").currentTime=pendingSeek;pendingSeek=null;}draw();};
-$("player").onerror=()=>{if($("player").hasAttribute('src'))note("Originalvideo kann im Browser nicht abgespielt werden (Datei/Codec oder Segment beschädigt). Standbild laden bzw. anderes Segment wählen; keine automatische Umkodierung.",true);};
-$("videoSeek").oninput=safely(()=>seekVideo(Number($("videoSeek").value)));
-for(const[id,sign]of [["previousFrame",-1],["nextFrame",1]])$(id).onclick=safely(()=>seekVideo(Number($("previewTime").value)+sign/(video?.fps||30)));
-$("useTime").onclick=()=>{$("runStart").value=$("previewTime").value;};
-window.addEventListener('pagehide',releasePlayer);
-async function selectVideo(path){
- setSessionView(false);$("sourceKind").value="file";$("rtspField").hidden=true;$('operationMode').value='test';
- const serial=++selectionSerial;++imageSerial;releasePlayer();result=null;resetOverlay();video=null;
- $("sourcePath").value=path;$("sourceInfo").textContent="Videospuren werden geprüft …";$("playerControls").hidden=true;$("playerHint").hidden=true;
- const info=await api(`info?path=${encodeURIComponent(path)}`);if(serial!==selectionSerial)return;
- config=neutralConfig();selected=config.areas[0]?.id;sync();
- video=info;$("sourcePath").value=info.path;chooseOverlayRuns(true);$("previewTime").value=0;$("runStart").value=0;$("videoSeek").max=video.duration;$("videoSeek").value=0;
- const usable=video.status==='video';$("preview").disabled=!usable;
- $("sourceInfo").textContent=usable?`${video.width} × ${video.height} · ${video.video_codec} · ${video.fps.toFixed(2)} Bilder/s (Mittel) · ${video.duration.toFixed(2)} s · Ton: ${video.audio.map(a=>a.codec+' '+a.channels+' Kanäle').join(', ')||'keiner'} · Original unverändert. ${video.warning}`:`${video.status==='audio_only'?'Nur Ton / keine Videobilder':'Segment nicht verwendbar'} · ${video.warning}`;
- $("playerControls").hidden=!usable;$("playerHint").hidden=!usable;
- renderWorkflow();if(usable){await preview();if(serial===selectionSerial)note("Video ausgewählt. Neutrale Einrichtung: gesamtes Bild und alle Richtungen.");}
- else{$("frame").removeAttribute('src');$("imageTime").textContent="Kein Videobild";draw();note($("sourceInfo").textContent,true);}
-}
-async function browse(path){
- const serial=++browseSerial,j=await api(`files?path=${encodeURIComponent(path)}`);if(serial!==browseSerial)return;
- $("directory").value=j.path;$("groupInfo").textContent=groupLabels[j.path.split('/').pop()]||"Aufnahmen einzeln auswählen. Dateinamen und Aufnahmegruppen bleiben erhalten.";
- $("up").onclick=safely(()=>browse(j.parent??"."));$("files").replaceChildren();const pending=[];
- for(const entry of j.entries){const label=`${entry.directory?"📁 ":"▶ "}${entry.name}`,b=el("button",label,$("files"));b.setAttribute('aria-label',label);b.onclick=safely(()=>entry.directory?browse(entry.path):selectVideo(entry.path));
-  if(entry.directory){if(groupLabels[entry.name])el('small',groupLabels[entry.name],b);}
-  else{const badge=el('span','Videospuren werden geprüft …',b);badge.className='file-status';pending.push({entry,badge});}
- }
- // Bounded metadata requests; changing folders stops scheduling old entries.
- await Promise.all(Array.from({length:Math.min(3,pending.length)},async()=>{while(pending.length&&serial===browseSerial){const {entry,badge}=pending.shift();try{const m=await api(`info?path=${encodeURIComponent(entry.path)}`);badge.textContent=m.status==='video'?`${m.duration.toFixed(1)} s · ${m.width}×${m.height} · ${m.video_codec}${m.warning?' · ⚠ Bildlücken / Tonüberhang möglich':''}`:m.status==='audio_only'?'⚠ Nur Ton / keine Videobilder':'⚠ Datei nicht verwendbar';badge.classList.toggle('segment-warning',m.status!=='video'||!!m.warning);}catch(e){badge.textContent=`⚠ ${e.message}`;}}}));
-}
-async function preview(){const serial=selectionSerial;if(!$("sourcePath").value)throw Error("Zuerst ein Video auswählen.");const t=Number($("previewTime").value);overlayTracks=[];await image(`/api/v1/capture/frame.jpg?path=${encodeURIComponent($("sourcePath").value)}&time=${t}`);if(serial===selectionSerial){timeDisplay(t);updateOverlay(t,true);}}
-$("browse").onclick=safely(()=>browse($("directory").value));$("preview").onclick=safely(async()=>{if(sessionView)await seekVideo(Number($("previewTime").value));else await preview();});
-async function configs(){const s=await api('status'),old=$("configs").value;$("configs").replaceChildren();for(const name of s.configs){const o=el('option',name,$("configs"));o.value=name;}if(s.configs.includes(old))$("configs").value=old;templateControls();return s;}
-function templateControls(){
- const hasTemplate=!!$('configs').value;
- $('deleteTemplate').disabled=templateDeletePending||!hasTemplate;
- $('load').disabled=!canEdit()||!hasTemplate;
- $('save').disabled=!canEdit();
-}
-$('configs').onchange=templateControls;
-$('deleteTemplate').onclick=safely(async()=>{
- const name=$('configs').value;if(!name||templateDeletePending)return;
- if(!window.confirm(`Vorlage „${name}“ löschen? Aktive Bereiche und frühere Ergebnisse bleiben erhalten.`))return;
- templateDeletePending=true;templateControls();
- try{await api('config/delete',{name});await configs();note(`Vorlage „${name}“ gelöscht. Aktuelle Bereiche und Ergebnisse bleiben unverändert.`);}
- finally{templateDeletePending=false;templateControls();}
-});
-$("save").onclick=safely(async()=>{await api('config',{name:$("configName").value,config,path:$('sourceKind').value==='file'?$('sourcePath').value:undefined});await configs();$("configs").value=$("configName").value;note("Konfiguration gespeichert.");});
-$("load").onclick=safely(async()=>{config=await api(`config?name=${encodeURIComponent($("configs").value)}`);selected=config.areas[0]?.id;$("configName").value=$("configs").value;mode=null;draft=[];sync();note("Vorlage geladen. Wirksam erst beim Starten oder Fortsetzen.");});
-$("start").onclick=safely(async()=>{if(sessionState?.connected&&!window.confirm("Testlauf-Vergleich starten und die interaktive Quelle beenden? Bisherige Ergebnisse bleiben erhalten."))return;setSessionView(false);$("player").pause();if(!$("sourcePath").value)throw Error("Zuerst ein Video auswählen.");await api('start',{path:$("sourcePath").value,config,mode:$("runMode").value,start:Number($("runStart").value),duration:Number($("runDuration").value)});note("Offline-Vergleich gestartet. Anschließend die Quelle ausdrücklich wieder öffnen.");});
-for(const id of ['cancel'])$(id).onclick=safely(async()=>{await api(id,{});note({pause:'Live pausiert.',resume:'Live wird fortgesetzt.',cancel:'Abbruch angefordert; laufende Inferenz wird beendet.'}[id]);});
-function table(parent,headers,rows){const t=el('table',undefined,parent),head=el('tr',undefined,t);headers.forEach(h=>el('th',h,head));for(const row of rows){const tr=el('tr',undefined,t);row.forEach(v=>el('td',v===null?'—':String(v),tr));}}
-function metricRows(r){const m=r.metrics||{};return [['Status',r.state],['Variante',r.variant],['Tracks',m.tracks],['Analysebilder',m.frames],['OCR ausgeführt',m.ocr_executed],['Basisaufträge vermieden',m.avoided_base],['Laufzeit s',m.wall_s?.toFixed(2)],['Prozess-CPU s',m.process_cpu_s?.toFixed(2)],['CPU-Auslastung (100 % = ein Kern)',m.process_cpu_percent?.toFixed(1)],['Kindprozess-CPU s',m.child_cpu_s?.toFixed(2)],['RAM Prozess (Stichprobe MiB)',m.sampled_peak_rss_bytes?(m.sampled_peak_rss_bytes/1048576).toFixed(1):null],['RAM mit Kindprozessen (Stichprobe MiB)',m.sampled_process_tree_peak_rss_bytes?(m.sampled_process_tree_peak_rss_bytes/1048576).toFixed(1):null],['Queue Maximum',m.max_queue],['Queue Wartezeit p95 s',m.queue_wait_wall_s?.p95?.toFixed(3)],['Bild → OCR p95 s',m.capture_to_ocr_wall_s?.p95?.toFixed(3)],['Geprüfte Meldungen',JSON.stringify(r.quality_counts||{})],['Tracks innerhalb / außerhalb',`${m.classification_tracks?.inside??0} / ${m.classification_tracks?.outside??0}`],['Tracks relevant / irrelevant / unklar',`${m.classification_tracks?.relevant??0} / ${m.classification_tracks?.irrelevant??0} / ${m.classification_tracks?.unclear??0}`],['Personendetektion s',m.pipeline?.detect_seconds?.toFixed(3)],['Tracking s',m.pipeline?.track_seconds?.toFixed(3)],['Bildauswahl / Sicherung s',m.selection_s?.toFixed(3)],['OCR s',m.ocr_s?.toFixed(3)],['Queue am Ende',JSON.stringify(m.pending_end||{})],['Auftragsausgänge',JSON.stringify(m.job_outcomes||{})],['Verdrängte Reserven',m.reserve_evicted],['Fehler',r.error||'—']];}
-async function runs(){const j=await api('runs');loadedRuns=j.runs.sort((a,b)=>b.created_at.localeCompare(a.created_at));for(const id of ['runA','runB']){const old=$(id).value;$(id).replaceChildren();for(const r of loadedRuns){const o=el('option',`${r.created_at} · ${r.variant} · ${r.state} · ${r.id.slice(0,8)}`,$(id));o.value=r.id;}if(loadedRuns.some(r=>r.id===old))$(id).value=old;}if(!$("runB").value&&loadedRuns[1])$("runB").value=loadedRuns[1].id;chooseOverlayRuns();}
-async function resultFrame(t){if(!result)return;const serial=selectionSerial,id=result.id;++overlayEpoch;const s=await api(`sample?id=${id}&time=${t}`);if(serial!==selectionSerial||result?.id!==id)return;overlayTracks=s.tracks||[];overlaySample=s;if(s.media_time!==undefined){await image(`/api/v1/capture/frame.jpg?path=${encodeURIComponent(result.path)}&time=${Math.max(0,s.media_time-result.source_start)}`);if(serial!==selectionSerial||result?.id!==id)return;$("imageTime").textContent=`Medienzeit ${s.media_time.toFixed(3)} s · ${result.variant}`;$("previewTime").value=Math.max(0,s.media_time-result.source_start);$("videoSeek").value=$("previewTime").value;$("overlayStatus").textContent=`Gespeicherter Lauf ${result.id.slice(0,8)} · ${result.variant} · Analysebild ${s.media_time.toFixed(3)} s`;}}
-async function showRun(id){setSessionView(false);const serial=++selectionSerial;resetOverlay();releasePlayer();const next=await api(`result?id=${id}`);if(serial!==selectionSerial)return;const info=await api(`info?path=${encodeURIComponent(next.path)}`);if(serial!==selectionSerial)return;result=next;video=info;config=structuredClone(result.comparison_config);selected=config.areas[0]?.id;sync();$("sourcePath").value=result.path;chooseOverlayRuns();setOverlayRun(result.id);$("playerControls").hidden=false;$("playerHint").hidden=false;$("preview").disabled=false;$("videoSeek").max=video.duration;$("previewTime").value=result.start;$("runStart").value=result.start;$("runDuration").value=result.duration;$("metrics").replaceChildren();table($("metrics"),['Kennzahl','Wert'],metricRows(result));$("tracks").replaceChildren();table($("tracks"),['Track','Bereich','Relevanz im Verlauf','Linienereignisse'],Object.values(result.tracks).map(t=>[t.track_id,`${t.inside?'innen ':''}${t.outside?'außen':''}`,t.states.join(', '),t.crossings.length]));$("resultTime").min=result.source_start+result.start;$("resultTime").max=Number($("resultTime").min)+result.duration;$("resultTime").value=$("resultTime").min;renderMessages();await resultFrame(Number($("resultTime").value));}
-function renderMessages(){$("messages").replaceChildren();for(const e of result.messages){const d=el('div',undefined,$("messages"));d.className='message';el('strong',`BIB ${e.number} · Track ${e.track_id} · ${e.media_time.toFixed(3)} s`,d);const see=el('button','Bild ansehen',d);see.onclick=safely(()=>resultFrame(e.media_time));const verdict=el('select',undefined,d);for(const[value,label]of [['unclear','Unklar / ungeprüft'],['correct','Visuell korrekt und richtige Person'],['false','Visuell falsch']]){const o=el('option',label,verdict);o.value=value;}verdict.value=result.reviews?.[e.id]?.verdict||'unclear';const input=el('input',undefined,d);input.placeholder='Sichtbeleg: Nummer, Trägerperson, Zeit / Unsicherheit';input.value=result.reviews?.[e.id]?.note||'';const save=el('button','Prüfurteil speichern',d);save.onclick=safely(async()=>{await api('review',{run_id:result.id,event_id:e.id,verdict:verdict.value,reviewer:$("reviewer").value,note:input.value});note('Prüfurteil mit Herkunft gespeichert. Keine automatische Gesamtquote.');});}}
-$("resultTime").onchange=safely(()=>resultFrame(Number($("resultTime").value)));$("refreshRuns").onclick=safely(runs);$("showRun").onclick=safely(()=>showRun($("runA").value));
-$("compare").onclick=safely(async()=>{currentCompare=await api(`compare?a=${$("runA").value}&b=${$("runB").value}`);$("comparison").replaceChildren();el('p',currentCompare.warning,$("comparison"));const a=metricRows(currentCompare.a),b=metricRows(currentCompare.b);table($("comparison"),['Kennzahl','A','B'],a.map((r,i)=>[r[0],r[1],b[i][1]]));table($("comparison"),['In B zeitlich nicht wiedergefunden','Referenzurteil','Einordnung'],currentCompare.missing_candidates.map(e=>[`${e.number} / T${e.track_id} / ${e.media_time.toFixed(2)} s`,e.reference_review?.verdict||'unklar','Verlustkandidat: physische Zuordnung visuell prüfen']));
- el('p',`Visuell bestätigte verlorene richtige Meldungen: ${currentCompare.verified_lost_correct_messages}`, $('comparison'));
- for(const e of currentCompare.a.messages){if(currentCompare.a.reviews[e.id]?.verdict!=='correct')continue;
- const d=el('div',undefined,$('comparison'));d.className='message';el('strong',`Richtige Referenz: ${e.number} / T${e.track_id} / ${e.media_time.toFixed(2)} s`,d);
- const verdict=el('select',undefined,d);for(const[v,label]of [['unclear','Vergleich unklar'],['lost','Richtige Meldung in B verloren'],['retained','Richtige Meldung in B erhalten']]){const o=el('option',label,verdict);o.value=v;}verdict.value=currentCompare.loss_reviews[e.id]?.verdict||'unclear';
- const evidence=el('input',undefined,d);evidence.placeholder='Visueller Abgleich derselben Person in beiden Läufen';evidence.value=currentCompare.loss_reviews[e.id]?.note||'';
- const save=el('button','Vergleichsurteil speichern',d);save.onclick=safely(async()=>{await api('review_loss',{a:currentCompare.a.id,b:currentCompare.b.id,event_id:e.id,verdict:verdict.value,reviewer:$('reviewer').value,note:evidence.value});note('Vergleichsurteil gespeichert; Vergleich neu laden aktualisiert die Zählung.');});
- }
-});
-$("download").onclick=()=>{if(!result)return;const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(currentCompare||result,null,2)],{type:'application/json'}));a.download='race-vision-ergebnis.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-async function poll(){try{const s=await api('status'),r=s.current;$("jobStatus").textContent=r?`${r.state} · ${r.variant||''} · ${r.frames??0} Bilder · ${r.ocr??0} OCR ${r.error||r.message||''}`:`Kein Vergleichsauftrag · ${s.ready?'Modelle bereit':'Modelle werden bereitgestellt'}`;$("progress").value=r?.progress||0;$("start").disabled=video?.status!=="video"||s.busy||!!r&&['running','queued'].includes(r.state);const key=`${r?.id}/${r?.state}`;if(key!==lastRunState){lastRunState=key;await runs();}}catch(e){$("jobStatus").textContent=`Verbindung: ${e.message}`;}setTimeout(poll,1000);}
-window.addEventListener('resize',draw);safely(async()=>{const s=await configs();for(const root of s.video_roots||[s.video_root]){const o=el('option',root,$('videoRoots'));o.value=root;} $('videoRoots').onchange=safely(()=>browse($('videoRoots').value));config=structuredClone(s.active);selected=config.areas[0]?.id;sync();try{await browse('.');}catch(e){note(`Videoverzeichnis noch nicht verfügbar: ${e.message}`,true);}await runs();poll();})();
+/* Capture page (/monitor): interactive source, acquisition and observations.
+   Stage and editor: stage.js; calculations: capture-logic.js.
 
+   This file has two parts:
+     1. Capture session: source, acquisition commands and the live picture.
+     2. Observations and diagnostics (read-only view of the event log), below.
 
-function setSessionView(enabled){
- sessionView=enabled;++sessionEpoch;sessionImageKey='';
- if(enabled){releasePlayer();overlayMode='session';++overlayEpoch;overlayTracks=[];draw();}
- else if(overlayMode==='session'){overlayMode='file';overlayTracks=[];draw();}
- $('archiveOverlayControls').hidden=enabled;$('archiveOverlayHint').hidden=enabled;renderWorkflow();
-}
-function showSessionStatus(s){
- sessionState=s;
- if(s.connected&&s.capture_enabled)$('operationMode').value=s.mode;
- if(sessionView&&s.capture_enabled&&s.connected&&JSON.stringify(config)!==JSON.stringify(s.active)){config=structuredClone(s.active);selected=config.areas[0]?.id;sync();}
- const state=s.pending_source?'Quelle wird geöffnet':!s.connected?'Quelle getrennt':s.capture_enabled?'Erfassung aktiv':'Erfassung pausiert · Bild läuft weiter';
- $('sessionStatus').textContent=`${state} · ${s.mode==='test'?'TEST – keine Consumer-Freigabe':'PRODUKTIV'} · ${s.source.kind==='file'?'Datei':'RTSP'}: ${s.source.value}${s.config_version?' · Regeln '+s.config_version.slice(0,8):''}${s.error?' · '+s.error:''}`;
- $('captureResume').disabled=sessionCommandPending||s.busy||(!s.pending_source&&s.connected&&s.capture_enabled);
- $('capturePause').disabled=sessionCommandPending||s.busy||!s.connected||!s.capture_enabled;$('editRegions').disabled=$('capturePause').disabled;$('openSource').disabled=s.busy;
- $('disconnectSource').disabled=sessionCommandPending||s.busy;$('operationMode').disabled=sessionCommandPending||s.connected&&s.capture_enabled;
- const editingLocked=!canEdit();
- templateControls();
- $('newArea').disabled=editingLocked;$('finishArea').disabled=editingLocked||draft.length<3;
- for(const id of ['insertPoint','deleteArea'])$(id).disabled=editingLocked||!area();
- $('removePoint').disabled=editingLocked||!area()||vertex===null||area().polygon.length<=3;
- $('directionEnabled').disabled=editingLocked;$('wholeImage').disabled=editingLocked;$('resetSetup').disabled=sessionCommandPending||s.busy||!s.connected;
- for(const element of document.querySelectorAll('#regionEditor input,#expertSettings input'))element.disabled=editingLocked;
- if(sessionView){$('playerControls').hidden=s.source.kind!=='file';$('playerHint').hidden=true;$('playPause').textContent=s.media_paused?'Video fortsetzen':'Video pausieren';}
- renderWorkflow();
-}
-async function openSession(restore){
- const kind=$('sourceKind').value;
- const request=kind==='file'?{kind,path:$('sourcePath').value,start:Number($('previewTime').value)}:{kind,url:$('rtspUrl').value};
- const response=await api('source',request);
- if(restore){config=neutralConfig();selected=config.areas[0]?.id;sync();}
- if(kind==='file'&&video)$('videoSeek').max=video.duration;
- setSessionView(true);showSessionStatus(response);$('operationMode').value='test';return response;
-}
-$('sourceKind').onchange=()=>{$('rtspField').hidden=$('sourceKind').value!=='rtsp';$('operationMode').value='test';renderWorkflow();};
-$('openSource').onclick=safely(()=>openSession(true));
-// Ignore older poll responses while an acquisition command is awaiting acknowledgement.
-async function acquisitionCommand(action){
- if(sessionCommandPending)return;
- sessionCommandPending=true;++sessionEpoch;showSessionStatus(sessionState);
- try{await action();}
- finally{sessionCommandPending=false;++sessionEpoch;showSessionStatus(sessionState);}
-}
-$('captureResume').onclick=safely(()=>acquisitionCommand(async()=>{
- if(draft.length)throw Error('Zuerst das angefangene Polygon abschließen.');
- const draftConfig=structuredClone(config),mode=$('operationMode').value;
- if(!sessionState?.connected)await openSession(false);
- const response=await api('acquisition/resume',{config:draftConfig,mode});
- setSessionView(true);showSessionStatus(response);$('operationMode').value=mode;note('Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.');
-}));
-async function pauseAcquisition(edit){
- await acquisitionCommand(async()=>{
-  const response=await api('acquisition/pause',{});
-  if(response.capture_enabled)throw Error('Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.');
-  if(edit){config=structuredClone(response.active);selected=config.areas.some(a=>a.id===selected)?selected:config.areas[0]?.id;draft=[];mode=null;drag=null;}
-  setSessionView(true);showSessionStatus(response);$('operationMode').value=response.mode;
-  if(edit){document.body.dataset.workspace='capture';sync();}
-  note('Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.');
- });
- if(edit){$('setupPanel').scrollTop=$('regionPanel').offsetTop-$('setupPanel').offsetTop;$('newArea').focus({preventScroll:true});}
-}
-$('capturePause').onclick=safely(()=>pauseAcquisition(false));
-$('editRegions').onclick=safely(()=>pauseAcquisition(true));
-$('resetSetup').onclick=safely(async()=>{
- if(sessionState?.capture_enabled&&!window.confirm('Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.'))return;
- await acquisitionCommand(async()=>{
-  const response=await api('acquisition/reset',{});
-  config=neutralConfig();selected=null;vertex=null;mode=null;draft=[];drag=null;
-  setSessionView(true);showSessionStatus(response);$('operationMode').value='test';sync();
-  note('Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.');
- });
-});
-$('disconnectSource').onclick=safely(async()=>{++sessionEpoch;showSessionStatus(await api('disconnect',{}));overlayTracks=[];draw();note('Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.');});
-$('returnSession').onclick=()=>{if(sessionState){config=structuredClone(sessionState.active);selected=config.areas[0]?.id;sync();}setSessionView(true);};
-async function sessionPoll(){
- const epoch=sessionEpoch;
- try{
-  const packet=await api(sessionView?'view':'session');sessionAvailable=true;
-  if(epoch!==sessionEpoch||sessionCommandPending)return;
-  showSessionStatus(packet);
-  document.dispatchEvent(new CustomEvent("capture-observations", {detail:packet}));
-  if(sessionView&&packet.image){
-   const key=`${packet.connection_id}/${packet.image_time}/${packet.image_run_id}`;
-   video={...(video||{}),width:packet.width,height:packet.height,status:'video'};
-   if(packet.source.kind==='file'){$('sourcePath').value=packet.source.value;video.duration=packet.source.duration;video.fps=packet.source.fps;$('videoSeek').max=video.duration;}
-   $('player').hidden=true;$('frame').hidden=false;
-   if(key!==sessionImageKey){$('frame').src='data:image/jpeg;base64,'+packet.image;await $('frame').decode();if(epoch!==sessionEpoch)return;sessionImageKey=key;}
-   overlayTracks=packet.tracks||[];timeDisplay(packet.image_position??packet.image_time);$('imageTime').textContent+=` · Medienzeit ${packet.image_time.toFixed(2)} s`;draw();
-   $('overlayStatus').textContent=packet.capture_enabled?`${packet.image_kind==='analysis'?'Aktuelle Erkennung':'Warte auf erstes Analysebild'} · Abschnitt ${packet.image_run_id?.slice(0,8)||'—'} · ${overlayTracks.length} Personen · Bildrückstand ${Math.max(0,(packet.media_time||0)-packet.image_time).toFixed(2)} s · ${packet.mode==='test'?'Test':'Produktiv'}`:packet.config_version?'Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays':'Quelle bereit · aktuelle Vorschau, Erfassung noch nicht gestartet';
-  }else if(sessionView){overlayTracks=[];draw();$('overlayStatus').textContent=packet.error||'Warte auf Quellbild';}
- }catch(e){$('sessionStatus').textContent=`Erfassungssteuerung nicht verfügbar: ${e.message}`;for(const id of ['openSource','captureResume','capturePause','editRegions','disconnectSource'])$(id).disabled=true;$('workflowState').textContent='Dienst nicht erreichbar';$('nextAction').textContent='Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.';}
- finally{setTimeout(sessionPoll,sessionView?250:1000);}
-}
-// Join an already running interactive source without changing its mode or configuration.
-safely(async()=>{try{const s=await api('session');sessionAvailable=true;showSessionStatus(s);if(s.source_open&&!s.busy){$('sourceKind').value=s.source.kind;$('rtspField').hidden=s.source.kind!=='rtsp';$('operationMode').value=s.mode;config=structuredClone(s.active);selected=config.areas[0]?.id;sync();setSessionView(true);}}catch{}sessionPoll();})();
+   State ownership
+     session   the interactive capture session as last reported by the server
+               and how the page shows it. Only part 1 changes it; part 2 reads
+               session.state. The workflow display (none/ready/running/paused)
+               is always derived from session.state, never stored separately. */
 
+const session = {
+  state: null, // last session packet from the server (/session, /view or a command answer)
+  view: false, // the stage shows the live session picture instead of a file preview
+  epoch: 0, // increases whenever poll answers already on their way become stale
+  imageKey: "", // identity of the shown session picture; an unchanged picture is not decoded again
+  commandPending: false, // a source or acquisition command waits for its answer
+};
 
-// Presentation is derived from the existing session; no duplicate acquisition state.
-function canEdit(){
- const s=sessionState;
- return !sessionCommandPending&&!s?.busy&&!(s?.connected&&s.capture_enabled)&&
-  (s?.connected||(document.body.dataset.workspace==='offline'&&video?.status==='video'));
-}
-function fitStage(){
- const space=$('videoSpace'),stage=$('stage');if(!space)return;
- const ratio=(video?.width||$('frame').naturalWidth||1280)/(video?.height||$('frame').naturalHeight||720);
- const width=Math.max(1,Math.min(space.clientWidth,space.clientHeight*ratio));
- stage.style.width=width+'px';stage.style.height=width/ratio+'px';
-}
-function renderWorkflow(){
- const s=sessionState,offline=document.body.dataset.workspace==='offline';
- const state=!s?.connected?'none':s.capture_enabled?'running':s.config_version?'paused':'ready';
- const previous=document.body.dataset.captureState;document.body.dataset.captureState=state;
- const connecting=!!s&&(s.pending_source||(s.source_open&&!s.connected&&!s.error));
- const labels={none:['Keine Quelle','Links eine Quelle auswählen und öffnen.'],ready:['Quelle bereit','Bereich und Richtung einrichten, Modus wählen und Erfassung starten.'],running:['Erfassung läuft','Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.'],paused:['Erfassung pausiert','Bereich bearbeiten, dann übernehmen und fortsetzen. Das Bild läuft weiter.']};
- $('sessionControls').dataset.operating=state==='running'?(s.mode==='production'?'production':'test'):state;
- const operating={none:'QUELLE GETRENNT',ready:'QUELLE BEREIT – Erfassung noch nicht gestartet',paused:'ERFASSUNG PAUSIERT – keine neuen Beobachtungen',running:s?.mode==='production'?'LIVE / PRODUKTIV – API-Freigabe aktiv':'TESTBETRIEB – keine API-Ausgabe'};
- $('workflowState').textContent=s?.busy?'Offline-Vergleich läuft':connecting?'Quelle wird geöffnet …':operating[state];
- $('operatingBadge').hidden=state!=='running';$('operatingBadge').textContent=s?.mode==='production'?'PRODUKTIV':'TEST · keine Weitergabe';$('operatingBadge').classList.toggle('production',s?.mode==='production');
- $('nextAction').textContent=s?.error&&s?.source_open?'Quelle nicht verfügbar. Adresse oder Datei prüfen; Einzelheiten unter Diagnose.':s?.busy?'Fortschritt und Ergebnisse unter Offline-Vergleich.':labels[state][1];
- $('nextAction').title=$('nextAction').textContent;
- $('openSource').hidden=state!=='none'||offline;$('openSource').disabled=sessionCommandPending||!!s?.busy||connecting||($('sourceKind').value==='file'&&!$('sourcePath').value);
- $('captureResume').hidden=!['ready','paused'].includes(state)||offline;
- $('captureResume').textContent=state==='paused'?'Übernehmen & Erfassung fortsetzen':'Erfassung starten';
- $('capturePause').hidden=state!=='running';$('editRegions').hidden=state!=='running'||offline;
- $('returnSession').hidden=!s?.connected||sessionView;
- $('disconnectSource').hidden=!s?.source_open&&!s?.connected;
- $('sourceChangeHint').hidden=!s?.connected;
- const sourceLocked=!!s?.connected&&!offline;
- for(const control of document.querySelectorAll('#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up'))control.disabled=sourceLocked;
- if(sourceLocked)$('sourceKind').value=s.source.kind;
- // Persisted geometry is meaningful only on an open source or an offline video.
- $('overlay').toggleAttribute('hidden',!s?.connected&&!(offline&&video?.status==='video'));
- $('regionPanel').hidden=state==='none'&&!offline;
- $('regionLocked').hidden=state!=='running';$('regionEditor').hidden=state==='running';
- $('modePanel').hidden=offline;$('resetSetup').hidden=state==='none'||offline;$('directionPanel').hidden=state==='none'&&!offline;
- $('captureResume').classList.toggle('primary',true);
- $('filePicker').hidden=$('sourceKind').value!=='file';$('rtspField').hidden=$('sourceKind').value!=='rtsp';
- $('finishArea').hidden=mode!=='polygon';
- $('mediaOptions').hidden=!(video?.status==='video')||sessionView&&s?.source.kind!=='file';
- $('emptyVideo').hidden=(s?.connected||!sessionView)&&(!!video||$('frame').src.startsWith('blob:')||$('frame').src.startsWith('data:image/jpeg'));
- if(previous!==state){$('sourceChooser').open=state==='none';note(labels[state][1]);}
- $('sourceSummary').textContent=s?.connected?`${s.source.kind==='file'?s.source.value.split('/').pop():'RTSP-Kamera'} · Quelle ändern`:'Quelle auswählen';
- $('observationPanel').hidden=offline;$('offlinePanel').hidden=!offline;
- $('captureWorkspace').setAttribute('aria-pressed',String(!offline));$('offlineWorkspace').setAttribute('aria-pressed',String(offline));
- fitStage();
-}
-function workspace(name){
- document.body.dataset.workspace=name;++overlayEpoch;
- if(overlayMode==='file')updateOverlay(Number($('previewTime').value),true);
- if(name==='capture'&&sessionState?.connected&&!sessionView)$('returnSession').click();
- if(sessionState)showSessionStatus(sessionState);else renderWorkflow();
-}
-$('captureWorkspace').onclick=()=>workspace('capture');$('offlineWorkspace').onclick=()=>workspace('offline');
-$('openDiagnostics').onclick=()=>$('diagnosticDialog').showModal();$('closeDiagnostics').onclick=()=>$('diagnosticDialog').close();
-$('frame').addEventListener('load',()=>{fitStage();renderWorkflow();});
-new ResizeObserver(fitStage).observe($('videoSpace'));
-renderWorkflow();
+// ---------------------------------------------------------------- session state
 
-(()=>{
-"use strict";
+/** Show the live session picture (true) or a file preview (false). */
+function setSessionView(enabled) {
+  session.view = enabled;
+  ++session.epoch;
+  session.imageKey = "";
+  if (enabled) releasePlayer();
+  if (enabled || media.tracks.length) showTracks([]);
+  renderWorkflow();
+}
 
-// A read-only view of the existing event log. No recognition state is inferred here.
-const prefix="session-";
-const MAX_HISTORY = 100000;
-const PAGE_SIZE = 50;
-const state = { cursor: null, epoch: null, sequence: 0, history: [], leaders: new Map(),
-  page: 0, latest: null, notices: new Set(), trackSnapshots: new Map(), relevance: new Map(), unrestrictedRuns: new Map(), runContexts: new Map(), reviewFrames: new Map(), recentLimit: 30 };
-const el = id => document.getElementById(prefix+id);
-const value = (number, suffix = "") => Number.isFinite(number) ? `${number.toFixed(2)}${suffix}` : "—";
-const messages = { starting: "Warte auf Stream", unreachable: "Warte auf Stream", disconnected: "Stream unterbrochen · Warte auf Stream", connected: "Quelle verbunden" };
-const memory = bytes => Number.isFinite(bytes) ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : "—";
-
-function renderValues(id, rows) {
-  const fragment = document.createDocumentFragment();
-  for (const [label, text] of rows) {
-    const cell = document.createElement("div");
-    if (label === "RTSP-Quelladresse") cell.className = "address";
-    if (label === "Letzte Verbindung (UTC)") cell.className = "connection-time";
-    const dt = document.createElement("dt"), dd = document.createElement("dd");
-    dt.textContent = label; dd.textContent = text;
-    cell.append(dt, dd); fragment.appendChild(cell);
+/** Take over a session packet from the server and show it. */
+function receiveSession(packet) {
+  session.state = packet;
+  // While capturing, the editor shows the rules the server applies.
+  const capturing = packet.connected && packet.capture_enabled;
+  if (
+    session.view &&
+    capturing &&
+    JSON.stringify(editor.config) !== JSON.stringify(packet.active)
+  ) {
+    useConfig(structuredClone(packet.active));
   }
-  el(id).replaceChildren(fragment);
+  renderSession();
 }
 
-function renderConfiguration(status) {
-  const source = status.source;
-  // The API already masks passwords. Also hide the username in the operator display.
-  let address = source.url || "—", protocol = "RTSP";
-  try {
-    if(source.kind==="file")throw new Error("local file");
-    const parsed = new URL(address);
-    if (parsed.username) parsed.username = "***";
-    if (parsed.password) parsed.password = "***";
-    if (!parsed.port) parsed.port = String(source.port || 554);
-    protocol = parsed.protocol.slice(0, -1).toUpperCase();
-    address = parsed.href;
-  } catch { address = source.kind==="file"?source.url:"Nicht verfügbar";protocol=source.kind==="file"?"DATEI":protocol; }
-  el("config-summary").textContent = `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
-  renderValues("configuration", [
-    ["Aktives Profil", status.profile || "Kein Profil (direkte Quelle)"],
-    ["Quellstream", source.stream || "—"],
-    ["RTSP-Quelladresse", address],
-    ["Server / Port", `${source.server || "—"} : ${source.port || "—"}`],
-    ["Transport", `${protocol} über ${(source.rtsp_transport || "—").toUpperCase()}`],
-    ["Verbindungsstatus", messages[source.state] || source.state],
-    ["Letzte Verbindung (UTC)", source.last_connected_at || "Noch keine Verbindung"],
-    ["Race-Vision-Version", status.version || "—"]
-  ]);
-}
+const canEdit = () => sessionCanEdit(session.state, session.commandPending);
 
-function renderResources(status) {
-  const resources = status.resources;
-  if (!resources || (Date.parse(status.now) / 1000 - resources.sampled_at) > 5) {
-    el("resources").textContent = "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
+// ---------------------------------------------------------------- display
+
+/** Status line, button states and layout for the current session state. */
+function renderSession() {
+  const s = session.state;
+  if (!s) {
+    renderWorkflow();
     return;
   }
-  const host = resources.host, process = resources.process;
-  const rows = [
-    ["Rechner CPU", value(host.cpu_percent, " %")],
-    ["Rechner RAM", `${memory(host.memory_used_bytes)} / ${memory(host.memory_total_bytes)} · ${value(host.memory_percent, " %")}`],
-    ["Race Vision CPU", value(process.cpu_percent, " %")],
-    ["Race Vision RAM", `${memory(process.memory_rss_bytes)} · ${value(process.memory_percent, " %")}`]
-  ];
-  if (Number.isFinite(host.cpu_temperature_c)) rows.push(["CPU-Temperatur", value(host.cpu_temperature_c, " °C")]);
-  renderValues("resources", rows);
+  if (s.connected && s.capture_enabled) $("operationMode").value = s.mode;
+  $("sessionStatus").textContent = sessionStatusLine(s);
+  const disabled = sessionButtonsDisabled(s, session.commandPending);
+  $("captureResume").disabled = disabled.captureResume;
+  $("capturePause").disabled = disabled.capturePause;
+  $("editRegions").disabled = disabled.capturePause;
+  $("disconnectSource").disabled = disabled.disconnectSource;
+  $("operationMode").disabled = disabled.operationMode;
+  $("resetSetup").disabled = disabled.resetSetup;
+  lockEditor();
+  if (session.view) {
+    // The session drives the media: only a file source can be paused or moved.
+    $("playerControls").hidden = s.source.kind !== "file";
+    $("playerHint").hidden = true;
+    $("playPause").textContent = s.media_paused ? "Video fortsetzen" : "Video pausieren";
+  }
+  renderWorkflow();
 }
 
-async function get(path) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+/** Show the workflow step: which panels and buttons are visible and what to do next. */
+function renderWorkflow() {
+  const s = session.state;
+  const view = workflowView(s);
+  const state = view.state;
+  const previousState = document.body.dataset.captureState;
+  document.body.dataset.captureState = state;
+
+  $("sessionControls").dataset.operating = view.operating;
+  $("workflowState").textContent = view.headline;
+  $("operatingBadge").hidden = state !== "running";
+  $("operatingBadge").textContent = view.badge;
+  $("operatingBadge").classList.toggle("production", view.production);
+  $("nextAction").textContent = view.nextStep;
+  $("nextAction").title = view.nextStep;
+
+  const fileMissing = $("sourceKind").value === "file" && !$("sourcePath").value;
+  $("openSource").hidden = state !== "none";
+  $("openSource").disabled = session.commandPending || !!s?.busy || view.connecting || fileMissing;
+  $("captureResume").hidden = !["ready", "paused"].includes(state);
+  $("captureResume").textContent =
+    state === "paused" ? "Übernehmen & Erfassung fortsetzen" : "Erfassung starten";
+  $("capturePause").hidden = state !== "running";
+  $("editRegions").hidden = state !== "running";
+  $("returnSession").hidden = !s?.connected || session.view;
+  $("disconnectSource").hidden = !s?.source_open && !s?.connected;
+  $("sourceChangeHint").hidden = !s?.connected;
+
+  // An open source cannot be changed; close it first.
+  const sourceLocked = !!s?.connected;
+  const sourceControls =
+    "#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up";
+  for (const control of document.querySelectorAll(sourceControls)) control.disabled = sourceLocked;
+  if (sourceLocked) $("sourceKind").value = s.source.kind;
+
+  // Persisted geometry is meaningful only on an open source.
+  $("overlay").toggleAttribute("hidden", !s?.connected);
+  $("regionPanel").hidden = state === "none";
+  $("regionLocked").hidden = state !== "running";
+  $("regionEditor").hidden = state === "running";
+  $("resetSetup").hidden = state === "none";
+  $("directionPanel").hidden = state === "none";
+  $("filePicker").hidden = $("sourceKind").value !== "file";
+  $("rtspField").hidden = $("sourceKind").value !== "rtsp";
+
+  const sessionShowsFile = session.view && s?.source.kind !== "file";
+  $("mediaOptions").hidden = media.video?.status !== "video" || sessionShowsFile;
+  const frameSrc = $("frame").src;
+  const pictureShown =
+    !!media.video || frameSrc.startsWith("blob:") || frameSrc.startsWith("data:image/jpeg");
+  $("emptyVideo").hidden = (s?.connected || !session.view) && pictureShown;
+
+  if (previousState !== state) {
+    $("sourceChooser").open = state === "none";
+    note(NEXT_STEP[state]);
+  }
+  $("sourceSummary").textContent = view.sourceSummary;
+  fitStage();
+}
+
+/** Show the session's live picture with its person boxes. */
+async function showSessionPicture(packet, epoch) {
+  if (!packet.image) {
+    showTracks([]);
+    $("overlayStatus").textContent = packet.error || "Warte auf Quellbild";
+    return;
+  }
+  media.video = {
+    ...(media.video || {}),
+    width: packet.width,
+    height: packet.height,
+    status: "video",
+  };
+  if (packet.source.kind === "file") {
+    $("sourcePath").value = packet.source.value;
+    media.video.duration = packet.source.duration;
+    media.video.fps = packet.source.fps;
+    $("videoSeek").max = media.video.duration;
+  }
+  $("player").hidden = true;
+  $("frame").hidden = false;
+  const key = `${packet.connection_id}/${packet.image_time}/${packet.image_run_id}`;
+  if (key !== session.imageKey) {
+    $("frame").src = "data:image/jpeg;base64," + packet.image;
+    await $("frame").decode();
+    if (epoch !== session.epoch) return;
+    session.imageKey = key;
+  }
+  timeDisplay(packet.image_position ?? packet.image_time);
+  $("imageTime").textContent += ` · Medienzeit ${packet.image_time.toFixed(2)} s`;
+  showTracks(packet.tracks || []);
+  $("overlayStatus").textContent = liveOverlayStatus(packet);
+}
+
+function showServiceUnavailable(error) {
+  $("sessionStatus").textContent = `Erfassungssteuerung nicht verfügbar: ${error.message}`;
+  for (const id of [
+    "openSource",
+    "captureResume",
+    "capturePause",
+    "editRegions",
+    "disconnectSource",
+  ]) {
+    $(id).disabled = true;
+  }
+  $("workflowState").textContent = "Dienst nicht erreichbar";
+  $("nextAction").textContent = "Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.";
+}
+
+// ---------------------------------------------------------------- polling
+
+/** Fetch the session (4×/s while the live picture is shown, else 1×/s). */
+async function pollSession() {
+  const epoch = session.epoch;
   try {
-    path=path.replace("/api/v1/","/api/v1/capture/observe/");
-    const response = await fetch(path, { cache: "no-store", signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } finally { clearTimeout(timer); }
+    const packet = await api(session.view ? "view" : "session");
+    // A command or view change since the request makes this answer stale.
+    if (epoch !== session.epoch || session.commandPending) return;
+    receiveSession(packet);
+    document.dispatchEvent(new CustomEvent("capture-observations", { detail: packet }));
+    if (session.view) await showSessionPicture(packet, epoch);
+  } catch (error) {
+    showServiceUnavailable(error);
+  } finally {
+    setTimeout(pollSession, session.view ? 250 : 1000);
+  }
 }
 
-function notice(text) {
-  state.notices.add(text);
-  el("history-notice").hidden = false;
-  el("history-notice").textContent = [...state.notices].join(" · ");
+// ---------------------------------------------------------------- source and acquisition commands
+
+async function openSession(restore) {
+  const kind = $("sourceKind").value;
+  const source =
+    kind === "file"
+      ? { kind, path: $("sourcePath").value, start: Number($("previewTime").value) }
+      : { kind, url: $("rtspUrl").value };
+  const response = await api("source", source);
+  if (restore) useConfig(neutralConfig());
+  if (kind === "file" && media.video) $("videoSeek").max = media.video.duration;
+  setSessionView(true);
+  receiveSession(response);
+  $("operationMode").value = "test";
+  return response;
 }
 
-function accept(packet) {
-  if (state.epoch && packet.epoch !== state.epoch) {
-    notice("Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.");
-    state.leaders.clear();
-    state.trackSnapshots.clear();
-    state.relevance.clear();
-    state.unrestrictedRuns.clear();
-    state.runContexts.clear();
-    state.reviewFrames.clear();
+/**
+ * Run one acquisition command at a time. Poll answers that arrive meanwhile
+ * are ignored (epoch), so they cannot show the state from before the command.
+ */
+async function acquisitionCommand(action) {
+  if (session.commandPending) return;
+  session.commandPending = true;
+  ++session.epoch;
+  renderSession();
+  try {
+    await action();
+  } finally {
+    session.commandPending = false;
+    ++session.epoch;
+    renderSession();
   }
-  if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
-    notice("Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.");
-    state.leaders.clear();
-  }
-  if (packet.epoch !== state.epoch) state.sequence = 0;
-  state.epoch = packet.epoch;
-  for (const event of packet.events) {
-    if (event.sequence <= state.sequence) continue;
-    state.sequence = event.sequence;
-    if (!["bib_reading", "bib_candidates_changed", "bib_plausible", "run_ended", "track_started", "track_ended", "track_identity_reset"].includes(event.type)) continue;
-    const key = JSON.stringify([packet.epoch, event.run_id, event.track_id]);
-    let title;
-    if (event.type === "track_started") title = "Track begonnen";
-    if (event.type === "track_ended") title = "Track beendet";
-    if (event.type === "track_identity_reset") {
-      title = "Trackidentität zurückgesetzt · frühere Lesungen bleiben in der Historie";
-      state.leaders.delete(key);
-    }
-    if (event.type === "bib_reading") title = `Lesung ${event.number}`;
-    if (event.type === "bib_plausible") title = `BIB ${event.bib} · plausible (Modellregel)`;
-    if (event.type === "run_ended") title = `Erfassungsabschnitt beendet · ${event.reason}`;
-    if (event.type === "bib_candidates_changed") {
-      const previous = state.leaders.get(key);
-      title = previous && previous.leader !== event.leader
-        ? `Korrektur ${previous.leader ?? "—"} → ${event.leader ?? "—"} · ${event.status}`
-        : `BIB ${event.leader ?? "—"} · ${event.status}`;
-      if (previous && previous.leader === event.leader && previous.status !== event.status) {
-        title += ` · Status ${previous.status} → ${event.status}`;
-      }
-      state.leaders.set(key, { leader: event.leader, status: event.status });
-      if (state.leaders.size > MAX_HISTORY) state.leaders.delete(state.leaders.keys().next().value);
-    }
-    state.history.push({ ...event, epoch: packet.epoch, title: `${event.mode==="test"?"[TEST] ":""}${title}` });
-  }
-  if (state.history.length > MAX_HISTORY) {
-    state.history.splice(0, state.history.length - MAX_HISTORY);
-    notice(`Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`);
-  }
-  state.cursor = packet.next;
 }
 
-// This projection never changes API events or recognition decisions. Capture decisions
-// may only classify the same media instant (the event API rounds to milliseconds).
-const trackKey = (run, id) => JSON.stringify([run, id]);
-const relevanceKey = (run, id, time) => JSON.stringify([run, id, Math.round(time * 1000)]);
-function rememberRelevance(run, id, decision) {
-  if (!run || !Number.isFinite(decision?.media_time)) return;
-  state.relevance.set(relevanceKey(run, id, decision.media_time), decision.relevance);
-  if (state.relevance.size > MAX_HISTORY) state.relevance.delete(state.relevance.keys().next().value);
-}
-document.addEventListener("capture-observations", ({detail: packet}) => {
-  if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
-    state.reviewFrames.set(JSON.stringify([packet.image_run_id,Math.round(packet.image_time*1000)]),
-      {image:packet.image,tracks:packet.tracks});
-    // Reuse received analysis pictures; do not start another decoder or inference.
-    let bytes = [...state.reviewFrames.values()].reduce((sum, frame) => sum + frame.image.length, 0);
-    while (state.reviewFrames.size > 32 || bytes > 16*1024*1024) {
-      const oldest=state.reviewFrames.keys().next().value;
-      bytes-=state.reviewFrames.get(oldest).image.length; state.reviewFrames.delete(oldest);
-    }
+async function pauseAcquisition(edit) {
+  await acquisitionCommand(async () => {
+    const response = await api("acquisition/pause", {});
+    if (response.capture_enabled)
+      throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = response.mode;
+    if (edit) useConfig(structuredClone(response.active), { keepSelection: true });
+    note(
+      "Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.",
+    );
+  });
+  if (edit) {
+    $("setupPanel").scrollTop = $("regionPanel").offsetTop - $("setupPanel").offsetTop;
+    $("newArea").focus({ preventScroll: true });
   }
-  for (const row of packet.tracks || []) rememberRelevance(packet.image_run_id, row.track_id, row.decision);
+}
+
+$("sourceKind").onchange = () => {
+  $("rtspField").hidden = $("sourceKind").value !== "rtsp";
+  $("operationMode").value = "test";
+  renderWorkflow();
+};
+
+$("openSource").onclick = safely(() => openSession(true));
+
+$("captureResume").onclick = safely(() =>
+  acquisitionCommand(async () => {
+    if (editor.draft.length) throw Error("Zuerst das angefangene Polygon abschließen.");
+    const config = structuredClone(editor.config);
+    const mode = $("operationMode").value;
+    if (!session.state?.connected) await openSession(false);
+    const response = await api("acquisition/resume", { config, mode });
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = mode;
+    note(
+      "Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.",
+    );
+  }),
+);
+
+$("capturePause").onclick = safely(() => pauseAcquisition(false));
+$("editRegions").onclick = safely(() => pauseAcquisition(true));
+
+$("resetSetup").onclick = safely(async () => {
+  const question =
+    "Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.";
+  if (session.state?.capture_enabled && !window.confirm(question)) return;
+  await acquisitionCommand(async () => {
+    const response = await api("acquisition/reset", {});
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = "test";
+    useConfig(neutralConfig());
+    note(
+      "Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.",
+    );
+  });
 });
 
-async function pollTrackSnapshots() {
-  const run = sessionState?.config_version ? sessionState.run_id : null;
-  if (!run) return;
-  if (!state.runContexts.has(run)) {
-    const runs = await get("/api/v1/runs");
-    const context = runs.runs.find(row => row.run_id === run);
-    if (context) state.runContexts.set(run, context);
-    if (state.runContexts.size > MAX_HISTORY) state.runContexts.delete(state.runContexts.keys().next().value);
-  }
-  const context = state.runContexts.get(run);
-  // During resume/source changes the session can briefly retain the old run ID.
-  if (!context || context.source_id !== sessionState?.source.id || context.config_version !== sessionState?.config_version) return;
-  if (Array.isArray(sessionState.active?.areas) && !sessionState.active.areas.some(a => a.enabled))
-    state.unrestrictedRuns.set(run, context.config_version);
-  if (state.unrestrictedRuns.size > MAX_HISTORY) state.unrestrictedRuns.delete(state.unrestrictedRuns.keys().next().value);
-  const packet = await get(`/api/v1/tracks?run_id=${encodeURIComponent(run)}`);
-  if (sessionState?.run_id !== run) return;
-  for (const row of packet.tracks) {
-    if (row.run_id !== run) continue;
-    state.trackSnapshots.set(trackKey(run, row.track_id), row);
-    rememberRelevance(run, row.track_id, row.capture);
-  }
-  while (state.trackSnapshots.size > MAX_HISTORY) state.trackSnapshots.delete(state.trackSnapshots.keys().next().value);
-}
-
-function recentTracks(run) {
-  const tracks = new Map();
-  const ensure = id => {
-    if (!tracks.has(id)) tracks.set(id, {track_id:id, reading:null, decision:null, sequence:0, updated:0, resetAt:-Infinity});
-    return tracks.get(id);
-  };
-  for (const snapshot of state.trackSnapshots.values()) {
-    if (snapshot.run_id === run && state.runContexts.get(run)?.source_id === sessionState?.source.id) ensure(snapshot.track_id).snapshot = snapshot;
-  }
-  for (const event of state.history) {
-    if (event.epoch !== state.epoch || event.source_id !== sessionState?.source.id || event.run_id !== run || event.track_id == null) continue;
-    const row = ensure(event.track_id);
-    row.mode = event.mode;
-    row.sequence = event.sequence;
-    row.updated = event.known_at ?? row.updated;
-    if (event.type === "track_identity_reset") {
-      row.reading = null; row.decision = null; row.resetAt = event.media_time;
-    }
-    // Late work from an earlier identity remains auditable, but cannot label this identity.
-    if (Number.isFinite(event.media_time) && event.media_time < row.resetAt) continue;
-    if (event.type === "bib_reading" && event.number != null && String(event.number) !== "") row.reading = event;
-    if (event.type === "bib_candidates_changed") row.decision = event;
-    if (event.type === "bib_plausible") row.decision = {...event, leader:event.bib, status:"plausible"};
-  }
-  for (const row of tracks.values()) {
-    const snapshot = row.snapshot;
-    const bib = snapshot?.bib;
-    // Hydrate retained tracks when the browser joined after their events left the ring.
-    if (bib && bib.known_at != null && bib.known_at >= row.resetAt &&
-        (!row.decision || bib.known_at > row.decision.known_at)) {
-      const candidate = bib.candidates?.find(c => c.number === bib.leader);
-      row.decision = {...bib, media_time:candidate?.last_media_time};
-      row.updated = Math.max(row.updated, bib.known_at);
-    }
-    const decision = row.decision;
-    row.number = decision?.leader ?? row.reading?.number;
-    row.status = decision?.status ?? (row.reading ? "reading_only" : "no_attempt");
-    row.hasReading = !!row.reading || (decision?.status === "plausible" && decision?.leader != null) || !!decision?.candidates?.length ||
-      (snapshot?.readings > 0 && (bib?.known_at ?? -Infinity) >= row.resetAt);
-    row.plausible = row.status === "plausible" && decision?.leader != null;
-    row.time = decision?.leader != null ? decision.media_time : row.reading?.media_time;
-    if (!row.hasReading) row.time = snapshot?.capture?.media_time;
-    row.relevance = Number.isFinite(row.time) ? state.relevance.get(relevanceKey(run, row.track_id, row.time)) : null;
-    if (!row.relevance && state.unrestrictedRuns.has(run)) row.relevance = "relevant";
-    row.updated ||= snapshot?.last_seen ?? 0;
-    row.mode ??= sessionState?.mode;
-  }
-  return [...tracks.values()].sort((a,b) => b.updated-a.updated || b.sequence-a.sequence || a.track_id-b.track_id);
-}
-
-function renderRecent() {
-  const list = document.getElementById("recentObservations");
-  const run = sessionState?.config_version ? sessionState.run_id : null;
-  const rows = run ? recentTracks(run) : [];
-  const mode = document.getElementById("bibFilter").value;
-  const relevantOnly = document.getElementById("relevantOnly").checked;
-  const filtered = rows.filter(row => (mode === "all" || (mode === "plausible" ? row.plausible : row.hasReading)) &&
-    (!relevantOnly || row.relevance === "relevant"));
-  const expanded=new Set([...list.querySelectorAll("li")].filter(li=>li.querySelector("details[open]")).map(li=>li.dataset.trackId));
-  const fragment = document.createDocumentFragment();
-  for (const row of filtered.slice(0, state.recentLimit)) {
-    const item = document.createElement("li"), title = document.createElement("strong"), detail = document.createElement("small");
-    item.dataset.trackId = row.track_id;
-    title.textContent = `${row.mode === "test" ? "TEST · " : ""}${row.number != null ? `BIB ${row.number}` : row.hasReading ? "Nummer gelesen" : "Keine Nummer gelesen"}`;
-    const status = row.plausible ? "plausibel" : row.status === "unresolved" ? "vorläufig (unresolved)" : row.status === "reading_only" ? "Lesung · BIB-Status noch nicht verfügbar" : row.status;
-    const relevance = {relevant:"relevant", irrelevant:"irrelevant", unclear:"Relevanz unklar"}[row.relevance] || "Relevanz nicht dokumentiert";
-    detail.textContent = `Track T${row.track_id} · ${status} · Bild ${value(row.time, " s")} · ${relevance}`;
-    if (row.hasReading) {
-      const inspect=document.createElement("button");inspect.className="bibInspect";
-      inspect.textContent=title.textContent;inspect.setAttribute("aria-label",`BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`);
-      inspect.onclick=()=>inspectBib(run,row);title.replaceChildren(inspect);
-    }
-    item.append(title, detail);
-    const diagnostic=document.createElement('details'),summary=document.createElement('summary'),explanation=document.createElement('small');
-    summary.textContent='OCR-Diagnose';diagnostic.open=expanded.has(String(row.track_id));
-    const attempts=row.snapshot?.attempts;
-    explanation.textContent=row.hasReading?(row.plausible?'Zahlenlesung vorhanden · plausibel nach Modellregel':'Zahlenlesung vorhanden, noch nicht plausibel'):
-      attempts===0?'Kein OCR-Versuch dokumentiert':Number.isFinite(attempts)?`OCR versucht (${attempts}), keine zugeordnete Lesung`:'OCR-Versuche für diesen Track nicht dokumentiert';
-    diagnostic.append(summary,explanation);item.append(diagnostic);
-    if (row.reading && row.reading.number !== row.decision?.leader) {
-      const reading = document.createElement("small");
-      reading.textContent = `Letzte OCR-Lesung: ${row.reading.number} · Bild ${value(row.reading.media_time, " s")} · Score ${value(row.reading.score)}`;
-      item.append(reading);
-    }
-    fragment.append(item);
-  }
-  const scrollTop = list.scrollTop;
-  list.replaceChildren(fragment);
-  if (!filtered.length) list.textContent = "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
-  list.scrollTop = scrollTop;
-  document.getElementById("recentMore").hidden = filtered.length <= state.recentLimit;
-  document.getElementById("recentScope").textContent = run ? `${sessionState?.connected&&sessionState?.capture_enabled ? "Aktueller" : "Historie · letzter"} Abschnitt ${run.slice(0,8)}` : "Noch keine Erfassung.";
-  const unknown = rows.filter(row => !row.relevance || row.relevance === "unclear").length;
-  document.getElementById("recentFilterInfo").textContent = `${Math.min(filtered.length,state.recentLimit)} von ${filtered.length} passenden Tracks · ${rows.length} insgesamt${unknown ? ` · ${unknown} mit unklarer/fehlender Relevanz` : ""}`;
-}
-for (const id of ["bibFilter", "relevantOnly"]) document.getElementById(id).addEventListener("change", () => {
-  state.recentLimit = 30; renderRecent();
+$("disconnectSource").onclick = safely(async () => {
+  ++session.epoch;
+  receiveSession(await api("disconnect", {}));
+  showTracks([]);
+  note("Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.");
 });
-document.getElementById("recentMore").addEventListener("click", () => {state.recentLimit += 30; renderRecent();});
 
-let reviewRequest = 0;
-document.getElementById("closeBibReview").onclick=()=>document.getElementById("bibReview").close();
-document.getElementById("bibReview").addEventListener("close",()=>{++reviewRequest;});
-async function inspectBib(run, row) {
-  const dialog=document.getElementById("bibReview"),select=document.getElementById("bibReviewReading");
-  const source=structuredClone(sessionState.source), request=++reviewRequest;
-  const events=state.history.filter(e=>e.epoch===state.epoch && e.run_id===run && e.track_id===row.track_id && e.media_time>=row.resetAt);
-  let readings=events.filter(e=>e.type==="bib_reading");
-  const info=document.getElementById("bibReviewInfo"),canvas=document.getElementById("bibReviewCanvas");
-  canvas.hidden=true;select.replaceChildren();info.textContent="Lesungen werden geladen …";
-  document.getElementById("bibReviewTitle").textContent=`BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
-  const confirmations=events.filter(e=>e.type==="bib_plausible");
-  document.getElementById("bibReviewState").textContent=`${row.snapshot?.active===false?"Letzter gespeicherter":"Beim Öffnen bekannter"} BIB-Stand: ${row.decision?.leader ?? "—"} · ${row.status} · bekannt ab ${value(row.decision?.known_at," s")}. ${confirmations.length?"Bestätigung(en): "+confirmations.map(e=>`${e.bib} ab ${value(e.known_at," s")}`).join("; "):"Keine separate Bestätigung im verfügbaren Ereignisverlauf."}`;
-  if(!dialog.open)dialog.showModal();
-  if(!readings.length){
-    try{const detail=await get(`/api/v1/tracks/${row.track_id}?run_id=${encodeURIComponent(run)}`);readings=(detail.readings||[]).filter(r=>r.media_time>=row.resetAt);}
-    catch{ /* An expired track is explicit below, never replaced by current evidence. */ }
-  }
-  if(request!==reviewRequest||!dialog.open)return;
-  if(!readings.length){info.textContent="Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";return;}
-  for(const [index,reading] of readings.entries()){
-    const option=document.createElement("option");option.value=index;
-    option.textContent=`${reading.number} · Bild ${value(reading.media_time," s")} · OCR ${value(reading.score)}`;select.append(option);
-  }
-  let selected=readings.findLastIndex(r=>r.number===row.number);select.value=String(selected<0?readings.length-1:selected);
-  select.onchange=async()=>{
-    const token=++reviewRequest,reading=readings[Number(select.value)];canvas.hidden=true;info.textContent="Originalbild wird geladen …";
-    const cached=state.reviewFrames.get(JSON.stringify([run,Math.round(reading.media_time*1000)]));
-    let objectUrl=null;
-    try{
-      let imageUrl, sourceWidth, sourceHeight;
-      if(cached)imageUrl="data:image/jpeg;base64,"+cached.image;
-      else if(source.kind==="file"){
-        const metadata=await api(`info?path=${encodeURIComponent(source.value)}`);
-        sourceWidth=metadata.width;sourceHeight=metadata.height;
-        const time=reading.media_time-(source.pts_offset||0);
-        if(!Number.isFinite(time)||time<0)throw Error("Ungültiger Originalzeitpunkt.");
-        const response=await fetch(`/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`);
-        if(!response.ok)throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
-        objectUrl=URL.createObjectURL(await response.blob());imageUrl=objectUrl;
-      }else throw Error("Kein gespeichertes Analysebild dieses RTSP-Zeitpunkts vorhanden. Eine Livequelle ist nicht rückspulbar; vorhandene Aufzeichnung verwenden.");
-      const picture=new Image();picture.src=imageUrl;await picture.decode();
-      if(token!==reviewRequest||!dialog.open)return;
-      canvas.width=picture.naturalWidth;canvas.height=picture.naturalHeight;
-      const ctx=canvas.getContext("2d");ctx.drawImage(picture,0,0);
-      // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
-      const width=cached?picture.naturalWidth:(sourceWidth||picture.naturalWidth);
-      const height=cached?picture.naturalHeight:(sourceHeight||picture.naturalHeight);
-      const box=(bbox,color,label)=>{
-        if(!Array.isArray(bbox)||bbox.length!==4||!bbox.every(Number.isFinite))return;
-        const [x1,y1,x2,y2]=bbox,x=canvas.width/width,y=canvas.height/height;
-        ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.font="18px sans-serif";
-        ctx.strokeRect(x1*x,y1*y,(x2-x1)*x,(y2-y1)*y);ctx.fillText(label,x1*x,Math.max(20,y1*y-5));
-      };
-      const person=cached?.tracks?.find(t=>t.track_id===row.track_id);
-      if(person)box(person.bbox,"#5beba8",`T${row.track_id}`);
-      box(reading.region,"#ffb64d",`OCR ${reading.number} → T${row.track_id}`);
-      canvas.hidden=false;
-      info.textContent=`Original-Lesung ${reading.number} · Bild ${value(reading.media_time," s")} · bekannt ${value(reading.known_at," s")} · Zuordnung ${reading.reason||"nicht dokumentiert"}. ${cached?"Empfangenes Analysebild.":"Originaldatei am OCR-Zeitpunkt (Seek, nicht garantiert bildgenau)."} ${person?"Personenbox dieses Bilds markiert.":"Keine historische Personenbox verfügbar; nur dokumentierte OCR-Fläche markiert, sofern vorhanden."}`;
-    }catch(error){if(token===reviewRequest)info.textContent=error.message;}
-    finally{if(objectUrl)URL.revokeObjectURL(objectUrl);}
-  };
-  await select.onchange();
-}
+$("returnSession").onclick = () => {
+  if (session.state) useConfig(structuredClone(session.state.active));
+  setSessionView(true);
+};
 
-function renderHistory() {
-  const list = el("observations");
-  const scrollTop = list.scrollTop;
-  const history=state.history.filter(row=>row.source_id===state.latest?.source.id);
-  const total = history.length;
-  const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
-  state.page = el("follow").checked ? lastPage : Math.min(state.page, lastPage);
-  const first = state.page * PAGE_SIZE;
-  el("previous").disabled = state.page === 0;
-  el("next").disabled = state.page >= lastPage;
-  el("page-count").textContent = total ? `${first + 1}–${Math.min(first + PAGE_SIZE, total)} von ${total}` : "0 Beobachtungen";
-  if (!total){list.textContent="Noch keine BIB-Beobachtungen für diese Quelle.";return;}
-  const fragment = document.createDocumentFragment();
-  for (const row of history.slice(first, first + PAGE_SIZE)) {
-    const item = document.createElement("li");
-    item.className = row.type;
-    const title = document.createElement("strong");
-    title.textContent = row.title;
-    item.appendChild(title);
-    const candidates = (row.candidates || []).map(c => `${c[0]}: ${c[1]} Bilder, Stütze ${value(c[2])}`).join("; ");
-    const lines = [
-      `${row.recorded_at} · ${row.track_id === null ? "Laufende" : `Track T${row.track_id}`} · #${row.sequence}`,
-      `Bild ${value(row.media_time, " s")} · bekannt ${value(row.known_at, " s")}`,
-      row.type === "bib_reading" ? `OCR-Score ${value(row.score)} · ${row.producer} · Zuordnung ${row.reason} (Query T${row.query_track_id})` : candidates,
-      `Run ${row.run_id} · Instanz ${row.epoch}`
-    ];
-    for (const line of lines.filter(Boolean)) {
-      const text = document.createElement("small");
-      text.textContent = line;
-      item.appendChild(text);
-    }
-    fragment.appendChild(item);
-  }
-  list.replaceChildren(fragment);
-  list.scrollTop = el("follow").checked ? list.scrollHeight : scrollTop;
-}
+$("openDiagnostics").onclick = () => $("diagnosticDialog").showModal();
+$("closeDiagnostics").onclick = () => $("diagnosticDialog").close();
 
-function renderStatus(status) {
-  state.latest = status;
-  const source = status.source;
-  const telemetry = status.telemetry;
-  // A retained telemetry row from an ended run is not current throughput.
-  const current = source.connected && telemetry?.run_id === source.run_id ? telemetry : null;
-  const jobs = current?.jobs;
-  el("version").textContent = `v${status.version}`;
-  el("connection").textContent = `${messages[source.state] || source.state} · ${source.id}`;
-  el("source-error").hidden = !source.error;
-  el("source-error").textContent = source.error || "";
-  renderConfiguration(status);
-  renderResources(status);
-  const metrics = [
-    ["Analyse", value(current?.analysis?.fps, " Bilder/s")],
-    ["Quelle", value(current?.source?.fps_received, " Bilder/s")],
-    ["Analyseabstand", value(current?.analysis?.lag_s, " s")],
-    ["OCR-Rückstand", value(jobs?.oldest_pending_s, " s")],
-    ["Wartende Aufträge", jobs ? String(Object.values(jobs.pending).reduce((a, b) => a + b, 0)) : "—"],
-    ["Neuverbindungen", String(source.reconnects)],
-    ["Letzter Frame (UTC)", source.last_frame_at || "—"],
-    ["Lauf", source.run_id || "Noch kein Lauf"],
-    ["RTSP-Monitor", status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet"]
-  ];
-  renderValues("metrics", metrics);
-  const essential=document.getElementById("essentialStatus");essential.replaceChildren();
-  for(const [label,text] of [["Analyse",sessionState?.capture_enabled&&sessionState?.connected?value(current?.analysis?.fps," Bilder/s"):"pausiert"],["OCR wartet",jobs?String(Object.values(jobs.pending).reduce((a,b)=>a+b,0)):"—"]]){const cell=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=text;cell.append(dt,dd);essential.append(cell);}
-}
+// ---------------------------------------------------------------- start
 
-async function poll() {
+// Join an already running interactive source without changing its mode or configuration.
+(async () => {
   try {
-    const status = await get("/api/v1/status");
-    renderStatus(status);
+    const s = await api("session");
+    receiveSession(s);
+    if (s.source_open && !s.busy) {
+      $("sourceKind").value = s.source.kind;
+      $("rtspField").hidden = s.source.kind !== "rtsp";
+      $("operationMode").value = s.mode;
+      useConfig(structuredClone(s.active));
+      setSessionView(true);
+    }
   } catch {
-    el("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
-    el("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
-    el("metrics").textContent = "Keine aktuelle Analysetelemetrie";
+    // pollSession() reports an unreachable service.
   }
-  try { await pollTrackSnapshots(); }
-  catch { notice("Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt."); }
-  try {
-    // Bound each polling turn, while still draining bursts without losing the cursor.
+  pollSession();
+})();
+
+startStage({
+  page: "monitor",
+  canEdit,
+  lockedHint: "Zum Bearbeiten eine Quelle öffnen und die Erfassung pausieren.",
+  render: renderSession,
+  beforeSelect() {
+    setSessionView(false);
+    $("sourceKind").value = "file";
+    $("rtspField").hidden = true;
+    $("operationMode").value = "test";
+  },
+  // Before a source is open the file is only a preview; overlays come from the session.
+  mediaMoved() {
+    if (session.view) return;
+    $("overlayStatus").textContent = "Vorschau · Quelle öffnen, um die Erfassung einzurichten.";
+    if (media.tracks.length) showTracks([]);
+  },
+  remote: () => session.view,
+  async remoteMedia(change) {
+    if (change.seek !== undefined) {
+      ++session.epoch;
+      showTracks([]);
+    }
+    const body = change.toggle ? { paused: !session.state?.media_paused } : change;
+    session.state = await api("media", body);
+  },
+});
+
+// ---------------------------------------------------------------- 2. observations and diagnostics
+
+/* A read-only view of the existing event log, track snapshots and service
+   status. No recognition state is inferred here. The closure keeps this
+   state private; it reads the capture session only through session.state. */
+(() => {
+  "use strict";
+
+  const MAX_HISTORY = 100000; // bound of every browser-side collection
+  const PAGE_SIZE = 50;
+  const RECENT_STEP = 30;
+
+  const state = {
+    cursor: null, // event API cursor of the next poll
+    epoch: null, // service instance the cursor belongs to
+    sequence: 0, // last accepted event sequence
+    history: [], // accepted events with their title, oldest first
+    leaders: new Map(), // last BIB leader/status per [epoch, run, track], to detect corrections
+    page: 0, // shown history page
+    latest: null, // last service status
+    notices: new Set(), // explanations of gaps and restarts, shown above the history
+    trackSnapshots: new Map(), // track rows of /tracks per [run, track]
+    relevance: new Map(), // capture relevance per [run, track, media ms]
+    unrestrictedRuns: new Map(), // runs without enabled areas -> their config version
+    runContexts: new Map(), // run descriptions of /runs per run id
+    reviewFrames: new Map(), // received analysis pictures per [run, media ms], for BIB review
+    recentLimit: RECENT_STEP, // entries shown in the recent-observations list
+  };
+  let reviewRequest = 0; // number of the current BIB review request; older ones are dropped
+
+  const sessionEl = (id) => document.getElementById("session-" + id);
+  const CONNECTION_TEXTS = {
+    starting: "Warte auf Stream",
+    unreachable: "Warte auf Stream",
+    disconnected: "Stream unterbrochen · Warte auf Stream",
+    connected: "Quelle verbunden",
+  };
+  const trackKey = (run, id) => JSON.stringify([run, id]);
+  const frameKey = (run, mediaTime) => JSON.stringify([run, Math.round(mediaTime * 1000)]);
+
+  /** Drop the oldest entries of a map until it holds at most `limit`. */
+  function trimOldest(map, limit = MAX_HISTORY) {
+    while (map.size > limit) map.delete(map.keys().next().value);
+  }
+
+  /** Run of the current or last capture section, or null before the first one. */
+  const currentRun = () => (session.state?.config_version ? session.state.run_id : null);
+
+  // ---------------------------------------------------------------- data access
+
+  /** GET from the observation API (8 s timeout, never cached). */
+  async function get(path) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const url = path.replace("/api/v1/", "/api/v1/capture/observe/");
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /** Read new events, at most ten pages per turn so a burst cannot block the page. */
+  async function pollEvents() {
     for (let page = 0; page < 10; page++) {
-      const packet = await get(`/api/v1/events?limit=1000${state.cursor ? `&since=${encodeURIComponent(state.cursor)}` : ""}`);
+      const since = state.cursor ? `&since=${encodeURIComponent(state.cursor)}` : "";
+      const packet = await get(`/api/v1/events?limit=1000${since}`);
       accept(packet);
       if (!packet.more) break;
     }
-    el("event-error").hidden = true;
-    renderHistory();renderRecent();
-  } catch {
-    el("event-error").hidden = false;
-    el("event-error").textContent = "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
   }
-  setTimeout(poll, 1000);
-}
 
-el("previous").addEventListener("click", () => { el("follow").checked = false; state.page--; renderHistory(); });
-el("next").addEventListener("click", () => { el("follow").checked = false; state.page++; renderHistory(); });
-el("follow").addEventListener("change", renderHistory);
-el("export").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ cursor: state.cursor, notices: [...state.notices], observations: state.history, track_snapshots: [...state.trackSnapshots.values()], run_contexts: [...state.runContexts.values()], unrestricted_runs: [...state.unrestrictedRuns].map(([run_id, config_version]) => ({run_id, config_version})), observed_relevance: [...state.relevance].map(([key, relevance]) => { const [run_id, track_id, milliseconds] = JSON.parse(key); return {run_id, track_id, media_time:milliseconds / 1000, relevance}; }) }, null, 2)], { type: "application/json" }));
-  const link = document.createElement("a");
-  link.href = url; link.download = "race-vision-beobachtungen.json"; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-poll();
+  async function pollTrackSnapshots() {
+    const run = currentRun();
+    if (!run) return;
+    if (!state.runContexts.has(run)) {
+      const runs = await get("/api/v1/runs");
+      const context = runs.runs.find((row) => row.run_id === run);
+      if (context) state.runContexts.set(run, context);
+      trimOldest(state.runContexts);
+    }
+    const context = state.runContexts.get(run);
+    // During resume/source changes the session can briefly retain the old run ID.
+    const current = session.state;
+    if (
+      !context ||
+      context.source_id !== current?.source.id ||
+      context.config_version !== current?.config_version
+    ) {
+      return;
+    }
+    if (
+      Array.isArray(current.active?.areas) &&
+      !current.active.areas.some((area) => area.enabled)
+    ) {
+      state.unrestrictedRuns.set(run, context.config_version);
+    }
+    trimOldest(state.unrestrictedRuns);
+    const packet = await get(`/api/v1/tracks?run_id=${encodeURIComponent(run)}`);
+    if (session.state?.run_id !== run) return;
+    for (const row of packet.tracks) {
+      if (row.run_id !== run) continue;
+      state.trackSnapshots.set(trackKey(run, row.track_id), row);
+      rememberRelevance(run, row.track_id, row.capture);
+    }
+    trimOldest(state.trackSnapshots);
+  }
 
+  // ---------------------------------------------------------------- state updates
+
+  function notice(text) {
+    state.notices.add(text);
+    sessionEl("history-notice").hidden = false;
+    sessionEl("history-notice").textContent = [...state.notices].join(" · ");
+  }
+
+  /** Take over one page of events; restarts and gaps are reported, never hidden. */
+  function accept(packet) {
+    if (state.epoch && packet.epoch !== state.epoch) {
+      notice(
+        "Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.",
+      );
+      for (const map of [
+        state.leaders,
+        state.trackSnapshots,
+        state.relevance,
+        state.unrestrictedRuns,
+        state.runContexts,
+        state.reviewFrames,
+      ]) {
+        map.clear();
+      }
+    }
+    if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
+      notice(
+        "Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.",
+      );
+      state.leaders.clear();
+    }
+    if (packet.epoch !== state.epoch) state.sequence = 0;
+    state.epoch = packet.epoch;
+    for (const event of packet.events) {
+      if (event.sequence <= state.sequence) continue;
+      state.sequence = event.sequence;
+      if (HISTORY_EVENTS.includes(event.type)) addToHistory(event, packet.epoch);
+    }
+    if (state.history.length > MAX_HISTORY) {
+      state.history.splice(0, state.history.length - MAX_HISTORY);
+      notice(
+        `Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`,
+      );
+    }
+    state.cursor = packet.next;
+  }
+
+  function addToHistory(event, epoch) {
+    const key = JSON.stringify([epoch, event.run_id, event.track_id]);
+    if (event.type === "track_identity_reset") state.leaders.delete(key);
+    const title = eventTitle(event, state.leaders.get(key));
+    if (event.type === "bib_candidates_changed") {
+      state.leaders.set(key, { leader: event.leader, status: event.status });
+      trimOldest(state.leaders);
+    }
+    state.history.push({ ...event, epoch, title });
+  }
+
+  // This projection never changes API events or recognition decisions. Capture decisions
+  // may only classify the same media instant.
+  function rememberRelevance(run, id, decision) {
+    if (!run || !Number.isFinite(decision?.media_time)) return;
+    state.relevance.set(relevanceKey(run, id, decision.media_time), decision.relevance);
+    trimOldest(state.relevance);
+  }
+
+  /** Keep received analysis pictures (at most 32 or 16 MiB) for the BIB review. */
+  function rememberReviewFrame(packet) {
+    state.reviewFrames.set(frameKey(packet.image_run_id, packet.image_time), {
+      image: packet.image,
+      tracks: packet.tracks,
+    });
+    // Reuse received analysis pictures; do not start another decoder or inference.
+    let bytes = [...state.reviewFrames.values()].reduce(
+      (sum, frame) => sum + frame.image.length,
+      0,
+    );
+    while (state.reviewFrames.size > 32 || bytes > 16 * 1024 * 1024) {
+      const oldest = state.reviewFrames.keys().next().value;
+      bytes -= state.reviewFrames.get(oldest).image.length;
+      state.reviewFrames.delete(oldest);
+    }
+  }
+
+  // Every session packet of part 1 passes through here.
+  document.addEventListener("capture-observations", ({ detail: packet }) => {
+    if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
+      rememberReviewFrame(packet);
+    }
+    for (const row of packet.tracks || [])
+      rememberRelevance(packet.image_run_id, row.track_id, row.decision);
+  });
+
+  // ---------------------------------------------------------------- service status
+
+  /** Label/value pairs as a definition list. */
+  function renderValues(element, rows) {
+    const fragment = document.createDocumentFragment();
+    for (const [label, text] of rows) {
+      const cell = el("div", undefined, fragment);
+      if (label === "RTSP-Quelladresse") cell.className = "address";
+      if (label === "Letzte Verbindung (UTC)") cell.className = "connection-time";
+      el("dt", label, cell);
+      el("dd", text, cell);
+    }
+    element.replaceChildren(fragment);
+  }
+
+  function renderConfiguration(status) {
+    const source = status.source;
+    const { address, protocol } = displayAddress(source);
+    sessionEl("config-summary").textContent =
+      `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
+    renderValues(sessionEl("configuration"), [
+      ["Aktives Profil", status.profile || "Kein Profil (direkte Quelle)"],
+      ["Quellstream", source.stream || "—"],
+      ["RTSP-Quelladresse", address],
+      ["Server / Port", `${source.server || "—"} : ${source.port || "—"}`],
+      ["Transport", `${protocol} über ${(source.rtsp_transport || "—").toUpperCase()}`],
+      ["Verbindungsstatus", CONNECTION_TEXTS[source.state] || source.state],
+      ["Letzte Verbindung (UTC)", source.last_connected_at || "Noch keine Verbindung"],
+      ["Race-Vision-Version", status.version || "—"],
+    ]);
+  }
+
+  function renderResources(status) {
+    const resources = status.resources;
+    const stale = !resources || Date.parse(status.now) / 1000 - resources.sampled_at > 5;
+    if (stale) {
+      sessionEl("resources").textContent =
+        "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
+      return;
+    }
+    const { host, process } = resources;
+    const rows = [
+      ["Rechner CPU", formatNumber(host.cpu_percent, " %")],
+      [
+        "Rechner RAM",
+        `${formatMemory(host.memory_used_bytes)} / ${formatMemory(host.memory_total_bytes)} · ${formatNumber(host.memory_percent, " %")}`,
+      ],
+      ["Race Vision CPU", formatNumber(process.cpu_percent, " %")],
+      [
+        "Race Vision RAM",
+        `${formatMemory(process.memory_rss_bytes)} · ${formatNumber(process.memory_percent, " %")}`,
+      ],
+    ];
+    if (Number.isFinite(host.cpu_temperature_c))
+      rows.push(["CPU-Temperatur", formatNumber(host.cpu_temperature_c, " °C")]);
+    renderValues(sessionEl("resources"), rows);
+  }
+
+  function renderStatus(status) {
+    state.latest = status;
+    const source = status.source;
+    // A retained telemetry row from an ended run is not current throughput.
+    const telemetry =
+      source.connected && status.telemetry?.run_id === source.run_id ? status.telemetry : null;
+    const jobs = telemetry?.jobs;
+    sessionEl("version").textContent = `v${status.version}`;
+    sessionEl("connection").textContent =
+      `${CONNECTION_TEXTS[source.state] || source.state} · ${source.id}`;
+    sessionEl("source-error").hidden = !source.error;
+    sessionEl("source-error").textContent = source.error || "";
+    renderConfiguration(status);
+    renderResources(status);
+    renderValues(sessionEl("metrics"), [
+      ["Analyse", formatNumber(telemetry?.analysis?.fps, " Bilder/s")],
+      ["Quelle", formatNumber(telemetry?.source?.fps_received, " Bilder/s")],
+      ["Analyseabstand", formatNumber(telemetry?.analysis?.lag_s, " s")],
+      ["OCR-Rückstand", formatNumber(jobs?.oldest_pending_s, " s")],
+      ["Wartende Aufträge", pendingJobCount(jobs)],
+      ["Neuverbindungen", String(source.reconnects)],
+      ["Letzter Frame (UTC)", source.last_frame_at || "—"],
+      ["Abschnitt", source.run_id || "Noch kein Abschnitt"],
+      [
+        "RTSP-Monitor",
+        status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet",
+      ],
+    ]);
+    const capturing = session.state?.capture_enabled && session.state?.connected;
+    renderValues(document.getElementById("essentialStatus"), [
+      ["Analyse", capturing ? formatNumber(telemetry?.analysis?.fps, " Bilder/s") : "pausiert"],
+      ["OCR wartet", pendingJobCount(jobs)],
+    ]);
+  }
+
+  // ---------------------------------------------------------------- recent observations
+
+  function renderRecent() {
+    const list = document.getElementById("recentObservations");
+    const run = currentRun();
+    const rows = run
+      ? projectRecentTracks(run, {
+          history: state.history,
+          snapshots: state.trackSnapshots,
+          runContexts: state.runContexts,
+          relevance: state.relevance,
+          unrestrictedRuns: state.unrestrictedRuns,
+          epoch: state.epoch,
+          sourceId: session.state?.source.id,
+          mode: session.state?.mode,
+        })
+      : [];
+    const filtered = filterRecent(
+      rows,
+      document.getElementById("bibFilter").value,
+      document.getElementById("relevantOnly").checked,
+    );
+    // Keep opened diagnosis sections open across the refresh.
+    const expanded = new Set(
+      [...list.querySelectorAll("li")]
+        .filter((item) => item.querySelector("details[open]"))
+        .map((item) => item.dataset.trackId),
+    );
+    const fragment = document.createDocumentFragment();
+    for (const row of filtered.slice(0, state.recentLimit)) {
+      fragment.append(recentItem(run, row, expanded.has(String(row.track_id))));
+    }
+    const scrollTop = list.scrollTop;
+    list.replaceChildren(fragment);
+    if (!filtered.length) {
+      list.textContent =
+        "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
+    }
+    list.scrollTop = scrollTop;
+
+    document.getElementById("recentMore").hidden = filtered.length <= state.recentLimit;
+    const scope =
+      session.state?.connected && session.state?.capture_enabled
+        ? "Aktueller"
+        : "Historie · letzter";
+    document.getElementById("recentScope").textContent = run
+      ? `${scope} Abschnitt ${run.slice(0, 8)}`
+      : "Noch keine Erfassung.";
+    const unknown = rows.filter((row) => !row.relevance || row.relevance === "unclear").length;
+    const unknownText = unknown ? ` · ${unknown} mit unklarer/fehlender Relevanz` : "";
+    document.getElementById("recentFilterInfo").textContent =
+      `${Math.min(filtered.length, state.recentLimit)} von ${filtered.length} passenden Tracks · ` +
+      `${rows.length} insgesamt${unknownText}`;
+  }
+
+  /** One entry of the recent-observations list. */
+  function recentItem(run, row, expanded) {
+    const text = recentRowText(row);
+    const item = el("li");
+    item.dataset.trackId = row.track_id;
+    const title = el("strong", text.title, item);
+    if (row.hasReading) {
+      const inspect = el("button", text.title, undefined, "bibInspect");
+      inspect.setAttribute(
+        "aria-label",
+        `BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`,
+      );
+      inspect.onclick = () => inspectBib(run, row);
+      title.replaceChildren(inspect);
+    }
+    el("small", text.detail, item);
+    const diagnostic = el("details", undefined, item);
+    diagnostic.open = expanded;
+    el("summary", "OCR-Diagnose", diagnostic);
+    el("small", text.diagnosis, diagnostic);
+    if (text.reading) el("small", text.reading, item);
+    return item;
+  }
+
+  for (const id of ["bibFilter", "relevantOnly"]) {
+    document.getElementById(id).addEventListener("change", () => {
+      state.recentLimit = RECENT_STEP;
+      renderRecent();
+    });
+  }
+  document.getElementById("recentMore").addEventListener("click", () => {
+    state.recentLimit += RECENT_STEP;
+    renderRecent();
+  });
+
+  // ---------------------------------------------------------------- BIB review dialog
+
+  document.getElementById("closeBibReview").onclick = () =>
+    document.getElementById("bibReview").close();
+  document.getElementById("bibReview").addEventListener("close", () => {
+    ++reviewRequest;
+  });
+
+  /** Open the review of a track's BIB: its original OCR readings on the original picture. */
+  async function inspectBib(run, row) {
+    const dialog = document.getElementById("bibReview");
+    const select = document.getElementById("bibReviewReading");
+    const info = document.getElementById("bibReviewInfo");
+    const canvas = document.getElementById("bibReviewCanvas");
+    // The source is fixed when the dialog opens; a later source change must not mix pictures.
+    const source = structuredClone(session.state.source);
+    const request = ++reviewRequest;
+    const events = state.history.filter(
+      (event) =>
+        event.epoch === state.epoch &&
+        event.run_id === run &&
+        event.track_id === row.track_id &&
+        event.media_time >= row.resetAt,
+    );
+
+    canvas.hidden = true;
+    select.replaceChildren();
+    info.textContent = "Lesungen werden geladen …";
+    document.getElementById("bibReviewTitle").textContent =
+      `BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
+    const confirmations = events.filter((event) => event.type === "bib_plausible");
+    document.getElementById("bibReviewState").textContent = bibReviewState(row, confirmations);
+    if (!dialog.open) dialog.showModal();
+
+    const readings = await originalReadings(run, row, events);
+    if (request !== reviewRequest || !dialog.open) return;
+    if (!readings.length) {
+      info.textContent =
+        "Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";
+      return;
+    }
+    for (const [index, reading] of readings.entries()) {
+      const label = `${reading.number} · Bild ${formatNumber(reading.media_time, " s")} · OCR ${formatNumber(reading.score)}`;
+      el("option", label, select).value = index;
+    }
+    // Start with the latest reading of the shown number.
+    const matching = readings.findLastIndex((reading) => reading.number === row.number);
+    select.value = String(matching < 0 ? readings.length - 1 : matching);
+    select.onchange = () => showReading(run, row, source, readings[Number(select.value)]);
+    await select.onchange();
+  }
+
+  /** OCR readings of the track since its last identity reset: from the history, else from the track API. */
+  async function originalReadings(run, row, events) {
+    const readings = events.filter((event) => event.type === "bib_reading");
+    if (readings.length) return readings;
+    try {
+      const detail = await get(`/api/v1/tracks/${row.track_id}?run_id=${encodeURIComponent(run)}`);
+      return (detail.readings || []).filter((reading) => reading.media_time >= row.resetAt);
+    } catch {
+      // An expired track is explicit in the dialog, never replaced by current evidence.
+      return [];
+    }
+  }
+
+  /**
+   * Picture for a reading: a received analysis picture, else the original file at
+   * the OCR time. A live RTSP source cannot be rewound. Box coordinates refer to
+   * `width` × `height` source pixels.
+   */
+  async function evidencePicture(run, source, reading) {
+    const cached = state.reviewFrames.get(frameKey(run, reading.media_time));
+    if (cached) return { url: "data:image/jpeg;base64," + cached.image, cached };
+    if (source.kind !== "file") {
+      throw Error(
+        "Kein gespeichertes Analysebild dieses RTSP-Zeitpunkts vorhanden. Eine Livequelle ist nicht rückspulbar; vorhandene Aufzeichnung verwenden.",
+      );
+    }
+    const metadata = await api(`info?path=${encodeURIComponent(source.value)}`);
+    const time = reading.media_time - (source.pts_offset || 0);
+    if (!Number.isFinite(time) || time < 0) throw Error("Ungültiger Originalzeitpunkt.");
+    const response = await fetch(
+      `/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`,
+    );
+    if (!response.ok) throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
+    return {
+      url: URL.createObjectURL(await response.blob()),
+      objectUrl: true,
+      width: metadata.width,
+      height: metadata.height,
+    };
+  }
+
+  async function showReading(run, row, source, reading) {
+    const dialog = document.getElementById("bibReview");
+    const info = document.getElementById("bibReviewInfo");
+    const canvas = document.getElementById("bibReviewCanvas");
+    const token = ++reviewRequest;
+    canvas.hidden = true;
+    info.textContent = "Originalbild wird geladen …";
+    let evidence = null;
+    try {
+      evidence = await evidencePicture(run, source, reading);
+      const picture = new Image();
+      picture.src = evidence.url;
+      await picture.decode();
+      if (token !== reviewRequest || !dialog.open) return;
+      const person = evidence.cached?.tracks?.find((track) => track.track_id === row.track_id);
+      drawEvidence(canvas, picture, evidence, [
+        person && [person.bbox, "#5beba8", `T${row.track_id}`],
+        [reading.region, "#ffb64d", `OCR ${reading.number} → T${row.track_id}`],
+      ]);
+      canvas.hidden = false;
+      const pictureText = evidence.cached
+        ? "Empfangenes Analysebild."
+        : "Originaldatei am OCR-Zeitpunkt (Seek, nicht garantiert bildgenau).";
+      const personText = person
+        ? "Personenbox dieses Bilds markiert."
+        : "Keine historische Personenbox verfügbar; nur dokumentierte OCR-Fläche markiert, sofern vorhanden.";
+      info.textContent =
+        `Original-Lesung ${reading.number} · Bild ${formatNumber(reading.media_time, " s")} · ` +
+        `bekannt ${formatNumber(reading.known_at, " s")} · Zuordnung ${reading.reason || "nicht dokumentiert"}. ` +
+        `${pictureText} ${personText}`;
+    } catch (error) {
+      if (token === reviewRequest) info.textContent = error.message;
+    } finally {
+      if (evidence?.objectUrl) URL.revokeObjectURL(evidence.url);
+    }
+  }
+
+  /** Draw the picture and labelled boxes ([bbox, color, label] or empty entries). */
+  function drawEvidence(canvas, picture, evidence, boxes) {
+    canvas.width = picture.naturalWidth;
+    canvas.height = picture.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(picture, 0, 0);
+    // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
+    const width = evidence.cached ? picture.naturalWidth : evidence.width || picture.naturalWidth;
+    const height = evidence.cached
+      ? picture.naturalHeight
+      : evidence.height || picture.naturalHeight;
+    const scaleX = canvas.width / width;
+    const scaleY = canvas.height / height;
+    for (const box of boxes) {
+      if (!box) continue;
+      const [bbox, color, label] = box;
+      if (!Array.isArray(bbox) || bbox.length !== 4 || !bbox.every(Number.isFinite)) continue;
+      const [x1, y1, x2, y2] = bbox;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.font = "18px sans-serif";
+      ctx.strokeRect(x1 * scaleX, y1 * scaleY, (x2 - x1) * scaleX, (y2 - y1) * scaleY);
+      ctx.fillText(label, x1 * scaleX, Math.max(20, y1 * scaleY - 5));
+    }
+  }
+
+  // ---------------------------------------------------------------- observation history
+
+  function renderHistory() {
+    const list = sessionEl("observations");
+    const scrollTop = list.scrollTop;
+    const history = state.history.filter((row) => row.source_id === state.latest?.source.id);
+    const total = history.length;
+    const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
+    const follow = sessionEl("follow").checked;
+    state.page = follow ? lastPage : Math.min(state.page, lastPage);
+    const first = state.page * PAGE_SIZE;
+    sessionEl("previous").disabled = state.page === 0;
+    sessionEl("next").disabled = state.page >= lastPage;
+    sessionEl("page-count").textContent = total
+      ? `${first + 1}–${Math.min(first + PAGE_SIZE, total)} von ${total}`
+      : "0 Beobachtungen";
+    if (!total) {
+      list.textContent = "Noch keine BIB-Beobachtungen für diese Quelle.";
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    for (const row of history.slice(first, first + PAGE_SIZE)) {
+      const item = el("li", undefined, fragment, row.type);
+      el("strong", row.title, item);
+      for (const line of historyLines(row)) el("small", line, item);
+    }
+    list.replaceChildren(fragment);
+    list.scrollTop = follow ? list.scrollHeight : scrollTop;
+  }
+
+  sessionEl("previous").addEventListener("click", () => {
+    sessionEl("follow").checked = false;
+    state.page--;
+    renderHistory();
+  });
+  sessionEl("next").addEventListener("click", () => {
+    sessionEl("follow").checked = false;
+    state.page++;
+    renderHistory();
+  });
+  sessionEl("follow").addEventListener("change", renderHistory);
+  sessionEl("export").addEventListener("click", () => {
+    const json = JSON.stringify(observationExport(state), null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = el("a");
+    link.href = url;
+    link.download = "race-vision-beobachtungen.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // ---------------------------------------------------------------- polling
+
+  /** Status, track snapshots and events once a second; each part fails on its own. */
+  async function poll() {
+    try {
+      renderStatus(await get("/api/v1/status"));
+    } catch {
+      sessionEl("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
+      sessionEl("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
+      sessionEl("metrics").textContent = "Keine aktuelle Analysetelemetrie";
+    }
+    try {
+      await pollTrackSnapshots();
+    } catch {
+      notice(
+        "Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt.",
+      );
+    }
+    try {
+      await pollEvents();
+      sessionEl("event-error").hidden = true;
+      renderHistory();
+      renderRecent();
+    } catch {
+      sessionEl("event-error").hidden = false;
+      sessionEl("event-error").textContent =
+        "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
+    }
+    setTimeout(poll, 1000);
+  }
+
+  poll();
 })();

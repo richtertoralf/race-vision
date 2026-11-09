@@ -11,9 +11,10 @@ Konfiguration – widerspricht ein Dokument ihnen, wird das Dokument korrigiert.
 |---|---|
 | Field Baseline 0.1.3: Einsatzfreigabe, vorab festgelegter Vergleich, Messergebnisse und historischer STOPP | [FIELD_BASELINE_0_1_3.md](FIELD_BASELINE_0_1_3.md) |
 | Feldtest Mittweida 07.11.2026: Vorbereitung, Aufbau, Testkonfiguration, Aufzeichnung, manuelle Referenz und Vergleich mit Linda | [FELDTEST_MITTWEIDA_20261107.md](FELDTEST_MITTWEIDA_20261107.md) |
+| Feldtestdaten Linda und Mittweida: LFS-Archive, Videoquellenliste, Zeitbezug, Wiederherstellung auf anderen Rechnern | [FELDTESTDATEN.md](FELDTESTDATEN.md) |
 | Verbindliches Zielbild: situationsabhängige Bildsicherung, asynchrone BIB-Auswertung, Qualitäts- und CPU-Abnahme; Zielwerte von gemessener Fähigkeit getrennt | [RECOGNITION_TARGETS.md](RECOGNITION_TARGETS.md) |
 | Manuelle Linda-Abnahme 28.10.: aktueller Dienst, Teilnummernkonflikte, positive Belege und gezielte Stabilisierung | [Bestandsaufnahme 29.10.2026](LINDA_MANUELLE_BESTANDSAUFNAHME_20261029.md) |
-| Monitor: vier Bedienzustände, Erfassungsbereiche und optionaler Offline-Vergleich | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
+| Monitor: vier Bedienzustände, Erfassungsbereiche und Testlauf-Vergleich (`/testlauf`); Begriffe in Monitor und Review | [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md) |
 | Historische Konzeptprüfung: gemeinsame Live-/Datei-GUI und Erfassungspause | [Konsistenzprüfung](../review/unified_gui_review/20261027/REVIEW.md) |
 | Einheitliche Datei-/RTSP-Erfassung, automatische Overlays, Pause und Betriebsmodi (lokal implementiert) | [Implementierung und Nachweise](../review/unified_gui_implementation/20261027/REPORT.md) |
 | Projekteinstieg, Verantwortung, Verarbeitungsebenen, aktueller Stand, Quickstart | [README.md](../README.md) |

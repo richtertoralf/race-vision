@@ -6,8 +6,9 @@ nicht automatisch OCR oder die physische Trackidentität (#41–#43).
 
 ## Monitor: Bedienablauf für den Wettkampfbetrieb
 
-**Einziger GUI-Endpunkt: `/monitor`.** `/capture` und alte Capture-Assets bleiben
-entfernt. Die internen APIs und die Erkennungskomponenten werden weiterverwendet.
+**GUI-Endpunkt für die Erfassung: `/monitor`.** Der Testlauf-Vergleich hat
+eine eigene Seite `/testlauf` mit demselben Bild- und Bereichseditor.
+`/capture` und alte Capture-Assets bleiben entfernt. Die internen APIs und die Erkennungskomponenten werden weiterverwendet.
 
 Links wird von oben nach unten eingerichtet: **Videoquelle → Erfassungsbereich
 (optional) → Bewegungsrichtung (optional) → Betriebsmodus → Erfassung starten**.
@@ -56,7 +57,7 @@ bleiben erhalten; die Quelle wird nicht neu geöffnet oder auf0 gespult.
 **Quelle ändern** dagegen führt über Schließen/Öffnen zu einer anderen Quelle.
 
 Ohne Quelle werden keine alten Polygone/Pfeile angezeigt. Im Testlauf-Vergleich
-steht der Editor auf einem ausgewählten Video weiterhin zur Verfügung.
+(`/testlauf`) steht der Editor auf einem ausgewählten Video zur Verfügung.
 Vorlagenlöschung entfernt nur die benannte Vorlage, nicht aktive oder historische
 Regeln. Frühere Befunde und Korrekturen bleiben in den datierten Prüfberichten erhalten.
 
@@ -167,14 +168,15 @@ ist ein historischer Blick ohne Originalaufzeichnung nicht möglich; die Anzeige
 meldet dies. Der Browser hält maximal 32 empfangene Analysebilder beziehungsweise
 16 MiB Base64-Daten; dies ist keine dauerhafte Videoaufzeichnung.
 
-**Testlauf-Vergleich:** Oben bewusst in den gleichnamigen Arbeitsbereich wechseln.
-Das Bild bleibt mittig, Auftrag und Ergebniswerkzeuge erscheinen rechts. Datei,
+**Testlauf-Vergleich:** Oben über **Testlauf-Vergleich** die eigene Seite
+`/testlauf` öffnen. Das Bild bleibt mittig, Auftrag und Ergebniswerkzeuge
+erscheinen rechts; Diagnose, Betriebsmodus und Erfassungssteuerung fehlen dort. Datei,
 Beginn, Dauer (zunächst 10–30 s) und Variante wählen; **Testlauf starten** führt
 A/B seriell mit denselben Modellen aus und beendet dazu die interaktive Quelle.
 Läufe auswählen, **A ansehen** bzw. **A/B vergleichen** verwenden. Gespeicherte
 Boxen sind zeitgebunden an den gewählten Lauf. Sichturteile und Ergebnisexport
-bleiben verfügbar. **Erfassung** kehrt zum Standardbetrieb zurück; bei noch
-verbundener Quelle auch zu deren aktuellem Bild. Historische Ergebnisse werden
+bleiben verfügbar. **Zur Erfassung** führt zurück zu `/monitor`; eine noch
+verbundene Quelle zeigt dort ihr aktuelles Bild. Historische Ergebnisse werden
 nie als aktuelle Tracks ausgegeben. „Plausibel“ ist weiterhin kein Sichtbeweis.
 
 **Betriebsmodus und Persistenz:** Quellöffnung startet als pausierte Testerfassung.
@@ -188,6 +190,25 @@ gehört in ein vertrauenswürdiges Netz.
 
 Implementierung und Nachweise der Vereinfachung:
 [GUI-Arbeitsablauf](../review/gui_workflow/20261028/REPORT.md).
+
+## Begriffe in Monitor und Review
+
+Diese Wörter stehen in Monitor, Review-Anwendung, Dokumentation und Tests für
+genau eine Sache:
+
+| Begriff | Bedeutung | technisch |
+|---|---|---|
+| Quelle | RTSP-Kamera oder Videodatei, die eine Instanz gerade liest | `source` |
+| Abschnitt | zusammenhängende Erfassung einer Quelle mit festen Regeln; endet mit Quelle schließen, Bereich bearbeiten oder Verbindungsende | eine `run_id`, Ordner `runs/<run_id>/` |
+| Testlauf | Offline-Auswertung eines Videoausschnitts im Testlauf-Vergleich (Variante A, B oder beide) | Ordner `workbench/runs/<id>/` |
+| Bereich | Erfassungsbereich im Bild; seine Form ist ein Polygon, optional mit Richtungspfeil | `capture_regions.areas` |
+| Bild | ein analysiertes Videobild beziehungsweise ein Crop in der Urteilsseite | `frame`, `media_time` |
+| Track | eine verfolgte Person innerhalb eines Abschnitts | `track_id` |
+| Urteil | menschliche Einschätzung, getrennt von Messdaten gespeichert: Prüfurteil einer BIB-Meldung, Track-Urteil, Box-Annotation, Holdout-Antwort | `reviews.jsonl`, `track_ground_truth.json`, `ground_truth.json`, `judgements.json` |
+| Sichtung | das Durchsehen von Videos oder Elementen, um Urteile zu erfassen | Review-Anwendung |
+
+„Run“ bleibt nur als technischer Feldname (`run_id`); in Texten heißt es
+Abschnitt. „Bewertung“ wird für menschliche Urteile nicht mehr verwendet.
 
 ## Regelvertrag (implementierter Kern)
 

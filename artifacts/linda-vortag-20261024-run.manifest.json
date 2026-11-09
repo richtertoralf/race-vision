@@ -1,0 +1,47 @@
+{
+  "archive_name": "linda-vortag-20261024-run.tar.zst",
+  "archive_sha256": "3f62372211802741fba450f38c8eddcb63c6eef77f089d11c83b2436bdcfe893",
+  "archive_size_bytes": 11913,
+  "uncompressed_size_bytes": 295725,
+  "num_files": 7,
+  "created_at": "2026-11-09T20:00:03+00:00",
+  "description": "Linda, Race-Vision-Run 20261024T130736-b2b863 vom Vortag (24.10.2026 13:07-13:11 UTC, Verbindungstest, end of stream, keine Tracks; Build 0.1.4 9848496 dirty). Am 09.11.2026 aus /var/lib/race-vision/runs kopiert. Hauptlauf 20261025T083027-38df8f liegt in linda-reference-data-20261025.",
+  "restore": "git lfs pull --include artifacts/linda-vortag-20261024-run.tar.zst && zstd -dc artifacts/linda-vortag-20261024-run.tar.zst | tar -x",
+  "files": [
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/attempts.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/events.jsonl",
+      "size_bytes": 479,
+      "sha256": "8868be6681b564594ae6c268cf86c45d736671426a25f51dba63e24086d4efd4"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/jobs.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/run.json",
+      "size_bytes": 502,
+      "sha256": "181fc0eccd6e73f1db22b59839958cb5b7fb6f8997ff371864f8b703dc57dca0"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/telemetry.jsonl",
+      "size_bytes": 294744,
+      "sha256": "e8f17d9cb4807a3f54612adce4a2feb77a135fe374b4ff53f0b91902fe8429c9"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/tracks.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/linda-vortag-20261024/20261024T130736-b2b863/tracks_final.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

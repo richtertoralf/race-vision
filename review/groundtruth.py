@@ -36,7 +36,6 @@ from __future__ import annotations
 import json
 import os
 import threading
-from bisect import bisect_right
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -114,7 +113,6 @@ class TrackData:
         # (track_id, x1, y1, x2, y2, confidence, state, cls)
         self._by_frame: dict[int, list[tuple]] = {}
         self._frame_time: dict[int, float] = {}
-        self._frame_numbers: list[int] = []
         self._loaded = False
 
     # -- Vorhandensein -----------------------------------------------------
@@ -178,7 +176,6 @@ class TrackData:
         self.spans = sorted(
             (track_id, first[track_id], last[track_id]) for track_id in first
         )
-        self._frame_numbers = sorted(self._frame_time)
         return self
 
     # -- Zugriff -----------------------------------------------------------
@@ -234,23 +231,6 @@ class TrackData:
                     best_frame, self._frame_time.get(best_frame, 0.0), row
                 )
         return None
-
-    def time_of(self, frame: int) -> float | None:
-        """Quellzeitpunkt eines Bildes, sonst der des letzten Bildes davor.
-
-        Nicht jedes Bild des Debugvideos enthält eine Beobachtung; in einer
-        Lücke gilt der zuletzt bekannte Quellzeitpunkt. Umgerechnet wird nie:
-        Debugzeit und Quellzeit laufen auseinander (siehe Klassendoku).
-        """
-        self.load()
-        frame = int(frame)
-        exact = self._frame_time.get(frame)
-        if exact is not None:
-            return exact
-        index = bisect_right(self._frame_numbers, frame)
-        if index == 0:
-            return None
-        return self._frame_time[self._frame_numbers[index - 1]]
 
     def active_ids(self, frame: int) -> list[int]:
         self.load()

@@ -241,7 +241,9 @@ python3 review/feldtest_mittweida/20261107/extract_stills.py \
 
 Alle Skripte lesen nur; die ersten beiden schreiben in ihr eigenes Verzeichnis,
 das dritte in den angegebenen lokalen Bildordner. Eingaben und Prüfsummen stehen in
-`input-manifest.json`; die Run-Verzeichnisse selbst bleiben lokal.
+`input-manifest.json`. Die Run-Verzeichnisse und das Protokoll liegen seit 09.11.2026 im LFS-Archiv
+`artifacts/feldtest-mittweida-20261107-rohdaten.tar.zst`, Wiederherstellung siehe
+[FELDTESTDATEN.md](../../../docs/FELDTESTDATEN.md).
 
 ## Offen
 
@@ -249,9 +251,11 @@ das dritte in den angegebenen lokalen Bildordner. Eingaben und Prüfsummen stehe
    Finisher ohne plausible Nummer: Nummer verdeckt oder trotz sichtbarer Nummer
    verpasst? Arbeitsliste mit Aufzeichnungspositionen: `sighting-worklist.json`,
    fehlende Nummern je Wettbewerb in `results-comparison.json`.
-2. Sicherung der Runs und der Aufzeichnung außerhalb dieser SSD nach
-   [EXPERIMENT_POLICY.md](../../../docs/EXPERIMENT_POLICY.md); bisher nur lokale
-   Prüfsummen.
+2. Sicherung der Aufzeichnung außerhalb dieser SSD nach
+   [EXPERIMENT_POLICY.md](../../../docs/EXPERIMENT_POLICY.md); bisher nur
+   Prüfsummen in `artifacts/feldtest-videos-20261109.sources.json`. Runs und
+   Protokoll sind seit 09.11.2026 per LFS gesichert und aus GitHub geprüft
+   wiederhergestellt (#102).
 3. Fachlich: Zusatzziffer und Teilnummer in #41 gemeinsam behandeln. Startliste
    mit Zeitfenster je Wettbewerb als optionales Wissen (Bestandsaufnahme Punkt 5)
    hätte alle neun falschen Nummern des Hauptruns ausgeschlossen, ein reiner

@@ -294,7 +294,11 @@ class TestServer(unittest.TestCase):
     def test_seite_wird_ausgeliefert(self):
         status, body = self.request("/holdout-review")
         self.assertEqual(status, 200)
-        self.assertIn(b"holdout_review.js", body)
+        # One judgement page for /annotate and /holdout-review; judge.js loads the mode script.
+        self.assertIn(b"/static/judge.js", body)
+        status, script = self.request("/static/judge.js")
+        self.assertEqual(status, 200)
+        self.assertIn(b"/static/holdout_review.js", script)
 
 
 class TestServerOhneStichprobe(unittest.TestCase):

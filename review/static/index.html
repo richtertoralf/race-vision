@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>race-vision · Videosichtung</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/race-vision.css">
 </head>
-<body>
+<body class="review">
 
 <aside id="sidebar">
   <header>
@@ -19,11 +19,11 @@
     <button class="filter" data-filter="geeignet">Geeignet</button>
     <button class="filter" data-filter="ungeeignet">Ungeeignet</button>
   </nav>
-  <nav id="coverage-filters" title="Sichtungsgrad der Ground-Truth-Bewertung">
-    <button class="cfilter is-active" data-coverage-filter="alle">Sichtung: alle</button>
-    <button class="cfilter" data-coverage-filter="none">nicht</button>
-    <button class="cfilter" data-coverage-filter="partial">teilweise</button>
-    <button class="cfilter" data-coverage-filter="complete">vollständig</button>
+  <nav id="coverage-filters" title="Sichtungsgrad der Ground-Truth-Urteile">
+    <button class="filter is-active" data-coverage-filter="alle">Sichtung: alle</button>
+    <button class="filter" data-coverage-filter="none">nicht</button>
+    <button class="filter" data-coverage-filter="partial">teilweise</button>
+    <button class="filter" data-coverage-filter="complete">vollständig</button>
   </nav>
   <div id="videolist"></div>
   <footer>
@@ -103,24 +103,24 @@
             Alle Tracks des Laufs <span id="gt-all-count" class="hint"></span>
           </div>
           <div class="gt-row" id="gt-all-filters">
-            <button class="tfilter is-active" data-track-filter="alle">alle</button>
-            <button class="tfilter" data-track-filter="open">nicht bewertet</button>
-            <button class="tfilter" data-track-filter="judged">bewertet</button>
-            <button class="tfilter" data-track-filter="provisional">provisional</button>
-            <button class="tfilter" data-track-filter="confirmed">confirmed</button>
-            <button class="tfilter" data-track-filter="athlete">athlete</button>
+            <button class="filter is-active" data-track-filter="alle">alle</button>
+            <button class="filter" data-track-filter="open">nicht beurteilt</button>
+            <button class="filter" data-track-filter="judged">beurteilt</button>
+            <button class="filter" data-track-filter="provisional">provisional</button>
+            <button class="filter" data-track-filter="confirmed">confirmed</button>
+            <button class="filter" data-track-filter="athlete">athlete</button>
           </div>
           <ul id="gt-all" class="gt-list gt-scroll"></ul>
         </div>
 
         <div class="gt-block" id="gt-editor" hidden>
-          <div class="gt-caption">Bewertung für <strong id="gt-selected"></strong></div>
+          <div class="gt-caption">Urteil für <strong id="gt-selected"></strong></div>
           <div class="gt-row">
             <span class="gt-label">Person</span>
             <button class="human" data-role="athlete">Athlet</button>
             <button class="human" data-role="not_athlete">kein Athlet</button>
             <button class="human" data-role="unclear">unklar</button>
-            <button id="gt-clear" class="gt-ghost">Bewertung entfernen</button>
+            <button id="gt-clear" class="gt-ghost">Urteil entfernen</button>
           </div>
           <div class="gt-row">
             <span class="gt-label">Trackfehler</span>
@@ -162,36 +162,6 @@
         </div>
       </div>
 
-      <div class="field" id="bib-review" hidden>
-        <label>BIB-Kandidaten
-          <span class="tag">M3a-Eignung – keine gelesene Startnummer</span>
-        </label>
-        <div class="hint">
-          M3a sagt nur, ob ein Track für einen späteren Leseversuch groß und
-          vollständig genug im Bild war, und wie brauchbar das gewählte Bild ist
-          (Größe × Qualität × Schärfe). BIB Localization und BIB Recognition gibt
-          es noch nicht — deshalb steht hier keine Startnummer und keine
-          Erkennungssicherheit. Gezeigt wird nur, was an dieser Stelle des Videos
-          bereits vorlag.
-        </div>
-        <ul id="bib-list" class="gt-list gt-scroll"></ul>
-      </div>
-
-      <div class="field" id="loc-review" hidden>
-        <label>BIB Localization
-          <span class="tag">Smoke-Test – kein trainiertes Modell, keine OCR</span>
-        </label>
-        <div class="hint">
-          Vortrainierter, allgemeiner Scene-Text-Detektor (ohne OCR) auf den
-          Personen-Crops der effektiven Athlete-Tracks. Regionen sind
-          Kandidaten, keine gelesene Startnummer; Sponsorentext und andere
-          Fremdtreffer sind absichtlich nicht herausgefiltert. Review-Einheit
-          ist der Track, nicht das einzelne Bild.
-        </div>
-        <div id="loc-summary" class="hint"></div>
-        <ul id="loc-list" class="gt-list"></ul>
-      </div>
-
       <div class="field">
         <label>Zeitmarken</label>
         <div class="markbar">
@@ -208,6 +178,7 @@
   </footer>
 </main>
 
+<script src="/static/common.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

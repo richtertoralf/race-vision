@@ -1,45 +1,27 @@
-/* Holdout-Review -----------------------------------------------------------
+/* Holdout-Review: mode of the judgement page (judge.js) --------------------
 
-   Eigenstaendige Seite wie die BIB-Box-Annotation: eine feste, verblindete
-   Stichprobe von Tracks wird Schritt fuer Schritt beurteilt. Der Server
+   Eine feste, verblindete Stichprobe von Tracks wird Schritt fuer Schritt
+   beurteilt; Liste, Blaettern, Sprung und Bemerkung gehoeren judge.js. Der Server
    schickt weder Schicht, automatische Rolle noch Segment mit. Die
    Groessenleiter erscheint nur, wenn die BIB derselben Person im besten Bild
    mindestens sichtbar war. */
 
-function el(id) {
-  return document.getElementById(id);
-}
 
 const hr = {
-  items: [],
   questions: {},
   ladderOptions: {},
   usableBib: [],
-  index: 0,
   large: 0,       // Index des gross gezeigten Bildes
+  shown: -1,      // Position, fuer die hr.large gilt
   progress: {},
 };
 
 const MEDIA = "/media-holdout-review/";
 
-function current() {
-  return hr.items[hr.index] || null;
-}
-
 function answers(item) {
   return (item.judgement && item.judgement.answers) || {};
 }
 
-async function post(path, payload) {
-  const res = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || res.statusText);
-  return data;
-}
 
 /* ------------------------------------------------------------ Laden */
 
@@ -47,48 +29,42 @@ async function load() {
   const res = await fetch("/api/holdout-review");
   const data = await res.json();
   if (!data.available) {
-    el("ann-body").textContent =
+    $("judge-body").textContent =
       "Keine Stichprobe gefunden unter " + (data.directory || "?") +
       " – zuerst review/holdout_review_sample.py ausführen.";
     return;
   }
-  hr.items = data.items;
+  judge.items = data.items;
   hr.questions = data.questions;
   hr.ladderOptions = data.ladder_options;
   hr.usableBib = data.usable_bib;
   hr.progress = data.progress;
   // Direktlink wie bei der Annotation: /holdout-review?item=<szene>/track-NNNN
   const wanted = new URLSearchParams(location.search).get("item");
-  const linked = wanted ? hr.items.findIndex((i) => i.item_id === wanted) : -1;
-  const open = hr.items.findIndex((i) => !(i.judgement && i.judgement.complete));
-  hr.index = linked >= 0 ? linked : (open >= 0 ? open : 0);
-  show();
+  const linked = wanted ? judge.items.findIndex((i) => i.item_id === wanted) : -1;
+  const open = judge.items.findIndex(isOpen);
+  goTo(linked >= 0 ? linked : Math.max(0, open));
 }
 
 /* ------------------------------------------------------------ Anzeige */
 
 function boxDiv(box, width, height, className, label) {
   const [x1, y1, x2, y2] = box;
-  const div = document.createElement("div");
-  div.className = className;
+  const div = el("div", undefined, undefined, className);
   div.style.left = (100 * x1 / width) + "%";
   div.style.top = (100 * y1 / height) + "%";
   div.style.width = (100 * (x2 - x1) / width) + "%";
   div.style.height = (100 * (y2 - y1) / height) + "%";
   if (label) {
-    const tag = document.createElement("span");
-    tag.textContent = label;
-    div.appendChild(tag);
+    const tag = el("span", label, div);
   }
   return div;
 }
 
 function figure(src, width, height, boxes, caption, onClick, extraClass) {
-  const fig = document.createElement("figure");
-  fig.className = "hr-figure" + (extraClass ? " " + extraClass : "");
-  const wrap = document.createElement("div");
-  wrap.className = "hr-img-wrap";
-  const img = document.createElement("img");
+  const fig = el("figure", undefined, undefined, "hr-figure" + (extraClass ? " " + extraClass : ""));
+  const wrap = el("div", undefined, undefined, "hr-img-wrap");
+  const img = el("img");
   img.src = MEDIA + src;
   img.alt = "";
   img.draggable = false;
@@ -96,9 +72,7 @@ function figure(src, width, height, boxes, caption, onClick, extraClass) {
   for (const b of boxes) wrap.appendChild(boxDiv(b.box, width, height, b.className, b.label));
   fig.appendChild(wrap);
   if (caption) {
-    const cap = document.createElement("figcaption");
-    cap.textContent = caption;
-    fig.appendChild(cap);
+    const cap = el("figcaption", caption, fig);
   }
   if (onClick) fig.addEventListener("click", onClick);
   return fig;
@@ -115,7 +89,7 @@ function frameCaption(frame) {
 }
 
 function renderFrames(item) {
-  const row = el("hr-frames");
+  const row = $("hr-frames");
   row.textContent = "";
   item.frames.forEach((frame, i) => {
     const [w, h] = frameSize(frame);
@@ -129,7 +103,7 @@ function renderFrames(item) {
 }
 
 function renderLarge(item) {
-  const wrap = el("hr-large-wrap");
+  const wrap = $("hr-large-wrap");
   wrap.textContent = "";
   const frame = item.frames[hr.large];
   if (!frame) return;
@@ -140,7 +114,7 @@ function renderLarge(item) {
   );
   // Groesse explizit setzen statt object-fit: so bleibt die Personenbox exakt
   // deckungsgleich, auch wenn ein kleiner Ausschnitt vergroessert wird.
-  const scale = Math.min((el("ann-stage").clientWidth - 8) / w, 0.45 * window.innerHeight / h);
+  const scale = Math.min(($("judge-stage").clientWidth - 8) / w, 0.45 * window.innerHeight / h);
   const img = fig.querySelector("img");
   img.style.width = Math.floor(w * scale) + "px";
   img.style.height = Math.floor(h * scale) + "px";
@@ -153,8 +127,8 @@ function ladderUnlocked(item) {
 }
 
 function renderLadder(item) {
-  const section = el("hr-ladder");
-  const row = el("hr-ladder-frames");
+  const section = $("hr-ladder");
+  const row = $("hr-ladder-frames");
   row.textContent = "";
   section.hidden = !ladderUnlocked(item);
   if (section.hidden) return;
@@ -165,12 +139,11 @@ function renderLadder(item) {
       frame.file, w, h, [{ box: frame.person_in_crop, className: "hr-person" }],
       `${frame.band} % · ` + frameCaption(frame), null, "hr-ladder-fig",
     );
-    const group = document.createElement("div");
-    group.className = "loc-states";
+    const group = el("div", undefined, undefined, "choices");
     for (const [value, text] of Object.entries(hr.ladderOptions)) {
-      const btn = document.createElement("button");
+      const btn = el("button");
       btn.type = "button";
-      btn.className = "loc-state" + (given[frame.id] === value ? " is-active hr-on" : "");
+      btn.className = "choice" + (given[frame.id] === value ? " is-active hr-on" : "");
       btn.textContent = text;
       btn.addEventListener("click", () => answerLadder(frame.id, value));
       group.appendChild(btn);
@@ -181,26 +154,24 @@ function renderLadder(item) {
 }
 
 function renderQuestions(item) {
-  const wrap = el("hr-questions");
+  const wrap = $("hr-questions");
   wrap.textContent = "";
   const a = answers(item);
   for (const [key, spec] of Object.entries(hr.questions)) {
     // Abhaengige Fragen nur zeigen, wenn ihre Bedingung erfuellt ist.
     const when = spec.when || {};
     if (Object.entries(when).some(([other, allowed]) => !allowed.includes(a[other]))) continue;
-    const field = document.createElement("div");
-    field.className = "field";
-    const label = document.createElement("label");
+    const field = el("div", undefined, undefined, "field");
+    const label = el("label");
     const needed = spec.required && Object.entries(spec.required_if || {})
       .every(([other, allowed]) => allowed.includes(a[other]));
     label.textContent = spec.label + (needed ? "" : " (optional)");
     field.appendChild(label);
-    const group = document.createElement("div");
-    group.className = "loc-states";
+    const group = el("div", undefined, undefined, "choices");
     for (const [value, text] of Object.entries(spec.options)) {
-      const btn = document.createElement("button");
+      const btn = el("button");
       btn.type = "button";
-      btn.className = "loc-state" + (a[key] === value ? " is-active hr-on" : "");
+      btn.className = "choice" + (a[key] === value ? " is-active hr-on" : "");
       btn.textContent = text;
       btn.addEventListener("click", () => answer(key, value));
       group.appendChild(btn);
@@ -213,14 +184,12 @@ function renderQuestions(item) {
     const given = a.ladder || {};
     const open = item.ladder.filter((f) => !given[f.id]).length;
     if (open > 0) {
-      const field = document.createElement("div");
-      field.className = "field hr-ladder-open";
-      field.textContent = `Größenleiter: ${open} von ${item.ladder.length} Bildern noch offen. `;
-      const btn = document.createElement("button");
+      const field = el("div", `Größenleiter: ${open} von ${item.ladder.length} Bildern noch offen. `, undefined, "field hr-ladder-open");
+      const btn = el("button");
       btn.type = "button";
       btn.className = "status";
       btn.textContent = "zur Größenleiter";
-      btn.addEventListener("click", () => el("hr-ladder").scrollIntoView({ behavior: "smooth" }));
+      btn.addEventListener("click", () => $("hr-ladder").scrollIntoView({ behavior: "smooth" }));
       field.appendChild(btn);
       wrap.appendChild(field);
     }
@@ -229,29 +198,30 @@ function renderQuestions(item) {
 
 function renderProgress() {
   const p = hr.progress;
-  el("ann-progress").textContent =
-    `Track ${hr.index + 1} von ${hr.items.length} · vollständig beurteilt ${p.complete} · ` +
+  $("judge-progress").textContent =
+    `Track ${judge.index + 1} von ${judge.items.length} · vollständig beurteilt ${p.complete} · ` +
     `angefangen ${p.started - p.complete} · offen ${p.open}`;
 }
 
 function show() {
   const item = current();
   if (!item) return;
+  if (hr.shown !== judge.index) { hr.large = 0; hr.shown = judge.index; }
   hr.large = Math.min(hr.large, Math.max(0, item.frames.length - 1));
   const j = item.judgement;
-  const context = el("hr-context");
+  const context = $("hr-context");
   context.textContent =
     `${item.source} · ${item.width}×${item.height}` + (j && !j.complete ? " · Urteil unvollständig" : "") + " · ";
   // Kurzer Blick ins Video fuer unklare Faelle: zwei Sekunden vor dem
   // ersten gezeigten Bild, im nativen Player des Browsers.
   const t = Math.max(0, (item.frames[0] ? item.frames[0].timestamp : 0) - 2);
-  const link = document.createElement("a");
+  const link = el("a");
   link.href = "/media/" + item.video.split("/").map(encodeURIComponent).join("/") + "#t=" + t.toFixed(1);
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = "Videostelle öffnen";
   context.appendChild(link);
-  el("hr-note").value = (j && j.note) || "";
+  $("judge-note").value = (j && j.note) || "";
   renderFrames(item);
   renderLarge(item);
   renderQuestions(item);
@@ -263,8 +233,8 @@ function show() {
 
 async function save(item, newAnswers) {
   try {
-    const res = await post("/api/holdout-review/judge", {
-      item_id: item.item_id, answers: newAnswers, note: el("hr-note").value,
+    const res = await request("/api/holdout-review/judge", {
+      item_id: item.item_id, answers: newAnswers, note: $("judge-note").value,
     });
     item.judgement = res.judgement;
     hr.progress = res.progress;
@@ -292,69 +262,34 @@ function answerLadder(frameId, value) {
   save(item, next);
 }
 
-function goTo(delta) {
-  const target = hr.index + delta;
-  if (target < 0 || target >= hr.items.length) return;
-  hr.index = target;
-  hr.large = 0;
-  show();
+function isOpen(item) {
+  return !(item.judgement && item.judgement.complete);
 }
 
-el("hr-prev").addEventListener("click", () => goTo(-1));
-el("hr-next").addEventListener("click", () => goTo(1));
-el("hr-next-open").addEventListener("click", () => {
-  const n = hr.items.length;
-  for (let step = 1; step <= n; step++) {
-    const i = (hr.index + step) % n;
-    if (!(hr.items[i].judgement && hr.items[i].judgement.complete)) {
-      hr.index = i;
-      hr.large = 0;
-      show();
-      return;
-    }
-  }
-  alert("Alle Tracks sind vollständig beurteilt.");
-});
-el("hr-clear").addEventListener("click", async () => {
+async function clear() {
   const item = current();
   if (!item || !item.judgement) return;
   if (!confirm("Urteil für diesen Track zurücksetzen?")) return;
   try {
-    const res = await post("/api/holdout-review/clear", { item_id: item.item_id });
+    const res = await request("/api/holdout-review/clear", { item_id: item.item_id });
     item.judgement = null;
     hr.progress = res.progress;
   } catch (err) {
     alert("Zurücksetzen fehlgeschlagen: " + err.message);
   }
   show();
-});
-function jump() {
-  const n = parseInt(el("hr-jump").value, 10);
-  if (!Number.isFinite(n) || n < 1 || n > hr.items.length) return;
-  hr.index = n - 1;
-  hr.large = 0;
-  show();
 }
-el("hr-jump-go").addEventListener("click", jump);
-el("hr-jump").addEventListener("keydown", (event) => {
-  if (event.key === "Enter") { event.preventDefault(); jump(); }
-});
-el("hr-note").addEventListener("change", () => {
-  const item = current();
-  if (item) save(item, answers(item));
-});
 
 window.addEventListener("resize", () => {
   const item = current();
   if (item) renderLarge(item);
 });
 
-document.addEventListener("keydown", (event) => {
-  const tag = document.activeElement && document.activeElement.tagName;
-  if (tag === "INPUT" || tag === "TEXTAREA") return;
-  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-  if (event.key === "ArrowRight") { event.preventDefault(); goTo(1); }
-  else if (event.key === "ArrowLeft") { event.preventDefault(); goTo(-1); }
+startJudge({
+  name: "holdout", title: "Holdout-Review", load, show, isOpen, clear,
+  saveNote: () => { const item = current(); if (item) save(item, answers(item)); },
+  findKey: (id) => judge.items.findIndex((i) => i.item_id === id),
+  allDone: "Alle Tracks sind vollständig beurteilt.", nextOpenLabel: "nächster offener Track",
+  hint: "←/→: Track zurück/vor · alles andere per Klick",
+  jumpHint: "Tracknummer oder Item-ID; als Link: /holdout-review?item=<szene>/track-NNNN",
 });
-
-load();

@@ -26,8 +26,8 @@ from .live_config import DEFAULT_PATH, ConfigError, load
 
 ROOT = Path(__file__).resolve().parent.parent
 INSTALL = Path("/opt/race-vision")
-REVIEW_VIEWS = (("Review", "/"), ("BIB-Lauf-Review", "/e2e"),
-                ("BIB-Annotation", "/annotate"), ("Holdout-Review", "/holdout-review"))
+REVIEW_VIEWS = (("Review", "/"), ("BIB-Annotation", "/annotate"),
+                ("Holdout-Review", "/holdout-review"))
 
 
 def command(*args) -> str | None:

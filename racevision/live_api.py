@@ -10,9 +10,6 @@ from __future__ import annotations
 
 import json
 import logging
-import mimetypes
-import os
-import re
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -21,14 +18,22 @@ from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
 from .live_state import LiveState
+from .media import send_file
 
 log = logging.getLogger("racevision.api")
 API_VERSION = "1"
 STATIC = Path(__file__).resolve().parent / "static"
+# One page serves the capture (/monitor) and the test-run comparison (/testlauf);
+# capture-logic.js holds the pure functions, stage.js loads the page script for the route.
 MONITOR_FILES = {"/monitor": ("monitor.html", "text/html; charset=utf-8"),
-                 "/monitor/monitor.css": ("monitor.css", "text/css; charset=utf-8"),
-                 "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8")}
-GUI_REDIRECTS = {"/": "/monitor", "/monitor/": "/monitor"}
+                 "/testlauf": ("monitor.html", "text/html; charset=utf-8"),
+                 "/monitor/race-vision.css": ("race-vision.css", "text/css; charset=utf-8"),
+                 "/monitor/common.js": ("common.js", "text/javascript; charset=utf-8"),
+                 "/monitor/capture-logic.js": ("capture-logic.js", "text/javascript; charset=utf-8"),
+                 "/monitor/stage.js": ("stage.js", "text/javascript; charset=utf-8"),
+                 "/monitor/monitor.js": ("monitor.js", "text/javascript; charset=utf-8"),
+                 "/monitor/testlauf.js": ("testlauf.js", "text/javascript; charset=utf-8")}
+GUI_REDIRECTS = {"/": "/monitor", "/monitor/": "/monitor", "/testlauf/": "/testlauf"}
 
 
 class ApiError(Exception):
@@ -209,43 +214,8 @@ def serve(api: LiveApi, host: str, port: int) -> ThreadingHTTPServer:
         def send_video(self, value):
             # Reuse the workbench allowlist, including resolved symlink checks.
             path=api.workbench.path(value)
-            with path.open('rb') as source:
-                size=os.fstat(source.fileno()).st_size
-                start,end,status=0,size-1,200
-                byte_range=self.headers.get('Range') if self.command!='HEAD' else None
-                if byte_range:
-                    match=re.fullmatch(r'bytes=(\d*)-(\d*)',byte_range.strip())
-                    try:
-                        if not match or not any(match.groups()):raise ValueError()
-                        first,last=match.groups()
-                        if first:
-                            start=int(first);end=min(int(last),size-1) if last else size-1
-                        else:
-                            suffix=int(last)
-                            if suffix<=0:raise ValueError()
-                            start=max(0,size-suffix)
-                        if start>=size or start>end:raise ValueError()
-                    except ValueError:
-                        self.send_body(b'',"text/plain",416,{'Content-Range':f'bytes */{size}'})
-                        return
-                    status=206
-                self.send_response(status)
-                self.send_header('Content-Type',mimetypes.guess_type(path.name)[0] or 'application/octet-stream')
-                self.send_header('Content-Length',str(max(0,end-start+1)))
-                self.send_header('Accept-Ranges','bytes')
-                self.send_header('Cache-Control','no-store')
-                self.send_header('X-Content-Type-Options','nosniff')
-                if status==206:self.send_header('Content-Range',f'bytes {start}-{end}/{size}')
-                self.end_headers()
-                if self.command=='HEAD':return
-                source.seek(start);remaining=end-start+1
-                self.connection.settimeout(15)
-                try:
-                    while remaining>0:
-                        block=source.read(min(256*1024,remaining))
-                        if not block:break
-                        self.wfile.write(block);remaining-=len(block)
-                except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
+            self.connection.settimeout(15)
+            send_file(self, path, head=self.command=='HEAD')
 
         def do_POST(self):
             url=urlsplit(self.path)

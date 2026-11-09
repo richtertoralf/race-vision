@@ -59,6 +59,8 @@ Inhalte sind unverändert und über SHA-256 prüfbar):
 Die Originalvideos liegen nur hier und nicht auf GitHub; ein unabhängiges
 Backup besteht nicht. Was zusätzlich als LFS-Archiv gesichert ist, steht im
 [Quelleninventar](../artifacts/experiment-audit-20261025/local-source-inventory.json).
+Feldtestdaten Linda und Mittweida (LFS-Archive, Videoquellenliste, Zeitbezug,
+Wiederherstellung auf anderen Rechnern): [FELDTESTDATEN](FELDTESTDATEN.md).
 
 ## Neuer Linux-Entwicklungsrechner: konkreter Einstieg
 
@@ -109,13 +111,16 @@ venv genügen; `pip install -e .` ist nicht erforderlich (Start aus Repositorywu
   racevision.test_doctr_reader racevision.test_monitor racevision.test_field_baseline \
   racevision.test_live racevision.test_live_check racevision.test_install \
   racevision.test_live_monitor racevision.test_resources racevision.test_operator_status \
-  racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session
+  racevision.test_capture_regions racevision.test_workbench racevision.test_unified_session \
+  racevision.test_media racevision.test_capture_logic
 PYTHONPATH=. .venv/bin/python review/manual_linda_status/20261028/verify_aggregation.py
 ```
 
 Diese Auswahl verlangt keine Linda-Dateien, Personendetektor-/OCR-Gewichte oder
 historischen LFS-Checkpoints. FFmpeg, freie lokale Testports und die installierten
-Python-Pakete werden benötigt. Browserfälle werden ohne Playwright ausdrücklich
+Python-Pakete werden benötigt. `test_capture_logic` prüft die reinen Funktionen
+der Erfassungsseiten mit Node (`node --test`, ohne npm-Pakete) und wird ohne Node
+übersprungen. Browserfälle werden ohne Playwright ausdrücklich
 übersprungen, übrige GUI/API-/Dateiquellentests laufen. **Nicht blind `discover`
 nach einem Clone ohne LFS ausführen:** `test_bib_evidence.TestRtDetrLocalizer`
 prüft derzeit nur Dateiexistenz, erkennt einen LFS-Zeiger nicht; dafür muss der
@@ -199,6 +204,8 @@ veröffentlichte technische Reproduktion von nur lokal erhaltenen privaten Daten
 Absolute Pfade in historischen Review-Skripten sind Szenarioeingaben, keine
 notwendigen Laufzeitpfade. Insbesondere`review/test_unified_real.cjs` ist eine
 lokale Linda-Bedienprobe und nicht Bestandteil des obigen portablen Testsatzes.
+Ihr RTSP-Teil erwartet zusätzlich einen lokalen Stream unter
+`rtsp://127.0.0.1:18554/linda-test`; ohne ihn endet sie nach dem Dateiteil.
 
 ## Bestehende Entwicklungs- und Produktivdienste
 
@@ -370,11 +377,9 @@ Review-Anwendung und Review-Werkzeuge:
 ```bash
 python3 review/test_server.py
 python3 review/test_ground_truth.py
-python3 review/test_bib_candidates.py
 python3 review/test_localization_review.py
 python3 review/test_holdout_review.py
 python3 review/test_temporal_bib.py
-python3 review/test_e2e_view.py
 .venv/bin/python review/test_holdout_bib_gt.py    # braucht racevision
 .venv/bin/python review/test_holdout_bib_eval.py  # braucht torch
 .venv/bin/python review/test_track_decision.py  # braucht torch

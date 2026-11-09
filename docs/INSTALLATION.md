@@ -340,9 +340,10 @@ Prüfung erfolgt vom Server aus: Firewall und LAN-/VPN-Zugang des Browserrechner
 müssen den Zugriff ebenfalls erlauben. Für einen gestoppten Dienst oder eine
 nicht vorhandene Route wird keine anklickbare Netz-URL angezeigt.
 
-Tatsächliche Routen: Live-Monitor `/monitor` (Alias `/`), Status-API
+Tatsächliche Routen: Live-Monitor `/monitor` (Alias `/`), Testlauf-Vergleich
+`/testlauf`, Status-API
 `/api/v1/status`; beim separat laufenden Review-Server Videosichtung `/`,
-BIB-Lauf-Review `/e2e`, Annotation `/annotate`, Holdout-Review `/holdout-review`.
+Annotation `/annotate`, Holdout-Review `/holdout-review`.
 Ein separates Dashboard ist nicht implementiert. Review gehört nicht zur
 installierten Analyselaufzeit und läuft unabhängig davon. Der Befehl meldet
 `aktiv`, `deaktiviert`, `nicht gestartet`, `nicht erreichbar` und

@@ -75,7 +75,10 @@ class TestInstallLifecycle(Staging):
         for path in (opt / "VERSION", opt / "BUILD", opt / "racevision/live.py",
                      opt / "racevision/operator_status.py",
                      opt / "racevision/static/monitor.html", opt / "racevision/static/monitor.js",
-                     opt / "racevision/static/monitor.css", etc / "race-vision.yml",
+                     opt / "racevision/static/race-vision.css", opt / "racevision/static/common.js",
+                     opt / "racevision/static/stage.js", opt / "racevision/static/testlauf.js",
+                     opt / "racevision/static/capture-logic.js",
+                     etc / "race-vision.yml",
                      etc / ".managed-by-race-vision", state / "runs", unit):
             self.assertTrue(path.exists(), path)
         self.assertTrue(cli.is_symlink())

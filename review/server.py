@@ -42,6 +42,7 @@ SKIP_DIRS = {".git", "__pycache__", "node_modules", "review"}
 
 HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
+IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png")
 # Shared with the live monitor; one copy in the installed package.
 SHARED_STATIC_DIR = HERE.parent / "racevision" / "static"
 
@@ -405,8 +406,6 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_annotation_file(unquote(path[len("/media-annotation/") :]))
         elif path == "/api/videos":
             self.api_videos()
-        elif path == "/api/state":
-            self.send_json({"videos": self.store.snapshot()})
         elif path == "/api/tracks":
             self.api_tracks(urlparse(self.path).query)
         elif path == "/api/tracks/frame":
@@ -612,22 +611,7 @@ class Handler(BaseHTTPRequestHandler):
         if scene_root is None:
             self.send_error_json(HTTPStatus.NOT_FOUND, "keine M3a-Daten")
             return
-        target = (scene_root / sub).resolve()
-        try:
-            target.relative_to(scene_root.resolve())
-        except ValueError:
-            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
-            return
-        if not target.is_file():
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
-            return
-        body = target.read_bytes()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "image/jpeg")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        self.send_contained(scene_root, sub)
 
     # -- BIB-Box-Annotation --------------------------------------------------
 
@@ -738,23 +722,7 @@ class Handler(BaseHTTPRequestHandler):
         if not root or not sub:
             self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
             return
-        base = (HERE.parent / root).resolve()
-        target = (base / sub).resolve()
-        try:
-            target.relative_to(base)
-        except ValueError:
-            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
-            return
-        if target.suffix.lower() not in (".jpg", ".jpeg", ".png") or not target.is_file():
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
-            return
-        body = target.read_bytes()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "image/jpeg")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        self.send_contained(HERE.parent / root, sub, IMAGE_SUFFIXES)
 
     # -- Holdout-Review ------------------------------------------------------
 
@@ -828,23 +796,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_holdout_review_file(self, rel: str) -> None:
         """Bildausschnitte der Stichprobe, eng auf deren Verzeichnis begrenzt."""
-        root = self.holdout.directory.resolve()
-        target = (root / rel).resolve()
-        try:
-            target.relative_to(root)
-        except ValueError:
-            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
-            return
-        if target.suffix.lower() not in (".jpg", ".jpeg", ".png") or not target.is_file():
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
-            return
-        body = target.read_bytes()
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "image/jpeg")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        self.send_contained(self.holdout.directory, rel, IMAGE_SUFFIXES)
 
     def api_report(self) -> None:
         """Auswertung ueber alle Sitzungen, je Video getrennt.
@@ -990,25 +942,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_static(self, name: str) -> None:
         root = SHARED_STATIC_DIR if name in SHARED_STATIC else STATIC_DIR
-        target = (root / name).resolve()
-        try:
-            target.relative_to(root.resolve())
-        except ValueError:
-            self.send_error_json(HTTPStatus.FORBIDDEN, "ungültiger Pfad")
-            return
-        if not target.is_file():
-            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
-            return
-        body = target.read_bytes()
-        ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
         if ctype.startswith("text/") or ctype == "application/javascript":
             ctype += "; charset=utf-8"
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
+        self.send_contained(root, name, content_type=ctype)
+
+    def send_contained(self, root: Path, rel: str, suffixes: tuple[str, ...] = (), content_type: str | None = None) -> None:
+        """Send a file below ``root``: 403 outside it, 404 if missing or not of the allowed suffixes."""
+        base = root.resolve()
+        target = (base / rel).resolve()
+        try:
+            target.relative_to(base)
+        except ValueError:
+            self.send_error_json(HTTPStatus.FORBIDDEN, "ungueltiger Pfad")
+            return
+        if not target.is_file() or (suffixes and target.suffix.lower() not in suffixes):
+            self.send_error_json(HTTPStatus.NOT_FOUND, "Datei nicht gefunden")
+            return
+        media.send_file(self, target, content_type=content_type)
 
     def serve_media(self, rel: str, body: bool) -> None:
         """Videodatei ausliefern, inklusive Unterstützung für Range Requests."""

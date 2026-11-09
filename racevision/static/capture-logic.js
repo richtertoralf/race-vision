@@ -353,6 +353,112 @@ function jobStatusText(status) {
   );
 }
 
+// ---------------------------------------------------------------- capture session (/monitor)
+
+/** Workflow step of the interactive session: none, ready, running or paused. */
+function captureState(session) {
+  if (!session?.connected) return "none";
+  if (session.capture_enabled) return "running";
+  return session.config_version ? "paused" : "ready";
+}
+
+/** Editing is allowed on an open source while the acquisition is paused and no command waits. */
+function sessionCanEdit(session, commandPending) {
+  return !commandPending && !!session?.connected && !session.busy && !session.capture_enabled;
+}
+
+/** What the operator should do next in each workflow step. */
+const NEXT_STEP = {
+  none: "Links eine Quelle auswählen und öffnen.",
+  ready: "Bereich und Richtung einrichten, Modus wählen und Erfassung starten.",
+  running: "Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.",
+  paused: "Bereich bearbeiten, dann übernehmen und fortsetzen. Das Bild läuft weiter.",
+};
+
+/** Texts and flags of the workflow header for a session (or null before the first answer). */
+function workflowView(session) {
+  const state = captureState(session);
+  const production = session?.mode === "production";
+  const connecting = !!session && !!(session.pending_source || (session.source_open && !session.connected && !session.error));
+  const operatingText = {
+    none: "QUELLE GETRENNT",
+    ready: "QUELLE BEREIT – Erfassung noch nicht gestartet",
+    paused: "ERFASSUNG PAUSIERT – keine neuen Beobachtungen",
+    running: production ? "LIVE / PRODUKTIV – API-Freigabe aktiv" : "TESTBETRIEB – keine API-Ausgabe",
+  };
+  let headline = operatingText[state];
+  if (connecting) headline = "Quelle wird geöffnet …";
+  if (session?.busy) headline = "Testlauf läuft";
+
+  let nextStep = NEXT_STEP[state];
+  if (session?.busy) nextStep = "Fortschritt und Ergebnisse unter Testlauf-Vergleich.";
+  if (session?.error && session?.source_open) {
+    nextStep = "Quelle nicht verfügbar. Adresse oder Datei prüfen; Einzelheiten unter Diagnose.";
+  }
+
+  let sourceSummary = "Quelle auswählen";
+  if (session?.connected) {
+    const name = session.source.kind === "file" ? session.source.value.split("/").pop() : "RTSP-Kamera";
+    sourceSummary = `${name} · Quelle ändern`;
+  }
+  return {
+    state,
+    connecting,
+    headline,
+    nextStep,
+    // Header colour: test or production while running, otherwise the step.
+    operating: state === "running" ? (production ? "production" : "test") : state,
+    production,
+    badge: production ? "PRODUKTIV" : "TEST · keine Weitergabe",
+    sourceSummary,
+  };
+}
+
+function sessionPhase(session) {
+  if (session.pending_source) return "Quelle wird geöffnet";
+  if (!session.connected) return "Quelle getrennt";
+  if (session.capture_enabled) return "Erfassung aktiv";
+  return "Erfassung pausiert · Bild läuft weiter";
+}
+
+/** Status line of the session panel. */
+function sessionStatusLine(session) {
+  const mode = session.mode === "test" ? "TEST – keine Consumer-Freigabe" : "PRODUKTIV";
+  const source = `${session.source.kind === "file" ? "Datei" : "RTSP"}: ${session.source.value}`;
+  const rules = session.config_version ? " · Regeln " + session.config_version.slice(0, 8) : "";
+  const error = session.error ? " · " + session.error : "";
+  return `${sessionPhase(session)} · ${mode} · ${source}${rules}${error}`;
+}
+
+/** Which session buttons are disabled; a pending command or a test run blocks them. */
+function sessionButtonsDisabled(session, commandPending) {
+  const blocked = !!(commandPending || session.busy);
+  const capturing = !!(session.connected && session.capture_enabled);
+  return {
+    captureResume: blocked || (!session.pending_source && capturing),
+    capturePause: blocked || !capturing,
+    disconnectSource: blocked,
+    operationMode: !!commandPending || capturing,
+    resetSetup: blocked || !session.connected,
+  };
+}
+
+/** Status line under the live picture. */
+function liveOverlayStatus(packet) {
+  if (!packet.capture_enabled) {
+    return packet.config_version
+      ? "Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays"
+      : "Quelle bereit · aktuelle Vorschau, Erfassung noch nicht gestartet";
+  }
+  const picture = packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild";
+  const section = packet.image_run_id?.slice(0, 8) || "—";
+  const persons = (packet.tracks || []).length;
+  // How far the shown analysis picture lags behind the newest source picture.
+  const lag = Math.max(0, (packet.media_time || 0) - packet.image_time).toFixed(2);
+  const mode = packet.mode === "test" ? "Test" : "Produktiv";
+  return `${picture} · Abschnitt ${section} · ${persons} Personen · Bildrückstand ${lag} s · ${mode}`;
+}
+
 // ---------------------------------------------------------------- Node unit tests
 
 if (typeof module === "object") {
@@ -389,5 +495,12 @@ if (typeof module === "object") {
     trackRows,
     missingRows,
     jobStatusText,
+    captureState,
+    sessionCanEdit,
+    NEXT_STEP,
+    workflowView,
+    sessionStatusLine,
+    sessionButtonsDisabled,
+    liveOverlayStatus,
   };
 }

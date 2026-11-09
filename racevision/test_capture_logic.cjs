@@ -238,3 +238,92 @@ test("job status text", () => {
     "running · pair · 4 Bilder · 0 OCR ",
   );
 });
+
+// ---------------------------------------------------------------- capture session
+
+const liveSession = (overrides = {}) => ({
+  connected: true, capture_enabled: false, config_version: null, busy: false, mode: "test",
+  source_open: true, pending_source: null, error: null, source: { kind: "file", value: "/v/lauf.mp4" }, ...overrides,
+});
+
+test("capture state follows connection, acquisition and stored rules", () => {
+  assert.equal(logic.captureState(null), "none");
+  assert.equal(logic.captureState(liveSession({ connected: false })), "none");
+  assert.equal(logic.captureState(liveSession()), "ready");
+  assert.equal(logic.captureState(liveSession({ capture_enabled: true })), "running");
+  assert.equal(logic.captureState(liveSession({ config_version: "v1" })), "paused");
+});
+
+test("editing needs an open, paused source and no pending command", () => {
+  assert.equal(logic.sessionCanEdit(liveSession(), false), true);
+  assert.equal(logic.sessionCanEdit(liveSession(), true), false);
+  assert.equal(logic.sessionCanEdit(liveSession({ capture_enabled: true }), false), false);
+  assert.equal(logic.sessionCanEdit(liveSession({ busy: true }), false), false);
+  assert.equal(logic.sessionCanEdit(liveSession({ connected: false }), false), false);
+  assert.equal(logic.sessionCanEdit(null, false), false);
+});
+
+test("workflow header texts", () => {
+  const none = logic.workflowView(null);
+  assert.equal(none.state, "none");
+  assert.equal(none.headline, "QUELLE GETRENNT");
+  assert.equal(none.nextStep, logic.NEXT_STEP.none);
+  assert.equal(none.sourceSummary, "Quelle auswählen");
+  assert.equal(none.connecting, false);
+
+  const running = logic.workflowView(liveSession({ capture_enabled: true, mode: "production" }));
+  assert.equal(running.headline, "LIVE / PRODUKTIV – API-Freigabe aktiv");
+  assert.equal(running.operating, "production");
+  assert.equal(running.badge, "PRODUKTIV");
+  assert.equal(running.sourceSummary, "lauf.mp4 · Quelle ändern");
+  assert.equal(logic.workflowView(liveSession({ capture_enabled: true })).operating, "test");
+  assert.equal(logic.workflowView(liveSession({ config_version: "v" })).operating, "paused");
+
+  const connecting = logic.workflowView(liveSession({ connected: false, source_open: true }));
+  assert.equal(connecting.connecting, true);
+  assert.equal(connecting.headline, "Quelle wird geöffnet …");
+  // A test run outranks connecting; a source error outranks the test-run hint.
+  const busy = logic.workflowView(liveSession({ connected: false, busy: true }));
+  assert.equal(busy.headline, "Testlauf läuft");
+  assert.equal(busy.nextStep, "Fortschritt und Ergebnisse unter Testlauf-Vergleich.");
+  const failed = logic.workflowView(liveSession({ connected: false, busy: true, error: "x" }));
+  assert.ok(failed.nextStep.startsWith("Quelle nicht verfügbar"));
+  assert.equal(logic.workflowView(liveSession({ source: { kind: "rtsp", value: "r" } })).sourceSummary, "RTSP-Kamera · Quelle ändern");
+});
+
+test("session status line", () => {
+  assert.equal(logic.sessionStatusLine(liveSession()), "Erfassung pausiert · Bild läuft weiter · TEST – keine Consumer-Freigabe · Datei: /v/lauf.mp4");
+  assert.equal(
+    logic.sessionStatusLine(liveSession({ capture_enabled: true, mode: "production", config_version: "0123456789", error: "kaputt" })),
+    "Erfassung aktiv · PRODUKTIV · Datei: /v/lauf.mp4 · Regeln 01234567 · kaputt",
+  );
+  assert.ok(logic.sessionStatusLine(liveSession({ connected: false })).startsWith("Quelle getrennt"));
+  assert.ok(logic.sessionStatusLine(liveSession({ pending_source: {} })).startsWith("Quelle wird geöffnet"));
+});
+
+test("session buttons", () => {
+  assert.deepEqual(logic.sessionButtonsDisabled(liveSession(), false), {
+    captureResume: false, capturePause: true, disconnectSource: false, operationMode: false, resetSetup: false,
+  });
+  assert.deepEqual(logic.sessionButtonsDisabled(liveSession({ capture_enabled: true }), false), {
+    captureResume: true, capturePause: false, disconnectSource: false, operationMode: true, resetSetup: false,
+  });
+  const pending = logic.sessionButtonsDisabled(liveSession(), true);
+  assert.ok(Object.values(pending).every(Boolean));
+  assert.equal(logic.sessionButtonsDisabled(liveSession({ capture_enabled: true, pending_source: {} }), false).captureResume, false);
+  assert.equal(logic.sessionButtonsDisabled(liveSession({ connected: false }), false).resetSetup, true);
+});
+
+test("live overlay status", () => {
+  const packet = {
+    capture_enabled: true, image_kind: "analysis", image_run_id: "run123456789", tracks: [{}, {}],
+    media_time: 10.5, image_time: 10.2, mode: "test",
+  };
+  assert.equal(logic.liveOverlayStatus(packet), "Aktuelle Erkennung · Abschnitt run12345 · 2 Personen · Bildrückstand 0.30 s · Test");
+  assert.equal(
+    logic.liveOverlayStatus({ ...packet, image_kind: "preview", image_run_id: null, tracks: undefined, media_time: 0, mode: "production" }),
+    "Warte auf erstes Analysebild · Abschnitt — · 0 Personen · Bildrückstand 0.00 s · Produktiv",
+  );
+  assert.ok(logic.liveOverlayStatus({ capture_enabled: false, config_version: "v" }).startsWith("Erfassung pausiert"));
+  assert.ok(logic.liveOverlayStatus({ capture_enabled: false }).startsWith("Quelle bereit"));
+});

@@ -1,311 +1,111 @@
 "use strict";
-// Capture page (/monitor): interactive source, acquisition and observations. Stage and editor: stage.js.
-let sessionView = false,
-  sessionState = null,
-  sessionEpoch = 0,
-  sessionImageKey = "",
-  sessionAvailable = false,
-  sessionCommandPending = false;
+/* Capture page (/monitor): interactive source, acquisition and observations.
+   Stage and editor: stage.js; calculations: capture-logic.js.
+
+   This file has two parts:
+     1. Capture session: source, acquisition commands and the live picture.
+     2. Observations and diagnostics (read-only view of the event log), below.
+
+   State ownership
+     session   the interactive capture session as last reported by the server
+               and how the page shows it. Only part 1 changes it; part 2 reads
+               session.state. The workflow display (none/ready/running/paused)
+               is always derived from session.state, never stored separately. */
+
+const session = {
+  state: null, // last session packet from the server (/session, /view or a command answer)
+  view: false, // the stage shows the live session picture instead of a file preview
+  epoch: 0, // increases whenever poll answers already on their way become stale
+  imageKey: "", // identity of the shown session picture; an unchanged picture is not decoded again
+  commandPending: false, // a source or acquisition command waits for its answer
+};
+
+// ---------------------------------------------------------------- session state
+
+/** Show the live session picture (true) or a file preview (false). */
 function setSessionView(enabled) {
-  sessionView = enabled;
-  ++sessionEpoch;
-  sessionImageKey = "";
+  session.view = enabled;
+  ++session.epoch;
+  session.imageKey = "";
   if (enabled) releasePlayer();
-  if (enabled || media.tracks.length) {
-    media.tracks = [];
-    draw();
-  }
+  if (enabled || media.tracks.length) showTracks([]);
   renderWorkflow();
 }
-function showSessionStatus(s) {
-  sessionState = s;
-  if (s.connected && s.capture_enabled) $("operationMode").value = s.mode;
-  if (
-    sessionView &&
-    s.capture_enabled &&
-    s.connected &&
-    JSON.stringify(editor.config) !== JSON.stringify(s.active)
-  ) {
-    useConfig(structuredClone(s.active));
+
+/** Take over a session packet from the server and show it. */
+function receiveSession(packet) {
+  session.state = packet;
+  // While capturing, the editor shows the rules the server applies.
+  const capturing = packet.connected && packet.capture_enabled;
+  if (session.view && capturing && JSON.stringify(editor.config) !== JSON.stringify(packet.active)) {
+    useConfig(structuredClone(packet.active));
   }
-  const state = s.pending_source
-    ? "Quelle wird geöffnet"
-    : !s.connected
-      ? "Quelle getrennt"
-      : s.capture_enabled
-        ? "Erfassung aktiv"
-        : "Erfassung pausiert · Bild läuft weiter";
-  $("sessionStatus").textContent =
-    `${state} · ${s.mode === "test" ? "TEST – keine Consumer-Freigabe" : "PRODUKTIV"} · ${s.source.kind === "file" ? "Datei" : "RTSP"}: ${s.source.value}${s.config_version ? " · Regeln " + s.config_version.slice(0, 8) : ""}${s.error ? " · " + s.error : ""}`;
-  $("captureResume").disabled =
-    sessionCommandPending || s.busy || (!s.pending_source && s.connected && s.capture_enabled);
-  $("capturePause").disabled =
-    sessionCommandPending || s.busy || !s.connected || !s.capture_enabled;
-  $("editRegions").disabled = $("capturePause").disabled;
-  $("openSource").disabled = s.busy;
-  $("disconnectSource").disabled = sessionCommandPending || s.busy;
-  $("operationMode").disabled = sessionCommandPending || (s.connected && s.capture_enabled);
+  renderSession();
+}
+
+const canEdit = () => sessionCanEdit(session.state, session.commandPending);
+
+// ---------------------------------------------------------------- display
+
+/** Status line, button states and layout for the current session state. */
+function renderSession() {
+  const s = session.state;
+  if (!s) {
+    renderWorkflow();
+    return;
+  }
+  if (s.connected && s.capture_enabled) $("operationMode").value = s.mode;
+  $("sessionStatus").textContent = sessionStatusLine(s);
+  const disabled = sessionButtonsDisabled(s, session.commandPending);
+  $("captureResume").disabled = disabled.captureResume;
+  $("capturePause").disabled = disabled.capturePause;
+  $("editRegions").disabled = disabled.capturePause;
+  $("disconnectSource").disabled = disabled.disconnectSource;
+  $("operationMode").disabled = disabled.operationMode;
+  $("resetSetup").disabled = disabled.resetSetup;
   lockEditor();
-  $("resetSetup").disabled = sessionCommandPending || s.busy || !s.connected;
-  if (sessionView) {
+  if (session.view) {
+    // The session drives the media: only a file source can be paused or moved.
     $("playerControls").hidden = s.source.kind !== "file";
     $("playerHint").hidden = true;
     $("playPause").textContent = s.media_paused ? "Video fortsetzen" : "Video pausieren";
   }
   renderWorkflow();
 }
-async function openSession(restore) {
-  const kind = $("sourceKind").value;
-  const request =
-    kind === "file"
-      ? { kind, path: $("sourcePath").value, start: Number($("previewTime").value) }
-      : { kind, url: $("rtspUrl").value };
-  const response = await api("source", request);
-  if (restore) useConfig(neutralConfig());
-  if (kind === "file" && media.video) $("videoSeek").max = media.video.duration;
-  setSessionView(true);
-  showSessionStatus(response);
-  $("operationMode").value = "test";
-  return response;
-}
-$("sourceKind").onchange = () => {
-  $("rtspField").hidden = $("sourceKind").value !== "rtsp";
-  $("operationMode").value = "test";
-  renderWorkflow();
-};
-$("openSource").onclick = safely(() => openSession(true));
-// Ignore older poll responses while an acquisition command is awaiting acknowledgement.
-async function acquisitionCommand(action) {
-  if (sessionCommandPending) return;
-  sessionCommandPending = true;
-  ++sessionEpoch;
-  showSessionStatus(sessionState);
-  try {
-    await action();
-  } finally {
-    sessionCommandPending = false;
-    ++sessionEpoch;
-    showSessionStatus(sessionState);
-  }
-}
-$("captureResume").onclick = safely(() =>
-  acquisitionCommand(async () => {
-    if (editor.draft.length) throw Error("Zuerst das angefangene Polygon abschließen.");
-    const draftConfig = structuredClone(editor.config),
-      mode = $("operationMode").value;
-    if (!sessionState?.connected) await openSession(false);
-    const response = await api("acquisition/resume", { config: draftConfig, mode });
-    setSessionView(true);
-    showSessionStatus(response);
-    $("operationMode").value = mode;
-    note(
-      "Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.",
-    );
-  }),
-);
-async function pauseAcquisition(edit) {
-  await acquisitionCommand(async () => {
-    const response = await api("acquisition/pause", {});
-    if (response.capture_enabled)
-      throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
-    setSessionView(true);
-    showSessionStatus(response);
-    $("operationMode").value = response.mode;
-    if (edit) useConfig(structuredClone(response.active), { keepSelection: true });
-    note(
-      "Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.",
-    );
-  });
-  if (edit) {
-    $("setupPanel").scrollTop = $("regionPanel").offsetTop - $("setupPanel").offsetTop;
-    $("newArea").focus({ preventScroll: true });
-  }
-}
-$("capturePause").onclick = safely(() => pauseAcquisition(false));
-$("editRegions").onclick = safely(() => pauseAcquisition(true));
-$("resetSetup").onclick = safely(async () => {
-  if (
-    sessionState?.capture_enabled &&
-    !window.confirm(
-      "Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.",
-    )
-  )
-    return;
-  await acquisitionCommand(async () => {
-    const response = await api("acquisition/reset", {});
-    setSessionView(true);
-    showSessionStatus(response);
-    $("operationMode").value = "test";
-    useConfig(neutralConfig());
-    note(
-      "Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.",
-    );
-  });
-});
-$("disconnectSource").onclick = safely(async () => {
-  ++sessionEpoch;
-  showSessionStatus(await api("disconnect", {}));
-  media.tracks = [];
-  draw();
-  note("Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.");
-});
-$("returnSession").onclick = () => {
-  if (sessionState) useConfig(structuredClone(sessionState.active));
-  setSessionView(true);
-};
-async function sessionPoll() {
-  const epoch = sessionEpoch;
-  try {
-    const packet = await api(sessionView ? "view" : "session");
-    sessionAvailable = true;
-    if (epoch !== sessionEpoch || sessionCommandPending) return;
-    showSessionStatus(packet);
-    document.dispatchEvent(new CustomEvent("capture-observations", { detail: packet }));
-    if (sessionView && packet.image) {
-      const key = `${packet.connection_id}/${packet.image_time}/${packet.image_run_id}`;
-      media.video = { ...(media.video || {}), width: packet.width, height: packet.height, status: "video" };
-      if (packet.source.kind === "file") {
-        $("sourcePath").value = packet.source.value;
-        media.video.duration = packet.source.duration;
-        media.video.fps = packet.source.fps;
-        $("videoSeek").max = media.video.duration;
-      }
-      $("player").hidden = true;
-      $("frame").hidden = false;
-      if (key !== sessionImageKey) {
-        $("frame").src = "data:image/jpeg;base64," + packet.image;
-        await $("frame").decode();
-        if (epoch !== sessionEpoch) return;
-        sessionImageKey = key;
-      }
-      media.tracks = packet.tracks || [];
-      timeDisplay(packet.image_position ?? packet.image_time);
-      $("imageTime").textContent += ` · Medienzeit ${packet.image_time.toFixed(2)} s`;
-      draw();
-      $("overlayStatus").textContent = packet.capture_enabled
-        ? `${packet.image_kind === "analysis" ? "Aktuelle Erkennung" : "Warte auf erstes Analysebild"} · Abschnitt ${packet.image_run_id?.slice(0, 8) || "—"} · ${media.tracks.length} Personen · Bildrückstand ${Math.max(0, (packet.media_time || 0) - packet.image_time).toFixed(2)} s · ${packet.mode === "test" ? "Test" : "Produktiv"}`
-        : packet.config_version
-          ? "Erfassung pausiert · aktuelle Vorschau ohne alte Track-/BIB-Overlays"
-          : "Quelle bereit · aktuelle Vorschau, Erfassung noch nicht gestartet";
-    } else if (sessionView) {
-      media.tracks = [];
-      draw();
-      $("overlayStatus").textContent = packet.error || "Warte auf Quellbild";
-    }
-  } catch (e) {
-    $("sessionStatus").textContent = `Erfassungssteuerung nicht verfügbar: ${e.message}`;
-    for (const id of [
-      "openSource",
-      "captureResume",
-      "capturePause",
-      "editRegions",
-      "disconnectSource",
-    ])
-      $(id).disabled = true;
-    $("workflowState").textContent = "Dienst nicht erreichbar";
-    $("nextAction").textContent = "Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.";
-  } finally {
-    setTimeout(sessionPoll, sessionView ? 250 : 1000);
-  }
-}
-// Join an already running interactive source without changing its mode or configuration.
-safely(async () => {
-  try {
-    const s = await api("session");
-    sessionAvailable = true;
-    showSessionStatus(s);
-    if (s.source_open && !s.busy) {
-      $("sourceKind").value = s.source.kind;
-      $("rtspField").hidden = s.source.kind !== "rtsp";
-      $("operationMode").value = s.mode;
-      useConfig(structuredClone(s.active));
-      setSessionView(true);
-    }
-  } catch {}
-  sessionPoll();
-})();
 
-// Presentation is derived from the existing session; no duplicate acquisition state.
-function canEdit() {
-  const s = sessionState;
-  return (
-    !sessionCommandPending && !s?.busy && !(s?.connected && s.capture_enabled) && !!s?.connected
-  );
-}
+/** Show the workflow step: which panels and buttons are visible and what to do next. */
 function renderWorkflow() {
-  const s = sessionState;
-  const state = !s?.connected
-    ? "none"
-    : s.capture_enabled
-      ? "running"
-      : s.config_version
-        ? "paused"
-        : "ready";
-  const previous = document.body.dataset.captureState;
+  const s = session.state;
+  const view = workflowView(s);
+  const state = view.state;
+  const previousState = document.body.dataset.captureState;
   document.body.dataset.captureState = state;
-  const connecting = !!s && (s.pending_source || (s.source_open && !s.connected && !s.error));
-  const labels = {
-    none: ["Keine Quelle", "Links eine Quelle auswählen und öffnen."],
-    ready: [
-      "Quelle bereit",
-      "Bereich und Richtung einrichten, Modus wählen und Erfassung starten.",
-    ],
-    running: [
-      "Erfassung läuft",
-      "Personen und Startnummern beobachten. „Bereich bearbeiten“ pausiert die KI und öffnet den Editor.",
-    ],
-    paused: [
-      "Erfassung pausiert",
-      "Bereich bearbeiten, dann übernehmen und fortsetzen. Das Bild läuft weiter.",
-    ],
-  };
-  $("sessionControls").dataset.operating =
-    state === "running" ? (s.mode === "production" ? "production" : "test") : state;
-  const operating = {
-    none: "QUELLE GETRENNT",
-    ready: "QUELLE BEREIT – Erfassung noch nicht gestartet",
-    paused: "ERFASSUNG PAUSIERT – keine neuen Beobachtungen",
-    running:
-      s?.mode === "production"
-        ? "LIVE / PRODUKTIV – API-Freigabe aktiv"
-        : "TESTBETRIEB – keine API-Ausgabe",
-  };
-  $("workflowState").textContent = s?.busy
-    ? "Testlauf läuft"
-    : connecting
-      ? "Quelle wird geöffnet …"
-      : operating[state];
+
+  $("sessionControls").dataset.operating = view.operating;
+  $("workflowState").textContent = view.headline;
   $("operatingBadge").hidden = state !== "running";
-  $("operatingBadge").textContent =
-    s?.mode === "production" ? "PRODUKTIV" : "TEST · keine Weitergabe";
-  $("operatingBadge").classList.toggle("production", s?.mode === "production");
-  $("nextAction").textContent =
-    s?.error && s?.source_open
-      ? "Quelle nicht verfügbar. Adresse oder Datei prüfen; Einzelheiten unter Diagnose."
-      : s?.busy
-        ? "Fortschritt und Ergebnisse unter Testlauf-Vergleich."
-        : labels[state][1];
-  $("nextAction").title = $("nextAction").textContent;
+  $("operatingBadge").textContent = view.badge;
+  $("operatingBadge").classList.toggle("production", view.production);
+  $("nextAction").textContent = view.nextStep;
+  $("nextAction").title = view.nextStep;
+
+  const fileMissing = $("sourceKind").value === "file" && !$("sourcePath").value;
   $("openSource").hidden = state !== "none";
-  $("openSource").disabled =
-    sessionCommandPending ||
-    !!s?.busy ||
-    connecting ||
-    ($("sourceKind").value === "file" && !$("sourcePath").value);
+  $("openSource").disabled = session.commandPending || !!s?.busy || view.connecting || fileMissing;
   $("captureResume").hidden = !["ready", "paused"].includes(state);
-  $("captureResume").textContent =
-    state === "paused" ? "Übernehmen & Erfassung fortsetzen" : "Erfassung starten";
+  $("captureResume").textContent = state === "paused" ? "Übernehmen & Erfassung fortsetzen" : "Erfassung starten";
   $("capturePause").hidden = state !== "running";
   $("editRegions").hidden = state !== "running";
-  $("returnSession").hidden = !s?.connected || sessionView;
+  $("returnSession").hidden = !s?.connected || session.view;
   $("disconnectSource").hidden = !s?.source_open && !s?.connected;
   $("sourceChangeHint").hidden = !s?.connected;
+
+  // An open source cannot be changed; close it first.
   const sourceLocked = !!s?.connected;
-  for (const control of document.querySelectorAll(
-    "#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up",
-  ))
-    control.disabled = sourceLocked;
+  const sourceControls = "#sourceChooser input:not([readonly]),#sourceChooser select,#files button,#browse,#up";
+  for (const control of document.querySelectorAll(sourceControls)) control.disabled = sourceLocked;
   if (sourceLocked) $("sourceKind").value = s.source.kind;
+
   // Persisted geometry is meaningful only on an open source.
   $("overlay").toggleAttribute("hidden", !s?.connected);
   $("regionPanel").hidden = state === "none";
@@ -315,30 +115,207 @@ function renderWorkflow() {
   $("directionPanel").hidden = state === "none";
   $("filePicker").hidden = $("sourceKind").value !== "file";
   $("rtspField").hidden = $("sourceKind").value !== "rtsp";
-  $("mediaOptions").hidden =
-    !(media.video?.status === "video") || (sessionView && s?.source.kind !== "file");
-  $("emptyVideo").hidden =
-    (s?.connected || !sessionView) &&
-    (!!media.video || $("frame").src.startsWith("blob:") || $("frame").src.startsWith("data:image/jpeg"));
-  if (previous !== state) {
+
+  const sessionShowsFile = session.view && s?.source.kind !== "file";
+  $("mediaOptions").hidden = media.video?.status !== "video" || sessionShowsFile;
+  const frameSrc = $("frame").src;
+  const pictureShown = !!media.video || frameSrc.startsWith("blob:") || frameSrc.startsWith("data:image/jpeg");
+  $("emptyVideo").hidden = (s?.connected || !session.view) && pictureShown;
+
+  if (previousState !== state) {
     $("sourceChooser").open = state === "none";
-    note(labels[state][1]);
+    note(NEXT_STEP[state]);
   }
-  $("sourceSummary").textContent = s?.connected
-    ? `${s.source.kind === "file" ? s.source.value.split("/").pop() : "RTSP-Kamera"} · Quelle ändern`
-    : "Quelle auswählen";
+  $("sourceSummary").textContent = view.sourceSummary;
   fitStage();
 }
+
+/** Show the session's live picture with its person boxes. */
+async function showSessionPicture(packet, epoch) {
+  if (!packet.image) {
+    showTracks([]);
+    $("overlayStatus").textContent = packet.error || "Warte auf Quellbild";
+    return;
+  }
+  media.video = { ...(media.video || {}), width: packet.width, height: packet.height, status: "video" };
+  if (packet.source.kind === "file") {
+    $("sourcePath").value = packet.source.value;
+    media.video.duration = packet.source.duration;
+    media.video.fps = packet.source.fps;
+    $("videoSeek").max = media.video.duration;
+  }
+  $("player").hidden = true;
+  $("frame").hidden = false;
+  const key = `${packet.connection_id}/${packet.image_time}/${packet.image_run_id}`;
+  if (key !== session.imageKey) {
+    $("frame").src = "data:image/jpeg;base64," + packet.image;
+    await $("frame").decode();
+    if (epoch !== session.epoch) return;
+    session.imageKey = key;
+  }
+  timeDisplay(packet.image_position ?? packet.image_time);
+  $("imageTime").textContent += ` · Medienzeit ${packet.image_time.toFixed(2)} s`;
+  showTracks(packet.tracks || []);
+  $("overlayStatus").textContent = liveOverlayStatus(packet);
+}
+
+function showServiceUnavailable(error) {
+  $("sessionStatus").textContent = `Erfassungssteuerung nicht verfügbar: ${error.message}`;
+  for (const id of ["openSource", "captureResume", "capturePause", "editRegions", "disconnectSource"]) {
+    $(id).disabled = true;
+  }
+  $("workflowState").textContent = "Dienst nicht erreichbar";
+  $("nextAction").textContent = "Verbindung wird erneut geprüft. Keine Aktion wurde freigegeben.";
+}
+
+// ---------------------------------------------------------------- polling
+
+/** Fetch the session (4×/s while the live picture is shown, else 1×/s). */
+async function pollSession() {
+  const epoch = session.epoch;
+  try {
+    const packet = await api(session.view ? "view" : "session");
+    // A command or view change since the request makes this answer stale.
+    if (epoch !== session.epoch || session.commandPending) return;
+    receiveSession(packet);
+    document.dispatchEvent(new CustomEvent("capture-observations", { detail: packet }));
+    if (session.view) await showSessionPicture(packet, epoch);
+  } catch (error) {
+    showServiceUnavailable(error);
+  } finally {
+    setTimeout(pollSession, session.view ? 250 : 1000);
+  }
+}
+
+// ---------------------------------------------------------------- source and acquisition commands
+
+async function openSession(restore) {
+  const kind = $("sourceKind").value;
+  const source =
+    kind === "file"
+      ? { kind, path: $("sourcePath").value, start: Number($("previewTime").value) }
+      : { kind, url: $("rtspUrl").value };
+  const response = await api("source", source);
+  if (restore) useConfig(neutralConfig());
+  if (kind === "file" && media.video) $("videoSeek").max = media.video.duration;
+  setSessionView(true);
+  receiveSession(response);
+  $("operationMode").value = "test";
+  return response;
+}
+
+/**
+ * Run one acquisition command at a time. Poll answers that arrive meanwhile
+ * are ignored (epoch), so they cannot show the state from before the command.
+ */
+async function acquisitionCommand(action) {
+  if (session.commandPending) return;
+  session.commandPending = true;
+  ++session.epoch;
+  renderSession();
+  try {
+    await action();
+  } finally {
+    session.commandPending = false;
+    ++session.epoch;
+    renderSession();
+  }
+}
+
+async function pauseAcquisition(edit) {
+  await acquisitionCommand(async () => {
+    const response = await api("acquisition/pause", {});
+    if (response.capture_enabled) throw Error("Erfassungspause wurde nicht bestätigt. Bitte erneut versuchen.");
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = response.mode;
+    if (edit) useConfig(structuredClone(response.active), { keepSelection: true });
+    note("Erfassung pausiert. Bild läuft weiter. Bereich bearbeiten, dann „Übernehmen & Erfassung fortsetzen“.");
+  });
+  if (edit) {
+    $("setupPanel").scrollTop = $("regionPanel").offsetTop - $("setupPanel").offsetTop;
+    $("newArea").focus({ preventScroll: true });
+  }
+}
+
+$("sourceKind").onchange = () => {
+  $("rtspField").hidden = $("sourceKind").value !== "rtsp";
+  $("operationMode").value = "test";
+  renderWorkflow();
+};
+
+$("openSource").onclick = safely(() => openSession(true));
+
+$("captureResume").onclick = safely(() =>
+  acquisitionCommand(async () => {
+    if (editor.draft.length) throw Error("Zuerst das angefangene Polygon abschließen.");
+    const config = structuredClone(editor.config);
+    const mode = $("operationMode").value;
+    if (!session.state?.connected) await openSession(false);
+    const response = await api("acquisition/resume", { config, mode });
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = mode;
+    note("Einstellungen übernommen. Neuer Erfassungsabschnitt; Ergebnisse erscheinen automatisch im Bild.");
+  }),
+);
+
+$("capturePause").onclick = safely(() => pauseAcquisition(false));
+$("editRegions").onclick = safely(() => pauseAcquisition(true));
+
+$("resetSetup").onclick = safely(async () => {
+  const question = "Laufende Erfassung beenden und neu einrichten? Bisherige Ergebnisse bleiben erhalten.";
+  if (session.state?.capture_enabled && !window.confirm(question)) return;
+  await acquisitionCommand(async () => {
+    const response = await api("acquisition/reset", {});
+    setSessionView(true);
+    receiveSession(response);
+    $("operationMode").value = "test";
+    useConfig(neutralConfig());
+    note("Neu eingerichtet: gesamtes Bild, alle Richtungen, Testmodus. Quelle und Videoposition bleiben erhalten.");
+  });
+});
+
+$("disconnectSource").onclick = safely(async () => {
+  ++session.epoch;
+  receiveSession(await api("disconnect", {}));
+  showTracks([]);
+  note("Quelle geschlossen. Bisherige Abschnitte bleiben erhalten.");
+});
+
+$("returnSession").onclick = () => {
+  if (session.state) useConfig(structuredClone(session.state.active));
+  setSessionView(true);
+};
+
 $("openDiagnostics").onclick = () => $("diagnosticDialog").showModal();
 $("closeDiagnostics").onclick = () => $("diagnosticDialog").close();
+
+// ---------------------------------------------------------------- start
+
+// Join an already running interactive source without changing its mode or configuration.
+(async () => {
+  try {
+    const s = await api("session");
+    receiveSession(s);
+    if (s.source_open && !s.busy) {
+      $("sourceKind").value = s.source.kind;
+      $("rtspField").hidden = s.source.kind !== "rtsp";
+      $("operationMode").value = s.mode;
+      useConfig(structuredClone(s.active));
+      setSessionView(true);
+    }
+  } catch {
+    // pollSession() reports an unreachable service.
+  }
+  pollSession();
+})();
+
 startStage({
   page: "monitor",
   canEdit,
   lockedHint: "Zum Bearbeiten eine Quelle öffnen und die Erfassung pausieren.",
-  render() {
-    if (sessionState) showSessionStatus(sessionState);
-    else renderWorkflow();
-  },
+  render: renderSession,
   beforeSelect() {
     setSessionView(false);
     $("sourceKind").value = "file";
@@ -347,26 +324,22 @@ startStage({
   },
   // Before a source is open the file is only a preview; overlays come from the session.
   mediaMoved() {
-    if (sessionView) return;
+    if (session.view) return;
     $("overlayStatus").textContent = "Vorschau · Quelle öffnen, um die Erfassung einzurichten.";
-    if (media.tracks.length) {
-      media.tracks = [];
-      draw();
-    }
+    if (media.tracks.length) showTracks([]);
   },
-  remote: () => sessionView,
+  remote: () => session.view,
   async remoteMedia(change) {
     if (change.seek !== undefined) {
-      ++sessionEpoch;
-      media.tracks = [];
-      draw();
+      ++session.epoch;
+      showTracks([]);
     }
-    sessionState = await api(
-      "media",
-      change.toggle ? { paused: !sessionState?.media_paused } : change,
-    );
+    const body = change.toggle ? { paused: !session.state?.media_paused } : change;
+    session.state = await api("media", body);
   },
 });
+
+// ---------------------------------------------------------------- 2. observations and diagnostics
 
 (() => {
   "use strict";
@@ -601,7 +574,7 @@ startStage({
   });
 
   async function pollTrackSnapshots() {
-    const run = sessionState?.config_version ? sessionState.run_id : null;
+    const run = session.state?.config_version ? session.state.run_id : null;
     if (!run) return;
     if (!state.runContexts.has(run)) {
       const runs = await get("/api/v1/runs");
@@ -614,19 +587,19 @@ startStage({
     // During resume/source changes the session can briefly retain the old run ID.
     if (
       !context ||
-      context.source_id !== sessionState?.source.id ||
-      context.config_version !== sessionState?.config_version
+      context.source_id !== session.state?.source.id ||
+      context.config_version !== session.state?.config_version
     )
       return;
     if (
-      Array.isArray(sessionState.active?.areas) &&
-      !sessionState.active.areas.some((a) => a.enabled)
+      Array.isArray(session.state.active?.areas) &&
+      !session.state.active.areas.some((a) => a.enabled)
     )
       state.unrestrictedRuns.set(run, context.config_version);
     if (state.unrestrictedRuns.size > MAX_HISTORY)
       state.unrestrictedRuns.delete(state.unrestrictedRuns.keys().next().value);
     const packet = await get(`/api/v1/tracks?run_id=${encodeURIComponent(run)}`);
-    if (sessionState?.run_id !== run) return;
+    if (session.state?.run_id !== run) return;
     for (const row of packet.tracks) {
       if (row.run_id !== run) continue;
       state.trackSnapshots.set(trackKey(run, row.track_id), row);
@@ -653,14 +626,14 @@ startStage({
     for (const snapshot of state.trackSnapshots.values()) {
       if (
         snapshot.run_id === run &&
-        state.runContexts.get(run)?.source_id === sessionState?.source.id
+        state.runContexts.get(run)?.source_id === session.state?.source.id
       )
         ensure(snapshot.track_id).snapshot = snapshot;
     }
     for (const event of state.history) {
       if (
         event.epoch !== state.epoch ||
-        event.source_id !== sessionState?.source.id ||
+        event.source_id !== session.state?.source.id ||
         event.run_id !== run ||
         event.track_id == null
       )
@@ -712,7 +685,7 @@ startStage({
         : null;
       if (!row.relevance && state.unrestrictedRuns.has(run)) row.relevance = "relevant";
       row.updated ||= snapshot?.last_seen ?? 0;
-      row.mode ??= sessionState?.mode;
+      row.mode ??= session.state?.mode;
     }
     return [...tracks.values()].sort(
       (a, b) => b.updated - a.updated || b.sequence - a.sequence || a.track_id - b.track_id,
@@ -721,7 +694,7 @@ startStage({
 
   function renderRecent() {
     const list = document.getElementById("recentObservations");
-    const run = sessionState?.config_version ? sessionState.run_id : null;
+    const run = session.state?.config_version ? session.state.run_id : null;
     const rows = run ? recentTracks(run) : [];
     const mode = document.getElementById("bibFilter").value;
     const relevantOnly = document.getElementById("relevantOnly").checked;
@@ -798,7 +771,7 @@ startStage({
     list.scrollTop = scrollTop;
     document.getElementById("recentMore").hidden = filtered.length <= state.recentLimit;
     document.getElementById("recentScope").textContent = run
-      ? `${sessionState?.connected && sessionState?.capture_enabled ? "Aktueller" : "Historie · letzter"} Abschnitt ${run.slice(0, 8)}`
+      ? `${session.state?.connected && session.state?.capture_enabled ? "Aktueller" : "Historie · letzter"} Abschnitt ${run.slice(0, 8)}`
       : "Noch keine Erfassung.";
     const unknown = rows.filter((row) => !row.relevance || row.relevance === "unclear").length;
     document.getElementById("recentFilterInfo").textContent =
@@ -823,7 +796,7 @@ startStage({
   async function inspectBib(run, row) {
     const dialog = document.getElementById("bibReview"),
       select = document.getElementById("bibReviewReading");
-    const source = structuredClone(sessionState.source),
+    const source = structuredClone(session.state.source),
       request = ++reviewRequest;
     const events = state.history.filter(
       (e) =>
@@ -1017,7 +990,7 @@ startStage({
     for (const [label, text] of [
       [
         "Analyse",
-        sessionState?.capture_enabled && sessionState?.connected
+        session.state?.capture_enabled && session.state?.connected
           ? value(current?.analysis?.fps, " Bilder/s")
           : "pausiert",
       ],

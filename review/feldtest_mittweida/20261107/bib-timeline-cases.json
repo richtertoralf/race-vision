@@ -1,0 +1,3386 @@
+[
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 130,
+  "final": "111",
+  "changes": [
+   {
+    "from": "277",
+    "to": "1",
+    "relation": "other",
+    "known_at": 133.429,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "1",
+    "to": "111",
+    "relation": "suffix",
+    "known_at": 134.007,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "111",
+    2,
+    1.696,
+    []
+   ],
+   [
+    "1",
+    1,
+    0.963,
+    [
+     "111"
+    ]
+   ],
+   [
+    "277",
+    1,
+    0.582,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    131.526,
+    null,
+    "no_reading"
+   ],
+   [
+    132.817,
+    "277",
+    "unresolved"
+   ],
+   [
+    133.429,
+    "1",
+    "unresolved"
+   ],
+   [
+    134.007,
+    "111",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 174,
+  "final": "2010",
+  "changes": [],
+  "candidates": [
+   [
+    "2010",
+    2,
+    1.641,
+    []
+   ],
+   [
+    "1",
+    1,
+    0.867,
+    [
+     "2010"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    171.668,
+    null,
+    "no_reading"
+   ],
+   [
+    172.893,
+    "2010",
+    "unresolved"
+   ],
+   [
+    173.742,
+    "2010",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 196,
+  "final": "11",
+  "changes": [
+   {
+    "from": "1",
+    "to": "11",
+    "relation": "suffix",
+    "known_at": 417.953,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "11",
+    2,
+    1.584,
+    []
+   ],
+   [
+    "1",
+    1,
+    0.765,
+    [
+     "11"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    394.16,
+    null,
+    "no_reading"
+   ],
+   [
+    417.783,
+    "1",
+    "unresolved"
+   ],
+   [
+    417.953,
+    "11",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 226,
+  "final": "2",
+  "changes": [
+   {
+    "from": "3",
+    "to": "1",
+    "relation": "one_digit",
+    "known_at": 471.618,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "1",
+    "to": "2",
+    "relation": "one_digit",
+    "known_at": 493.133,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "2",
+    2,
+    1.904,
+    []
+   ],
+   [
+    "1",
+    1,
+    0.897,
+    []
+   ],
+   [
+    "3",
+    1,
+    0.591,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    444.189,
+    null,
+    "no_reading"
+   ],
+   [
+    468.56,
+    "3",
+    "unresolved"
+   ],
+   [
+    471.618,
+    "1",
+    "unresolved"
+   ],
+   [
+    493.133,
+    "2",
+    "unresolved"
+   ],
+   [
+    493.575,
+    "2",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 255,
+  "final": "11",
+  "changes": [
+   {
+    "from": "54",
+    "to": "1100",
+    "relation": "other",
+    "known_at": 490.55,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "1100",
+    "to": "1",
+    "relation": "prefix",
+    "known_at": 495.105,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "1",
+    "to": "11",
+    "relation": "suffix",
+    "known_at": 517.877,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "11",
+    4,
+    2.988,
+    []
+   ],
+   [
+    "1",
+    2,
+    1.633,
+    [
+     "11"
+    ]
+   ],
+   [
+    "1100",
+    1,
+    0.946,
+    []
+   ],
+   [
+    "777",
+    1,
+    0.88,
+    []
+   ],
+   [
+    "54",
+    1,
+    0.816,
+    []
+   ],
+   [
+    "11200",
+    1,
+    0.735,
+    []
+   ],
+   [
+    "74",
+    1,
+    0.695,
+    []
+   ],
+   [
+    "43",
+    1,
+    0.657,
+    []
+   ],
+   [
+    "61",
+    1,
+    0.656,
+    []
+   ],
+   [
+    "4123",
+    1,
+    0.65,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.638,
+    [
+     "11200",
+     "4123"
+    ]
+   ],
+   [
+    "91337",
+    1,
+    0.562,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    479.913,
+    null,
+    "no_reading"
+   ],
+   [
+    486.744,
+    "54",
+    "unresolved"
+   ],
+   [
+    488.002,
+    "54",
+    "unresolved"
+   ],
+   [
+    490.55,
+    "1100",
+    "unresolved"
+   ],
+   [
+    491.842,
+    "1100",
+    "unresolved"
+   ],
+   [
+    494.595,
+    "1100",
+    "unresolved"
+   ],
+   [
+    495.105,
+    "1",
+    "unresolved"
+   ],
+   [
+    495.717,
+    "1",
+    "unresolved"
+   ],
+   [
+    496.737,
+    "1",
+    "unresolved"
+   ],
+   [
+    510.469,
+    "1",
+    "unresolved"
+   ],
+   [
+    511.489,
+    "1",
+    "unresolved"
+   ],
+   [
+    517.47,
+    "1",
+    "unresolved"
+   ],
+   [
+    517.877,
+    "11",
+    "plausible"
+   ],
+   [
+    540.143,
+    "11",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "20261107T142936-b6ce61",
+  "track_id": 309,
+  "final": "221",
+  "changes": [],
+  "candidates": [
+   [
+    "221",
+    2,
+    1.636,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.857,
+    [
+     "221"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    528.79,
+    null,
+    "no_reading"
+   ],
+   [
+    540.516,
+    "221",
+    "unresolved"
+   ],
+   [
+    542.181,
+    "221",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 322,
+  "final": "220",
+  "changes": [],
+  "candidates": [
+   [
+    "220",
+    2,
+    2.0,
+    []
+   ],
+   [
+    "20",
+    1,
+    1.0,
+    [
+     "220"
+    ]
+   ],
+   [
+    "0",
+    1,
+    0.982,
+    [
+     "20",
+     "220"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2278.779,
+    null,
+    "no_reading"
+   ],
+   [
+    2279.289,
+    "220",
+    "unresolved"
+   ],
+   [
+    2279.459,
+    "220",
+    "plausible"
+   ],
+   [
+    2279.901,
+    "220",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 331,
+  "final": "255",
+  "changes": [
+   {
+    "from": "5",
+    "to": "255",
+    "relation": "suffix",
+    "known_at": 2319.804,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "255",
+    2,
+    2.0,
+    []
+   ],
+   [
+    "5",
+    1,
+    1.0,
+    [
+     "255"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2316.235,
+    null,
+    "no_reading"
+   ],
+   [
+    2319.022,
+    "5",
+    "unresolved"
+   ],
+   [
+    2319.804,
+    "255",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 363,
+  "final": "202",
+  "changes": [
+   {
+    "from": "02",
+    "to": "202",
+    "relation": "suffix",
+    "known_at": 2327.179,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "202",
+    3,
+    2.506,
+    []
+   ],
+   [
+    "02",
+    1,
+    0.506,
+    [
+     "202"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2324.596,
+    null,
+    "no_reading"
+   ],
+   [
+    2326.806,
+    "02",
+    "unresolved"
+   ],
+   [
+    2327.179,
+    "202",
+    "plausible"
+   ],
+   [
+    2327.451,
+    "202",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 365,
+  "final": "201",
+  "changes": [],
+  "candidates": [
+   [
+    "201",
+    3,
+    2.998,
+    []
+   ],
+   [
+    "202",
+    1,
+    1.0,
+    []
+   ],
+   [
+    "01",
+    1,
+    0.998,
+    [
+     "201"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2324.732,
+    null,
+    "no_reading"
+   ],
+   [
+    2327.621,
+    "201",
+    "unresolved"
+   ],
+   [
+    2327.825,
+    "201",
+    "plausible"
+   ],
+   [
+    2328.165,
+    "201",
+    "unresolved"
+   ],
+   [
+    2328.675,
+    "201",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 367,
+  "final": "233",
+  "changes": [],
+  "candidates": [
+   [
+    "233",
+    3,
+    2.979,
+    []
+   ],
+   [
+    "33",
+    1,
+    1.0,
+    [
+     "233"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2329.117,
+    null,
+    "no_reading"
+   ],
+   [
+    2331.02,
+    "233",
+    "unresolved"
+   ],
+   [
+    2331.428,
+    "233",
+    "plausible"
+   ],
+   [
+    2331.802,
+    "233",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 385,
+  "final": "252",
+  "changes": [],
+  "candidates": [
+   [
+    "252",
+    3,
+    2.994,
+    []
+   ],
+   [
+    "5",
+    1,
+    0.998,
+    [
+     "252"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2346.757,
+    null,
+    "no_reading"
+   ],
+   [
+    2349.918,
+    "252",
+    "unresolved"
+   ],
+   [
+    2350.156,
+    "252",
+    "plausible"
+   ],
+   [
+    2350.53,
+    "252",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 390,
+  "final": "2601",
+  "changes": [],
+  "candidates": [
+   [
+    "2601",
+    2,
+    1.906,
+    []
+   ],
+   [
+    "60",
+    1,
+    1.0,
+    [
+     "260",
+     "2601"
+    ]
+   ],
+   [
+    "260",
+    1,
+    0.996,
+    [
+     "2601"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2350.02,
+    null,
+    "no_reading"
+   ],
+   [
+    2351.142,
+    "2601",
+    "unresolved"
+   ],
+   [
+    2351.55,
+    "2601",
+    "plausible"
+   ],
+   [
+    2351.821,
+    "2601",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 428,
+  "final": "240",
+  "changes": [],
+  "candidates": [
+   [
+    "240",
+    3,
+    2.989,
+    []
+   ],
+   [
+    "40",
+    1,
+    0.994,
+    [
+     "240"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2373.914,
+    null,
+    "no_reading"
+   ],
+   [
+    2374.458,
+    "240",
+    "unresolved"
+   ],
+   [
+    2374.866,
+    "240",
+    "plausible"
+   ],
+   [
+    2375.24,
+    "240",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 437,
+  "final": "218",
+  "changes": [
+   {
+    "from": "19",
+    "to": "210",
+    "relation": "other",
+    "known_at": 2416.503,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "210",
+    "to": "213",
+    "relation": "one_digit",
+    "known_at": 2416.842,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "213",
+    "to": "218",
+    "relation": "one_digit",
+    "known_at": 2417.216,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "218",
+    3,
+    2.891,
+    []
+   ],
+   [
+    "213",
+    1,
+    0.883,
+    []
+   ],
+   [
+    "210",
+    1,
+    0.859,
+    []
+   ],
+   [
+    "19",
+    1,
+    0.69,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    2413.579,
+    null,
+    "no_reading"
+   ],
+   [
+    2414.157,
+    "19",
+    "unresolved"
+   ],
+   [
+    2416.503,
+    "210",
+    "unresolved"
+   ],
+   [
+    2416.842,
+    "213",
+    "unresolved"
+   ],
+   [
+    2417.216,
+    "218",
+    "unresolved"
+   ],
+   [
+    2417.692,
+    "218",
+    "plausible"
+   ],
+   [
+    2417.93,
+    "218",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 447,
+  "final": "2517",
+  "changes": [],
+  "candidates": [
+   [
+    "2517",
+    3,
+    2.937,
+    []
+   ],
+   [
+    "251",
+    1,
+    0.994,
+    [
+     "2517"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2435.23,
+    null,
+    "no_reading"
+   ],
+   [
+    2437.814,
+    "2517",
+    "unresolved"
+   ],
+   [
+    2438.323,
+    "2517",
+    "plausible"
+   ],
+   [
+    2438.629,
+    "2517",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 449,
+  "final": "2571",
+  "changes": [],
+  "candidates": [
+   [
+    "2571",
+    2,
+    1.94,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.987,
+    [
+     "2571"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2439.173,
+    null,
+    "no_reading"
+   ],
+   [
+    2444.102,
+    "2571",
+    "unresolved"
+   ],
+   [
+    2444.509,
+    "2571",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 452,
+  "final": "209",
+  "changes": [],
+  "candidates": [
+   [
+    "209",
+    3,
+    2.854,
+    []
+   ],
+   [
+    "246",
+    1,
+    1.0,
+    []
+   ],
+   [
+    "239",
+    1,
+    0.991,
+    []
+   ],
+   [
+    "09",
+    1,
+    0.98,
+    [
+     "209"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2451.375,
+    null,
+    "no_reading"
+   ],
+   [
+    2454.026,
+    "209",
+    "unresolved"
+   ],
+   [
+    2454.332,
+    "209",
+    "plausible"
+   ],
+   [
+    2454.842,
+    "209",
+    "plausible"
+   ],
+   [
+    2456.372,
+    "209",
+    "plausible"
+   ],
+   [
+    2457.901,
+    "209",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 473,
+  "final": "212",
+  "changes": [
+   {
+    "from": "217",
+    "to": "212",
+    "relation": "one_digit",
+    "known_at": 2460.11,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "212",
+    2,
+    1.983,
+    []
+   ],
+   [
+    "211",
+    1,
+    0.939,
+    []
+   ],
+   [
+    "217",
+    1,
+    0.872,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    2458.717,
+    null,
+    "no_reading"
+   ],
+   [
+    2459.974,
+    "217",
+    "unresolved"
+   ],
+   [
+    2460.11,
+    "212",
+    "unresolved"
+   ],
+   [
+    2460.246,
+    "212",
+    "plausible"
+   ],
+   [
+    2460.62,
+    "212",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 463,
+  "final": "224",
+  "changes": [
+   {
+    "from": "22",
+    "to": "224",
+    "relation": "prefix",
+    "known_at": 2468.098,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "224",
+    3,
+    2.81,
+    []
+   ],
+   [
+    "22",
+    1,
+    0.883,
+    [
+     "224"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2464.427,
+    null,
+    "no_reading"
+   ],
+   [
+    2467.622,
+    "22",
+    "unresolved"
+   ],
+   [
+    2468.098,
+    "224",
+    "plausible"
+   ],
+   [
+    2468.71,
+    "224",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 478,
+  "final": "228",
+  "changes": [],
+  "candidates": [
+   [
+    "228",
+    5,
+    4.998,
+    []
+   ],
+   [
+    "28",
+    1,
+    1.0,
+    [
+     "228"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2467.724,
+    null,
+    "no_reading"
+   ],
+   [
+    2470.307,
+    "228",
+    "unresolved"
+   ],
+   [
+    2470.681,
+    "228",
+    "plausible"
+   ],
+   [
+    2470.987,
+    "228",
+    "plausible"
+   ],
+   [
+    2471.531,
+    "228",
+    "plausible"
+   ],
+   [
+    2472.041,
+    "228",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 486,
+  "final": "216",
+  "changes": [
+   {
+    "from": "06",
+    "to": "2",
+    "relation": "other",
+    "known_at": 2494.609,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "2",
+    "to": "216",
+    "relation": "prefix",
+    "known_at": 2495.289,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "216",
+    2,
+    2.0,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.953,
+    [
+     "216",
+     "2161"
+    ]
+   ],
+   [
+    "2161",
+    1,
+    0.884,
+    []
+   ],
+   [
+    "06",
+    1,
+    0.732,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    2491.482,
+    null,
+    "no_reading"
+   ],
+   [
+    2494.167,
+    "06",
+    "unresolved"
+   ],
+   [
+    2494.609,
+    "2",
+    "unresolved"
+   ],
+   [
+    2495.289,
+    "216",
+    "plausible"
+   ],
+   [
+    2495.527,
+    "216",
+    "plausible"
+   ],
+   [
+    2496.071,
+    "216",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 487,
+  "final": "2311",
+  "changes": [],
+  "candidates": [
+   [
+    "2311",
+    2,
+    1.958,
+    []
+   ],
+   [
+    "231",
+    1,
+    1.0,
+    [
+     "2311"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2495.085,
+    null,
+    "no_reading"
+   ],
+   [
+    2499.334,
+    "2311",
+    "unresolved"
+   ],
+   [
+    2499.538,
+    "2311",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 490,
+  "final": "259",
+  "changes": [],
+  "candidates": [
+   [
+    "259",
+    6,
+    5.964,
+    []
+   ],
+   [
+    "59",
+    1,
+    1.0,
+    [
+     "259"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2521.291,
+    null,
+    "no_reading"
+   ],
+   [
+    2523.976,
+    "259",
+    "unresolved"
+   ],
+   [
+    2524.18,
+    "259",
+    "plausible"
+   ],
+   [
+    2524.588,
+    "259",
+    "plausible"
+   ],
+   [
+    2525.131,
+    "259",
+    "plausible"
+   ],
+   [
+    2525.743,
+    "259",
+    "plausible"
+   ],
+   [
+    2526.253,
+    "259",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 503,
+  "final": "247",
+  "changes": [
+   {
+    "from": "10",
+    "to": "247",
+    "relation": "other",
+    "known_at": 2611.735,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "247",
+    8,
+    7.832,
+    []
+   ],
+   [
+    "47",
+    1,
+    1.0,
+    [
+     "247"
+    ]
+   ],
+   [
+    "10",
+    1,
+    0.999,
+    []
+   ],
+   [
+    "17",
+    1,
+    0.988,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    2609.526,
+    null,
+    "no_reading"
+   ],
+   [
+    2610.478,
+    "10",
+    "unresolved"
+   ],
+   [
+    2610.614,
+    "10",
+    "unresolved"
+   ],
+   [
+    2611.429,
+    "10",
+    "unresolved"
+   ],
+   [
+    2611.735,
+    "247",
+    "unresolved"
+   ],
+   [
+    2612.075,
+    "247",
+    "plausible"
+   ],
+   [
+    2612.381,
+    "247",
+    "plausible"
+   ],
+   [
+    2612.891,
+    "247",
+    "plausible"
+   ],
+   [
+    2613.367,
+    "247",
+    "plausible"
+   ],
+   [
+    2614.115,
+    "247",
+    "plausible"
+   ],
+   [
+    2614.726,
+    "247",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 505,
+  "final": "222",
+  "changes": [
+   {
+    "from": "27",
+    "to": "222",
+    "relation": "other",
+    "known_at": 2619.213,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "222",
+    2,
+    1.999,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.924,
+    [
+     "222",
+     "27"
+    ]
+   ],
+   [
+    "27",
+    1,
+    0.847,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    2615.712,
+    null,
+    "no_reading"
+   ],
+   [
+    2618.907,
+    "27",
+    "unresolved"
+   ],
+   [
+    2619.213,
+    "222",
+    "unresolved"
+   ],
+   [
+    2619.723,
+    "222",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 509,
+  "final": "110",
+  "changes": [
+   {
+    "from": "10",
+    "to": "110",
+    "relation": "suffix",
+    "known_at": 2654.018,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "110",
+    4,
+    3.719,
+    []
+   ],
+   [
+    "10",
+    2,
+    1.822,
+    [
+     "110"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2652.284,
+    null,
+    "no_reading"
+   ],
+   [
+    2652.76,
+    "10",
+    "unresolved"
+   ],
+   [
+    2653.202,
+    "10",
+    "plausible"
+   ],
+   [
+    2653.474,
+    "10",
+    "plausible"
+   ],
+   [
+    2654.018,
+    "110",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 756,
+  "final": "137",
+  "changes": [
+   {
+    "from": "37",
+    "to": "137",
+    "relation": "suffix",
+    "known_at": 2795.198,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "137",
+    2,
+    1.775,
+    []
+   ],
+   [
+    "37",
+    1,
+    0.775,
+    [
+     "137"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    2791.561,
+    null,
+    "no_reading"
+   ],
+   [
+    2794.858,
+    "37",
+    "unresolved"
+   ],
+   [
+    2795.198,
+    "137",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 795,
+  "final": "116",
+  "changes": [
+   {
+    "from": "1",
+    "to": "19",
+    "relation": "prefix",
+    "known_at": 3021.633,
+    "status_after": "plausible"
+   },
+   {
+    "from": "19",
+    "to": "16",
+    "relation": "one_digit",
+    "known_at": 3022.177,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "16",
+    "to": "116",
+    "relation": "suffix",
+    "known_at": 3022.72,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "116",
+    3,
+    2.853,
+    []
+   ],
+   [
+    "1",
+    1,
+    0.93,
+    [
+     "110",
+     "116",
+     "16",
+     "19"
+    ]
+   ],
+   [
+    "16",
+    1,
+    0.878,
+    [
+     "116"
+    ]
+   ],
+   [
+    "110",
+    1,
+    0.858,
+    []
+   ],
+   [
+    "19",
+    1,
+    0.757,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3020.477,
+    null,
+    "no_reading"
+   ],
+   [
+    3021.089,
+    "1",
+    "unresolved"
+   ],
+   [
+    3021.633,
+    "19",
+    "plausible"
+   ],
+   [
+    3022.177,
+    "16",
+    "unresolved"
+   ],
+   [
+    3022.72,
+    "116",
+    "plausible"
+   ],
+   [
+    3023.264,
+    "116",
+    "plausible"
+   ],
+   [
+    3023.808,
+    "116",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 800,
+  "final": "147",
+  "changes": [
+   {
+    "from": "407",
+    "to": "47",
+    "relation": "other",
+    "known_at": 3038.083,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "47",
+    "to": "17",
+    "relation": "one_digit",
+    "known_at": 3038.389,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "17",
+    "to": "147",
+    "relation": "other",
+    "known_at": 3038.661,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "147",
+    5,
+    4.696,
+    []
+   ],
+   [
+    "17",
+    1,
+    0.947,
+    []
+   ],
+   [
+    "47",
+    1,
+    0.707,
+    [
+     "147"
+    ]
+   ],
+   [
+    "407",
+    1,
+    0.621,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3036.282,
+    null,
+    "no_reading"
+   ],
+   [
+    3037.676,
+    "407",
+    "unresolved"
+   ],
+   [
+    3038.083,
+    "47",
+    "unresolved"
+   ],
+   [
+    3038.389,
+    "17",
+    "unresolved"
+   ],
+   [
+    3038.661,
+    "147",
+    "unresolved"
+   ],
+   [
+    3039.239,
+    "147",
+    "plausible"
+   ],
+   [
+    3039.579,
+    "147",
+    "plausible"
+   ],
+   [
+    3040.055,
+    "147",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 802,
+  "final": "146",
+  "changes": [],
+  "candidates": [
+   [
+    "146",
+    3,
+    2.999,
+    []
+   ],
+   [
+    "46",
+    1,
+    0.999,
+    [
+     "146"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3085.294,
+    null,
+    "no_reading"
+   ],
+   [
+    3088.693,
+    "146",
+    "unresolved"
+   ],
+   [
+    3088.965,
+    "146",
+    "plausible"
+   ],
+   [
+    3089.271,
+    "146",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 826,
+  "final": "100",
+  "changes": [],
+  "candidates": [
+   [
+    "100",
+    3,
+    2.999,
+    []
+   ],
+   [
+    "00",
+    1,
+    0.999,
+    [
+     "100"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3183.08,
+    null,
+    "no_reading"
+   ],
+   [
+    3185.698,
+    "100",
+    "unresolved"
+   ],
+   [
+    3185.868,
+    "100",
+    "plausible"
+   ],
+   [
+    3186.343,
+    "100",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 827,
+  "final": "133",
+  "changes": [
+   {
+    "from": "131",
+    "to": "133",
+    "relation": "one_digit",
+    "known_at": 3250.413,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "133",
+    5,
+    4.981,
+    []
+   ],
+   [
+    "33",
+    2,
+    1.981,
+    [
+     "133"
+    ]
+   ],
+   [
+    "131",
+    1,
+    0.991,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3247.048,
+    null,
+    "no_reading"
+   ],
+   [
+    3249.733,
+    "131",
+    "unresolved"
+   ],
+   [
+    3250.039,
+    "131",
+    "unresolved"
+   ],
+   [
+    3250.413,
+    "133",
+    "unresolved"
+   ],
+   [
+    3250.889,
+    "133",
+    "plausible"
+   ],
+   [
+    3251.432,
+    "133",
+    "plausible"
+   ],
+   [
+    3252.214,
+    "133",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 849,
+  "final": "122",
+  "changes": [],
+  "candidates": [
+   [
+    "122",
+    3,
+    2.994,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.994,
+    [
+     "122"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3350.51,
+    null,
+    "no_reading"
+   ],
+   [
+    3353.603,
+    "122",
+    "unresolved"
+   ],
+   [
+    3353.875,
+    "122",
+    "plausible"
+   ],
+   [
+    3354.215,
+    "122",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 860,
+  "final": "118",
+  "changes": [
+   {
+    "from": "118",
+    "to": "18",
+    "relation": "suffix",
+    "known_at": 3463.966,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "18",
+    "to": "118",
+    "relation": "suffix",
+    "known_at": 3464.713,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "118",
+    6,
+    5.214,
+    []
+   ],
+   [
+    "18",
+    2,
+    1.635,
+    [
+     "118"
+    ]
+   ],
+   [
+    "11",
+    1,
+    0.759,
+    [
+     "118"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3462.096,
+    "118",
+    "unresolved"
+   ],
+   [
+    3462.334,
+    "118",
+    "plausible"
+   ],
+   [
+    3462.776,
+    "118",
+    "plausible"
+   ],
+   [
+    3463.966,
+    "18",
+    "unresolved"
+   ],
+   [
+    3464.713,
+    "118",
+    "plausible"
+   ],
+   [
+    3465.291,
+    "118",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 857,
+  "final": "113",
+  "changes": [],
+  "candidates": [
+   [
+    "113",
+    2,
+    1.651,
+    []
+   ],
+   [
+    "13",
+    1,
+    0.822,
+    [
+     "113"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3479.566,
+    null,
+    "no_reading"
+   ],
+   [
+    3483.407,
+    "113",
+    "unresolved"
+   ],
+   [
+    3483.611,
+    "113",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 876,
+  "final": "12",
+  "changes": [
+   {
+    "from": "2",
+    "to": "12",
+    "relation": "suffix",
+    "known_at": 3576.673,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "12",
+    2,
+    1.755,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.952,
+    [
+     "12"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3572.289,
+    null,
+    "no_reading"
+   ],
+   [
+    3576.503,
+    "2",
+    "unresolved"
+   ],
+   [
+    3576.673,
+    "12",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 904,
+  "final": "107",
+  "changes": [
+   {
+    "from": "107",
+    "to": "07",
+    "relation": "suffix",
+    "known_at": 3721.84,
+    "status_after": "plausible"
+   },
+   {
+    "from": "07",
+    "to": "107",
+    "relation": "suffix",
+    "known_at": 3722.316,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "107",
+    6,
+    5.946,
+    []
+   ],
+   [
+    "07",
+    3,
+    2.969,
+    [
+     "107"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3719.087,
+    null,
+    "no_reading"
+   ],
+   [
+    3721.16,
+    "107",
+    "unresolved"
+   ],
+   [
+    3721.466,
+    "107",
+    "plausible"
+   ],
+   [
+    3721.84,
+    "07",
+    "plausible"
+   ],
+   [
+    3722.316,
+    "107",
+    "plausible"
+   ],
+   [
+    3722.792,
+    "107",
+    "plausible"
+   ],
+   [
+    3723.404,
+    "107",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 923,
+  "final": "101",
+  "changes": [],
+  "candidates": [
+   [
+    "101",
+    7,
+    6.969,
+    []
+   ],
+   [
+    "01",
+    1,
+    0.994,
+    [
+     "101"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3774.829,
+    null,
+    "no_reading"
+   ],
+   [
+    3776.29,
+    "101",
+    "unresolved"
+   ],
+   [
+    3776.902,
+    "101",
+    "plausible"
+   ],
+   [
+    3777.548,
+    "101",
+    "plausible"
+   ],
+   [
+    3778.058,
+    "101",
+    "plausible"
+   ],
+   [
+    3778.568,
+    "101",
+    "plausible"
+   ],
+   [
+    3779.044,
+    "101",
+    "plausible"
+   ],
+   [
+    3779.825,
+    "101",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 954,
+  "final": "129",
+  "changes": [
+   {
+    "from": "29",
+    "to": "129",
+    "relation": "suffix",
+    "known_at": 3835.057,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "129",
+    5,
+    4.999,
+    []
+   ],
+   [
+    "29",
+    1,
+    1.0,
+    [
+     "129"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3830.639,
+    null,
+    "no_reading"
+   ],
+   [
+    3834.378,
+    "29",
+    "unresolved"
+   ],
+   [
+    3835.057,
+    "129",
+    "plausible"
+   ],
+   [
+    3835.227,
+    "129",
+    "plausible"
+   ],
+   [
+    3835.873,
+    "129",
+    "plausible"
+   ],
+   [
+    3836.519,
+    "129",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 963,
+  "final": "128",
+  "changes": [],
+  "candidates": [
+   [
+    "128",
+    4,
+    3.984,
+    []
+   ],
+   [
+    "28",
+    1,
+    0.999,
+    [
+     "128"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3830.945,
+    null,
+    "no_reading"
+   ],
+   [
+    3834.752,
+    "128",
+    "unresolved"
+   ],
+   [
+    3835.363,
+    "128",
+    "plausible"
+   ],
+   [
+    3835.601,
+    "128",
+    "plausible"
+   ],
+   [
+    3836.213,
+    "128",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 970,
+  "final": "505",
+  "changes": [],
+  "candidates": [
+   [
+    "505",
+    2,
+    1.997,
+    []
+   ],
+   [
+    "05",
+    1,
+    0.999,
+    [
+     "505"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3865.308,
+    null,
+    "no_reading"
+   ],
+   [
+    3867.925,
+    "505",
+    "unresolved"
+   ],
+   [
+    3868.095,
+    "505",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 981,
+  "final": "515",
+  "changes": [
+   {
+    "from": "13",
+    "to": "515",
+    "relation": "other",
+    "known_at": 3908.168,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "515",
+    3,
+    2.993,
+    []
+   ],
+   [
+    "510",
+    1,
+    0.951,
+    []
+   ],
+   [
+    "13",
+    1,
+    0.796,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3905.075,
+    null,
+    "no_reading"
+   ],
+   [
+    3906.502,
+    "13",
+    "unresolved"
+   ],
+   [
+    3908.168,
+    "515",
+    "unresolved"
+   ],
+   [
+    3908.814,
+    "515",
+    "unresolved"
+   ],
+   [
+    3909.153,
+    "515",
+    "plausible"
+   ],
+   [
+    3909.459,
+    "515",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 989,
+  "final": "512",
+  "changes": [],
+  "candidates": [
+   [
+    "512",
+    3,
+    2.918,
+    []
+   ],
+   [
+    "612",
+    1,
+    0.993,
+    []
+   ],
+   [
+    "12",
+    1,
+    0.886,
+    [
+     "512",
+     "612"
+    ]
+   ],
+   [
+    "117",
+    1,
+    0.747,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3924.449,
+    null,
+    "no_reading"
+   ],
+   [
+    3925.944,
+    "512",
+    "unresolved"
+   ],
+   [
+    3926.114,
+    "512",
+    "unresolved"
+   ],
+   [
+    3926.454,
+    "512",
+    "plausible"
+   ],
+   [
+    3926.658,
+    "512",
+    "plausible"
+   ],
+   [
+    3927.202,
+    "512",
+    "unresolved"
+   ],
+   [
+    3927.711,
+    "512",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 992,
+  "final": "526",
+  "changes": [
+   {
+    "from": "26",
+    "to": "526",
+    "relation": "suffix",
+    "known_at": 3939.88,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "526",
+    3,
+    2.944,
+    []
+   ],
+   [
+    "26",
+    1,
+    1.0,
+    [
+     "526"
+    ]
+   ],
+   [
+    "33",
+    1,
+    0.998,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3936.243,
+    null,
+    "no_reading"
+   ],
+   [
+    3939.472,
+    "26",
+    "unresolved"
+   ],
+   [
+    3939.88,
+    "526",
+    "plausible"
+   ],
+   [
+    3940.185,
+    "526",
+    "plausible"
+   ],
+   [
+    3940.967,
+    "526",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1001,
+  "final": "523",
+  "changes": [],
+  "candidates": [
+   [
+    "523",
+    2,
+    1.999,
+    []
+   ],
+   [
+    "23",
+    1,
+    0.999,
+    [
+     "523"
+    ]
+   ],
+   [
+    "4",
+    1,
+    0.562,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    3951.98,
+    null,
+    "no_reading"
+   ],
+   [
+    3955.379,
+    "523",
+    "unresolved"
+   ],
+   [
+    3955.684,
+    "523",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1011,
+  "final": "507",
+  "changes": [],
+  "candidates": [
+   [
+    "507",
+    4,
+    3.985,
+    []
+   ],
+   [
+    "07",
+    1,
+    0.991,
+    [
+     "507"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    3997.593,
+    null,
+    "no_reading"
+   ],
+   [
+    4000.312,
+    "507",
+    "unresolved"
+   ],
+   [
+    4000.448,
+    "507",
+    "plausible"
+   ],
+   [
+    4000.856,
+    "507",
+    "plausible"
+   ],
+   [
+    4001.468,
+    "507",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1017,
+  "final": "532",
+  "changes": [
+   {
+    "from": "632",
+    "to": "532",
+    "relation": "one_digit",
+    "known_at": 4016.491,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "532",
+    2,
+    1.999,
+    []
+   ],
+   [
+    "632",
+    1,
+    0.925,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    4012.208,
+    null,
+    "no_reading"
+   ],
+   [
+    4016.083,
+    "632",
+    "unresolved"
+   ],
+   [
+    4016.491,
+    "532",
+    "unresolved"
+   ],
+   [
+    4016.763,
+    "532",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1027,
+  "final": "520",
+  "changes": [
+   {
+    "from": "620",
+    "to": "520",
+    "relation": "one_digit",
+    "known_at": 4035.661,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "520",
+    2,
+    1.999,
+    []
+   ],
+   [
+    "620",
+    1,
+    0.853,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    4031.48,
+    null,
+    "no_reading"
+   ],
+   [
+    4035.015,
+    "620",
+    "unresolved"
+   ],
+   [
+    4035.661,
+    "520",
+    "unresolved"
+   ],
+   [
+    4035.83,
+    "520",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1038,
+  "final": "537",
+  "changes": [
+   {
+    "from": "37",
+    "to": "537",
+    "relation": "suffix",
+    "known_at": 4037.666,
+    "status_after": "plausible"
+   }
+  ],
+  "candidates": [
+   [
+    "537",
+    3,
+    2.963,
+    []
+   ],
+   [
+    "37",
+    1,
+    0.996,
+    [
+     "537"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    4037.428,
+    "37",
+    "unresolved"
+   ],
+   [
+    4037.666,
+    "537",
+    "plausible"
+   ],
+   [
+    4037.938,
+    "537",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1041,
+  "final": "516",
+  "changes": [
+   {
+    "from": "316",
+    "to": "510",
+    "relation": "other",
+    "known_at": 4041.948,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "510",
+    "to": "316",
+    "relation": "other",
+    "known_at": 4042.458,
+    "status_after": "unresolved"
+   },
+   {
+    "from": "316",
+    "to": "516",
+    "relation": "one_digit",
+    "known_at": 4043.172,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "516",
+    8,
+    7.982,
+    []
+   ],
+   [
+    "316",
+    2,
+    1.611,
+    []
+   ],
+   [
+    "510",
+    1,
+    0.852,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    4038.957,
+    null,
+    "no_reading"
+   ],
+   [
+    4041.133,
+    "316",
+    "unresolved"
+   ],
+   [
+    4041.948,
+    "510",
+    "unresolved"
+   ],
+   [
+    4042.458,
+    "316",
+    "unresolved"
+   ],
+   [
+    4042.628,
+    "316",
+    "unresolved"
+   ],
+   [
+    4043.172,
+    "516",
+    "unresolved"
+   ],
+   [
+    4043.444,
+    "516",
+    "unresolved"
+   ],
+   [
+    4044.056,
+    "516",
+    "plausible"
+   ],
+   [
+    4044.6,
+    "516",
+    "plausible"
+   ],
+   [
+    4045.313,
+    "516",
+    "plausible"
+   ],
+   [
+    4045.823,
+    "516",
+    "plausible"
+   ],
+   [
+    4046.367,
+    "516",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1058,
+  "final": "531",
+  "changes": [
+   {
+    "from": "11",
+    "to": "531",
+    "relation": "other",
+    "known_at": 4085.216,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "531",
+    3,
+    3.0,
+    []
+   ],
+   [
+    "11",
+    1,
+    0.996,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    4081.886,
+    null,
+    "no_reading"
+   ],
+   [
+    4084.911,
+    "11",
+    "unresolved"
+   ],
+   [
+    4085.216,
+    "531",
+    "unresolved"
+   ],
+   [
+    4085.556,
+    "531",
+    "plausible"
+   ],
+   [
+    4086.066,
+    "531",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1068,
+  "final": "524",
+  "changes": [],
+  "candidates": [
+   [
+    "524",
+    4,
+    3.588,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.772,
+    [
+     "524"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    4150.669,
+    null,
+    "no_reading"
+   ],
+   [
+    4154.476,
+    "524",
+    "unresolved"
+   ],
+   [
+    4154.884,
+    "524",
+    "plausible"
+   ],
+   [
+    4155.19,
+    "524",
+    "plausible"
+   ],
+   [
+    4155.7,
+    "524",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1069,
+  "final": "144",
+  "changes": [],
+  "candidates": [
+   [
+    "144",
+    3,
+    2.708,
+    []
+   ],
+   [
+    "4",
+    1,
+    0.774,
+    [
+     "144"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    4175.447,
+    null,
+    "no_reading"
+   ],
+   [
+    4180.444,
+    "144",
+    "unresolved"
+   ],
+   [
+    4180.682,
+    "144",
+    "plausible"
+   ],
+   [
+    4181.089,
+    "144",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1079,
+  "final": "002",
+  "changes": [],
+  "candidates": [
+   [
+    "002",
+    2,
+    1.766,
+    []
+   ],
+   [
+    "2",
+    1,
+    0.777,
+    [
+     "002"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    4246.654,
+    null,
+    "no_reading"
+   ],
+   [
+    4250.121,
+    "002",
+    "unresolved"
+   ],
+   [
+    4250.699,
+    "002",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1077,
+  "final": "503",
+  "changes": [
+   {
+    "from": "303",
+    "to": "503",
+    "relation": "one_digit",
+    "known_at": 4303.382,
+    "status_after": "unresolved"
+   }
+  ],
+  "candidates": [
+   [
+    "503",
+    6,
+    5.73,
+    []
+   ],
+   [
+    "303",
+    1,
+    0.996,
+    []
+   ]
+  ],
+  "timeline": [
+   [
+    4300.187,
+    null,
+    "no_reading"
+   ],
+   [
+    4302.838,
+    "303",
+    "unresolved"
+   ],
+   [
+    4303.212,
+    "303",
+    "unresolved"
+   ],
+   [
+    4303.382,
+    "503",
+    "unresolved"
+   ],
+   [
+    4303.688,
+    "503",
+    "plausible"
+   ],
+   [
+    4304.164,
+    "503",
+    "plausible"
+   ],
+   [
+    4304.673,
+    "503",
+    "plausible"
+   ],
+   [
+    4305.217,
+    "503",
+    "plausible"
+   ]
+  ]
+ },
+ {
+  "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+  "track_id": 1124,
+  "final": "30",
+  "changes": [],
+  "candidates": [
+   [
+    "30",
+    2,
+    1.677,
+    []
+   ],
+   [
+    "0",
+    1,
+    0.678,
+    [
+     "30"
+    ]
+   ]
+  ],
+  "timeline": [
+   [
+    4587.224,
+    null,
+    "no_reading"
+   ],
+   [
+    4593.07,
+    "30",
+    "unresolved"
+   ],
+   [
+    4593.342,
+    "30",
+    "plausible"
+   ]
+  ]
+ }
+]

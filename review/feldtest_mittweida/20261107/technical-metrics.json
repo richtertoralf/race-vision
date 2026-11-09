@@ -1,0 +1,1170 @@
+{
+ "generated_at": "2026-11-07T23:26:17.592Z",
+ "source_protocol_dir": "/home/tori/race-vision-data/feldtest_mittweida/20261107",
+ "recordings_2026_11_07": {
+  "segments": 18,
+  "bytes": 5198164295,
+  "first_start_utc": "2026-11-07T14:29:32.999Z",
+  "last_start_utc": "2026-11-07T17:19:59.773Z"
+ },
+ "logger": {
+  "manifest": {
+   "feldtest": "Feldtest Mittweida 2026-11-07, Sparkassenlaufcup, Zieleinlauf",
+   "lpe_production_name": "mittweida-2026-11-07",
+   "lpe_production_id": "mittweida-2026-11-07-20261106-170327",
+   "lpe_source": "srt://2.28.59.170:8890?streamid=read:course-live",
+   "host": "m75qgen5dev",
+   "race_vision_source": "rtsp://127.0.0.1:8554/course-live",
+   "race_vision_version": "0.1.4 commit 6d12ef9 (main)",
+   "mediamtx_recording_dir": "/var/lib/mediamtx/recordings/course-live",
+   "race_vision_runs_dir": "/var/lib/race-vision/runs",
+   "expected_stream_start_local": "2026-11-07T15:30:00+01:00",
+   "plan": "docs/FELDTEST_MITTWEIDA_20261107.md",
+   "created": "2026-11-06T23:30:00Z",
+   "notes": "Zuordnung der Daten: alle Runs mit started_at am 2026-11-07 (UTC) und alle Aufzeichnungssegmente dieses Tages. runs.jsonl ist die automatische Zeitleiste der Runs, status/ enthaelt Statusschnappschuesse alle 5 Minuten."
+  },
+  "timeline": [
+   {
+    "time": "2026-11-07T10:12:24Z",
+    "run_id": null,
+    "source_state": "unreachable",
+    "connected": false,
+    "last_connected_at": null,
+    "mode": "production",
+    "capture_enabled": true,
+    "source_open": true,
+    "generation": 0,
+    "config_version": null,
+    "connection_id": null,
+    "active_rules": {
+     "version": 1,
+     "areas": [],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": "rtsp://127.0.0.1:8554/course-live: Server returned 404 Not Found",
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   },
+   {
+    "time": "2026-11-07T14:30:34Z",
+    "run_id": "20261107T142936-b6ce61",
+    "source_state": "connected",
+    "connected": true,
+    "last_connected_at": "2026-11-07T14:29:36.803Z",
+    "mode": "production",
+    "capture_enabled": true,
+    "source_open": true,
+    "generation": 0,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "connection_id": "20261107T142936-b6ce61",
+    "active_rules": {
+     "version": 1,
+     "areas": [],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": null,
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   },
+   {
+    "time": "2026-11-07T14:51:52Z",
+    "run_id": "20261107T142936-b6ce61",
+    "source_state": "connected",
+    "connected": true,
+    "last_connected_at": "2026-11-07T14:29:36.803Z",
+    "mode": "production",
+    "capture_enabled": false,
+    "source_open": true,
+    "generation": 1,
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "connection_id": "20261107T142936-b6ce61",
+    "active_rules": {
+     "version": 1,
+     "areas": [],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": null,
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   },
+   {
+    "time": "2026-11-07T14:52:54Z",
+    "run_id": "c855fe15bd1845f08ceca239729d2509",
+    "source_state": "connected",
+    "connected": true,
+    "last_connected_at": "2026-11-07T14:52:17.323Z",
+    "mode": "production",
+    "capture_enabled": true,
+    "source_open": true,
+    "generation": 2,
+    "config_version": "ce865d281598cbe2f787d6c59c2ed7ba8144f113d97d18c52c40460d563b1c44",
+    "connection_id": "20261107T142936-b6ce61",
+    "active_rules": {
+     "version": 1,
+     "areas": [
+      {
+       "id": "3b3255452810cfee4359f090420fc9fb",
+       "name": "Bereich 1",
+       "polygon": [
+        [
+         0.6722768466075759,
+         0.17459497304573426
+        ],
+        [
+         0.3303064148178387,
+         0.49787233363536015
+        ],
+        [
+         0.27675314510569854,
+         0.5884195454278786
+        ],
+        [
+         0.2778384861570127,
+         0.6744298360689577
+        ],
+        [
+         0.3081009235787899,
+         0.8113892297555103
+        ],
+        [
+         0.4676851695112054,
+         0.9875556182967424
+        ],
+        [
+         0.9978840509254733,
+         0.983974753326641
+        ],
+        [
+         0.9896119921019438,
+         0.7077961967976464
+        ],
+        [
+         0.848454099423596,
+         0.6850420596818071
+        ],
+        [
+         0.7497369529905547,
+         0.6238631554960193
+        ],
+        [
+         0.705721973328477,
+         0.47012063011707345
+        ],
+        [
+         0.7227940947302292,
+         0.34310422071643376
+        ],
+        [
+         0.7774375944173381,
+         0.1931337715438569
+        ]
+       ],
+       "enabled": true,
+       "stationary": false,
+       "direction": [
+        [
+         0.6741835268328574,
+         0.23383569060935544
+        ],
+        [
+         0.6250351773334832,
+         0.6633395843654394
+        ]
+       ],
+       "line": null,
+       "angle_tolerance": 60.0,
+       "stationary_max": 0.02,
+       "speed": null
+      }
+     ],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": null,
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   },
+   {
+    "time": "2026-11-07T14:55:57Z",
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+    "source_state": "connected",
+    "connected": true,
+    "last_connected_at": "2026-11-07T14:55:40.153Z",
+    "mode": "production",
+    "capture_enabled": true,
+    "source_open": true,
+    "generation": 4,
+    "config_version": "6f69909775bbe34840beff15a9152bc6b676169fb23ef83e25366ce204a47b95",
+    "connection_id": "20261107T142936-b6ce61",
+    "active_rules": {
+     "version": 1,
+     "areas": [
+      {
+       "id": "3b3255452810cfee4359f090420fc9fb",
+       "name": "Bereich 1",
+       "polygon": [
+        [
+         0.6673145890981892,
+         0.1937334795121506
+        ],
+        [
+         0.3303064148178387,
+         0.49787233363536015
+        ],
+        [
+         0.27675314510569854,
+         0.5884195454278786
+        ],
+        [
+         0.2778384861570127,
+         0.6744298360689577
+        ],
+        [
+         0.3081009235787899,
+         0.8113892297555103
+        ],
+        [
+         0.4676851695112054,
+         0.9875556182967424
+        ],
+        [
+         0.9978840509254733,
+         0.983974753326641
+        ],
+        [
+         0.9896119921019438,
+         0.7077961967976464
+        ],
+        [
+         0.848454099423596,
+         0.6850420596818071
+        ],
+        [
+         0.7497369529905547,
+         0.6238631554960193
+        ],
+        [
+         0.705721973328477,
+         0.47012063011707345
+        ],
+        [
+         0.7227940947302292,
+         0.34310422071643376
+        ],
+        [
+         0.7711944389104545,
+         0.19978270771406967
+        ]
+       ],
+       "enabled": true,
+       "stationary": false,
+       "direction": [
+        [
+         0.6741835268328574,
+         0.23383569060935544
+        ],
+        [
+         0.6250351773334832,
+         0.6633395843654394
+        ]
+       ],
+       "line": null,
+       "angle_tolerance": 60.0,
+       "stationary_max": 0.02,
+       "speed": null
+      }
+     ],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": null,
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   },
+   {
+    "time": "2026-11-07T17:20:39Z",
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+    "source_state": "unreachable",
+    "connected": false,
+    "last_connected_at": "2026-11-07T14:55:40.153Z",
+    "mode": "production",
+    "capture_enabled": true,
+    "source_open": true,
+    "generation": 4,
+    "config_version": "6f69909775bbe34840beff15a9152bc6b676169fb23ef83e25366ce204a47b95",
+    "connection_id": "20261107T142936-b6ce61",
+    "active_rules": {
+     "version": 1,
+     "areas": [
+      {
+       "id": "3b3255452810cfee4359f090420fc9fb",
+       "name": "Bereich 1",
+       "polygon": [
+        [
+         0.6673145890981892,
+         0.1937334795121506
+        ],
+        [
+         0.3303064148178387,
+         0.49787233363536015
+        ],
+        [
+         0.27675314510569854,
+         0.5884195454278786
+        ],
+        [
+         0.2778384861570127,
+         0.6744298360689577
+        ],
+        [
+         0.3081009235787899,
+         0.8113892297555103
+        ],
+        [
+         0.4676851695112054,
+         0.9875556182967424
+        ],
+        [
+         0.9978840509254733,
+         0.983974753326641
+        ],
+        [
+         0.9896119921019438,
+         0.7077961967976464
+        ],
+        [
+         0.848454099423596,
+         0.6850420596818071
+        ],
+        [
+         0.7497369529905547,
+         0.6238631554960193
+        ],
+        [
+         0.705721973328477,
+         0.47012063011707345
+        ],
+        [
+         0.7227940947302292,
+         0.34310422071643376
+        ],
+        [
+         0.7711944389104545,
+         0.19978270771406967
+        ]
+       ],
+       "enabled": true,
+       "stationary": false,
+       "direction": [
+        [
+         0.6741835268328574,
+         0.23383569060935544
+        ],
+        [
+         0.6250351773334832,
+         0.6633395843654394
+        ]
+       ],
+       "line": null,
+       "angle_tolerance": 60.0,
+       "stationary_max": 0.02,
+       "speed": null
+      }
+     ],
+     "motion_window": 1.0,
+     "min_observation": 0.3,
+     "max_gap": 1.0
+    },
+    "source_error": "rtsp://127.0.0.1:8554/course-live: Server returned 404 Not Found",
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181"
+   }
+  ],
+  "snapshots": 110,
+  "first_snapshot": "20261107-101224Z.json",
+  "last_snapshot": "20261107-190632Z.json"
+ },
+ "runs": {
+  "20261107T142936-b6ce61": {
+   "metadata": {
+    "run_id": "20261107T142936-b6ce61",
+    "source_id": "course01",
+    "source_url": "rtsp://127.0.0.1:8554/course-live",
+    "started_at": "2026-11-07T14:29:36.802Z",
+    "width": 1280,
+    "height": 720,
+    "source_fps": 29.42137953579601,
+    "mode": "production",
+    "config_version": "08788e25843d404ddb64b9edad7e1df8dc7bd25f220a55ce0edf8e28e17bef50",
+    "connection_id": "20261107T142936-b6ce61"
+   },
+   "version": {
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181",
+    "branch": "main",
+    "dirty": false,
+    "source": "upgrade.sh --source /home/tori/race-vision",
+    "installed_at": "2026-11-03T21:21:44+00:00"
+   },
+   "extractor": "doctr",
+   "capture_regions": {
+    "areas": 0,
+    "direction": [],
+    "angle_tolerance": []
+   },
+   "time": {
+    "started_utc": "2026-11-07T14:29:36.802Z",
+    "ended_utc": "2026-11-07T14:51:15.348Z",
+    "end_reason": "capture_section_changed",
+    "media_start": 1.115,
+    "media_end": 1297.483,
+    "media_duration_s": 1296.368,
+    "media_zero_utc": "2026-11-07T14:29:37.301Z",
+    "media_offset_spread_s": 0.121
+   },
+   "source": {
+    "frames_received_max": 38157,
+    "frames_replaced_max": 32663,
+    "fps_received": {
+     "n": 1294,
+     "mean": 29.392,
+     "median": 29.44,
+     "p95": 29.55,
+     "min": 19.49,
+     "max": 30.46
+    },
+    "connected_rows": 1297,
+    "rows_connected_without_frames": 0
+   },
+   "analysis": {
+    "frames_max": 5491,
+    "progress_samples": 1294,
+    "fps": {
+     "n": 1294,
+     "mean": 4.225,
+     "median": 4.39,
+     "p95": 4.79,
+     "min": 1.0,
+     "max": 4.8
+    },
+    "lag_s": {
+     "n": 1294,
+     "mean": 0.361,
+     "median": 0.34,
+     "p95": 0.577,
+     "min": 0.17,
+     "max": 0.885
+    },
+    "rate_skipped_max": 0
+   },
+   "resources": {
+    "host_cpu_percent": {
+     "n": 1294,
+     "mean": 64.637,
+     "median": 60.5,
+     "p95": 94.1,
+     "min": 54.0,
+     "max": 98.8
+    },
+    "process_cpu_percent": {
+     "n": 1294,
+     "mean": 727.199,
+     "median": 677.35,
+     "p95": 1089.2,
+     "min": 602.2,
+     "max": 1151.7
+    },
+    "host_memory_percent_max": 20.5,
+    "process_rss_max_bytes": 1069797376
+   },
+   "jobs": {
+    "total": 2067,
+    "executed": 2036,
+    "outcomes": {
+     "no_hit": 1696,
+     "executed": 340,
+     "cancelled": 7,
+     "dropped": 24
+    },
+    "kinds_executed": {
+     "base": 1871,
+     "follow_up": 165
+    },
+    "queue_wait_s": {
+     "n": 2036,
+     "mean": 0.346,
+     "median": 0.0,
+     "p95": 0.748,
+     "min": 0.0,
+     "max": 24.098
+    },
+    "service_s": {
+     "n": 2036,
+     "mean": 0.141,
+     "median": 0.131,
+     "p95": 0.251,
+     "min": 0.074,
+     "max": 0.517
+    },
+    "finish_minus_frame_s": {
+     "n": 2036,
+     "mean": 0.816,
+     "median": 0.476,
+     "p95": 1.768,
+     "min": 0.271,
+     "max": 25.014
+    },
+    "max_pending": 35,
+    "executed_capture_states": {
+     "missing": 2036
+    }
+   },
+   "attempts": {
+    "total": 2036,
+    "status": {
+     "ok": 2036
+    },
+    "with_evidence": 340
+   },
+   "readings": {
+    "events": 78,
+    "distinct_numbers": 40,
+    "score": {
+     "n": 78,
+     "mean": 0.759,
+     "median": 0.759,
+     "p95": 0.969,
+     "min": 0.507,
+     "max": 1.0
+    },
+    "reasons": {
+     "query_person": 74,
+     "other_person": 4
+    }
+   },
+   "tracks": {
+    "total": 307,
+    "lifecycle": {
+     "provisional": 61,
+     "confirmed": 246
+    },
+    "role": {
+     "unknown": 278,
+     "athlete": 29
+    },
+    "relevance_final": {
+     "undocumented": 307
+    },
+    "ever_relevant": 0,
+    "bib_status": {
+     "no_reading": 256,
+     "unresolved": 31,
+     "plausible": 7,
+     "no_attempt": 13
+    },
+    "span_s": {
+     "n": 307,
+     "mean": 8.568,
+     "median": 3.099,
+     "p95": 35.72,
+     "min": 0.0,
+     "max": 125.625
+    },
+    "span_s_relevant": null,
+    "identity_resets": 0,
+    "reset_reasons": {}
+   },
+   "plausible": {
+    "tracks": 7,
+    "events": 7,
+    "distinct_numbers": 6,
+    "by_relevance_final": {
+     "undocumented": 7
+    },
+    "ever_relevant": 0,
+    "digits": {
+     "3": 2,
+     "4": 1,
+     "1": 2,
+     "2": 2
+    },
+    "numbers_on_multiple_tracks": {
+     "11": 2
+    },
+    "seconds_first_seen_to_plausible": {
+     "n": 7,
+     "mean": 20.107,
+     "median": 13.834,
+     "p95": 38.644,
+     "min": 2.415,
+     "max": 49.794
+    },
+    "readings_per_plausible_track": {
+     "n": 7,
+     "mean": 4.429,
+     "median": 3,
+     "p95": 4,
+     "min": 2,
+     "max": 14
+    },
+    "numbers": [
+     "1",
+     "11",
+     "111",
+     "2",
+     "2010",
+     "221"
+    ]
+   },
+   "relevant_tracks": {
+    "final_relevant": 0,
+    "with_plausible": 0,
+    "bib_status": {},
+    "role": {}
+   }
+  },
+  "c855fe15bd1845f08ceca239729d2509": {
+   "metadata": {
+    "run_id": "c855fe15bd1845f08ceca239729d2509",
+    "source_id": "course01",
+    "source_url": "rtsp://127.0.0.1:8554/course-live",
+    "started_at": "2026-11-07T14:52:17.322Z",
+    "width": 1280,
+    "height": 720,
+    "source_fps": 29.42137953579601,
+    "mode": "production",
+    "config_version": "ce865d281598cbe2f787d6c59c2ed7ba8144f113d97d18c52c40460d563b1c44",
+    "connection_id": "20261107T142936-b6ce61"
+   },
+   "version": {
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181",
+    "branch": "main",
+    "dirty": false,
+    "source": "upgrade.sh --source /home/tori/race-vision",
+    "installed_at": "2026-11-03T21:21:44+00:00"
+   },
+   "extractor": "doctr",
+   "capture_regions": {
+    "areas": 1,
+    "direction": [
+     true
+    ],
+    "angle_tolerance": [
+     60.0
+    ]
+   },
+   "time": {
+    "started_utc": "2026-11-07T14:52:17.322Z",
+    "ended_utc": "2026-11-07T14:55:28.664Z",
+    "end_reason": "capture_section_changed",
+    "media_start": 1360.09,
+    "media_end": 1550.735,
+    "media_duration_s": 190.645,
+    "media_zero_utc": "2026-11-07T14:29:37.300Z",
+    "media_offset_spread_s": 0.088
+   },
+   "source": {
+    "frames_received_max": 45610,
+    "frames_replaced_max": 37404,
+    "fps_received": {
+     "n": 190,
+     "mean": 29.414,
+     "median": 29.45,
+     "p95": 29.55,
+     "min": 28.97,
+     "max": 29.57
+    },
+    "connected_rows": 192,
+    "rows_connected_without_frames": 1
+   },
+   "analysis": {
+    "frames_max": 884,
+    "progress_samples": 190,
+    "fps": {
+     "n": 190,
+     "mean": 4.643,
+     "median": 4.69,
+     "p95": 4.7,
+     "min": 4.3,
+     "max": 5.0
+    },
+    "lag_s": {
+     "n": 190,
+     "mean": 0.32,
+     "median": 0.34,
+     "p95": 0.442,
+     "min": 0.17,
+     "max": 0.51
+    },
+    "rate_skipped_max": 0
+   },
+   "resources": {
+    "host_cpu_percent": {
+     "n": 190,
+     "mean": 55.328,
+     "median": 55.1,
+     "p95": 56.0,
+     "min": 53.9,
+     "max": 65.8
+    },
+    "process_cpu_percent": {
+     "n": 190,
+     "mean": 612.871,
+     "median": 611.5,
+     "p95": 615.0,
+     "min": 595.5,
+     "max": 705.3
+    },
+    "host_memory_percent_max": 19.6,
+    "process_rss_max_bytes": 1057476608
+   },
+   "jobs": {
+    "total": 5,
+    "executed": 5,
+    "outcomes": {
+     "executed": 2,
+     "no_hit": 3
+    },
+    "kinds_executed": {
+     "base": 5
+    },
+    "queue_wait_s": {
+     "n": 5,
+     "mean": 0.0,
+     "median": 0.0,
+     "p95": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "service_s": {
+     "n": 5,
+     "mean": 0.158,
+     "median": 0.136,
+     "p95": 0.169,
+     "min": 0.114,
+     "max": 0.254
+    },
+    "finish_minus_frame_s": {
+     "n": 5,
+     "mean": 0.36,
+     "median": 0.34,
+     "p95": 0.374,
+     "min": 0.305,
+     "max": 0.442
+    },
+    "max_pending": 0,
+    "executed_capture_states": {
+     "unclear": 5
+    }
+   },
+   "attempts": {
+    "total": 5,
+    "status": {
+     "ok": 5
+    },
+    "with_evidence": 2
+   },
+   "readings": {
+    "events": 0,
+    "distinct_numbers": 0,
+    "score": null,
+    "reasons": {}
+   },
+   "tracks": {
+    "total": 11,
+    "lifecycle": {
+     "confirmed": 7,
+     "provisional": 4
+    },
+    "role": {
+     "unknown": 11
+    },
+    "relevance_final": {
+     "irrelevant": 9,
+     "unclear": 2
+    },
+    "ever_relevant": 0,
+    "bib_status": {
+     "no_reading": 4,
+     "no_attempt": 7
+    },
+    "span_s": {
+     "n": 11,
+     "mean": 7.595,
+     "median": 4.317,
+     "p95": 22.705,
+     "min": 0.0,
+     "max": 23.045
+    },
+    "span_s_relevant": null,
+    "identity_resets": 0,
+    "reset_reasons": {}
+   },
+   "plausible": {
+    "tracks": 0,
+    "events": 0,
+    "distinct_numbers": 0,
+    "by_relevance_final": {},
+    "ever_relevant": 0,
+    "digits": {},
+    "numbers_on_multiple_tracks": {},
+    "seconds_first_seen_to_plausible": null,
+    "readings_per_plausible_track": null,
+    "numbers": []
+   },
+   "relevant_tracks": {
+    "final_relevant": 0,
+    "with_plausible": 0,
+    "bib_status": {},
+    "role": {}
+   }
+  },
+  "ba2ae306b1834eddbcd6276f2ca85390": {
+   "metadata": {
+    "run_id": "ba2ae306b1834eddbcd6276f2ca85390",
+    "source_id": "course01",
+    "source_url": "rtsp://127.0.0.1:8554/course-live",
+    "started_at": "2026-11-07T14:55:40.152Z",
+    "width": 1280,
+    "height": 720,
+    "source_fps": 29.42137953579601,
+    "mode": "production",
+    "config_version": "6f69909775bbe34840beff15a9152bc6b676169fb23ef83e25366ce204a47b95",
+    "connection_id": "20261107T142936-b6ce61"
+   },
+   "version": {
+    "version": "0.1.4",
+    "commit": "6d12ef9073636487b78daf76b6dc6adeb97f6181",
+    "branch": "main",
+    "dirty": false,
+    "source": "upgrade.sh --source /home/tori/race-vision",
+    "installed_at": "2026-11-03T21:21:44+00:00"
+   },
+   "extractor": "doctr",
+   "capture_regions": {
+    "areas": 1,
+    "direction": [
+     true
+    ],
+    "angle_tolerance": [
+     60.0
+    ]
+   },
+   "time": {
+    "started_utc": "2026-11-07T14:55:40.152Z",
+    "ended_utc": "2026-11-07T17:20:17.398Z",
+    "end_reason": "end of stream",
+    "media_start": 1563.99,
+    "media_end": 10240.207,
+    "media_duration_s": 8676.217,
+    "media_zero_utc": "2026-11-07T14:29:37.308Z",
+    "media_offset_spread_s": 0.125
+   },
+   "source": {
+    "frames_received_max": 301226,
+    "frames_replaced_max": 254111,
+    "fps_received": {
+     "n": 8663,
+     "mean": 29.419,
+     "median": 29.44,
+     "p95": 29.56,
+     "min": 28.98,
+     "max": 29.8
+    },
+    "connected_rows": 8663,
+    "rows_connected_without_frames": 0
+   },
+   "analysis": {
+    "frames_max": 38571,
+    "progress_samples": 8663,
+    "fps": {
+     "n": 8663,
+     "mean": 4.444,
+     "median": 4.59,
+     "p95": 4.7,
+     "min": 2.99,
+     "max": 4.8
+    },
+    "lag_s": {
+     "n": 8663,
+     "mean": 0.338,
+     "median": 0.34,
+     "p95": 0.476,
+     "min": 0.0,
+     "max": 0.884
+    },
+    "rate_skipped_max": 0
+   },
+   "resources": {
+    "host_cpu_percent": {
+     "n": 8663,
+     "mean": 58.135,
+     "median": 55.1,
+     "p95": 73.0,
+     "min": 50.8,
+     "max": 98.7
+    },
+    "process_cpu_percent": {
+     "n": 8663,
+     "mean": 647.689,
+     "median": 611.4,
+     "p95": 830.1,
+     "min": 567.2,
+     "max": 1147.2
+    },
+    "host_memory_percent_max": 21.0,
+    "process_rss_max_bytes": 1194942464
+   },
+   "jobs": {
+    "total": 4497,
+    "executed": 4388,
+    "outcomes": {
+     "no_hit": 3537,
+     "executed": 851,
+     "cancelled": 102,
+     "skipped": 7
+    },
+    "kinds_executed": {
+     "base": 4095,
+     "follow_up": 293
+    },
+    "queue_wait_s": {
+     "n": 4388,
+     "mean": 0.034,
+     "median": 0.0,
+     "p95": 0.204,
+     "min": 0.0,
+     "max": 2.005
+    },
+    "service_s": {
+     "n": 4388,
+     "mean": 0.151,
+     "median": 0.141,
+     "p95": 0.235,
+     "min": 0.069,
+     "max": 0.794
+    },
+    "finish_minus_frame_s": {
+     "n": 4388,
+     "mean": 0.459,
+     "median": 0.408,
+     "p95": 0.781,
+     "min": 0.238,
+     "max": 4.215
+    },
+    "max_pending": 3,
+    "executed_capture_states": {
+     "unclear": 2025,
+     "relevant": 2363
+    }
+   },
+   "attempts": {
+    "total": 4389,
+    "status": {
+     "ok": 4389
+    },
+    "with_evidence": 851
+   },
+   "readings": {
+    "events": 382,
+    "distinct_numbers": 166,
+    "score": {
+     "n": 382,
+     "mean": 0.944,
+     "median": 0.997,
+     "p95": 1.0,
+     "min": 0.506,
+     "max": 1.0
+    },
+    "reasons": {
+     "query_person": 379,
+     "other_person": 3
+    }
+   },
+   "tracks": {
+    "total": 1999,
+    "lifecycle": {
+     "provisional": 254,
+     "confirmed": 1745
+    },
+    "role": {
+     "unknown": 1724,
+     "athlete": 275
+    },
+    "relevance_final": {
+     "irrelevant": 1712,
+     "unclear": 154,
+     "relevant": 133
+    },
+    "ever_relevant": 788,
+    "bib_status": {
+     "no_attempt": 956,
+     "no_reading": 927,
+     "plausible": 82,
+     "unresolved": 34
+    },
+    "span_s": {
+     "n": 1999,
+     "mean": 12.699,
+     "median": 5.268,
+     "p95": 50.576,
+     "min": 0.0,
+     "max": 252.062
+    },
+    "span_s_relevant": {
+     "n": 133,
+     "mean": 10.395,
+     "median": 6.016,
+     "p95": 36.777,
+     "min": 0.476,
+     "max": 71.751
+    },
+    "identity_resets": 314,
+    "reset_reasons": {
+     "capture continuity gap/jump": 314
+    }
+   },
+   "plausible": {
+    "tracks": 82,
+    "events": 89,
+    "distinct_numbers": 81,
+    "by_relevance_final": {
+     "relevant": 15,
+     "irrelevant": 67
+    },
+    "ever_relevant": 82,
+    "digits": {
+     "3": 74,
+     "4": 4,
+     "2": 3,
+     "1": 1
+    },
+    "numbers_on_multiple_tracks": {
+     "12": 2
+    },
+    "seconds_first_seen_to_plausible": {
+     "n": 82,
+     "mean": 13.223,
+     "median": 6.508,
+     "p95": 39.937,
+     "min": 0.816,
+     "max": 75.251
+    },
+    "readings_per_plausible_track": {
+     "n": 82,
+     "mean": 3.707,
+     "median": 3.0,
+     "p95": 6,
+     "min": 2,
+     "max": 11
+    },
+    "numbers": [
+     "002",
+     "1",
+     "100",
+     "101",
+     "102",
+     "103",
+     "106",
+     "107",
+     "110",
+     "113",
+     "116",
+     "118",
+     "12",
+     "120",
+     "121",
+     "122",
+     "124",
+     "126",
+     "128",
+     "129",
+     "130",
+     "133",
+     "134",
+     "135",
+     "137",
+     "138",
+     "144",
+     "146",
+     "147",
+     "201",
+     "202",
+     "206",
+     "208",
+     "209",
+     "210",
+     "212",
+     "215",
+     "216",
+     "218",
+     "220",
+     "222",
+     "224",
+     "228",
+     "2311",
+     "233",
+     "235",
+     "240",
+     "245",
+     "247",
+     "249",
+     "250",
+     "2517",
+     "252",
+     "253",
+     "255",
+     "2571",
+     "259",
+     "2601",
+     "261",
+     "30",
+     "500",
+     "501",
+     "503",
+     "504",
+     "505",
+     "507",
+     "512",
+     "515",
+     "516",
+     "520",
+     "523",
+     "524",
+     "526",
+     "529",
+     "531",
+     "532",
+     "535",
+     "536",
+     "537",
+     "539",
+     "547"
+    ]
+   },
+   "relevant_tracks": {
+    "final_relevant": 133,
+    "with_plausible": 15,
+    "bib_status": {
+     "no_reading": 104,
+     "plausible": 15,
+     "unresolved": 6,
+     "no_attempt": 8
+    },
+    "role": {
+     "athlete": 19,
+     "unknown": 114
+    }
+   }
+  }
+ }
+}

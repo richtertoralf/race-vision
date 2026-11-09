@@ -1,0 +1,122 @@
+[
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/recordings.txt",
+  "bytes": 3357,
+  "sha256": "4532b7227a4c265d20f3b23f7fa54d0171424bf363636a8f9c52a015259befe8"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/run.json",
+  "bytes": 866,
+  "sha256": "435c8c1a2ac9e62d1b1c63bc0b9873cfc0d3d3cc9f87d2d4274787f979ec12ac"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/events.jsonl",
+  "bytes": 372495,
+  "sha256": "a7ea5d308af9cc3b01fcb8018f55a43a5d01d3e3c95a55e45c3abd357a26fe2e"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/jobs.jsonl",
+  "bytes": 491196,
+  "sha256": "a63045fb6c547a65e19b17af1e8b5f736968fb8ef47e63366db00fbc05aaf706"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/attempts.jsonl",
+  "bytes": 1373163,
+  "sha256": "1a5123baf1ae4de58c127dadda115e376c6b6a35b68e4865cc43ed7c7d3d4e23"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/capture.jsonl",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/tracks_final.jsonl",
+  "bytes": 254148,
+  "sha256": "58189f3e92bfb4ded751c6b2202000ba54b1e41cb84ed795def4e6814e1e30f3"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/20261107T142936-b6ce61/telemetry.jsonl",
+  "bytes": 1666599,
+  "sha256": "9833a194fe2384e0258dfb93a133fe7bc37ee89532c736c416fa3a1b1e9579a2"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/run.json",
+  "bytes": 2526,
+  "sha256": "004ddf20fb8f38bd77a8ec7c5edb61a5c6cead9b5af48d091c52ccb26874e35b"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/events.jsonl",
+  "bytes": 9449,
+  "sha256": "58db4970e70cdd3c077e28bf9992bc3d4c48898962bdcdf753600cf5a4367842"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/jobs.jsonl",
+  "bytes": 1201,
+  "sha256": "56ab2c963bbfa90b7ed363ec638cda522d749c4578376f5efb90da883572a644"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/attempts.jsonl",
+  "bytes": 3598,
+  "sha256": "c3736d92611d11c6762ff1011673135cc1098e954072ab09adba31f0478e579b"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/capture.jsonl",
+  "bytes": 214611,
+  "sha256": "ecf08755b46c741b2a7794ee9472d90586dc681f52e898534675092d708f21ad"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/tracks_final.jsonl",
+  "bytes": 9575,
+  "sha256": "bc0b076789bc346e3f51b22fc46e76b0f51222e1e3c4f37f8807a067dfc472a2"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/c855fe15bd1845f08ceca239729d2509/telemetry.jsonl",
+  "bytes": 241707,
+  "sha256": "20144c82bd28f777393da2a27620df7d63cae54a31b459be9294d81f70dacf69"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/run.json",
+  "bytes": 2526,
+  "sha256": "79c1371a0708bdc58c03ab6f22b3cf6b71cb8336c5e0a20daddf4254d074d8cc"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/events.jsonl",
+  "bytes": 2285760,
+  "sha256": "ec37c24fc75a1751eab1c3e418db0ac194de78c5dcad3aa9ee7e3110de37f295"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/jobs.jsonl",
+  "bytes": 1102941,
+  "sha256": "5f99342c15f95abdccb56ae7ed3e64643ed6688a29664d07ba4f8f3f0b28179e"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/attempts.jsonl",
+  "bytes": 3005372,
+  "sha256": "e7832bbdc9070d8213f1a75af6bf05a8a3f414aceb464b0c1dd830f97d8222da"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/capture.jsonl",
+  "bytes": 43901251,
+  "sha256": "37c8cd7afa34cb5cd458f2da9f64a54f5ae3b513602e54e9141713bb01b8606f"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/tracks_final.jsonl",
+  "bytes": 2037083,
+  "sha256": "d85fdd38f64e709ddb4f6ee1ced830c2d8b7c0028cd2361370c209639eadfeac"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs/ba2ae306b1834eddbcd6276f2ca85390/telemetry.jsonl",
+  "bytes": 11368213,
+  "sha256": "842c371d40305ad9018ce5895f9acdb81d1ee81ad79c89d6945ba7a5fd94b4e8"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/runs.jsonl",
+  "bytes": 6055,
+  "sha256": "7118771ee440f513f9698279279c4471e24c4fe5ce166fccff7acbe9ecbd1849"
+ },
+ {
+  "path": "/home/tori/race-vision-data/feldtest_mittweida/20261107/MANIFEST.json",
+  "bytes": 912,
+  "sha256": "7c1199fdcdddb1ac350cc4921a26fdf35696b2b9926faef6bc07ffbf24dcb0da"
+ }
+]

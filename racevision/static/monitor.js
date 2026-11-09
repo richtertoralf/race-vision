@@ -341,120 +341,61 @@ startStage({
 
 // ---------------------------------------------------------------- 2. observations and diagnostics
 
+/* A read-only view of the existing event log, track snapshots and service
+   status. No recognition state is inferred here. The closure keeps this
+   state private; it reads the capture session only through session.state. */
 (() => {
   "use strict";
 
-  // A read-only view of the existing event log. No recognition state is inferred here.
-  const prefix = "session-";
-  const MAX_HISTORY = 100000;
+  const MAX_HISTORY = 100000; // bound of every browser-side collection
   const PAGE_SIZE = 50;
+  const RECENT_STEP = 30;
+
   const state = {
-    cursor: null,
-    epoch: null,
-    sequence: 0,
-    history: [],
-    leaders: new Map(),
-    page: 0,
-    latest: null,
-    notices: new Set(),
-    trackSnapshots: new Map(),
-    relevance: new Map(),
-    unrestrictedRuns: new Map(),
-    runContexts: new Map(),
-    reviewFrames: new Map(),
-    recentLimit: 30,
+    cursor: null, // event API cursor of the next poll
+    epoch: null, // service instance the cursor belongs to
+    sequence: 0, // last accepted event sequence
+    history: [], // accepted events with their title, oldest first
+    leaders: new Map(), // last BIB leader/status per [epoch, run, track], to detect corrections
+    page: 0, // shown history page
+    latest: null, // last service status
+    notices: new Set(), // explanations of gaps and restarts, shown above the history
+    trackSnapshots: new Map(), // track rows of /tracks per [run, track]
+    relevance: new Map(), // capture relevance per [run, track, media ms]
+    unrestrictedRuns: new Map(), // runs without enabled areas -> their config version
+    runContexts: new Map(), // run descriptions of /runs per run id
+    reviewFrames: new Map(), // received analysis pictures per [run, media ms], for BIB review
+    recentLimit: RECENT_STEP, // entries shown in the recent-observations list
   };
-  const sessionEl = (id) => document.getElementById(prefix + id);
-  const value = (number, suffix = "") =>
-    Number.isFinite(number) ? `${number.toFixed(2)}${suffix}` : "—";
-  const messages = {
+  let reviewRequest = 0; // number of the current BIB review request; older ones are dropped
+
+  const sessionEl = (id) => document.getElementById("session-" + id);
+  const CONNECTION_TEXTS = {
     starting: "Warte auf Stream",
     unreachable: "Warte auf Stream",
     disconnected: "Stream unterbrochen · Warte auf Stream",
     connected: "Quelle verbunden",
   };
-  const memory = (bytes) =>
-    Number.isFinite(bytes) ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : "—";
+  const trackKey = (run, id) => JSON.stringify([run, id]);
+  const frameKey = (run, mediaTime) => JSON.stringify([run, Math.round(mediaTime * 1000)]);
 
-  function renderValues(id, rows) {
-    const fragment = document.createDocumentFragment();
-    for (const [label, text] of rows) {
-      const cell = document.createElement("div");
-      if (label === "RTSP-Quelladresse") cell.className = "address";
-      if (label === "Letzte Verbindung (UTC)") cell.className = "connection-time";
-      const dt = document.createElement("dt"),
-        dd = document.createElement("dd");
-      dt.textContent = label;
-      dd.textContent = text;
-      cell.append(dt, dd);
-      fragment.appendChild(cell);
-    }
-    sessionEl(id).replaceChildren(fragment);
+  /** Drop the oldest entries of a map until it holds at most `limit`. */
+  function trimOldest(map, limit = MAX_HISTORY) {
+    while (map.size > limit) map.delete(map.keys().next().value);
   }
 
-  function renderConfiguration(status) {
-    const source = status.source;
-    // The API already masks passwords. Also hide the username in the operator display.
-    let address = source.url || "—",
-      protocol = "RTSP";
-    try {
-      if (source.kind === "file") throw new Error("local file");
-      const parsed = new URL(address);
-      if (parsed.username) parsed.username = "***";
-      if (parsed.password) parsed.password = "***";
-      if (!parsed.port) parsed.port = String(source.port || 554);
-      protocol = parsed.protocol.slice(0, -1).toUpperCase();
-      address = parsed.href;
-    } catch {
-      address = source.kind === "file" ? source.url : "Nicht verfügbar";
-      protocol = source.kind === "file" ? "DATEI" : protocol;
-    }
-    sessionEl("config-summary").textContent =
-      `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
-    renderValues("configuration", [
-      ["Aktives Profil", status.profile || "Kein Profil (direkte Quelle)"],
-      ["Quellstream", source.stream || "—"],
-      ["RTSP-Quelladresse", address],
-      ["Server / Port", `${source.server || "—"} : ${source.port || "—"}`],
-      ["Transport", `${protocol} über ${(source.rtsp_transport || "—").toUpperCase()}`],
-      ["Verbindungsstatus", messages[source.state] || source.state],
-      ["Letzte Verbindung (UTC)", source.last_connected_at || "Noch keine Verbindung"],
-      ["Race-Vision-Version", status.version || "—"],
-    ]);
-  }
+  /** Run of the current or last capture section, or null before the first one. */
+  const currentRun = () => (session.state?.config_version ? session.state.run_id : null);
 
-  function renderResources(status) {
-    const resources = status.resources;
-    if (!resources || Date.parse(status.now) / 1000 - resources.sampled_at > 5) {
-      sessionEl("resources").textContent =
-        "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
-      return;
-    }
-    const host = resources.host,
-      process = resources.process;
-    const rows = [
-      ["Rechner CPU", value(host.cpu_percent, " %")],
-      [
-        "Rechner RAM",
-        `${memory(host.memory_used_bytes)} / ${memory(host.memory_total_bytes)} · ${value(host.memory_percent, " %")}`,
-      ],
-      ["Race Vision CPU", value(process.cpu_percent, " %")],
-      [
-        "Race Vision RAM",
-        `${memory(process.memory_rss_bytes)} · ${value(process.memory_percent, " %")}`,
-      ],
-    ];
-    if (Number.isFinite(host.cpu_temperature_c))
-      rows.push(["CPU-Temperatur", value(host.cpu_temperature_c, " °C")]);
-    renderValues("resources", rows);
-  }
+  // ---------------------------------------------------------------- data access
 
+  /** GET from the observation API (8 s timeout, never cached). */
   async function get(path) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
-      path = path.replace("/api/v1/", "/api/v1/capture/observe/");
-      const response = await fetch(path, { cache: "no-store", signal: controller.signal });
+      const url = path.replace("/api/v1/", "/api/v1/capture/observe/");
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.json();
     } finally {
@@ -462,142 +403,35 @@ startStage({
     }
   }
 
-  function notice(text) {
-    state.notices.add(text);
-    sessionEl("history-notice").hidden = false;
-    sessionEl("history-notice").textContent = [...state.notices].join(" · ");
+  /** Read new events, at most ten pages per turn so a burst cannot block the page. */
+  async function pollEvents() {
+    for (let page = 0; page < 10; page++) {
+      const since = state.cursor ? `&since=${encodeURIComponent(state.cursor)}` : "";
+      const packet = await get(`/api/v1/events?limit=1000${since}`);
+      accept(packet);
+      if (!packet.more) break;
+    }
   }
-
-  function accept(packet) {
-    if (state.epoch && packet.epoch !== state.epoch) {
-      notice(
-        "Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.",
-      );
-      state.leaders.clear();
-      state.trackSnapshots.clear();
-      state.relevance.clear();
-      state.unrestrictedRuns.clear();
-      state.runContexts.clear();
-      state.reviewFrames.clear();
-    }
-    if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
-      notice(
-        "Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.",
-      );
-      state.leaders.clear();
-    }
-    if (packet.epoch !== state.epoch) state.sequence = 0;
-    state.epoch = packet.epoch;
-    for (const event of packet.events) {
-      if (event.sequence <= state.sequence) continue;
-      state.sequence = event.sequence;
-      if (
-        ![
-          "bib_reading",
-          "bib_candidates_changed",
-          "bib_plausible",
-          "run_ended",
-          "track_started",
-          "track_ended",
-          "track_identity_reset",
-        ].includes(event.type)
-      )
-        continue;
-      const key = JSON.stringify([packet.epoch, event.run_id, event.track_id]);
-      let title;
-      if (event.type === "track_started") title = "Track begonnen";
-      if (event.type === "track_ended") title = "Track beendet";
-      if (event.type === "track_identity_reset") {
-        title = "Trackidentität zurückgesetzt · frühere Lesungen bleiben in der Historie";
-        state.leaders.delete(key);
-      }
-      if (event.type === "bib_reading") title = `Lesung ${event.number}`;
-      if (event.type === "bib_plausible") title = `BIB ${event.bib} · plausible (Modellregel)`;
-      if (event.type === "run_ended") title = `Erfassungsabschnitt beendet · ${event.reason}`;
-      if (event.type === "bib_candidates_changed") {
-        const previous = state.leaders.get(key);
-        title =
-          previous && previous.leader !== event.leader
-            ? `Korrektur ${previous.leader ?? "—"} → ${event.leader ?? "—"} · ${event.status}`
-            : `BIB ${event.leader ?? "—"} · ${event.status}`;
-        if (previous && previous.leader === event.leader && previous.status !== event.status) {
-          title += ` · Status ${previous.status} → ${event.status}`;
-        }
-        state.leaders.set(key, { leader: event.leader, status: event.status });
-        if (state.leaders.size > MAX_HISTORY)
-          state.leaders.delete(state.leaders.keys().next().value);
-      }
-      state.history.push({
-        ...event,
-        epoch: packet.epoch,
-        title: `${event.mode === "test" ? "[TEST] " : ""}${title}`,
-      });
-    }
-    if (state.history.length > MAX_HISTORY) {
-      state.history.splice(0, state.history.length - MAX_HISTORY);
-      notice(
-        `Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`,
-      );
-    }
-    state.cursor = packet.next;
-  }
-
-  // This projection never changes API events or recognition decisions. Capture decisions
-  // may only classify the same media instant (the event API rounds to milliseconds).
-  const trackKey = (run, id) => JSON.stringify([run, id]);
-  const relevanceKey = (run, id, time) => JSON.stringify([run, id, Math.round(time * 1000)]);
-  function rememberRelevance(run, id, decision) {
-    if (!run || !Number.isFinite(decision?.media_time)) return;
-    state.relevance.set(relevanceKey(run, id, decision.media_time), decision.relevance);
-    if (state.relevance.size > MAX_HISTORY)
-      state.relevance.delete(state.relevance.keys().next().value);
-  }
-  document.addEventListener("capture-observations", ({ detail: packet }) => {
-    if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
-      state.reviewFrames.set(
-        JSON.stringify([packet.image_run_id, Math.round(packet.image_time * 1000)]),
-        { image: packet.image, tracks: packet.tracks },
-      );
-      // Reuse received analysis pictures; do not start another decoder or inference.
-      let bytes = [...state.reviewFrames.values()].reduce(
-        (sum, frame) => sum + frame.image.length,
-        0,
-      );
-      while (state.reviewFrames.size > 32 || bytes > 16 * 1024 * 1024) {
-        const oldest = state.reviewFrames.keys().next().value;
-        bytes -= state.reviewFrames.get(oldest).image.length;
-        state.reviewFrames.delete(oldest);
-      }
-    }
-    for (const row of packet.tracks || [])
-      rememberRelevance(packet.image_run_id, row.track_id, row.decision);
-  });
 
   async function pollTrackSnapshots() {
-    const run = session.state?.config_version ? session.state.run_id : null;
+    const run = currentRun();
     if (!run) return;
     if (!state.runContexts.has(run)) {
       const runs = await get("/api/v1/runs");
       const context = runs.runs.find((row) => row.run_id === run);
       if (context) state.runContexts.set(run, context);
-      if (state.runContexts.size > MAX_HISTORY)
-        state.runContexts.delete(state.runContexts.keys().next().value);
+      trimOldest(state.runContexts);
     }
     const context = state.runContexts.get(run);
     // During resume/source changes the session can briefly retain the old run ID.
-    if (
-      !context ||
-      context.source_id !== session.state?.source.id ||
-      context.config_version !== session.state?.config_version
-    )
+    const current = session.state;
+    if (!context || context.source_id !== current?.source.id || context.config_version !== current?.config_version) {
       return;
-    if (
-      Array.isArray(session.state.active?.areas) &&
-      !session.state.active.areas.some((a) => a.enabled)
-    )
+    }
+    if (Array.isArray(current.active?.areas) && !current.active.areas.some((area) => area.enabled)) {
       state.unrestrictedRuns.set(run, context.config_version);
-    if (state.unrestrictedRuns.size > MAX_HISTORY)
-      state.unrestrictedRuns.delete(state.unrestrictedRuns.keys().next().value);
+    }
+    trimOldest(state.unrestrictedRuns);
     const packet = await get(`/api/v1/tracks?run_id=${encodeURIComponent(run)}`);
     if (session.state?.run_id !== run) return;
     for (const row of packet.tracks) {
@@ -605,307 +439,409 @@ startStage({
       state.trackSnapshots.set(trackKey(run, row.track_id), row);
       rememberRelevance(run, row.track_id, row.capture);
     }
-    while (state.trackSnapshots.size > MAX_HISTORY)
-      state.trackSnapshots.delete(state.trackSnapshots.keys().next().value);
+    trimOldest(state.trackSnapshots);
   }
 
-  function recentTracks(run) {
-    const tracks = new Map();
-    const ensure = (id) => {
-      if (!tracks.has(id))
-        tracks.set(id, {
-          track_id: id,
-          reading: null,
-          decision: null,
-          sequence: 0,
-          updated: 0,
-          resetAt: -Infinity,
-        });
-      return tracks.get(id);
-    };
-    for (const snapshot of state.trackSnapshots.values()) {
-      if (
-        snapshot.run_id === run &&
-        state.runContexts.get(run)?.source_id === session.state?.source.id
-      )
-        ensure(snapshot.track_id).snapshot = snapshot;
-    }
-    for (const event of state.history) {
-      if (
-        event.epoch !== state.epoch ||
-        event.source_id !== session.state?.source.id ||
-        event.run_id !== run ||
-        event.track_id == null
-      )
-        continue;
-      const row = ensure(event.track_id);
-      row.mode = event.mode;
-      row.sequence = event.sequence;
-      row.updated = event.known_at ?? row.updated;
-      if (event.type === "track_identity_reset") {
-        row.reading = null;
-        row.decision = null;
-        row.resetAt = event.media_time;
-      }
-      // Late work from an earlier identity remains auditable, but cannot label this identity.
-      if (Number.isFinite(event.media_time) && event.media_time < row.resetAt) continue;
-      if (event.type === "bib_reading" && event.number != null && String(event.number) !== "")
-        row.reading = event;
-      if (event.type === "bib_candidates_changed") row.decision = event;
-      if (event.type === "bib_plausible")
-        row.decision = { ...event, leader: event.bib, status: "plausible" };
-    }
-    for (const row of tracks.values()) {
-      const snapshot = row.snapshot;
-      const bib = snapshot?.bib;
-      // Hydrate retained tracks when the browser joined after their events left the ring.
-      if (
-        bib &&
-        bib.known_at != null &&
-        bib.known_at >= row.resetAt &&
-        (!row.decision || bib.known_at > row.decision.known_at)
-      ) {
-        const candidate = bib.candidates?.find((c) => c.number === bib.leader);
-        row.decision = { ...bib, media_time: candidate?.last_media_time };
-        row.updated = Math.max(row.updated, bib.known_at);
-      }
-      const decision = row.decision;
-      row.number = decision?.leader ?? row.reading?.number;
-      row.status = decision?.status ?? (row.reading ? "reading_only" : "no_attempt");
-      row.hasReading =
-        !!row.reading ||
-        (decision?.status === "plausible" && decision?.leader != null) ||
-        !!decision?.candidates?.length ||
-        (snapshot?.readings > 0 && (bib?.known_at ?? -Infinity) >= row.resetAt);
-      row.plausible = row.status === "plausible" && decision?.leader != null;
-      row.time = decision?.leader != null ? decision.media_time : row.reading?.media_time;
-      if (!row.hasReading) row.time = snapshot?.capture?.media_time;
-      row.relevance = Number.isFinite(row.time)
-        ? state.relevance.get(relevanceKey(run, row.track_id, row.time))
-        : null;
-      if (!row.relevance && state.unrestrictedRuns.has(run)) row.relevance = "relevant";
-      row.updated ||= snapshot?.last_seen ?? 0;
-      row.mode ??= session.state?.mode;
-    }
-    return [...tracks.values()].sort(
-      (a, b) => b.updated - a.updated || b.sequence - a.sequence || a.track_id - b.track_id,
-    );
+  // ---------------------------------------------------------------- state updates
+
+  function notice(text) {
+    state.notices.add(text);
+    sessionEl("history-notice").hidden = false;
+    sessionEl("history-notice").textContent = [...state.notices].join(" · ");
   }
+
+  /** Take over one page of events; restarts and gaps are reported, never hidden. */
+  function accept(packet) {
+    if (state.epoch && packet.epoch !== state.epoch) {
+      notice("Dienst neu gestartet. Frühere Browserbeobachtungen bleiben erhalten; neuer Ereignis-Cursor.");
+      for (const map of [
+        state.leaders,
+        state.trackSnapshots,
+        state.relevance,
+        state.unrestrictedRuns,
+        state.runContexts,
+        state.reviewFrames,
+      ]) {
+        map.clear();
+      }
+    }
+    if (packet.gap || ((!state.cursor || packet.reset) && packet.oldest_sequence > 1)) {
+      notice("Historienlücke: ältere Ereignisse sind nicht mehr in der API. Vollständige Laufdaten liegen in events.jsonl.");
+      state.leaders.clear();
+    }
+    if (packet.epoch !== state.epoch) state.sequence = 0;
+    state.epoch = packet.epoch;
+    for (const event of packet.events) {
+      if (event.sequence <= state.sequence) continue;
+      state.sequence = event.sequence;
+      if (HISTORY_EVENTS.includes(event.type)) addToHistory(event, packet.epoch);
+    }
+    if (state.history.length > MAX_HISTORY) {
+      state.history.splice(0, state.history.length - MAX_HISTORY);
+      notice(`Browserhistorie auf ${MAX_HISTORY} Einträge begrenzt. Frühere Meldungen liegen in den Laufdaten.`);
+    }
+    state.cursor = packet.next;
+  }
+
+  function addToHistory(event, epoch) {
+    const key = JSON.stringify([epoch, event.run_id, event.track_id]);
+    if (event.type === "track_identity_reset") state.leaders.delete(key);
+    const title = eventTitle(event, state.leaders.get(key));
+    if (event.type === "bib_candidates_changed") {
+      state.leaders.set(key, { leader: event.leader, status: event.status });
+      trimOldest(state.leaders);
+    }
+    state.history.push({ ...event, epoch, title });
+  }
+
+  // This projection never changes API events or recognition decisions. Capture decisions
+  // may only classify the same media instant.
+  function rememberRelevance(run, id, decision) {
+    if (!run || !Number.isFinite(decision?.media_time)) return;
+    state.relevance.set(relevanceKey(run, id, decision.media_time), decision.relevance);
+    trimOldest(state.relevance);
+  }
+
+  /** Keep received analysis pictures (at most 32 or 16 MiB) for the BIB review. */
+  function rememberReviewFrame(packet) {
+    state.reviewFrames.set(frameKey(packet.image_run_id, packet.image_time), {
+      image: packet.image,
+      tracks: packet.tracks,
+    });
+    // Reuse received analysis pictures; do not start another decoder or inference.
+    let bytes = [...state.reviewFrames.values()].reduce((sum, frame) => sum + frame.image.length, 0);
+    while (state.reviewFrames.size > 32 || bytes > 16 * 1024 * 1024) {
+      const oldest = state.reviewFrames.keys().next().value;
+      bytes -= state.reviewFrames.get(oldest).image.length;
+      state.reviewFrames.delete(oldest);
+    }
+  }
+
+  // Every session packet of part 1 passes through here.
+  document.addEventListener("capture-observations", ({ detail: packet }) => {
+    if (packet.image_kind === "analysis" && packet.image && Number.isFinite(packet.image_time)) {
+      rememberReviewFrame(packet);
+    }
+    for (const row of packet.tracks || []) rememberRelevance(packet.image_run_id, row.track_id, row.decision);
+  });
+
+  // ---------------------------------------------------------------- service status
+
+  /** Label/value pairs as a definition list. */
+  function renderValues(element, rows) {
+    const fragment = document.createDocumentFragment();
+    for (const [label, text] of rows) {
+      const cell = el("div", undefined, fragment);
+      if (label === "RTSP-Quelladresse") cell.className = "address";
+      if (label === "Letzte Verbindung (UTC)") cell.className = "connection-time";
+      el("dt", label, cell);
+      el("dd", text, cell);
+    }
+    element.replaceChildren(fragment);
+  }
+
+  function renderConfiguration(status) {
+    const source = status.source;
+    const { address, protocol } = displayAddress(source);
+    sessionEl("config-summary").textContent =
+      `Wirksame Konfiguration · ${status.profile || "kein Profil"} · ${source.stream || source.id}`;
+    renderValues(sessionEl("configuration"), [
+      ["Aktives Profil", status.profile || "Kein Profil (direkte Quelle)"],
+      ["Quellstream", source.stream || "—"],
+      ["RTSP-Quelladresse", address],
+      ["Server / Port", `${source.server || "—"} : ${source.port || "—"}`],
+      ["Transport", `${protocol} über ${(source.rtsp_transport || "—").toUpperCase()}`],
+      ["Verbindungsstatus", CONNECTION_TEXTS[source.state] || source.state],
+      ["Letzte Verbindung (UTC)", source.last_connected_at || "Noch keine Verbindung"],
+      ["Race-Vision-Version", status.version || "—"],
+    ]);
+  }
+
+  function renderResources(status) {
+    const resources = status.resources;
+    const stale = !resources || Date.parse(status.now) / 1000 - resources.sampled_at > 5;
+    if (stale) {
+      sessionEl("resources").textContent = "Auslastung noch nicht verfügbar oder Messwerte veraltet.";
+      return;
+    }
+    const { host, process } = resources;
+    const rows = [
+      ["Rechner CPU", formatNumber(host.cpu_percent, " %")],
+      [
+        "Rechner RAM",
+        `${formatMemory(host.memory_used_bytes)} / ${formatMemory(host.memory_total_bytes)} · ${formatNumber(host.memory_percent, " %")}`,
+      ],
+      ["Race Vision CPU", formatNumber(process.cpu_percent, " %")],
+      ["Race Vision RAM", `${formatMemory(process.memory_rss_bytes)} · ${formatNumber(process.memory_percent, " %")}`],
+    ];
+    if (Number.isFinite(host.cpu_temperature_c)) rows.push(["CPU-Temperatur", formatNumber(host.cpu_temperature_c, " °C")]);
+    renderValues(sessionEl("resources"), rows);
+  }
+
+  function renderStatus(status) {
+    state.latest = status;
+    const source = status.source;
+    // A retained telemetry row from an ended run is not current throughput.
+    const telemetry = source.connected && status.telemetry?.run_id === source.run_id ? status.telemetry : null;
+    const jobs = telemetry?.jobs;
+    sessionEl("version").textContent = `v${status.version}`;
+    sessionEl("connection").textContent = `${CONNECTION_TEXTS[source.state] || source.state} · ${source.id}`;
+    sessionEl("source-error").hidden = !source.error;
+    sessionEl("source-error").textContent = source.error || "";
+    renderConfiguration(status);
+    renderResources(status);
+    renderValues(sessionEl("metrics"), [
+      ["Analyse", formatNumber(telemetry?.analysis?.fps, " Bilder/s")],
+      ["Quelle", formatNumber(telemetry?.source?.fps_received, " Bilder/s")],
+      ["Analyseabstand", formatNumber(telemetry?.analysis?.lag_s, " s")],
+      ["OCR-Rückstand", formatNumber(jobs?.oldest_pending_s, " s")],
+      ["Wartende Aufträge", pendingJobCount(jobs)],
+      ["Neuverbindungen", String(source.reconnects)],
+      ["Letzter Frame (UTC)", source.last_frame_at || "—"],
+      ["Abschnitt", source.run_id || "Noch kein Abschnitt"],
+      ["RTSP-Monitor", status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet"],
+    ]);
+    const capturing = session.state?.capture_enabled && session.state?.connected;
+    renderValues(document.getElementById("essentialStatus"), [
+      ["Analyse", capturing ? formatNumber(telemetry?.analysis?.fps, " Bilder/s") : "pausiert"],
+      ["OCR wartet", pendingJobCount(jobs)],
+    ]);
+  }
+
+  // ---------------------------------------------------------------- recent observations
 
   function renderRecent() {
     const list = document.getElementById("recentObservations");
-    const run = session.state?.config_version ? session.state.run_id : null;
-    const rows = run ? recentTracks(run) : [];
-    const mode = document.getElementById("bibFilter").value;
-    const relevantOnly = document.getElementById("relevantOnly").checked;
-    const filtered = rows.filter(
-      (row) =>
-        (mode === "all" || (mode === "plausible" ? row.plausible : row.hasReading)) &&
-        (!relevantOnly || row.relevance === "relevant"),
+    const run = currentRun();
+    const rows = run
+      ? projectRecentTracks(run, {
+          history: state.history,
+          snapshots: state.trackSnapshots,
+          runContexts: state.runContexts,
+          relevance: state.relevance,
+          unrestrictedRuns: state.unrestrictedRuns,
+          epoch: state.epoch,
+          sourceId: session.state?.source.id,
+          mode: session.state?.mode,
+        })
+      : [];
+    const filtered = filterRecent(
+      rows,
+      document.getElementById("bibFilter").value,
+      document.getElementById("relevantOnly").checked,
     );
+    // Keep opened diagnosis sections open across the refresh.
     const expanded = new Set(
       [...list.querySelectorAll("li")]
-        .filter((li) => li.querySelector("details[open]"))
-        .map((li) => li.dataset.trackId),
+        .filter((item) => item.querySelector("details[open]"))
+        .map((item) => item.dataset.trackId),
     );
     const fragment = document.createDocumentFragment();
     for (const row of filtered.slice(0, state.recentLimit)) {
-      const item = document.createElement("li"),
-        title = document.createElement("strong"),
-        detail = document.createElement("small");
-      item.dataset.trackId = row.track_id;
-      title.textContent = `${row.mode === "test" ? "TEST · " : ""}${row.number != null ? `BIB ${row.number}` : row.hasReading ? "Nummer gelesen" : "Keine Nummer gelesen"}`;
-      const status = row.plausible
-        ? "plausibel"
-        : row.status === "unresolved"
-          ? "vorläufig (unresolved)"
-          : row.status === "reading_only"
-            ? "Lesung · BIB-Status noch nicht verfügbar"
-            : row.status;
-      const relevance =
-        { relevant: "relevant", irrelevant: "irrelevant", unclear: "Relevanz unklar" }[
-          row.relevance
-        ] || "Relevanz nicht dokumentiert";
-      detail.textContent = `Track T${row.track_id} · ${status} · Bild ${value(row.time, " s")} · ${relevance}`;
-      if (row.hasReading) {
-        const inspect = document.createElement("button");
-        inspect.className = "bibInspect";
-        inspect.textContent = title.textContent;
-        inspect.setAttribute(
-          "aria-label",
-          `BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`,
-        );
-        inspect.onclick = () => inspectBib(run, row);
-        title.replaceChildren(inspect);
-      }
-      item.append(title, detail);
-      const diagnostic = document.createElement("details"),
-        summary = document.createElement("summary"),
-        explanation = document.createElement("small");
-      summary.textContent = "OCR-Diagnose";
-      diagnostic.open = expanded.has(String(row.track_id));
-      const attempts = row.snapshot?.attempts;
-      explanation.textContent = row.hasReading
-        ? row.plausible
-          ? "Zahlenlesung vorhanden · plausibel nach Modellregel"
-          : "Zahlenlesung vorhanden, noch nicht plausibel"
-        : attempts === 0
-          ? "Kein OCR-Versuch dokumentiert"
-          : Number.isFinite(attempts)
-            ? `OCR versucht (${attempts}), keine zugeordnete Lesung`
-            : "OCR-Versuche für diesen Track nicht dokumentiert";
-      diagnostic.append(summary, explanation);
-      item.append(diagnostic);
-      if (row.reading && row.reading.number !== row.decision?.leader) {
-        const reading = document.createElement("small");
-        reading.textContent = `Letzte OCR-Lesung: ${row.reading.number} · Bild ${value(row.reading.media_time, " s")} · Score ${value(row.reading.score)}`;
-        item.append(reading);
-      }
-      fragment.append(item);
+      fragment.append(recentItem(run, row, expanded.has(String(row.track_id))));
     }
     const scrollTop = list.scrollTop;
     list.replaceChildren(fragment);
-    if (!filtered.length)
-      list.textContent =
-        "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
+    if (!filtered.length) {
+      list.textContent = "Keine Tracks für diese Filter. „Alle“ und ohne Relevanzfilter zeigen auch unklare Beobachtungen.";
+    }
     list.scrollTop = scrollTop;
+
     document.getElementById("recentMore").hidden = filtered.length <= state.recentLimit;
+    const scope = session.state?.connected && session.state?.capture_enabled ? "Aktueller" : "Historie · letzter";
     document.getElementById("recentScope").textContent = run
-      ? `${session.state?.connected && session.state?.capture_enabled ? "Aktueller" : "Historie · letzter"} Abschnitt ${run.slice(0, 8)}`
+      ? `${scope} Abschnitt ${run.slice(0, 8)}`
       : "Noch keine Erfassung.";
     const unknown = rows.filter((row) => !row.relevance || row.relevance === "unclear").length;
+    const unknownText = unknown ? ` · ${unknown} mit unklarer/fehlender Relevanz` : "";
     document.getElementById("recentFilterInfo").textContent =
-      `${Math.min(filtered.length, state.recentLimit)} von ${filtered.length} passenden Tracks · ${rows.length} insgesamt${unknown ? ` · ${unknown} mit unklarer/fehlender Relevanz` : ""}`;
+      `${Math.min(filtered.length, state.recentLimit)} von ${filtered.length} passenden Tracks · ` +
+      `${rows.length} insgesamt${unknownText}`;
   }
-  for (const id of ["bibFilter", "relevantOnly"])
+
+  /** One entry of the recent-observations list. */
+  function recentItem(run, row, expanded) {
+    const text = recentRowText(row);
+    const item = el("li");
+    item.dataset.trackId = row.track_id;
+    const title = el("strong", text.title, item);
+    if (row.hasReading) {
+      const inspect = el("button", text.title, undefined, "bibInspect");
+      inspect.setAttribute("aria-label", `BIB ${row.number ?? "Lesung"} von Track T${row.track_id} prüfen`);
+      inspect.onclick = () => inspectBib(run, row);
+      title.replaceChildren(inspect);
+    }
+    el("small", text.detail, item);
+    const diagnostic = el("details", undefined, item);
+    diagnostic.open = expanded;
+    el("summary", "OCR-Diagnose", diagnostic);
+    el("small", text.diagnosis, diagnostic);
+    if (text.reading) el("small", text.reading, item);
+    return item;
+  }
+
+  for (const id of ["bibFilter", "relevantOnly"]) {
     document.getElementById(id).addEventListener("change", () => {
-      state.recentLimit = 30;
+      state.recentLimit = RECENT_STEP;
       renderRecent();
     });
+  }
   document.getElementById("recentMore").addEventListener("click", () => {
-    state.recentLimit += 30;
+    state.recentLimit += RECENT_STEP;
     renderRecent();
   });
 
-  let reviewRequest = 0;
-  document.getElementById("closeBibReview").onclick = () =>
-    document.getElementById("bibReview").close();
+  // ---------------------------------------------------------------- BIB review dialog
+
+  document.getElementById("closeBibReview").onclick = () => document.getElementById("bibReview").close();
   document.getElementById("bibReview").addEventListener("close", () => {
     ++reviewRequest;
   });
+
+  /** Open the review of a track's BIB: its original OCR readings on the original picture. */
   async function inspectBib(run, row) {
-    const dialog = document.getElementById("bibReview"),
-      select = document.getElementById("bibReviewReading");
-    const source = structuredClone(session.state.source),
-      request = ++reviewRequest;
+    const dialog = document.getElementById("bibReview");
+    const select = document.getElementById("bibReviewReading");
+    const info = document.getElementById("bibReviewInfo");
+    const canvas = document.getElementById("bibReviewCanvas");
+    // The source is fixed when the dialog opens; a later source change must not mix pictures.
+    const source = structuredClone(session.state.source);
+    const request = ++reviewRequest;
     const events = state.history.filter(
-      (e) =>
-        e.epoch === state.epoch &&
-        e.run_id === run &&
-        e.track_id === row.track_id &&
-        e.media_time >= row.resetAt,
+      (event) =>
+        event.epoch === state.epoch &&
+        event.run_id === run &&
+        event.track_id === row.track_id &&
+        event.media_time >= row.resetAt,
     );
-    let readings = events.filter((e) => e.type === "bib_reading");
-    const info = document.getElementById("bibReviewInfo"),
-      canvas = document.getElementById("bibReviewCanvas");
+
     canvas.hidden = true;
     select.replaceChildren();
     info.textContent = "Lesungen werden geladen …";
-    document.getElementById("bibReviewTitle").textContent =
-      `BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
-    const confirmations = events.filter((e) => e.type === "bib_plausible");
-    document.getElementById("bibReviewState").textContent =
-      `${row.snapshot?.active === false ? "Letzter gespeicherter" : "Beim Öffnen bekannter"} BIB-Stand: ${row.decision?.leader ?? "—"} · ${row.status} · bekannt ab ${value(row.decision?.known_at, " s")}. ${confirmations.length ? "Bestätigung(en): " + confirmations.map((e) => `${e.bib} ab ${value(e.known_at, " s")}`).join("; ") : "Keine separate Bestätigung im verfügbaren Ereignisverlauf."}`;
+    document.getElementById("bibReviewTitle").textContent = `BIB ${row.number ?? "—"} · Track T${row.track_id} prüfen`;
+    const confirmations = events.filter((event) => event.type === "bib_plausible");
+    document.getElementById("bibReviewState").textContent = bibReviewState(row, confirmations);
     if (!dialog.open) dialog.showModal();
-    if (!readings.length) {
-      try {
-        const detail = await get(
-          `/api/v1/tracks/${row.track_id}?run_id=${encodeURIComponent(run)}`,
-        );
-        readings = (detail.readings || []).filter((r) => r.media_time >= row.resetAt);
-      } catch {
-        /* An expired track is explicit below, never replaced by current evidence. */
-      }
-    }
+
+    const readings = await originalReadings(run, row, events);
     if (request !== reviewRequest || !dialog.open) return;
     if (!readings.length) {
-      info.textContent =
-        "Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";
+      info.textContent = "Keine ursprüngliche OCR-Lesung mehr abrufbar. Historie/Export bzw. gespeicherte Laufdaten prüfen.";
       return;
     }
     for (const [index, reading] of readings.entries()) {
-      const option = document.createElement("option");
-      option.value = index;
-      option.textContent = `${reading.number} · Bild ${value(reading.media_time, " s")} · OCR ${value(reading.score)}`;
-      select.append(option);
+      const label = `${reading.number} · Bild ${formatNumber(reading.media_time, " s")} · OCR ${formatNumber(reading.score)}`;
+      el("option", label, select).value = index;
     }
-    let selected = readings.findLastIndex((r) => r.number === row.number);
-    select.value = String(selected < 0 ? readings.length - 1 : selected);
-    select.onchange = async () => {
-      const token = ++reviewRequest,
-        reading = readings[Number(select.value)];
-      canvas.hidden = true;
-      info.textContent = "Originalbild wird geladen …";
-      const cached = state.reviewFrames.get(
-        JSON.stringify([run, Math.round(reading.media_time * 1000)]),
-      );
-      let objectUrl = null;
-      try {
-        let imageUrl, sourceWidth, sourceHeight;
-        if (cached) imageUrl = "data:image/jpeg;base64," + cached.image;
-        else if (source.kind === "file") {
-          const metadata = await api(`info?path=${encodeURIComponent(source.value)}`);
-          sourceWidth = metadata.width;
-          sourceHeight = metadata.height;
-          const time = reading.media_time - (source.pts_offset || 0);
-          if (!Number.isFinite(time) || time < 0) throw Error("Ungültiger Originalzeitpunkt.");
-          const response = await fetch(
-            `/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`,
-          );
-          if (!response.ok)
-            throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
-          objectUrl = URL.createObjectURL(await response.blob());
-          imageUrl = objectUrl;
-        } else
-          throw Error(
-            "Kein gespeichertes Analysebild dieses RTSP-Zeitpunkts vorhanden. Eine Livequelle ist nicht rückspulbar; vorhandene Aufzeichnung verwenden.",
-          );
-        const picture = new Image();
-        picture.src = imageUrl;
-        await picture.decode();
-        if (token !== reviewRequest || !dialog.open) return;
-        canvas.width = picture.naturalWidth;
-        canvas.height = picture.naturalHeight;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(picture, 0, 0);
-        // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
-        const width = cached ? picture.naturalWidth : sourceWidth || picture.naturalWidth;
-        const height = cached ? picture.naturalHeight : sourceHeight || picture.naturalHeight;
-        const box = (bbox, color, label) => {
-          if (!Array.isArray(bbox) || bbox.length !== 4 || !bbox.every(Number.isFinite)) return;
-          const [x1, y1, x2, y2] = bbox,
-            x = canvas.width / width,
-            y = canvas.height / height;
-          ctx.strokeStyle = color;
-          ctx.fillStyle = color;
-          ctx.lineWidth = 3;
-          ctx.font = "18px sans-serif";
-          ctx.strokeRect(x1 * x, y1 * y, (x2 - x1) * x, (y2 - y1) * y);
-          ctx.fillText(label, x1 * x, Math.max(20, y1 * y - 5));
-        };
-        const person = cached?.tracks?.find((t) => t.track_id === row.track_id);
-        if (person) box(person.bbox, "#5beba8", `T${row.track_id}`);
-        box(reading.region, "#ffb64d", `OCR ${reading.number} → T${row.track_id}`);
-        canvas.hidden = false;
-        info.textContent = `Original-Lesung ${reading.number} · Bild ${value(reading.media_time, " s")} · bekannt ${value(reading.known_at, " s")} · Zuordnung ${reading.reason || "nicht dokumentiert"}. ${cached ? "Empfangenes Analysebild." : "Originaldatei am OCR-Zeitpunkt (Seek, nicht garantiert bildgenau)."} ${person ? "Personenbox dieses Bilds markiert." : "Keine historische Personenbox verfügbar; nur dokumentierte OCR-Fläche markiert, sofern vorhanden."}`;
-      } catch (error) {
-        if (token === reviewRequest) info.textContent = error.message;
-      } finally {
-        if (objectUrl) URL.revokeObjectURL(objectUrl);
-      }
-    };
+    // Start with the latest reading of the shown number.
+    const matching = readings.findLastIndex((reading) => reading.number === row.number);
+    select.value = String(matching < 0 ? readings.length - 1 : matching);
+    select.onchange = () => showReading(run, row, source, readings[Number(select.value)]);
     await select.onchange();
   }
+
+  /** OCR readings of the track since its last identity reset: from the history, else from the track API. */
+  async function originalReadings(run, row, events) {
+    const readings = events.filter((event) => event.type === "bib_reading");
+    if (readings.length) return readings;
+    try {
+      const detail = await get(`/api/v1/tracks/${row.track_id}?run_id=${encodeURIComponent(run)}`);
+      return (detail.readings || []).filter((reading) => reading.media_time >= row.resetAt);
+    } catch {
+      // An expired track is explicit in the dialog, never replaced by current evidence.
+      return [];
+    }
+  }
+
+  /**
+   * Picture for a reading: a received analysis picture, else the original file at
+   * the OCR time. A live RTSP source cannot be rewound. Box coordinates refer to
+   * `width` × `height` source pixels.
+   */
+  async function evidencePicture(run, source, reading) {
+    const cached = state.reviewFrames.get(frameKey(run, reading.media_time));
+    if (cached) return { url: "data:image/jpeg;base64," + cached.image, cached };
+    if (source.kind !== "file") {
+      throw Error(
+        "Kein gespeichertes Analysebild dieses RTSP-Zeitpunkts vorhanden. Eine Livequelle ist nicht rückspulbar; vorhandene Aufzeichnung verwenden.",
+      );
+    }
+    const metadata = await api(`info?path=${encodeURIComponent(source.value)}`);
+    const time = reading.media_time - (source.pts_offset || 0);
+    if (!Number.isFinite(time) || time < 0) throw Error("Ungültiger Originalzeitpunkt.");
+    const response = await fetch(`/api/v1/capture/frame.jpg?path=${encodeURIComponent(source.value)}&time=${time}`);
+    if (!response.ok) throw Error("Originalbild nicht abrufbar (Datei fehlt oder Bildlücke).");
+    return {
+      url: URL.createObjectURL(await response.blob()),
+      objectUrl: true,
+      width: metadata.width,
+      height: metadata.height,
+    };
+  }
+
+  async function showReading(run, row, source, reading) {
+    const dialog = document.getElementById("bibReview");
+    const info = document.getElementById("bibReviewInfo");
+    const canvas = document.getElementById("bibReviewCanvas");
+    const token = ++reviewRequest;
+    canvas.hidden = true;
+    info.textContent = "Originalbild wird geladen …";
+    let evidence = null;
+    try {
+      evidence = await evidencePicture(run, source, reading);
+      const picture = new Image();
+      picture.src = evidence.url;
+      await picture.decode();
+      if (token !== reviewRequest || !dialog.open) return;
+      const person = evidence.cached?.tracks?.find((track) => track.track_id === row.track_id);
+      drawEvidence(canvas, picture, evidence, [
+        person && [person.bbox, "#5beba8", `T${row.track_id}`],
+        [reading.region, "#ffb64d", `OCR ${reading.number} → T${row.track_id}`],
+      ]);
+      canvas.hidden = false;
+      const pictureText = evidence.cached
+        ? "Empfangenes Analysebild."
+        : "Originaldatei am OCR-Zeitpunkt (Seek, nicht garantiert bildgenau).";
+      const personText = person
+        ? "Personenbox dieses Bilds markiert."
+        : "Keine historische Personenbox verfügbar; nur dokumentierte OCR-Fläche markiert, sofern vorhanden.";
+      info.textContent =
+        `Original-Lesung ${reading.number} · Bild ${formatNumber(reading.media_time, " s")} · ` +
+        `bekannt ${formatNumber(reading.known_at, " s")} · Zuordnung ${reading.reason || "nicht dokumentiert"}. ` +
+        `${pictureText} ${personText}`;
+    } catch (error) {
+      if (token === reviewRequest) info.textContent = error.message;
+    } finally {
+      if (evidence?.objectUrl) URL.revokeObjectURL(evidence.url);
+    }
+  }
+
+  /** Draw the picture and labelled boxes ([bbox, color, label] or empty entries). */
+  function drawEvidence(canvas, picture, evidence, boxes) {
+    canvas.width = picture.naturalWidth;
+    canvas.height = picture.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(picture, 0, 0);
+    // File previews are scaled to 1280 px; evidence coordinates refer to source pixels.
+    const width = evidence.cached ? picture.naturalWidth : evidence.width || picture.naturalWidth;
+    const height = evidence.cached ? picture.naturalHeight : evidence.height || picture.naturalHeight;
+    const scaleX = canvas.width / width;
+    const scaleY = canvas.height / height;
+    for (const box of boxes) {
+      if (!box) continue;
+      const [bbox, color, label] = box;
+      if (!Array.isArray(bbox) || bbox.length !== 4 || !bbox.every(Number.isFinite)) continue;
+      const [x1, y1, x2, y2] = bbox;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.font = "18px sans-serif";
+      ctx.strokeRect(x1 * scaleX, y1 * scaleY, (x2 - x1) * scaleX, (y2 - y1) * scaleY);
+      ctx.fillText(label, x1 * scaleX, Math.max(20, y1 * scaleY - 5));
+    }
+  }
+
+  // ---------------------------------------------------------------- observation history
 
   function renderHistory() {
     const list = sessionEl("observations");
@@ -913,7 +849,8 @@ startStage({
     const history = state.history.filter((row) => row.source_id === state.latest?.source.id);
     const total = history.length;
     const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
-    state.page = sessionEl("follow").checked ? lastPage : Math.min(state.page, lastPage);
+    const follow = sessionEl("follow").checked;
+    state.page = follow ? lastPage : Math.min(state.page, lastPage);
     const first = state.page * PAGE_SIZE;
     sessionEl("previous").disabled = state.page === 0;
     sessionEl("next").disabled = state.page >= lastPage;
@@ -926,120 +863,12 @@ startStage({
     }
     const fragment = document.createDocumentFragment();
     for (const row of history.slice(first, first + PAGE_SIZE)) {
-      const item = document.createElement("li");
-      item.className = row.type;
-      const title = document.createElement("strong");
-      title.textContent = row.title;
-      item.appendChild(title);
-      const candidates = (row.candidates || [])
-        .map((c) => `${c[0]}: ${c[1]} Bilder, Stütze ${value(c[2])}`)
-        .join("; ");
-      const lines = [
-        `${row.recorded_at} · ${row.track_id === null ? "Laufende" : `Track T${row.track_id}`} · #${row.sequence}`,
-        `Bild ${value(row.media_time, " s")} · bekannt ${value(row.known_at, " s")}`,
-        row.type === "bib_reading"
-          ? `OCR-Score ${value(row.score)} · ${row.producer} · Zuordnung ${row.reason} (Query T${row.query_track_id})`
-          : candidates,
-        `Abschnitt ${row.run_id} · Instanz ${row.epoch}`,
-      ];
-      for (const line of lines.filter(Boolean)) {
-        const text = document.createElement("small");
-        text.textContent = line;
-        item.appendChild(text);
-      }
-      fragment.appendChild(item);
+      const item = el("li", undefined, fragment, row.type);
+      el("strong", row.title, item);
+      for (const line of historyLines(row)) el("small", line, item);
     }
     list.replaceChildren(fragment);
-    list.scrollTop = sessionEl("follow").checked ? list.scrollHeight : scrollTop;
-  }
-
-  function renderStatus(status) {
-    state.latest = status;
-    const source = status.source;
-    const telemetry = status.telemetry;
-    // A retained telemetry row from an ended run is not current throughput.
-    const current = source.connected && telemetry?.run_id === source.run_id ? telemetry : null;
-    const jobs = current?.jobs;
-    sessionEl("version").textContent = `v${status.version}`;
-    sessionEl("connection").textContent =
-      `${messages[source.state] || source.state} · ${source.id}`;
-    sessionEl("source-error").hidden = !source.error;
-    sessionEl("source-error").textContent = source.error || "";
-    renderConfiguration(status);
-    renderResources(status);
-    const metrics = [
-      ["Analyse", value(current?.analysis?.fps, " Bilder/s")],
-      ["Quelle", value(current?.source?.fps_received, " Bilder/s")],
-      ["Analyseabstand", value(current?.analysis?.lag_s, " s")],
-      ["OCR-Rückstand", value(jobs?.oldest_pending_s, " s")],
-      [
-        "Wartende Aufträge",
-        jobs ? String(Object.values(jobs.pending).reduce((a, b) => a + b, 0)) : "—",
-      ],
-      ["Neuverbindungen", String(source.reconnects)],
-      ["Letzter Frame (UTC)", source.last_frame_at || "—"],
-      ["Abschnitt", source.run_id || "Noch kein Abschnitt"],
-      [
-        "RTSP-Monitor",
-        status.monitoring.enabled ? status.monitoring.state || "startet" : "ausgeschaltet",
-      ],
-    ];
-    renderValues("metrics", metrics);
-    const essential = document.getElementById("essentialStatus");
-    essential.replaceChildren();
-    for (const [label, text] of [
-      [
-        "Analyse",
-        session.state?.capture_enabled && session.state?.connected
-          ? value(current?.analysis?.fps, " Bilder/s")
-          : "pausiert",
-      ],
-      ["OCR wartet", jobs ? String(Object.values(jobs.pending).reduce((a, b) => a + b, 0)) : "—"],
-    ]) {
-      const cell = document.createElement("div"),
-        dt = document.createElement("dt"),
-        dd = document.createElement("dd");
-      dt.textContent = label;
-      dd.textContent = text;
-      cell.append(dt, dd);
-      essential.append(cell);
-    }
-  }
-
-  async function poll() {
-    try {
-      const status = await get("/api/v1/status");
-      renderStatus(status);
-    } catch {
-      sessionEl("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
-      sessionEl("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
-      sessionEl("metrics").textContent = "Keine aktuelle Analysetelemetrie";
-    }
-    try {
-      await pollTrackSnapshots();
-    } catch {
-      notice(
-        "Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt.",
-      );
-    }
-    try {
-      // Bound each polling turn, while still draining bursts without losing the cursor.
-      for (let page = 0; page < 10; page++) {
-        const packet = await get(
-          `/api/v1/events?limit=1000${state.cursor ? `&since=${encodeURIComponent(state.cursor)}` : ""}`,
-        );
-        accept(packet);
-        if (!packet.more) break;
-      }
-      sessionEl("event-error").hidden = true;
-      renderHistory();
-      renderRecent();
-    } catch {
-      sessionEl("event-error").hidden = false;
-      sessionEl("event-error").textContent =
-        "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
-    }
-    setTimeout(poll, 1000);
+    list.scrollTop = follow ? list.scrollHeight : scrollTop;
   }
 
   sessionEl("previous").addEventListener("click", () => {
@@ -1054,37 +883,43 @@ startStage({
   });
   sessionEl("follow").addEventListener("change", renderHistory);
   sessionEl("export").addEventListener("click", () => {
-    const url = URL.createObjectURL(
-      new Blob(
-        [
-          JSON.stringify(
-            {
-              cursor: state.cursor,
-              notices: [...state.notices],
-              observations: state.history,
-              track_snapshots: [...state.trackSnapshots.values()],
-              run_contexts: [...state.runContexts.values()],
-              unrestricted_runs: [...state.unrestrictedRuns].map(([run_id, config_version]) => ({
-                run_id,
-                config_version,
-              })),
-              observed_relevance: [...state.relevance].map(([key, relevance]) => {
-                const [run_id, track_id, milliseconds] = JSON.parse(key);
-                return { run_id, track_id, media_time: milliseconds / 1000, relevance };
-              }),
-            },
-            null,
-            2,
-          ),
-        ],
-        { type: "application/json" },
-      ),
-    );
-    const link = document.createElement("a");
+    const json = JSON.stringify(observationExport(state), null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = el("a");
     link.href = url;
     link.download = "race-vision-beobachtungen.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+
+  // ---------------------------------------------------------------- polling
+
+  /** Status, track snapshots and events once a second; each part fails on its own. */
+  async function poll() {
+    try {
+      renderStatus(await get("/api/v1/status"));
+    } catch {
+      sessionEl("connection").textContent = "Dienst nicht erreichbar · erneuter Versuch folgt";
+      sessionEl("resources").textContent = "Keine aktuellen Messwerte · Dienst nicht erreichbar";
+      sessionEl("metrics").textContent = "Keine aktuelle Analysetelemetrie";
+    }
+    try {
+      await pollTrackSnapshots();
+    } catch {
+      notice("Trackdetails vorübergehend nicht erreichbar; fehlende Relevanz wird nicht geschätzt.");
+    }
+    try {
+      await pollEvents();
+      sessionEl("event-error").hidden = true;
+      renderHistory();
+      renderRecent();
+    } catch {
+      sessionEl("event-error").hidden = false;
+      sessionEl("event-error").textContent =
+        "Ereignisse vorübergehend nicht erreichbar. Der nächste Abruf setzt am letzten Cursor fort.";
+    }
+    setTimeout(poll, 1000);
+  }
+
   poll();
 })();

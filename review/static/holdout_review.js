@@ -1,27 +1,22 @@
-/* Holdout-Review -----------------------------------------------------------
+/* Holdout-Review: mode of the judgement page (judge.js) --------------------
 
-   Eigenstaendige Seite wie die BIB-Box-Annotation: eine feste, verblindete
-   Stichprobe von Tracks wird Schritt fuer Schritt beurteilt. Der Server
+   Eine feste, verblindete Stichprobe von Tracks wird Schritt fuer Schritt
+   beurteilt; Liste, Blaettern, Sprung und Bemerkung gehoeren judge.js. Der Server
    schickt weder Schicht, automatische Rolle noch Segment mit. Die
    Groessenleiter erscheint nur, wenn die BIB derselben Person im besten Bild
    mindestens sichtbar war. */
 
 
 const hr = {
-  items: [],
   questions: {},
   ladderOptions: {},
   usableBib: [],
-  index: 0,
   large: 0,       // Index des gross gezeigten Bildes
+  shown: -1,      // Position, fuer die hr.large gilt
   progress: {},
 };
 
 const MEDIA = "/media-holdout-review/";
-
-function current() {
-  return hr.items[hr.index] || null;
-}
 
 function answers(item) {
   return (item.judgement && item.judgement.answers) || {};
@@ -39,17 +34,16 @@ async function load() {
       " – zuerst review/holdout_review_sample.py ausführen.";
     return;
   }
-  hr.items = data.items;
+  judge.items = data.items;
   hr.questions = data.questions;
   hr.ladderOptions = data.ladder_options;
   hr.usableBib = data.usable_bib;
   hr.progress = data.progress;
   // Direktlink wie bei der Annotation: /holdout-review?item=<szene>/track-NNNN
   const wanted = new URLSearchParams(location.search).get("item");
-  const linked = wanted ? hr.items.findIndex((i) => i.item_id === wanted) : -1;
-  const open = hr.items.findIndex((i) => !(i.judgement && i.judgement.complete));
-  hr.index = linked >= 0 ? linked : (open >= 0 ? open : 0);
-  show();
+  const linked = wanted ? judge.items.findIndex((i) => i.item_id === wanted) : -1;
+  const open = judge.items.findIndex(isOpen);
+  goTo(linked >= 0 ? linked : Math.max(0, open));
 }
 
 /* ------------------------------------------------------------ Anzeige */
@@ -205,13 +199,14 @@ function renderQuestions(item) {
 function renderProgress() {
   const p = hr.progress;
   $("ann-progress").textContent =
-    `Track ${hr.index + 1} von ${hr.items.length} · vollständig beurteilt ${p.complete} · ` +
+    `Track ${judge.index + 1} von ${judge.items.length} · vollständig beurteilt ${p.complete} · ` +
     `angefangen ${p.started - p.complete} · offen ${p.open}`;
 }
 
 function show() {
   const item = current();
   if (!item) return;
+  if (hr.shown !== judge.index) { hr.large = 0; hr.shown = judge.index; }
   hr.large = Math.min(hr.large, Math.max(0, item.frames.length - 1));
   const j = item.judgement;
   const context = $("hr-context");
@@ -226,7 +221,7 @@ function show() {
   link.rel = "noopener";
   link.textContent = "Videostelle öffnen";
   context.appendChild(link);
-  $("hr-note").value = (j && j.note) || "";
+  $("judge-note").value = (j && j.note) || "";
   renderFrames(item);
   renderLarge(item);
   renderQuestions(item);
@@ -239,7 +234,7 @@ function show() {
 async function save(item, newAnswers) {
   try {
     const res = await request("/api/holdout-review/judge", {
-      item_id: item.item_id, answers: newAnswers, note: $("hr-note").value,
+      item_id: item.item_id, answers: newAnswers, note: $("judge-note").value,
     });
     item.judgement = res.judgement;
     hr.progress = res.progress;
@@ -267,30 +262,11 @@ function answerLadder(frameId, value) {
   save(item, next);
 }
 
-function goTo(delta) {
-  const target = hr.index + delta;
-  if (target < 0 || target >= hr.items.length) return;
-  hr.index = target;
-  hr.large = 0;
-  show();
+function isOpen(item) {
+  return !(item.judgement && item.judgement.complete);
 }
 
-$("hr-prev").addEventListener("click", () => goTo(-1));
-$("hr-next").addEventListener("click", () => goTo(1));
-$("hr-next-open").addEventListener("click", () => {
-  const n = hr.items.length;
-  for (let step = 1; step <= n; step++) {
-    const i = (hr.index + step) % n;
-    if (!(hr.items[i].judgement && hr.items[i].judgement.complete)) {
-      hr.index = i;
-      hr.large = 0;
-      show();
-      return;
-    }
-  }
-  alert("Alle Tracks sind vollständig beurteilt.");
-});
-$("hr-clear").addEventListener("click", async () => {
+async function clear() {
   const item = current();
   if (!item || !item.judgement) return;
   if (!confirm("Urteil für diesen Track zurücksetzen?")) return;
@@ -302,32 +278,18 @@ $("hr-clear").addEventListener("click", async () => {
     alert("Zurücksetzen fehlgeschlagen: " + err.message);
   }
   show();
-});
-function jump() {
-  const n = parseInt($("hr-jump").value, 10);
-  if (!Number.isFinite(n) || n < 1 || n > hr.items.length) return;
-  hr.index = n - 1;
-  hr.large = 0;
-  show();
 }
-$("hr-jump-go").addEventListener("click", jump);
-$("hr-jump").addEventListener("keydown", (event) => {
-  if (event.key === "Enter") { event.preventDefault(); jump(); }
-});
-$("hr-note").addEventListener("change", () => {
-  const item = current();
-  if (item) save(item, answers(item));
-});
 
 window.addEventListener("resize", () => {
   const item = current();
   if (item) renderLarge(item);
 });
 
-document.addEventListener("keydown", (event) => {
-  if (ignoreKey(event)) return;
-  if (event.key === "ArrowRight") { event.preventDefault(); goTo(1); }
-  else if (event.key === "ArrowLeft") { event.preventDefault(); goTo(-1); }
+startJudge({
+  name: "holdout", title: "Holdout-Review", load, show, isOpen, clear,
+  saveNote: () => { const item = current(); if (item) save(item, answers(item)); },
+  findKey: (id) => judge.items.findIndex((i) => i.item_id === id),
+  allDone: "Alle Tracks sind vollständig beurteilt.", nextOpenLabel: "nächster offener Track",
+  hint: "←/→: Track zurück/vor · alles andere per Klick",
+  jumpHint: "Tracknummer oder Item-ID; als Link: /holdout-review?item=<szene>/track-NNNN",
 });
-
-load();

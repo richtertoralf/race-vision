@@ -11,8 +11,14 @@ Evaluationsmaterial, keine Eingabe der Pipeline.
 | Seite | Zweck | Primärer Ort der Details |
 |---|---|---|
 | `/` Videosichtung | Videos bewerten und markieren; bei vorhandenen Laufdaten zusätzlich Track Review | dieses Dokument, [GROUND_TRUTH_REVIEW.md](../docs/GROUND_TRUTH_REVIEW.md) |
-| `/annotate` | BIB-Boxen auf M3-Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
-| `/holdout-review` | verblindeter Review einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
+| `/annotate` | Urteilsseite, Modus BIB-Box-Annotation: BIB-Boxen auf Crops einer Arbeitsliste zeichnen | [BIB_DATASET.md](../docs/BIB_DATASET.md) |
+| `/holdout-review` | Urteilsseite, Modus Holdout-Review: verblindete Fragen zu einer Holdout-Stichprobe | [HOLDOUT_V1.md](../docs/HOLDOUT_V1.md) |
+
+`/annotate` und `/holdout-review` sind eine Seite (`judge.html`, Rahmen
+`judge.js`): Liste, Position, Fortschritt, Blättern, „nächstes offenes“,
+Sprung („Direkt zu“: Nummer oder Schlüssel), Bemerkung und ←/→ sind
+gemeinsam; das Modusskript (`annotate.js` beziehungsweise `holdout_review.js`)
+zeigt und speichert ein Element. Datenformate und API sind je Modus unverändert.
 
 **Gemeinsame Dateien:** `racevision/static/common.js` (Elementzugriff,
 Elementbau, JSON-Anfragen, Zeitformat, Tastenschutz) und
@@ -205,7 +211,7 @@ Debugzustände und menschliche Labels gehören nicht in den Beobachtungsvertrag.
 
 ## BIB-Box-Annotation
 
-Eigene Seite unter `/annotate`. Sie zeigt die Bilder aus
+Modus der Urteilsseite unter `/annotate`. Sie zeigt die Bilder aus
 `review/annotation_worklist.json` nacheinander; Boxen werden direkt im Bild
 gezogen, verschoben und in der Größe verändert. Der Zustand eines Bildes ist
 `boxes`, `no_bib_visible` oder `unclear`; gespeichert wird in
@@ -240,7 +246,7 @@ Annotationsregeln, Arbeitsliste und die Aufbereitung zum Datensatz:
 
 ## Holdout-Review
 
-Eigene Seite unter `/holdout-review`, unabhängig von der Videosichtung. Sie
+Modus der Urteilsseite unter `/holdout-review`, unabhängig von der Videosichtung. Er
 dient der Verlustrechnung eines Holdout-Laufs: Wie viele geometrisch geeignete
 Tracks, die an der Rolle oder am Lifecycle scheitern, sind Athleten mit
 sichtbarer Startnummer – und ab welcher Größe ist die Startnummer derselben

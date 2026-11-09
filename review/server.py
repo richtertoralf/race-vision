@@ -406,10 +406,9 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/":
             self.serve_static("index.html")
-        elif path == "/annotate":
-            self.serve_static("annotate.html")
-        elif path == "/holdout-review":
-            self.serve_static("holdout_review.html")
+        elif path in ("/annotate", "/holdout-review"):
+            # One judgement page; judge.js loads the mode script for the route.
+            self.serve_static("judge.html")
         elif path == "/api/holdout-review":
             self.api_holdout_review()
         elif path.startswith("/media-holdout-review/"):

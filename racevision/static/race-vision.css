@@ -284,6 +284,7 @@ body:where(.review) { display: flex; line-height: 1.45; }
 #ann-overlay { position: absolute; inset: 0; cursor: crosshair; }
 #ann-context { margin-top: 8px; }
 #ann-side { display: grid; grid-template-columns: 290px 290px; gap: 0 16px; align-content: start; flex: 0 0 auto; }
+#ann-side.single { grid-template-columns: 290px; }
 .ann-box { cursor: move; }
 .ann-handle { position: absolute; width: 10px; height: 10px; margin: -5px; background: var(--accent); border: 1px solid #041014; border-radius: 50%; }
 .ann-handle-nw { top: 0; left: 0; cursor: nwse-resize; }

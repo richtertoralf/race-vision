@@ -19,10 +19,12 @@ const testRuns = {
 };
 
 /** Stored runs that belong to the selected file and can be shown as overlay. */
-const overlayCandidates = () => runsForFile(testRuns.all, $("sourcePath").value, media.video?.bytes);
+const overlayCandidates = () =>
+  runsForFile(testRuns.all, $("sourcePath").value, media.video?.bytes);
 
 /** Position shown on the stage: the player while it is visible, else the still image. */
-const shownPosition = () => ($("player").hidden ? Number($("previewTime").value) : $("player").currentTime);
+const shownPosition = () =>
+  $("player").hidden ? Number($("previewTime").value) : $("player").currentTime;
 
 // ---------------------------------------------------------------- overlay of a stored run
 
@@ -98,7 +100,8 @@ class RunOverlay {
     const view = overlayView(this.run, this.sample, seconds, overlayCandidates().length > 0);
     $("overlayStatus").textContent = view.status;
     // Redraw only on a change; this runs on every animation frame during playback.
-    if (view.tracks !== media.tracks && (media.tracks.length || view.tracks.length)) showTracks(view.tracks);
+    if (view.tracks !== media.tracks && (media.tracks.length || view.tracks.length))
+      showTracks(view.tracks);
   }
 
   /** Paint, and fetch the sample for this position when one is due. */
@@ -171,7 +174,8 @@ $("overlayStart").onclick = safely(async () => {
 // Follow the displayed media clock; RunOverlay keeps the request rate bounded.
 function overlayTick() {
   const player = $("player");
-  if (!player.hidden && !player.seeking && media.pendingSeek === null) overlay.update(player.currentTime);
+  if (!player.hidden && !player.seeking && media.pendingSeek === null)
+    overlay.update(player.currentTime);
   requestAnimationFrame(overlayTick);
 }
 requestAnimationFrame(overlayTick);
@@ -268,7 +272,11 @@ async function showRun(id) {
   $("metrics").replaceChildren();
   table($("metrics"), ["Kennzahl", "Wert"], metricRows(run));
   $("tracks").replaceChildren();
-  table($("tracks"), ["Track", "Bereich", "Relevanz im Verlauf", "Linienereignisse"], trackRows(run));
+  table(
+    $("tracks"),
+    ["Track", "Bereich", "Relevanz im Verlauf", "Linienereignisse"],
+    trackRows(run),
+  );
 
   // The result slider runs in media time of the analysed section.
   $("resultTime").min = run.source_start + run.start;
@@ -311,7 +319,11 @@ function renderMessages(run) {
   $("messages").replaceChildren();
   for (const message of run.messages) {
     const row = el("div", undefined, $("messages"), "message");
-    el("strong", `BIB ${message.number} · Track ${message.track_id} · ${message.media_time.toFixed(3)} s`, row);
+    el(
+      "strong",
+      `BIB ${message.number} · Track ${message.track_id} · ${message.media_time.toFixed(3)} s`,
+      row,
+    );
     el("button", "Bild ansehen", row).onclick = safely(() => resultFrame(message.media_time));
     reviewControls(
       row,
@@ -349,7 +361,11 @@ function renderComparison(comparison) {
     ["In B zeitlich nicht wiedergefunden", "Referenzurteil", "Einordnung"],
     missingRows(comparison.missing_candidates),
   );
-  el("p", `Visuell bestätigte verlorene richtige Meldungen: ${comparison.verified_lost_correct_messages}`, container);
+  el(
+    "p",
+    `Visuell bestätigte verlorene richtige Meldungen: ${comparison.verified_lost_correct_messages}`,
+    container,
+  );
 
   // Messages of A confirmed as correct can be checked for loss in B.
   for (const message of comparison.a.messages) {

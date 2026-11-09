@@ -327,3 +327,163 @@ test("live overlay status", () => {
   assert.ok(logic.liveOverlayStatus({ capture_enabled: false, config_version: "v" }).startsWith("Erfassung pausiert"));
   assert.ok(logic.liveOverlayStatus({ capture_enabled: false }).startsWith("Quelle bereit"));
 });
+
+// ---------------------------------------------------------------- observations
+
+test("number, memory and job formatting", () => {
+  assert.equal(logic.formatNumber(1.005, " s"), "1.00 s");
+  assert.equal(logic.formatNumber(undefined, " s"), "—");
+  assert.equal(logic.formatMemory(2 * 1024 ** 3), "2.00 GiB");
+  assert.equal(logic.formatMemory(null), "—");
+  assert.equal(logic.pendingJobCount({ pending: { base: 2, reserve: 3 } }), "5");
+  assert.equal(logic.pendingJobCount(undefined), "—");
+});
+
+test("display address hides credentials and names the protocol", () => {
+  assert.deepEqual(logic.displayAddress({ kind: "rtsp", url: "rtsp://user:***@cam.local/live" }), {
+    address: "rtsp://***:***@cam.local:554/live", protocol: "RTSP",
+  });
+  assert.deepEqual(logic.displayAddress({ kind: "rtsp", url: "rtsp://cam.local:8554/x", port: 9 }).address, "rtsp://cam.local:8554/x");
+  assert.deepEqual(logic.displayAddress({ kind: "rtsp", url: null }), { address: "Nicht verfügbar", protocol: "RTSP" });
+  assert.deepEqual(logic.displayAddress({ kind: "file", url: "/v/a.mp4" }), { address: "/v/a.mp4", protocol: "DATEI" });
+});
+
+test("event titles show corrections and status changes", () => {
+  assert.equal(logic.eventTitle({ type: "track_started" }), "Track begonnen");
+  assert.equal(logic.eventTitle({ type: "bib_reading", number: 42, mode: "test" }), "[TEST] Lesung 42");
+  assert.equal(logic.eventTitle({ type: "bib_plausible", bib: 7 }), "BIB 7 · plausible (Modellregel)");
+  assert.equal(logic.eventTitle({ type: "run_ended", reason: "paused" }), "Erfassungsabschnitt beendet · paused");
+  const changed = { type: "bib_candidates_changed", leader: 12, status: "plausible" };
+  assert.equal(logic.eventTitle(changed, undefined), "BIB 12 · plausible");
+  assert.equal(logic.eventTitle(changed, { leader: 21, status: "unresolved" }), "Korrektur 21 → 12 · plausible");
+  assert.equal(logic.eventTitle(changed, { leader: 12, status: "unresolved" }), "BIB 12 · plausible · Status unresolved → plausible");
+  assert.equal(logic.eventTitle({ ...changed, leader: null }, { leader: null, status: "plausible" }), "BIB — · plausible");
+  assert.ok(logic.HISTORY_EVENTS.includes("track_identity_reset"));
+});
+
+test("history lines", () => {
+  const reading = {
+    type: "bib_reading", recorded_at: "t0", track_id: 3, sequence: 9, media_time: 1.5, known_at: 2,
+    score: 0.9, producer: "ocr", reason: "inside", query_track_id: 3, run_id: "r", epoch: "e",
+  };
+  assert.deepEqual(logic.historyLines(reading), [
+    "t0 · Track T3 · #9", "Bild 1.50 s · bekannt 2.00 s", "OCR-Score 0.90 · ocr · Zuordnung inside (Query T3)", "Abschnitt r · Instanz e",
+  ]);
+  const ended = { type: "run_ended", recorded_at: "t1", track_id: null, sequence: 1, run_id: "r", epoch: "e" };
+  assert.deepEqual(logic.historyLines(ended), ["t1 · Laufende · #1", "Bild — · bekannt —", "Abschnitt r · Instanz e"]);
+  const candidates = { ...ended, type: "bib_candidates_changed", track_id: 4, candidates: [[12, 3, 0.75]] };
+  assert.equal(logic.historyLines(candidates)[2], "12: 3 Bilder, Stütze 0.75");
+});
+
+const observed = (overrides = {}) => ({
+  history: [], snapshots: new Map(), runContexts: new Map([["r1", { source_id: "s" }]]), relevance: new Map(),
+  unrestrictedRuns: new Map(), epoch: "e", sourceId: "s", mode: "test", ...overrides,
+});
+const event = (overrides) => ({ epoch: "e", source_id: "s", run_id: "r1", track_id: 1, sequence: 1, mode: "test", ...overrides });
+
+test("recent tracks combine readings, decisions and relevance", () => {
+  const relevance = new Map([[logic.relevanceKey("r1", 1, 2.5), "relevant"]]);
+  const history = [
+    event({ type: "bib_reading", number: 12, media_time: 2.0, known_at: 2.1, sequence: 1 }),
+    event({ type: "bib_candidates_changed", leader: 12, status: "unresolved", media_time: 2.5, known_at: 2.6, sequence: 2 }),
+    event({ track_id: 2, type: "track_started", sequence: 3, known_at: 1 }),
+    event({ track_id: 9, type: "bib_reading", number: 5, source_id: "other", sequence: 4 }),
+    event({ track_id: 8, type: "bib_reading", number: 5, epoch: "old", sequence: 5 }),
+  ];
+  const rows = logic.projectRecentTracks("r1", observed({ history, relevance }));
+  assert.deepEqual(rows.map((row) => row.track_id), [1, 2]);
+  const [first, second] = rows;
+  assert.equal(first.number, 12);
+  assert.equal(first.status, "unresolved");
+  assert.equal(first.hasReading, true);
+  assert.equal(first.plausible, false);
+  assert.equal(first.time, 2.5);
+  assert.equal(first.relevance, "relevant");
+  assert.equal(second.status, "no_attempt");
+  assert.equal(second.hasReading, false);
+  assert.equal(second.relevance, null);
+});
+
+test("an identity reset hides earlier readings and late work of the old identity", () => {
+  const history = [
+    event({ type: "bib_reading", number: 12, media_time: 1, sequence: 1 }),
+    event({ type: "track_identity_reset", media_time: 5, sequence: 2 }),
+    event({ type: "bib_reading", number: 13, media_time: 4, sequence: 3 }), // late, old identity
+  ];
+  const [row] = logic.projectRecentTracks("r1", observed({ history }));
+  assert.equal(row.reading, null);
+  assert.equal(row.number, undefined);
+  assert.equal(row.status, "no_attempt");
+});
+
+test("track snapshots hydrate tracks whose events left the ring", () => {
+  const snapshot = {
+    run_id: "r1", track_id: 4, readings: 2, last_seen: 9, attempts: 3,
+    bib: { leader: 33, status: "plausible", known_at: 7, candidates: [{ number: 33, last_media_time: 6.5 }] },
+  };
+  const unrestrictedRuns = new Map([["r1", "v1"]]);
+  const [row] = logic.projectRecentTracks("r1", observed({ snapshots: new Map([["k", snapshot]]), unrestrictedRuns }));
+  assert.equal(row.number, 33);
+  assert.equal(row.plausible, true);
+  assert.equal(row.time, 6.5);
+  assert.equal(row.updated, 7);
+  // Without enabled areas every track counts as relevant.
+  assert.equal(row.relevance, "relevant");
+  // A snapshot of another source is ignored.
+  const otherSource = observed({ snapshots: new Map([["k", snapshot]]), runContexts: new Map([["r1", { source_id: "x" }]]) });
+  assert.deepEqual(logic.projectRecentTracks("r1", otherSource), []);
+});
+
+test("recent filters and texts", () => {
+  const rows = [
+    { track_id: 1, plausible: true, hasReading: true, relevance: "relevant" },
+    { track_id: 2, plausible: false, hasReading: true, relevance: "unclear" },
+    { track_id: 3, plausible: false, hasReading: false, relevance: "relevant" },
+  ];
+  assert.deepEqual(logic.filterRecent(rows, "all", false).length, 3);
+  assert.deepEqual(logic.filterRecent(rows, "plausible", false).map((row) => row.track_id), [1]);
+  assert.deepEqual(logic.filterRecent(rows, "reading", false).map((row) => row.track_id), [1, 2]);
+  assert.deepEqual(logic.filterRecent(rows, "all", true).map((row) => row.track_id), [1, 3]);
+
+  const plausible = logic.recentRowText({
+    track_id: 1, mode: "test", number: 12, hasReading: true, plausible: true, status: "plausible", time: 2,
+    relevance: "relevant", decision: { leader: 12 }, reading: { number: 12 },
+  });
+  assert.deepEqual(plausible, {
+    title: "TEST · BIB 12", detail: "Track T1 · plausibel · Bild 2.00 s · relevant",
+    diagnosis: "Zahlenlesung vorhanden · plausibel nach Modellregel", reading: null,
+  });
+  const differing = logic.recentRowText({
+    track_id: 2, mode: "production", number: 12, hasReading: true, plausible: false, status: "unresolved",
+    decision: { leader: 12 }, reading: { number: 21, media_time: 3, score: 0.5 },
+  });
+  assert.equal(differing.title, "BIB 12");
+  assert.equal(differing.detail, "Track T2 · vorläufig (unresolved) · Bild — · Relevanz nicht dokumentiert");
+  assert.equal(differing.reading, "Letzte OCR-Lesung: 21 · Bild 3.00 s · Score 0.50");
+  const none = (attempts) => logic.recentRowText({ track_id: 3, hasReading: false, status: "no_attempt", snapshot: { attempts } });
+  assert.equal(none(0).diagnosis, "Kein OCR-Versuch dokumentiert");
+  assert.equal(none(4).diagnosis, "OCR versucht (4), keine zugeordnete Lesung");
+  assert.equal(none(undefined).diagnosis, "OCR-Versuche für diesen Track nicht dokumentiert");
+  assert.equal(none(0).title, "Keine Nummer gelesen");
+  assert.equal(logic.recentRowText({ track_id: 4, hasReading: true, status: "reading_only" }).detail.split(" · ")[1], "Lesung");
+});
+
+test("BIB review state and observation export", () => {
+  const row = { status: "plausible", decision: { leader: 7, known_at: 3 }, snapshot: { active: false } };
+  assert.equal(
+    logic.bibReviewState(row, [{ bib: 7, known_at: 3.5 }]),
+    "Letzter gespeicherter BIB-Stand: 7 · plausible · bekannt ab 3.00 s. Bestätigung(en): 7 ab 3.50 s",
+  );
+  assert.ok(logic.bibReviewState({ status: "no_attempt" }, []).startsWith("Beim Öffnen bekannter BIB-Stand: — · no_attempt · bekannt ab —."));
+
+  const exported = logic.observationExport({
+    cursor: "c", notices: new Set(["n"]), history: [{ a: 1 }], trackSnapshots: new Map([["k", { t: 1 }]]),
+    runContexts: new Map([["r", { run_id: "r" }]]), unrestrictedRuns: new Map([["r", "v"]]),
+    relevance: new Map([[logic.relevanceKey("r", 3, 1.2345), "relevant"]]),
+  });
+  assert.deepEqual(exported, {
+    cursor: "c", notices: ["n"], observations: [{ a: 1 }], track_snapshots: [{ t: 1 }], run_contexts: [{ run_id: "r" }],
+    unrestricted_runs: [{ run_id: "r", config_version: "v" }],
+    observed_relevance: [{ run_id: "r", track_id: 3, media_time: 1.235, relevance: "relevant" }],
+  });
+});

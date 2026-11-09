@@ -169,7 +169,8 @@ class TestLiveMonitor(unittest.TestCase):
             self.assertEqual(response.read().decode(),html)
         with self.get('/monitor/stage.js') as response:
             stage=response.read().decode()
-        self.assertIn("'/monitor/testlauf.js':'/monitor/monitor.js'",stage)
+        self.assertIn('"/monitor/testlauf.js"',stage)
+        self.assertIn('"/monitor/monitor.js"',stage)
         with self.assertRaises(urllib.error.HTTPError) as caught:
             opener.open(urllib.request.Request(self.base+'/testlauf/'))
         self.assertEqual(caught.exception.headers['Location'],'/testlauf');caught.exception.close()

@@ -202,9 +202,11 @@ const base=process.argv[2],out=process.env.GUI_TEST_OUTPUT||path.resolve(__dirna
   phase='paused';await expect(page.locator('#workflowState')).toContainText('ERFASSUNG PAUSIERT');
   await page.locator('#resetSetup').click();await expect(page.locator('#workflowState')).toContainText('QUELLE BEREIT');
  }
- await page.locator('#offlineWorkspace').click();await expect(page.locator('#offlinePanel')).toBeVisible();await expect(page.locator('#stage')).toBeVisible();
- await page.locator('#captureWorkspace').click();await expect(page.locator('#observationPanel')).toBeVisible();
+ await expect(page.locator('#observationPanel')).toBeVisible();await expect(page.locator('#offlinePanel')).toBeHidden();
  await page.setViewportSize({width:620,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(621);
+ await page.goto(base+'/testlauf');await expect(page.locator('#offlinePanel')).toBeVisible();await expect(page.locator('#stage')).toBeVisible();
+ await expect(page.locator('#observationPanel')).toBeHidden();await expect(page.locator('#sessionControls')).toBeHidden();await expect(page.locator('#openDiagnostics')).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(621);
  fs.writeFileSync(out+'/layout-results.json',JSON.stringify(layouts,null,2));expect(errors).toEqual([]);
  console.log('Monitor: four states × file/RTSP × 1920x1080/1366x768, long history, cursor/gaps/restart, source-scoped compact observations, diagnostics and export OK');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

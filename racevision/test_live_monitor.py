@@ -120,8 +120,10 @@ class TestLiveMonitor(unittest.TestCase):
         return urllib.request.urlopen(self.base + path, timeout=5)
 
     def test_static_view_and_existing_json_share_the_server(self):
-        for path, content in (("/monitor", "text/html"), ("/", "text/html"),
+        for path, content in (("/monitor", "text/html"), ("/", "text/html"), ("/testlauf", "text/html"),
+                              ("/monitor/stage.js", "text/javascript"),
                               ("/monitor/monitor.js", "text/javascript"),
+                              ("/monitor/testlauf.js", "text/javascript"),
                               ("/monitor/race-vision.css", "text/css"),
                               ("/monitor/common.js", "text/javascript")):
             with self.subTest(path=path), self.get(path) as response:
@@ -159,9 +161,18 @@ class TestLiveMonitor(unittest.TestCase):
         with self.get('/monitor') as response:
             html=response.read().decode()
         self.assertEqual(html.count('<script '),2)
-        self.assertLess(html.index('/monitor/common.js'),html.index('/monitor/monitor.js'))
+        self.assertLess(html.index('/monitor/common.js'),html.index('/monitor/stage.js'))
         with self.get('/monitor/common.js') as response:
             self.assertIn('function request(',response.read().decode())
+        # The test-run comparison is the same page; stage.js loads the page script by route.
+        with self.get('/testlauf') as response:
+            self.assertEqual(response.read().decode(),html)
+        with self.get('/monitor/stage.js') as response:
+            stage=response.read().decode()
+        self.assertIn("'/monitor/testlauf.js':'/monitor/monitor.js'",stage)
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            opener.open(urllib.request.Request(self.base+'/testlauf/'))
+        self.assertEqual(caught.exception.headers['Location'],'/testlauf');caught.exception.close()
         self.assertNotIn('/capture/capture',html)
         for name in ('capture.html','capture.js','capture.css'):
             self.assertFalse((ROOT/'racevision/static'/name).exists())

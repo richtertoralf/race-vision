@@ -2,7 +2,8 @@
 
 > Aktualisierung 2026-10-28: Der vollständige Dienst besitzt eine gemeinsame
 > Oberfläche für RTSP und lokale Dateien unter `/monitor`. Alte Capture-URLs
-> leiten dorthin weiter; Diagnose und Offline-Vergleich sind Bereiche derselben GUI. Erfassungspause lässt den Decoder
+> leiten dorthin weiter; Diagnose gehört zu derselben GUI, der Testlauf-Vergleich
+> (früher Offline-Vergleich) hat die eigene Seite `/testlauf`. Erfassungspause lässt den Decoder
 > weiterlaufen; Fortsetzung erzeugt einen neuen fachlichen Abschnitt derselben
 > Verbindung. Bedienung und aktuelle Semantik: [CAPTURE_REGIONS.md](CAPTURE_REGIONS.md),
 > API-Vertrag: [API.md](API.md#erfassungsabschnitte-betriebsmodus-und-bediener-api).

@@ -10,14 +10,16 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px system-u
 
 /* Monitor */
 body:where(.monitor) { margin: 0; height: 100dvh; display: grid; grid-template-rows: 48px 62px 30px minmax(0,1fr); overflow: hidden; }
+body:where(.monitor)[data-page=testlauf] { grid-template-rows: 48px 30px minmax(0,1fr); }
 :where(.monitor) header { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); gap: 8px; }
 :where(.monitor) header strong { font-size: 21px; }
 :where(.monitor) nav { display: flex; gap: 5px; }
 :where(.monitor) a { color: #83cfff; }
 :where(.monitor) h2 { font-size: 16px; margin: 0 0 10px; }
 :where(.monitor) h3 { font-size: 14px; }
-:where(.monitor) button { font: inherit; padding: 7px 9px; border: 1px solid #526d85; border-radius: 5px; background: #26394c; color: #fff; cursor: pointer; }
-:where(.monitor) button:hover { background: #365772; }
+:where(.monitor) button, :where(.monitor) nav a { font: inherit; padding: 7px 9px; border: 1px solid #526d85; border-radius: 5px; background: #26394c; color: #fff; cursor: pointer; }
+:where(.monitor) button:hover, :where(.monitor) nav a:hover { background: #365772; }
+:where(.monitor) nav a { text-decoration: none; }
 :where(.monitor) button:disabled { opacity: .45; cursor: default; }
 :where(.monitor) button.primary { background: #13744e; border-color: var(--ok); font-weight: 650; }
 :where(.monitor) button[aria-pressed=true], :where(.monitor) button.selected { border-color: var(--accent); background: #214764; }
@@ -72,7 +74,6 @@ body:where(.monitor) { margin: 0; height: 100dvh; display: grid; grid-template-r
 .legend span:nth-child(2) { color: var(--warn); }
 .legend span:nth-child(3) { color: #ff8888; }
 #editHint { font-size: 12px; color: var(--muted); margin: 4px 0; }
-body:where(.monitor)[data-workspace=capture] .offlineOnly { display: none!important; }
 #observationPanel { display: flex; flex-direction: column; overflow: hidden; }
 #recentObservations { list-style: none; padding: 0; margin: 8px 0; min-height: 0; overflow: auto; flex: 1; }
 #recentObservations li { padding: 10px 0; border-bottom: 1px solid var(--line); }

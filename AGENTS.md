@@ -83,6 +83,33 @@ Ausdrücklich beauftragte Aufgaben dürfen diese Schritte enthalten. Bestehende
 Benutzeränderungen und nicht zum Auftrag gehörende Dateien im Arbeitsbaum
 nicht überschreiben oder mit einchecken.
 
+## Gemeinsame Regeln
+
+Gemeinsam beschlossene Regeln (vollständig in richter-production-architecture,
+ADR-001 bis ADR-006). **Heute** beschreibt den vorhandenen Stand, **Ziel**
+eine beschlossene, noch offene Umsetzung mit Issue. Ein Ziel ist kein
+Auftrag, es nebenbei oder im Vorgriff umzusetzen.
+
+- Verwaltung heute: `race-vision --help | --version | --status | --upgrade
+  [--source] | --uninstall [--purge [--yes]] | check`. Ziel: `--check` als
+  Schreibweise neben `check`, ungültige Konfiguration mit Exit 2 (#37).
+- MediaMTX: race-vision empfängt Streams (RTSP) und darf über die
+  vorgesehenen Protokolle einen eigenen Strom veröffentlichen. MediaMTX zu
+  verwalten oder `mediamtx.yml` zu ändern gehört nicht zu seinen Aufgaben.
+- Datenanbieter: race-vision behält seine API; Konsumenten lesen sie direkt.
+  Startnummer, Zeitbezug und Unsicherheit gelten nach `docs/API.md`;
+  nichts erfinden. Die Daten sind heute flüchtig (#104).
+- Releases: Bei einem beauftragten Release erhält der `main`-Commit einen
+  unveränderlichen Tag `vX.Y.Z` und ein GitHub Release; nicht jeder Commit ist
+  ein Release. Versionsquelle und Badge ändern sich im selben Commit.
+  `--upgrade` darf weiterhin neue Commits des vorgesehenen Branches
+  übernehmen; `--version` nennt Version und Commit.
+- Oberfläche `/monitor`: Ziel sind Token-Datei und Umschalter Hell/Dunkel
+  (#107).
+- Zugang heute: keine Anmeldung. Ziel: Anmeldung für die Oberfläche, Schutz
+  der schreibenden API nach Risikobewertung.
+  Die Einzelheiten sind noch nicht entschieden; nicht im Vorgriff umsetzen.
+
 ## Dokumentationsregel
 
 - Projektdokumentation ist deutsch: README.md, AGENTS.md, `docs/*.md`,

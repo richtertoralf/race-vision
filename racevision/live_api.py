@@ -1,7 +1,9 @@
-"""REST API v1 of the live service (docs/API.md): read-only JSON over HTTP, standard library only.
+"""REST API v1 of the live service (docs/API.md): JSON over HTTP, standard library only.
 
 Consumers poll. ``/api/v1/events?since=<cursor>`` gives every change in
-knowledge order; the other endpoints give the current state. No
+knowledge order; the other endpoints give the current state. The consumer
+endpoints are read-only; the operator endpoints under ``/api/v1/capture/``
+(POST) change capture regions and the analysed source. No
 authentication: bind to a trusted network or put a proxy in front
 (docs/INSTALLATION.md).
 """

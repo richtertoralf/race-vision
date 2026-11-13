@@ -1,8 +1,11 @@
 # Race-Vision-API v1
 
 Primärer Ort für den maschinenlesbaren Vertrag des Livebetriebs
-([LIVE.md](LIVE.md)). HTTP/REST, nur lesend, JSON, Standardbibliothek
-(`racevision/live_api.py`). Die API ist der vorgesehene Integrationsweg für
+([LIVE.md](LIVE.md)). HTTP/REST, JSON, Standardbibliothek
+(`racevision/live_api.py`). Der Consumer-Vertrag ist lesend; schreibend sind
+nur die Bedienerendpunkte der Weboberfläche unter `/api/v1/capture/`
+([Bediener-API](#erfassungsabschnitte-betriebsmodus-und-bediener-api)). Die API hat keine
+Anmeldung. Die API ist der vorgesehene Integrationsweg für
 LPE und andere Consumer: Sie funktioniert gleich, ob der Consumer auf
 demselben Rechner, im selben Netz oder entfernt läuft; sie setzt keinen
 gemeinsamen Speicher, keine gemeinsamen Dateien und keine gemeinsame
@@ -20,7 +23,7 @@ Vorhanden bleiben `version`, `commit`, `branch`, `dirty` (Git/BUILD-Provenienz),
 `source.id`, die passwortmaskierte `source.url`, `source.run_id` und
 `monitoring.publish_url` (maskiert, `null` bei deaktiviertem Monitoring).
 Profil und effektive URLs sind fest für einen Dienststart; ein Reconnect
-ändert die Run-ID. API und Ereignisse bleiben nur lesend; keine aktive
+ändert die Run-ID. Consumer-Endpunkte und Ereignisse bleiben lesend; keine aktive
 Übertragung an andere Systeme. Auswahl: [Installation](INSTALLATION.md#field-baseline-eine-quelle-beobachten).
 
 Seit 0.1.3 gilt ausdrücklich die Freigabe für beobachtenden API-Konsum,

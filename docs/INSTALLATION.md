@@ -162,7 +162,7 @@ mit 2.12.1 nicht wiederholt; was mit 2.12.1 geprüft ist, steht unter
 | `/opt/race-vision` | Programm (`racevision/` ohne Tests), `race-vision`, `upgrade.sh`, `uninstall.sh`, `tools/install-lib.sh`, `VERSION`, `BUILD` (Commit, Branch, Quelle, Zeit), `.venv`, Vorlagen `config/`, `systemd/` | `root:root`, 0755 | ersetzt (mit Rollback) | entfernt |
 | `/etc/race-vision/race-vision.yml` | Betreiberkonfiguration | `root:racevision`, Verzeichnis 0750, Datei 0640 | **nie verändert** | bleibt; `--purge` entfernt |
 | `/etc/race-vision/.managed-by-race-vision` | Marker: das Verzeichnis gehört Race Vision | `root:racevision`, 0640 | bleibt | wie oben |
-| `/var/lib/race-vision` | `runs/<run_id>/` (Laufdaten), `cache/huggingface`, `cache/doctr` (Modelle) | `racevision:racevision`, 0750 | bleibt | bleibt; `--purge` entfernt |
+| `/var/lib/race-vision` (`storage.dir`) | `runs/<run_id>/` (Laufdaten), `workbench/` (Erfassungsbereiche und Testläufe der Weboberfläche), `videos/` (Standard-Videoverzeichnis), `cache/huggingface`, `cache/doctr` (Modelle) | `racevision:racevision`, 0750 | bleibt | bleibt; `--purge` entfernt `/var/lib/race-vision`, ein abweichendes `storage.dir` nicht |
 | `/etc/systemd/system/race-vision.service` | Dienst, läuft als `racevision`, `WorkingDirectory=/opt/race-vision`, `HF_HOME`/`DOCTR_CACHE_DIR` auf `/var/lib/race-vision/cache`, `Restart=on-failure`, aber nicht bei Exit-Code 2 (ungültige Konfiguration) | `root:root`, 0644 | ersetzt | entfernt |
 | `/usr/local/bin/race-vision` | symbolischer Verweis auf `/opt/race-vision/race-vision` | – | bleibt | entfernt |
 | Dienstkonto `racevision` | Systemkonto ohne Anmeldung, Heimat `/var/lib/race-vision` | – | bleibt | bleibt; `--purge` entfernt |
@@ -485,33 +485,72 @@ Dienstkonto, `chown`, `daemon-reload`, `systemctl enable/start/stop`,
 Modell-Vorabladen als `racevision`, die API-Prüfung nach einem Upgrade eines
 laufenden Dienstes. Der Staging-Test ersetzt sie durch Protokollzeilen.
 
-## race-vision.yml
+## Konfiguration
+
+Die Unterabschnitte folgen der Reihenfolge Überblick, Speicherorte,
+Einstellungen, Prioritäten, Einrichtung und Änderung, Wirksamkeit, Geheimnisse
+und Berechtigungen, Installation/Aktualisierung/Entfernen, Prüfung.
+
+### Überblick
+
+| Was | Wo | Geändert von | Gültigkeit |
+|---|---|---|---|
+| Betreiberkonfiguration | `/etc/race-vision/race-vision.yml` | Betreiber im Editor | dauerhaft je Installation; Streamprofile wählen die Kamera |
+| Erfassungsbereiche | `storage.dir/workbench/` | Weboberfläche `/monitor` | je Quelle, bis zur nächsten Änderung |
+| MediaMTX-Pfade | `mediamtx.yml` der MediaMTX-Instanz | MediaMTX-Betreiber; Race Vision schreibt dort nichts ([MediaMTX](#mediamtx)) | – |
+
+Race Vision hat keinen gemeinsamen Laufzeitzustand in Redis.
+
+### Speicherorte
+
+Programm, Betreiberkonfiguration, Laufdaten und Dienst mit Rechten und
+Verhalten bei Upgrade und Deinstallation: [Pfade](#pfade). Zusätzlich gilt:
+
+- `/opt/race-vision/config/race-vision.yml` ist die Vorlage der installierten
+  Version, nur zum Vergleich; sie wird nicht gelesen.
+- `storage.dir/workbench/` enthält die in der Weboberfläche gespeicherten
+  Erfassungsbereiche: `active.json` (zuletzt aktive Regeln), `configs/`
+  (benannte Vorlagen), `source-configs/` (Regeln je Quelle),
+  `config-versions/` (unveränderliche, benutzte Fassungen) und Testläufe
+  ([Erfassungsbereiche](CAPTURE_REGIONS.md)).
+- Eine Szenendatei (`scene.file`) liegt dort, wo der Betreiber sie ablegt,
+  etwa unter `/etc/race-vision/scenes/`.
+
+### race-vision.yml
 
 Die Vorlage [`config/race-vision.yml`](../config/race-vision.yml) ist
 kommentiert. Unbekannte Schlüssel und falsche Typen sind Fehler: Der Dienst
-startet dann nicht, `race-vision check` nennt den Schlüssel.
+startet dann nicht, `race-vision check` nennt den Schlüssel. Diese Tabelle ist
+die vollständige Liste; Beispiele in anderen Dokumenten verweisen hierher.
 
 | Schlüssel | Standard | Pflicht | Bedeutung |
 |---|---|---|---|
-| `source.id` | – | ja | stabile Kennung der Quelle in API und Ereignissen (`A-Z a-z 0-9 . _ -`) |
+| `profile` | leer | | gewähltes Streamprofil aus `profiles`; leer: `source` und `monitoring` gelten direkt ([Field-Baseline](#field-baseline-eine-quelle-beobachten)) |
+| `profiles.<name>.source_url`, `profiles.<name>.monitor_url` | – | `source_url` je Profil | RTSP-URLs je Kamera; ein gewähltes Profil ersetzt `source.id` (Profilname), `source.url` und `monitoring.publish_url`; ohne `monitor_url` gilt `auto`. Profilname wie `source.id` |
+| `source.id` | – | ja | stabile Kennung der Quelle in API und Ereignissen (`A-Z a-z 0-9 . _ -`, höchstens 64 Zeichen, erstes Zeichen Buchstabe oder Ziffer) |
 | `source.url` | – | ja | RTSP-URL (`rtsp://` oder `rtsps://`, Benutzer und Passwort in der URL werden in Ausgaben als `***` gezeigt) |
 | `source.rtsp_transport` | `tcp` | | `tcp` oder `udp` |
 | `source.mediamtx_api` | leer | | MediaMTX-API der Quelle (z. B. `http://10.0.0.20:9997`), nur für die Versionsprüfung |
 | `analysis.device` | `cpu` | | `cpu` oder `cuda` |
 | `analysis.threads` | `0` | | CPU-Threads der Modelle, 0 = automatisch |
-| `analysis.max_rate_hz` | `10` | | Obergrenze der Analyserate; tatsächlich wird das neueste Bild analysiert, sobald die Detektion frei ist |
+| `analysis.max_rate_hz` | `10` | | Obergrenze der Analyserate (größer 0, höchstens 60); tatsächlich wird das neueste Bild analysiert, sobald die Detektion frei ist |
 | `scene.file` | leer | | Szene (Zonen, Linien) als JSON, z. B. `/etc/race-vision/scenes/finish01.json` (absoluter Pfad) |
-| `scene.near_zone` | leer | | Zone der Szene für Reserve-Momente (Nahbereich) |
+| `scene.near_zone` | leer | | Zone der Szene für Reserve-Momente (Nahbereich); nur mit `scene.file` |
 | `bib.extractor` | `doctr` | | `doctr` (experimenteller Leser) oder `none` (nur Tracks) |
-| `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve; die **längste** ist zugleich die Verfallszeit wartender Leseaufträge (`skipped: stale`, [LIVE.md](LIVE.md#scheduler-und-moment-vorrat-im-livepfad)) |
+| `telemetry.consumer_delays_s` | `[15, 60]` | | Consumer-Verzögerungen für die Fristreserve (positive Sekunden); die **längste** ist zugleich die Verfallszeit wartender Leseaufträge (`skipped: stale`, [LIVE.md](LIVE.md#scheduler-und-moment-vorrat-im-livepfad)) |
 | `monitoring.enabled` | `false` | | Monitoring-Stream ein – im Normalfall die **einzige** Änderung zum Einschalten |
 | `monitoring.publish_url` | `auto` | | `auto`: derselbe Server und Benutzer wie `source.url`, Pfad abgeleitet (`finish-live` → `finish-racevision`, `start-live` → `start-racevision`, sonst `-racevision` angehängt). Eine eigene RTSP-URL ersetzt die Ableitung. Ziel = Quelle ist ein Fehler. Ein leerer Wert (Dateien aus 0.1.0) gilt wie `auto` |
-| `monitoring.fps` | `10` | | Ausgabebildrate |
-| `monitoring.width` | `960` | | Ausgabebreite in Pixeln |
+| `monitoring.fps` | `10` | | Ausgabebildrate, größer 0 bis 30 |
+| `monitoring.width` | `960` | | Ausgabebreite in Pixeln, 160–3840 |
+| `monitoring.details` | `false` | | `true`: ausführliche vorhandene Evidenz und Telemetrie im Bild |
+| `monitoring.background_opacity` | `0.55` | | Deckkraft der Texthintergründe, 0 (durchsichtig) bis 1 (deckend) |
+| `monitoring.font_size` | `16` | | Textgröße, 12–28 Pixel |
 | `monitoring.mediamtx_api` | leer | | MediaMTX-API des Ziels, nur für die Versionsprüfung; bei `auto` ohne Angabe die von `source.mediamtx_api` |
-| `api.enabled`, `api.listen`, `api.port` | `true`, `0.0.0.0`, `8780` | | REST-API |
-| `storage.dir` | `/var/lib/race-vision` | | Laufdaten |
+| `api.enabled`, `api.listen`, `api.port` | `true`, `0.0.0.0`, `8780` | | REST-API und Weboberfläche; Port 1–65535 |
+| `storage.dir` | `/var/lib/race-vision` | | Laufdaten und Erfassungsbereiche; absoluter Pfad (`./…` nur in der Entwicklung) |
 | `logging.level` | `info` | | `debug`, `info`, `warning`, `error` |
+| `workbench.video_root` | `storage.dir/videos` | | Videoverzeichnis der Weboberfläche für Dateiquellen; in der Vorlage nicht enthalten |
+| `workbench.additional_video_roots` | leer | | weitere Videoverzeichnisse, höchstens 16 absolute Pfade; in der Vorlage nicht enthalten |
 
 **Bewusst nicht konfigurierbar** (interne, gemessene Vorgaben, siehe
 [LIVE.md](LIVE.md) und [BIB_EVIDENCE.md](BIB_EVIDENCE.md)):
@@ -579,6 +618,87 @@ Race Vision liest `finish-live` nur als weiterer Leser; LPE-Hooks und
 Produktionspfad wie `finish-live` publizieren – dort hängen LPE-Hooks und
 Aufnahme.
 
+### Prioritäten
+
+| Was | Reihenfolge (das Erste gilt) |
+|---|---|
+| Konfigurationsdatei | `--config PFAD`, dann Umgebungsvariable `RACE_VISION_CONFIG`, dann `/etc/race-vision/race-vision.yml` |
+| Streamprofil | `--profile NAME`, dann `profile:` in der Datei; ohne Profil gelten `source` und `monitoring` direkt |
+| Quelle und Monitoring-Ziel | ein gewähltes Profil vor `source.id`, `source.url` und `monitoring.publish_url` der Datei |
+| einzelne Werte | Wert in der Datei, sonst Standard der Tabelle oben |
+| Erfassungsbereiche | zuletzt in der Weboberfläche aktivierte Regeln (`active.json`), sonst neutrale Standardregeln |
+
+Der installierte Dienst startet mit `--config /etc/race-vision/race-vision.yml`
+und ohne `--profile`; für ihn gilt also `profile:` in der Datei.
+Eine in der Weboberfläche gewählte andere Quelle gilt nur bis zum nächsten
+Dienststart; danach analysiert der Dienst wieder `source.url`.
+
+### Einrichtung und Änderung
+
+| Weg | Ändert |
+|---|---|
+| Editor: `sudo editor /etc/race-vision/race-vision.yml` | alle Schlüssel der Tabelle oben |
+| Weboberfläche `/monitor` | Erfassungsbereiche (anlegen, als Vorlage speichern, aktivieren) und vorübergehend die Quelle; nicht die `race-vision.yml` ([Erfassungsbereiche](CAPTURE_REGIONS.md)) |
+
+Ablauf nach einer Änderung der Datei:
+
+```bash
+sudo race-vision check
+sudo systemctl restart race-vision
+```
+
+Doppelte Schlüssel in der YAML-Datei meldet die Prüfung heute nicht; es gilt
+der zuletzt genannte Wert. Eine verständliche Ablehnung ist geplant (#37).
+
+### Wirksamkeit
+
+| Änderung | Wirkt |
+|---|---|
+| `race-vision.yml`, Profilwahl | nach `sudo systemctl restart race-vision`; der Dienst liest die Datei nur beim Start, es gibt keine Dateiwache |
+| Erfassungsbereiche in der Weboberfläche | sofort beim Fortsetzen der Erfassung; bleiben über Neustarts erhalten |
+| Quellwahl in der Weboberfläche | sofort, bis zum nächsten Dienststart |
+| MediaMTX-Pfadvorlage | Sache des MediaMTX-Betreibers |
+
+### Geheimnisse und Berechtigungen
+
+Geheim können nur Zugangsdaten in RTSP-URLs sein: `source.url`,
+`profiles.<name>.source_url` und `.monitor_url`, `monitoring.publish_url`.
+Prüfung, API und Journal zeigen Passwörter in URLs und URL-Parameter wie
+`token` oder `password` als `***`; die Prüfung maskiert zusätzlich Werte von
+Schlüsseln, deren Name `pass`, `secret`, `token` oder `key` enthält.
+`/etc/race-vision` ist `root:racevision` (Verzeichnis 0750, Datei 0640); die
+Prüfung meldet, ob das Dienstkonto die Datei lesen und `storage.dir`
+beschreiben kann.
+
+Bekannte Grenze: Die API auf `api.listen:api.port` hat keine Anmeldung. Neben
+den lesenden Endpunkten unter `/api/v1/` schreiben die Bedienerendpunkte unter
+`/api/v1/capture/` der Weboberfläche Erfassungsbereiche und wechseln die
+Quelle ([API](API.md)). Den Port nur in vertrauenswürdigen Netzen oder über
+VPN/Proxy öffnen ([Ports und Netz](#ports-und-netz)).
+
+### Installation, Aktualisierung, Entfernen
+
+| Vorgang | Wirkung auf die Konfiguration |
+|---|---|
+| `sudo ./install.sh` | legt `/etc/race-vision/race-vision.yml` aus der Vorlage und den Eigentumsmarker nur an, wenn das Verzeichnis fehlt; ein vorhandenes Verzeichnis mit Marker wird übernommen, eines ohne Marker führt zum Abbruch |
+| `sudo race-vision --upgrade` | Datei und Laufdaten bleiben unverändert; die neue Version prüft die vorhandene Datei vor dem Austausch und bricht ab, wenn sie nicht passt; die neue Vorlage liegt zum Vergleich unter `/opt/race-vision/config/race-vision.yml` ([Upgrade](#upgrade)) |
+| `sudo race-vision --uninstall` | Konfiguration, Laufdaten und Dienstkonto bleiben |
+| `sudo race-vision --uninstall --purge` | entfernt nach Rückfrage `/etc/race-vision` (nur mit Marker), `/var/lib/race-vision` und das Dienstkonto ([Deinstallieren](#deinstallieren)) |
+
+Welche Schlüssel eine neue Vorlage hinzufügt, nennt das Upgrade nicht; dafür
+die installierte Vorlage mit der Betreiberdatei vergleichen. Konkrete Hinweise
+nach einem Upgrade sind geplant (#37).
+
+### Prüfung
+
+`sudo race-vision check` zeigt die vollständige wirksame Konfiguration und
+prüft sie, `--config-only` ohne Netzwerk; Rückgabe 0 gültig, 1 Fehler, 2
+falscher Aufruf. Ein Dienststart mit ungültiger Konfiguration endet mit
+Exit-Code 2 ohne automatischen Neustart. Einzelheiten:
+[Konfiguration prüfen](#konfiguration-prüfen). Die Prüfung nennt heute nicht,
+ob Pfad und Profil aus Parameter, Umgebungsvariable oder Datei stammen;
+geplant (#37).
+
 ## MediaMTX
 
 - **Nur prüfen, nie verwalten.** MediaMTX und mediamtx-monitor sind
@@ -616,9 +736,8 @@ Race Vision und LPE koppeln sich ausschließlich über die REST-API
 WinLaufen). Kein gemeinsamer Redis, keine gemeinsamen Dateien, keine
 gemeinsame MediaMTX-Instanz nötig.
 
-Übernommene Konventionen – LPE selbst hat Installation und Deployment, aber
-kein Upgrade-/Deinstallationsskript und kein Versionskommando; dafür ist
-gfx-engineV2 das Vorbild im selben Projektverbund:
+Übernommene Konventionen – für Upgrade-, Deinstallations- und Versionsweg
+war gfx-engineV2 das Vorbild im selben Projektverbund:
 
 | Thema | LPE | gfx-engineV2 | Race Vision |
 |---|---|---|---|
@@ -627,9 +746,9 @@ gfx-engineV2 das Vorbild im selben Projektverbund:
 | Zustand | `/var/lib/live-production-engine` | Redis | `/var/lib/race-vision` |
 | Logs | Journal | `/var/log/gfx-engine`, logrotate | Journal |
 | Dienstkonto | `liveproduction` | `gfxengine` | `racevision` |
-| Update | `git pull` + `deploy.sh` | `upgrade.sh`, `gfx-engine --upgrade`, Staging + Rollback | `upgrade.sh`, `race-vision --upgrade`, Staging + Rollback |
-| Deinstallation | – | `uninstall.sh` | `uninstall.sh` (`--purge`) |
-| Version | – | `VERSION`, `--version` | `VERSION` + `BUILD`, `--version` |
+| Update | `lpectl --upgrade` (Checkout vorspulen, `deploy.sh`, Rollback) | `upgrade.sh`, `gfx-engine --upgrade`, Staging + Rollback | `upgrade.sh`, `race-vision --upgrade`, Staging + Rollback |
+| Deinstallation | – (`deploy.sh --reset` setzt neu auf) | `uninstall.sh` | `uninstall.sh` (`--purge`) |
+| Version | `VERSION`, `lpectl --version` | `VERSION`, `--version` | `VERSION` + `BUILD`, `--version` |
 | MediaMTX | prüft lokal ≥ 1.21.0, schreibt verwalteten Block | – | prüft lokal oder über API ≥ 1.21.0, schreibt nichts |
 | Redis | Pflicht | Pflicht | keins |
 

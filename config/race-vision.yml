@@ -119,8 +119,9 @@ monitoring:
 # ------------------------------------------------------------
 # API
 # ------------------------------------------------------------
-# REST/JSON unter /api/v1/, nur lesend, ohne Anmeldung:
-# nur in vertrauenswürdigen Netzen erreichbar machen.
+# REST/JSON unter /api/v1/ und die Weboberfläche /monitor, ohne Anmeldung.
+# Lesend für Consumer; die Bedienerendpunkte unter /api/v1/capture/ ändern
+# Erfassungsbereiche und Quelle. Nur in vertrauenswürdigen Netzen erreichbar machen.
 api:
   enabled: true
   listen: 0.0.0.0

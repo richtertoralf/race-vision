@@ -83,6 +83,24 @@ Ausdrücklich beauftragte Aufgaben dürfen diese Schritte enthalten. Bestehende
 Benutzeränderungen und nicht zum Auftrag gehörende Dateien im Arbeitsbaum
 nicht überschreiben oder mit einchecken.
 
+## Gemeinsame Regeln
+
+Quelle: richter-production-architecture, ADR-001, -002, -004, -005, -006.
+
+- Verwaltung: `race-vision --help | --version | --status | --upgrade
+  [--source] | --check (Alias zu check) | --uninstall | --purge [--yes]`;
+  Rückgabecodes 0/1/2.
+- MediaMTX nur lesen; keine Pfade selbst in die MediaMTX-Konfiguration
+  eintragen.
+- race-vision ist eigenständiger Datenanbieter mit der bestehenden API;
+  Konsumenten lesen direkt. Startnummer, Zeitbezug und Unsicherheit nach
+  dem API-Vertrag; nichts erfinden.
+- Oberfläche `/monitor`: Token-Datei, Statussemantik, Umschalter.
+- Zugang: Oberfläche mit Benutzername und Passwort; schreibende API nach
+  Risikobewertung; lesende Endpunkte ohne Geheimnisse.
+- Releases: Tag `vX.Y.Z` und GitHub Release auf `main`.
+- Neue technische Bezeichner englisch.
+
 ## Dokumentationsregel
 
 - Projektdokumentation ist deutsch: README.md, AGENTS.md, `docs/*.md`,

@@ -85,21 +85,30 @@ nicht überschreiben oder mit einchecken.
 
 ## Gemeinsame Regeln
 
-Quelle: richter-production-architecture, ADR-001, -002, -004, -005, -006.
+Gemeinsam beschlossene Regeln (vollständig in richter-production-architecture,
+ADR-001 bis ADR-006). **Heute** beschreibt den vorhandenen Stand, **Ziel**
+eine beschlossene, noch offene Umsetzung mit Issue. Ein Ziel ist kein
+Auftrag, es nebenbei oder im Vorgriff umzusetzen.
 
-- Verwaltung: `race-vision --help | --version | --status | --upgrade
-  [--source] | --check (Alias zu check) | --uninstall | --purge [--yes]`;
-  Rückgabecodes 0/1/2.
-- MediaMTX nur lesen; keine Pfade selbst in die MediaMTX-Konfiguration
-  eintragen.
-- race-vision ist eigenständiger Datenanbieter mit der bestehenden API;
-  Konsumenten lesen direkt. Startnummer, Zeitbezug und Unsicherheit nach
-  dem API-Vertrag; nichts erfinden.
-- Oberfläche `/monitor`: Token-Datei, Statussemantik, Umschalter.
-- Zugang: Oberfläche mit Benutzername und Passwort; schreibende API nach
-  Risikobewertung; lesende Endpunkte ohne Geheimnisse.
-- Releases: Tag `vX.Y.Z` und GitHub Release auf `main`.
-- Neue technische Bezeichner englisch.
+- Verwaltung heute: `race-vision --help | --version | --status | --upgrade
+  [--source] | --uninstall [--purge [--yes]] | check`. Ziel: `--check` als
+  Schreibweise neben `check`, ungültige Konfiguration mit Exit 2 (#37).
+- MediaMTX: race-vision empfängt Streams (RTSP) und darf über die
+  vorgesehenen Protokolle einen eigenen Strom veröffentlichen. MediaMTX zu
+  verwalten oder `mediamtx.yml` zu ändern gehört nicht zu seinen Aufgaben.
+- Datenanbieter: race-vision behält seine API; Konsumenten lesen sie direkt.
+  Startnummer, Zeitbezug und Unsicherheit gelten nach `docs/API.md`;
+  nichts erfinden. Die Daten sind heute flüchtig (#104).
+- Releases: Bei einem beauftragten Release erhält der `main`-Commit einen
+  unveränderlichen Tag `vX.Y.Z` und ein GitHub Release; nicht jeder Commit ist
+  ein Release. Versionsquelle und Badge ändern sich im selben Commit.
+  `--upgrade` darf weiterhin neue Commits des vorgesehenen Branches
+  übernehmen; `--version` nennt Version und Commit.
+- Oberfläche `/monitor`: Ziel sind Token-Datei und Umschalter Hell/Dunkel
+  (#107).
+- Zugang heute: keine Anmeldung. Ziel: Anmeldung für die Oberfläche, Schutz
+  der schreibenden API nach Risikobewertung.
+  Die Einzelheiten sind noch nicht entschieden; nicht im Vorgriff umsetzen.
 
 ## Dokumentationsregel
 

@@ -131,9 +131,7 @@ curl http://127.0.0.1:8780/api/v1/status
 ```
 
 Also: installieren → Konfiguration anpassen → prüfen → Dienst einmal
-aktivieren. Nach jeder späteren Änderung an der Konfiguration:
-`sudo race-vision check`, dann `sudo systemctl restart race-vision`. Race
-Vision liest die Datei nur beim Start; es gibt keine Dateiwache.
+aktivieren. Nach späteren Änderungen: [Konfiguration](#konfiguration).
 
 ### Aktualisieren und entfernen
 
@@ -148,6 +146,21 @@ Vision liest die Datei nur beim Start; es gibt keine Dateiwache.
 Ablageorte: `/opt/race-vision` (Programm), `/etc/race-vision` (Betreiberkonfiguration),
 `/var/lib/race-vision` (Laufdaten und Modell-Caches). Details:
 [Installation und Betrieb](docs/INSTALLATION.md).
+
+## Konfiguration
+
+| Ort | Inhalt | Geändert von |
+|---|---|---|
+| `/etc/race-vision/race-vision.yml` | Quelle bzw. Streamprofile, Monitoring-Stream, Analyse, API, Laufdatenverzeichnis | Betreiber im Editor |
+| `/var/lib/race-vision/workbench/` | Erfassungsbereiche | Weboberfläche `/monitor` |
+
+Nach jeder Änderung an der Datei: `sudo race-vision check` (zeigt die
+wirksame Konfiguration; 0 gültig, 1 Fehler), dann
+`sudo systemctl restart race-vision`. Race Vision liest die Datei nur beim
+Start; es gibt keine Dateiwache. Erfassungsbereiche wirken sofort. Upgrade und
+`--uninstall` lassen die Datei unverändert, `--purge` entfernt sie. Die API
+und die Weboberfläche haben keine Anmeldung. Alle Einstellungen, Prioritäten,
+Wirksamkeit und Rechte: [Konfiguration](docs/INSTALLATION.md#konfiguration).
 
 ## Entwicklung im Checkout (Quickstart)
 

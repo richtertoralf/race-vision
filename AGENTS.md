@@ -181,3 +181,9 @@ hier gelten unabhängig davon vollständig.
 - Wahrheitsgemäß berichten: tatsächlich ausgeführte und nicht ausgeführte
   Prüfungen, relevante Fehlermeldungen, ausgelassene Schritte mit Begründung
   und verbleibende Risiken.
+- Relevante technische Entscheidungen im bestehenden Abschlussbericht in
+  insgesamt 2–6 Sätzen erläutern. Die gewählte Lösung begründen und nur
+  tatsächlich geprüfte Alternativen samt Verwerfungsgrund erwähnen. Einen
+  konkreten Zielkonflikt, ein technisches Konzept oder eine wesentliche
+  Unsicherheit bei Bedarf kurz benennen. Bei Routineänderungen entfällt der
+  Zusatz.

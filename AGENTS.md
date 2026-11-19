@@ -86,7 +86,7 @@ nicht überschreiben oder mit einchecken.
 ## Gemeinsame Regeln
 
 Gemeinsam beschlossene Regeln (vollständig in richter-production-architecture,
-ADR-001 bis ADR-006). **Heute** beschreibt den vorhandenen Stand, **Ziel**
+ADR-001 bis ADR-007). **Heute** beschreibt den vorhandenen Stand, **Ziel**
 eine beschlossene, noch offene Umsetzung mit Issue. Ein Ziel ist kein
 Auftrag, es nebenbei oder im Vorgriff umzusetzen.
 
@@ -109,6 +109,22 @@ Auftrag, es nebenbei oder im Vorgriff umzusetzen.
 - Zugang heute: keine Anmeldung. Ziel: Anmeldung für die Oberfläche, Schutz
   der schreibenden API nach Risikobewertung.
   Die Einzelheiten sind noch nicht entschieden; nicht im Vorgriff umsetzen.
+- Python: Unterstützt werden Ubuntu 24.04 LTS mit Python 3.12 und Ubuntu 26.04
+  LTS mit Python 3.14; andere Versionen werden nicht eigens unterstützt oder
+  getestet. Nichts verwenden, was erst nach 3.12 eingeführt wurde, außer
+  ausdrücklich begründet. Bewährte, einfache Lösungen, möglichst wenige
+  Abhängigkeiten, keine experimentellen Frameworks. Die Funktion wird für
+  beide Zielplattformen nachgewiesen, vorzugsweise auf eigener Infrastruktur;
+  GitHub Actions ist keine Pflicht, keine weiteren Versionsmatrizen, keine
+  Mehrfachläufe nur wegen verschiedener GitHub-Ereignisse. Installer und
+  Upgrader prüfen die Python-Kompatibilität und verwalten die venv; die
+  System-Python-Version ersetzen sie nicht. Gilt für jede Änderung;
+  Bestehendes wird nicht allein deswegen umgebaut. Heute abweichend: keine
+  (Installation auf Ubuntu 26.04.1 mit Python 3.14.4 in `docs/INSTALLATION.md`
+  belegt).
+- Tests heute: die Testbefehle aus `docs/DEVELOPMENT.md`. Der Prüfbefehl läuft
+  vor dem Merge vollständig lokal; das Ergebnis steht im PR. Ein Nachweis für
+  Ubuntu 26.04 mit Python 3.14 erfolgt vor Release und Feldeinsatz.
 
 ## Dokumentationsregel
 

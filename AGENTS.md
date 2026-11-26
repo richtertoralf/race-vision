@@ -107,8 +107,26 @@ Auftrag, es nebenbei oder im Vorgriff umzusetzen.
 - Oberfläche `/monitor`: Ziel sind Token-Datei und Umschalter Hell/Dunkel
   (#107).
 - Zugang heute: keine Anmeldung. Ziel: Anmeldung für die Oberfläche, Schutz
-  der schreibenden API nach Risikobewertung.
-  Die Einzelheiten sind noch nicht entschieden; nicht im Vorgriff umsetzen.
+  der schreibenden API nach Risikobewertung. Konten nach dem Standard
+  „Lokale Benutzerkonten“; keine Sitzungs-, Rollen- oder Kopplungsverfahren
+  auf Vorrat.
+- Ausgabe, Ziel: Unveränderte Eingangsdaten und wiederholte Zustandsmeldungen
+  unterbrechen keine laufende Grafik oder Anzeige und bauen sie nicht neu auf.
+  Vorgesehene Wechsel, Zeitsteuerungen und die Wiederherstellung nach einer
+  Unterbrechung bleiben zulässig; ein Regressionstest sichert das.
+- Einfachheit: die kleinste robuste Lösung, nichts auf Vorrat. Keine zweite
+  Implementierung derselben Funktion und kein Sonderweg je Sportart, Marke
+  oder Quelle, wo ein allgemeiner Mechanismus reicht. Vor einer größeren
+  Erweiterung früh und produktübergreifend klären: fachliches Ziel,
+  wiederverwendbare Mechanismen, einfachere Lösung, unvermeidbare
+  Komplexität, was dadurch entfallen kann.
+- Prüfen: Vorhandene Simulatoren und Datenbestände aktiv nutzen, für Module,
+  Adapter, automatische und zeitliche Abläufe, Zustandswechsel und
+  Zusammenspiel. Weitere Wettkampfdaten erst anfordern, wenn eine konkrete
+  Prüfsituation nicht abgedeckt ist; nicht auf einen Feldtest warten, wo
+  Simulation reicht. Keine neuen Simulatoren und keine neue
+  Testinfrastruktur. Eine Simulation belegt Verhalten, kein Quellformat: Was
+  keine Quelle belegt liefert, bleibt unbekannt.
 - Python: Unterstützt werden Ubuntu 24.04 LTS mit Python 3.12 und Ubuntu 26.04
   LTS mit Python 3.14; andere Versionen werden nicht eigens unterstützt oder
   getestet. Nichts verwenden, was erst nach 3.12 eingeführt wurde, außer
@@ -128,6 +146,9 @@ Auftrag, es nebenbei oder im Vorgriff umzusetzen.
 
 ## Dokumentationsregel
 
+Dokumentation ist Teil jeder Änderung und beschreibt den Stand des Branches,
+auf dem sie liegt.
+
 - Projektdokumentation ist deutsch: README.md, AGENTS.md, `docs/*.md`,
   `review/README.md`. Etablierte Fachbegriffe (BIB, Track, Ground Truth, COCO,
   RT-DETRv2, ByteTrack, JSONL …) bleiben unverändert.
@@ -138,11 +159,23 @@ Auftrag, es nebenbei oder im Vorgriff umzusetzen.
   davon getrennt zu betrachten.
 - Jedes Thema hat einen primären Ort nach [docs/INDEX.md](docs/INDEX.md).
   Andere Dokumente ordnen kurz ein und verlinken dorthin, statt Inhalte zu
-  wiederholen.
+  wiederholen. Einen Inhalt erst durch einen Verweis ersetzen, wenn er am
+  Zielort vollständig dokumentiert ist. Überholte Aussagen ersetzen oder
+  entfernen; gültige Informationen nicht ohne fachlichen Grund entfernen.
 - Ist-Stand und Zielbild klar trennen: „implementiert“, „vorbereitet“,
   „Zielbild“, „bewusst nicht Bestandteil“. Nicht Implementiertes nicht wie
   vorhandene Funktion beschreiben.
-- Verhaltensänderungen an der zuständigen Dokumentationsstelle nachführen.
+- **Vor jedem Commit:** betroffene Dokumentation im selben Commit nachführen.
+  Ist keine betroffen, entsteht keine künstliche Änderung.
+- **Vor jedem Merge:** Umsetzung gegen die betroffene Dokumentation und die
+  geltenden Regeln prüfen; Folgen für andere Repositories und gemeinsame
+  Schnittstellen nennen; Roadmap (`docs/PRIORITAETEN.md`) und Aufgabenstatus
+  auf den tatsächlichen Stand bringen.
+- **Vor jedem Release:** Installation, Konfiguration, Schnittstellen,
+  Bedienung und bekannte Einschränkungen gegen den Release-Stand abgleichen.
+  Nichts Erledigtes steht als offen, nichts Ungeprüftes als abgenommen. Der
+  Release-PR nennt, was fachlich hinzukam, und den Umfang seit dem letzten
+  Release (`git diff --shortstat <letzter Tag>..HEAD`).
 - Lokale Entwicklungsdetails (Rechneradressen, persönliche Pfade) nur als
   gekennzeichnete Beispiele, nie als Produkteigenschaft.
 - AGENTS.md enthält keine Kopie der Architektur und keine Komponenten-,

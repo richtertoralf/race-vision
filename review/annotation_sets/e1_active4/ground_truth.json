@@ -1,0 +1,873 @@
+{
+  "images": {
+    "e1/img_001.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 47.9,
+          "y1": 475.2,
+          "y2": 560.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:15+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 234.54,
+      "track_id": 1,
+      "updated_at": "2026-10-01T20:45:36+00:00"
+    },
+    "e1/img_002.jpg": {
+      "boxes": [
+        {
+          "number": "140",
+          "readable": true,
+          "target_track": true,
+          "x1": 110.4,
+          "x2": 239.6,
+          "y1": 470.7,
+          "y2": 579.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:24+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 282.32,
+      "track_id": 2,
+      "updated_at": "2026-10-01T20:45:41+00:00"
+    },
+    "e1/img_003.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:40+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 277.88,
+      "track_id": 3,
+      "updated_at": "2026-10-01T20:45:52+00:00"
+    },
+    "e1/img_004.jpg": {
+      "boxes": [
+        {
+          "number": "140",
+          "readable": true,
+          "target_track": true,
+          "x1": 113.7,
+          "x2": 207.4,
+          "y1": 382.0,
+          "y2": 458.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:44+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 281.2,
+      "track_id": 4,
+      "updated_at": "2026-10-01T20:46:01+00:00"
+    },
+    "e1/img_005.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:52+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 166.76,
+      "track_id": 5,
+      "updated_at": "2026-10-01T20:46:06+00:00"
+    },
+    "e1/img_006.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:55+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 232.88,
+      "track_id": 6,
+      "updated_at": "2026-10-01T20:46:11+00:00"
+    },
+    "e1/img_007.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:57+00:00",
+      "frame": null,
+      "note": "gleich",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 7,
+      "updated_at": "2026-10-01T20:46:16+00:00"
+    },
+    "e1/img_008.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:14:59+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 200.64,
+      "track_id": 8,
+      "updated_at": "2026-10-01T20:46:25+00:00"
+    },
+    "e1/img_009.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:01+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 218.98,
+      "track_id": 9,
+      "updated_at": "2026-10-01T20:46:32+00:00"
+    },
+    "e1/img_010.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:04+00:00",
+      "frame": null,
+      "note": "verschieden - in A ist keine Person sichtbar, B ist kein Athlete",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 10,
+      "updated_at": "2026-10-01T20:46:39+00:00"
+    },
+    "e1/img_011.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:06+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 234.54,
+      "track_id": 11,
+      "updated_at": "2026-10-01T20:46:51+00:00"
+    },
+    "e1/img_012.jpg": {
+      "boxes": [
+        {
+          "number": "189",
+          "readable": true,
+          "target_track": true,
+          "x1": 107.3,
+          "x2": 236.6,
+          "y1": 684.2,
+          "y2": 775.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:10+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 176.76,
+      "track_id": 12,
+      "updated_at": "2026-10-01T20:46:55+00:00"
+    },
+    "e1/img_013.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:20+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 233.42,
+      "track_id": 13,
+      "updated_at": "2026-10-01T20:47:02+00:00"
+    },
+    "e1/img_014.jpg": {
+      "boxes": [
+        {
+          "number": "105",
+          "readable": true,
+          "target_track": true,
+          "x1": 34.6,
+          "x2": 166.1,
+          "y1": 547.4,
+          "y2": 623.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:24+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 186.76,
+      "track_id": 14,
+      "updated_at": "2026-10-01T20:47:06+00:00"
+    },
+    "e1/img_015.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:33+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 279.54,
+      "track_id": 15,
+      "updated_at": "2026-10-01T20:47:12+00:00"
+    },
+    "e1/img_016.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:35+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 277.88,
+      "track_id": 16,
+      "updated_at": "2026-10-01T20:47:16+00:00"
+    },
+    "e1/img_017.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:37+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 277.88,
+      "track_id": 17,
+      "updated_at": "2026-10-01T20:47:19+00:00"
+    },
+    "e1/img_018.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:40+00:00",
+      "frame": null,
+      "note": "unklar - keine Athleten",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 18,
+      "updated_at": "2026-10-01T20:47:26+00:00"
+    },
+    "e1/img_019.jpg": {
+      "boxes": [
+        {
+          "number": "118",
+          "readable": true,
+          "target_track": true,
+          "x1": 136.7,
+          "x2": 244.0,
+          "y1": 521.1,
+          "y2": 593.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:44+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 313.42,
+      "track_id": 19,
+      "updated_at": "2026-10-01T20:47:32+00:00"
+    },
+    "e1/img_020.jpg": {
+      "boxes": [
+        {
+          "number": "118",
+          "readable": true,
+          "target_track": true,
+          "x1": 67.6,
+          "x2": 197.0,
+          "y1": 557.8,
+          "y2": 650.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:15:54+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 313.98,
+      "track_id": 20,
+      "updated_at": "2026-10-01T20:47:39+00:00"
+    },
+    "e1/img_021.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:03+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 241.2,
+      "track_id": 21,
+      "updated_at": "2026-10-01T20:47:43+00:00"
+    },
+    "e1/img_022.jpg": {
+      "boxes": [
+        {
+          "number": "130",
+          "readable": true,
+          "target_track": true,
+          "x1": 65.7,
+          "x2": 135.3,
+          "y1": 393.8,
+          "y2": 453.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:07+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 227.32,
+      "track_id": 22,
+      "updated_at": "2026-10-01T20:47:47+00:00"
+    },
+    "e1/img_023.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:16+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 171.2,
+      "track_id": 23,
+      "updated_at": "2026-10-01T20:47:51+00:00"
+    },
+    "e1/img_024.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 196.0,
+          "x2": 313.5,
+          "y1": 479.2,
+          "y2": 543.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:19+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 182.88,
+      "track_id": 24,
+      "updated_at": "2026-10-01T20:48:02+00:00"
+    },
+    "e1/img_025.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:21+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 183.42,
+      "track_id": 25,
+      "updated_at": "2026-10-01T20:48:13+00:00"
+    },
+    "e1/img_026.jpg": {
+      "boxes": [
+        {
+          "number": "110",
+          "readable": true,
+          "target_track": true,
+          "x1": 132.3,
+          "x2": 239.6,
+          "y1": 469.7,
+          "y2": 543.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:25+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 227.32,
+      "track_id": 26,
+      "updated_at": "2026-10-01T20:48:16+00:00"
+    },
+    "e1/img_027.jpg": {
+      "boxes": [
+        {
+          "number": "130",
+          "readable": true,
+          "target_track": true,
+          "x1": 15.2,
+          "x2": 119.3,
+          "y1": 577.6,
+          "y2": 683.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:33+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 228.98,
+      "track_id": 27,
+      "updated_at": "2026-10-01T20:48:21+00:00"
+    },
+    "e1/img_028.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:41+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 211.2,
+      "track_id": 28,
+      "updated_at": "2026-10-01T20:48:31+00:00"
+    },
+    "e1/img_029.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:44+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 161.2,
+      "track_id": 29,
+      "updated_at": "2026-10-01T20:48:35+00:00"
+    },
+    "e1/img_030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 126.0,
+          "x2": 250.4,
+          "y1": 549.8,
+          "y2": 630.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:46+00:00",
+      "frame": null,
+      "note": "",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 163.98,
+      "track_id": 30,
+      "updated_at": "2026-10-01T20:48:45+00:00"
+    },
+    "e1/img_031.jpg": {
+      "boxes": [
+        {
+          "number": "417",
+          "readable": true,
+          "target_track": true,
+          "x1": 198.1,
+          "x2": 296.5,
+          "y1": 438.8,
+          "y2": 508.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:50+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 233.98,
+      "track_id": 31,
+      "updated_at": "2026-10-01T20:48:49+00:00"
+    },
+    "e1/img_032.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:16:58+00:00",
+      "frame": null,
+      "note": "gleich - eventuell gleiche Person aber am Anfang desTracks fast nicht sichtbar, Bilder liegen ca. sehr weit auseinander",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 32,
+      "updated_at": "2026-10-01T20:48:58+00:00"
+    },
+    "e1/img_033.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:00+00:00",
+      "frame": null,
+      "note": "gleich",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 33,
+      "updated_at": "2026-10-01T20:49:09+00:00"
+    },
+    "e1/img_034.jpg": {
+      "boxes": [
+        {
+          "number": "189",
+          "readable": true,
+          "target_track": true,
+          "x1": 167.6,
+          "x2": 282.2,
+          "y1": 560.8,
+          "y2": 643.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:04+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 175.64,
+      "track_id": 34,
+      "updated_at": "2026-10-01T20:49:16+00:00"
+    },
+    "e1/img_035.jpg": {
+      "boxes": [
+        {
+          "number": "160",
+          "readable": true,
+          "target_track": true,
+          "x1": 89.6,
+          "x2": 222.8,
+          "y1": 480.2,
+          "y2": 560.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:13+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 315.1,
+      "track_id": 35,
+      "updated_at": "2026-10-01T20:49:19+00:00"
+    },
+    "e1/img_036.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:23+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 237.88,
+      "track_id": 36,
+      "updated_at": "2026-10-01T20:49:23+00:00"
+    },
+    "e1/img_037.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:25+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 218.42,
+      "track_id": 37,
+      "updated_at": "2026-10-01T20:49:30+00:00"
+    },
+    "e1/img_038.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:27+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 207.32,
+      "track_id": 38,
+      "updated_at": "2026-10-01T20:49:37+00:00"
+    },
+    "e1/img_039.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:31+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 163.42,
+      "track_id": 39,
+      "updated_at": "2026-10-01T20:50:02+00:00"
+    },
+    "e1/img_040.jpg": {
+      "boxes": [
+        {
+          "number": "133",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.8,
+          "x2": 119.9,
+          "y1": 221.0,
+          "y2": 267.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:40+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 227.32,
+      "track_id": 40,
+      "updated_at": "2026-10-01T20:50:06+00:00"
+    },
+    "e1/img_041.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:50+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 337.88,
+      "track_id": 41,
+      "updated_at": "2026-10-01T20:50:12+00:00"
+    },
+    "e1/img_042.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:51+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 235.64,
+      "track_id": 42,
+      "updated_at": "2026-10-01T20:50:15+00:00"
+    },
+    "e1/img_043.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:53+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 216.76,
+      "track_id": 43,
+      "updated_at": "2026-10-01T20:50:20+00:00"
+    },
+    "e1/img_044.jpg": {
+      "boxes": [
+        {
+          "number": "105",
+          "readable": true,
+          "target_track": true,
+          "x1": 159.6,
+          "x2": 266.9,
+          "y1": 494.7,
+          "y2": 577.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:17:57+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 186.2,
+      "track_id": 44,
+      "updated_at": "2026-10-01T20:50:24+00:00"
+    },
+    "e1/img_045.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:04+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 283.42,
+      "track_id": 45,
+      "updated_at": "2026-10-01T20:50:28+00:00"
+    },
+    "e1/img_046.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:07+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 233.42,
+      "track_id": 46,
+      "updated_at": "2026-10-01T20:50:33+00:00"
+    },
+    "e1/img_047.jpg": {
+      "boxes": [
+        {
+          "number": "125",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.0,
+          "x2": 111.1,
+          "y1": 229.7,
+          "y2": 290.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:11+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 227.88,
+      "track_id": 47,
+      "updated_at": "2026-10-01T20:50:36+00:00"
+    },
+    "e1/img_048.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:25+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 170.1,
+      "track_id": 48,
+      "updated_at": "2026-10-01T20:50:41+00:00"
+    },
+    "e1/img_049.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:27+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 199.54,
+      "track_id": 49,
+      "updated_at": "2026-10-01T20:50:44+00:00"
+    },
+    "e1/img_050.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:29+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 160.64,
+      "track_id": 50,
+      "updated_at": "2026-10-01T20:50:47+00:00"
+    },
+    "e1/img_051.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 122.6,
+          "y1": 643.4,
+          "y2": 718.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:18:33+00:00",
+      "frame": null,
+      "note": "A - ?66 oder nur 66, erkennung nicht möglich, da BIB abgeschnitten",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 316.2,
+      "track_id": 51,
+      "updated_at": "2026-10-01T20:50:50+00:00"
+    },
+    "e1/img_052.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:19:14+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 338.98,
+      "track_id": 52,
+      "updated_at": "2026-10-01T20:50:54+00:00"
+    },
+    "e1/img_053.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:19:17+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 306.2,
+      "track_id": 53,
+      "updated_at": "2026-10-01T20:50:57+00:00"
+    },
+    "e1/img_054.jpg": {
+      "boxes": [
+        {
+          "number": "110",
+          "readable": true,
+          "target_track": true,
+          "x1": 0.0,
+          "x2": 82.3,
+          "y1": 462.3,
+          "y2": 525.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-09-28T21:19:20+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "boxes",
+      "timestamp": 227.88,
+      "track_id": 54,
+      "updated_at": "2026-10-01T20:51:00+00:00"
+    },
+    "e1/img_055.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:19:29+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 278.42,
+      "track_id": 55,
+      "updated_at": "2026-10-01T20:51:05+00:00"
+    },
+    "e1/img_056.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-09-28T21:19:32+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "e1",
+      "state": "no_bib_visible",
+      "timestamp": 306.76,
+      "track_id": 56,
+      "updated_at": "2026-10-01T20:51:12+00:00"
+    }
+  },
+  "version": 1
+}

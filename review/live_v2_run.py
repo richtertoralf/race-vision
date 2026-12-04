@@ -24,12 +24,14 @@ def main():
     parser.add_argument('--config', required=True)
     parser.add_argument('--variant', choices=['baseline', 'v7-v3', 'v7-exact2',
                         'finish-baseline', 'finish-v7-v3', 'finish-v7-exact2'], required=True)
+    parser.add_argument('--allow-configured-threads', action='store_true',
+                        help='Use the configured CPU thread count for a separate experiment')
     args = parser.parse_args()
     config = load(args.config)
-    if config.analysis.device != 'cpu' or config.analysis.threads != 6:
+    if config.analysis.device != 'cpu' or (config.analysis.threads != 6 and not args.allow_configured_threads):
         parser.error('pre-registered setup requires cpu and 6 threads')
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s: %(message)s')
-    detector, tracker = default_tracking('cpu', 6)
+    detector, tracker = default_tracking('cpu', config.analysis.threads if args.allow_configured_threads else 6)
     extractor = DoctrSpotter() if args.variant in ('baseline', 'finish-baseline') else V7()
     service = LiveService(config, detector=detector, tracker_factory=tracker, extractor=extractor)
     aggregation = Exact2() if args.variant.endswith('v7-exact2') else Aggregation()

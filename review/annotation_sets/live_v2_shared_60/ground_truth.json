@@ -1,0 +1,2169 @@
+{
+  "images": {
+    "r/person_001.jpg": {
+      "boxes": [
+        {
+          "number": "368/568",
+          "readable": true,
+          "target_track": true,
+          "x1": 34.7,
+          "x2": 66.2,
+          "y1": 155.7,
+          "y2": 190.4
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 197.9,
+          "x2": 227.1,
+          "y1": 177.8,
+          "y2": 205.4
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 362.0,
+          "x2": 388.8,
+          "y1": 214.1,
+          "y2": 255.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:19:17+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 1,
+      "updated_at": "2026-10-05T16:23:39+00:00"
+    },
+    "r/person_002.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:20:48+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 2,
+      "updated_at": "2026-10-05T16:23:37+00:00"
+    },
+    "r/person_003.jpg": {
+      "boxes": [
+        {
+          "number": "542",
+          "readable": true,
+          "target_track": true,
+          "x1": 84.9,
+          "x2": 115.9,
+          "y1": 178.5,
+          "y2": 210.5
+        },
+        {
+          "number": "542",
+          "readable": true,
+          "target_track": true,
+          "x1": 277.4,
+          "x2": 324.0,
+          "y1": 226.1,
+          "y2": 261.3
+        },
+        {
+          "number": "542",
+          "readable": true,
+          "target_track": true,
+          "x1": 557.9,
+          "x2": 621.0,
+          "y1": 318.2,
+          "y2": 360.6
+        },
+        {
+          "target_track": false,
+          "x1": 348.8,
+          "x2": 384.0,
+          "y1": 201.2,
+          "y2": 232.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:20:53+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 3,
+      "updated_at": "2026-10-05T16:23:33+00:00"
+    },
+    "r/person_004.jpg": {
+      "boxes": [
+        {
+          "number": "598",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.7,
+          "x2": 96.4,
+          "y1": 164.5,
+          "y2": 197.3
+        },
+        {
+          "number": "598",
+          "readable": true,
+          "target_track": true,
+          "x1": 237.6,
+          "x2": 286.3,
+          "y1": 226.1,
+          "y2": 264.9
+        },
+        {
+          "number": "598",
+          "readable": true,
+          "target_track": true,
+          "x1": 508.0,
+          "x2": 571.7,
+          "y1": 293.7,
+          "y2": 341.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:21:55+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 4,
+      "updated_at": "2026-10-05T16:23:30+00:00"
+    },
+    "r/person_005.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:22:33+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 5,
+      "updated_at": "2026-10-05T16:23:27+00:00"
+    },
+    "r/person_006.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 31.5,
+          "x2": 62.1,
+          "y1": 156.9,
+          "y2": 187.5
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 187.1,
+          "x2": 219.5,
+          "y1": 183.9,
+          "y2": 213.5
+        },
+        {
+          "number": "?59",
+          "readable": true,
+          "target_track": true,
+          "x1": 376.0,
+          "x2": 416.4,
+          "y1": 275.6,
+          "y2": 318.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:22:38+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 6,
+      "updated_at": "2026-10-05T17:06:14+00:00"
+    },
+    "r/person_007.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:23:17+00:00",
+      "frame": null,
+      "note": "K",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 7,
+      "updated_at": "2026-10-05T16:23:23+00:00"
+    },
+    "r/person_008.jpg": {
+      "boxes": [
+        {
+          "number": "137",
+          "readable": true,
+          "target_track": true,
+          "x1": 74.1,
+          "x2": 113.0,
+          "y1": 186.6,
+          "y2": 217.1
+        },
+        {
+          "number": "137",
+          "readable": true,
+          "target_track": true,
+          "x1": 292.7,
+          "x2": 336.2,
+          "y1": 231.9,
+          "y2": 262.5
+        },
+        {
+          "number": "137",
+          "readable": true,
+          "target_track": true,
+          "x1": 535.4,
+          "x2": 590.9,
+          "y1": 273.6,
+          "y2": 305.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:23:58+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 8,
+      "updated_at": "2026-10-05T16:24:34+00:00"
+    },
+    "r/person_009.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 38.7,
+          "x2": 75.3,
+          "y1": 146.9,
+          "y2": 174.4
+        },
+        {
+          "number": "583",
+          "readable": true,
+          "target_track": true,
+          "x1": 150.6,
+          "x2": 190.3,
+          "y1": 192.7,
+          "y2": 222.2
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 375.5,
+          "x2": 415.1,
+          "y1": 295.5,
+          "y2": 338.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:24:40+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 9,
+      "updated_at": "2026-10-05T16:25:04+00:00"
+    },
+    "r/person_010.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:25:10+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 10,
+      "updated_at": "2026-10-05T16:25:10+00:00"
+    },
+    "r/person_011.jpg": {
+      "boxes": [
+        {
+          "number": "403",
+          "readable": true,
+          "target_track": true,
+          "x1": 58.7,
+          "x2": 97.5,
+          "y1": 159.2,
+          "y2": 189.0
+        },
+        {
+          "number": "403",
+          "readable": true,
+          "target_track": true,
+          "x1": 216.6,
+          "x2": 257.2,
+          "y1": 205.2,
+          "y2": 240.4
+        },
+        {
+          "number": "403",
+          "readable": true,
+          "target_track": true,
+          "x1": 443.9,
+          "x2": 502.6,
+          "y1": 263.0,
+          "y2": 306.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:25:15+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 11,
+      "updated_at": "2026-10-05T16:25:46+00:00"
+    },
+    "r/person_012.jpg": {
+      "boxes": [
+        {
+          "number": "153",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.3,
+          "x2": 86.9,
+          "y1": 170.7,
+          "y2": 204.2
+        },
+        {
+          "number": "153",
+          "readable": true,
+          "target_track": true,
+          "x1": 232.2,
+          "x2": 278.2,
+          "y1": 209.2,
+          "y2": 245.1
+        },
+        {
+          "number": "153",
+          "readable": true,
+          "target_track": true,
+          "x1": 449.4,
+          "x2": 501.2,
+          "y1": 278.5,
+          "y2": 316.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:25:51+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 12,
+      "updated_at": "2026-10-05T16:26:24+00:00"
+    },
+    "r/person_013.jpg": {
+      "boxes": [
+        {
+          "number": "516",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.6,
+          "x2": 76.7,
+          "y1": 177.0,
+          "y2": 204.8
+        },
+        {
+          "number": "516",
+          "readable": true,
+          "target_track": true,
+          "x1": 219.7,
+          "x2": 250.2,
+          "y1": 196.1,
+          "y2": 220.6
+        },
+        {
+          "number": "?16",
+          "readable": true,
+          "target_track": true,
+          "x1": 386.1,
+          "x2": 416.6,
+          "y1": 268.1,
+          "y2": 298.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:26:36+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 13,
+      "updated_at": "2026-10-05T17:06:26+00:00"
+    },
+    "r/person_014.jpg": {
+      "boxes": [
+        {
+          "number": "596",
+          "readable": true,
+          "target_track": true,
+          "x1": 60.2,
+          "x2": 99.0,
+          "y1": 170.0,
+          "y2": 192.9
+        },
+        {
+          "number": "596",
+          "readable": true,
+          "target_track": true,
+          "x1": 276.3,
+          "x2": 327.8,
+          "y1": 228.5,
+          "y2": 255.2
+        },
+        {
+          "number": "596",
+          "readable": true,
+          "target_track": true,
+          "x1": 516.0,
+          "x2": 578.9,
+          "y1": 305.4,
+          "y2": 342.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:27:27+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 14,
+      "updated_at": "2026-10-05T16:28:02+00:00"
+    },
+    "r/person_015.jpg": {
+      "boxes": [
+        {
+          "number": "122",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.2,
+          "x2": 92.1,
+          "y1": 173.8,
+          "y2": 195.9
+        },
+        {
+          "number": "122",
+          "readable": true,
+          "target_track": true,
+          "x1": 202.4,
+          "x2": 249.3,
+          "y1": 203.3,
+          "y2": 232.3
+        },
+        {
+          "number": "122",
+          "readable": true,
+          "target_track": true,
+          "x1": 412.9,
+          "x2": 468.3,
+          "y1": 260.3,
+          "y2": 291.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:28:08+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 15,
+      "updated_at": "2026-10-05T16:28:40+00:00"
+    },
+    "r/person_016.jpg": {
+      "boxes": [
+        {
+          "number": "578",
+          "readable": true,
+          "target_track": true,
+          "x1": 52.0,
+          "x2": 88.5,
+          "y1": 185.1,
+          "y2": 208.9
+        },
+        {
+          "number": "578",
+          "readable": true,
+          "target_track": true,
+          "x1": 216.2,
+          "x2": 259.7,
+          "y1": 211.0,
+          "y2": 239.9
+        },
+        {
+          "number": "578",
+          "readable": true,
+          "target_track": true,
+          "x1": 417.3,
+          "x2": 465.9,
+          "y1": 247.5,
+          "y2": 281.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:28:44+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 16,
+      "updated_at": "2026-10-05T16:29:22+00:00"
+    },
+    "r/person_017.jpg": {
+      "boxes": [
+        {
+          "number": "500",
+          "readable": true,
+          "target_track": true,
+          "x1": 29.6,
+          "x2": 57.2,
+          "y1": 155.8,
+          "y2": 181.3
+        },
+        {
+          "number": "300/500",
+          "readable": true,
+          "target_track": true,
+          "x1": 189.4,
+          "x2": 219.5,
+          "y1": 195.6,
+          "y2": 226.1
+        },
+        {
+          "number": "500",
+          "readable": true,
+          "target_track": true,
+          "x1": 358.4,
+          "x2": 401.1,
+          "y1": 232.8,
+          "y2": 266.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:29:26+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 17,
+      "updated_at": "2026-10-05T16:30:16+00:00"
+    },
+    "r/person_018.jpg": {
+      "boxes": [
+        {
+          "number": "416",
+          "readable": true,
+          "target_track": true,
+          "x1": 40.2,
+          "x2": 77.8,
+          "y1": 181.1,
+          "y2": 206.0
+        },
+        {
+          "number": "416",
+          "readable": true,
+          "target_track": true,
+          "x1": 230.5,
+          "x2": 268.1,
+          "y1": 222.0,
+          "y2": 250.8
+        },
+        {
+          "number": "41?",
+          "readable": true,
+          "target_track": true,
+          "x1": 420.2,
+          "x2": 466.1,
+          "y1": 254.1,
+          "y2": 290.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:30:20+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 18,
+      "updated_at": "2026-10-05T16:44:51+00:00"
+    },
+    "r/person_019.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:31:01+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 19,
+      "updated_at": "2026-10-05T16:31:02+00:00"
+    },
+    "r/person_020.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 45.2,
+          "x2": 59.5,
+          "y1": 164.4,
+          "y2": 186.8
+        },
+        {
+          "number": "?18",
+          "readable": true,
+          "target_track": true,
+          "x1": 191.2,
+          "x2": 225.6,
+          "y1": 198.7,
+          "y2": 225.0
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 397.4,
+          "x2": 416.9,
+          "y1": 227.8,
+          "y2": 258.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:31:07+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 20,
+      "updated_at": "2026-10-05T16:44:37+00:00"
+    },
+    "r/person_021.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 42.1,
+          "x2": 67.6,
+          "y1": 142.3,
+          "y2": 166.6
+        },
+        {
+          "number": "130",
+          "readable": true,
+          "target_track": true,
+          "x1": 209.1,
+          "x2": 243.3,
+          "y1": 192.7,
+          "y2": 222.3
+        },
+        {
+          "number": "130",
+          "readable": true,
+          "target_track": true,
+          "x1": 447.3,
+          "x2": 489.1,
+          "y1": 264.6,
+          "y2": 312.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:32:03+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 21,
+      "updated_at": "2026-10-05T16:32:28+00:00"
+    },
+    "r/person_022.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 58.6,
+          "x2": 90.4,
+          "y1": 166.3,
+          "y2": 190.7
+        },
+        {
+          "number": "401",
+          "readable": true,
+          "target_track": true,
+          "x1": 219.3,
+          "x2": 259.0,
+          "y1": 215.2,
+          "y2": 248.9
+        },
+        {
+          "number": "401",
+          "readable": true,
+          "target_track": true,
+          "x1": 466.0,
+          "x2": 525.5,
+          "y1": 348.8,
+          "y2": 394.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:32:33+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 22,
+      "updated_at": "2026-10-05T16:32:56+00:00"
+    },
+    "r/person_023.jpg": {
+      "boxes": [
+        {
+          "number": "106",
+          "readable": true,
+          "target_track": true,
+          "x1": 55.1,
+          "x2": 94.9,
+          "y1": 185.0,
+          "y2": 205.9
+        },
+        {
+          "number": "106",
+          "readable": true,
+          "target_track": true,
+          "x1": 248.5,
+          "x2": 293.6,
+          "y1": 205.9,
+          "y2": 239.2
+        },
+        {
+          "number": "106",
+          "readable": true,
+          "target_track": true,
+          "x1": 455.2,
+          "x2": 511.6,
+          "y1": 273.6,
+          "y2": 311.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:33:00+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 23,
+      "updated_at": "2026-10-05T16:33:25+00:00"
+    },
+    "r/person_024.jpg": {
+      "boxes": [
+        {
+          "number": "563",
+          "readable": true,
+          "target_track": true,
+          "x1": 49.2,
+          "x2": 90.1,
+          "y1": 155.6,
+          "y2": 184.2
+        },
+        {
+          "number": "563",
+          "readable": true,
+          "target_track": true,
+          "x1": 211.5,
+          "x2": 251.9,
+          "y1": 189.2,
+          "y2": 216.8
+        },
+        {
+          "number": "563",
+          "readable": true,
+          "target_track": true,
+          "x1": 420.7,
+          "x2": 474.0,
+          "y1": 206.9,
+          "y2": 247.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:38:01+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 24,
+      "updated_at": "2026-10-05T16:38:31+00:00"
+    },
+    "r/person_025.jpg": {
+      "boxes": [
+        {
+          "number": "149",
+          "readable": true,
+          "target_track": true,
+          "x1": 53.5,
+          "x2": 93.2,
+          "y1": 185.5,
+          "y2": 212.9
+        },
+        {
+          "number": "149",
+          "readable": true,
+          "target_track": true,
+          "x1": 264.6,
+          "x2": 305.9,
+          "y1": 235.1,
+          "y2": 260.9
+        },
+        {
+          "number": "?49",
+          "readable": true,
+          "target_track": true,
+          "x1": 462.3,
+          "x2": 499.4,
+          "y1": 235.1,
+          "y2": 268.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:38:34+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 25,
+      "updated_at": "2026-10-05T16:43:59+00:00"
+    },
+    "r/person_026.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 36.3,
+          "x2": 58.2,
+          "y1": 131.6,
+          "y2": 152.9
+        },
+        {
+          "number": "?93",
+          "readable": true,
+          "target_track": true,
+          "x1": 172.5,
+          "x2": 206.0,
+          "y1": 182.7,
+          "y2": 211.9
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 457.1,
+          "x2": 489.4,
+          "y1": 250.8,
+          "y2": 291.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:45:03+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 26,
+      "updated_at": "2026-10-05T16:45:34+00:00"
+    },
+    "r/person_027.jpg": {
+      "boxes": [
+        {
+          "number": "189",
+          "readable": true,
+          "target_track": true,
+          "x1": 56.4,
+          "x2": 90.8,
+          "y1": 181.6,
+          "y2": 209.9
+        },
+        {
+          "number": "189",
+          "readable": true,
+          "target_track": true,
+          "x1": 223.0,
+          "x2": 264.8,
+          "y1": 243.1,
+          "y2": 275.1
+        },
+        {
+          "number": "189",
+          "readable": true,
+          "target_track": true,
+          "x1": 459.7,
+          "x2": 509.5,
+          "y1": 304.6,
+          "y2": 341.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:45:45+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 27,
+      "updated_at": "2026-10-05T16:46:11+00:00"
+    },
+    "r/person_028.jpg": {
+      "boxes": [
+        {
+          "number": "417",
+          "readable": true,
+          "target_track": true,
+          "x1": 43.4,
+          "x2": 78.9,
+          "y1": 149.2,
+          "y2": 174.6
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 200.6,
+          "x2": 238.0,
+          "y1": 180.4,
+          "y2": 216.8
+        },
+        {
+          "number": "417",
+          "readable": true,
+          "target_track": true,
+          "x1": 373.1,
+          "x2": 410.0,
+          "y1": 212.5,
+          "y2": 249.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:46:14+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 28,
+      "updated_at": "2026-10-05T16:46:39+00:00"
+    },
+    "r/person_029.jpg": {
+      "boxes": [
+        {
+          "number": "166",
+          "readable": true,
+          "target_track": true,
+          "x1": 47.7,
+          "x2": 81.6,
+          "y1": 160.1,
+          "y2": 185.9
+        },
+        {
+          "number": "166",
+          "readable": true,
+          "target_track": true,
+          "x1": 193.2,
+          "x2": 236.4,
+          "y1": 187.9,
+          "y2": 218.2
+        },
+        {
+          "number": "166",
+          "readable": true,
+          "target_track": true,
+          "x1": 372.6,
+          "x2": 421.0,
+          "y1": 232.1,
+          "y2": 263.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:46:43+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 29,
+      "updated_at": "2026-10-05T16:47:06+00:00"
+    },
+    "r/person_030.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 59.8,
+          "x2": 82.7,
+          "y1": 173.3,
+          "y2": 198.7
+        },
+        {
+          "number": "??3",
+          "readable": true,
+          "target_track": true,
+          "x1": 248.5,
+          "x2": 284.4,
+          "y1": 217.0,
+          "y2": 250.3
+        },
+        {
+          "number": "?93",
+          "readable": true,
+          "target_track": true,
+          "x1": 532.4,
+          "x2": 574.9,
+          "y1": 260.7,
+          "y2": 314.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:47:10+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 30,
+      "updated_at": "2026-10-05T16:47:47+00:00"
+    },
+    "r/person_031.jpg": {
+      "boxes": [
+        {
+          "number": "?09",
+          "readable": true,
+          "target_track": true,
+          "x1": 51.9,
+          "x2": 90.3,
+          "y1": 142.3,
+          "y2": 164.2
+        },
+        {
+          "number": "50?",
+          "readable": true,
+          "target_track": true,
+          "x1": 249.5,
+          "x2": 304.3,
+          "y1": 231.5,
+          "y2": 266.4
+        },
+        {
+          "number": "509",
+          "readable": true,
+          "target_track": true,
+          "x1": 521.1,
+          "x2": 587.6,
+          "y1": 320.6,
+          "y2": 363.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:47:51+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 31,
+      "updated_at": "2026-10-05T16:48:31+00:00"
+    },
+    "r/person_032.jpg": {
+      "boxes": [
+        {
+          "number": "418",
+          "readable": true,
+          "target_track": true,
+          "x1": 48.1,
+          "x2": 94.5,
+          "y1": 195.1,
+          "y2": 226.7
+        },
+        {
+          "number": "418",
+          "readable": true,
+          "target_track": true,
+          "x1": 248.3,
+          "x2": 291.2,
+          "y1": 243.9,
+          "y2": 278.5
+        },
+        {
+          "number": "418",
+          "readable": true,
+          "target_track": true,
+          "x1": 490.2,
+          "x2": 539.0,
+          "y1": 288.0,
+          "y2": 330.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:48:34+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 32,
+      "updated_at": "2026-10-05T16:49:03+00:00"
+    },
+    "r/person_033.jpg": {
+      "boxes": [
+        {
+          "number": "169",
+          "readable": true,
+          "target_track": true,
+          "x1": 42.2,
+          "x2": 71.6,
+          "y1": 163.1,
+          "y2": 184.6
+        },
+        {
+          "number": "169",
+          "readable": true,
+          "target_track": true,
+          "x1": 203.6,
+          "x2": 238.1,
+          "y1": 190.3,
+          "y2": 218.1
+        },
+        {
+          "number": "?69",
+          "readable": true,
+          "target_track": true,
+          "x1": 402.6,
+          "x2": 450.8,
+          "y1": 246.9,
+          "y2": 279.4
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:49:10+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 33,
+      "updated_at": "2026-10-05T16:49:44+00:00"
+    },
+    "r/person_034.jpg": {
+      "boxes": [
+        {
+          "number": "507",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.5,
+          "x2": 91.8,
+          "y1": 179.7,
+          "y2": 206.8
+        },
+        {
+          "number": "507",
+          "readable": true,
+          "target_track": true,
+          "x1": 256.5,
+          "x2": 293.8,
+          "y1": 215.8,
+          "y2": 245.4
+        },
+        {
+          "number": "507",
+          "readable": true,
+          "target_track": true,
+          "x1": 491.2,
+          "x2": 545.9,
+          "y1": 296.8,
+          "y2": 334.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:49:47+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 34,
+      "updated_at": "2026-10-05T16:50:14+00:00"
+    },
+    "r/person_035.jpg": {
+      "boxes": [
+        {
+          "number": "546",
+          "readable": true,
+          "target_track": true,
+          "x1": 47.8,
+          "x2": 89.3,
+          "y1": 196.6,
+          "y2": 228.8
+        },
+        {
+          "number": "546",
+          "readable": true,
+          "target_track": true,
+          "x1": 267.7,
+          "x2": 316.2,
+          "y1": 246.3,
+          "y2": 279.0
+        },
+        {
+          "number": "546",
+          "readable": true,
+          "target_track": true,
+          "x1": 477.7,
+          "x2": 532.3,
+          "y1": 274.6,
+          "y2": 314.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:50:18+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 35,
+      "updated_at": "2026-10-05T16:50:50+00:00"
+    },
+    "r/person_036.jpg": {
+      "boxes": [
+        {
+          "number": "1??",
+          "readable": true,
+          "target_track": true,
+          "x1": 59.8,
+          "x2": 106.4,
+          "y1": 200.9,
+          "y2": 229.5
+        },
+        {
+          "number": "164",
+          "readable": true,
+          "target_track": true,
+          "x1": 270.2,
+          "x2": 315.1,
+          "y1": 214.4,
+          "y2": 246.8
+        },
+        {
+          "number": "164",
+          "readable": true,
+          "target_track": true,
+          "x1": 494.7,
+          "x2": 545.5,
+          "y1": 266.3,
+          "y2": 309.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:50:53+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 36,
+      "updated_at": "2026-10-05T16:51:31+00:00"
+    },
+    "r/person_037.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 34.3,
+          "x2": 79.3,
+          "y1": 185.3,
+          "y2": 214.3
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 201.5,
+          "x2": 248.3,
+          "y1": 215.5,
+          "y2": 247.6
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 441.4,
+          "x2": 500.6,
+          "y1": 315.4,
+          "y2": 348.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:51:34+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 37,
+      "updated_at": "2026-10-05T16:51:45+00:00"
+    },
+    "r/person_038.jpg": {
+      "boxes": [
+        {
+          "number": "425",
+          "readable": true,
+          "target_track": true,
+          "x1": 60.0,
+          "x2": 105.8,
+          "y1": 160.7,
+          "y2": 186.5
+        },
+        {
+          "number": "425",
+          "readable": true,
+          "target_track": true,
+          "x1": 247.9,
+          "x2": 293.2,
+          "y1": 215.1,
+          "y2": 244.9
+        },
+        {
+          "number": "425",
+          "readable": true,
+          "target_track": true,
+          "x1": 453.7,
+          "x2": 511.0,
+          "y1": 275.3,
+          "y2": 314.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:51:51+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 38,
+      "updated_at": "2026-10-05T16:52:24+00:00"
+    },
+    "r/person_039.jpg": {
+      "boxes": [
+        {
+          "number": "105",
+          "readable": true,
+          "target_track": true,
+          "x1": 61.1,
+          "x2": 96.4,
+          "y1": 158.7,
+          "y2": 181.9
+        },
+        {
+          "number": "105",
+          "readable": true,
+          "target_track": true,
+          "x1": 238.9,
+          "x2": 284.7,
+          "y1": 197.4,
+          "y2": 226.1
+        },
+        {
+          "number": "105",
+          "readable": true,
+          "target_track": true,
+          "x1": 464.2,
+          "x2": 510.6,
+          "y1": 269.1,
+          "y2": 302.8
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:52:27+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 39,
+      "updated_at": "2026-10-05T16:53:00+00:00"
+    },
+    "r/person_040.jpg": {
+      "boxes": [
+        {
+          "number": "101",
+          "readable": true,
+          "target_track": true,
+          "x1": 78.9,
+          "x2": 112.7,
+          "y1": 169.2,
+          "y2": 193.6
+        },
+        {
+          "number": "101",
+          "readable": true,
+          "target_track": true,
+          "x1": 201.0,
+          "x2": 245.8,
+          "y1": 191.0,
+          "y2": 219.1
+        },
+        {
+          "number": "101",
+          "readable": true,
+          "target_track": true,
+          "x1": 386.7,
+          "x2": 444.4,
+          "y1": 260.2,
+          "y2": 295.0
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:53:03+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 40,
+      "updated_at": "2026-10-05T16:53:27+00:00"
+    },
+    "r/person_041.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 26.3,
+          "x2": 51.7,
+          "y1": 140.8,
+          "y2": 165.2
+        },
+        {
+          "number": "?06",
+          "readable": true,
+          "target_track": true,
+          "x1": 169.1,
+          "x2": 205.3,
+          "y1": 188.4,
+          "y2": 219.2
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 364.9,
+          "x2": 393.0,
+          "y1": 260.3,
+          "y2": 297.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:53:31+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 41,
+      "updated_at": "2026-10-05T16:54:09+00:00"
+    },
+    "r/person_042.jpg": {
+      "boxes": [
+        {
+          "number": "576",
+          "readable": true,
+          "target_track": true,
+          "x1": 35.3,
+          "x2": 66.7,
+          "y1": 158.3,
+          "y2": 180.8
+        },
+        {
+          "number": "576",
+          "readable": true,
+          "target_track": true,
+          "x1": 213.5,
+          "x2": 246.7,
+          "y1": 195.0,
+          "y2": 222.3
+        },
+        {
+          "number": "?76",
+          "readable": true,
+          "target_track": true,
+          "x1": 419.0,
+          "x2": 468.1,
+          "y1": 268.4,
+          "y2": 309.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:54:15+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 42,
+      "updated_at": "2026-10-05T16:54:54+00:00"
+    },
+    "r/person_043.jpg": {
+      "boxes": [
+        {
+          "number": "549",
+          "readable": true,
+          "target_track": true,
+          "x1": 44.9,
+          "x2": 74.3,
+          "y1": 154.1,
+          "y2": 178.2
+        },
+        {
+          "number": "549",
+          "readable": true,
+          "target_track": true,
+          "x1": 192.8,
+          "x2": 240.0,
+          "y1": 193.2,
+          "y2": 229.1
+        },
+        {
+          "number": "549",
+          "readable": true,
+          "target_track": true,
+          "x1": 393.8,
+          "x2": 443.1,
+          "y1": 233.4,
+          "y2": 280.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:54:58+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 43,
+      "updated_at": "2026-10-05T16:55:25+00:00"
+    },
+    "r/person_044.jpg": {
+      "boxes": [
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 31.5,
+          "x2": 66.7,
+          "y1": 211.1,
+          "y2": 236.4
+        },
+        {
+          "number": "146",
+          "readable": true,
+          "target_track": true,
+          "x1": 228.2,
+          "x2": 279.6,
+          "y1": 259.0,
+          "y2": 304.1
+        },
+        {
+          "readable": false,
+          "target_track": true,
+          "x1": 467.1,
+          "x2": 520.7,
+          "y1": 352.8,
+          "y2": 417.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:55:28+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 44,
+      "updated_at": "2026-10-05T16:55:50+00:00"
+    },
+    "r/person_045.jpg": {
+      "boxes": [
+        {
+          "number": "539",
+          "readable": true,
+          "target_track": true,
+          "x1": 39.3,
+          "x2": 74.9,
+          "y1": 142.0,
+          "y2": 167.0
+        },
+        {
+          "number": "539",
+          "readable": true,
+          "target_track": true,
+          "x1": 190.5,
+          "x2": 228.9,
+          "y1": 191.5,
+          "y2": 222.6
+        },
+        {
+          "number": "539",
+          "readable": true,
+          "target_track": true,
+          "x1": 415.1,
+          "x2": 471.8,
+          "y1": 228.7,
+          "y2": 263.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:55:57+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 45,
+      "updated_at": "2026-10-05T16:56:39+00:00"
+    },
+    "r/person_046.jpg": {
+      "boxes": [
+        {
+          "number": "558",
+          "readable": true,
+          "target_track": true,
+          "x1": 34.6,
+          "x2": 70.7,
+          "y1": 168.9,
+          "y2": 197.6
+        },
+        {
+          "number": "558",
+          "readable": true,
+          "target_track": true,
+          "x1": 202.0,
+          "x2": 244.2,
+          "y1": 201.3,
+          "y2": 224.5
+        },
+        {
+          "number": "558",
+          "readable": true,
+          "target_track": true,
+          "x1": 451.9,
+          "x2": 499.0,
+          "y1": 274.6,
+          "y2": 325.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:56:46+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 46,
+      "updated_at": "2026-10-05T16:57:14+00:00"
+    },
+    "r/person_047.jpg": {
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:57:17+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 47,
+      "updated_at": "2026-10-05T16:57:18+00:00"
+    },
+    "r/person_048.jpg": {
+      "boxes": [
+        {
+          "number": "529",
+          "readable": true,
+          "target_track": true,
+          "x1": 37.9,
+          "x2": 71.3,
+          "y1": 141.5,
+          "y2": 164.1
+        },
+        {
+          "number": "529",
+          "readable": true,
+          "target_track": true,
+          "x1": 192.3,
+          "x2": 231.6,
+          "y1": 195.7,
+          "y2": 222.5
+        },
+        {
+          "number": "529",
+          "readable": true,
+          "target_track": true,
+          "x1": 381.7,
+          "x2": 443.7,
+          "y1": 267.2,
+          "y2": 301.1
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:57:22+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 48,
+      "updated_at": "2026-10-05T16:57:51+00:00"
+    },
+    "r/person_049.jpg": {
+      "boxes": [
+        {
+          "number": "423",
+          "readable": true,
+          "target_track": true,
+          "x1": 63.6,
+          "x2": 104.2,
+          "y1": 174.7,
+          "y2": 205.7
+        },
+        {
+          "number": "423",
+          "readable": true,
+          "target_track": true,
+          "x1": 221.7,
+          "x2": 260.1,
+          "y1": 223.2,
+          "y2": 250.9
+        },
+        {
+          "number": "423",
+          "readable": true,
+          "target_track": true,
+          "x1": 437.9,
+          "x2": 489.3,
+          "y1": 273.5,
+          "y2": 307.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:57:54+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 49,
+      "updated_at": "2026-10-05T16:58:20+00:00"
+    },
+    "r/person_050.jpg": {
+      "box_error": true,
+      "boxes": [],
+      "complete": true,
+      "created_at": "2026-10-05T16:58:23+00:00",
+      "frame": null,
+      "note": "?",
+      "scene": "r",
+      "state": "no_bib_visible",
+      "timestamp": 0.0,
+      "track_id": 50,
+      "updated_at": "2026-10-05T16:58:40+00:00"
+    },
+    "r/person_051.jpg": {
+      "boxes": [
+        {
+          "number": "590",
+          "readable": true,
+          "target_track": true,
+          "x1": 47.9,
+          "x2": 91.6,
+          "y1": 172.9,
+          "y2": 205.7
+        },
+        {
+          "number": "590",
+          "readable": true,
+          "target_track": true,
+          "x1": 159.9,
+          "x2": 216.2,
+          "y1": 240.7,
+          "y2": 271.3
+        },
+        {
+          "number": "59?",
+          "readable": true,
+          "target_track": true,
+          "x1": 441.9,
+          "x2": 492.2,
+          "y1": 260.9,
+          "y2": 299.7
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:58:58+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 51,
+      "updated_at": "2026-10-05T16:59:25+00:00"
+    },
+    "r/person_052.jpg": {
+      "boxes": [
+        {
+          "number": "154",
+          "readable": true,
+          "target_track": true,
+          "x1": 37.8,
+          "x2": 68.2,
+          "y1": 170.9,
+          "y2": 203.0
+        },
+        {
+          "number": "154",
+          "readable": true,
+          "target_track": true,
+          "x1": 199.1,
+          "x2": 228.3,
+          "y1": 213.0,
+          "y2": 248.0
+        },
+        {
+          "number": "?54",
+          "readable": true,
+          "target_track": true,
+          "x1": 429.4,
+          "x2": 473.8,
+          "y1": 296.6,
+          "y2": 346.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:59:29+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 52,
+      "updated_at": "2026-10-05T16:59:56+00:00"
+    },
+    "r/person_053.jpg": {
+      "boxes": [
+        {
+          "number": "581",
+          "readable": true,
+          "target_track": true,
+          "x1": 54.0,
+          "x2": 88.3,
+          "y1": 173.8,
+          "y2": 205.4
+        },
+        {
+          "number": "581",
+          "readable": true,
+          "target_track": true,
+          "x1": 218.6,
+          "x2": 272.1,
+          "y1": 236.3,
+          "y2": 272.6
+        },
+        {
+          "number": "581",
+          "readable": true,
+          "target_track": true,
+          "x1": 447.7,
+          "x2": 505.3,
+          "y1": 319.3,
+          "y2": 376.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T16:59:59+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 53,
+      "updated_at": "2026-10-05T17:00:24+00:00"
+    },
+    "r/person_054.jpg": {
+      "boxes": [
+        {
+          "number": "407",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.7,
+          "x2": 75.5,
+          "y1": 177.8,
+          "y2": 203.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:00:30+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 54,
+      "updated_at": "2026-10-05T17:00:51+00:00"
+    },
+    "r/person_055.jpg": {
+      "boxes": [
+        {
+          "number": "553",
+          "readable": true,
+          "target_track": true,
+          "x1": 53.4,
+          "x2": 103.5,
+          "y1": 189.4,
+          "y2": 221.8
+        },
+        {
+          "number": "553",
+          "readable": true,
+          "target_track": true,
+          "x1": 268.5,
+          "x2": 310.3,
+          "y1": 217.7,
+          "y2": 253.0
+        },
+        {
+          "number": "553",
+          "readable": true,
+          "target_track": true,
+          "x1": 504.2,
+          "x2": 566.0,
+          "y1": 267.1,
+          "y2": 309.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:01:03+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 55,
+      "updated_at": "2026-10-05T17:01:30+00:00"
+    },
+    "r/person_056.jpg": {
+      "boxes": [
+        {
+          "number": "156",
+          "readable": true,
+          "target_track": true,
+          "x1": 33.8,
+          "x2": 64.6,
+          "y1": 165.4,
+          "y2": 200.4
+        },
+        {
+          "number": "156",
+          "readable": true,
+          "target_track": true,
+          "x1": 190.6,
+          "x2": 229.3,
+          "y1": 195.2,
+          "y2": 232.9
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:01:34+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 56,
+      "updated_at": "2026-10-05T17:01:51+00:00"
+    },
+    "r/person_057.jpg": {
+      "boxes": [
+        {
+          "number": "?30",
+          "readable": true,
+          "target_track": true,
+          "x1": 42.4,
+          "x2": 78.2,
+          "y1": 155.3,
+          "y2": 181.2
+        },
+        {
+          "number": "?30",
+          "readable": true,
+          "target_track": true,
+          "x1": 206.7,
+          "x2": 254.3,
+          "y1": 189.9,
+          "y2": 226.9
+        },
+        {
+          "number": "530",
+          "readable": true,
+          "target_track": true,
+          "x1": 392.0,
+          "x2": 446.4,
+          "y1": 286.8,
+          "y2": 331.3
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:01:54+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 57,
+      "updated_at": "2026-10-05T17:02:26+00:00"
+    },
+    "r/person_058.jpg": {
+      "boxes": [
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 47.7,
+          "x2": 85.4,
+          "y1": 155.7,
+          "y2": 182.6
+        },
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 191.9,
+          "x2": 242.4,
+          "y1": 185.8,
+          "y2": 217.6
+        },
+        {
+          "number": "545",
+          "readable": true,
+          "target_track": true,
+          "x1": 354.9,
+          "x2": 407.1,
+          "y1": 238.5,
+          "y2": 273.5
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:02:28+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 58,
+      "updated_at": "2026-10-05T17:02:57+00:00"
+    },
+    "r/person_059.jpg": {
+      "boxes": [
+        {
+          "number": "571",
+          "readable": true,
+          "target_track": true,
+          "x1": 46.2,
+          "x2": 83.3,
+          "y1": 146.3,
+          "y2": 171.3
+        },
+        {
+          "number": "571",
+          "readable": true,
+          "target_track": true,
+          "x1": 195.2,
+          "x2": 240.4,
+          "y1": 195.0,
+          "y2": 227.5
+        },
+        {
+          "number": "571",
+          "readable": true,
+          "target_track": true,
+          "x1": 457.2,
+          "x2": 511.7,
+          "y1": 240.8,
+          "y2": 280.2
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:03:01+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 59,
+      "updated_at": "2026-10-05T17:03:26+00:00"
+    },
+    "r/person_060.jpg": {
+      "boxes": [
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 45.5,
+          "x2": 83.5,
+          "y1": 163.1,
+          "y2": 194.5
+        },
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 220.5,
+          "x2": 263.4,
+          "y1": 202.2,
+          "y2": 238.5
+        },
+        {
+          "number": "562",
+          "readable": true,
+          "target_track": true,
+          "x1": 401.0,
+          "x2": 461.5,
+          "y1": 238.0,
+          "y2": 277.6
+        }
+      ],
+      "complete": true,
+      "created_at": "2026-10-05T17:05:20+00:00",
+      "frame": null,
+      "note": "A",
+      "scene": "r",
+      "state": "boxes",
+      "timestamp": 0.0,
+      "track_id": 60,
+      "updated_at": "2026-10-05T17:05:45+00:00"
+    }
+  },
+  "version": 1
+}
